@@ -292,15 +292,72 @@ test('the scheduled request arrives during ADD and the resumed store uses restor
   assert.equal(f.at(-1).memory[6], 42);
 });
 
-test('a device register is written only along the ready branch', () => {
-  const run = ready => M.frames(set(M.createLab('deviceControl'), { ready }));
-  const yes = run('yes'), no = run('no');
-  assert.equal(yes[1].acc, 16);
-  assert.equal(yes[1].device, 17);
-  assert.equal(yes.filter(f => f.written).length, 1);
-  assert.equal(yes.at(-1).device, 21);
-  assert.equal(no.some(f => f.written), false);
-  assert.equal(no.at(-1).device, 1);
+test('light controls change the desk light only after writing and preserve the bedside light', () => {
+  for (const desk of ['off', 'on']) {
+    const original = desk === 'off' ? 1 : 3;
+    const expected = { on: 3, off: 1, toggle: desk === 'off' ? 3 : 1 };
+    for (const control of ['on', 'off', 'toggle']) {
+      const frames = M.frames(set(M.createLab('deviceControl'), { desk, control }));
+      assert.equal(frames[0].acc, null);
+      assert.equal(frames[1].acc, original);
+      assert.equal(frames[2].acc, expected[control]);
+      assert.ok(frames.slice(0, 3).every(f => f.device === original && f.deskOn === (desk === 'on')));
+      assert.equal(frames.filter(f => f.written).length, 1);
+      assert.equal(frames.find(f => f.written).instruction, 'STO 900');
+      assert.equal(frames.at(-1).device, expected[control]);
+      assert.equal(frames.at(-1).deskOn, expected[control] === 3);
+      assert.ok(frames.every(f => f.bedsideOn && (f.device & 1) === 1));
+      assert.equal(frames.at(-1).instruction, 'END');
+    }
+  }
+});
+
+test('checking a light changes only the ACC copy and never writes its test result back', () => {
+  for (const desk of ['off', 'on']) {
+    const frames = M.frames(set(M.createLab('deviceControl'), { desk, control: 'check', repeats: 2 }));
+    assert.equal(frames.at(-1).acc, desk === 'off' ? 0 : 2);
+    assert.equal(frames.at(-1).device, desk === 'off' ? 1 : 3);
+    assert.ok(frames.every(f => !f.written && f.device === frames[0].device));
+    assert.equal(frames.some(f => f.instruction === 'STO 900'), false);
+    assert.equal(frames.find(f => f.phase === 'check').instruction, 'AND B00000010');
+    assert.equal(frames.filter(f => f.phase === 'read').length, 1);
+  }
+});
+
+test('two light toggles restore the original state while two OR actions keep it on', () => {
+  for (const desk of ['off', 'on']) {
+    const original = desk === 'off' ? 1 : 3;
+    for (const control of ['toggle', 'on']) {
+      const frames = M.frames(set(M.createLab('deviceControl'), { desk, control, repeats: 2 }));
+      const writes = frames.filter(f => f.written), reads = frames.filter(f => f.phase === 'read');
+      const first = control === 'toggle' ? (desk === 'off' ? 3 : 1) : 3;
+      assert.deepEqual(writes.map(f => f.device), [first, control === 'toggle' ? original : 3]);
+      assert.deepEqual(reads.map(f => f.acc), [original, first]);
+      assert.deepEqual(reads.map(f => f.round), [1, 2]);
+      assert.equal(frames.at(-1).device, control === 'toggle' ? original : 3);
+      assert.ok(frames.every(f => f.bedsideOn && (f.device & 1) === 1));
+      frames.slice(1).forEach((frame, i) => {
+        if (!frame.written) assert.equal(frame.device, frames[i].device);
+      });
+      assert.match(reads[0].title, /First/);
+      assert.match(reads[1].title, /Second/);
+    }
+  }
+});
+
+test('light settings restart the experiment and accept only the listed controls', () => {
+  const initial = set(M.createLab('deviceControl'), { desk: 'on', control: 'off' });
+  const done = finish(initial);
+  assert.deepEqual(M.labAction(done, 'reset'), initial);
+  for (const [key, value] of [['desk', 'off'], ['control', 'check'], ['repeats', 2]]) {
+    const changed = M.labAction(done, key, value);
+    assert.equal(changed.step, 0);
+    assert.equal(M.view(changed).acc, null);
+    assert.equal(changed.config[key], value);
+  }
+  assert.throws(() => M.labAction(initial, 'control', 'blink'));
+  assert.throws(() => M.labAction(initial, 'desk', 'dim'));
+  for (const repeats of [0, 3, 1.5, 'twice']) assert.throws(() => M.labAction(initial, 'repeats', repeats));
 });
 
 test('three interrupt applications and two separate assembly animations expose distinct states', () => {

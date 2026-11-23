@@ -35,7 +35,7 @@ export const section4PaperCoverageNotes = {
   E035: 'Tests actions associated with each assembler pass; applying both passes to a complete source program is checked separately.',
   E036: 'Combined trace using immediate, direct and indexed operands, movement, arithmetic, comparison, branches and character I/O. It samples the instruction objectives; it does not test every mnemonic, indirect addressing or relative addressing.',
   E037: 'Tests immediate AND, direct XOR and immediate OR; the other operand forms are checked in the teaching and original tasks.',
-  E038: 'Tests a least-significant-bit mask for oddness; it does not assess the full conditional device-control program.',
+  E038: 'Tests a least-significant-bit mask for oddness; it does not assess checking or changing individual lights in a device-control byte.',
   E4D01: 'Tests immediate, indirect and indexed loads with the supplied IX; it does not assess all data-movement instructions or relative addressing.',
   E4D02: 'Tests logical versus arithmetic right-shift filling; cyclic and left-shift cases need separate checks.',
   E4D03: 'Tests an eight-bit logical left shift by two places; it does not assess all binary-shift rules.',
@@ -67,7 +67,7 @@ const topics = {
   '4.3.1': [ids(15, 1, 3, 4, 13, 14), ['logical-shifts', 'unit-1']],
   '4.3.2': [ids(15, 1, 3, 4), ['signed-cyclic-shifts']],
   '4.3.3': [ids(15, 5, 6, 7, 8, 9, 10, 11, 12), ['bitwise-operands', 'unit-2']],
-  '4.3.4': [ids(15, 2, 5, 6, 15, 16), ['test-and-control', 'unit-3']],
+  '4.3.4': [ids(15, 2, 5, 6, 7, 9, 11), ['test-and-control', 'unit-3']],
 };
 const pageTitles = {
   21: 'CPU architecture and the stored program',

@@ -21093,11 +21093,15 @@
           "id": "S4.15.A02",
           "description": "Show understanding of how bit manipulation can be used to monitor/control a device",
           "explanationUnits": [
-            "Monitor and control a device register"
+            "Use bits to check and control two lights"
           ],
           "materialTitles": [
-            "Test the ready bit before enabling the motor",
-            "Trace the instruction that writes back"
+            "Turn on the desk light; keep the bedside light on",
+            "Read, change, write: three small steps",
+            "Toggle the desk light twice with XOR",
+            "A separate task: is the desk light on?",
+            "Try one action at a time",
+            "Choose an action and watch the two lights"
           ],
           "questionIds": [
             "S4-L07-Q3",
@@ -21155,13 +21159,17 @@
           "description": "Carry out bit manipulation operations",
           "explanationUnits": [
             "Choose a bit mask and calculate the result",
-            "Monitor and control a device register"
+            "Use bits to check and control two lights"
           ],
           "materialTitles": [
             "Apply AND, OR or XOR to selected positions",
             "Choose operands and preserve unrelated bits",
-            "Test the ready bit before enabling the motor",
-            "Trace the instruction that writes back"
+            "Turn on the desk light; keep the bedside light on",
+            "Read, change, write: three small steps",
+            "Toggle the desk light twice with XOR",
+            "A separate task: is the desk light on?",
+            "Try one action at a time",
+            "Choose an action and watch the two lights"
           ],
           "questionIds": [
             "S4-L07-Q3",
@@ -21179,13 +21187,17 @@
           "description": "Test and set a bit (using bit masking)",
           "explanationUnits": [
             "Choose a bit mask and calculate the result",
-            "Monitor and control a device register"
+            "Use bits to check and control two lights"
           ],
           "materialTitles": [
             "Apply AND, OR or XOR to selected positions",
             "Choose operands and preserve unrelated bits",
-            "Test the ready bit before enabling the motor",
-            "Trace the instruction that writes back"
+            "Turn on the desk light; keep the bedside light on",
+            "Read, change, write: three small steps",
+            "Toggle the desk light twice with XOR",
+            "A separate task: is the desk light on?",
+            "Try one action at a time",
+            "Choose an action and watch the two lights"
           ],
           "questionIds": [
             "S4-L07-Q3",
@@ -21199,14 +21211,22 @@
           "id": "S4.15.A07",
           "description": "AND #n / Bn / &n Bitwise AND operation of the contents of ACC with the operand",
           "explanationUnits": [
-            "Choose a bit mask and calculate the result"
+            "Choose a bit mask and calculate the result",
+            "Use bits to check and control two lights"
           ],
           "materialTitles": [
             "Apply AND, OR or XOR to selected positions",
-            "Choose operands and preserve unrelated bits"
+            "Choose operands and preserve unrelated bits",
+            "Turn on the desk light; keep the bedside light on",
+            "Read, change, write: three small steps",
+            "Toggle the desk light twice with XOR",
+            "A separate task: is the desk light on?",
+            "Try one action at a time",
+            "Choose an action and watch the two lights"
           ],
           "questionIds": [
             "S4-L07-Q3",
+            "S4-L07-Q6",
             "S4-L07-Q2"
           ],
           "pastPaperAnalysis": [
@@ -21233,13 +21253,21 @@
           "id": "S4.15.A09",
           "description": "XOR #n / Bn / &n Bitwise XOR operation of the contents of ACC with the operand",
           "explanationUnits": [
-            "Choose a bit mask and calculate the result"
+            "Choose a bit mask and calculate the result",
+            "Use bits to check and control two lights"
           ],
           "materialTitles": [
             "Apply AND, OR or XOR to selected positions",
-            "Choose operands and preserve unrelated bits"
+            "Choose operands and preserve unrelated bits",
+            "Turn on the desk light; keep the bedside light on",
+            "Read, change, write: three small steps",
+            "Toggle the desk light twice with XOR",
+            "A separate task: is the desk light on?",
+            "Try one action at a time",
+            "Choose an action and watch the two lights"
           ],
           "questionIds": [
+            "S4-L07-Q6",
             "S4-L07-Q2"
           ],
           "pastPaperAnalysis": []
@@ -21265,14 +21293,21 @@
           "id": "S4.15.A11",
           "description": "OR #n / Bn / &n Bitwise OR operation of the contents of ACC with the operand",
           "explanationUnits": [
-            "Choose a bit mask and calculate the result"
+            "Choose a bit mask and calculate the result",
+            "Use bits to check and control two lights"
           ],
           "materialTitles": [
             "Apply AND, OR or XOR to selected positions",
-            "Choose operands and preserve unrelated bits"
+            "Choose operands and preserve unrelated bits",
+            "Turn on the desk light; keep the bedside light on",
+            "Read, change, write: three small steps",
+            "Toggle the desk light twice with XOR",
+            "A separate task: is the desk light on?",
+            "Try one action at a time",
+            "Choose an action and watch the two lights"
           ],
           "questionIds": [
-            "S4-L07-Q3",
+            "S4-L07-Q6",
             "S4-L07-Q2",
             "S4-L07-Q5"
           ],
@@ -21330,15 +21365,9 @@
         {
           "id": "S4.15.A15",
           "description": "<label>: <opcode> <operand> Labels an instruction",
-          "explanationUnits": [
-            "Monitor and control a device register"
-          ],
-          "materialTitles": [
-            "Test the ready bit before enabling the motor",
-            "Trace the instruction that writes back"
-          ],
+          "explanationUnits": [],
+          "materialTitles": [],
           "questionIds": [
-            "S4-L07-Q6",
             "S4-L07-Q5"
           ],
           "pastPaperAnalysis": []
@@ -21346,15 +21375,9 @@
         {
           "id": "S4.15.A16",
           "description": "<label>: <data> Gives a symbolic address <label> to the memory location with contents <data>",
-          "explanationUnits": [
-            "Monitor and control a device register"
-          ],
-          "materialTitles": [
-            "Test the ready bit before enabling the motor",
-            "Trace the instruction that writes back"
-          ],
+          "explanationUnits": [],
+          "materialTitles": [],
           "questionIds": [
-            "S4-L07-Q6",
             "S4-L07-Q5"
           ],
           "pastPaperAnalysis": []
@@ -21378,7 +21401,7 @@
         },
         {
           "id": "4.3.4",
-          "title": "Monitor and control a device register",
+          "title": "Use bits to check and control two lights",
           "kind": "topic"
         },
         {
@@ -21395,7 +21418,7 @@
       "pastPaperCoverageNotes": {
         "E4D02": "Tests logical versus arithmetic right-shift filling; cyclic and left-shift cases need separate checks.",
         "E037": "Tests immediate AND, direct XOR and immediate OR; the other operand forms are checked in the teaching and original tasks.",
-        "E038": "Tests a least-significant-bit mask for oddness; it does not assess the full conditional device-control program.",
+        "E038": "Tests a least-significant-bit mask for oddness; it does not assess checking or changing individual lights in a device-control byte.",
         "E4D03": "Tests an eight-bit logical left shift by two places; it does not assess all binary-shift rules."
       },
       "knowledgeUnits": [
@@ -21526,34 +21549,72 @@
         {
           "id": "4.3.4",
           "syllabusId": "S4.15",
-          "heading": "Monitor and control a device register",
+          "heading": "Use bits to check and control two lights",
           "objectiveIds": [
             "S4.15.A02",
             "S4.15.A05",
             "S4.15.A06",
-            "S4.15.A15",
-            "S4.15.A16"
+            "S4.15.A07",
+            "S4.15.A09",
+            "S4.15.A11"
           ],
           "leadVisual": {
             "type": "lab",
-            "title": "Test the ready bit before enabling the motor"
+            "title": "Turn on the desk light; keep the bedside light on"
           },
           "coreExplanation": [
-            "In this interface at address 900, bit 4 indicates ready, bit 2 enables the motor and bit 0 carries an independent status. Compare ready and busy paths, following ACC separately from the device register.",
-            "The AND test discards the other flags in ACC. The ready path reloads the whole register, sets only bit 2 and writes the byte back. The busy path jumps to DONE before any store."
+            "1 means ON. 0 means OFF. Bit 1 controls the desk light. Bit 0 controls the bedside light. The other six bits are unused here. Start with 00000001: only the bedside light is on. Step through the animation. When does the desk light turn on?",
+            "900 is the address of the light control byte (the device register). ACC is the CPU’s working copy. LDD reads the byte into ACC. OR sets bit 1 in the copy: 00000001 becomes 00000011. STO writes the new byte back, so the desk light turns on. The bedside light stays on. B marks a binary number; END finishes the program.",
+            "Toggle means switch to the other state. XOR with 1 flips a bit; XOR with 0 keeps it. Use XOR B00000010 each time. Watch the desk light: OFF → ON → OFF. Each toggle reads the current byte, changes the copy, then writes it back. The bedside light stays on. Start with the desk light ON to see ON → OFF → ON. OR keeps a light on; XOR switches it each time.",
+            "AND B00000010 keeps only bit 1 in ACC. A result of 00000010 means the desk light is on; 00000000 means it is off. Try both starting states. This task only checks the light. There is no STO, so neither light changes.",
+            "Each row is a new task. Read the starting byte with LDD 900, apply the operation, then write it back with STO 900. Bit 0 stays 1: the bedside light stays on. For XOR, a new task starting with 00000001 gives 00000011.",
+            "Choose the starting state and one action. Watch ACC first, then the real lights. Only a write changes the lights."
           ],
           "materials": [
             {
               "type": "lab",
-              "title": "Test the ready bit before enabling the motor",
+              "title": "Turn on the desk light; keep the bedside light on",
               "lab": "deviceControl",
               "config": {
-                "ready": "yes"
+                "control": "on",
+                "desk": "off"
               }
             },
             {
               "type": "text",
-              "title": "Trace the instruction that writes back"
+              "title": "Read, change, write: three small steps"
+            },
+            {
+              "type": "lab",
+              "title": "Toggle the desk light twice with XOR",
+              "lab": "deviceControl",
+              "config": {
+                "control": "toggle",
+                "desk": "off",
+                "repeats": 2
+              }
+            },
+            {
+              "type": "lab",
+              "title": "A separate task: is the desk light on?",
+              "lab": "deviceControl",
+              "config": {
+                "control": "check",
+                "desk": "on"
+              }
+            },
+            {
+              "type": "table",
+              "title": "Try one action at a time",
+              "companion": {
+                "type": "lab",
+                "title": "Choose an action and watch the two lights",
+                "lab": "deviceControl",
+                "config": {
+                  "control": "off",
+                  "desk": "on"
+                }
+              }
             }
           ]
         }
@@ -21571,26 +21632,26 @@
         },
         {
           "id": "S4-L07-Q3",
-          "commandWord": "Explain",
+          "commandWord": "Give",
+          "marks": 4,
+          "objectiveIds": [
+            "S4.15.A02",
+            "S4.15.A05",
+            "S4.15.A06",
+            "S4.15.A07"
+          ]
+        },
+        {
+          "id": "S4-L07-Q6",
+          "commandWord": "Use",
           "marks": 5,
           "objectiveIds": [
             "S4.15.A02",
             "S4.15.A05",
             "S4.15.A06",
             "S4.15.A07",
+            "S4.15.A09",
             "S4.15.A11"
-          ]
-        },
-        {
-          "id": "S4-L07-Q6",
-          "commandWord": "Write",
-          "marks": 5,
-          "objectiveIds": [
-            "S4.15.A02",
-            "S4.15.A05",
-            "S4.15.A06",
-            "S4.15.A15",
-            "S4.15.A16"
           ]
         }
       ],

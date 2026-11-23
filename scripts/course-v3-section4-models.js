@@ -17,7 +17,7 @@ const section4Models = (() => {
   const pairs = [[18, 24], [7, 9], [8, 8], [18, 7]];
   const kinds = ['memory', 'cpu', 'fetch', 'interrupt', 'assembler', 'addressing', 'trace', 'bits', 'performance', 'ports', 'registerFlow', 'busCycle', 'application', 'assemblyStages', 'deviceControl'];
   const defaults = {
-    registerFlow: {}, busCycle: { access: 'read' }, application: { event: 'keyboard' }, assemblyStages: {}, deviceControl: { ready: 'yes' },
+    registerFlow: {}, busCycle: { access: 'read' }, application: { event: 'keyboard' }, assemblyStages: {}, deviceControl: { control: 'on', desk: 'off', repeats: 1 },
     memory: { address: 4, access: 'read', showInstructions: true }, cpu: { pair: 0, showRegisters: true }, fetch: { pair: 0, operation: 'ADD' },
     interrupt: { event: 'keyboard', arrival: 'manual' }, assembler: { origin: 0, pair: 0 }, addressing: { mode: 'direct', variant: 0 },
     trace: { program: 'sum', count: 2, input: 'A' }, bits: { family: 'all', value: 150, operation: 'LSR', amount: 1, mask: 15 },
@@ -164,22 +164,36 @@ const section4Models = (() => {
     ].map(([title, message, signal], stage) => ({ labels, title, message, signal, stage }));
   }
   function deviceControlFrames(config) {
-    const original = config.ready === 'yes' ? 17 : 1;
-    let acc = original, device = original;
+    const original = config.desk === 'on' ? 3 : 1;
+    const repeats = config.control === 'check' ? 1 : config.repeats;
+    let acc = null, device = original, round = 0;
     const frames = [];
-    function record(title, message, instruction, mask = null, written = false) {
-      frames.push({ title, message, instruction, original, device, acc, mask, written });
+    function record(phase, title, message, instruction, mask = null, written = false) {
+      frames.push({ title, message, instruction, original, device, acc, mask, written, phase, round, repeats, control: config.control, deskOn: Boolean(device & 2), bedsideOn: Boolean(device & 1) });
     }
-    record('Read the interface byte', 'Bit 4 reports readiness; bit 2 enables the motor. Bit 0 already holds other information.', 'LDD 900');
-    acc &= 16;
-    record('Test the ready bit', 'AND isolates bit 4 in ACC. The physical interface has not been written.', 'AND B00010000', 16);
-    record('Compare and branch', acc ? 'The result is 16, so the comparison with zero is false. Continue to the update.' : 'The result is zero. Jump to DONE and leave the device untouched.', 'CMP #0 · JPE DONE');
-    if (acc) {
-      acc = device; record('Read the full byte again', 'Reload the interface to recover unrelated bits before modifying the control bit.', 'LDD 900');
-      acc |= 4; record('Set the motor bit', 'OR sets bit 2; every other original bit is preserved.', 'OR B00000100', 4);
-      device = acc; record('Write back', 'STO copies the updated byte to the device register. Bit 0 remains set.', 'STO 900', null, true);
+    const titleFor = title => repeats === 1 ? title : `${round === 1 ? 'First' : 'Second'} ${config.control === 'toggle' ? 'toggle' : 'action'}: ${title.toLowerCase()}`;
+    record('start', repeats === 2 ? (config.control === 'toggle' ? 'Toggle the desk light twice' : 'Use the same action twice') : 'Two lights, two bits', 'Bit 1 controls the desk light. Bit 0 controls the bedside light. 1 means on; 0 means off.', '—');
+    for (let action = 1; action <= repeats; action += 1) {
+      round = action;
+      acc = device;
+      record('read', titleFor('Read a copy'), round === 2 ? 'LDD 900 reads the settings saved by the first action. The lights do not change.' : 'LDD 900 copies the light settings into ACC. Both lights stay as they are.', 'LDD 900');
+      if (config.control === 'check') {
+        acc &= 2;
+        record('check', 'Check the desk light', `AND keeps only bit 1 in ACC. The result is ${binary(acc)}: the desk light is ${acc ? 'on' : 'off'}. The lights do not change.`, 'AND B00000010', 2);
+      } else {
+        const operations = {
+          on: { mask: 2, instruction: 'OR B00000010', title: 'Set the desk bit to 1', message: 'OR sets bit 1 to 1 in ACC. Bit 0 stays 1. The lights have not changed yet.', result: acc | 2 },
+          off: { mask: 253, instruction: 'AND B11111101', title: 'Set the desk bit to 0', message: 'AND clears bit 1 in ACC. Bit 0 stays 1. The lights have not changed yet.', result: acc & 253 },
+          toggle: { mask: 2, instruction: 'XOR B00000010', title: 'Flip the desk bit', message: 'XOR flips bit 1 in ACC: 0 becomes 1, or 1 becomes 0. The lights have not changed yet.', result: acc ^ 2 },
+        };
+        const operation = operations[config.control];
+        acc = operation.result;
+        record('change', titleFor(operation.title), operation.message, operation.instruction, operation.mask);
+        device = acc;
+        record('write', titleFor(repeats === 2 ? 'Write back' : 'Send the new settings to the lights'), `STO 900 writes ACC back. The desk light is now ${device & 2 ? 'on' : 'off'}. The bedside light stays on.`, 'STO 900', null, true);
+      }
     }
-    record('Return control', config.ready === 'yes' ? 'The motor has been enabled. Other bits retain their original values.' : 'The not-ready path executed no store.', 'END');
+    record('end', repeats === 2 && config.control === 'toggle' ? 'Two toggles restore the starting state' : 'Finished', config.control === 'check' ? 'We checked a copy in ACC. No settings were written back; both lights are unchanged.' : `The desk light is ${device & 2 ? 'on' : 'off'}. The bedside light is still on.`, 'END');
     return frames;
   }
   function memoryFrames(config) {
@@ -396,7 +410,7 @@ const section4Models = (() => {
     else if (action === 'back') next.step = Math.max(0, next.step - 1);
     else if (action === 'request') { if (next.type === 'interrupt' && next.step < 4 && !next.requested) { next.requested = true; next.requestAt = next.step; } }
     else if (Object.hasOwn(next.config, action)) {
-      const options = { arrival: ['manual', 'during'], access: ['read', 'write'], family: Object.keys(bitFamilies), operation: next.type === 'bits' ? bitFamilies[next.config.family] : ['ADD', 'SUB'], event: next.type === 'application' ? Object.keys(applications) : ['keyboard', 'timer'], ready: ['yes', 'no'], mode: ['immediate', 'direct', 'indirect', 'indexed', 'relative'], program: ['sum', 'loop', 'character', 'branch'], input: ['A', 'B'], task: Object.keys(portTasks), choice: ['USB', 'HDMI', 'VGA'] };
+      const options = { arrival: ['manual', 'during'], access: ['read', 'write'], family: Object.keys(bitFamilies), operation: next.type === 'bits' ? bitFamilies[next.config.family] : ['ADD', 'SUB'], event: next.type === 'application' ? Object.keys(applications) : ['keyboard', 'timer'], control: ['check', 'on', 'off', 'toggle'], desk: ['on', 'off'], mode: ['immediate', 'direct', 'indirect', 'indexed', 'relative'], program: ['sum', 'loop', 'character', 'branch'], input: ['A', 'B'], task: Object.keys(portTasks), choice: ['USB', 'HDMI', 'VGA'] };
       if (action === 'family') {
         next.config.family = choose(value, Object.keys(bitFamilies));
         if (!bitFamilies[value].includes(next.config.operation)) next.config.operation = bitFamilies[value][0];
@@ -409,7 +423,7 @@ const section4Models = (() => {
       else if (action === 'cache') next.config[action] = choose(Number(value), [0, 50, 100]);
       else if (action === 'parallel') next.config[action] = choose(Number(value), [0, 50, 75, 100]);
       else {
-        const ranges = { pair: [0, 3], address: [0, 6], variant: [0, 2], count: [1, 4], value: [0, 255], mask: [0, 255], amount: [0, 8], cores: [1, 4], clock: [1, 2] };
+        const ranges = { pair: [0, 3], address: [0, 6], variant: [0, 2], count: [1, 4], repeats: [1, 2], value: [0, 255], mask: [0, 255], amount: [0, 8], cores: [1, 4], clock: [1, 2] };
         if (!ranges[action]) throw new Error('Unknown setting.');
         next.config[action] = integer(value, ...ranges[action]);
       }

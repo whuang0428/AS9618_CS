@@ -225,9 +225,10 @@ body:has(.s4-classroom) .site-header .brand strong{font-size:1rem}
 .s4-zoom .s4-photo{width:100%}
 .s4-classroom:not(.s4-enhanced) .s4-lab-controls{display:none}
 @media(min-width:681px){
-  :is([data-s4-lab="fetch"],[data-s4-lab="registerFlow"],[data-s4-lab="busCycle"]) .s4-lab-visual svg{max-height:min(66vh,660px)}
+  :is([data-s4-lab="fetch"],[data-s4-lab="registerFlow"],[data-s4-lab="busCycle"],[data-s4-lab="deviceControl"]) .s4-lab-visual svg{max-height:min(66vh,660px)}
 }
 @media(max-width:680px){
+  [data-s4-lab="deviceControl"] .s4-lab-visual svg{min-width:740px;max-height:none}
   .s4-zoom .s4-photo{min-width:760px}
   .s4-zoom .s4-illustration>svg,.s4-zoom .s4-lab-visual svg{min-width:900px}
 }

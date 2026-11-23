@@ -117,16 +117,39 @@
   }
 
   function deviceVisual(v) {
-    const bitRow = (name, value, y) => text(14, y + 33, name, 17, 'start') + [...M.binary(value)].map((bit, i) => {
-      const x = 174 + i * 82, focus = (i === 3 && v.mask === 16) || (i === 5 && (v.mask === 4 || v.written));
-      return `<rect x="${x}" y="${y}" width="68" height="48" rx="6" fill="${focus ? '#cce9df' : '#f1f5f5'}" stroke="${focus ? '#17634d' : '#909fa2'}"/>${text(x + 34, y + 33, bit, 24)}`;
+    const deskOn = Boolean(v.device & 2), bedsideOn = Boolean(v.device & 1);
+    const lamp = (x, name, bit, on) => {
+      const cx = x + 62, colour = on ? '#9b670b' : '#62767d';
+      let drawing = `<rect x="${x}" y="38" width="390" height="134" rx="12" fill="${on ? '#fff7dd' : '#f3f6f7'}" stroke="${colour}" stroke-width="2"/>`;
+      if (on) drawing += `<path d="M${cx} 56 V48 M${cx - 31} 66 l-6 -6 M${cx + 31} 66 l6 -6 M${cx - 39} 88 h-8 M${cx + 39} 88 h8" stroke="${colour}" stroke-width="3"/>`;
+      drawing += `<circle cx="${cx}" cy="88" r="25" fill="${on ? '#ffd65c' : '#e0e7e9'}" stroke="${colour}" stroke-width="3"/><path d="M${cx - 11} 111 v12 h22 v-12 M${cx} 123 v15 M${cx - 20} 138 h40" fill="none" stroke="${colour}" stroke-width="4" stroke-linejoin="round"/>`;
+      return drawing + text(x + 124, 83, name, 25, 'start') + text(x + 124, 122, `${on ? 'ON' : 'OFF'} · bit ${bit} = ${Number(on)}`, 24, 'start');
+    };
+    const bitRow = (name, detail, value, y) => text(20, y + 22, name, 19, 'start') + text(20, y + 44, detail, 16, 'start') + [...(value === null ? '────────' : M.binary(value))].map((bit, i) => {
+      const x = 218 + i * 74, desk = i === 6, bedside = i === 7;
+      const fill = desk ? '#d7efeb' : bedside ? '#fff1bd' : '#f3f6f7';
+      const stroke = desk ? '#116d61' : bedside ? '#9b670b' : '#a8b7bc';
+      return `<rect x="${x}" y="${y}" width="60" height="49" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${desk || bedside ? 2 : 1}"/>${text(x + 30, y + 34, bit, 25)}`;
     }).join('');
-    let d = text(420, 34, v.instruction, 25);
-    for (let i = 0; i < 8; i++) d += text(208 + i * 82, 68, 7 - i, 16);
-    d += bitRow('Device register', v.device, 82) + bitRow('ACC', v.acc, 145);
-    if (v.mask !== null) d += bitRow('Mask', v.mask, 208);
-    d += text(420, 300, `Bit 4: ready ${(v.device >> 4) & 1}     Bit 2: motor ${(v.device >> 2) & 1}     Bit 0: other ${v.device & 1}`, 19);
-    return svg(`Device control registers after ${v.instruction}. ACC ${M.binary(v.acc)}, device ${M.binary(v.device)}.`, d, 318);
+    let d = text(20, 25, 'THE LIGHTS · 1 = ON, 0 = OFF', 19, 'start') + lamp(20, 'Desk light', 1, deskOn) + lamp(430, 'Bedside light', 0, bedsideOn);
+    if (v.repeats === 2) {
+      const action = v.control === 'toggle' ? 'Toggle' : 'Action';
+      const progress = v.phase === 'start' ? `${action} twice` : v.phase === 'end' ? 'Both actions finished' : `${action} ${v.round} of 2`;
+      d += text(820, 25, progress, 19, 'end');
+    }
+    d += text(20, 214, 'Instruction', 19, 'start') + `<rect x="218" y="186" width="578" height="45" rx="8" fill="#f3f6f7"/>` + text(507, 216, v.instruction === '—' ? 'Ready to read the light settings' : v.instruction, 22);
+    d += text(433, 264, 'Unused in this example', 17) + text(692, 264, 'Desk', 18) + text(766, 264, 'Bedside', 18);
+    for (let i = 0; i < 8; i++) d += text(248 + i * 74, 289, 7 - i, 17);
+    d += bitRow('Light settings', 'address 900', v.device, 304) + bitRow('CPU copy', v.acc === null ? 'ACC · not read yet' : 'ACC', v.acc, 370);
+    if (v.mask !== null) d += bitRow('Mask', 'line up the bits', v.mask, 436);
+    let status = 'The bedside light stays ON. Only the desk light is selected.';
+    if (v.phase === 'read') status = 'LDD copies the settings. The lights have not changed.';
+    if (v.phase === 'change') status = 'Only ACC has changed. The lights have not changed yet.';
+    if (v.phase === 'write' || (v.phase === 'end' && v.control !== 'check')) status = 'STO saved the settings. The bedside light is still ON.';
+    if (v.phase === 'check' || (v.phase === 'end' && v.control === 'check')) status = `Check result: desk light is ${v.acc ? 'ON' : 'OFF'}. No settings are saved.`;
+    if (v.phase === 'end' && v.control === 'toggle' && v.repeats === 2) status = 'Two toggles: the desk light is back to its starting state.';
+    d += text(420, 521, status, 20);
+    return svg(`Desk light ${deskOn ? 'on' : 'off'}; bedside light ${bedsideOn ? 'on' : 'off'}. Light settings ${M.binary(v.device)}. CPU copy ${v.acc === null ? 'not read yet' : M.binary(v.acc)}. ${status}`, d, 544);
   }
   function cpuRolesVisual(v) {
     const active = name => v.active.includes(name);
@@ -261,7 +284,7 @@
     let result = '';
     if (['cpu', 'fetch', 'assembler'].includes(type)) result += field('pair', 'Starting data', pairOptions, c.pair);
     if (type === 'busCycle') result += field('access', 'Bus transaction', [['read', 'Read an operand and add'], ['write', 'Write the result back']], c.access);
-    if (type === 'deviceControl') result += field('ready', 'Device readiness', [['yes', 'Ready · original byte 00010001'], ['no', 'Busy · original byte 00000001']], c.ready);
+    if (type === 'deviceControl') result += field('control', 'Try an action', [['on', 'Turn the desk light on'], ['check', 'Check the desk light'], ['off', 'Turn the desk light off'], ['toggle', 'Switch the desk light (XOR)']], c.control) + field('desk', 'Desk light at start', [['off', 'OFF'], ['on', 'ON']], c.desk);
     if (type === 'application') result += field('event', 'Interrupt application', [['keyboard', 'USB connection'], ['timer', 'Time-sliced multitasking'], ['io', 'Storage transfer complete']], c.event);
     if (type === 'memory') result += field('access', 'Transaction', [['read', 'Read a selected location'], ['write', 'Store 42 at address 6']], c.access) + (c.access === 'read' ? field('address', 'Read address', c.showInstructions ? [0, 1, 2, 3, 4, 5, 6] : [4, 5, 6], c.address) : '');
     if (type === 'fetch') result += field('operation', 'Calculation', [['ADD', 'Add the second value'], ['SUB', 'Subtract the second value']], c.operation);
@@ -307,7 +330,7 @@
     busCycle: 'The data bus reverses direction between read and write. The address bus carries a location number. READ and WRITE are command signals on the control bus.',
     application: 'Hardware reports the event. The handler and operating system complete the appropriate service and choose which task runs next.',
     assemblyStages: 'The binary opcode and field lengths belong to this illustrative processor. The 9618 instruction table specifies mnemonic meanings and operand forms.',
-    deviceControl: 'Eight bits are numbered 7 to 0 from left to right. The model assumes one readable, writable device register at address 900.',
+    deviceControl: 'Bit 1 controls the desk light. Bit 0 controls the bedside light, which stays on. The other six bits are unused here. Address 900 holds the light settings; ACC holds a CPU copy. Only STO changes the saved settings.',
     memory: 'Model: one shared memory contains instructions and data. Instructions are shown as readable mnemonics, standing for encoded machine words. The write experiment changes data location 6 only. Green marks the selected memory location.',
     cpu: 'This is a simplified Von Neumann teaching model. The IAS is main memory outside the CPU. Registers are inside it. These stages explain roles; they are not measured timings or a complete circuit design.',
     fetch: 'Each instruction occupies one location. Addresses and register values are denary. Readable instructions stand for machine words. The model shows one valid order for fetch transfers and updates the zero flag after arithmetic. In memory, a green fill marks the selected address. An amber outline marks the address of the current instruction.',

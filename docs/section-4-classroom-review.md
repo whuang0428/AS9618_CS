@@ -16,6 +16,7 @@
 
 ## 教学口径
 
+- 4.3.4 用书桌灯（bit 1）和床头灯（bit 0）讲设备监测与控制。先演示 `LDD → OR → STO`，把 `00000001` 改为 `00000011`；真实灯只在写回时改变。随后独立演示两次 `LDD → XOR → STO`，书桌灯连续“灭 → 亮 → 灭”；第二次读取第一次写回后的字节，可切换初始状态观察“亮 → 灭 → 亮”。AND 检查、AND 关灯另作独立任务，检查不写回，床头灯保持亮。课堂配套练习使用同一情境；Assessment Bank 中的条件设备控制题保留作综合应用。
 - 4.1.2 用一个主存框、一列连续地址展示指令和数据。CPU 从地址 1 取出指令 `ADD 5`，再从同一主存的地址 5 读出数据 24。替换地址 1 的指令后，可用原来的数据运行减法。[Cambridge 9618/11，2022 年 10/11 月 Q5(a) 评分方案，第 6 页](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w22_ms_11.pdf#page=6)
 - 4.1 依考纲架构清单把 ACC 列入专用寄存器。4.2 指令表按题设将 ACC 作为汇编机可用的通用工作寄存器。示例二进制操作码及其宽度属于课程采用的机器模型。[Cambridge 2027–2029 考纲，第 19–22 页](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=19)
 - 4.1.14 的取指顺序来自 9618/13 May/June 2025 Q2(a)(ii) 评分方案第 5 页。MAR ← [PC]，PC ← [PC] + 1，MDR ← [[MAR]]，CIR ← [MDR]。状态图将译码及各指令的执行步骤分开展示。

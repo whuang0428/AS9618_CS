@@ -257,7 +257,17 @@ test('assembly modes, official instruction groups and bit manipulation have work
     ['Clear bit 2', 'AND B11111011'], ['Toggle bit 2', 'XOR B00000100'],
   ]);
   assert.equal(materialOfType('4.3.4', 'lab')[0].lab, 'deviceControl');
-  assert.equal(materialOfType('4.3.4', 'text')[0].code, 'LDD 900\nAND B00010000\nCMP #0\nJPE DONE\nLDD 900\nOR B00000100\nSTO 900\nDONE: END');
+  assert.deepEqual(materialOfType('4.3.4', 'lab').map(m => m.config), [
+    { control: 'on', desk: 'off' }, { control: 'toggle', desk: 'off', repeats: 2 }, { control: 'check', desk: 'on' },
+  ]);
+  assert.equal(materialOfType('4.3.4', 'text')[0].code, 'LDD 900\nOR B00000010\nSTO 900\nEND');
+  const lightActions = materialOfType('4.3.4', 'table')[0];
+  for (const [, start, instruction, result] of lightActions.rows) {
+    const [operation, operand] = instruction.split(' '), value = parseInt(start, 2), mask = parseInt(operand.slice(1), 2);
+    const actual = operation === 'AND' ? value & mask : operation === 'OR' ? value | mask : value ^ mask;
+    assert.equal(parseInt(result, 2), actual);
+    assert.equal(actual & 1, 1, 'The bedside light must stay on.');
+  }
 });
 
 const site = join(root, 'web', 'course-v3');
