@@ -11,14 +11,14 @@ const examples = [
   {
     id: 'compiler',
     title: 'Compiler · translate the whole program, then run its executable',
-    introduction: 'Compile the whole high-level program for the teaching CPU, then run its executable file. The steps show how this example is translated; the program runs only after compilation finishes. After the first run, change the amount to 4 and run the old build. Predict what will change when you compile again.',
-    reading: 'The compiler produces a test instruction that branches out of the loop, the body instructions and a jump back to the test. It records the exit address when it reaches ENDWHILE and finishes the executable with OUT and HALT. Running the executable adds 2 three times and outputs 6. Editing the source to add 4 still leaves the old executable available. A successful rebuild makes the next run output 12. A missing operand prevents the new build from completing.',
+    introduction: 'Compile the whole high-level program, then run its executable for the teaching CPU. Select Two syntax errors to see which lines the compiler reports together. With Add to Total, change the amount to 4 after a successful build and compare the saved executable with a rebuilt one.',
+    reading: 'The compiler checks all seven source lines before producing machine code. With Two syntax errors, it reports missing operands on lines 4 and 5 together. The build produces no new executable and runs none of the source. With valid source, the compiler produces a loop test, body instructions, a jump back to the test, OUT and HALT. Running that executable adds 2 three times and outputs 6. Editing the source to add 4 leaves the old executable available. A successful rebuild makes the next run output 12.',
   },
   {
     id: 'interpreter',
     title: 'Interpreter · follow one source statement at a time',
-    introduction: 'Use the same loop as the compiler. Follow each statement and watch the values before moving on. Try a loop limit of 0, then select Divide by zero and compare limits 0 and 3.',
-    reading: 'With a limit of 3, the path starts at lines 1, 2, 3, 4, 5, 6 and returns to line 3. Count takes the values 0, 1, 2 and 3 at the four tests. The body executes three times and OUTPUT displays 6. A limit of 0 takes the path 1, 2, 3, 7 and outputs 0. A division by zero on line 4 stops execution only when control reaches that line. This interpreter translates and executes one statement at a time and does not produce a separate executable file.',
+    introduction: 'Interpret one statement to see its machine-code bytes and their effect on the program state. This teaching model translates and executes each statement as it is reached and creates no separate executable. Select Two syntax errors with a loop limit of 3 and compare the first error with the compiler report.',
+    reading: 'Line 1 (Count ← 0) translates to SET Count, 0, encoded as 10 00 00 00 in hex on this model CPU. Executing it sets Count to 0. The interpreter then translates and executes line 2. With valid source and a loop limit of 3, it revisits lines 3–6 and OUTPUT displays 6. A limit of 0 skips the loop body and outputs 0. With Two syntax errors and a limit of 3, the interpreter executes lines 1–3, reports the syntax error at line 4 and stops before reaching line 5 or OUTPUT. A division by zero also stops execution if the faulty instruction runs.',
   },
 ];
 

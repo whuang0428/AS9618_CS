@@ -22,6 +22,9 @@
 .s5-material-dialog > form button { pointer-events: auto; }
 .s5-material-dialog > :not(form) { font-size: clamp(1.15rem, 1.6vw, 1.65rem); }
 .s5-material-dialog .official-page-scroll img { width: max(100%, 800px); max-width: none; }
+:is(.os-purpose-picture, .s5-illustration-scroll) img { display: block; width: 100%; height: auto; }
+.s5-material-dialog :is(.os-purpose-picture, .s5-illustration-scroll) { overflow-x: auto; overscroll-behavior-x: contain; }
+.s5-material-dialog :is(.os-purpose-picture, .s5-illustration-scroll) img { width: max(100%, clamp(800px, 110vw, 1672px)); max-width: none; }
 .s5-index > header { padding-bottom: 1rem; }
 .s5-index > nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 72px); }
 .s5-outline { border-top: 3px solid var(--s5-accent); padding-top: .8rem; }
@@ -88,7 +91,7 @@
   font-size: .95em;
   line-height: 1.5;
 }
-.s5-os-figure .os-label, .s5-os-figure .os-question { margin-bottom: .9rem; font-weight: 700; }
+.s5-os-figure .os-label { margin-bottom: .9rem; font-weight: 700; }
 .os-pair, .os-lanes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--os-gap); }
 .os-panel, .os-lanes > div { min-width: 0; background: #fff; border: 1px solid var(--os-line); border-radius: .45rem; padding: var(--os-gap); }
 .os-panel > :last-child { margin-bottom: 0; }
@@ -230,6 +233,7 @@
   border-radius: 8px;
   background: #fff;
 }
+.s5-debug-reference { margin: 0; }
 .s5-dev-figure figcaption {
   margin: 0;
   padding: .8rem 1.25rem;
@@ -489,6 +493,8 @@
 }
 .s5-translator .s5t-number { font: 500 .8rem/1.5 ui-monospace, monospace; color: #50656e; text-align: right; }
 .s5-translator .s5t-active { background: #dfefe7; border-left-color: var(--s5t-teal) !important; }
+.s5-translator .s5t-invalid { background: #fff0e6; border-left-color: #af501f !important; }
+.s5-translator .s5t-diagnostics { margin: 0; padding-left: 1.25rem; }
 .s5-translator .s5t-hint { margin: .4rem 0 .12rem; font-size: .9rem; line-height: 1.4; color: #415e64; }
 .s5-translator .s5t-values { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; }
 .s5-translator .s5t-values > div { padding: .32rem .65rem; background: #f0f5f2; }

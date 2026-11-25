@@ -1,10 +1,14 @@
-// Each IDE picture uses the same order: three items at 4 each, plus a delivery fee of 2.
+import translatorModels from './course-v3-section5-translator-models.js';
+
 const figure = (label, body, caption) => `<figure class="s5-visual s5-dev-figure" aria-label="${label}">${body}<figcaption>${caption}</figcaption></figure>`;
 const code = text => `<pre tabindex="0"><code>${text}</code></pre>`;
 const choice = (prompt, answer) => `<details class="s5-choice s5-dev-choice"><summary>${prompt}</summary><p>${answer}</p></details>`;
+const errorExample = translatorModels.program({ ...translatorModels.create('compiler').config, fault: 'syntax' });
+const errorLines = errorExample.flatMap((line, index) => line.kind === 'invalid' ? [`<code>${index + 1} ${line.text.trim()}</code>`] : []);
 const comparison = [
-  ['Translation', 'Translate the whole high-level source program into machine code before execution.', 'Translate and execute one statement at a time as control reaches it. A loop can revisit a statement.'],
-  ['Error feedback', 'The compiler reports detected errors after checking the whole source program. Correct them and recompile to produce an executable file.', 'Stops at the first error reached in this model. Earlier statements may already have produced output.'],
+  ['Translation', 'Translate the whole high-level source program into machine code before execution. A successful build produces an executable file.', 'In this model, translate one high-level statement at a time into machine instructions and execute them immediately as each statement is reached. There is no separate executable file.'],
+  ['Error feedback', 'Check the whole source before execution and report the translation errors detected in that build together. Runtime errors can still occur when the executable runs.', 'Stop at the first error reached, before any later statement can run. Earlier statements may already have executed and produced output.'],
+  [`Two syntax errors<br>${errorLines.join('<br>')}`, '<strong>Checks lines 1–7</strong><br>Reports the missing operand on lines 4 and 5 together. This source produces no executable and does not run.', '<strong>Runs lines 1–3, then reaches line 4</strong><br>Reports the missing operand on line 4 and stops. Line 5 and OUTPUT are never reached.'],
   ['After an edit', 'Rebuild to include the change. An old executable still runs the old version.', 'Run the edited source immediately to try a correction.'],
   ['Execution speed', 'Repeated runs use the existing machine code, avoiding repeated translation.', 'Translation during execution adds overhead. Actual speed depends on the implementation and the program.'],
   ['Distribution', 'Supply a build for the target platform and its required libraries. The user needs neither source nor compiler.', 'Supply the source and a compatible interpreter. The same source can run on several supported platforms.'],
@@ -36,12 +40,15 @@ export const javaMaterials = [{
 
 const editor = (label, body) => `<section class="s5-editor"><h4 class="s5-editor-tab">${label}</h4>${body}</section>`;
 const grid = (...panels) => `<div class="s5-dev-grid">${panels.join('')}</div>`;
+// Each IDE picture uses three items at 4 each, plus a delivery fee of 2.
 const inputs = 'Quantity ← 3\nUnitPrice ← 4\nDelivery ← 2';
 const cost = 'Cost ← Quantity * UnitPrice';
 const watchRows = [
   ['Quantity', '3', '3'], ['UnitPrice', '4', '4'], ['Delivery', '2', '2'], ['Cost', 'Unset', '<strong>6</strong>'],
   ['Quantity * UnitPrice', '12', '12'],
 ];
+const ideDebugAsset = '/assets/course-v3/section-5/intellij-debug-controls.png';
+const ideDebugAlt = 'Simplified IntelliJ IDEA layout. The breakpoint is a red dot in the editor gutter beside line 5, which is about to calculate cost. Step Over (F8) is in the Debug toolbar below the editor. The Variables panel shows quantity = 3 and unitPrice = 4.';
 export const ideMaterials = [
   {id: 'coding-prompts', title: 'Coding · context-sensitive prompts', html: figure('Completing an expression in the price program',
     `<div class="s5-code-completion">${editor('Price calculation', code(inputs + '\nCost ← Quantity * <span class="s5-caret" aria-label="cursor"></span>'))}
@@ -57,8 +64,13 @@ export const ideMaterials = [
       editor('Prettyprinted and expanded', code('▾ IF Quantity > 0 THEN\n    Cost ← Quantity * UnitPrice\n  ELSE\n    Cost ← 0\n  ENDIF\n  OUTPUT Cost')),
       editor('Collapsed', code('▸ IF Quantity > 0 THEN …\n  OUTPUT Cost') + '<p class="s5-fold-note">Expand ▸ to see the block again.</p>')),
     'Prettyprint makes the two branches easier to read. Expanding or collapsing a code block changes the editor view only. With Quantity = 3 and UnitPrice = 4, all three views execute the same code and output 12.')},
-  {id: 'debugging-price', title: 'Debugging · breakpoints, single stepping and report window', html: figure('A debugger paused at a faulty multiplication, with variables, an expression watch and a report window',
-    `<div class="s5-debug-workbench">
+  {id: 'debugging-price', title: 'Debugging · breakpoints, single stepping and report window', asset: ideDebugAsset, alt: ideDebugAlt,
+    html: figure('IntelliJ IDEA debugger controls and a worked example of a logic error',
+    `<figure class="s5-debug-reference">
+      <div class="s5-illustration-scroll" role="region" aria-label="IntelliJ IDEA debugger illustration" tabindex="0"><img src="../..${ideDebugAsset}" width="1672" alt="${ideDebugAlt}"></div>
+      <figcaption>In the IntelliJ IDEA example, the red dot marks the breakpoint. Selecting <strong>Step Over</strong> runs line 5, sets <code>cost</code> to 12 and pauses at line 6. The pseudocode below applies the same debugging steps to a faulty calculation.</figcaption>
+    </figure>
+    <div class="s5-debug-workbench">
       ${editor('Source · paused before line 4', code('1  Quantity ← 3\n2  UnitPrice ← 4\n3  Delivery ← 2\n<span class="s5-break-line"><span aria-hidden="true">●</span>4  Cost ← Quantity * Delivery</span>\n5  OUTPUT Cost'))}
       <section class="s5-debug-watch"><h4>Variables and expression watch</h4><table><thead><tr><th scope="col">Inspect</th><th scope="col">At break</th><th scope="col">After step</th></tr></thead>
       <tbody>${watchRows.map(([item, before, after]) => `<tr><th scope="row">${item === 'Quantity * UnitPrice' ? '<small>Watched expression</small>' : ''}<code>${item}</code></th><td>${before}</td><td>${after}</td></tr>`).join('')}</tbody></table></section>

@@ -27,7 +27,7 @@
   font-size: .95em;
   line-height: 1.5;
 }
-.s5-os-figure .os-label, .s5-os-figure .os-question { margin-bottom: .9rem; font-weight: 700; }
+.s5-os-figure .os-label { margin-bottom: .9rem; font-weight: 700; }
 .os-pair, .os-lanes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--os-gap); }
 .os-panel, .os-lanes > div { min-width: 0; background: #fff; border: 1px solid var(--os-line); border-radius: .45rem; padding: var(--os-gap); }
 .os-panel > :last-child { margin-bottom: 0; }

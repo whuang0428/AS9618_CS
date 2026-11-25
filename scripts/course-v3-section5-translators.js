@@ -15,9 +15,12 @@
   const escape = text => String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const section = (title, content) => '<div class="s5t-pane"><h4>' + escape(title) + '</h4>' + content + '</div>';
   const hint = text => '<p class="s5t-hint">' + escape(text) + '</p>';
-  const row = (number, text, active) => '<li' + (active ? ' class="s5t-active" aria-current="step"' : '') + '><span class="s5t-number">' + escape(number) + '</span><code>' + escape(text) + '</code></li>';
-  function listing(rows, active, offset = 1) {
-    return '<ol class="s5t-lines">' + rows.map((text, index) => row(index + offset, text, index === active)).join('') + '</ol>';
+  function listing(rows, active, offset = 1, errors = []) {
+    return '<ol class="s5t-lines">' + rows.map((text, index) => {
+      const number = index + offset;
+      const classes = [index === active && 's5t-active', errors.includes(number) && 's5t-invalid'].filter(Boolean).join(' ');
+      return '<li class="' + classes + '"' + (index === active ? ' aria-current="step"' : '') + '><span class="s5t-number">' + number + '</span><code>' + escape(text) + '</code></li>';
+    }).join('') + '</ol>';
   }
   function measurements(values) {
     return '<dl class="s5t-values">' + values.map(([name, value]) => '<div><dt>' + escape(name) + '</dt><dd>' + escape(value) + '</dd></div>').join('') + '</dl>';
@@ -38,27 +41,38 @@
         : hint('Pass 2 produces machine code using the symbol table. This teaching model stores one instruction or data value per 16-bit location. Each instruction has an 8-bit opcode and an 8-bit operand.'));
       return '<div class="s5t-grid"><div>' + sourcePanel + section('Symbol table', table) + '</div>' + wordPanel + '</div>';
     }
-    const source = M.program(state.config).map(line => line.text);
+    const source = M.program(state.config);
     const interpreting = state.kind === 'interpreter';
-    const current = interpreting ? state.machine.last : state.activity === 'execute' ? -1 : state.build.last;
-    const sourcePanel = section('High-level source', listing(source, current)
-      + hint('Count and Total are integers. The coloured row is the last source statement processed.'));
-    if (interpreting) {
-      const m = state.machine;
-      const position = m.error ? 'Stopped at line ' + (m.last + 1) + ' · ' + m.error : m.stopped ? 'Finished after OUTPUT.' : 'Next statement: line ' + (m.pc + 1) + '.';
-      const path = m.path.length ? '<div class="s5t-path" aria-label="Visited source lines">' + m.path.map(line => '<span>' + line + '</span>').join('<b aria-hidden="true"> → </b>') + '</div>' : hint('Line numbers appear here in execution order.');
-      return '<div class="s5t-grid">' + sourcePanel + '<div>' + section('Program state', memoryValues(m) + hint(position))
-        + section('Execution path', path) + '</div></div>';
-    }
+    const m = state.machine;
     const b = state.build;
-    const showDraft = state.activity === 'build' && !b.complete;
+    const current = interpreting ? m.last : state.activity === 'execute' ? -1 : b.last;
+    const errors = interpreting ? (m.error ? [current + 1] : []) : b.errors.map(error => error.line);
+    const sourcePanel = section('High-level source', listing(source.map(line => line.text), current, 1, errors)
+      + hint('Count and Total are integers.'));
+    if (interpreting) {
+      const position = m.error ? 'Stopped at line ' + (m.last + 1) + ' · ' + m.error : m.stopped ? 'Finished after OUTPUT.' : 'Next statement: line ' + (m.pc + 1) + '.';
+      const path = m.path.length ? '<div class="s5t-path">' + m.path.map(line => '<span>' + line + '</span>').join('<b aria-hidden="true"> → </b>') + '</div>' : hint('Line numbers appear here as the interpreter reaches them.');
+      const word = m.instruction;
+      const code = word ? [
+        ['Instruction', M.describeWord(word)], ['Machine code (hex)', word.map(M.hex).join(' ')],
+      ] : [];
+      if (word && ['while', 'end'].includes(source[m.last].kind)) code.push(['Target source line', word[3] + 1]);
+      const translation = word ? measurements(code) : hint(m.error ? 'The syntax error prevented translation of line ' + (m.last + 1) + '.' : 'Step to see the model CPU instruction for line 1.');
+      return '<div class="s5t-grid">' + sourcePanel + '<div>'
+        + section('Translate · machine code' + (m.last < 0 ? '' : ' for line ' + (m.last + 1)), translation)
+        + section('Execute · program state', memoryValues(m) + hint(position))
+        + section('Source lines reached', path) + '</div></div>';
+    }
+    const showDraft = state.activity === 'build' && !b.complete && !b.errors.length;
     const words = showDraft ? b.words : state.executable?.words ?? [];
     const currentWord = showDraft ? words.length - 1 : state.machine.last;
     const targetHeading = showDraft ? 'Draft target instructions' : 'Saved executable';
-    const version = showDraft ? (b.error ? 'Incomplete draft. It cannot run.' : 'The build is in progress. @?? marks an unresolved branch.') : state.executable ? 'Built version: ' + state.executable.name + '.' : 'Compile the whole source program to produce an executable file for the model CPU. Its instruction names and encodings illustrate compilation; they are not the Cambridge assembly-language instruction set.';
+    const version = showDraft ? 'The build is in progress. @?? marks an unresolved branch.' : state.executable ? 'Built version: ' + state.executable.name + '.' : 'Compile the whole program to produce an executable for the model CPU. The instruction names and encodings belong to this teaching model.';
     const target = words.length ? listing(words.map(M.describeWord), currentWord, 0) : '';
     const bytes = words.length ? '<details class="s5t-bytes"><summary>Show instruction bytes (hex)</summary><pre>' + words.map((w, i) => M.address(i) + '   ' + w.map(M.hex).join(' ')).join('\n') + '</pre></details>' : '';
-    return '<div class="s5t-grid">' + sourcePanel + section(targetHeading, hint(version) + target + bytes) + '</div>'
+    const report = b.errors.length ? section('Compilation report', '<ul class="s5t-diagnostics">' + b.errors.map(({ line, message }) => '<li><strong>Line ' + line + '</strong> · ' + escape(message) + '</li>').join('') + '</ul>') : '';
+    const executable = report && !state.executable ? '' : section(targetHeading, hint(version) + target + bytes);
+    return '<div class="s5t-grid">' + sourcePanel + '<div>' + report + executable + '</div></div>'
       + section('Model CPU', memoryValues(state.machine) + hint(state.executable ? 'Run uses the saved instruction bytes for ' + state.executable.name + '.' : 'The CPU starts after a successful build.'));
   }
 
@@ -79,7 +93,7 @@
     ] : [
       select('increment', 'Amount to add', numberOptions([1, 2, 4]), 2),
       select('limit', 'Loop limit', numberOptions([0, 1, 3]), 3),
-      select('fault', 'Loop body', [['none', 'Add to Total'], ['syntax', 'Missing operand'], ['division', 'Divide by zero']], 'none'),
+      select('fault', 'Source example', [['none', 'Add to Total'], ['syntax', 'Two syntax errors'], ['division', 'Divide by zero']], 'none'),
     ];
     const choices = {
       assembler: [['step', 'Next line'], ['pass', 'Finish pass'], ['back', 'Previous line'], ['reset', 'Reset']],
@@ -97,7 +111,7 @@
     if (bytesOpen && panel.querySelector('.s5t-bytes')) panel.querySelector('.s5t-bytes').open = true;
     const message = lab.querySelector('[data-s5t-notice]');
     message.textContent = notice(state);
-    message.classList.toggle('s5t-error', Boolean(state.machine?.error || (state.build?.error && state.activity === 'build')));
+    message.classList.toggle('s5t-error', Boolean(state.machine?.error || (state.build?.errors.length && state.activity === 'build')));
     const settings = state.kind === 'assembler' ? state.lab.config : state.config;
     for (const input of lab.querySelectorAll('[data-s5t-setting]')) {
       input.value = String(settings[input.dataset.s5tSetting]);
@@ -105,7 +119,7 @@
     }
     const frame = state.kind === 'assembler' ? M.assemblyView(state) : null;
     const disabled = frame ? { back: frame.step === 0, step: frame.complete, pass: frame.complete } : state.kind === 'compiler'
-      ? { 'step-build': state.build.complete || state.build.error, build: state.build.complete || state.build.error, 'step-run': !state.executable, run: !state.executable }
+      ? { 'step-build': state.build.complete || state.build.errors.length, build: state.build.complete || state.build.errors.length, 'step-run': !state.executable, run: !state.executable }
       : { step: state.machine.stopped, run: state.machine.stopped, restart: !state.machine.steps };
     for (const button of lab.querySelectorAll('[data-s5t-action]')) button.disabled = Boolean(disabled[button.dataset.s5tAction]);
   }

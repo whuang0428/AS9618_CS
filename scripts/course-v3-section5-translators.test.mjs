@@ -59,11 +59,16 @@ test('the model CPU runs emitted instruction bytes independently of current sour
   assert.deepEqual(cpu.output, [21]);
 });
 
-test('a malformed source fails compilation without replacing the saved build or executing partial code', () => {
+test('a full compilation check reports both syntax errors together and preserves a saved executable', () => {
   const baseline = M.action(M.create('compiler'), 'build');
   const broken = M.action(edit(baseline, { fault: 'syntax', limit: 0 }), 'build');
-  assert.match(broken.build.error, /operand/);
-  assert.equal(broken.build.last, 3);
+  assert.deepEqual(broken.build.errors, [
+    { line: 4, message: 'Expected an operand after +.' },
+    { line: 5, message: 'Expected an operand after +.' },
+  ]);
+  assert.equal(broken.build.pc, 7);
+  assert.deepEqual(broken.build.words, []);
+  assert.equal(broken.machine.steps, 0);
   assert.equal(broken.executable, baseline.executable);
   assert.deepEqual(M.action(broken, 'run').machine.output, [6]);
   assert.deepEqual(buildAndRun(edit(broken, { fault: 'none' })).machine.output, [0]);
@@ -86,11 +91,13 @@ test('shared source reaches identical results for each permitted edit with zero 
   }
 });
 
-test('stepping interpretation executes one source statement and a restart clears the trace', () => {
+test('each interpretation step translates and executes one model instruction', () => {
   const s = M.create('interpreter');
   const step = M.action(s, 'step');
   assert.equal(step.machine.count, 0);
   assert.equal(step.machine.total, null);
+  assert.deepEqual(step.machine.instruction, [0x10, 0x00, 0x00, 0x00]);
+  assert.equal(M.describeWord(step.machine.instruction), 'SET Count, 0');
   assert.deepEqual(step.machine.path, [1]);
   assert.deepEqual(s.machine.path, []);
   const run = M.action(step, 'run');
@@ -98,6 +105,19 @@ test('stepping interpretation executes one source statement and a restart clears
   assert.deepEqual(run.machine.output, [6]);
   assert.equal(M.action(run, 'step'), run);
   assert.deepEqual(M.action(run, 'restart').machine, s.machine);
+});
+
+test('the interpreter reaches only the first syntax error and clears the previous instruction', () => {
+  let s = edit(M.create('interpreter'), { fault: 'syntax' });
+  for (let i = 0; i < 3; i++) s = M.action(s, 'step');
+  assert.deepEqual(s.machine.path, [1, 2, 3]);
+  assert.ok(s.machine.instruction);
+  const stopped = M.action(s, 'run');
+  assert.deepEqual(stopped.machine.path, [1, 2, 3, 4]);
+  assert.match(stopped.machine.error, /operand/);
+  assert.equal(stopped.machine.instruction, null);
+  assert.deepEqual(stopped.machine.output, []);
+  assert.equal(M.action(stopped, 'step'), stopped);
 });
 
 test('a runtime error is legal to compile and faults only if execution reaches its instruction', () => {

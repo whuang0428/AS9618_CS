@@ -54,6 +54,8 @@
 }
 .s5-translator .s5t-number { font: 500 .8rem/1.5 ui-monospace, monospace; color: #50656e; text-align: right; }
 .s5-translator .s5t-active { background: #dfefe7; border-left-color: var(--s5t-teal) !important; }
+.s5-translator .s5t-invalid { background: #fff0e6; border-left-color: #af501f !important; }
+.s5-translator .s5t-diagnostics { margin: 0; padding-left: 1.25rem; }
 .s5-translator .s5t-hint { margin: .4rem 0 .12rem; font-size: .9rem; line-height: 1.4; color: #415e64; }
 .s5-translator .s5t-values { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; }
 .s5-translator .s5t-values > div { padding: .32rem .65rem; background: #f0f5f2; }

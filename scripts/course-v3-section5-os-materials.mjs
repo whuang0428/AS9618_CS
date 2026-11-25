@@ -1,4 +1,4 @@
-// The diagrams are text and HTML so they also work offline, without JavaScript.
+// The teaching visuals use local assets and HTML so they work offline, without JavaScript.
 const figure = (body, caption) => `<figure class="s5-visual s5-os-figure">${body}<figcaption>${caption}</figcaption></figure>`;
 const panel = (heading, body, tone = '') => `<div class="os-panel ${tone}"><h4>${heading}</h4>${body}</div>`;
 const pair = (left, right) => `<div class="os-pair">${left}${right}</div>`;
@@ -14,21 +14,15 @@ const management = citation('13/M/J/22', 'Q4(a)', 'Describe', 9, 6);
 const toolChoice = citation('12/O/N/23', 'Q8(b)', 'Identify and explain', 13, 9);
 const libraries = citation('12/M/J/23', 'Q7(a)(i–ii)', 'Define and explain', 13, 9);
 
+const osPurposeAsset = '/assets/course-v3/section-5/os-purpose.png';
+const osPurposeAlt = 'Open report.txt by selecting its icon in a graphical user interface (GUI) or typing a command in a command-line interface (CLI). The OS provides a platform for the editor and browser. The editor sends a print request to the OS, whose driver communicates with the printer. The OS manages RAM, CPU time, files, permissions and devices.';
+
 const operatingSystem = {
   id: 'os-print-comparison', title: 'Why does a computer need an operating system?',
+  asset: osPurposeAsset, alt: osPurposeAlt,
   html: figure(
-    '<p class="os-question">Two applications send a page to the same printer. Who decides which page prints first?</p>' +
-    pair(panel('With an operating system', `<div class="os-apps"><b>Editor · page A</b><b>Browser · page B</b></div>
-      <div class="os-connector">↓ Common print requests</div>
-      <div class="os-service"><strong>Operating system</strong><span>Queues the jobs and uses the printer driver.</span></div>
-      <div class="os-connector">↓ One job at a time</div>
-      <div class="os-result"><strong>Printer</strong> Page A, then page B</div>`, 'os-positive'),
-      panel('Without an operating system', `<div class="os-apps"><b>Editor · page A</b><b>Browser · page B</b></div>
-      <div class="os-connector">↓ No common print service</div>
-      <div class="os-service"><strong>Which program controls the printer?</strong><span>Each would need its own device code and a way to coordinate access.</span></div>
-      <div class="os-connector">↓ If neither supplies it</div>
-      <div class="os-result"><strong>Printer</strong> The ordinary applications cannot print.</div>`, 'os-caution')),
-    'An OS supplies a user interface and a common platform for applications. It manages devices, files, RAM and processor time. A purpose-built program can run directly on hardware if it supplies the control it needs.') +
+    `<div class="os-purpose-picture" role="region" aria-label="Operating system illustration" tabindex="0"><img src="../..${osPurposeAsset}" width="1672" alt="${osPurposeAlt}"></div>`,
+    'When the user selects Print, the OS hides the hardware details by using a driver to handle printer-specific commands.') +
     sources(citation('11/M/J/25', 'Q6(b)', 'Describe', 11, 10), citation('12/O/N/23', 'Q8(a)', 'State', 13, 9)),
 };
 

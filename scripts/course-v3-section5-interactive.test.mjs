@@ -179,4 +179,7 @@ test('legacy unit and concept bookmarks share the intended material', () => {
     const material = section5Journey[page].groups.flatMap(g => g.materials).find(m => m.aliases.includes(unit));
     assert.ok(material?.aliases.includes(concept), `${page} ${unit}`);
   }
+  const debugging = section5Journey[32].groups[0].materials.find(material => material.id === 'debugging-price');
+  assert.ok(debugging.aliases.includes('ide-debug-controls'));
+  assert.match(debugging.html, /intellij-debug-controls\.png[\s\S]+class="s5-debug-workbench"/);
 });

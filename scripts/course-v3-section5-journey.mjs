@@ -52,7 +52,7 @@ function topic(number, title, items, mapping, papers = []) {
 
 export const section5Journey = {
   28: {
-    title: 'Operating systems', intro: 'Follow a print request, then examine five resources an operating system manages.',
+    title: 'Operating systems', intro: 'See what an operating system provides for users and applications, then explore its five key management tasks.',
     groups: [
       topic('5.1.1', 'Why a computer needs an operating system', osMaterials['5.1.1'], [
         ['S5.01-NEED', ids(1, 1), ['unit-1', 'os-common-services']],
@@ -109,7 +109,7 @@ export const section5Journey = {
       ['S5.07-CODING', ids(7, 1), ['unit-1', 'editor-feedback']],
       ['S5.07-SYNTAX', ids(7, 2)],
       ['S5.07-PRESENTATION', ids(7, 3, 4), ['unit-3', 'format-and-fold']],
-      ['S5.07-DEBUG', ids(7, 5, 6, 7, 8), ['unit-2', 'unit-4', 'debug-with-evidence']],
+      ['S5.07-DEBUG', ids(7, 5, 6, 7, 8), ['unit-2', 'unit-4', 'debug-with-evidence', 'ide-debug-controls']],
     ], ['E5D06', 'E044'])],
   },
 };

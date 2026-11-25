@@ -669,6 +669,7 @@ const s4Materials = group => group.materials.flatMap(material => material.compan
 const s4MaterialRecord = ({ type, title, asset, lab, config }) => ({ type, title, asset, lab, config });
 const s4Assets = Object.values(section4Journey).flatMap(topic => topic.groups.flatMap(group => s4Materials(group).map(material => material.asset).filter(Boolean)));
 const plainTeachingText = html => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const s5Assets = Object.values(section5Journey).flatMap(topic => topic.groups.flatMap(group => group.materials.map(material => material.asset).filter(Boolean)));
 const s6Assets = Object.values(section6Journey).flatMap(topic => topic.groups.flatMap(group => group.materials.flatMap(material => [...material.html.matchAll(/src="(?:\.\.\/\.\.)?(\/assets\/[^" ]+)"/g)].map(match => match[1]))));
 const s7Assets = Object.values(section7Journey).flatMap(topic => topic.groups.flatMap(group => [typeof group.image === "string" ? group.image : group.image?.asset].filter(Boolean)));
 const s8Assets = Object.values(section8Journey).flatMap(topic => topic.groups.flatMap(group => [group.image?.asset].filter(Boolean)));
@@ -676,7 +677,7 @@ const s9Assets = ['/assets/course-v3/section-9/ticket-desk-scene.png', ...Object
 const s10Assets = Object.values(section10Journey).flatMap(topic => topic.groups.flatMap(group => [group.image?.asset].filter(Boolean)));
 const s11Assets = Object.values(section11Journey).flatMap(topic => topic.groups.flatMap(group => [group.image?.asset].filter(Boolean)));
 const s12Assets = Object.values(section12Journey).flatMap(topic => topic.groups.flatMap(group => [group.image?.asset, ...group.steps.map(step => step.image?.asset), ...group.worked.steps.map(step => step.image?.asset)].filter(Boolean)));
-const assets = [...new Set([...s2Assets, ...s1Assets, ...s12Assets, ...s11Assets, ...s10Assets, ...unitAssets, ...questionAssets, ...officialAssets, ...assessmentAssets, ...s3Assets, ...s4Assets, ...s6Assets, ...s7Assets, ...s8Assets, ...s9Assets])];
+const assets = [...new Set([...s2Assets, ...s1Assets, ...s12Assets, ...s11Assets, ...s10Assets, ...unitAssets, ...questionAssets, ...officialAssets, ...assessmentAssets, ...s3Assets, ...s4Assets, ...s5Assets, ...s6Assets, ...s7Assets, ...s8Assets, ...s9Assets])];
 for (const asset of assets) if (!existsSync(join(reviewedAssetRoot, asset.replace(/^\//, "")))) throw new Error(`Missing V3 asset ${asset}`);
 
 const contract = {
@@ -804,8 +805,8 @@ const contract = {
       id: group.id, syllabusId: section5GroupObjectives(group, lesson)[0].replace(/\.A\d+$/, ''),
       heading: group.title, objectiveIds: section5GroupObjectives(group, lesson),
       leadVisual: { type: group.number === '5.2.1' ? 'interactive-model' : group.number === '5.2.2' ? 'table' : 'diagram', title: group.materials[0].title },
-      materials: group.materials.map(({ id, title, objectiveIds }) => ({ id, title, objectiveIds })),
-      coreExplanation: group.materials.map(material => plainTeachingText(material.html)),
+      materials: group.materials.map(({ id, title, objectiveIds, asset }) => ({ id, title, objectiveIds, ...(asset ? { asset } : {}) })),
+      coreExplanation: group.materials.map(({ alt, html }) => [alt, plainTeachingText(html)].filter(Boolean).join(' ')),
     })) : lesson.section === 7 ? section7Journey[lesson.sequenceIndex].groups.map(group => ({
       id: group.id, syllabusId: section7GroupObjectives(group, lesson)[0].replace(/\.A\d+$/, ''),
       heading: group.title, objectiveIds: section7GroupObjectives(group, lesson),

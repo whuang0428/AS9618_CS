@@ -5,21 +5,22 @@
 })(function (assemblyModel) {
   'use strict';
   const defaults = { increment: 2, limit: 3, fault: 'none' };
-  const initialMemory = () => ({ count: null, total: null, pc: 0, output: [], steps: 0, last: -1, stopped: false, error: null, path: [] });
-  const initialBuild = () => ({ pc: 0, last: -1, words: [], loop: null, complete: false, error: null });
+  const initialMemory = () => ({ count: null, total: null, pc: 0, output: [], steps: 0, last: -1, instruction: null, stopped: false, error: null, path: [] });
+  const initialBuild = () => ({ pc: 0, last: -1, words: [], loop: null, complete: false, errors: [] });
   const options = { increment: [1, 2, 4], limit: [0, 1, 3], fault: ['none', 'syntax', 'division'] };
 
   function create(kind) {
     if (kind === 'assembler') return { kind, lab: assemblyModel.createLab('assembler') };
     if (!['compiler', 'interpreter'].includes(kind)) throw new RangeError('Unknown translator');
     return { kind, config: { ...defaults }, build: initialBuild(), executable: null, machine: initialMemory(),
-      notice: kind === 'compiler' ? 'The source is ready. Step through compilation to see which target instructions it produces.' : 'No statement has executed. Step into line 1 and watch Count change.' };
+      notice: kind === 'compiler' ? 'The source is ready. Compile the whole program or step through the instructions it produces.' : 'Step into line 1 to see its machine instruction and what happens when it executes.' };
   }
 
   // Both routes consume these statements. Variables Count and Total are declared integers.
   function program({ increment, limit, fault }) {
+    const missingOperand = variable => ({ kind: 'invalid', text: '    ' + variable + ' ← ' + variable + ' +', error: 'Expected an operand after +.' });
     const body = fault === 'syntax'
-      ? { kind: 'invalid', text: '    Total ← Total +' }
+      ? missingOperand('Total')
       : fault === 'division'
         ? { kind: 'divide', variable: 'total', value: 0, text: '    Total ← Total DIV 0' }
         : { kind: 'add', variable: 'total', value: increment, text: '    Total ← Total + ' + increment };
@@ -28,7 +29,7 @@
       { kind: 'set', variable: 'total', value: 0, text: 'Total ← 0' },
       { kind: 'while', variable: 'count', value: limit, text: 'WHILE Count < ' + limit },
       body,
-      { kind: 'add', variable: 'count', value: 1, text: '    Count ← Count + 1' },
+      fault === 'syntax' ? missingOperand('Count') : { kind: 'add', variable: 'count', value: 1, text: '    Count ← Count + 1' },
       { kind: 'end', text: 'ENDWHILE' },
       { kind: 'output', variable: 'total', text: 'OUTPUT Total' },
     ];
@@ -37,8 +38,14 @@
   const registers = ['count', 'total'];
   const names = { count: 'Count', total: 'Total' };
   const opcode = { SET: 16, ADD: 32, DIV: 33, JGE: 48, JUMP: 49, OUT: 64, HALT: 255 };
+  const statementOpcode = { set: opcode.SET, add: opcode.ADD, divide: opcode.DIV, while: opcode.JGE, end: opcode.JUMP, output: opcode.OUT };
   const hex = value => value === null ? '??' : value.toString(16).toUpperCase().padStart(2, '0');
   const address = value => String(value).padStart(2, '0');
+
+  function statementWord(line, target = 0) {
+    const slot = line.variable ? registers.indexOf(line.variable) : 0;
+    return [statementOpcode[line.kind], slot, line.value ?? 0, target];
+  }
 
   // Each target instruction is four bytes: opcode plus three operand fields.
   // JGE's forward target is patched once the compiler reaches ENDWHILE.
@@ -57,52 +64,51 @@
   }
 
   function exampleName({ increment, limit, fault }) {
-    const operation = fault === 'division' ? 'divide by zero' : fault === 'syntax' ? 'missing operand' : 'add ' + increment;
+    const operation = fault === 'division' ? 'divide by zero' : fault === 'syntax' ? 'two syntax errors' : 'add ' + increment;
     return operation + ', limit ' + limit;
   }
 
   function compileStep(state) {
     const source = program(state.config);
     const old = state.build;
-    if (old.error || old.complete) return state;
+    if (old.errors.length || old.complete) return state;
+    if (old.pc === 0) {
+      const errors = source.flatMap((line, index) => line.error ? [{ line: index + 1, message: line.error }] : []);
+      if (errors.length) {
+        const build = { ...old, pc: source.length, errors };
+        const saved = state.executable ? ' The previous executable is still available.' : '';
+        return { ...state, build, activity: 'build', notice: 'Checked all ' + source.length + ' source lines. Reported ' + errors.length + ' syntax errors together. No new executable was produced.' + saved };
+      }
+    }
     const line = source[old.pc];
     const build = { ...old, words: old.words.map(word => [...word]), last: old.pc, pc: old.pc + 1 };
-    const slot = registers.indexOf(line.variable);
-    const message = 'Line ' + (old.pc + 1) + ' · ';
+    const message = (old.pc === 0 ? 'All source lines checked. ' : '') + 'Line ' + (old.pc + 1) + ' · ';
     let explanation;
     switch (line.kind) {
-      case 'invalid': {
-        build.error = 'Expected an operand after +.';
-        return { ...state, build, activity: 'build', notice: message + build.error + (state.executable ? ' The previous executable is still available.' : ' There is no executable to run.') };
-      }
       case 'while':
         build.loop = build.words.length;
-        build.words.push([opcode.JGE, slot, line.value, null]);
+        build.words.push(statementWord(line, null));
         explanation = 'Produce a branch instruction that leaves the loop when Count reaches the limit. Its exit address is pending.';
         break;
       case 'end':
-        build.words.push([opcode.JUMP, 0, 0, build.loop]);
+        build.words.push(statementWord(line, build.loop));
         build.words[build.loop][3] = build.words.length;
         explanation = 'Produce the jump instruction back to the test. Fill in the forward branch with the address after the loop.';
         break;
       case 'output':
-        build.words.push([opcode.OUT, slot, 0, 0], [opcode.HALT, 0, 0, 0]);
+        build.words.push(statementWord(line), [opcode.HALT, 0, 0, 0]);
         build.complete = true;
         return { ...state, build, activity: 'build', executable: { name: exampleName(state.config), words: build.words.map(word => [...word]) },
           machine: initialMemory(), notice: 'Compilation complete. The executable ends with OUT and HALT for this teaching CPU. Run it to produce output.' };
       default: {
-        const op = { set: opcode.SET, add: opcode.ADD, divide: opcode.DIV }[line.kind];
-        build.words.push([op, slot, line.value, 0]);
+        build.words.push(statementWord(line));
         explanation = 'Produce instruction ' + describeWord(build.words.at(-1)) + '.';
       }
     }
     return { ...state, build, activity: 'build', notice: message + explanation };
   }
 
-  // Decode the saved executable. Execution has no access to its original source or current editor settings.
-  function executeWord(machine, words) {
-    if (machine.stopped) return machine;
-    const [op, slot, value, target] = words[machine.pc];
+  function executeInstruction(machine, [op, slot, value, target]) {
     const key = registers[slot];
     const next = { ...machine, last: machine.pc, pc: machine.pc + 1, steps: machine.steps + 1 };
     switch (op) {
@@ -120,40 +126,48 @@
     return next;
   }
 
+  // Decode the saved executable using only its instruction bytes.
+  function executeWord(machine, words) {
+    return machine.stopped ? machine : executeInstruction(machine, words[machine.pc]);
+  }
+
   function interpretStep(state) {
     const previous = state.machine;
     if (previous.stopped) return state;
     const source = program(state.config);
     const index = previous.pc;
     const line = source[index];
-    const machine = { ...previous, last: index, pc: index + 1, steps: previous.steps + 1, path: [...previous.path, index + 1] };
+    const message = 'Line ' + (index + 1) + ' · ';
+    const path = [...previous.path, index + 1];
+    if (line.error) {
+      const machine = { ...previous, last: index, steps: previous.steps + 1, instruction: null, path, stopped: true, error: line.error };
+      return { ...state, machine, notice: message + line.error + ' Interpretation stops here.' };
+    }
+    let target = 0;
+    if (line.kind === 'while') target = source.findIndex(row => row.kind === 'end') + 1;
+    if (line.kind === 'end') target = source.findIndex(row => row.kind === 'while');
+    // Translate the reached statement for the model CPU and execute it immediately.
+    const instruction = statementWord(line, target);
+    const machine = { ...executeInstruction(previous, instruction), instruction, path };
     let notice;
     switch (line.kind) {
       case 'set':
-        machine[line.variable] = line.value;
         notice = names[line.variable] + ' becomes ' + line.value + '.'; break;
       case 'add':
-        machine[line.variable] += line.value;
         notice = names[line.variable] + ' changes from ' + previous[line.variable] + ' to ' + machine[line.variable] + '.'; break;
       case 'while': {
-        const enter = previous[line.variable] < line.value;
-        if (!enter) machine.pc = source.findIndex(row => row.kind === 'end') + 1;
+        const enter = machine.pc === index + 1;
         notice = previous[line.variable] + ' < ' + line.value + (enter ? ' is true. Enter the body.' : ' is false. Skip the body and go to OUTPUT.'); break;
       }
       case 'end':
-        machine.pc = source.findIndex(row => row.kind === 'while');
         notice = 'Return to the WHILE test with the current values.'; break;
       case 'output':
-        machine.output = [...previous.output, previous[line.variable]];
         machine.stopped = true;
         notice = 'Display ' + previous[line.variable] + '. The program has finished.'; break;
       case 'divide':
-      case 'invalid':
-        machine.stopped = true;
-        machine.error = line.kind === 'divide' ? 'Division by zero' : 'Expected an operand after +';
         notice = machine.error + '. Execution stops here.'; break;
     }
-    return { ...state, machine, notice: 'Line ' + (index + 1) + ' · ' + notice };
+    return { ...state, machine, notice: message + notice };
   }
 
   function action(state, type, value) {
@@ -187,7 +201,7 @@
       if (type === 'step-build') return compileStep(state);
       if (type === 'build') {
         let next = state;
-        while (!next.build.complete && !next.build.error) next = compileStep(next);
+        while (!next.build.complete && !next.build.errors.length) next = compileStep(next);
         return next;
       }
       if ((type === 'run' || type === 'step-run') && state.executable) {

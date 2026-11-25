@@ -59,6 +59,7 @@
   border-radius: 8px;
   background: #fff;
 }
+.s5-debug-reference { margin: 0; }
 .s5-dev-figure figcaption {
   margin: 0;
   padding: .8rem 1.25rem;

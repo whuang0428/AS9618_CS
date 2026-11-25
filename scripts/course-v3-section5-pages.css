@@ -22,6 +22,9 @@
 .s5-material-dialog > form button { pointer-events: auto; }
 .s5-material-dialog > :not(form) { font-size: clamp(1.15rem, 1.6vw, 1.65rem); }
 .s5-material-dialog .official-page-scroll img { width: max(100%, 800px); max-width: none; }
+:is(.os-purpose-picture, .s5-illustration-scroll) img { display: block; width: 100%; height: auto; }
+.s5-material-dialog :is(.os-purpose-picture, .s5-illustration-scroll) { overflow-x: auto; overscroll-behavior-x: contain; }
+.s5-material-dialog :is(.os-purpose-picture, .s5-illustration-scroll) img { width: max(100%, clamp(800px, 110vw, 1672px)); max-width: none; }
 .s5-index > header { padding-bottom: 1rem; }
 .s5-index > nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 4vw, 72px); }
 .s5-outline { border-top: 3px solid var(--s5-accent); padding-top: .8rem; }
