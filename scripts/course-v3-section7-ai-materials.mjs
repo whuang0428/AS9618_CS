@@ -11,6 +11,11 @@ const learningScope = () => '<p class="s7-ai-scope">Background beyond AS Section
 const optionalLab = (name, title) => `<details class="s7-choice s7-ai-extension"><summary>${title}</summary><p class="s7-ai-scope">Optional teacher-operated example · invented teaching data; no live AI service.</p>${labMarkup[name]}<noscript><p>The static explanation above remains available. Enable JavaScript to operate this example.</p></noscript></details>`;
 const chain = (title, nodes) => `<section class="s7-ai-chain"><h4>${title}</h4>${flow(nodes)}</section>`;
 const numeral = (digit, label) => `<div class="s7-ai-sample"><span class="s7-ai-handwriting" aria-label="Image of handwritten ${digit}">${digit}</span><span>Known label <strong>${label}</strong></span></div>`;
+const backgroundIds = new Set([
+  's7-ai-building-routes', 's7-ai-training-and-use', 's7-ai-core-terms',
+  's7-ai-family-relationships', 's7-ai-neural-networks', 's7-ai-supervised-learning',
+  's7-ai-unsupervised-learning', 's7-ai-reinforcement-learning', 's7-ai-learning-comparison',
+]);
 
 const relationships = `<div class="s7-ai-family"><strong>Artificial intelligence (AI)</strong><p>Systems performing tasks such as recognition, reasoning and prediction</p><div class="s7-ai-family-branches"><div class="s7-ai-rule-branch"><strong>Rule-based approaches</strong><p>Apply expert-written knowledge to supplied facts.</p></div><div class="s7-ai-family s7-ai-ml"><strong>Machine learning (ML)</strong><p>Learn a model from data or experience</p><div class="s7-ai-other-models">Other learned models, such as decision trees</div><div class="s7-ai-family s7-ai-nn"><strong>Artificial neural networks</strong><p>Connected layers of computational units</p><div class="s7-ai-family s7-ai-dl"><strong>Deep learning (DL)</strong><p>Uses neural networks with multiple hidden layers</p></div></div></div></div></div>`;
 
@@ -29,8 +34,27 @@ export const section7AiMaterials = [
       panel('Interpreted from an image', `${icon('computer')}<p>A camera photographs a handwritten postcode.</p>${flow([['Recognise', 'Infer characters from pixel patterns.'], ['Use', 'Propose the postcode text for sorting.']])}<p>Character recognition is the intelligent task.</p>`, 's7-positive')
     ), 'Identify the interpretation, reasoning or prediction being performed, rather than judging by the device’s appearance.') +
     note('Artificial intelligence enables computer systems to perform tasks associated with human intelligence, including recognising patterns, interpreting language, reasoning and predicting outcomes. It may be entirely software: a physical robot is not required.', 'Artificial intelligence (AI)') +
-    check('A machine adds two entered prices. Another recognises an item from its photograph. Which description demonstrates an AI task?', 'The second describes image recognition: the program infers the object from visual patterns. Adding already supplied numbers alone does not establish AI. Recognition can still be wrong.'),
+    '<p>In a learned recogniser, a <strong>model</strong> is the stored learned structure and values that the program uses to turn image data into a proposed character. It is part of the software, not the camera or the original collection of images.</p>' +
+    table('Preparing a model and using it', ['Stage', 'What happens in the handwriting example'], [
+      ['Training · before use', 'Use images with known characters to adjust the model so its predictions better match those characters.'],
+      ['Using the model · later', 'A new image → the prepared model → a predicted character. Producing this answer need not change the model.'],
+    ]) +
+    '<p>Both preparation and later use require computing resources. This is one way to build AI; some systems apply expert-written rules. The optional background explores learning methods beyond AS Section 7.</p>' +
+    check('A machine adds two entered prices. Another recognises an item from its photograph. Which description demonstrates an AI task?', 'The second describes image recognition: the program infers the object from visual patterns. Adding already supplied numbers alone does not establish AI. Recognition can still be wrong.') +
+    check('Yesterday a recogniser adjusted its model using known characters. Today it predicts a character from a new photograph without changing the model. Which stage happens today?', 'Today it is using the prepared model. Yesterday’s adjustment was training. Using the model still requires computation, even though the model is not being trained again.'),
     ['MEANING'], [1], ['ai-learning-and-inference']),
+
+  card('s7-ai-core-terms', 'Name the data, the model and the two processes',
+    table('Terms needed to follow the diagram', ['Term', 'Meaning in this example'], [
+      ['Model', 'The learned structure and values that map an image to a proposed character.'],
+      ['Training', 'The process that fits or adjusts the model using examples.'],
+      ['Label', 'The target answer supplied with an example, such as the character 7.'],
+      ['Using the trained model', 'Produce an output for a new input; this need not update the model. This is often called inference in machine-learning explanations.'],
+    ]) +
+    learningScope() +
+    source(link('https://developers.google.com/machine-learning/intro-to-ml/supervised', 'Google: supervised learning and the train–evaluate–infer distinction')) +
+    check('A model was trained yesterday. Today it recognises a new image without changing its fitted values. Is it being trained or used?', 'The existing model is being used to produce an output for a new input. Training was the earlier process that adjusted the model.'),
+    ['MEANING'], [1]),
 
   card('s7-ai-building-routes', 'Where does the system’s knowledge come from?',
     figure(
@@ -51,29 +75,19 @@ export const section7AiMaterials = [
     check('The model recognises every training image correctly but often fails on new handwriting. What was missing from the claim that it “works perfectly”?', 'Performance on independent examples representative of the intended use. Memorising or fitting training cases does not establish reliable performance on new handwriting.'),
     ['MEANING'], [1]),
 
-  card('s7-ai-core-terms', 'Name the data, the model and the two processes',
-    table('Terms needed to follow the diagram', ['Term', 'Meaning in this example'], [
-      ['Model', 'The learned structure and values that map an image to a proposed character.'],
-      ['Training', 'The process that fits or adjusts the model using examples.'],
-      ['Label', 'The target answer supplied with an example, such as the character 7.'],
-      ['Using the trained model', 'Produce an output for a new input; this need not update the model. This is often called inference in machine-learning explanations.'],
-    ]) +
-    learningScope() +
-    source(link('https://developers.google.com/machine-learning/intro-to-ml/supervised', 'Google: supervised learning and the train–evaluate–infer distinction')) +
-    check('A model was trained yesterday. Today it recognises a new image without changing its fitted values. Is it being trained or used?', 'The existing model is being used to produce an output for a new input. Training was the earlier process that adjusted the model.'),
-    ['MEANING'], [1]),
-
   card('s7-ai-family-relationships', 'How AI, machine learning and deep learning relate',
     figure(relationships, 'Read inward: deep learning is part of machine learning; machine learning is part of AI. Not all AI uses machine learning, and not all machine learning uses neural networks.') +
     note('The nested boxes describe methods and model families. Supervised, unsupervised and reinforcement learning describe how learning is organised. A deep neural network can be used within different learning approaches; deep learning is not a fourth step after reinforcement learning.', 'Two different classification questions') +
     learningScope() +
-    source(link('https://developers.google.com/machine-learning/glossary#artificial_intelligence', 'Google ML glossary: AI, neural networks and deep models')),
+    source(link('https://developers.google.com/machine-learning/glossary#artificial_intelligence', 'Google ML glossary: AI, neural networks and deep models')) +
+    check('A diagnostic system applies only expert-written rules. Another learns a decision tree from examples. Place each within the AI and machine-learning families. Must either be a neural network?', 'Both can be AI systems. The expert-rule system does not learn from examples, so this route is outside machine learning. The learned decision tree is within machine learning. Neither description requires a neural network; machine learning includes other model families.'),
     ['MEANING'], [1]),
 
   card('s7-ai-neural-networks', 'What is an artificial neural network?',
     figure(networkFigure(), 'An illustrative deep network: two hidden layers lie between input and output. Circles are computational units, not biological brain cells.') +
     note('An artificial neural network processes information through connected layers. Training changes numerical values, such as connection weights, so outputs better fit the learning objective. Deep learning uses networks with multiple hidden layers; it does not mean that the computer understands or thinks like a person.') +
     learningScope() +
+    check('A recogniser has an input layer, two hidden layers and an output layer. Why is it a deep neural network, and what can training change in its connections?', 'The two hidden layers between input and output make this a deep neural network. Training can adjust the numerical connection weights so that the outputs better fit the learning objective; it does not replace the circles with biological cells.') +
     check('Does using a deep neural network make a prediction certain?', 'No. Model structure does not guarantee a correct output. The data, training, evaluation and new operating conditions still matter.'),
     ['MEANING'], [1]),
 
@@ -213,4 +227,4 @@ export const section7AiMaterials = [
     source('Teacher-written transfer task. The selected original questions assess particular applications or impacts; they do not directly assess this complete deployment evaluation.') +
     check('What is missing from “Use the system if it is safe”?', 'The response must state how safety will be checked, which harms and affected groups matter, what safeguards are feasible, and how the recommendation follows from the evidence.'),
     ['EVALUATION'], [6], ['evaluate-the-school-pilot']),
-];
+].map(item => backgroundIds.has(item.id) ? { ...item, optional: true } : item);

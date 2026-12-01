@@ -1,4 +1,4 @@
-import { createSnapshotStore, compatibleSnapshot, SnapshotConflict } from './section8-dbms-store.js';
+import { createSnapshotStore, compatibleSnapshot, SnapshotConflict } from './section8-dbms-store.js?v=a9ec6daafc00d33c';
 
 const launcher = document.querySelector('[data-s8-dbms]');
 if (launcher) startWorkbench(launcher);
@@ -48,7 +48,7 @@ function startWorkbench(host) {
   }
   function request(action, options = {}) {
     if (!worker) {
-      worker = new Worker(new URL('./section8-dbms-worker.js', import.meta.url), { type: 'module' });
+      worker = new Worker(new URL('./section8-dbms-worker.js?v=1811371e6890befa', import.meta.url), { type: 'module' });
       worker.onmessage = ({ data }) => {
         if (!waiting || data.requestId !== waiting.id) return;
         const pending = waiting; waiting = null; clearTimeout(pending.timer);
@@ -78,7 +78,7 @@ function startWorkbench(host) {
     if (!item) return;
     field('example').value = id === 'dictionary-add-email' ? 'dictionary-add-note' : id;
     field('editor').value = item.sql;
-    field('example-note').textContent = item.note || 'The worked examples use the initial library data. Predict the result from the current records before running the statement.';
+    field('example-note').textContent = 'Loaded in the editor; not executed. Select Run SQL when ready. ' + (item.note || 'The worked examples use the initial library data. Predict the result from the current records before running the statement.');
     setMode('guided');
     if (goToSql) selectPanel('sql');
   }
@@ -266,7 +266,8 @@ function startWorkbench(host) {
     } else if (form.dataset.dbmsForm === 'column') {
       const type = values.get('type');
       if (!['VARCHAR(80)', 'CHARACTER(1)', 'BOOLEAN', 'INTEGER', 'REAL', 'DATE', 'TIME'].includes(type)) return;
-      sql = `ALTER TABLE ${identifier(values.get('table'))} ADD ${identifier(values.get('column'))} ${type};`;
+      // Match PostgreSQL's unquoted names in the accompanying teaching SQL.
+      sql = `ALTER TABLE ${identifier(values.get('table'))} ADD ${identifier(String(values.get('column')).toLowerCase())} ${type};`;
     } else if (form.dataset.dbmsForm === 'grant') {
       const operation = values.get('operation'), privilege = values.get('privilege');
       if (!['GRANT', 'REVOKE'].includes(operation) || !['SELECT', 'INSERT', 'UPDATE', 'DELETE'].includes(privilege)) return;

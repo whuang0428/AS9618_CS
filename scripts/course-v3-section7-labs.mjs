@@ -54,6 +54,7 @@ export const labMarkup = {
     <p>Invented irrigation example: both methods meet the same watering need under comparable conditions over <strong>12 months</strong>. Electricity is measured in kWh.</p>
     ${controls(select('case', 'Additional AI and cooling electricity', options(models.environmentCases)) + select('lifetime', 'Assumed lifetime for allocating new-device manufacture', '<option value="60">60 months</option><option value="12">12 months</option>'))}
     <div data-s7-role="stimulus"></div>
+    <p><strong>Why allocate manufacture?</strong> Making the additional devices uses electricity once, but the devices can serve for several years. Allocate a share to the 12-month comparison: total manufacturing electricity × 12 ÷ assumed lifetime in months. For example, 1,200 kWh over 60 months gives 1,200 × 12 ÷ 60 = 240 kWh. This is a share of the one manufacturing cost, not new manufacture every month.</p>
     <p><strong>Predict:</strong> Compare operating electricity first. Then include the allocated manufacturing electricity. Does your conclusion change?</p>
     ${controls(button('reveal', 'Compare electricity within this boundary'))}`)
 };

@@ -1,5 +1,25 @@
 # Section 5 source and classroom verification
 
+## Interaction and reading follow-up, 2026-12-01
+
+The program-reading guide now separates Read/Add/Store, True/False branches and source line numbers. Variable meanings sit beside the code. Translator instructions name each action and expected result in ordered steps. The IDE's previously static fold prompt is now a native, keyboard-operable disclosure. All three translators passed their buttons/settings in ordinary, enlarged, returned and Full reading states; 32 materials passed navigation and enlargement, and all five pages passed 390px layout checks. The revised guide was also inspected in GPT's embedded browser. No S5 controller fault was reproduced. The shared cache correction versions current resource bytes; the full integration run passed 600 tests, with zero failures and one optional public-PDF skip. Trial teaching and physical projection remain unverified.
+
+## Follow-up prerequisite connections, 2026-12-01
+
+The active route now places `read-translator-program` after the assembler and before the existing compiler/interpreter experiments. It reads the same model-generated seven-line source, introduces variables and assignment, follows one repetition, traces termination and checks the zero-repetition case. The translator engines and controls are unchanged. This adds one teaching position, bringing the chapter to 32; original translator and unit bookmarks remain attached to their experiments.
+
+The first library card now introduces routine, call, argument and returned result before the DLL example, with input → square-root operation → returned value labels. Java's two host panels connect each compatible JVM to its physical CPU; the portable class file is not described as universal CPU machine code. The IDE introduction locates editor, translator and debugger in one application. Virus signatures are explicitly recognition patterns, distinct from private-key digital signatures. These are reading supports for the existing AS objectives, not additional assessed requirements. Original QP/MS material and licensing content are unchanged.
+
+Source/model verification: `node --test scripts/course-v3-section5-*.test.*` passed 39 tests with no failures and one existing skip for the optional public-original PDF directory. A direct model trace matched all four displayed Count/Total states and output 6; route checks confirm 32 positions, with reading preparation before both high-level translators and unchanged original bookmarks. The scoped pages were then generated. The full repository run passed 596 of 597 tests with the same skip and no failures; final S5/S6/S8 display adjustments passed 144 of 145 checks with the same skip. Chrome checked the four revised S5 positions at desktop and 390px, navigation/answer concealment and no-JavaScript reading. Screenshot review caught missing narrow-layout Count/Total/Next condition labels in the new trace; these now use the existing responsive table convention and were rechecked visually and in the browser. `git diff --check` passed. Student trial teaching and physical projection remain unverified; earlier acceptance records below describe their dated versions.
+
+## Beginner explanation update, 2026-12-01
+
+Lesson 029 now presents formatting in four separate classroom positions: a known-empty volume without a file system, creating its records, saving `photo.jpg` in blocks 2 and 5, and reopening it through the file records. Management information is shown separately from eight illustrative data blocks. The model does not imply that formatting creates physical blocks, that every empty volume is unformatted, or that every file system uses FAT. Predict/explain and tool-selection questions stay beside the relevant steps with answers initially folded.
+
+DLL teaching first compares two incorporated copies of a drawing routine with one separately installed library. A second material follows a compatible correction, then tests an incompatible routine-name change. Optional Quick recap explanations introduce the vocabulary before the later translator lessons. The existing utility/library objectives, unit bookmarks, checkpoint and original QP/MS extracts are retained. Lesson 029 has 16 classroom positions; the chapter has 31.
+
+Verification: the Section 5 scoped render passed. Its 40 Node tests reported 39 passes and one skip (the optional public-original PDF hash check needs `AS9618_PAST_PAPER_PUBLIC_ROOT`). Chrome checks passed at 1366×900 and 390×844 for the four formatting positions, answer opening/closing on navigation, both reading modes, enlargement, the DLL legacy bookmark and continuation. There was no page-level horizontal overflow on the checked narrow layouts or browser script error. All 16 materials remained readable with JavaScript disabled. Desktop and narrow-layout screenshots were inspected. Student trial teaching and physical classroom projection have not been performed.
+
 The 2026-11-11 review covers the 5.1 diagrams and the 15-mark checkpoint. The teacher’s 2023–2025 archive supplies the named local papers. The 2022 and 2026 source links below lead to public copies of Cambridge’s question papers and mark schemes. Page references use one-based PDF pages.
 
 ## 5.1 diagram sources
@@ -164,3 +184,24 @@ Changes replace student-facing “emit” and “machine words” with translati
 Validation for this wording pass: `node --test scripts/course-v3-section5-models.test.cjs scripts/course-v3-section5-translators.test.mjs` passed all 27 tests with no skips. The 12 interactive checks also completed: 11 passed and the public-original PDF hash check skipped because `AS9618_PAST_PAPER_PUBLIC_ROOT` was not supplied. `git diff --check` passed for the edited files. Chapter regeneration and cross-chapter checks are performed by the combined Sections 4–7 review.
 
 Combined verification completed on 2026-11-19: scoped pages regenerated; all 39 Section 5 tests passed without skips after the two public 2022 PDFs were downloaded to temporary storage and their hashes verified. Browser spot-check of lesson-032 confirmed the report window displays variable values before and after single stepping.
+
+## First-use teaching audit, 2026-12-01
+
+The active five-lesson route contains 29 teaching materials, covering seven mapped requirements and 29 atomic objectives. All 42 audited concepts now have separate first-mention, first-required-use and teaching references, plus a real published application check. The cross-chapter [ledger](../scripts/course-v3-pedagogy-audit.json) preserves the initial findings, repair decisions and independent review evidence. Review probes are separate from actual student exercises; additional past-paper practice is explicitly disclosed and never used as prerequisite teaching.
+
+| Location | Repair |
+| --- | --- |
+| L028 · OS overview, files, security and processes | Identify the OS and driver as software; introduce file-system records, authentication/permissions/logs and running-process/scheduler roles before their diagrams. |
+| L029 · formatting, virus checker and libraries | Keep required definitions visible before examples; distinguish a volume/file system, detection signatures, routine arguments, compiled executable files and compatible DLL interfaces. |
+| L030 · assembler, compiler and interpreter | Explain the translation need and software identities before controls. Separate source, translated instructions/executable, CPU execution and displayed output. Link the assembler back to L025. |
+| L030 · shared program | Preserve the structured Read → Add → Store explanation and explicit True/False loop branches; basic pseudocode remains the agreed starting knowledge. |
+| L031–032 · Java and debugging | Identify bytecode/JVM and debugger tools before the diagrams. Distinguish a report window from printed program output. |
+| L028–032 · application checks | Add five focused transfer questions for OS/interface roles, authentication/logs, returned library values, prettyprint/folding and debugging new values. Reuse existing checks and original questions elsewhere. |
+
+The 16 resolved issues include the application-check gap found during final review. Independent review covered all 29 current materials, including the five added questions. In the debugging transfer, Quantity 5 and Delivery 2 produce Cost 10 after one assignment; the watched intended expression is 20 and OUTPUT has not run. This checks reasoning rather than copying the pictured answer.
+
+The current official [Cambridge 2027–2029 syllabus](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf), Version 3 (October 2026), retains the Section 5 translation requirements on p23; its change note concerns the resource link on p43. Teaching follows Cambridge's assembler-software, compiler/interpreter and Java combined-route terminology. The existing Section 7 Cambridge licence conventions are retained; OSI wording is not substituted for the exam convention.
+
+GPT's in-app browser verified all three translators in ordinary and enlarged views: assembly passes, compilation versus execution, edited source versus an older build, interpretation, resets and the zero-iteration case. The compiler retained output 6 from its old build after changing the increment to 4, then produced 12 after rebuilding. Desktop and 390 px views of the revised explanations were inspected. A student trial and physical classroom projection have not been performed.
+
+Final acceptance: 29/29 materials independently passed, 29 objectives and 42 concepts have evidence, 16 issues are resolved and none remain pending. The final full-suite and isolated browser results are recorded in [README](../README.md); its remaining optional public-PDF skip does not imply that the original PDF bytes were reverified in this pass.

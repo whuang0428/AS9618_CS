@@ -57,7 +57,7 @@ test('the nine chapter links lead to numbered sections or the 15-mark boundary',
   for (const lesson of lessons) for (const group of section5Route(lesson.sequenceIndex)) {
     assert.ok(overview.includes(`href="../${lesson.route}/#${group.id}"`));
   }
-  assert.deepEqual(groups.map(g => g.materials.length), [1,5,6,3,3,1,1,4]);
+  assert.deepEqual(groups.map(g => g.materials.length), [1,5,9,4,4,1,1,4]);
   for (const group of groups) for (const material of group.materials) {
     assert.ok(material.html && material.title && material.objectiveIds.length, material.id);
     if (['5.1.2','5.1.3'].includes(group.number)) {
@@ -66,7 +66,9 @@ test('the nine chapter links lead to numbered sections or the 15-mark boundary',
       assert.match(material.html, /Describe|Explain|explain|describe/);
     }
   }
-  assert.deepEqual(groups.find(g => g.number === '5.2.1').materials.map(m => m.id), ['assembler','compiler','interpreter']);
+  assert.deepEqual(groups.find(g => g.number === '5.2.1').materials.map(m => m.id), ['assembler','read-translator-program','compiler','interpreter']);
+  const preparation = groups.find(g => g.number === '5.2.1').materials[1];
+  assert.doesNotMatch(preparation.html, /data-s5-translator=/, 'Reading the source does not start a second translator instance.');
 });
 
 test('worked arithmetic agrees with the executable classroom models', () => {

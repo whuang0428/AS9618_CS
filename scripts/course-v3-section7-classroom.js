@@ -21,7 +21,7 @@
   function leave() {
     hideAnswers();
     directory.open = false;
-    root.querySelectorAll('.s7-reference[open]').forEach(element => { element.open = false; });
+    root.querySelectorAll('.s7-reference[open], .s7-background[open]').forEach(element => { element.open = false; });
   }
   function display(scroll = false) {
     const card = cards[index], topic = card.closest('[data-s7-topic]');
@@ -58,7 +58,12 @@
     const card = target.closest('[data-s7-card]') ?? target.closest('[data-s7-topic]')?.querySelector('[data-s7-card]');
     if (card) {
       index = cards.indexOf(card);
+      for (let element = target; element && element !== card; element = element.parentElement) if (element.matches('details')) element.open = true;
       display(true);
+      if (target.closest('[data-s7-optional]')) {
+        target.querySelector('h4')?.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start' });
+      }
     } else {
       for (let element = target; element && element !== root; element = element.parentElement) if (element.matches('details')) element.open = true;
       target.scrollIntoView({ block: 'start' });
@@ -120,7 +125,7 @@
     button.type = 'button'; button.className = 's7-enlarge';
     button.textContent = material.matches('.s7-lab') ? 'Enlarge interactive' : material.matches('.s7-table-scroll') ? 'Enlarge table' : material.matches('.official-extract') ? 'Enlarge original extract' : 'Enlarge figure';
     const home = document.createComment('teaching material');
-    const heading = material.closest('[data-s7-card]')?.querySelector('.s7-card-heading');
+    const heading = material.closest('[data-s7-card], [data-s7-optional]')?.querySelector('.s7-card-heading');
     if (heading && !material.matches('.official-extract') && !material.closest('details.s7-choice')) heading.append(button);
     else material.before(button);
     material.before(home);

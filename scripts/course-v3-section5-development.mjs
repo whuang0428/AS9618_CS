@@ -24,17 +24,19 @@ export const comparisonMaterials = [{
     + choice('A school distributes a finished application to 200 identical PCs. Which route fits?', 'Build once for those PCs and distribute the executable with its dependencies. Each machine can run it repeatedly.'),
 }];
 
-const javaHost = (name, cpu) => `<section class="s5-java-host"><h4>${name}</h4><p>JVM for ${cpu} interprets the bytecode</p>
+const javaHost = (name, cpu) => `<section class="s5-java-host"><h4>${name}</h4><p>Same bytecode → JVM for ${cpu} → operations executed by the ${cpu} CPU.</p><p>This host’s JVM interprets the bytecode using machine instructions for its own processor.</p>
   <div class="s5-java-console"><code>java Hello</code><samp>Hello!</samp></div></section>`;
 export const javaMaterials = [{
   id: 'java-portability', title: 'Compile once, run the bytecode on two hosts',
-  html: figure('Java console program from source to two host runtimes',
+  html: '<p><strong>Java</strong> is a high-level programming language. In this combined translation route, its compiler first produces <strong>bytecode</strong>: an intermediate instruction format for a <strong>Java Virtual Machine (JVM)</strong>. A JVM is software for a particular platform that runs this bytecode; it is not a physical processor.</p>' +
+    '<ol><li><strong>Compile:</strong> <code>javac Hello.java</code> translates the source file into <code>Hello.class</code>.</li><li><strong>Run in console mode:</strong> <code>java Hello</code> starts the JVM to run that class. In the route shown, the JVM interprets its bytecode using machine instructions for the host CPU.</li><li><strong>Observe:</strong> <code>Hello!</code> is text printed by the running program, not the contents of the bytecode file.</li></ol>' + figure('Java console program from source to two host runtimes',
     `<div class="s5-java-flow">
     <section class="s5-java-source"><h4>Hello.java</h4>${code('class Hello {\n  public static void main(\n      String[] args) {\n    System.out.println("Hello!");\n  }\n}')}
     <div class="s5-java-compile"><strong>Compile</strong><code>javac Hello.java</code></div></section>
     <section class="s5-java-class"><h4>Hello.class</h4><p>Bytecode for a Java Virtual Machine</p><p>Copy this same file to both hosts.</p></section>
     <div class="s5-java-hosts">${javaHost('Windows PC', 'x86-64')}${javaHost('Linux computer', 'Arm64')}</div></div>`,
-    'Compiling to a shared intermediate format makes the class file portable. Each host needs a compatible JVM to execute the bytecode on its processor.')
+    'Compiling to a shared intermediate format makes the class file portable. Bytecode describes operations for the JVM; it is not a universal physical-CPU instruction set. Each host needs its own compatible JVM. The same instruction to display “Hello!” reaches different processors through their JVMs and produces the same output.')
+    + choice('Why does copying Hello.class to another computer still require a compatible JVM there?', 'The class file contains bytecode for a JVM, not machine instructions for every physical CPU. Each computer needs its own compatible JVM to run that bytecode using its processor.')
     + choice('Extension: how does just-in-time compilation fit?', 'A JVM can compile frequently executed bytecode to machine code for its own processor, speeding up subsequent executions. JIT is supporting explanation, not a named Section 5 syllabus requirement.'),
 }];
 
@@ -50,7 +52,7 @@ const watchRows = [
 const ideDebugAsset = '/assets/course-v3/section-5/intellij-debug-controls.png';
 const ideDebugAlt = 'Simplified IntelliJ IDEA layout. The breakpoint is a red dot in the editor gutter beside line 5, which is about to calculate cost. Step Over (F8) is in the Debug toolbar below the editor. The Variables panel shows quantity = 3 and unitPrice = 4.';
 export const ideMaterials = [
-  {id: 'coding-prompts', title: 'Coding · context-sensitive prompts', html: figure('Completing an expression in the price program',
+  {id: 'coding-prompts', title: 'Coding · context-sensitive prompts', html: '<p>An <strong>Integrated Development Environment (IDE)</strong> brings an editor and development tools into one working application. Write the source in its editor, use its build/run controls to call a compiler or interpreter, then use its debugger to pause and inspect execution. The IDE brings these tools together; the selected translator still determines how the program is translated.</p>' + figure('Completing an expression in the price program',
     `<div class="s5-code-completion">${editor('Price calculation', code(inputs + '\nCost ← Quantity * <span class="s5-caret" aria-label="cursor"></span>'))}
     <section class="s5-suggestions"><h4>Identifiers in scope</h4><ul><li><strong>UnitPrice</strong><span>INTEGER · 4</span></li><li>Delivery<span>INTEGER · 2</span></li></ul>
     <p>Accept UnitPrice → <code>3 * 4 = 12</code></p></section></div>`,
@@ -61,11 +63,13 @@ export const ideMaterials = [
     'The diagnostic appears while the programmer types. Adding UnitPrice completes the expression. Using Delivery would also pass this syntax check, even though it gives the wrong price.')},
   {id: 'prettyprint-and-fold', title: 'Presentation · prettyprint, expand and collapse code blocks', html: figure('Three editor views of the same conditional block',
     grid(editor('Before prettyprint', code('IF Quantity > 0 THEN\nCost←Quantity*UnitPrice\nELSE\nCost←0\nENDIF\nOUTPUT Cost')),
-      editor('Prettyprinted and expanded', code('▾ IF Quantity > 0 THEN\n    Cost ← Quantity * UnitPrice\n  ELSE\n    Cost ← 0\n  ENDIF\n  OUTPUT Cost')),
-      editor('Collapsed', code('▸ IF Quantity > 0 THEN …\n  OUTPUT Cost') + '<p class="s5-fold-note">Expand ▸ to see the block again.</p>')),
-    'Prettyprint makes the two branches easier to read. Expanding or collapsing a code block changes the editor view only. With Quantity = 3 and UnitPrice = 4, all three views execute the same code and output 12.')},
+      editor('Prettyprinted', code('IF Quantity > 0 THEN\n    Cost ← Quantity * UnitPrice\nELSE\n    Cost ← 0\nENDIF\nOUTPUT Cost')),
+      editor('Try expanding and collapsing', '<details class="s5-code-fold"><summary><code>IF Quantity &gt; 0 THEN …</code></summary>' + code('IF Quantity > 0 THEN\n    Cost ← Quantity * UnitPrice\nELSE\n    Cost ← 0\nENDIF') + '</details>' + code('OUTPUT Cost') + '<p class="s5-fold-note">Select the IF summary to show or hide its block. OUTPUT stays visible.</p>')),
+    'Prettyprint makes the two branches easier to read. Use the third view to expand or collapse the same code. Only its presentation changes: with Quantity = 3 and UnitPrice = 4, the program still outputs 12.')
+    + choice('Set Quantity to 0. Predict the output before and after prettyprinting or collapsing the IF block. Explain why.', 'All three views output 0. The ELSE branch still runs. Prettyprint changes layout, and collapsing hides editor text; neither removes instructions from the program.')},
   {id: 'debugging-price', title: 'Debugging · breakpoints, single stepping and report window', asset: ideDebugAsset, alt: ideDebugAlt,
-    html: figure('IntelliJ IDEA debugger controls and a worked example of a logic error',
+    html: '<p>A <strong>debugger</strong> helps find errors by controlling execution and inspecting the running program. The example has a logic error: a valid expression uses Delivery where UnitPrice is needed.</p>' +
+    '<ul><li><strong>Breakpoint:</strong> a marked position where execution pauses before the selected instruction.</li><li><strong>Single stepping:</strong> execute one instruction, then pause to inspect its effect.</li><li><strong>Variable and expression watch:</strong> inspect current values and evaluate an expression while paused.</li><li><strong>Report window:</strong> display variable values and how they change as each line runs. This is separate from the program’s printed output.</li></ul>' + figure('IntelliJ IDEA debugger controls and a worked example of a logic error',
     `<figure class="s5-debug-reference">
       <div class="s5-illustration-scroll" role="region" aria-label="IntelliJ IDEA debugger illustration" tabindex="0"><img src="../..${ideDebugAsset}" width="1672" alt="${ideDebugAlt}"></div>
       <figcaption>In the IntelliJ IDEA example, the red dot marks the breakpoint. Selecting <strong>Step Over</strong> runs line 5, sets <code>cost</code> to 12 and pauses at line 6. The pseudocode below applies the same debugging steps to a faulty calculation.</figcaption>
@@ -76,5 +80,6 @@ export const ideMaterials = [
       <tbody>${watchRows.map(([item, before, after]) => `<tr><th scope="row">${item === 'Quantity * UnitPrice' ? '<small>Watched expression</small>' : ''}<code>${item}</code></th><td>${before}</td><td>${after}</td></tr>`).join('')}</tbody></table></section>
       <section class="s5-debug-report"><h4>Report window</h4><ol><li>Before line 4: Quantity = 3, UnitPrice = 4, Delivery = 2; Cost is unset.</li><li>After single stepping line 4: Cost = 6. The other values are unchanged.</li></ol></section>
       <section class="s5-debug-output"><h4>Program output</h4><p><span>Step over line 5</span><samp>6</samp></p><p><span>Replace Delivery with UnitPrice, then rerun</span><samp>12</samp></p></section></div>`,
-    'The breakpoint pauses before the assignment. One step sets Cost to 6. The watched expression still reads 12 and reveals the wrong operand. The report window shows variable values and how they change as each line runs. The separate output pane shows what the program prints.')},
+    'The breakpoint pauses before the assignment. One step sets Cost to 6. The watched expression still reads 12 and reveals the wrong operand. The report window shows variable values and how they change as each line runs. The separate output pane shows what the program prints.')
+    + choice('Try Quantity = 5, UnitPrice = 4 and Delivery = 2. At a breakpoint before line 4, predict the values after one step and explain how you would diagnose the error.', 'Single stepping line 4 stores 10 in Cost. The watched expression Quantity * UnitPrice is 20, showing that the assignment used the wrong operand. The report window records the change in Cost; OUTPUT has not run yet. A context-sensitive prompt or syntax check can accept Delivery because it is a valid name, so neither guarantees the intended calculation. Replace Delivery with UnitPrice and rerun to obtain 20.')},
 ];

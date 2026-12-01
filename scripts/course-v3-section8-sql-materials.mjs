@@ -1,14 +1,16 @@
-import {material,ids,table,figure,pair,panel,flow,note,check,code,workbench} from './course-v3-section8-material-helpers.mjs';
+import {material,ids,table,figure,pair,panel,flow,note,check,code,workbench,esc} from './course-v3-section8-material-helpers.mjs';
 import {libraryTables,libraryDefinitionSql,libraryInsertSql,sqlExamples} from './course-v3-section8-dbms-data.mjs';
-const sample = id => {const item=sqlExamples[id];if(!item)throw new Error(`Missing shared SQL example ${id}`);return code(item.sql)+(item.expected ? table('Expected result for the initial data',item.expected.headers,item.expected.rows) : '')+workbench('sql',id,'Execute or modify the SQL statement');};
+import {section8BridgeExamples} from './course-v3-section8-examples.mjs';
+const sample = id => {const item=sqlExamples[id];if(!item)throw new Error(`Missing shared SQL example ${id}`);return code(item.sql)+(item.expected ? table('Expected result for the initial data',item.expected.headers,item.expected.rows) : '')+workbench('sql',id,'Open this SQL example');};
 const sourceTable = name => {const t=libraryTables.find(t=>t.title===name);return table(`Starting ${name} records`,t.headers,t.rows);};
 const ddl = [
   material('s8-ddl-purpose','Data Definition Language (DDL)',
-    '<p><strong>Data Definition Language (DDL)</strong> is used to create and modify the structure of a database. A table definition states which attributes exist, their types and their constraints. The DBMS maintains this definition and uses it when accepting data.</p>' +
+    '<p>SQL is the language used to write the requests in these examples. <strong>Data Definition Language (DDL)</strong> describes the SQL statements used to create and modify the structure of a database. A table definition states which attributes exist, their types and their constraints. The DBMS maintains this definition and uses it when accepting data.</p>' +
     figure(pair(panel('Before','<p>Member has MemberID, MemberName, SchoolEmail, TutorGroup and Active.</p>'),panel('After ADD Note','<p>The same Member table also permits a Note of up to 80 characters. Existing members are still present.</p>')),'The new attribute changes the schema. It does not by itself add a member or write a note for any member.') +
+    '<p>Inspect Model &amp; schema first. If Member already has Note from the earlier dictionary exercise, the change has already been made: compare that definition with the example below. Running the same ADD again is rejected because the attribute already exists. If Note is absent, load the example and select Run SQL to add it.</p>' +
     sample('alter-column') +
     table('DDL and its effect',['Statement','What changes'],[['CREATE DATABASE LibraryBuild','Creates a separate named database.'],['CREATE TABLE Loan (...)','Defines a table and the attributes / constraints in it.'],['ALTER TABLE Member ADD Note VARCHAR(80)','Changes an existing table definition.']]) +
-    check('Explain why adding a Note attribute uses DDL, whereas changing a stored member name uses DML.', 'Adding a column changes which attributes the table has: DDL. Changing a name replaces one stored field value within the existing definition: DML.'),
+    check('Which action changes the table definition: adding a Note attribute or changing Asha’s stored name? Explain why only one requires DDL.', 'Adding Note changes which attributes the table permits, so it requires DDL. Changing Asha’s name replaces a value within the existing definition. The next card introduces the category for operations on stored data.'),
     ['S8.07-DDL'],ids(7,1)),
 ];
 const dml = [
@@ -44,6 +46,8 @@ const sql = [
       ['ORDER BY LoanID','Arrange the qualifying result rows by increasing identifier.'],
     ]) +
     '<p>Names such as LoanID identify database objects. Values such as 3 and FALSE are literals. Text values use single quotes: <code>MemberName = \'Asha\'</code>. The semicolon terminates the statement. Parentheses can make the intended grouping of conditions explicit.</p>' +
+    table('Before changing AND to OR, test each condition',['LoanID','Returned = FALSE?','Fee >= 3?','Both: AND','At least one: OR'],libraryTables.find(t=>t.title==='Loan').rows.map(row=>[row[0],row[6]?'No':'Yes',row[5]>=3?'Yes':'No',!row[6]&&row[5]>=3?'Yes':'No',!row[6]||row[5]>=3?'Yes':'No'])) +
+    '<p>AND requires two Yes answers on the same row. OR requires at least one. Changing the joining word changes which records qualify; it does not change their stored Fee or Returned values.</p>' +
     table('Predicted result',['LoanID','Fee'],[[203,6],[205,3]]) + workbench('sql','where','Check the prediction in the DBMS') +
     check('State the effect on the result of replacing >= 3 with > 3. State the effect of replacing AND with OR in the original statement.', 'With > 3, loan 205 is excluded and only 203 qualifies. With OR in the original statement, a row needs either condition, so loans 201, 202, 203 and 205 qualify. Loan 204 satisfies neither.'),
     ['S8.08-READ'],ids(8,1,2)),
@@ -66,8 +70,26 @@ const definitions = [
     ]) +
     '<p>In VARCHAR(n), n is the maximum permitted length; VARCHAR(40) therefore allows up to 40 characters. Select a data type according to the values an attribute must store and the operations performed on those values. A card code is text even if some characters are digits; arithmetic on its characters would not represent the business meaning. A date type lets the DBMS reject impossible dates and compare calendar values.</p>' +
     note('REAL stores approximate floating-point values. It is used for Fee in this example. The specified SQL data types are CHARACTER, VARCHAR(n), BOOLEAN, INTEGER, REAL, DATE and TIME.', 'REAL and the required data types') +
+    check('A four-character access code is 0073. Would INTEGER preserve the code as written? Which text type fits a code that must retain four characters?', 'INTEGER represents the number 73, not the four-character code 0073. CHARACTER(4) is a suitable fixed-length text type; the meaning is a code, not a quantity for arithmetic.') +
     check('Explain why VARCHAR(40) is suitable for MemberName and BOOLEAN is suitable for Returned.', 'Names vary in length and contain text, so a bounded variable-length character field fits them. Returned represents one of two logical states and should not be treated as arbitrary text.'),
     ['S8.09-TYPES'],ids(9,2)),
+  material('s8-first-table','Read a two-field table definition first',
+    '<p>This is a <strong>reading-only miniature</strong>. ExampleMember and ExampleLoan are not part of the library. Read and annotate them here; run the complete five-table library script on the later card when building LibraryBuild.</p>' + code(section8BridgeExamples.firstTable) +
+    table('Match each piece of syntax to its job',['Code','Meaning'],[
+      ['CREATE TABLE ExampleMember','Create the definition of a table with this name.'],
+      ['MemberID INTEGER PRIMARY KEY','Define a whole-number field and choose it as the unique, required identifier.'],
+      ['MemberName VARCHAR(40)','Define a text field accepting up to 40 characters.'],
+      ['Parentheses and comma','The parentheses contain the definitions; the comma separates the two fields.'],
+      ['The final semicolon','End the SQL statement. No member record has been inserted.'],
+    ]) +
+    check('Write one additional field definition for a membership-status value that is either TRUE or FALSE. Where does its separating comma go?', 'Add Active BOOLEAN after MemberName VARCHAR(40), with a comma between those field definitions. The final field is followed by the closing parenthesis, not another field-separating comma.'),
+    ['S8.09-TYPES','S8.09-PRIMARY'],ids(9,2,4)),
+  material('s8-first-reference','Add one reference before reading five tables',
+    '<p>Continue the reading-only miniature. ExampleMember must exist before a table can declare a reference to it.</p>' + code(section8BridgeExamples.firstReference) +
+    figure(flow([['Identify this event','LoanID is the unique primary key of ExampleLoan.'],['Identify its borrower','MemberID is a value supplied in the loan record. NOT NULL requires it to be present.'],['Check the reference','REFERENCES ExampleMember(MemberID) requires that identifier to exist in ExampleMember.']]),'The two MemberID fields have different roles: one identifies the parent record; the other refers to it. The reference does not copy the member’s name into the loan.') +
+    check('ExampleMember contains MemberID 1. Predict whether two different loans may both use MemberID 1, and whether either may use MemberID 99.', 'Two loans with different LoanID values may both refer to member 1. MemberID 99 is rejected because no matching parent exists. Repetition of a foreign key is allowed; a missing reference is not.') +
+    '<p>Now transfer the pattern to the full library: MemberCard and Loan refer to Member, Copy refers to Book, and Loan also refers to Copy. Each declaration follows the same parent-key / child-reference pattern.</p>',
+    ['S8.09-PRIMARY','S8.09-FOREIGN'],ids(9,4,5)),
   material('s8-complete-table-definitions','Create table definitions with primary and foreign keys',
     '<p>After connecting to the empty LibraryBuild database, run this complete definition. Create referenced parent tables before their children: Member before MemberCard and Loan; Book before Copy; Copy before Loan.</p>' + code(libraryDefinitionSql) +
     '<p>PRIMARY KEY requires unique, non-null key values. UNIQUE NOT NULL gives SchoolEmail the independent uniqueness and presence required of its candidate-key role. REFERENCES names the parent table and referenced field. Loan’s NOT NULL references require every event to identify an existing member and copy. CHECK (Fee &gt;= 0) rejects negative fees.</p>' + workbench('sql','create-tables','Create the five library tables') +
@@ -111,7 +133,7 @@ const definitions = [
 ];
 const queries = [
   material('s8-query-start','Source data for the SQL examples',
-    '<p>For the following examples, use the original library data: four members and five loans. Continue in SchoolLibrary, or populate your completed LibraryBuild with the supplied records. If earlier operations changed the records, restore the initial data before comparing the result with the expected result shown.</p>' + sourceTable('Member')+sourceTable('Loan')+
+    '<p>For the following examples, use the original library data: four members and five loans.</p><ul><li><strong>SchoolLibrary:</strong> inspect Data first. If earlier operations changed the records, use Restore starting library before comparing with the expected results.</li><li><strong>Your completed LibraryBuild:</strong> use the supplied starter records after creating the five tables. Do not insert the starter records a second time.</li></ul>' + sourceTable('Member')+sourceTable('Loan')+
     '<p>State the expected result before executing each query. Compare it with the returned records and the source tables. The editor also allows the supplied statements to be modified or a new statement to be entered.</p>'+workbench('data'),
     ['S8.10-SELECT'],ids(10,1)),
   material('s8-select','Queries using SELECT and FROM',
@@ -130,11 +152,23 @@ const queries = [
     '<p>The highest fee is 6 for loan 203; the lowest is 0 for loan 204. LoanID ASC provides the secondary sort order: if two fees become equal, the smaller LoanID comes first. Sorting does not by itself remove rows.</p>'+
     check('Identify the clause required to display the highest fees first.', 'ORDER BY Fee DESC sorts the result in descending order of Fee. WHERE specifies the condition used to select records.'),
     ['S8.10-ORDER'],ids(10,3)),
+  material('s8-order-ties','Use the second sort field when two fees tie',
+    '<p>Paper example: suppose loan 205 has Fee 4 instead of 3. This table is a separate what-if; the shared database has not changed. Predict where 202 and 205 belong when sorting by <code>Fee DESC, LoanID ASC</code>.</p>' +
+    table('What-if source fees',section8BridgeExamples.tiedFees.headers,section8BridgeExamples.tiedFees.rows) +
+    check('Which tied loan comes first? What changes if only the second sort direction becomes DESC?', 'Both have Fee 4, so the first expression cannot separate them. LoanID ASC puts 202 before 205. Changing the second expression to LoanID DESC puts 205 before 202; loan 203 with Fee 6 still comes before both.') +
+    '<details class="s8-choice"><summary>Check the complete ordered result</summary>' + table('Fee DESC, LoanID ASC',section8BridgeExamples.tiedFees.headers,[...section8BridgeExamples.tiedFees.rows].sort((a,b)=>b[1]-a[1]||a[0]-b[0])) + '</details>',
+    ['S8.10-ORDER'],ids(10,3)),
   material('s8-aggregates','Aggregate functions: SUM, COUNT and AVG',
     '<p>An aggregate combines values from several rows. With no GROUP BY here, the five Loan records contribute to one summary row.</p>'+sample('aggregate')+
     table('Calculation of aggregate results',['Function','Calculation','Result'],[['SUM(Fee)','2 + 4 + 6 + 0 + 3','15'],['COUNT(*)','Five qualifying records','5'],['AVG(Fee)','15 ÷ 5','3']])+
     '<p>AS gives a result column a readable alias, such as TotalFee. COUNT(*) counts rows; COUNT(attribute) counts non-null values of that attribute. SUM and AVG ignore NULL values. The Fee column is defined as NOT NULL, so all five fees participate.</p>'+
     check('State whether a fee of 0 is included in AVG. Calculate the mean of the three unreturned fees: 2, 6 and 3.', 'Zero is a real value and participates in AVG; it is not NULL. The three unreturned fees total 11, so their average is 11/3, approximately 3.67. Filter the records first to summarise only that set.'),
+    ['S8.10-AGGREGATES'],ids(10,6)),
+  material('s8-aggregate-null','Compare a recorded zero with a missing estimate',
+    '<p>This small paper example is separate from Loan. Its optional Estimate field allows NULL. The real library’s Fee field remains NOT NULL.</p>' +
+    table('EstimateExample: three tasks',section8BridgeExamples.nullEstimates.headers,section8BridgeExamples.nullEstimates.rows.map(row=>row.map(value=>value===null?'NULL':value))) +
+    check('Predict COUNT(*), COUNT(Estimate), SUM(Estimate) and AVG(Estimate). Which count belongs in the mean’s denominator?', 'COUNT(*) is 3 because there are three rows. COUNT(Estimate) is 2 because only two estimates are present. SUM is 0 + 6 = 6 and AVG is 6 / 2 = 3. The recorded zero participates; the absent estimate does not.') +
+    '<p>Replacing the missing estimate with 0 would change the stored meaning and make AVG equal 6 / 3 = 2. Do not silently turn unknown or missing values into zero when calculating a summary.</p>',
     ['S8.10-AGGREGATES'],ids(10,6)),
   material('s8-group-by','Group records using GROUP BY',
     '<p>Suppose the librarian wants a count and total fee for each member. GROUP BY MemberID collects records with the same member identifier. Aggregate each group separately, rather than combining all loans into one total.</p>'+sample('group')+
@@ -142,12 +176,22 @@ const queries = [
     '<p>MemberID 4 has no Loan row, so this Loan-based query has no group for Dara. A selected non-aggregate attribute must be compatible with the grouping; in these examples explicitly list every selected non-aggregate field in GROUP BY.</p>'+
     check('Explain why MemberID should be used when grouping records to calculate one total per member.', 'Different members may share a name. Grouping by that name alone could merge distinct people. Use the unique identity, and include the name as another grouping field when selecting it.'),
     ['S8.10-GROUP'],ids(10,4)),
+  material('s8-group-transfer','Write a grouped result for a different question',
+    '<p>Use the original five Loan records. The librarian now wants one row for returned loans and one for unreturned loans, showing the number of loans and total fee in each group. Before writing SQL, list the LoanID values in each group.</p>' +
+    check('Which field defines the groups? Predict both counts and totals, then write the query. Show FALSE before TRUE.', `Group by Returned. FALSE contains 201, 203 and 205: count 3, total 11. TRUE contains 202 and 204: count 2, total 4. <code>${esc(section8BridgeExamples.groupByReturned.sql)}</code>`) +
+    '<p>Choose Write SQL in the workbench and enter your own statement before opening the answer. The SELECT result must have one row per group, not one per loan.</p>' + workbench('sql','group','Open the editor for your grouped query'),
+    ['S8.10-GROUP','S8.10-AGGREGATES'],ids(10,4,6)),
   material('s8-inner-join','Queries using INNER JOIN',
     '<p>Use two tables when the required answer contains facts stored separately. Member supplies MemberName; Loan supplies LoanID. The ON condition matches the foreign key to the referenced primary key.</p>'+sample('join')+
     figure(flow([['Identify the first Loan record','Its MemberID is 1.'],['Find a matching Member','Member.MemberID 1 identifies Asha.'],['Produce one joined row','Asha, 201.'],['Repeat for the other loans','Asha appears again for 202; Ben appears for 203 and 205.']]),'Matching one member to several loans legitimately produces several result rows.')+
     '<p>INNER JOIN includes only matching pairs. Dara has no Loan row and therefore does not appear. Qualified names such as Member.MemberID make the table owning a field explicit, especially when both tables use the same field name.</p>'+
     check('Explain why Dara does not appear in the result of this INNER JOIN query.', 'INNER JOIN returns records with matching values in both tables. Dara has no matching Loan record, so the query does not include her in the result.'),
     ['S8.10-JOIN'],ids(10,5)),
+  material('s8-join-transfer','Build a join from the information requested',
+    '<p>Request: show the borrower’s name and fee for each unreturned loan, in LoanID order. Start from the original data. Decide which table supplies each requested field before writing SQL.</p>' +
+    check('Name the two tables, the matching fields and the filter. Then write the query and predict its three result rows.', `Member supplies MemberName; Loan supplies Fee, Returned and LoanID. Match their MemberID fields, then keep Returned = FALSE. <code>${esc(section8BridgeExamples.joinUnreturned.sql)}</code> The rows are (Asha, 2), (Ben, 6), (Ben, 3). Ben appears twice because he has two qualifying loans.`) +
+    workbench('sql','join','Open the editor for your joined query'),
+    ['S8.10-JOIN','S8.10-WHERE'],ids(10,5,2)),
   material('s8-combined-query','A query combining INNER JOIN, WHERE, GROUP BY and ORDER BY',
     '<p>Request: for each member with outstanding loans, show their member identifier, name, number of outstanding loans and total fee. Display the results in descending order of total fee.</p>'+sample('combined')+
     table('Stages used to determine the query result',['Stage','Remaining information'],[
@@ -160,6 +204,13 @@ const queries = [
     note('These stages describe the logical result of the query. The DBMS may select a different physical execution plan that produces the same result.', 'Logical processing and execution plan')+
     check('Explain the effect of changing WHERE Returned = FALSE to WHERE Returned = TRUE on the counts and totals.', 'The condition selects returned loans 202 and 204 before grouping. Asha has COUNT = 1 and SUM = 4; Chen has COUNT = 1 and SUM = 0. Ben no longer appears because neither of his loans is returned. In descending order of total fee, Asha appears before Chen.'),
     ['S8.10-SELECT','S8.10-WHERE','S8.10-ORDER','S8.10-GROUP','S8.10-JOIN','S8.10-AGGREGATES'],ids(10,1,2,3,4,5,6)),
+  material('s8-data-change-sequence','Follow three changes in the same database',
+    '<p>The next three cards form one continuous sequence: register Elena, record loan 203 as returned, then remove loan 204.</p><ol><li><strong>Check the starting data.</strong> In Data, confirm four members and five loans. If they have changed, use Restore starting library before beginning, or use a fresh LibraryBuild populated with the supplied records. Reset replaces shared changes.</li><li><strong>Select a user.</strong> Use Librarian or Administrator, then select Select user.</li><li><strong>Run the three operations in order.</strong> Check the counts after each operation. Do not reset between them.</li></ol>' +
+    table('Predict the counts through the sequence',['Moment','Member records','Loan records'],[
+      ['Before INSERT',4,5],['After registering Elena',5,5],['After UPDATE of loan 203',5,5],['After DELETE of loan 204',5,4],
+    ]) +
+    '<p>Opening the next example changes the SQL shown in the editor, not the stored records. If you try one operation independently, inspect its required starting record and compare changes relative to your own starting counts.</p>',
+    ['S8.11-INSERT','S8.11-UPDATE','S8.11-DELETE'],ids(11,1,2,3)),
   material('s8-insert','Add records using INSERT INTO',
     '<p>Register Elena before she borrows. Name the target fields, then supply one matching value for each field in the same order. The database definition still applies: MemberID and SchoolEmail must be unique and required values must be present.</p>'+sample('insert')+
     table('Expected new Member record',['MemberID','MemberName','SchoolEmail','TutorGroup','Active'],[[5,'Elena','elena@school.example','8B','TRUE']])+
@@ -175,7 +226,7 @@ const queries = [
   material('s8-delete','Delete records using DELETE FROM',
     '<p>The following statement removes the completed borrowing record with LoanID 204. Preview the target, execute the deletion and verify the remaining records. Removing an event is different from marking it returned.</p>'+code('SELECT LoanID FROM Loan WHERE LoanID = 204;')+sample('delete')+
     table('Expected remaining loans',['LoanID'],[[201],[202],[203],[205]])+
-    '<p>All four Member records remain, including Chen. The Loan table definition also remains. Without WHERE, DELETE targets every row of the named table. Deleting a referenced parent instead may be rejected by the foreign-key constraint.</p>'+
+    '<p>Every Member record present before this DELETE remains, including Chen. If you registered Elena on the INSERT card, all five members remain. From an independently restored starting dataset, all four remain. The Loan table definition also remains. Without WHERE, DELETE targets every row of the named table. Deleting a referenced parent instead may be rejected by the foreign-key constraint.</p>'+
     check('Identify the command required to record that a loan has been returned while retaining the borrowing record.', 'UPDATE changes the Returned value while retaining the event. DELETE removes the event record. The required operation is therefore UPDATE.'),
     ['S8.11-DELETE'],ids(11,2)),
   material('s8-sql-independent-check','SQL practice questions',

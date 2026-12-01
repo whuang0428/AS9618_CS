@@ -6,6 +6,8 @@ import { PGlite } from '../web/assets/vendor/pglite/index.js';
 import { section8Databases, section8SqlCases, section8Ddl } from './course-v3-section8-sql.mjs';
 import { sqlLabConfigs, sqlLabMarkup } from './course-v3-section8-sql-labs.mjs';
 import { createSqlSession } from './course-v3-section8-sql-worker.js';
+import { librarySetupSql, sqlExamples } from './course-v3-section8-dbms-data.mjs';
+import { section8BridgeExamples } from './course-v3-section8-examples.mjs';
 
 const value = (cell) => typeof cell === 'boolean' ? Number(cell) : typeof cell === 'string' && /^-?\d+(?:\.\d+)?$/.test(cell) ? Number(cell) : cell;
 const rows = (result) => result.rows.map((row) => (Array.isArray(row) ? row : result.fields.map(({ name }) => row[name])).map(value));
@@ -31,6 +33,57 @@ test('every retained SQL example produces the expected records in real PostgreSQ
       const actual = item.inspect ? await db.query(item.inspect, [], { rowMode: 'array' }) : result.at(-1);
       assert.deepEqual(rows(actual), item.expectedRows, name);
     }
+  } finally { await db.close(); }
+});
+
+test('the two-table reading example enforces its keys without changing the library tables', async () => {
+  const db = await PGlite.create();
+  try {
+    await db.exec(librarySetupSql);
+    await db.exec(section8BridgeExamples.firstTable);
+    await db.exec(section8BridgeExamples.firstReference);
+    await db.exec("INSERT INTO ExampleMember VALUES (1, 'Asha'); INSERT INTO ExampleLoan VALUES (201, 1), (202, 1);");
+    assert.deepEqual(rows(await db.query('SELECT LoanID, MemberID FROM ExampleLoan ORDER BY LoanID;')),[[201,1],[202,1]]);
+    await assert.rejects(db.exec('INSERT INTO ExampleLoan VALUES (203, 99);'),{code:'23503'});
+    await assert.rejects(db.exec('INSERT INTO ExampleLoan VALUES (203, NULL);'),{code:'23502'});
+    await assert.rejects(db.exec('INSERT INTO ExampleLoan VALUES (201, 1);'),{code:'23505'});
+    assert.deepEqual(rows(await db.query('SELECT (SELECT COUNT(*) FROM Member) AS membercount, (SELECT COUNT(*) FROM Loan) AS loancount;')),[[4,5]]);
+  } finally { await db.close(); }
+});
+
+test('transfer queries, missing values and tied sorting produce the stated teaching results', async () => {
+  const db = await PGlite.create();
+  try {
+    await db.exec(librarySetupSql);
+    for(const name of ['groupByReturned','joinUnreturned']) {
+      const example=section8BridgeExamples[name];
+      assert.deepEqual(rows(await db.query(example.sql)),example.rows.map(row=>row.map(value)),name);
+    }
+    await assert.rejects(db.exec(section8BridgeExamples.misspelledField),{code:'42703'});
+    assert.deepEqual(rows(await db.query('SELECT MemberID, MemberName FROM Member ORDER BY MemberID;')),[[1,'Asha'],[2,'Ben'],[3,'Chen'],[4,'Dara']]);
+    await db.exec('CREATE TEMP TABLE EstimateExample (TaskID INTEGER, Estimate INTEGER); CREATE TEMP TABLE FeeExample (LoanID INTEGER, Fee REAL);');
+    for(const row of section8BridgeExamples.nullEstimates.rows) await db.query('INSERT INTO EstimateExample VALUES ($1, $2);',row);
+    assert.deepEqual(rows(await db.query('SELECT COUNT(*) AS allrows, COUNT(Estimate) AS recorded, SUM(Estimate) AS total, AVG(Estimate) AS mean FROM EstimateExample;')),[[3,2,6,3]]);
+    await db.exec('UPDATE EstimateExample SET Estimate = 0 WHERE Estimate IS NULL;');
+    assert.deepEqual(rows(await db.query('SELECT COUNT(Estimate), AVG(Estimate) FROM EstimateExample;')),[[3,2]]);
+    for(const row of section8BridgeExamples.tiedFees.rows) await db.query('INSERT INTO FeeExample VALUES ($1, $2);',row);
+    assert.deepEqual(rows(await db.query('SELECT LoanID FROM FeeExample ORDER BY Fee DESC, LoanID ASC;')),[[203],[202],[205],[201],[204]]);
+    assert.deepEqual(rows(await db.query('SELECT LoanID FROM FeeExample ORDER BY Fee DESC, LoanID DESC;')),[[203],[205],[202],[201],[204]]);
+    await assert.rejects(db.exec('UPDATE Loan SET Fee = NULL WHERE LoanID = 201;'),{code:'23502'});
+    assert.deepEqual(rows(await db.query('SELECT LoanID, Fee FROM Loan ORDER BY LoanID;')),[[201,2],[202,4],[203,6],[204,0],[205,3]],'Paper examples must not change the shared library fixture');
+  } finally { await db.close(); }
+});
+
+test('the continuous INSERT UPDATE DELETE sequence retains Elena and every other member', async () => {
+  const db = await PGlite.create();
+  try {
+    await db.exec(librarySetupSql);
+    for(const [name,counts] of [['insert',[5,5]],['update',[5,5]],['delete',[5,4]]]) {
+      await db.exec(sqlExamples[name].sql);
+      assert.deepEqual(rows(await db.query('SELECT (SELECT COUNT(*) FROM Member) AS membercount, (SELECT COUNT(*) FROM Loan) AS loancount;')),[counts],name);
+    }
+    assert.deepEqual(rows(await db.query('SELECT MemberID, MemberName FROM Member WHERE MemberID IN (3,5) ORDER BY MemberID;')),[[3,'Chen'],[5,'Elena']]);
+    assert.deepEqual(rows(await db.query('SELECT Fee, Returned FROM Loan WHERE LoanID = 203;')),[[0,1]]);
   } finally { await db.close(); }
 });
 

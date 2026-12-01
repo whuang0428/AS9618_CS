@@ -1,5 +1,6 @@
 import { renderSection6Lab } from './course-v3-section6-labs.mjs';
 import { checkDigitExample, checkDigitWeights, parityExample, blockCounts } from './course-v3-section6-examples.mjs';
+import securityModels from './course-v3-section6-models.js';
 
 // Editable teaching figures. Official extracts remain separate from these explanations.
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -8,7 +9,7 @@ const panel = (title, body, tone = '') => `<div class="s6-panel ${tone}"><h4>${t
 const pair = (...items) => `<div class="s6-pair">${items.join('')}</div>`;
 const flow = nodes => `<ol class="s6-flow">${nodes.map(([title, body]) => `<li><strong>${title}</strong><span>${body}</span></li>`).join('')}</ol>`;
 const facts = items => `<ul class="s6-facts">${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
-const exam = (text, title = 'Exam description') => `<aside class="s6-exam-description"><h4>${title}</h4><p>${text}</p></aside>`;
+const exam = (text, title = 'Exam description') => `<aside class="s6-exam-description"><h4>${title}</h4>${Array.isArray(text) ? `<ol>${text.map(step => `<li>${step}</li>`).join('')}</ol>` : `<p>${text}</p>`}</aside>`;
 const source = (...items) => `<aside class="s6-source-note" aria-label="Exam evidence"><strong>Exam evidence</strong>${items.map(item => `<span>${item}</span>`).join('')}</aside>`;
 const table = (title, headers, rows) => `<div class="s6-table-scroll" tabindex="0" role="region" aria-label="${esc(title)}"><table><caption>${title}</caption><thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((cell, i) => i ? `<td>${cell}</td>` : `<th scope="row">${cell}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const badge = (text, good = true) => `<strong class="s6-result ${good ? 's6-pass' : 's6-fail'}">${text}</strong>`;
@@ -16,6 +17,7 @@ const record = (title, value, detail = '') => `<div class="s6-record"><span>${ti
 const arrow = label => `<div class="s6-arrow"><span aria-hidden="true">→</span><small>${label}</small></div>`;
 const strip = (...items) => `<div class="s6-diagram-strip">${items.join('')}</div>`;
 const material = (id, title, html) => ({ id, title, html });
+const check = (prompt, answer) => `<aside class="s6-callout"><h4>Pause and explain</h4><p>${prompt}</p><details class="exam-reveal s6-choice"><summary>Check your explanation — teacher-written</summary><p>${answer}</p></details></aside>`;
 
 const icons = {
   file: '<path d="M20 7h22l12 12v38H20zM42 7v14h12M28 32h18M28 41h18M28 50h11"/>',
@@ -97,35 +99,72 @@ const measures = [
       'Use a long, hard-to-guess password, keep it secret and limit repeated failed attempts. A stolen correct password can be used by an impostor; passing the check does not prove that the real owner typed it.') +
     exam('The user enters a username and password. The system checks that the password is correct for that account before allowing access; a difficult-to-guess password helps prevent unauthorised access.') +
     source('9618/13/O/N/23 · Q3(a)(iii) · passwords as a system protection measure (QP p4; MS p4).', '9618/13/O/N/25 · Q5(d), 4 marks · authentication and permissions protect database data (QP p8; MS p9).')),
-  material('s6-signature-prerequisites', 'Before signing · message, digest and keys',
-    figure(flow([['Message', 'The actual document, such as “Student AB012: 46”.'], ['Digest', 'A hashing algorithm produces a fixed-length value from the message.'], ['Digital signature', 'The sender encrypts the digest using the sender’s private key. The receiver decrypts the signature using the corresponding sender public key.']]) +
+  material('s6-encryption-overview', 'Encryption · protect readable content',
+    exam('Encryption uses an algorithm and a key to transform readable plaintext into ciphertext. Someone intercepting it cannot understand the content without the appropriate decryption key. Section 6.1.6 follows the complete process.') +
+    '<p class="s6-callout">A key is a value used by the algorithm. In this encryption example the same secret value recovers the message. The signature example that follows uses two related keys with different jobs.</p>' +
+    renderSection6Lab('encryption', { id: 's6-encryption-overview-lab', variant: 'overview' }) +
+    source('9618/11/M/J/25 · Q7(a), 3 marks · key, ciphertext and unreadability if intercepted (QP p12; MS p11).')),
+  material('s6-signature-problem', 'Why sign a message that anyone can read?',
+    figure(strip(record('Teacher sends', 'Student AB012: 46'), arrow('Message changed in transit'), record('Office receives', 'Student AB012: 64')),
+      'The office must decide whether this is the unchanged message approved by the teacher. Readable text alone cannot answer that question. A digital signature supplies checking evidence about the sender and the signed content; hiding the message is a separate job.') +
+    check('If the office can still read the mark, does that show the signature has failed? What needs checking?', 'No. A signature need not hide the message. Check that the signed content verifies using the teacher’s trusted public key; a readable but altered message must fail that check.')),
+  material('s6-signature-digest', 'First compare the content: calculate a digest',
+    figure(table('One hash algorithm, two messages', ['Message', 'Digest in this teaching model', 'What to compare'], [
+      ['Student AB012: 46', securityModels.digest('Student AB012: 46'), 'Calculating again from exactly this message gives this same value.'],
+      ['Student AB012: 64', securityModels.digest('Student AB012: 64'), 'Changing the two digits changes the value in this example.'],
+    ]), 'A hashing algorithm follows a fixed procedure to produce a fixed-length summary called a digest. Here both results contain eight hexadecimal characters. You need to understand the comparison, not calculate this demonstration’s hash by hand.') +
+    '<p class="s6-callout">The receiver hashes the message actually received. Different messages can share a digest, so a digest is not a unique identity for every possible message. It also does not establish whether the original mark is factually correct.</p>' +
+    check('Suppose someone replaces both the message and an unsigned digest with newly calculated values. Would matching digests alone identify the teacher?', 'No. Anyone who knows the hash algorithm can calculate a digest. The receiver needs evidence tied to the teacher, which is why the next step signs the digest using the teacher’s private key.')),
+  material('s6-signature-prerequisites', 'Bind the digest to the sender: two related keys',
+    figure(flow([['Teacher’s message', 'Start with the readable mark and calculate its digest.'], ['Create the digital signature', 'In this simplified exam model, the sender encrypts the digest using the sender’s private key.'], ['Check the signature', 'The receiver decrypts the signature using the corresponding sender public key, then compares the recovered digest with a fresh hash of the received message.']]) +
       pair(panel('Private key', `${icon('lock')}<p>Kept secret by the sender. Used to create the signature.</p>`), panel('Trusted public key', `${icon('person')}<p>Available to the receiver and reliably associated with the sender. Used to check the signature.</p>`)),
-      'This simplified model encrypts the digest to create the signature and decrypts the signature to recover the digest. The hash itself is not reversed.') +
+      'The keys have different jobs: the teacher’s secret key creates the signature; the corresponding trusted public key checks it. Knowing the public key does not provide the private key needed to create the teacher’s signature. Recovering the signed digest does not reverse the hash into the original message.') +
     source('9618/11/M/J/25 · Q7(b), 5 marks · hash, digest, signature and receiver comparison (QP p12; MS p11).')),
   material('s6-signature-process', 'Digital signatures · create, send and verify', renderSection6Lab('signature', { id: 's6-signature-lab' }) +
-    exam('The sender hashes the message to produce a digest, encrypts the digest to create the digital signature, and sends the message and signature. The receiver decrypts the signature to reproduce the digest, hashes the received message using the same hashing algorithm and compares the two digests. If they match, the document has not changed in this example. The sender’s private key creates the signature; the corresponding sender public key is used to check it. The signature does not hide the message.') +
+    exam([
+      '<strong>Sender: hash.</strong> Apply the hashing algorithm to the message to produce a digest.',
+      '<strong>Sender: sign and send.</strong> Encrypt the digest using the sender’s private key to create the digital signature. Send the message and signature.',
+      '<strong>Receiver: recover and hash.</strong> Decrypt the signature using the corresponding sender public key to reproduce the digest. Hash the received message using the same hashing algorithm.',
+      '<strong>Receiver: compare.</strong> Compare the two digests. If they match, the document has not changed in this example.',
+    ]) + '<p class="s6-callout">The signature does not hide the message. Encryption for confidentiality is a separate operation.</p>' +
     source('9618/11/M/J/25 · Q7(b), 5 marks · creating and checking a digital signature (QP p12; MS p11).')),
+  material('s6-signature-contrast', 'Try three cases: unchanged, altered and wrong key',
+    table('Use the same original message and signature in all three cases', ['Run', 'Change only this input', 'What to watch'], [
+      ['1 · Unchanged', 'Replacement off; public key A', 'Compare the signed digest with the hash of the received message: they match.'],
+      ['2 · Altered in transit', 'Replacement on: room A becomes room B; keep public key A', 'The original signature stays fixed; the received-message digest differs.'],
+      ['3 · Wrong public key', 'Replacement off; select public key B', 'The content is unchanged, but this key cannot verify the signature made with private key A.'],
+    ]) +
+    check('Predict each result before returning to the experiment. Then consider a new case: the teacher mistakenly signs mark 64 and it arrives unchanged. Can a passing signature check prove the real mark was 64?', 'Runs 1, 2 and 3 give PASS, FAIL and FAIL respectively. A signature can support the sender and unchanged signed content; it cannot establish that the teacher’s original value was true. An unchanged signed mistake can pass.')),
   material('s6-biometrics', 'Biometrics · enrol first, then compare a new capture',
     figure('<div class="s6-biometric-lanes"><div><h4>Enrolment · first registration</h4>' + flow([['Capture', 'A sensor captures the legitimate user’s fingerprint or face.'], ['Extract features', 'Record distinguishing features as a reference template.'], ['Associate', 'Store the protected template with the correct account.']]) + '</div><div><h4>Authentication · later attempt</h4>' +
       strip(`<div class="s6-biometric-print">${icon('fingerprint')}<strong>New capture</strong></div>`, arrow('Compare features'), `<div class="s6-biometric-print">${icon('fingerprint')}<strong>Stored template</strong></div>`) +
       '<div class="s6-match-gate">Sufficient match? <span>Yes → accept the identity claim</span><span>No → reject or try again</span></div></div></div>' +
       table('A match is a decision, not certainty', ['Actual person', 'System decision', 'Meaning'], [['Registered user', 'Rejected', 'False rejection, for example after a poor capture.'], ['Impostor', 'Accepted', 'False acceptance: an incorrect match.']]),
       'Biometric authentication uses a physical or behavioural characteristic. A match is followed by a separate access-rights decision. The face-recognition exam example also includes AI training; that is not a required step to describe every biometric device.') +
+    figure('<svg class="s6-biometric-feature" viewBox="0 0 430 120" role="img" aria-label="Simplified fingerprint ridges: the circled point is a ridge ending, where the middle ridge stops."><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M20 30C70 15 135 15 220 30M20 60C70 45 120 45 170 60M20 90C70 75 135 75 220 90"/><circle cx="170" cy="60" r="13"/><path d="M184 60H245"/></g><text x="255" y="65" class="s6-grid-label">Ridge ending</text></svg>',
+      'The circled ridge ending is one identifiable feature: a point where a ridge stops. A reference template can record the positions and directions of such features. Compare corresponding features in a fresh capture, allowing for capture variation. This simplified drawing illustrates one feature; one matching point alone does not authenticate a person, and you do not need to calculate a matching score.') +
     exam('Capture the user’s biometric features and compare them with the stored reference for that user. A sufficient match permits authentication. Examples include fingerprints, facial features and iris patterns.') +
     source('9618/11/M/J/24 · Q5(c)(ii), 4 marks · capture a face, analyse features and determine a likely match (QP p12; MS p6).') +
     '<figure class="s6-visual s6-fingerprint-reference" data-s6-figure><img src="../../assets/course-v3/section-6/nist-biometric-fingerprints.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="NIST illustration containing six coloured fingerprint images with visible ridge patterns."><figcaption><strong>Fingerprint features in context.</strong> Notice the ridge patterns. The colours illustrate the fingerprints; they are not authentication scores. This image supplements the capture-and-compare process above. Credit: <a href="https://www.nist.gov/image/biometric-fingerprints-colored">N. Hanacek/NIST</a>.</figcaption></figure>'),
-  material('s6-firewall-process', 'Firewall · inspect traffic against rules', renderSection6Lab('firewall', { id: 's6-firewall-lab' }) +
+  material('s6-firewall-first-rule', 'A first firewall decision: may this request reach the website?',
+    '<p>A firewall is a security system that checks and filters network traffic using configured rules. It can be implemented in software on a computer or in a network device.</p>' +
+    figure(strip(record('Outside the school', 'Incoming TCP request'), arrow('Pass through firewall'), record('School public server', 'Requested service')) +
+      table('A deliberately small rule set for new incoming requests', ['Rule', 'Meaning', 'Decision'], [
+        ['1 · Public web server, TCP port 443', 'The request is for the school’s secure website.', 'Allow'],
+        ['2 · Anything else', 'This request does not match the permitted service.', 'Deny'],
+      ]), 'A port number identifies the destination service. Here 443 identifies the web service; 22 identifies a different service. Keep direction, server and protocol fixed and change only the destination port. The firewall compares that information with the rules, then allows or blocks the traffic.') +
+    check('Predict the result for port 443 and for port 22. Does allowing the request prove that its contents are harmless?', 'Port 443 matches rule 1 and is allowed. Port 22 does not match, so rule 2 denies it. Allow means the request satisfies these traffic rules; it does not mean every permitted file or message is safe.')),
+  material('s6-firewall-process', 'Extend the firewall example: direction, connections and location',
+    '<aside class="s6-callout"><h4>Try one change at a time</h4><ol><li><strong>Set the starting case:</strong> Network boundary, Inbound, Public web server; both checkboxes off.</li><li><strong>Compare two ports:</strong> run once with 443, then again with 22.</li><li><strong>Extend the comparison:</strong> return to the starting case, then change one condition: an existing permitted connection, traffic direction, firewall location, or a path that bypasses the filter.</li></ol><p>This extended model adds existing-connection and outgoing rules to the first example.</p></aside>' +
+    renderSection6Lab('firewall', { id: 's6-firewall-lab' }) +
     exam('A firewall checks incoming and outgoing traffic against configured rules, such as permitted addresses or ports. It allows matching traffic and blocks traffic that fails the rules. A host firewall protects one computer; a network firewall filters traffic that crosses the network boundary.') +
     source('9618/11/M/J/24 · Q5(c)(i), 3 marks · incoming/outgoing traffic, rules and blocking (QP p12; MS p6).', '9618/12/M/J/24 · Q3(a)(i), 3 marks · this question excludes authentication (QP p5; MS p5).')),
-  material('s6-antivirus-process', 'Anti-virus software · recognise and isolate infection', renderSection6Lab('antivirus', { id: 's6-antivirus-lab' }) +
+  material('s6-antivirus-process', 'Anti-virus software · recognise and isolate infection', '<p class="s6-callout">A <strong>virus signature</strong> is a pattern used to recognise known malicious code. In this experiment V1 and V2 label those patterns; the detection database lists the patterns it recognises. A virus signature is different from a private-key digital signature used to verify a message.</p>' + renderSection6Lab('antivirus', { id: 's6-antivirus-lab' }) +
     exam('Anti-virus software scans files or memory for known virus signatures and may monitor suspicious behaviour. When it detects a virus, it blocks execution, quarantines the infected file or removes the infection. Update its definitions so that it can recognise newly identified viruses.') +
     source('9618/13/M/J/23 · Q6(b), 2 marks · scanning, known definitions, isolation or removal (QP p11; MS p9).', '9618/13/O/N/23 · Q8(c), 3 marks · reducing malware risks (QP p12; MS p9).')),
   material('s6-antispyware-process', 'Anti-spyware · detect collection and stop further disclosure', renderSection6Lab('antispyware', { id: 's6-antispyware-lab' }) +
     exam('Anti-spyware scans for recognised spyware or suspicious monitoring activity and removes, disables or quarantines it. Keep its definitions updated. Removing spyware stops further local collection, but does not retrieve information already sent to another person.') +
     source('9618/13/M/J/23 · Q6(b), 2 marks · anti-spyware is an accepted protection tool (QP p11; MS p9).')),
-  material('s6-encryption-overview', 'Encryption · protect readable content', renderSection6Lab('encryption', { id: 's6-encryption-overview-lab', variant: 'overview' }) +
-    exam('Encryption uses an algorithm and a key to transform readable plaintext into ciphertext. Someone intercepting it cannot understand the content without the appropriate decryption key. Section 6.1.6 follows the complete process.') +
-    source('9618/11/M/J/25 · Q7(a), 3 marks · key, ciphertext and unreadability if intercepted (QP p12; MS p11).')),
   material('s6-complementary-controls', 'Use complementary controls',
     table('Different controls answer different questions', ['Control', 'Question it answers', 'What still needs another control'], [
       ['Account + authentication', 'Does this evidence match the claimed identity?', 'Which files may this account read or change?'],
@@ -162,10 +201,11 @@ const threats = [
       'Phishing is a social-engineering attack. The deception works through the victim’s response; malware does not have to be installed for the attacker to obtain the information.') +
     source('9618/12/O/N/23 · Q5(c) · phishing email description (QP p8; MS p6).', '9618/13/O/N/23 · Q8(b), 2 marks · compare phishing with pharming (QP p12; MS p8).')),
   material('s6-pharming-route', 'Pharming · the destination changes despite the intended address',
-    figure(pair(panel('Normal route', strip(record('Typed domain', 'school.example'), arrow('Correct lookup'), record('Expected server', 'School sign-in'))),
-      panel('Changed route', strip(record('Same typed domain', 'school.example'), arrow('Altered address lookup'), record('Attacker’s server', 'Imitation sign-in')), 's6-negative')) +
+    '<p>Recall <a href="../lesson-014/#dns-delivery">Section 2: resolve the name, then request the page</a>. The name lookup supplies an IP address; the web server at the destination supplies the page. Here the lookup result changes while the typed domain stays the same.</p>' +
+    figure(pair(panel('Normal route', strip(record('Typed domain', 'school.example'), arrow('Lookup returns 192.0.2.10'), record('Expected server', '192.0.2.10', 'School sign-in'))),
+      panel('Changed route', strip(record('Same typed domain', 'school.example'), arrow('Changed lookup returns 198.51.100.20'), record('Attacker’s server', '198.51.100.20', 'Imitation sign-in')), 's6-negative')) +
       '<div class="s6-callout">The user may type the genuine domain. Malicious changes to name resolution or local configuration redirect the request to another destination.</div>',
-      'Pharming redirects a user to a fake website, where private information may be collected. Unlike the phishing email route, it need not depend on persuading the victim to click the supplied link.') +
+      'These IP addresses are reserved documentation examples. Pharming redirects a user to a fake website, where private information may be collected. Unlike the phishing email route, it need not depend on persuading the victim to click the supplied link.') +
     facts(['Both phishing and pharming can imitate a trusted organisation and seek personal information.', 'Phishing centres on a deceptive message and user response.', 'Pharming centres on a changed route to a website.']) +
     source('9618/13/O/N/23 · Q8(b), 2 marks · one difference and one similarity (QP p12; MS p8).', '9618/11/O/N/25 · Q8(a) · identifying pharming from redirection (QP p14; MS p13).')),
 ];
@@ -177,7 +217,7 @@ const precautions = [
       ['Spyware', 'Use updated anti-spyware; install software only from trusted sources.', 'Detects and disables software that secretly monitors or sends information.', 'Remove it, then change exposed passwords through a trusted system. Information already disclosed may remain with the recipient.'],
       ['Hackers', 'Use strong authentication, appropriate access rights, patches and firewall rules.', 'Makes unauthorised entry harder, closes known weaknesses and limits permitted actions or connections.', 'Disable compromised access, repair the exploited weakness and restore trusted operation. Investigate which data was accessed or changed.'],
       ['Phishing', 'Filter suspicious messages; check requests through a known independent contact; avoid unknown links or attachments.', 'Reduces deceptive messages and prevents the requested disclosure to an impostor.', 'If passwords were supplied, change them using the genuine service and report the attempt.'],
-      ['Pharming', 'Use updated anti-malware and protect local/router/DNS settings; heed certificate warnings and independently verify suspicious destinations.', 'Reduces malicious redirection and gives the user a reason to stop before entering private information.', 'Remove the cause of redirection and restore trusted settings; change details disclosed at the fake site.'],
+      ['Pharming', 'Use updated anti-malware and protect local/router/DNS settings; verify suspicious destinations through a known, independent contact before supplying private information.', 'Reduces malicious redirection and gives the user a reason to stop before entering private information.', 'Remove the cause of redirection and restore trusted settings; change details disclosed at the fake site.'],
     ]) +
     exam('Identify a suitable measure and explain the link: what it checks or changes, which stage of the threat it interrupts, and how this reduces the stated risk. A firewall is not a general cure for every malicious file, and encryption does not stop deletion.') +
     source('9618/12/O/N/25 · Q5(e), 3 marks · matching threats, descriptions and precautions (QP p9; MS p8).', '9618/13/O/N/23 · Q8(c), 3 marks · explaining malware risk reduction (QP p12; MS p9).') +
@@ -240,7 +280,7 @@ const validationChecks = [
     'A range check tests whether a value lies between stated lower and upper bounds. For example, accept a mark only if 0 ≤ Mark ≤ 75.',
     source('9618/13/O/N/25 · Q7(e), 3 marks across three algorithms · identifying a range check (QP p14; MS p12).')),
   ruleCard('s6-format-check', 'Format check', 2,
-    '<div class="s6-pattern-key"><span class="s6-letter">Uppercase letter</span><span class="s6-digit">Digit</span></div>' +
+    '<p class="s6-callout">For the next four examples, a Student ID must contain two uppercase letters followed by four digits. The format, length, presence and existence checks ask different questions about that field.</p><div class="s6-pattern-key"><span class="s6-letter">Uppercase letter</span><span class="s6-digit">Digit</span></div>' +
     pair(panel('Required: two letters, then four digits', codeTiles('AB0123', ['s6-letter','s6-letter','s6-digit','s6-digit','s6-digit','s6-digit']) + badge('Pattern matches')),
       panel('A digit appears in a letter position', codeTiles('A10123', ['s6-letter','s6-wrong','s6-digit','s6-digit','s6-digit','s6-digit']) + badge('Pattern fails', false))),
     'The format rule checks the type and order of characters. The two entries have the same length, but only the first fits this pattern.',
@@ -254,13 +294,13 @@ const validationChecks = [
     source('9618/13/M/J/23 · Q4(d)(i), 2 marks · the required registration number has six characters (QP p8; MS p7).')),
   ruleCard('s6-presence-check', 'Presence check', 4,
     pair(panel('Required student ID is blank', '<div class="s6-form-field"><span>Student ID *</span><code class="s6-empty-field">No entry</code></div>' + badge('Presence fails', false)),
-      panel('A value has been supplied', '<div class="s6-form-field"><span>Student ID *</span><code>ZZ999</code></div>' + badge('Presence passes'))),
+      panel('A value has been supplied', '<div class="s6-form-field"><span>Student ID *</span><code>ZZ9999</code></div>' + badge('Presence passes'))),
     'A presence check requires something to be entered in a mandatory field. It does not establish that the supplied identifier is valid or exists.',
     'A presence check ensures that a required field is not left blank.',
     source('9618/12/M/J/23 · Q2(c)(i), 2 marks · checking that the rider level is entered (QP p6; MS p4).')),
   ruleCard('s6-existence-check', 'Existence check', 5,
-    strip(record('Entered ID', 'ZZ999', 'Non-blank and correctly formatted'), arrow('Search stored list'), '<div class="s6-lookup-list"><strong>Existing student IDs</strong><code>AB012</code><code>CD345</code><span>No ZZ999 record</span></div>') +
-    '<div class="s6-rule-gate">' + badge('Existence fails', false) + '<span>AB012 would pass because it is in this list.</span></div>',
+    strip(record('Entered ID', 'ZZ9999', 'Non-blank; two uppercase letters and four digits'), arrow('Search stored list'), '<div class="s6-lookup-list"><strong>Existing student IDs</strong><code>AB0123</code><code>CD0345</code><span>No ZZ9999 record</span></div>') +
+    '<div class="s6-rule-gate">' + badge('Existence fails', false) + '<span>AB0123 would pass because it is in this list.</span></div>',
     'Compare the supplied value with the specified stored records or list of allowed values. A present, well-formed value may still fail.',
     'An existence check tests whether the entered value is found in a specified stored list or lookup, for example an existing student ID.',
     source('9618/12/M/J/23 · Q2(c)(i), 2 marks · RiderLevel must exist in the allowed set (QP p6; MS p4).')),
@@ -285,8 +325,10 @@ const verification = [
       'After a mismatch, consult the original source, correct the entry and repeat the check. Do not assume that the first entry is correct or average the two values.') +
     table('Verification during data entry', ['Aspect', 'Visual check', 'Double entry'], [['Who compares?', 'A person.', 'The computer.'], ['What is compared?', 'The entered value and original source.', 'Two independently entered versions.'], ['How is it done?', 'Read the source and input carefully; identify any differences.', 'Enter again without copying the first input; the system compares the entries.'], ['Mismatch response', 'Check the source and correct the record.', 'Flag the mismatch, check the source and re-enter.'], ['Limitation', 'A person can overlook an error; the source may itself be wrong.', 'The same mistake entered twice can match; the source may itself be wrong.']]) +
     source('9618/13/O/N/23 · Q3(c), 4 marks · who compares, what is compared and second entry (QP p6; MS p5).', '9618/13/M/J/23 · Q4(d)(ii–iii), 3 marks · entry methods and their limitation (QP p9; MS p7).')),
-  material('s6-byte-parity', 'Parity check · switch between Byte and Block', renderSection6Lab('parity', { id: 's6-byte-parity-lab', variant: 'byte' }) +
+  material('s6-byte-parity', 'Parity check · switch between Byte and Block',
     exam('The sender and receiver agree on even or odd parity. The sender adds a parity bit so that the total number of 1 bits has that parity. The receiver checks the complete group again; a mismatch indicates an error and can trigger retransmission.') +
+    '<p>Begin with <strong>Byte parity</strong>: keep seven data bits and compare no error, one changed bit and two changed bits. Before choosing <strong>Block parity</strong> or <strong>Four corners in a block</strong>, read <a href="#s6-block-parity">how row and column checks are constructed</a>, then return here to test them.</p>' +
+    renderSection6Lab('parity', { id: 's6-byte-parity-lab', variant: 'byte' }) +
     '<p class="s6-callout">Count the parity bit as well as the data bits. A parity byte check can detect an odd number of bit errors, but cannot locate the incorrect bit. An even number of bit errors can escape detection.</p>' +
     source('9618/11/M/J/24 · Q5(b), 5 marks · parity construction (QP p11; MS p6).', '9618/12/O/N/25 · Q6(c)(i), 1 mark · fill the parity bit (QP p11; MS p9).')),
   material('s6-block-parity', 'Block parity · construct, locate and correct',
@@ -294,11 +336,23 @@ const verification = [
       pair(panel('Sender · the complete block', parityGrid('s6-block-sender', parityExample.sentBlock)), panel('Receiver · one changed bit', parityGrid('s6-block-receiver', parityExample.receivedBlock, true), 's6-negative')),
       'The sender constructs both kinds of checking information before transmission. In this example, the received 1 at row 2, column 5 differs from the transmitted 0. The receiver identifies it from the failing row and column, not by being given the original data.') +
     table('Resolve this single-bit error', ['Step', 'Reasoning'], [['Locate', 'Row 2 has an odd count and column 5 has an odd count. Their intersection is the changed bit.'], ['Correct under the single-error assumption', 'Flip row 2, column 5 from 1 to 0.'], ['Recheck', 'All rows and columns now have even parity. The restored second row is 01100000.']]) +
-    exam('The sender adds a parity bit to each data row and calculates a parity byte for the columns. Both are sent with the data. The receiver checks rows and columns again. If exactly one bit changed, the failing row and column locate it at their intersection.') +
+    exam([
+      '<strong>Sender:</strong> add a parity bit to each data row and calculate a parity byte for the columns.',
+      '<strong>Transmit:</strong> send both kinds of checking information with the data.',
+      '<strong>Receiver:</strong> check the rows and columns again.',
+      '<strong>Locate:</strong> if exactly one bit changed, the failing row and column locate it at their intersection.',
+    ]) +
     '<p class="s6-callout">Correcting the intersection assumes one changed bit. Multiple errors can be ambiguous or undetected; four flipped corners of a rectangle preserve every affected row and column parity.</p>' +
     source('9618/12/O/N/25 · Q6(c)(ii), 1 mark · locate a changed bit (QP p11; MS p9).', '9618/13/M/J/24 · Q7(f)(i) · block parity as a transfer-verification method (QP p16; MS p9).')),
-  material('s6-checksum', 'Checksum · compare results calculated at both ends', renderSection6Lab('checksum', { id: 's6-checksum-lab' }) +
-    exam('The sender uses an algorithm to calculate a checksum from the data and sends both. The receiver applies the same algorithm to the received data and compares its result with the received checksum. Different results show an error; the receiver rejects the data or requests retransmission.') +
+  material('s6-checksum', 'Checksum · compare results calculated at both ends',
+    '<p>A checksum is a check value calculated from a block of data using an agreed algorithm. The sender sends it with the data; the receiver calculates a new value from the received data and compares the two. It checks for transfer errors, not the truth of the original information.</p>' +
+    renderSection6Lab('checksum', { id: 's6-checksum-lab' }) +
+    exam([
+      '<strong>Sender:</strong> use an algorithm to calculate a checksum from the data.',
+      '<strong>Transmit:</strong> send the data and its checksum together.',
+      '<strong>Receiver:</strong> apply the same algorithm to the received data, then compare the result with the received checksum.',
+      '<strong>If the results differ:</strong> an error is detected. Reject the data or request retransmission.',
+    ]) +
     '<p class="s6-callout">A matching checksum means this check detected no error. Different data may produce the same checksum. The sum-modulo-256 calculation shown here is a specified example, not the definition of every checksum.</p>' +
     source('9618/11/M/J/25 · Q7(c), 3 marks · calculate, send, recalculate and compare (QP p13; MS p11).')),
 ];

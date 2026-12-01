@@ -55,10 +55,10 @@ export const section7ExtraPapers = [
     ],
     "marking": [
       "The official scheme awards one mark per accepted point, up to two for each part. For shareware it also accepts no initial cost or users promoting the software to others. For commercial distribution it also accepts software usually being well tested.",
-      "The scheme describes typical benefits; it does not establish that every commercial product is well tested or that every licence includes support. Commercial activity can also use an open-source licence. Check the actual offer when making a real choice."
+      "The scheme describes typical benefits; it does not establish that every commercial product is well tested or that every licence includes support. For this question, give the accepted commercial-software benefits. The separate source-modification question, E054A, accepts OSI/FSF while allowing paid maintenance."
     ],
     "mistakes": [
-      "Repeating that a trial lets the user test the program and decide whether it suits them gives one benefit, not two. Do not claim that all trials are unlimited, that payment transfers copyright, or that commercial distribution always removes source-code rights."
+      "Repeating that a trial lets the user test the program and decide whether it suits them gives one benefit, not two. Do not claim that all trials are unlimited, that payment transfers copyright, or that support and testing benefits are guaranteed."
     ],
     "cropSpec": {
       "ms": [

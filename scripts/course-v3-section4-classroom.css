@@ -179,6 +179,8 @@ body:has(.s4-classroom) .site-header .brand strong{font-size:1rem}
 .s4-classroom .s4-phase{scroll-margin-top:78px}
 .s4-classroom .s4-content{min-width:0}
 .s4-classroom .s4-body{font-size:clamp(1.06rem,1.5vw,1.35rem);max-width:88ch;white-space:pre-line;margin:14px 0}
+.s4-classroom ol.s4-body{padding-left:1.5em;white-space:normal}
+.s4-classroom ol.s4-body li+li{margin-top:.65em}
 .s4-classroom .s4-figure{max-width:1100px}
 .s4-illustration{overflow:auto}
 .s4-socket-thumbnail{display:block;width:100%;height:clamp(75px,9vw,145px);object-fit:contain}

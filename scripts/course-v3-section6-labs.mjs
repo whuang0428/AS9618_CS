@@ -22,7 +22,7 @@ const hints = {
 };
 
 function controls(kind, variant, id) {
-  if (kind === 'signature') return input('message','Original message','Deliver to room A','maxlength="120"') + checkbox('tamper','Replace the message during transmission',true) + input('altered','Replacement message','Deliver to room B','maxlength="120"') + select('publicKey','Public key used by the receiver',[['A','Sender public key A'],['B','Different public key B']]);
+  if (kind === 'signature') return input('message','Original message','Deliver to room A','maxlength="120"') + checkbox('tamper','Replace the message during transmission') + input('altered','Replacement message','Deliver to room B','maxlength="120"') + select('publicKey','Public key used by the receiver',[['A','Sender public key A'],['B','Different public key B']]);
   if (kind === 'firewall') return select('placement','Firewall location',[['network','Network boundary'],['host','One host computer']]) + select('direction','Traffic direction',[['inbound','Inbound'],['outbound','Outbound']]) + input('port','Destination port','22','type="number" min="1" max="65535" step="1"') + select('target','Destination server',[['public','Public web server'],['staff','Staff server']]) + checkbox('established','Reply on an already permitted connection') + checkbox('bypass','Traffic path bypasses this firewall');
   if (kind === 'antivirus') return select('sample','Infected sample',[['known','V1 · signature in older database'],['recent','V2 · signature added by update',true],['unknown','V? · not in either database']]) + checkbox('updated','Update detection information before scanning',true) + select('response','After detection',[['quarantine','Retain in quarantine'],['delete','Quarantine, then delete']]);
   if (kind === 'antispyware') return checkbox('disclosed','Keystrokes were already sent to a third party',true) + checkbox('replacePassword','Replace the original password after removal');
@@ -45,9 +45,10 @@ function staticDiagram(state) {
 export function renderSection6Lab(kind, { id, variant = '' } = {}) {
   if (!titles[kind]) throw new Error(`Unknown Section 6 lab: ${kind}`);
   if (!id || !/^[A-Za-z][A-Za-z0-9_-]*$/.test(id)) throw new Error('A Section 6 lab needs a unique, safe HTML id.');
-  const defaults = kind === 'signature' ? { tamper: true } : kind === 'parity' ? { mode: variant === 'block' ? 'block' : 'byte' } : kind === 'antivirus' ? { updated: true } : {};
+  const defaults = kind === 'parity' ? { mode: variant === 'block' ? 'block' : 'byte' } : kind === 'antivirus' ? { updated: true } : {};
   const example = models[kind](defaults);
   const note = kind === 'signature' ? 'The digest values and key labels illustrate the encrypt, decrypt and compare process. This demonstration is not a cryptographic implementation.' : kind === 'encryption' ? 'A small XOR model makes the transformation visible. It is not a secure production cipher or a required exam calculation.' : '';
+  const recall = kind === 'encryption' ? '<details class="exam-reveal s6-choice s6-xor-recap"><summary>Quick recap: follow one character through XOR</summary><p>Use the first character of the default message, M (ASCII 77), and key 13. Recall character bytes from Section 1 and XOR from Section 4.</p><pre tabindex="0"><code>M (77)     01001101\nKey (13)   00001101\nXOR (64)   01000000\nXOR again  01001101</code></pre><ul><li><strong>Bit rule:</strong> different bits give 1; equal bits give 0.</li><li><strong>Encrypted byte:</strong> 01000000 is 64 in denary, or 40 in hexadecimal.</li><li><strong>Recover:</strong> XOR with key 13 again restores 01001101: ASCII 77, the character M.</li></ul><p>The model repeats this operation for every byte. Other messages or keys give different values. This recap adds no required exam calculation.</p></details>' : '';
   return `<section class="s6-lab" id="${id}" data-s6-lab="${kind}" data-s6-variant="${esc(variant)}" aria-labelledby="${id}-title">
     <header class="s6-lab-header"><p class="s6-lab-eyebrow">Interactive walkthrough${variant === 'overview' ? ' · confidentiality overview' : ''}</p><h4 id="${id}-title">${titles[kind]}</h4><p>${hints[kind]}</p></header>
     <div class="s6-lab-live" hidden><div class="s6-lab-controls">${controls(kind,variant,id)}</div><p class="s6-lab-error" role="alert" hidden></p>
@@ -55,5 +56,6 @@ export function renderSection6Lab(kind, { id, variant = '' } = {}) {
     <div class="s6-lab-stage" data-s6-stage${kind === 'parity' ? ` id="${id}-parity-panel" role="tabpanel" aria-labelledby="${id}-${variant === 'block' ? 'block' : 'byte'}-tab"` : ''}></div><p class="s6-lab-result" data-s6-result role="status" aria-live="polite">Choose the inputs, predict the result, then step through the process.</p></div>
     <div class="s6-lab-fallback"><p>Complete worked walkthrough (also available when JavaScript is disabled).</p><ol>${example.frames.map(state => `<li><h5>${esc(state.title)}</h5><p>${esc(state.caption)}</p>${staticDiagram(state)}${state.conclusion ? `<p><strong>${esc(state.conclusion)}</strong></p>` : ''}</li>`).join('')}</ol></div>
 ${note ? `    <p class="s6-lab-model-note">${note}</p>` : ''}
+${recall}
   </section>`;
 }

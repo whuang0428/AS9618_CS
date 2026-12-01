@@ -162,10 +162,12 @@ const section11Only = process.argv.includes('--section11');
 const section12Only = process.argv.includes('--section12');
 if ([section7Only, section6Only, section5Only, section4Only, section2Only, section1Only, section8Only, section9Only, section10Only, section11Only, section12Only].filter(Boolean).length > 1) throw new Error('Choose one scoped section per rebuild.');
 const selectedSection = section7Only ? 7 : section6Only ? 6 : section5Only ? 5 : section4Only ? 4 : section2Only ? 2 : section1Only ? 1 : section12Only ? 12 : section11Only ? 11 : section10Only ? 10 : section9Only ? 9 : section8Only ? 8 : null;
+// Section 7 also supplies licensing explanations and questions in Paper 1 review.
+const includesLesson = lesson => !selectedSection || lesson.section === selectedSection || (section7Only && lesson.sequenceIndex === 48);
 // A scoped rebuild preserves unrelated work in this shared generated checkout.
 const write = (path, contents) => {
   const name = relative(root, path);
-  if (section7Only && name !== 'scripts/course-v3-contract.json' && !/^web\/course-v3\/(?:lesson-(?:03[89]|04[01])\/index\.html|section-7\/index\.html|section7[^/]*)$/.test(name) && !name.startsWith('web/assets/course-v3/section-7/')) return;
+  if (section7Only && name !== 'scripts/course-v3-contract.json' && !/^web\/course-v3\/(?:lesson-(?:03[89]|04[018])\/index\.html|section-7\/index\.html|section7[^/]*)$/.test(name) && !name.startsWith('web/assets/course-v3/section-7/')) return;
   if (section6Only && name !== 'scripts/course-v3-contract.json' && !/^web\/course-v3\/(?:lesson-03[3-7]\/index\.html|section-6\/index\.html|section6[^/]*)$/.test(name) && !name.startsWith('web/assets/course-v3/section-6/')) return;
   if (section5Only && name !== 'scripts/course-v3-contract.json' &&
       !/^web\/course-v3\/(?:lesson-(?:02[89]|03[0-2])\/index\.html|section-5\/index\.html|section5-(?:pages\.(?:js|css)|translator-models\.js|translators\.js))$/.test(name) &&
@@ -338,7 +340,18 @@ function renderPractice(question, index, section) {
 }
 
 
-function pageShell({ title, description, body, depth = "lesson", translatorPage = false, assetVersion = "20260901g" }) {
+function pageShell(options) {
+  const html = pageShellMarkup(options);
+  if (!["20261111s4", "20261111s5", "20261116s6r3", "20261116s7", "20261119s8r2"].includes(options.assetVersion)) return html;
+  // Browser assets are written before pages. Use their actual bytes so a cached
+  // model/controller cannot be paired with newly generated teaching markup.
+  const end = html.indexOf('</head>');
+  const head = html.slice(0, end).replace(/((?:src|href)="(?:\.\.\/)?)([^"/?]+\.(?:js|css))\?v=[^"]+/g,
+    (_, prefix, file) => `${prefix}${file}?v=${sha256(join(outRoot, file)).slice(0, 16)}`);
+  return head + html.slice(end);
+}
+
+function pageShellMarkup({ title, description, body, depth = "lesson", translatorPage = false, assetVersion = "20260901g" }) {
   const prefix = depth === "root" ? "" : "../";
   const version = assetVersion === "20260929s9" ? "20260929s9r4" : ["20260930s1", "20260930s12", "20260930s11", "20260929s10", "20261116s7", "20261111s5", "20260929s3", "20261111s4"].includes(assetVersion) ? assetVersion : "20260915pastpapers";
   if (assetVersion === "20261116s6r3") return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${assetVersion}">${['section6.css', 'section6-materials.css', 'section6-labs.css'].map(name => `<link rel="stylesheet" href="${prefix}${name}?v=${assetVersion}">`).join('')}${['course.js', 'section6-models.js', 'section6-labs.js', 'section6-classroom.js'].map(name => `<script src="${prefix}${name}?v=${assetVersion}" defer></script>`).join('')}</head><body>${body}</body></html>`;
@@ -565,7 +578,14 @@ if (!selectedSection || section5Only) {
 for (const [source, target] of [["classroom.css", "section5.css"], ["models.js", "section5-models.js"], ["labs.js", "section5-labs.js"], ["classroom.js", "section5-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section5-${source}`), "utf8"));
 for (const [source, target] of [["classroom.css", "section7.css"], ["materials.css", "section7-materials.css"], ["ai.css", "section7-ai.css"], ["models.js", "section7-models.js"], ["labs.js", "section7-labs.js"], ["classroom.js", "section7-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section7-${source}`), "utf8"));
 write(join(root, "web/resources/practical-labs/index.html"), renderPracticalLabs());
-for (const [source, target] of [["classroom.css", "section8.css"], ["models.js", "section8-models.js"], ["labs.js", "section8-labs.js"], ["classroom.js", "section8-classroom.js"], ["sql-runtime.js", "section8-sql-runtime.js"], ["sql-worker.js", "section8-sql-worker.js"], ["dbms.js", "section8-dbms.js"], ["dbms-worker.js", "section8-dbms-worker.js"], ["dbms-store.js", "section8-dbms-store.js"], ["dbms.css", "section8-dbms.css"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section8-${source}`), "utf8"));
+for (const [source, target] of [["classroom.css", "section8.css"], ["models.js", "section8-models.js"], ["labs.js", "section8-labs.js"], ["classroom.js", "section8-classroom.js"], ["sql-runtime.js", "section8-sql-runtime.js"], ["sql-worker.js", "section8-sql-worker.js"], ["dbms-worker.js", "section8-dbms-worker.js"], ["dbms-store.js", "section8-dbms-store.js"], ["dbms.js", "section8-dbms.js"], ["dbms.css", "section8-dbms.css"]]) {
+  let contents = readFileSync(join(root, `scripts/course-v3-section8-${source}`), "utf8");
+  if (source === 'dbms.js') for (const dependency of ['section8-dbms-store.js', 'section8-dbms-worker.js']) {
+    // Relative module/worker URLs do not inherit the entry script's query.
+    contents = contents.replaceAll(`./${dependency}`, `./${dependency}?v=${sha256(join(outRoot, dependency)).slice(0, 16)}`);
+  }
+  write(join(outRoot, target), contents);
+}
 for (const [source, target] of [["classroom.css", "section9.css"], ["models.js", "section9-models.js"], ["labs.js", "section9-labs.js"], ["classroom.js", "section9-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section9-${source}`), "utf8"));
 if (!section9Only) for (const [source, target] of [["labs.css", "section10-labs.css"], ["classroom.css", "section10.css"], ["models.js", "section10-models.js"], ["labs.js", "section10-labs.js"], ["classroom.js", "section10-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section10-${source}`), "utf8"));
 for (const [source, target] of [["labs.css", "section2-labs.css"], ["classroom.css", "section2.css"], ["models.js", "section2-models.js"], ["labs.js", "section2-labs.js"], ["classroom.js", "section2-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section2-${source}`), "utf8"));
@@ -573,7 +593,7 @@ for (const [source, target] of [["labs.css", "section1-labs.css"], ["classroom.c
 if (section11Enabled) for (const [source, target] of [["labs.css", "section11-labs.css"], ["classroom.css", "section11.css"], ["models.js", "section11-models.js"], ["labs.js", "section11-labs.js"], ["classroom.js", "section11-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section11-${source}`), "utf8"));
 if (section12Enabled) for (const [source, target] of [["labs.css", "section12-labs.css"], ["classroom.css", "section12.css"], ["models.js", "section12-models.js"], ["labs.js", "section12-labs.js"], ["classroom.js", "section12-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section12-${source}`), "utf8"));
 write(join(outRoot, "index.html"), renderCourseIndex());
-for (const [index, lesson] of courseV3Lessons.entries()) if (!selectedSection || lesson.section === selectedSection) write(join(outRoot, lesson.route, "index.html"), renderLesson(lesson, index));
+for (const [index, lesson] of courseV3Lessons.entries()) if (includesLesson(lesson)) write(join(outRoot, lesson.route, "index.html"), renderLesson(lesson, index));
 for (const section of Object.keys(sectionMeta).map(Number)) if (!selectedSection || section === selectedSection) write(join(outRoot, `section-${section}`, "index.html"), renderSectionIndex(section));
 write(join(root, "web", "index.html"), renderGateway());
 write(join(root, "web", "assessments", "index.html"), renderAssessmentBank());
@@ -685,7 +705,7 @@ const contract = {
   generatedAt: "deterministic",
   syllabusOrder: Object.keys(officialAsMapping),
   requirementOwners: Object.fromEntries(requirementOwners),
-  lessons: courseV3Lessons.filter(lesson => !selectedSection || lesson.section === selectedSection).map((lesson) => ({
+  lessons: courseV3Lessons.filter(includesLesson).map((lesson) => ({
     sequenceIndex: lesson.sequenceIndex,
     lessonKey: lesson.lessonKey,
     kind: lesson.kind,
@@ -843,7 +863,7 @@ const contract = {
 if (selectedSection) {
   const scopedSection = selectedSection;
   const previous = JSON.parse(readFileSync(join(root, 'scripts/course-v3-contract.json'), 'utf8'));
-  const replacements = new Map(contract.lessons.filter(lesson => lesson.section === scopedSection).map(lesson => [lesson.sequenceIndex, lesson]));
+  const replacements = new Map(contract.lessons.map(lesson => [lesson.sequenceIndex, lesson]));
   previous.lessons = previous.lessons.map(lesson => replacements.get(lesson.sequenceIndex) ?? lesson);
   const belongsToSection = asset => asset.path.startsWith(`web/assets/course-v3/section-${scopedSection}/`) || asset.path.startsWith(`web/assets/past-paper-questions/s${scopedSection}-`);
   const ownAssets = contract.assets.filter(belongsToSection);
@@ -858,4 +878,4 @@ if (selectedSection) {
   Object.assign(contract, previous);
 }
 write(join(root, "scripts", "course-v3-contract.json"), `${JSON.stringify(contract, null, 2)}\n`);
-console.log(section7Only ? "Rendered Section 7: five subsections, four lesson pages, chapter overview and local browser assets." : section6Only ? "Rendered Section 6: five lesson pages, chapter overview, two checkpoints and local browser assets." : section5Only ? "Rendered Section 5: five lesson pages, chapter overview and local browser assets." : section4Only ? "Rendered Section 4: seven lesson pages, section overview and local browser assets." : section2Only ? "Rendered Section 2: eight lesson pages, section overview and local browser assets." : section1Only ? "Rendered Section 1: six lesson pages, section overview and local browser assets." : section12Only ? "Rendered Section 12: nine lesson pages, section overview and local browser assets." : section11Only ? "Rendered Section 11: twelve lesson pages, section overview and local browser assets." : section10Only ? "Rendered Section 10: fourteen lesson pages, section overview and local browser assets." : section9Only ? "Rendered Section 9: nine lesson pages, section overview and local browser assets." : section8Only ? "Rendered Section 8: eleven subsections, three checkpoints, six lesson pages and one shared Library DBMS." : `Rendered ${courseV3Meta.lessonCount} course pages, ${Object.keys(sectionMeta).length} sections, ${legacyMigration.sourceLessonCount} compatibility entries and ${assets.length} assets.`);
+console.log(section7Only ? "Rendered Section 7: five subsections, four lesson pages, Paper 1 review, chapter overview and local browser assets." : section6Only ? "Rendered Section 6: five lesson pages, chapter overview, two checkpoints and local browser assets." : section5Only ? "Rendered Section 5: five lesson pages, chapter overview and local browser assets." : section4Only ? "Rendered Section 4: seven lesson pages, section overview and local browser assets." : section2Only ? "Rendered Section 2: eight lesson pages, section overview and local browser assets." : section1Only ? "Rendered Section 1: six lesson pages, section overview and local browser assets." : section12Only ? "Rendered Section 12: nine lesson pages, section overview and local browser assets." : section11Only ? "Rendered Section 11: twelve lesson pages, section overview and local browser assets." : section10Only ? "Rendered Section 10: fourteen lesson pages, section overview and local browser assets." : section9Only ? "Rendered Section 9: nine lesson pages, section overview and local browser assets." : section8Only ? "Rendered Section 8: eleven subsections, three checkpoints, six lesson pages and one shared Library DBMS." : `Rendered ${courseV3Meta.lessonCount} course pages, ${Object.keys(sectionMeta).length} sections, ${legacyMigration.sourceLessonCount} compatibility entries and ${assets.length} assets.`);

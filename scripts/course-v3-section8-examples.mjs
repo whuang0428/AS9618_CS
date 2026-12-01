@@ -32,3 +32,20 @@ export const schoolState = {
     ['Reader','(23, Chen, 7, 80)','Reject','Role has no insertion right','No change'],
   ],
 };
+
+// Small reading examples are separate from the shared library fixture.
+export const section8BridgeExamples = {
+  firstTable: 'CREATE TABLE ExampleMember (\n    MemberID INTEGER PRIMARY KEY,\n    MemberName VARCHAR(40)\n);',
+  firstReference: 'CREATE TABLE ExampleLoan (\n    LoanID INTEGER PRIMARY KEY,\n    MemberID INTEGER NOT NULL REFERENCES ExampleMember(MemberID)\n);',
+  misspelledField: 'SELECT MemberNmae FROM Member;',
+  nullEstimates: { headers: ['TaskID', 'Estimate'], rows: [[1, 0], [2, null], [3, 6]] },
+  tiedFees: { headers: ['LoanID', 'Fee'], rows: [[201, 2], [202, 4], [203, 6], [204, 0], [205, 4]] },
+  groupByReturned: {
+    sql: 'SELECT Returned, COUNT(*) AS LoanCount, SUM(Fee) AS TotalFee\nFROM Loan\nGROUP BY Returned\nORDER BY Returned;',
+    rows: [[false, 3, 11], [true, 2, 4]],
+  },
+  joinUnreturned: {
+    sql: 'SELECT Member.MemberName, Loan.Fee\nFROM Member INNER JOIN Loan\nON Member.MemberID = Loan.MemberID\nWHERE Loan.Returned = FALSE\nORDER BY Loan.LoanID;',
+    rows: [['Asha', 2], ['Ben', 6], ['Ben', 3]],
+  },
+};

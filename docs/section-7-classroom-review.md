@@ -9,7 +9,7 @@
 | 小节 | 稳定页面 | 内容顺序 | 原题 |
 | --- | --- | --- | --- |
 | 7.1.1 Professional ethical bodies | L038 | BCS 图、IEEE 图、职业伦理目的、会员价值与行为守则的 MS 讲解 | E051、E052 |
-| 7.1.2 Ethical and unethical actions | L039 | 同事／公众责任、行为与后果对照、学校网络伦理、情境判断 | E053、E7D03B |
+| 7.1.2 Ethical and unethical actions | L039 | 医院记录错误的行为与后果对照、同事／公众责任及原题、学校网络伦理、情境判断 | E053、E7D03B |
 | 7.1.3 Copyright legislation | L040 | 版权立法必要性、所有权与许可 | E054B |
 | 7.1.4 Software licensing | L040 | 四类软件各一图、统一比较表、情境选型、试用与商业分发益处 | E054A、E7D01 |
 | 7.1.5 Artificial intelligence | L041 | AI 含义、构建路线、训练／测试／推断、术语关系与学习方式、影响、应用及判断 | E7D02、E7D03C、E055 |
@@ -34,7 +34,7 @@ E054 拆为许可与版权两个完整小问；E7D03 拆为网络伦理与 AI �
 ## 内容与考核边界
 
 - BCS／IEEE 的机构说明与 MS 提炼分开。团体会员资格不能证明产品安全或保证个人必然遵守伦理。
-- 软件类别不是互斥集合。Free software 的 free 指自由；commercial 描述商业活动，不直接确定源代码权限。FSF、OSI 是组织，不能冒充两份具体许可证。
+- Commercial-software teaching follows the Cambridge question context: payment, restricted source access, alteration/sharing and installations, intellectual property protection, and usually support/maintenance. The separate Cambridge source-modification question accepts OSI/FSF with paid maintenance. Free software refers to freedoms; FSF and OSI are organisations, not individual licence documents. Wider licensing explanations supplement these examined features.
 - 版权与许可证可以共存。解释未经许可复制的法律后果，不把版权保护讲成普遍必须注册。
 - Learning 关系图与监督／无监督／强化学习仅作概念支持；A Level Section 18 的算法要求不加入本章。
 - 本地复核范围为 2023–2025 年两考季三个变体的 18 套 Paper 1。未发现经济、环境影响或这些学习方法的直接考问。相应内容仍按 AS 大纲教授，明确标为教师解释与迁移检查，不声称拥有直接对应的 MS。
@@ -70,3 +70,32 @@ node --test scripts/course-v3-section7-classroom.test.mjs scripts/course-v3-sect
 扩大回归使用本章两组测试及 `course-v3-section6-classroom.test.mjs`、`course-v3-section5-interactive.test.mjs`：**59 项通过，0 失败，1 跳过**。跳过项仅为 S5 的两份 2022 ON 12 公共源 PDF 身份检查，本地未配置 `AS9618_PAST_PAPER_PUBLIC_ROOT`；本章全部源 PDF 检查均通过。
 
 `node scripts/render-course-v3.mjs --section7` 和 `git diff --check` 均通过。与修改前快照比较，1,532 个受保护文件内容未变，非 S7 lesson contract 条目和其余顶层元数据保持原样；已有第六章修改保留。未运行全站重建，避免刷新其他章节的生成文件。
+
+
+## 全章复审后的顺序补充（2026-12-01）
+
+- L039 先展示已有医院记录错误案例，对比报告与隐瞒的后果，再归纳同事／公众责任并进入 E053。保留所有材料、目标、原题及旧锚点。
+- 此次仅调整教学顺序；现有职业团体、AI 应用和影响案例保留，commercial/open source 的 CIE 口径和对应练习不变。
+- 已完成定向生成。Chrome 验证案例 → 责任归纳 → E053 的顺序、390px 布局、答案切页收起、无 JavaScript 阅读及原 AI 书签。版权/许可源码段与本轮前逐字节一致。全项目 597 项为 596 通过、0 失败、1 跳过（S5 可选公开 PDF 目录未配置）；`git diff --check` 通过。未进行学生试教或物理投影验收。
+
+### 用户反馈后的交互复核（2026-12-01）
+
+四种已发布实验的参数、揭示、放大、重置、关闭归位、隐藏答案及导航回返均通过；第7—8章十页合计230个放大按钮逐一触发并检查归位，无脚本异常。第7章未发现需另改的点击故障或同类多操作长段，本轮仅随共用构建修复更新资源内容版本。CIE版权/许可段仍逐字节不变。最终全项目601项中600通过、0失败、1项可选公开PDF跳过；未进行学生试教或物理投影。
+
+### 首次依赖与默认可见证据复审（2026-12-01）
+
+本轮逐材料审查 37 份教学材料（28 主线、9 选学）；10 份原题材料单独保留题源和前置检查，不当作概念教学证据。审查区分首次提名、首次任务依赖和首次明确讲解，使用当前 active HTML 的默认可见文字；折叠答案、`noscript` 和选学定义不用于填补主线缺口。学生起点为已掌握前章和基础伪代码。
+
+AI 首卡现在用同一识字例子说明 model 的软件身份、输入与输出，以及训练调整模型和后来使用模型的区别。两行过程表及预测题在主线直接可见，支持后续应用与资源影响说明；不增加 AS 的学习方法要求。选学中已有的术语卡移到建模路径和训练/测试示例之前。九张选学材料、原锚点与主线跳过方式保留。
+
+职业团体、伦理情境、版权与许可材料经逐项核对后保留。许可决定继续采用 [来源记录](section-7-source-review.md) 的 Cambridge 商业许可特征和 source modification / paid maintenance 题意，未用 OSI 的一般定义替代考试口径。
+
+本轮源码/模型验证：S7 两组测试和 S8 定向测试合计 120 项通过、0 失败；此命令明确排除了待统一生成的页面比对和真实浏览器用例。新增 S7 检查验证模型/训练/使用证据在默认可见主线，并检查选学定义先于依赖。六个修改模块的 `node --check` 及 `git diff --check` 通过。页面生成、实际浏览器布局和独立教学复审由整合阶段完成，以上通过不等于学生已理解。
+
+后续复核把制造耗电分摊的目的和 `1,200 × 12 ÷ 60 = 240 kWh` 示例补在已有环境实验的折叠区域内，不塞入主线。该可选概念的证据记录精确 disclosure，核心概念不能依赖它。与 S8 控件说明一起修订后，定向源码测试再通过 78 项。两章共 102 材料、98 概念的最终台账已通过严格的文字位置、折叠可见性和前置顺序校验；独立复审仍单独记录，不能由结构检查自动代替。
+
+最终集成回归：重新生成 S8 后逐一比较两章 102 份 active 材料与已发布 HTML，未发现旧稿。S7/S8 作者台账 102 条和 S5 独立复审 29 条的内容哈希均与当前 inventory 一致；作者台账结构校验零错误。S8 三项 opt-in Chrome 回归全部通过，包括放大后词汇/E-R交互、Note 表单/SQL一致性，以及完整性例题载入与执行分离。该浏览器结果不声称重新实操了 S7 四项可选实验；全站最终测试及独立教学复审由主任务另记。
+
+应用检查补验：将 S7/S8 概念逐一对应到现有可见检查、后续操作、Teacher-written practice 或保留的原题；折叠的附加练习只作应用证据，不倒用作前置定义。发现 AI 家族选学卡没有分类任务，神经网络原有的“不保证正确”题也不能检查层与连接权值，因此在这两张选学卡的定义之后各补一道短题，答案保持折叠。独立复审确认题目与定义一致，主线范围不变。重新生成 S7 后，S7 classroom 和 models 测试合计 43 项通过，无失败、无跳过。
+
+最终总账验收：37/37 教学材料（28 主线、9 选学）独立复审通过，19 个目标、40 个概念具备证据，4 项问题已关闭，待处理为 0。GPT 内嵌浏览器实际完成四个可选实验的计算/步进、放大、重置和归位；许可比较保留 CIE 口径。最新跨章测试、预览连接限制及未进行学生试教的说明见 [README](../README.md)。

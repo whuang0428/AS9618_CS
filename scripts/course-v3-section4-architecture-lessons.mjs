@@ -75,7 +75,10 @@ export const architectureLessons = {
     {
       number: '4.1.1', title: 'The basic von Neumann model and an earlier computer',
       materials: [
-        { ...vonNeumann, sources: [syllabus] },
+        { ...vonNeumann,
+          intro: 'A machine instruction tells the CPU what to do. Its opcode specifies the operation; an operand supplies a value or identifies a location used by it. The readable names below stand for binary instructions.',
+          body: 'An address is a location number; its contents are what is stored there. In the diagram, address 5 contains the number 24. Address 1 contains the instruction ADD 5, which tells the CPU to add the contents of location 5 to its working value. Reading a location copies its contents without emptying it.',
+          sources: [syllabus] },
         {
           type: 'figure', title: 'Programming the original ENIAC',
           asset: '/assets/course-v3/section-4/eniac-national-archives-594262.jpg',
@@ -98,7 +101,13 @@ export const architectureLessons = {
           ['How would you change addition to subtraction?', 'An operator changes the relevant connections and settings.', 'Replace ADD 5 with SUB 5 at address 1 and run the program again. Both versions read the same data at addresses 4 and 5.'],
         ]),
         { ...sharedProgramMemory,
-          body: 'In the von Neumann model, the program’s machine instructions and the data they use share the same main memory. Each address here holds a binary word, shown as a mnemonic or a denary number for readability. With ADD 5, the CPU calculates 18 + 24 = 42 and STO 6 writes 42 to address 6. Replace the instruction at address 1 with SUB 5 and restart at address 0. Address 5 still holds 24, so this time the CPU calculates 18 − 24 = −6 and stores −6 at address 6.',
+          intro: 'ACC (the accumulator) is a small working storage location inside the CPU. Here it holds 18 while the next instruction is fetched.',
+          body: 'In the von Neumann model, the program’s machine instructions and the data they use share the same main memory. Each address here holds a binary word, shown as a mnemonic or a denary number for readability.',
+          steps: [
+            'Run the addition: ADD 5 calculates 18 + 24 = 42; STO 6 writes 42 to address 6.',
+            'Change the program: replace ADD 5 at address 1 with SUB 5 and restart at address 0.',
+            'Compare the result: address 5 still holds 24. The CPU calculates 18 − 24 = −6 and stores −6 at address 6.',
+          ],
           sources: [source('Cambridge 9618/11, October/November 2022, Q5(a), mark scheme p. 6', 'https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w22_ms_11.pdf#page=6')],
         },
       ],
@@ -117,6 +126,22 @@ export const architectureLessons = {
     {
       number: '4.1.4', title: 'Seven special-purpose registers',
       materials: [
+        text('Start with one request: read the number at address 5', 'Imagine seven numbered memory locations. The number on a location tells the CPU where to look; the contents tell it what is stored there. Location 5 contains 24. To use that number, the CPU must first select 5, then receive 24. Small storage locations inside the CPU keep these different pieces of information.'),
+        table('Follow one value into the CPU', ['Step', 'Register after the step', 'What the number means'], [
+          ['1 · Select the location', 'MAR = 5', 'An address: look at memory location 5. MAR does not contain the stored number 24.'],
+          ['2 · Read its contents', 'MDR = 24', 'The word received from memory. Location 5 still contains 24.'],
+          ['3 · Keep a working value', 'ACC = 24', 'A copy for calculation. Copying leaves MDR and the memory location unchanged.'],
+        ]),
+        { ...text('Predict, then explain: address or contents?', 'MAR contains 5 and memory location 5 contains 24. After a read, does MDR contain 5 or 24? If location 5 is changed to 31 before another read, which register keeps the same value?'),
+          answer: 'MDR receives 24: it holds the contents read, not the address. On the second read MAR can stay 5 while MDR receives 31. The location stays the same; its contents have changed.' },
+        table('Now fetch an instruction: two more register jobs', ['Step', 'State', 'Why another register is needed'], [
+          ['Before the fetch', 'PC = 0; memory location 0 contains LDD 5', 'PC remembers where the next instruction is. LDD 5 means load the contents of location 5 into ACC.'],
+          ['Select and read instruction location 0', 'MAR = 0; MDR = LDD 5; PC advances to 1', 'The same address and data registers can fetch an instruction. PC keeps the address for the following fetch.'],
+          ['Keep the current instruction', 'CIR = LDD 5', 'CIR retains the instruction while the CPU carries it out.'],
+          ['Read the requested data', 'MAR = 5; MDR = 24; CIR still contains LDD 5', 'MDR is reused for the data. CIR prevents the current instruction from being lost.'],
+        ]),
+        { ...text('Check the reason for CIR', 'While LDD 5 is being carried out, MDR changes from LDD 5 to 24. Which register still holds the instruction, and which holds the next instruction address? Explain why these are different jobs.'),
+          answer: 'CIR still holds LDD 5, the instruction being executed. PC holds 1, the address to fetch next. The CPU must retain the current operation while remembering where to continue.' },
         table('Register roles in the 9618 model', ['Register', 'What it holds', 'When it is read or written', 'Purpose'], [
           ['Program Counter (PC)', 'Address of the next instruction to fetch.', 'Read at fetch and advanced. A taken branch writes its target here.', 'Selects the next instruction in the program.'],
           ['Memory Data Register (MDR)', 'An instruction or data word in transit.', 'A memory read fills MDR. Before a memory write, the CPU loads MDR with the word to send.', 'Buffers contents crossing between CPU and memory.'],
@@ -126,13 +151,13 @@ export const architectureLessons = {
           ['Current Instruction Register (CIR)', 'The instruction being decoded and executed.', 'Filled from MDR during fetch. The control unit then reads the opcode and operand.', 'Keeps the current instruction available while MDR handles later transfers.'],
           ['Status Register (SR)', 'Condition flags, for example zero, negative, carry and overflow.', 'Relevant operations update flags. Conditional control can read a flag before a branch.', 'Records properties of a result, such as whether it is zero.'],
         ], [syllabus]),
-        { type: 'lab', lab: 'registerFlow', config: {}, controls: [], title: 'Follow the values through the registers', body: 'Step along the highlighted path. At each transfer, identify the source, the destination and whether the copied value is an address, an instruction or an operand. Watch where IX and the status flags participate.' },
+        text('Use this table as a reference', 'MAR, MDR, ACC, PC and CIR now have concrete jobs: selecting, reading, working, remembering the next address and keeping the current instruction. IX adds an offset to an address; SR records conditions about a result. Their complete worked example follows indexed addressing in 4.2.4. You do not need to understand indexed instructions to follow the first memory read.'),
       ],
     },
     {
       number: '4.1.5', title: 'How processor components and system buses cooperate',
       materials: [
-        { type: 'lab', lab: 'busCycle', config: { access: 'read' }, controls: ['access'], title: 'Trace a read and a write', body: 'Select Read and follow one transaction, then select Write. Track the address, control signal and data separately. Notice which direction changes when the processor stores its result.' },
+        { type: 'lab', lab: 'busCycle', config: { access: 'read' }, controls: ['access'], title: 'Trace a read and a write', intro: 'A system bus is a group of signal lines connecting computer components. The control unit (CU) coordinates operations; the arithmetic and logic unit (ALU) performs calculations and logic. Follow how these components exchange one address, a command and a value.', body: 'Select Read and follow one transaction, then select Write. Track the address, control signal and data separately. Notice which direction changes when the processor stores its result.' },
         table('What each component contributes', ['Component', 'Job', 'Example'], [
           ['Arithmetic and Logic Unit (ALU)', 'Performs arithmetic, logic and comparisons.', 'Adds two operands and supplies the result and relevant condition flags.'],
           ['Control Unit (CU)', 'Decodes instructions and coordinates components with control signals.', 'Issues a memory read, then selects the arithmetic operation needed.'],
@@ -151,12 +176,12 @@ export const architectureLessons = {
     {
       number: '4.1.6', title: 'Processor type and number of cores',
       materials: [
-        { ...processorType, body: 'A processor with a vector instruction can apply one arithmetic operation to several independent pixels at once. Like the four-hole punch, it saves repetitions when the work fits the operation.' },
+        { ...processorType, body: 'A processor with a vector instruction can apply one arithmetic operation to several independent pixels at once. For four brightness values [10, 20, 30, 40], adding 5 produces [15, 25, 35, 45]. Each lane handles one value; four active lanes perform these four additions under one vector instruction. Like the four-hole punch, it saves repetitions when the work fits the operation.' },
         { ...table('How much useful work does an instruction do?', ['Workload', 'One pixel per arithmetic instruction', 'Four pixels per vector arithmetic instruction'], [
           ['Brighten eight independent pixels', '8 arithmetic instructions', '2 vector arithmetic instructions'],
           ['Brighten just one pixel', '1 arithmetic instruction', '1 vector arithmetic instruction with one active lane'],
         ]), body: 'Apply the same adjustment to every requested pixel. In this example, the vector processor can turn unused lanes off. The counts cover the arithmetic. Loading pixels, issuing instructions and storing the results also take time. Processor type affects elapsed time through the instructions available and the time each takes.' },
-        { ...cores, body: 'Each proofreader represents a core. Two cores can divide the independent work, but both need the result of the serial preparation. They also spend time communicating and combining their corrections. Those four extra minutes turn a 60-minute finish into a 64-minute finish.' },
+        { ...cores, body: 'A core is a processing unit that can execute its own sequence of instructions. Two cores could process separate image files: core 1 brightens file A while core 2 brightens file B. A vector instruction works on several values within one instruction; multiple cores execute separate instruction sequences, and a core may also support vector instructions. In the analogy each proofreader represents a core. Both need the serial preparation, and communicating and combining their corrections adds four minutes: 60 becomes 64.' },
         { ...table('Why twice as many cores can deliver less than twice the performance', ['Work for one job', 'One core · time units', 'Two cores · elapsed time units'], [
           ['Prepare the shared correction key', '20', '20'],
           ['Check four independent pages', '80', '80 ÷ 2 = 40'],
@@ -186,7 +211,7 @@ export const architectureLessons = {
         { ...table('Convert cycles to time', ['Clock frequency', 'Time for one cycle', 'Time for a six-cycle task'], [
           ['1 GHz', '1 ns', '6 × 1 ns = 6 ns'],
           ['2 GHz', '0.5 ns', '6 × 0.5 ns = 3 ns'],
-        ]), body: 'Clock frequency counts cycles per second. The example assumes the same processor design, the same six cycles of work and no additional stalls. A different processor can need a different number of cycles for that task.' },
+        ]), body: 'Recall: 1 GHz means 1,000,000,000 cycles per second; 1 ns is one billionth of a second. Time per cycle = 1 ÷ frequency, so 2 GHz gives 0.5 ns per cycle. The example assumes the same processor design, the same six cycles of work and no additional stalls. A different processor can need a different number of cycles for that task.' },
       ],
     },
     {
@@ -265,7 +290,13 @@ export const architectureLessons = {
         ], [usbPhotoCredit, usbPhotoLicence, hdmiSocketCredit, hdmiLicence, vgaPhotoCredit]),
           socketPhotos: [usbSockets, hdmiSocket, vgaSocket],
         },
-        text('A laptop, a keyboard and two projectors', 'Connect the keyboard to USB. For a projector with HDMI and speakers, one HDMI cable carries both the image and the soundtrack. For a VGA-only projector, use a compatible analogue output or an HDMI-to-VGA converter. Connect the classroom speakers separately.'),
+        { ...text('A laptop, a keyboard and two projectors', 'Choose a connection for each device.'),
+          steps: [
+            'Keyboard: connect it to USB.',
+            'Projector with HDMI and speakers: one HDMI cable carries both the image and the soundtrack.',
+            'VGA-only projector: use a compatible analogue output or an HDMI-to-VGA converter. Connect the classroom speakers separately.',
+          ],
+        },
       ],
     },
   ],

@@ -28,13 +28,13 @@ const diagrams = {
       "Conditions, such as retaining notices, can continue to apply to a redistributed copy.",
       "Publishing source does not itself remove copyright or authorise every use.",
     ]),
-  "S7-COMMERCIAL": visual("software-freedoms-and-price.png", "Separate user permissions from the price of a copy",
-    "Compare along each axis independently. A payment does not tell you whether the user receives source-code freedoms.",
-    "A two-by-two grid crosses free or open-source versus proprietary permissions with no charge versus paid copies. Commercial describes business activity and is not a synonym for proprietary.", [
+  "S7-COMMERCIAL": visual("software-freedoms-and-price.png", "Supplementary comparison: price and source permissions",
+    "Use after the Cambridge commercial-licence features. The separate source-modification question accepts OSI/FSF with paid maintenance.",
+    "A supplementary two-by-two grid crosses source permissions with no-charge or paid copies. It does not replace the commercial-software features examined in Cambridge questions.", [
       "The horizontal axis compares the price to obtain a copy: no charge or paid.",
       "The vertical axis compares permission categories: free or open-source software, and proprietary software.",
       "Free or open-source freedoms can remain with either a no-charge or a paid copy; proprietary restrictions can also remain in either case.",
-      "Commercial describes business activity. Even no-charge distribution may form part of a business model.",
+      "In the Cambridge source-modification question, a fee for maintenance does not rule out OSI/FSF.",
       "Free software and open source overlap, but FSF and OSI are distinct organisations with different definitions and emphasis.",
     ]),
   "S7-SHAREWARE": visual("shareware-trial.png", "A trial has terms and a continuation decision",

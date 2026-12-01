@@ -43,6 +43,11 @@ body:has(.s7-classroom) .site-header,body:has(.s7-overview) .site-header{positio
 .s7-reference{border:1px solid var(--s7-line);border-radius:7px;margin:14px 0;padding:0 14px}
 .s7-reference>summary{margin-inline:-14px}
 .s7-reference[open]{padding-bottom:16px}
+.s7-background{border:1px solid var(--s7-line);border-radius:7px;margin:20px 0;padding:0 16px}
+.s7-background>summary{margin-inline:-16px;background:var(--s7-soft)}
+.s7-background[open]>p{margin-top:16px}
+.s7-background .s7-card-heading h4{font:600 1.25rem/1.4 system-ui,sans-serif;margin:0;flex:1}
+.s7-classroom[data-mode="classroom"] .s7-background .s7-material+.s7-material{border-top:1px solid var(--s7-line);padding-top:24px}
 .s7-print-controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
 .s7-anchor{scroll-margin-top:88px}
 .s7-enlarge{font-size:.92rem!important;color:var(--s7-accent)!important;font-weight:650;flex-shrink:0}

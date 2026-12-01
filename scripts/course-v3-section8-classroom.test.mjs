@@ -9,7 +9,8 @@ import { section8Journey, section8Modules, section8Checkpoints, section8PaperObj
 import { section8GroupObjectives, section8PapersForLesson, section8BookmarkTargets, prepareSection8Lesson, renderSection8Classroom, renderSection8Overview } from './course-v3-section8-classroom.mjs';
 import { section8ExtraPapers } from './course-v3-section8-extra-papers.mjs';
 import { section8NewPapers } from './course-v3-section8-new-papers.mjs';
-import { dbmsPanelLabels, sqlExamples } from './course-v3-section8-dbms-data.mjs';
+import { dbmsPanelLabels, sqlExamples, libraryTables } from './course-v3-section8-dbms-data.mjs';
+import { order1NF, orderRelations } from './course-v3-section8-examples.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const lessons = courseV3Lessons.filter(lesson => lesson.section === 8).sort((a, b) => a.sequenceIndex - b.sequenceIndex);
@@ -117,6 +118,74 @@ test('teaching tables retain full rows and workbench buttons name supported pane
       assert.ok(panel && Object.hasOwn(dbmsPanelLabels, panel), `${material.id}: unsupported DBMS panel ${panel}`);
       assert.ok(example && Object.hasOwn(sqlExamples, example), `${material.id}: unsupported SQL example ${example}`);
     }
+  }
+});
+
+test('the library introduction establishes two-event links before exposing the complete schema', () => {
+  const introduction = section8Journey[42].groups[0].materials;
+  const order = introduction.map(material=>material.id);
+  const first = introduction.find(material=>material.id==='s8-flat-file').html;
+  const relationship = introduction.find(material=>material.id==='s8-relational-tables').html;
+  assert.equal((first.match(/<table\b/g)??[]).length,1);
+  assert.equal((first.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1].match(/<tr>/g)??[]).length,2);
+  assert.doesNotMatch(first, /CopyID|BookID|BorrowTime/);
+  assert.equal((relationship.match(/<table\b/g)??[]).length,2,'First related-table explanation stays focused on Member and Loan');
+  for (const id of ['s8-flat-update-gap','s8-relational-tables','s8-library-books-copies','s8-library-member-cards','s8-library-complete-records']) {
+    assert.ok(order.indexOf(id)>order.indexOf('s8-flat-file'));
+  }
+  assert.ok(order.indexOf('s8-flat-update-gap')<order.indexOf('s8-relational-tables'));
+  assert.ok(order.indexOf('s8-relational-tables')<order.indexOf('s8-library-books-copies'));
+  assert.match(relationship, /<summary>Quick recap<\/summary>/);
+  assert.match(relationship, /foreign key/);
+  assert.doesNotMatch(relationship, /<details\b[^>]*\sopen(?:\s|>)/);
+  const member=libraryTables.find(table=>table.title==='Member').rows.find(row=>row[0]===1);
+  const loans=libraryTables.find(table=>table.title==='Loan').rows.filter(row=>row[1]===member[0]);
+  assert.deepEqual(loans.map(row=>row[0]),[201,202]);
+  assert.equal(member[2],'asha@school.example','A what-if email update must not mutate the shared DBMS fixture');
+});
+
+test('dependency predictions precede 2NF and name-update results preserve the original fixture', () => {
+  const sequence=section8Journey[43].groups[0].materials;
+  const order=sequence.map(material=>material.id);
+  assert.ok(order.indexOf('s8-dependency-bridge')>order.indexOf('s8-1nf-case'));
+  assert.ok(order.indexOf('s8-dependency-bridge')<order.indexOf('s8-2nf-case'));
+  assert.ok(order.indexOf('s8-3nf-update')>order.indexOf('s8-3nf-case'));
+  const productRows=order1NF.filter(row=>row[3]==='P1');
+  assert.equal(new Set(productRows.map(row=>row[4])).size,1);
+  assert.ok(new Set(productRows.map(row=>row[6])).size>1,'The worked data must actually disprove ProductID → Quantity');
+  for(const id of ['s8-dependency-bridge','s8-3nf-update']) {
+    const html=sequence.find(material=>material.id===id).html;
+    assert.match(html,/Transfer:/);
+    assert.match(html,/<details class="s8-choice"><summary>Suggested answer<\/summary>/);
+    assert.doesNotMatch(html,/<details\b[^>]*\sopen(?:\s|>)/);
+  }
+  const update=sequence.find(material=>material.id==='s8-3nf-update').html;
+  for(const orderID of [501,502]) assert.ok(update.includes(`<th scope="row">${orderID}</th><td>C7</td><td>Amina Khan</td>`));
+  assert.equal(orderRelations.Customer.rows.find(row=>row[0]==='C7')[1],'Amina');
+  assert.ok(orderRelations.SalesOrder2NF.rows.every(row=>row[2]==='Amina'));
+});
+
+test('new prerequisites precede their uses and miniature examples cannot launch changes in the shared library', () => {
+  const terms=section8Journey[42].groups[1].materials.map(material=>material.id);
+  assert.ok(terms.indexOf('s8-null-values')<terms.indexOf('s8-candidate-primary-secondary'));
+  assert.ok(terms.indexOf('s8-null-values')<terms.indexOf('s8-referential-integrity'));
+  const ddl=section8Journey[46].groups[0].materials;
+  const order=ddl.map(material=>material.id);
+  for(const id of ['s8-first-table','s8-first-reference']) {
+    assert.ok(order.indexOf(id)<order.indexOf('s8-complete-table-definitions'));
+    const html=ddl.find(material=>material.id===id).html;
+    assert.match(html,/reading-only/i);
+    assert.doesNotMatch(html,/data-s8-open-dbms/,'The miniature DDL has no run control targeting the shared workspace');
+  }
+  const read=materials.find(material=>material.id==='s8-read-sql').html;
+  assert.ok(read.indexOf('Both: AND')<read.indexOf('replacing AND with OR'));
+  const mutation=section8Journey[47].groups[0].materials.map(material=>material.id);
+  assert.ok(mutation.indexOf('s8-data-change-sequence')<mutation.indexOf('s8-insert'));
+  assert.match(materials.find(material=>material.id==='s8-delete').html,/If you registered Elena/);
+  for(const id of ['s8-null-values','s8-order-ties','s8-aggregate-null','s8-group-transfer','s8-join-transfer']) {
+    const html=materials.find(material=>material.id===id).html;
+    assert.match(html,/<details class="s8-choice"><summary>/);
+    assert.doesNotMatch(html,/<details\b[^>]*\sopen(?:\s|>)/);
   }
 });
 
@@ -296,7 +365,7 @@ test('local original PDFs match the retained source identities when the archive 
 test('generated pages ship the current materials, checkpoints and shared-workbench assets', () => {
   for (const lesson of published) {
     const html = readFileSync(join(root, 'web/course-v3', lesson.route, 'index.html'), 'utf8');
-    assert.match(html, /section8-classroom\.js\?v=20261119s8r2/, 'new DOM requires a fresh controller cache key');
+    assert.ok(html.includes(`section8-classroom.js?v=${digest(readFileSync(join(root, 'web/course-v3/section8-classroom.js'))).slice(0, 16)}`), 'new DOM requires the current controller content hash');
     for (const asset of ['section8-classroom.js', 'section8-dbms.js', 'section8-dbms.css']) assert.ok(html.includes(asset), `${lesson.route}: missing ${asset}`);
     assert.equal((html.match(/\bdata-s8-dbms(?=[\s=>])/g) ?? []).length, 1, `${lesson.route}: regenerate the current shared DBMS`);
     for (const group of section8Journey[lesson.sequenceIndex].groups) {

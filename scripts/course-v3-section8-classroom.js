@@ -117,12 +117,14 @@
   dialog.innerHTML = '<form method="dialog"><button autofocus>Close</button></form>';
   root.append(dialog);
   let restore;
-  const zoomable = '.s8-visual, .s8-table-scroll, .s8-lab, .official-extract';
+  // Keep each demonstration's controls, state and highlighting ancestors together.
+  const interactive = '.s8-lab, .s8-vocabulary-demo, .s8-er-demo';
+  const zoomable = `.s8-visual, .s8-table-scroll, ${interactive}, .official-extract`;
   root.querySelectorAll(zoomable).forEach(material => {
     if (material.parentElement.closest(zoomable)) return;
     const button = document.createElement('button');
     button.type = 'button'; button.className = 's8-enlarge';
-    button.textContent = material.matches('.s8-lab') ? 'Enlarge interactive' : material.matches('.s8-table-scroll') ? 'Enlarge table' : material.matches('.official-extract') ? 'Enlarge original extract' : 'Enlarge figure';
+    button.textContent = material.matches(interactive) ? 'Enlarge interactive' : material.matches('.s8-table-scroll') ? 'Enlarge table' : material.matches('.official-extract') ? 'Enlarge original extract' : 'Enlarge figure';
     const home = document.createComment('teaching material');
     const heading = material.closest('[data-s8-card]')?.querySelector('.s8-card-heading');
     if (heading && material.closest('[data-s8-card]').querySelectorAll(zoomable).length === 1 && !material.matches('.official-extract') && !material.closest('details.s8-choice')) heading.append(button);

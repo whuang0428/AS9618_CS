@@ -123,30 +123,30 @@ const section4Models = (() => {
 
   const applications = {
     keyboard: {
-      labels: ['USB host', 'CPU / interrupt', 'Driver / OS', 'Application'],
+      labels: ['USB controller', 'CPU / interrupt', 'OS setup', 'Application'],
       frames: [
-        ['Attach a keyboard', 'A USB hub detects the change at its port and reports it to the host controller.', 'Port connected'],
+        ['Attach a keyboard', 'Hardware detects the new connection and reports it to the USB controller, which manages the connection.', 'Port connected'],
         ['Finish the active instruction', 'The controller signals the system. The CPU checks the pending hardware request at an instruction boundary.', 'Change pending'],
-        ['Service the controller', 'The handler acknowledges the event and schedules device discovery. The USB stack reads the descriptors and configures a compatible keyboard driver.', 'Driver configured'],
-        ['Receive input', 'Subsequent key reports reach an input buffer. An application can receive the character while the processor continues its other work.', 'Input available'],
+        ['Handle the connection', 'A short interrupt routine records the event. The OS then identifies the keyboard and prepares a suitable driver: software for communicating with that device. Not all setup work happens inside the interrupt routine.', 'Driver configured'],
+        ['Receive input', 'Later key reports enter a buffer, a temporary storage area. A program can receive the character when it runs; the CPU can also do other work.', 'Input available'],
       ],
     },
     timer: {
       labels: ['Hardware timer', 'CPU / interrupt', 'OS scheduler', 'Task B'],
       frames: [
-        ['Run task A', 'Task A uses its current time slice. A hardware timer counts toward expiry.', 'Task A running'],
+        ['Run task A', 'Task A is calculating grades during its short turn, called a time slice. A hardware timer counts toward the end of that turn.', 'Task A running'],
         ['Timer expires', 'Timer hardware raises a request. The processor finishes its current instruction.', 'Timer pending'],
-        ['Save task A', 'The interrupt handler acknowledges the timer and invokes the scheduling decision. Task A’s resumable context is saved.', 'Context A saved'],
-        ['Run task B', 'If the scheduler selects B, it restores B’s context. A can resume from its own saved PC on a later time slice.', 'Task B running'],
+        ['Save task A', 'The timer routine records the event. The OS saves A’s context: the register values and other state needed to continue later. Its scheduler chooses which task runs next.', 'Context A saved'],
+        ['Run task B', 'Suppose the scheduler chooses B, a music player. The OS restores B’s saved state. A later turn can restore A’s own PC and registers so the grade calculation continues where it stopped.', 'Task B running'],
       ],
     },
     io: {
-      labels: ['Storage device', 'Controller', 'Interrupt handler', 'Waiting task'],
+      labels: ['Disk read', 'Completion request', 'Short ISR', 'Photo viewer'],
       frames: [
-        ['Start an I/O request', 'A task requests a block read. While the device works, the CPU can run another task.', 'Read in progress'],
-        ['Signal completion', 'The controller records the transfer result and issues an interrupt when the block is ready.', 'Block available'],
-        ['Read the completion status', 'At an instruction boundary the request is accepted. The handler reads the device status and acknowledges completion.', 'Status checked'],
-        ['Wake the waiting task', 'The OS marks the task ready. Once scheduled, the task uses the completed buffer.', 'Buffer ready'],
+        ['Ask for a photo', 'The photo viewer asks the disk to read photo data. While the disk works, the CPU calculates a class average instead of repeatedly checking whether the read has finished.', 'Read in progress'],
+        ['Signal completion', 'When the read finishes, the disk controller requests an interrupt. The data is available in a buffer, a temporary storage area.', 'Block available'],
+        ['Record completion', 'Assume the request is enabled and has sufficient priority. At an instruction boundary, the CPU saves its return state and runs a short ISR to check and record completion. It then restores the state and continues the calculation.', 'Status checked'],
+        ['Use the photo later', 'The OS marks the viewer ready to run. When the viewer next gets CPU time, it can use the photo data. Ready does not mean it must run immediately.', 'Buffer ready'],
       ],
     },
   };
@@ -302,13 +302,13 @@ const section4Models = (() => {
     return frames;
   }
   function traceFrames(config) {
-    const isLoop = config.program === 'loop', isCharacter = config.program === 'character', isBranch = config.program === 'branch';
+    const isCountdown = config.program === 'countdown', isLoop = config.program === 'loop' || isCountdown, isCharacter = config.program === 'character', isBranch = config.program === 'branch';
     const origin = isLoop ? 20 : isBranch ? 180 : 0;
-    const source = isLoop ? [`LDM #${config.count}`, 'DEC ACC', 'CMP #0', 'JPN 21', 'LDD 90', 'OUT', 'END']
+    const source = isLoop ? [`LDM #${config.count}`, 'DEC ACC', 'CMP #0', 'JPN 21', ...(isCountdown ? [] : ['LDD 90', 'OUT']), 'END']
       : isCharacter ? ['IN', 'ADD #1', 'OUT', 'END']
       : isBranch ? ['IN', 'CMI 340', 'JPN 186', 'ADD #1', 'CMP #66', 'JPE 187', 'LDM #63', 'OUT', 'END']
       : ['LDD 4', 'ADD 5', 'STO 6', 'END'];
-    const memory = isLoop ? { 90: 67 } : isBranch ? { 340: 341, 341: 65 } : isCharacter ? {} : programMemory();
+    const memory = isCountdown ? {} : isLoop ? { 90: 67 } : isBranch ? { 340: 341, 341: 65 } : isCharacter ? {} : programMemory();
     const s = { source, origin, memory, pc: origin, acc: 0, ix: 0, comparison: null, input: config.input, output: '', rows: [], current: null, halted: false }, frames = [];
     const add = (title, message) => frames.push(copy({ ...s, title, message }));
     add('Predict before stepping', isLoop ? 'Follow the executed address. JPN means jump when the comparison is False, not jump when ACC is negative.' : isBranch ? `Input is ${config.input}. Memory[340] points to address 341, which contains 65 (A). Predict whether the program will accept the input and output B, or reject it and output ?.` : isCharacter ? `Input is ${config.input}. Predict the character output after adding 1 to its ASCII value.` : 'Predict the final value at address 6, then record only the fields each executed instruction changes.');
@@ -410,7 +410,7 @@ const section4Models = (() => {
     else if (action === 'back') next.step = Math.max(0, next.step - 1);
     else if (action === 'request') { if (next.type === 'interrupt' && next.step < 4 && !next.requested) { next.requested = true; next.requestAt = next.step; } }
     else if (Object.hasOwn(next.config, action)) {
-      const options = { arrival: ['manual', 'during'], access: ['read', 'write'], family: Object.keys(bitFamilies), operation: next.type === 'bits' ? bitFamilies[next.config.family] : ['ADD', 'SUB'], event: next.type === 'application' ? Object.keys(applications) : ['keyboard', 'timer'], control: ['check', 'on', 'off', 'toggle'], desk: ['on', 'off'], mode: ['immediate', 'direct', 'indirect', 'indexed', 'relative'], program: ['sum', 'loop', 'character', 'branch'], input: ['A', 'B'], task: Object.keys(portTasks), choice: ['USB', 'HDMI', 'VGA'] };
+      const options = { arrival: ['manual', 'during'], access: ['read', 'write'], family: Object.keys(bitFamilies), operation: next.type === 'bits' ? bitFamilies[next.config.family] : ['ADD', 'SUB'], event: next.type === 'application' ? Object.keys(applications) : ['keyboard', 'timer'], control: ['check', 'on', 'off', 'toggle'], desk: ['on', 'off'], mode: ['immediate', 'direct', 'indirect', 'indexed', 'relative'], program: ['sum', 'countdown', 'loop', 'character', 'branch'], input: ['A', 'B'], task: Object.keys(portTasks), choice: ['USB', 'HDMI', 'VGA'] };
       if (action === 'family') {
         next.config.family = choose(value, Object.keys(bitFamilies));
         if (!bitFamilies[value].includes(next.config.operation)) next.config.operation = bitFamilies[value][0];

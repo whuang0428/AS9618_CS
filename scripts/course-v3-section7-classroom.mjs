@@ -46,7 +46,9 @@ export function renderSection7Classroom(lesson, helpers) {
   let paperIndex = 0;
   const body = groups.map(group => {
     section7GroupObjectives(group, lesson);
-    return `<article class="s7-group" data-s7-topic id="${group.id}" data-label="${esc(label(group))}"><header class="s7-group-heading"><p class="s7-eyebrow">${group.number}</p><h2 tabindex="-1">${esc(group.title)}</h2></header>${group.materials.map(material => {
+    const core = group.materials.filter(material => !material.optional);
+    const background = group.materials.filter(material => material.optional);
+    const renderMaterial = (material, optional = false) => {
       const unitAliases = material.unitKeys.flatMap(key => {
         const index = lesson.units.findIndex(unit => unit.unitKey === key);
         return index < 0 ? [] : [`unit-${index + 1}`, lesson.units[index].syllabusId];
@@ -66,8 +68,14 @@ export function renderSection7Classroom(lesson, helpers) {
         if (paper.id === 'E054A') html += '<p class="s7-related-paper">The copyright part of this original question is taught in <a href="#e054b">7.1.3 · Q5(b)(ii)</a>.</p>';
       }
       if (!html) throw new Error(`Empty S7 material ${material.id}`);
-      return `<section class="s7-material${material.paperId ? ' s7-paper-material' : ''}" id="${esc(material.id)}" data-s7-card data-label="${esc(material.title)}" data-objectives="${material.objectiveIds.join(' ')}" data-unit-keys="${material.unitKeys.join(' ')}">${aliases.map(alias).join('')}<header class="s7-card-heading"><h3 tabindex="-1">${esc(material.title)}</h3></header>${html}</section>`;
-    }).join('')}</article>`;
+      const anchors = aliases.map(alias).join('');
+      if (!optional && material === core[0] && background.length) {
+        html += `<details class="s7-background" id="s7-ai-background"><summary>Optional background · how AI models learn</summary><p>Beyond AS Section 7. Open these explanations if you want to explore learning methods. The main lesson continues with AI applications and impacts; Next skips these optional materials.</p>${background.map(item => renderMaterial(item, true)).join('')}</details>`;
+      }
+      const heading = optional ? 'h4' : 'h3';
+      return `<section class="s7-material${material.paperId ? ' s7-paper-material' : ''}" id="${esc(material.id)}" ${optional ? 'data-s7-optional' : 'data-s7-card'} data-label="${esc(material.title)}" data-objectives="${material.objectiveIds.join(' ')}" data-unit-keys="${material.unitKeys.join(' ')}">${anchors}<header class="s7-card-heading"><${heading} tabindex="-1">${esc(material.title)}</${heading}></header>${html}</section>`;
+    };
+    return `<article class="s7-group" data-s7-topic id="${group.id}" data-label="${esc(label(group))}"><header class="s7-group-heading"><p class="s7-eyebrow">${group.number}</p><h2 tabindex="-1">${esc(group.title)}</h2></header>${core.map(material => renderMaterial(material)).join('')}</article>`;
   }).join('');
   return `<main class="s7-classroom" data-s7-classroom data-mode="reading" data-prev-page="${page > 38 ? lessonUrl(page - 1) + '#last-material' : ''}" data-next-page="${page < 41 ? lessonUrl(page + 1) : ''}">
     <header class="s7-titlebar"><div><a href="../section-7/" class="s7-back">← Ethics and ownership</a><h1>${esc(journey.title)}</h1></div></header>

@@ -1,5 +1,5 @@
 import { osMaterials } from './course-v3-section5-os-materials.mjs';
-import { translatorMaterials } from './course-v3-section5-translators.mjs';
+import { translatorMaterials, translatorReadingMaterial } from './course-v3-section5-translators.mjs';
 import { comparisonMaterials, javaMaterials, ideMaterials } from './course-v3-section5-development.mjs';
 
 const ids = (requirement, ...numbers) => numbers.map(number => `S5.${String(requirement).padStart(2, '0')}.A${String(number).padStart(2, '0')}`);
@@ -71,6 +71,9 @@ export const section5Journey = {
     groups: [
       topic('5.1.3', 'Utility software', osMaterials['5.1.3'], [
         ['S5.02-FORMAT', ids(2, 1), ['unit-1', 'prepare-and-check-storage']],
+        ['S5.02-FORMAT', ids(2, 1)],
+        ['S5.02-FORMAT', ids(2, 1)],
+        ['S5.02-FORMAT', ids(2, 1)],
         ['S5.02-VIRUS', ids(2, 2), ['detect-and-recover']],
         ['S5.02-DEFRAG', ids(2, 3), ['hdd-placement']],
         ['S5.02-REPAIR', ids(2, 4), ['unit-4']],
@@ -80,14 +83,16 @@ export const section5Journey = {
       topic('5.1.4', 'Program libraries and DLL files', osMaterials['5.1.4'], [
         ['S5.03-REUSE', ids(3, 1, 2), ['unit-2', 'unit-7', 'library-routine']],
         ['S5.03-DLL', ids(3, 3), ['unit-3', 'unit-8', 'dll-sharing']],
+        ['S5.03-DLL', ids(3, 3)],
         ['S5.03-REUSE', ids(3, 2, 3)],
       ]),
     ],
   },
   30: {
     title: 'Language translators', intro: 'Edit a small example and follow the instructions produced or executed by each translator.',
-    groups: [topic('5.2.1', 'Assembler, compiler and interpreter', translatorMaterials, [
+    groups: [topic('5.2.1', 'Assembler, compiler and interpreter', [translatorMaterials[0], translatorReadingMaterial, ...translatorMaterials.slice(1)], [
       ['S5.04-ASSEMBLER', ids(4, 1), ['unit-1', 'assembly-translation']],
+      ['S5.04-COMPILER', ids(4, 2, 3)],
       ['S5.04-COMPILER', ids(4, 2), ['unit-2', 'build-and-run']],
       ['S5.04-INTERPRETER', ids(4, 3), ['unit-3', 'interpreted-control-flow']],
     ], ['E5D04'])],

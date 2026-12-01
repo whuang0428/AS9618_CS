@@ -19,6 +19,16 @@ const flatRows = libraryTables.find(t=>t.title==='Loan').rows.map(loan => {
   return [loan[0],memberID,member[members.headers.indexOf('MemberName')],member[fieldIndex(members,'SchoolEmail')],copyID,bookID,book[books.headers.indexOf('Title')],loan[loans.headers.indexOf('BorrowDate')],loan[loans.headers.indexOf('Fee')],loan[loans.headers.indexOf('Returned')]];
 });
 const flatHeaders = ['LoanID','MemberID','MemberName','SchoolEmail','CopyID','BookID','Title','BorrowDate','Fee','Returned'];
+const recap = body => `<details class="s8-choice"><summary>Quick recap</summary><p>${body}</p></details>`;
+const introHeaders = ['LoanID','MemberID','MemberName','SchoolEmail'];
+const introRows = flatRows.filter(row=>row[1]===1).map(row=>row.slice(0,4));
+const changedEmail = 'asha.new@school.example';
+const partlyUpdatedRows = introRows.map((row,index)=>row.map((value,column)=>index===0&&column===3?changedEmail:value));
+const updatedCustomers = orderRelations.Customer.rows.map(row=>[row[0],row[0]==='C7'?'Amina Khan':row[1]]);
+const shortLibraryTable = (name,fields,select=()=>true) => {
+  const source=libraryTables.find(t=>t.title===name);
+  return table(`${name} · selected fields`,fields,source.rows.filter(select).map(row=>fields.map(field=>row[fieldIndex(source,field)])));
+};
 const erBox = (x,y,w,title,fields) => `<g><rect x="${x}" y="${y}" width="${w}" height="${62+fields.length*29}" rx="8" fill="#fff" stroke="#173b50" stroke-width="2"/><rect x="${x}" y="${y}" width="${w}" height="46" rx="8" fill="#173b50"/><text x="${x+18}" y="${y+30}" fill="#fff" font-size="23" font-weight="700">${title}</text>${fields.map((f,i)=>`<text x="${x+18}" y="${y+74+i*29}" fill="#173b50" font-size="18">${esc(f)}</text>`).join('')}</g>`;
 // CIE E-R notation: a single line at the one end; three branches at the many end.
 // Optional participation is stated in the business rules, separately from these symbols.
@@ -38,16 +48,63 @@ const relationshipTypesFigure = figure(`<svg xmlns="http://www.w3.org/2000/svg" 
 
 const flatFile = [
   material('s8-flat-file', 'Flat-file database: library loans',
-    '<p>A database is an organised collection of related data. A <strong>flat-file database</strong> keeps the data for this example in one table. Each row below records one borrowing event. The library copies the member’s name and email, and the book’s title, into every relevant event.</p>' + table('Flat-file database: five loan records',flatHeaders,flatRows) +
-    '<p>MemberID 1 appears in two records, both referring to the same member. BookID 1 appears in several records because copies 101 and 102 are physical copies of the same title. Member details and book details are repeated in the loan records. This duplication is called <strong>data redundancy</strong>.</p>' +
-    check('Asha changes her email address. Explain why updating only loan 201 causes data inconsistency.', 'Other loan records for the same member still contain the old email address. The records then give different email addresses for one member. All occurrences must be updated.'),
+    '<p>Asha borrows from the school library twice. The librarian must record two borrowing events, but Asha is still one person. Start with four fields from those two events.</p>' + table('One member, two borrowing events',introHeaders,introRows) +
+    '<p>A <strong>table</strong> organises data in rows and columns. Each row here is a <strong>record</strong> about one borrowing event. A named column, such as SchoolEmail, represents a <strong>field</strong>. LoanID identifies the event; MemberID identifies the person. Different LoanID values with the same MemberID mean two events for one person.</p>' +
+    '<p>A <strong>database</strong> is an organised collection of related data. This <strong>flat-file database</strong> stores the borrowing data in one table. Asha’s name and email are copied into both records. This unnecessary duplication of the same facts is <strong>data redundancy</strong>.</p>' +
+    check('Predict: Asha borrows again. Which identifier must be new, and which identifier stays 1? Explain why.', 'The new event needs a new LoanID. MemberID stays 1 because the borrower is still Asha. The event and the person are different things to identify.'),
+    keys('S8.01-FILES'),ids(1,1)),
+  material('s8-flat-update-gap', 'One email change, two places to update',
+    `<p>Asha changes her email to <strong>${changedEmail}</strong>. The librarian updates loan 201 but overlooks loan 202.</p>` + table('After updating only loan 201',introHeaders,partlyUpdatedRows) +
+    check('Explain the problem before reading on: which address should the library use for MemberID 1?', 'The records disagree about one person’s email, so these records alone cannot reliably identify the current address. This is data inconsistency: the same fact has different stored values.') +
+    '<p>Keeping the duplicated design means finding and changing every occurrence. A better design stores the member’s email once and lets each borrowing event refer to that member.</p>' +
+    check('Transfer: a sports club copies a player’s phone number into every match record. The player changes their number. Explain the same risk in this setting.', 'Updating only some match records leaves conflicting phone numbers for one player. Store the phone number once in a Player table and retain the player identifier in each relevant match record.'),
     keys('S8.01-FILES'),ids(1,1)),
   material('s8-relational-tables', 'Relational database: related tables',
-    '<p>A <strong>relational database</strong> stores data in related tables. Member stores each registered person once; Book stores each title once; Copy identifies each physical item; Loan records borrowing events. MemberCard stores a member’s current card. The following tables are the actual starting data used throughout the chapter.</p>' +
-    libraryTables.map(t=>table(t.title,t.headers,t.rows)).join('') +
-    '<p>To read loan 201, follow its MemberID to Member and its CopyID to Copy, then follow Copy.BookID to Book. These links recover the member’s name and book title without writing them into every Loan row. This design also keeps a member with no loans and a copy that has never been borrowed.</p>' +
-    note('The five flat-file borrowing rows can be reconstructed from these related tables. The member, card and catalogue tables additionally retain facts that exist independently of borrowing. A loan row does not need to store every attribute of every related entity.') + workbench('data'),
+    recap('A record is one row; a field is a named data item. LoanID identifies a borrowing event, while MemberID identifies the borrower. Two events can belong to one person.') +
+    '<p>A <strong>relational database</strong> stores data in related tables. Separate the facts about the person from the facts about each event. These selected fields use the original starting data, before the example email change.</p>' +
+    shortLibraryTable('Member',['MemberID','MemberName','SchoolEmail'],row=>row[0]===1) + shortLibraryTable('Loan',['LoanID','MemberID'],row=>row[1]===1) +
+    figure(flow([['1. Read the event','Loan 201 contains MemberID 1.'],['2. Match the identifier','Find the Member row whose MemberID is 1.'],['3. Read the person’s details','That row supplies Asha and asha@school.example. Repeat for loan 202: it reaches the same Member row.']]),'Matching the same identifier connects the two tables. No SQL is needed to follow this link by hand.') +
+    '<p>MemberID is the chosen unique identifier, or <strong>primary key</strong>, in Member. In Loan, MemberID is a reference to that person: a <strong>foreign key</strong>. Its repeated value means that two events refer to the same member; it does not duplicate the stored email.</p>' +
+    check(`Predict: change Member 1’s email to ${changedEmail}. How many stored email values change, and which address do loans 201 and 202 now lead to?`, `One stored email value changes. Both Loan rows still contain MemberID 1, so following either link reaches ${changedEmail}. Neither Loan row needs to store an email.`) +
+    check('Transfer: a new club member has not attended a meeting. Can a related-table design store the person before any attendance record exists? Explain.', 'Yes. Add a record to Member without adding an Attendance record. The person’s details exist independently of attendance events.'),
     keys('S8.01-FILES'),ids(1,2)),
+  material('s8-library-books-copies', 'A book title and its physical copies',
+    '<p>The library owns two physical copies of Atlas. They share the same title, but either copy can be on loan while the other stays on the shelf. Book identifies a title; Copy identifies one physical item. Read these two tables before adding them to the borrowing example.</p>' +
+    shortLibraryTable('Book',['BookID','Title','Category']) + shortLibraryTable('Copy',['CopyID','BookID','ShelfCode']) +
+    '<p>Copy 101 and copy 102 both contain BookID 1. Following that identifier to Book gives Atlas. The title is stored once, while the physical copies keep different CopyID values. Loan stores CopyID so that the librarian knows exactly which item was borrowed.</p>' +
+    check('Predict: copy 101 is damaged. Must copy 102 also be recorded as damaged just because both have BookID 1? Explain.', 'No. The shared BookID identifies the title, not the physical item. A condition report for copy 101 belongs to that copy. Copy 102 is a separate item.'),
+    keys('S8.01-FILES'),ids(1,2)),
+  material('s8-library-member-cards', 'A member’s current library card',
+    '<p>A current library card is another fact about a member. MemberCard records its code and issue date. Under this library’s rules a member has at most one current card; a member may have no current card.</p>' +
+    shortLibraryTable('MemberCard',['MemberID','CardCode','IssueDate']) +
+    '<p>For CARD01, MemberID 1 leads to Asha. The card record does not copy her name or email. MemberID both identifies the current card record and links it to Member. The later key and relationship explanations give formal names to these roles.</p>',
+    keys('S8.01-FILES'),ids(1,2)),
+  material('s8-library-complete-records', 'Extend the same links to the full library',
+    '<p>Now restore the remaining members, borrowing events and fields. These are the complete Member and Loan tables used by the Library DBMS. Together with Book, Copy and MemberCard on the preceding cards, they form the same five-table database used throughout the chapter. PK marks a primary key, FK marks a foreign key, and UNIQUE means the declared field must not repeat.</p>' +
+    libraryTable('Member') + libraryTable('Loan') +
+    '<p>Read loan 201 in two directions: MemberID 1 reaches Asha; CopyID 101 reaches Copy, whose BookID 1 reaches Atlas. The names and title can be retrieved without being copied into each Loan record. Dara can remain registered even though no Loan currently refers to her.</p>' +
+    `<details class="s8-choice"><summary>Compare the complete flat-file version</summary>${table('Flat-file database: five loan records',flatHeaders,flatRows)}</details>` +
+    note('The five flat-file borrowing rows can be reconstructed from these related tables. The member, card and catalogue tables additionally retain facts that exist independently of borrowing. A loan row does not need to store every attribute of every related entity.') +
+    '<p>The <strong>database management system (DBMS)</strong> is software that manages these tables and processes requests to read or change them. Open Library DBMS displays the shared workspace; opening it does not execute a request. In Data, select a table to inspect its records. The printed tables above show the starting data; the workbench keeps any changes made earlier.</p>' + workbench('data') +
+    check('Follow loan 205 by hand. Who borrowed which title? State the identifiers you followed.', 'Loan 205 contains MemberID 2, which reaches Ben. Its CopyID 103 reaches Copy 103; that record contains BookID 2, which reaches Orbit.'),
+    keys('S8.01-FILES'),ids(1,2)),
+  material('s8-file-format-dependency', 'When a file format changes, what happens to the program?',
+    '<p>A small application reads a file using this rule: “the third item in each line is the email address”. Its code depends on that file layout.</p>' +
+    table('The same person in two file layouts',['Version','First item','Second item','Third item','Fourth item'],[
+      ['Original layout','1','Asha','asha@school.example','—'],
+      ['New layout adds TutorGroup','1','Asha','8A','asha@school.example'],
+    ]) +
+    check('Predict what the unchanged application now reads as the email. Why does the person’s correct email still being in the file not solve the problem?', 'It reads 8A. The program still takes the third item, although the email has moved to the fourth. Its assumptions about the file layout must change.') +
+    '<p>This is <strong>program–data dependency</strong>: the program relies on details of the data’s representation. With a DBMS, an application can request the named SchoolEmail field instead of locating it by a fixed file position. The DBMS manages how the requested data is stored and found.</p>' +
+    note('This separation is limited, not automatic protection against every change. An application requesting SchoolEmail can continue after an unrelated column or suitable index is added. Renaming SchoolEmail or changing the meaning of its values can still require application changes.') +
+    check('Transfer: the DBMS changes how records are stored on disk, but keeps the same supported request and returned fields. Must the application know the new disk positions?', 'No. The application uses the DBMS interface; the DBMS handles the changed storage locations. This does not imply that removing a field used by the application is harmless.'),
+    keys('S8.01-FILES'),ids(1,1,2)),
+  material('s8-data-isolation', 'Bring separately stored facts into one answer',
+    table('Contact file',['MemberID','MemberName'],[[1,'Asha'],[2,'Ben']]) + table('Borrowing file',['LoanID','MemberID'],[[201,1],[203,2]]) +
+    '<p>The librarian asks: “Which person has loan 203?” The borrowing file gives MemberID 2, but the name is in the separate contact file. If applications keep related data in separate files or different formats, combining it can require extra file-reading and matching code. This is one problem described as <strong>data isolation</strong>.</p>' +
+    figure(flow([['Read the borrowing fact','Loan 203 refers to MemberID 2.'],['Match the identifier','Find MemberID 2 in the contacts.'],['Return the combined answer','Ben has loan 203.']]),'Related database tables retain the same link, and the DBMS provides a common way to retrieve and combine the records. INNER JOIN later expresses this matching request in SQL.') +
+    check('Would putting unrelated files in the same folder, without a shared identifier or agreed meanings, be enough to match every borrower correctly?', 'No. The system needs a reliable relationship between the records and compatible meanings for the data. Physical proximity alone does not tell it which contact belongs to which loan.'),
+    keys('S8.01-FILES'),ids(1,1,2)),
   material('s8-flat-limitations', 'Limitations of flat-file databases and benefits of relational databases',
     table('Flat-file limitations and relational database features', ['Flat-file limitation','Relational database feature','Result in this library'],[
       ['Data redundancy: member details are stored repeatedly','Store each member’s details once and retain MemberID in Loan','Asha’s email is stored in one Member record.'],
@@ -80,6 +137,16 @@ const terms = [
     '<p>The entity belongs to the model of the real world; the table is its database representation. A record has several fields. A column contains the same kind of field for all records, and its declared type limits the values it can store.</p>' +
     check('State what one record in Loan represents. Explain why LoanID is required.', 'It represents one borrowing event. The same person and physical copy can appear in later events, so Loan needs an identifier for the event rather than using the person’s name.'),
     keys('S8.02-TERMS'),ids(2,1)),
+  material('s8-null-values', 'A missing value is different from zero or empty text',
+    '<p><strong>NULL</strong> marks the absence of a recorded value. It is not a number, not the word “NULL”, and not an empty text value. Whether a field may contain NULL is a rule in its definition.</p>' +
+    table('Read the meaning before choosing a value',['Example','Meaning','What can be concluded'],[
+      ['Fee = 0','The recorded fee is zero.','A value is present: no fee is due in this example.'],
+      ['Optional Note = NULL','No note value has been recorded.','Do not invent a note from the absence of a value.'],
+      ["Optional Note = ''",'An empty text value has been recorded.','It is a text value of length zero; it is distinct from NULL.'],
+    ]) +
+    '<p><strong>NOT NULL</strong> requires a value to be present. The library’s Loan.Fee is NOT NULL: it can contain 0 but cannot contain NULL. Later, a foreign-key rule checks whether a supplied identifier refers to an existing record; NOT NULL separately says that an identifier must be supplied.</p>' +
+    check('An optional contact number is not known. Does storing 0 record the same fact as leaving its value NULL? Explain.', 'No. Zero is a supplied value. NULL records that no value is present. The definition must permit NULL if missing information is allowed.'),
+    keys('S8.02-KEYS'),ids(2,2)),
   material('s8-candidate-primary-secondary', 'Primary keys, candidate keys and secondary keys',
     libraryTable('Member') +
     '<p>Our business rules guarantee that MemberID is unique and present, and that each registered member has one unique SchoolEmail. Names and TutorGroup values may repeat.</p>' +
@@ -89,6 +156,7 @@ const terms = [
       ['Secondary key','An additional or alternative key used to locate records; its values need not be unique','TutorGroup retrieves everyone in 8A.'],
     ]) +
     '<p><strong>Minimal</strong> means no attribute can be removed without losing the guarantee of uniqueness. (MemberID, MemberName) is unique when MemberID is unique, but it is not minimal. Choosing MemberID as the primary key does not stop SchoolEmail from being a candidate key.</p>' +
+    check('Two registered people are both named Asha, with MemberID 1 and MemberID 5. Does MemberName still identify one person? Now remove MemberName from the pair (MemberID, MemberName): is uniqueness lost?', 'MemberName alone cannot distinguish these two people. Removing MemberName from the pair leaves the unique MemberID, so uniqueness is not lost: the larger pair is not minimal. MemberID itself remains a candidate key under the stated rules.') +
     check('Identify the candidate keys in Member. State a suitable secondary key for retrieving all members of a tutor group. Explain why MemberName is not a candidate key under the stated rules.', 'MemberID and SchoolEmail are candidate keys because each is guaranteed to be unique and present. TutorGroup is a suitable secondary key for this search. MemberName is not guaranteed to be unique: two members may have the same name.'),
     keys('S8.02-KEYS'),ids(2,2)),
   material('s8-foreign-keys', 'Foreign keys and composite keys',
@@ -119,6 +187,7 @@ const terms = [
     ]) +
     figure(flow([['Many-to-many relationship','A member can borrow many copies; a copy can be borrowed by many members over time.'],['Linking table','Loan records the MemberID and CopyID for each borrowing event.'],['Two one-to-many relationships','Member–Loan and Copy–Loan are each one-to-many. LoanID identifies each borrowing event.']]),'A many-to-many relationship is implemented using a linking table. Loan allows the same member to borrow the same copy on different occasions.') +
     note('These relationship symbols show the maximum number of related records. A member may have no current card and no loans. A book may have no copies, and a copy may have no loans. These participation rules are stated separately. Preventing simultaneous loans of the same copy would require an additional rule.') +
+    check('Transfer: each employee belongs to one department; a department can have many employees. Draw the two entity boxes and their relationship using the single-line / three-branch notation. In which table should DepartmentID be the foreign key?', 'Put the single-line end at Department and the three-branch end at Employee: one Department can match many Employee records. Store DepartmentID as a foreign key in Employee. Read the line in both directions before drawing its ends.') +
     check('Suppose that, in a different sample, each member has one Loan record. Explain why this sample does not establish a one-to-one relationship.', 'The business rules permit a member to have many loans. The relationship is one-to-many even if each member currently has only one loan.'),
     keys('S8.02-RELATIONSHIPS'),ids(2,3)),
   material('s8-referential-integrity', 'Referential integrity',
@@ -129,16 +198,21 @@ const terms = [
       ['Reuse LoanID 201 for member 2','Reject','The duplicate value violates the primary-key constraint.'],
       ['Delete MemberID 1 while loans 201 and 202 refer to it','Reject under this schema','The deletion would leave unmatched references.'],
       ['Use MemberID 1 in another loan','Allowed','A foreign key may repeat in different child records.'],
-    ]) + workbench('integrity','integrity-orphan','Attempt an invalid foreign-key value') +
+    ]) +
+    '<ol><li><strong>Predict.</strong> The supplied request tries to add loan 207 for missing member 99. No SQL writing is required here.</li><li><strong>Load the example.</strong> Open the button below to place that request in the SQL editor. The records have not changed.</li><li><strong>Run SQL.</strong> Select Run SQL in the workbench. Read the rejection, then inspect Data: loan 207 was not added.</li></ol>' +
+    workbench('sql','integrity-orphan','Load the invalid-reference example') +
     note('Different databases can declare different referential actions. Cascading deletion is not automatic. This library restricts deletion of referenced parent records, so an unsuccessful attempt leaves the data unchanged.') +
-    check('Explain why an index on MemberName cannot ensure referential integrity for Loan.MemberID.', 'No. An index helps retrieval. The foreign-key constraint checks the reference, and adding an index does not create a missing member.'),
+    check('A loan should belong to Asha, MemberID 1, but the user enters the existing MemberID 2. Does referential integrity detect this mistake?', 'No. MemberID 2 exists, so the reference can pass the foreign-key check while naming the wrong borrower. The entered record must also be checked against its source.'),
     keys('S8.02-REFERENTIAL'),ids(2,4)),
   material('s8-indexing', 'Indexing: purpose, benefits and costs',
     table('Illustrative index on TutorGroup',['Indexed value','References to matching Member records'],[['8A','MemberID 1, MemberID 2'],['8B','MemberID 3, MemberID 4']]) +
+    table('Trace the request: find every member in 8A',['Table record inspected in a scan','TutorGroup','Include in the answer?'],libraryTables.find(t=>t.title==='Member').rows.map(row=>[`${row[0]} · ${row[1]}`,row[3],row[3]==='8A'?'Yes':'No'])) +
     figure(pair(panel('Table scan','<p>Read each Member record and test whether TutorGroup is 8A. To return all matches, continue after the first match.</p>'),panel('Index lookup','<p>Find 8A in a separate lookup structure, obtain the references to matching records, then fetch the required fields.</p>')),'The index stores values of TutorGroup with references to matching records. The displayed MemberID values represent those record references.') +
     '<p><strong>Indexing</strong> maintains an additional structure associating indexed values with record locations or suitable record references. An index can make a suitable search more efficient. A secondary retrieval key such as TutorGroup can be indexed even though several records share its value.</p>' +
+    '<p>The scan above checks all four Member records to find every match. Using the displayed index, first find its 8A entry, then retrieve Member records 1 and 2. Finding the index entry also takes work; this comparison counts the Member records inspected, not the total time or all storage accesses.</p>' +
     table('Benefit and cost',['Change or request','Effect on an index'],[['Find members of 8A','May avoid inspecting every Member row.'],['Member 2 moves from 8A to 8B','Move its reference from the 8A index entry to 8B.'],['Insert or delete a member','Maintain the corresponding index entry as well as the table.'],['Keep the index','Use additional storage.']]) +
     note('An index does not guarantee that every query is faster. For a small table or a query returning most records, a table scan may require less processing. Indexing does not guarantee the order of a query result; ORDER BY specifies that later in this chapter.') +
+    check('Before reading an updated index, predict what happens when member 2 moves to 8B. Then explain why an index on MemberName cannot enforce Loan.MemberID references.', 'The 8A entry must retain only member 1; the 8B entry must add member 2 alongside 3 and 4. An index helps find records. The foreign-key constraint checks references, and an index does not create a missing member.') +
     check('Explain one storage cost and one maintenance cost of indexing.', 'The index requires additional storage. Inserting or deleting a record, or updating an indexed field, can require changes to both the table and its index, increasing processing time.'),
     keys('S8.02-INDEX'),ids(2,5)),
 ];
@@ -153,8 +227,18 @@ const normalisation = [
     note('1NF does not prohibit every repeated value. CustomerName and ProductName still repeat after this change. Each field now contains a single value. Partial and transitive dependencies are considered when converting to 2NF and 3NF.') +
     check('Explain why adding LineID without separating the product groups does not put the original table in 1NF.', 'A new identifier does not remove the repeating group. The products would still be stored as multiple structured values in one field. Split them into separately identifiable line records.'),
     keys('S8.04-1NF'),ids(4,1)),
+  material('s8-dependency-bridge', 'Which information is enough to determine a value?',
+    recap('A composite key uses more than one field. Here each product occurs at most once per order, so (OrderID, ProductID) identifies one order line. A product may appear on several orders.') +
+    table('Same product, different orders',['OrderID','ProductID','ProductName','Quantity'],order1NF.map(row=>[row[0],row[3],row[4],row[6]])) +
+    '<p>To say that A <strong>determines</strong> B means: once A is known, exactly one B is allowed by the business rules. It is not an instruction to change B, and it does not mean A causes B. This catalogue gives each ProductID one current ProductName; quantities belong to individual order lines.</p>' +
+    check('Cover the ProductName and Quantity columns. If you are given only ProductID P1, can you determine its name? Can you determine its quantity? Explain both answers.', 'The catalogue rule makes P1 identify Pen. P1 alone does not determine Quantity: it has quantity 3 in order 501 and quantity 2 in order 502. You need the order as well as the product.') +
+    check('Now you are given OrderID 501 and ProductID P1. Which quantity is determined? Explain why OrderID 501 alone would not be enough.', 'The pair determines quantity 3. Order 501 alone has two product lines: P1 has quantity 3 and P2 has quantity 1. Both parts of the order-product pair are needed.') +
+    '<p>Write these conclusions as <strong>ProductID → ProductName</strong> and <strong>(OrderID, ProductID) → Quantity</strong>. The arrow means “determines”; this relationship is a <strong>functional dependency</strong>. A repeated A with two different B values disproves A → B. Matching sample values alone do not prove that the rule holds for every permitted record.</p>' +
+    check('Transfer: each student takes each course once. StudentID determines StudentName; a mark belongs to a particular student on a particular course. Does StudentID alone determine Mark? Where should the name and mark be stored?', 'No. A student can have different marks on different courses. Store StudentName with StudentID in Student, and Mark with the complete (StudentID, CourseID) key in the enrolment table.'),
+    keys('S8.04-2NF'),ids(4,2)),
   material('s8-2nf-case', 'Second normal form (2NF): removing partial dependencies',
-    '<p>The table below is in 1NF and has composite primary key (OrderID, ProductID). For 2NF, each non-key attribute must depend on the whole key. An attribute depending on only part of this key has a <strong>partial dependency</strong>.</p>' + table('Starting 1NF order lines',orderHeaders,order1NF) +
+    recap('“A determines B” means that knowing A fixes one permitted value of B under the rules. ProductID determines the product name, but both OrderID and ProductID are needed for Quantity.') +
+    '<p>The table below is in 1NF and has composite primary key (OrderID, ProductID). ProductName needs only ProductID, one part of that key. This is a <strong>partial dependency</strong>. Quantity needs both parts. For 2NF, no non-key attribute may depend on only part of a candidate key.</p>' + table('Starting 1NF order lines',orderHeaders,order1NF) +
     dependencies('Dependencies in the order-line table',[
       ['OrderID','CustomerID, CustomerName','An order identifies its customer without needing ProductID. This is a partial dependency on the composite key.'],
       ['ProductID','ProductName, UnitPrice','A product identifies these catalogue facts without needing OrderID. This is another partial dependency.'],
@@ -166,7 +250,9 @@ const normalisation = [
     check('Explain why Quantity must remain in OrderLine when the table is converted to 2NF.', 'P1 has quantity 3 in order 501 and quantity 2 in order 502. ProductID alone does not determine Quantity; the complete order-product pair does.'),
     keys('S8.04-2NF'),ids(4,2)),
   material('s8-3nf-case', 'Third normal form (3NF): removing transitive dependencies',
+    recap('2NF removes dependencies on only part of a candidate key. It can still leave a repeated fact that depends on another non-key field. Check the meaning of each field after every split.') +
     '<p>Now examine SalesOrder independently. Its key is OrderID, so there is no proper subset of that key on which a non-key field could depend. Nevertheless, the same customer name appears in more than one order.</p>' + relation('SalesOrder2NF') +
+    check('Predict: customer C7 changes their name. Would changing only order 501 keep the two records consistent? Which identifier actually determines the customer’s name?', 'No. Order 502 would still give the old name for the same customer. CustomerID determines CustomerName; the name is a fact about the customer, not a separate fact about each order.') +
     dependencies('The transitive dependency in SalesOrder',[
       ['OrderID','CustomerID','Each order belongs to one customer.'],
       ['CustomerID','CustomerName','The customer identifier determines the name.'],
@@ -176,6 +262,14 @@ const normalisation = [
     relation('SalesOrder') + relation('Customer') +
     '<p>Changing Amina’s name now changes one Customer row. Both orders obtain the updated name through CustomerID C7. An order may be deleted without deleting the customer. The final design contains Customer, SalesOrder, Product and OrderLine.</p>' +
     check('Explain why a table with a single-field primary key can fail to satisfy 3NF.', 'A non-key attribute may depend on another non-key attribute. For example, OrderID determines CustomerID, and CustomerID determines CustomerName. This transitive dependency prevents the table from being in 3NF.'),
+    keys('S8.04-3NF'),ids(4,3)),
+  material('s8-3nf-update', 'One name change reaches both orders',
+    '<p>In a separate what-if example, customer C7 asks to change the stored name from Amina to Amina Khan. The chapter’s starting data remains unchanged. Compare the number of stored names that need editing.</p>' +
+    table('Before the split: changing only one order leaves a conflict',orderRelations.SalesOrder2NF.headers,orderRelations.SalesOrder2NF.rows.map((row,index)=>row.map((value,column)=>index===0&&column===2?'Amina Khan':value))) +
+    table('After the split: change the one Customer record',orderRelations.Customer.headers,updatedCustomers) +
+    table('Follow the unchanged order references after that change',['OrderID','Stored CustomerID','Retrieved CustomerName'],orderRelations.SalesOrder.rows.map(row=>[...row,updatedCustomers.find(customer=>customer[0]===row[1])[1]])) +
+    '<p>The last column is a retrieved result, not an extra stored copy in SalesOrder. Both orders reach Customer C7, so both obtain the changed name. Product names and order quantities do not change.</p>' +
+    check('Transfer: each employee belongs to one department, and each department has one current office number. Employee(EmployeeID, DepartmentID, OfficeNumber) has a single-field key. Where should OfficeNumber go, and why?', 'Store OfficeNumber in Department with DepartmentID as its key. EmployeeID determines DepartmentID, which determines OfficeNumber. Keeping only DepartmentID in Employee lets one office-number update serve every employee in that department.'),
     keys('S8.04-3NF'),ids(4,3)),
   material('s8-normalisation-reconstruct', 'Reconstructing records from normalised tables',
     table('Records reconstructed by joining the normalised tables',['OrderID','CustomerID','CustomerName','ProductID','ProductName','UnitPrice','Quantity'],order1NF) +

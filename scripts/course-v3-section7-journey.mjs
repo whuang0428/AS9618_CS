@@ -48,7 +48,7 @@ export const section7Journey = {
   },
   39: {
     title: 'Ethical and unethical actions',
-    intro: 'Use the people, actions and consequences in an examination situation to explain a professional responsibility.',
+    intro: 'Compare two responses to a patient-record fault, then connect professional responsibilities to the people affected and explain an examination situation.',
     groups: [topic('7.1.2', 'Ethical and unethical actions', section7CoreMaterials['7.1.2'])],
   },
   40: {
@@ -61,7 +61,7 @@ export const section7Journey = {
   },
   41: {
     title: 'Artificial intelligence',
-    intro: 'Understand AI, explain its applications and discuss social, economic and environmental impacts. The learning-method explanations are background beyond AS Section 7.',
+    intro: 'Understand AI, explain its applications and discuss social, economic and environmental impacts. Learning methods are in a folded optional background section beyond AS Section 7.',
     groups: [topic('7.1.5', 'Artificial intelligence', section7AiMaterials)],
   },
 };

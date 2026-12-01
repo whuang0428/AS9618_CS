@@ -78,7 +78,7 @@ function startWorkbench(host) {
     if (!item) return;
     field('example').value = id === 'dictionary-add-email' ? 'dictionary-add-note' : id;
     field('editor').value = item.sql;
-    field('example-note').textContent = item.note || 'The worked examples use the initial library data. Predict the result from the current records before running the statement.';
+    field('example-note').textContent = 'Loaded in the editor; not executed. Select Run SQL when ready. ' + (item.note || 'The worked examples use the initial library data. Predict the result from the current records before running the statement.');
     setMode('guided');
     if (goToSql) selectPanel('sql');
   }
@@ -266,7 +266,8 @@ function startWorkbench(host) {
     } else if (form.dataset.dbmsForm === 'column') {
       const type = values.get('type');
       if (!['VARCHAR(80)', 'CHARACTER(1)', 'BOOLEAN', 'INTEGER', 'REAL', 'DATE', 'TIME'].includes(type)) return;
-      sql = `ALTER TABLE ${identifier(values.get('table'))} ADD ${identifier(values.get('column'))} ${type};`;
+      // Match PostgreSQL's unquoted names in the accompanying teaching SQL.
+      sql = `ALTER TABLE ${identifier(values.get('table'))} ADD ${identifier(String(values.get('column')).toLowerCase())} ${type};`;
     } else if (form.dataset.dbmsForm === 'grant') {
       const operation = values.get('operation'), privilege = values.get('privilege');
       if (!['GRANT', 'REVOKE'].includes(operation) || !['SELECT', 'INSERT', 'UPDATE', 'DELETE'].includes(privilege)) return;

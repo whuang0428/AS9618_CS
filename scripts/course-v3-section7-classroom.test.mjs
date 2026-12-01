@@ -4,9 +4,11 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import { courseV3Lessons } from './course-v3-content.mjs';
 import { section7Journey, section7Sessions, section7LegacyGroups, section7PaperObjectives, section7PaperCoverageNotes } from './course-v3-section7-journey.mjs';
 import { section7GroupObjectives, section7PapersForLesson, renderSection7Classroom, renderSection7Overview } from './course-v3-section7-classroom.mjs';
+import { inspectEvidenceHtml } from './course-v3-pedagogy-audit.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const lessons = courseV3Lessons.filter(lesson => lesson.section === 7).sort((a, b) => a.sequenceIndex - b.sequenceIndex);
@@ -110,6 +112,111 @@ test('learning explanations and AI coverage gaps remain distinct from official m
   }
   assert.ok(materials.find(m => m.id === 's7-ai-family-relationships'));
   assert.ok(materials.find(m => m.id === 's7-ai-evaluate-use').html.includes('Teacher-written'));
+});
+
+test('AS AI navigation excludes nine background materials while retaining their folded content and bookmarks', () => {
+  const ai = published.find(lesson => lesson.sequenceIndex === 41);
+  const source = section7Journey[41].groups[0].materials;
+  const optional = source.filter(material => material.optional);
+  const html = rendered(ai);
+  assert.equal(optional.length, 9);
+  assert.match(html, /<details class="s7-background" id="s7-ai-background">/);
+  const coreIds = [...html.matchAll(/<section[^>]*id="([^"]+)" data-s7-card\b/g)].map(match => match[1]);
+  assert.deepEqual(coreIds.slice(0, 2), ['s7-ai-meaning', 's7-ai-social-impacts']);
+  assert.equal(coreIds.length, source.length - optional.length);
+  for (const material of optional) {
+    assert.ok(html.includes(`id="${material.id}" data-s7-optional`), material.id);
+    assert.ok(!coreIds.includes(material.id));
+    assert.ok(html.includes(material.html));
+  }
+});
+
+test('the default AI route explains model preparation and use without requiring the optional learning branch', () => {
+  const source = section7Journey[41].groups[0].materials;
+  const introduction = source.find(material => material.id === 's7-ai-meaning');
+  const visible = inspectEvidenceHtml(introduction.html).visibleText;
+  assert.equal(introduction.optional, undefined);
+  assert.match(visible, /model is the stored learned structure and values/);
+  assert.match(visible, /Training · before use/);
+  assert.match(visible, /A new image → the prepared model → a predicted character/);
+  assert.match(visible, /need not change the model/);
+  assert.ok(source.findIndex(material => material.id === 's7-ai-core-terms') < source.findIndex(material => material.id === 's7-ai-building-routes'));
+  assert.ok(source.findIndex(material => material.id === 's7-ai-core-terms') < source.findIndex(material => material.id === 's7-ai-training-and-use'));
+});
+
+test('Cambridge licence features and the separate source-change question stay consistent in teaching and review', () => {
+  const commercial = materials.find(material => material.id === 's7-commercial').html;
+  for (const wording of ['sold for a fee', 'no access to source code', 'alter or share', 'number of installations', 'intellectual property', 'Support and maintenance are usually provided', 'usually well tested']) assert.ok(commercial.includes(wording), wording);
+  assert.match(commercial, /9618\/12\/M\/J\/25/);
+  assert.match(commercial, /9618\/12\/O\/N\/24/);
+  assert.match(materials.find(material => material.id === 's7-software-comparison').html, /Commercial licence · Cambridge example/);
+  const lesson = lessons.find(item => item.sequenceIndex === 40);
+  const practice = [...lesson.practice, ...lesson.optionalPractice];
+  const choice = practice.find(item => item.id === 'S7-L03-Q5');
+  assert.match(choice.prompt, /modify a program's source/);
+  assert.ok(choice.answerPoints.some(point => /maintenance fees/.test(point)));
+  assert.match(practice.find(item => item.id === 'S7-L03-Q6').prompt, /commercial licence/);
+  const review = courseV3Lessons.find(item => item.sequenceIndex === 48);
+  const question = [...review.practice, ...review.optionalPractice].find(item => item.id === 'REV-P1-S7-Q2');
+  assert.match(question.prompt, /paid maintenance/);
+  assert.ok(question.answerPoints.some(point => /OSI\/FSF/.test(point)));
+  assert.doesNotMatch(JSON.stringify(question), /still be commercial|business activity/);
+  assert.match(review.units.find(item => item.unitKey === 'S7-REVIEW').checkpoint.prompt, /forbids source changes/);
+});
+
+function optionalBackgroundHarness(initialHash = '') {
+  const events = {}, scrolls = [];
+  const button = () => ({ hidden: false, addEventListener(type, callback) { this[type] = callback; }, setAttribute() {} });
+  const previous = button(), next = button(), hide = button(), position = {}, directory = { open: false, querySelectorAll: () => [] };
+  const modeButtons = ['classroom', 'reading'].map(mode => ({ ...button(), dataset: { s7Mode: mode } }));
+  const modes = { ...button(), querySelectorAll: () => modeButtons };
+  const nav = { querySelector: selector => selector === '[data-s7-prev]' ? previous : selector === '[data-s7-next]' ? next : hide };
+  const heading = { focus() {} };
+  const topic = { dataset: { label: 'AI' }, querySelector: () => heading, scrollIntoView() {}, querySelectorAll: () => cards };
+  const card = id => ({ id, hidden: false, closest: () => topic, querySelector: () => heading, scrollIntoView() {}, getBoundingClientRect: () => ({ top: 0, bottom: 200 }) });
+  const cards = [card('s7-ai-meaning'), card('s7-ai-social-impacts')];
+  const background = { open: false, parentElement: cards[0], matches: selector => selector === 'details' };
+  const target = { id: 's7-ai-neural-networks', parentElement: background, matches: () => false, closest: selector => selector === '[data-s7-card]' ? cards[0] : selector === '[data-s7-optional]' ? target : topic, querySelector: () => heading, scrollIntoView: () => scrolls.push(target.id) };
+  const rootElement = {
+    dataset: {},
+    querySelector: selector => ({ '.s7-navigation': nav, '.s7-mode-switch': modes, '.s7-directory': directory, '[data-s7-position]': position, '.s7-print-controls': {}, '.s7-toolbar': { getBoundingClientRect: () => ({ bottom: 0 }) } })[selector],
+    querySelectorAll: selector => selector === '[data-s7-card]' ? cards : selector === '[data-s7-topic]' ? [topic] : selector === '.s7-reference[open], .s7-background[open]' ? (background.open ? [background] : []) : [],
+    addEventListener() {}, dispatchEvent() {}, append() {},
+  };
+  const location = { hash: initialHash, pathname: '/course-v3/lesson-041/', assign() {} };
+  runInNewContext(readFileSync(join(root, 'scripts/course-v3-section7-classroom.js'), 'utf8'), {
+    document: { querySelector: () => rootElement, getElementById: id => id === target.id ? target : cards.find(item => item.id === id), createElement: () => ({ setAttribute() {}, addEventListener() {} }), addEventListener() {} },
+    window: { innerHeight: 800, addEventListener: (type, callback) => { events[type] = callback; } },
+    sessionStorage: { getItem: () => null, setItem() {} }, location,
+    history: { replaceState: (_state, _title, hash) => { location.hash = hash; } },
+    CustomEvent: class {},
+  });
+  return { cards, background, target, location, events, scrolls, next, previous, modes, modeButtons, root: rootElement };
+}
+
+test('classroom Next skips optional background and old deep links open it in classroom and reading modes', () => {
+  const harness = optionalBackgroundHarness();
+  assert.equal(harness.background.open, false);
+  harness.next.click();
+  assert.deepEqual(harness.cards.map(card => card.hidden), [true, false]);
+  assert.equal(harness.location.hash, '#s7-ai-social-impacts');
+  harness.location.hash = '#s7-ai-neural-networks';
+  harness.events.hashchange();
+  assert.equal(harness.background.open, true);
+  assert.deepEqual(harness.cards.map(card => card.hidden), [false, true]);
+  assert.deepEqual(harness.scrolls, ['s7-ai-neural-networks']);
+  harness.next.click();
+  assert.equal(harness.background.open, false);
+  assert.equal(harness.location.hash, '#s7-ai-social-impacts');
+  harness.modes.click({ target: { closest: () => harness.modeButtons[1] } });
+  assert.equal(harness.root.dataset.mode, 'reading');
+  assert.deepEqual(harness.cards.map(card => card.hidden), [false, false]);
+  harness.location.hash = '#s7-ai-neural-networks';
+  harness.events.hashchange();
+  assert.equal(harness.background.open, true);
+  const direct = optionalBackgroundHarness('#s7-ai-neural-networks');
+  assert.equal(direct.background.open, true);
+  assert.deepEqual(direct.scrolls, ['s7-ai-neural-networks']);
 });
 
 test('old unit, concept, practice and source-question bookmarks remain reachable with unique IDs', () => {

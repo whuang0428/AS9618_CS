@@ -10,6 +10,8 @@ const blocks = (cells, start = 0) => `<div class="os-blocks" style="--os-count:$
 const citation = (paper, part, command, qp, ms) =>
   `<span>9618/${paper} · ${part} · ${command} <span class="os-pages">(QP p${qp}, MS p${ms})</span></span>`;
 const sources = (...references) => `<aside class="os-sources" aria-label="Sources"><strong>Sources</strong>${references.join('')}</aside>`;
+const check = (prompt, answer, label = 'Check your understanding') => `<div class="s5-understanding-check"><p><strong>${label}</strong> · ${prompt}</p><details class="s5-choice"><summary>Show explanation</summary><p>${answer}</p></details></div>`;
+const recap = body => `<details class="s5-recap"><summary>Quick recap</summary><p>${body}</p></details>`;
 const management = citation('13/M/J/22', 'Q4(a)', 'Describe', 9, 6);
 const toolChoice = citation('12/O/N/23', 'Q8(b)', 'Identify and explain', 13, 9);
 const libraries = citation('12/M/J/23', 'Q7(a)(i–ii)', 'Define and explain', 13, 9);
@@ -20,9 +22,11 @@ const osPurposeAlt = 'Open report.txt by selecting its icon in a graphical user 
 const operatingSystem = {
   id: 'os-print-comparison', title: 'Why does a computer need an operating system?',
   asset: osPurposeAsset, alt: osPurposeAlt,
-  html: figure(
+  html: '<p>An <strong>operating system (OS)</strong> is system software that manages the computer’s resources and provides services for users and applications. It lets an application request a common operation, such as printing, without implementing every hardware detail itself.</p>' +
+    '<p>A <strong>user interface</strong> lets a person give instructions and receive feedback: a graphical user interface (GUI) uses items such as icons and windows; a command-line interface (CLI) accepts typed commands. A <strong>device driver</strong> is software that lets the OS communicate with a particular device.</p>' + figure(
     `<div class="os-purpose-picture" role="region" aria-label="Operating system illustration" tabindex="0"><img src="../..${osPurposeAsset}" width="1672" alt="${osPurposeAlt}"></div>`,
     'When the user selects Print, the OS hides the hardware details by using a driver to handle printer-specific commands.') +
+    check('One person selects Print from a menu; another types a print command. What differs, and why can both applications use the same printer?', 'The user interfaces differ: GUI and CLI. Both applications can request the OS printing service; the device driver handles the printer-specific commands.') +
     sources(citation('11/M/J/25', 'Q6(b)', 'Describe', 11, 10), citation('12/O/N/23', 'Q8(a)', 'State', 13, 9)),
 };
 
@@ -40,7 +44,7 @@ const memory = {
 
 const files = {
   id: 'os-file-directory', title: 'File management',
-  html: figure(pair(
+  html: '<p>A <strong>file system</strong> organises named files and their storage. A <strong>directory</strong> records file names and how to find their data; <strong>allocation records</strong> track which storage blocks are free or in use. File management maintains these records when files change.</p>' + figure(pair(
     panel('Create report.txt', '<div class="os-tree"><strong>School/</strong><div><strong>Science/</strong><div><code>report.txt</code></div></div></div><div class="os-map-line"><code>report.txt</code><span aria-hidden="true">→</span><b>blocks 3 and 8</b></div>'),
     panel('Rename it to results.txt', '<div class="os-tree"><strong>School/</strong><div><strong>Science/</strong><div><code>results.txt</code></div></div></div><div class="os-map-line"><code>results.txt</code><span aria-hidden="true">→</span><b>blocks 3 and 8</b></div>')) +
     flow([['Create or save','Allocate blocks 3 and 8 and record the file in the directory.'],['Rename and reopen','Open School/Science/results.txt. The updated entry leads back to the same blocks.'],['Delete','Remove the entry and release blocks 3 and 8 for reuse.']]),
@@ -50,12 +54,13 @@ const files = {
 
 const security = {
   id: 'os-authentication-permissions', title: 'Security management',
-  html: figure(
+  html: '<p><strong>Authentication</strong> checks who is making a request using credentials, such as an account name and password. <strong>Access rights</strong> specify the operations that account is allowed to perform. An <strong>audit log</strong> records events such as attempted access and whether it was allowed.</p>' + figure(
     flow([['Sign in','Check the credentials of each account.'],['Request the same file','Both accounts attempt to update marks.csv.'],['Check rights','The OS checks the permissions assigned to each account.']]) +
     pair(panel('Teacher · read and write', '<p><b class="os-allow">Write permitted.</b> Save the teacher’s updated mark.</p>', 'os-positive'),
       panel('Student · read only', '<p><b class="os-deny">Write denied.</b> The student can view the new mark but cannot change it.</p>', 'os-caution')) +
     '<p class="os-footnote"><b>Audit log</b> · Student account · requested write to marks.csv · denied</p>',
     'Authentication establishes who is making a request. Access rights then control which operations that user or process may perform. The OS can record attempts in an audit log.') +
+    check('A student signs in with the correct password but cannot change a mark. Has authentication failed? What should the audit log record?', 'Authentication succeeded. The account has read-only rights, so the write is denied. The log can record the student account, attempted write and denied outcome.') +
     sources(management, citation('11/O/N/25', 'Q5(a)(ii)', 'State', 10, 8)),
 };
 
@@ -74,34 +79,66 @@ const hardware = {
 
 const processes = {
   id: 'os-processor-timeline', title: 'Process management',
-  html: figure(
+  html: '<p>A <strong>process</strong> is a program in execution. Process management shares CPU time between processes and preserves their state so paused work can resume.</p>' + figure(
     '<p class="os-label">One CPU core · time moves from left to right</p>' +
     '<div class="os-timeline"><div class="os-a"><small>1 · running</small><b>Editor A</b><span>Requests a disk read.</span></div>' +
     '<div class="os-b"><small>2 · running</small><b>Player B</b><span>A waits for the disk.</span></div>' +
     '<div class="os-b"><small>3 · running</small><b>Player B</b><span>The disk finishes. A is ready.</span></div>' +
     '<div class="os-a"><small>4 · running</small><b>Editor A</b><span>Resumes with its saved state.</span></div></div>' +
-    '<div class="os-return">↳ <strong>Scheduler</strong> · At each switch, the OS preserves the paused process’s state and chooses a ready process to run.</div>',
-    'A process is a program in execution. Sharing processor time lets other work progress while a process waits. Priorities and the ready queue help the OS decide what runs next.') +
+    '<div class="os-return">↳ <strong>Scheduler</strong> · The OS component that chooses a ready process to run. The ready queue holds processes able to use the CPU; priorities indicate their relative importance when choosing between them.</div>',
+    'At a switch, the OS preserves the paused process’s state. Sharing processor time lets other work progress while a process waits; becoming ready does not itself mean the process has already resumed.') +
     sources(citation('12/M/J/23', 'Q5(d)(i)', 'Describe', 11, 8), citation('12/M/J/24', 'Q6', 'Explain', 13, 9), management),
 };
 
-const formatter = {
-  id: 'utility-disk-formatter', title: 'Disk formatter',
-  html: figure(
-    '<p class="os-label">Preparing a new, empty volume for its first files</p>' +
-    pair(panel('Before formatting', '<div class="os-volume">Empty volume</div><p>No file system yet. There is no directory or allocation record for the OS to consult.</p>'),
-      panel('After formatting', '<div class="os-tree"><strong>Root directory /</strong></div><div class="os-allocation"><b>Allocation record</b><span>0 free · 1 free · 2 free</span></div><p>The OS can create a named file and record which blocks it uses.</p>', 'os-positive')),
-    'The formatter creates the file system and its allocation structures. FAT is one example of an allocation table. A full format may also check for errors. Formatting a volume that already holds files can make them inaccessible.') +
-    sources(citation('13/O/N/23', 'Q5(b)(ii)', 'Describe', 8, 6)),
-};
+const formatSource = () => sources(citation('13/O/N/23', 'Q5(b)(ii)', 'Describe', 8, 6));
+const storageBlocks = state => '<div class="os-storage-blocks"><p>File-data area · eight numbered blocks</p>' +
+  blocks(Array.from({ length: 8 }, (_, i) => state === 'saved' && [2, 5].includes(i)
+    ? ['a', 'Photo'] : ['free', state === 'unformatted' ? 'Space' : 'Free'])) + '</div>';
+const storageNote = 'Simplified model: the blocks already exist. File-system records occupy storage too; they are shown separately from these eight file-data blocks. Real file systems organise their records in different ways.';
+const formatter = [
+  {
+    id: 'utility-disk-formatter', title: 'Disk formatter · why is storage space not enough?',
+    html: '<p><strong>Utility software</strong> performs a maintenance or support task. A <strong>disk formatter</strong> is a utility program that prepares a storage area, called a <strong>volume</strong>, by creating a file system. The file system supplies the organisation that lets the OS save named files and find their data again.</p>' +
+      '<p>The storage device is working, but the empty volume in this example has no file system yet. We want to save a photo and find it again later. An empty volume may already have a file system; this example deliberately starts without one.</p>' +
+      recap('A file is named data, such as a photo. A block is a numbered unit of storage. The preceding file-management example used a directory and allocation records to connect a file name to its data blocks.') +
+      figure(storageBlocks('unformatted') + panel('Missing organisation', '<p>The space exists, but there is no directory of file names or allocation record to track which space belongs to which file.</p><p><strong>Our task:</strong> create this organisation before saving files in it.</p>'), storageNote) +
+      check('What must the OS be able to find when you later select photo.jpg?', 'It needs a record connecting the file name to the stored photo data, and records of which space is in use. Knowing only that the device has storage space is insufficient.') + formatSource(),
+  },
+  {
+    id: 'utility-format-create', title: 'Format · create an empty file system',
+    html: figure(flow([['Run the formatter', 'Prepare this known-empty volume using the chosen file system.'], ['Create management records', 'Create an empty directory and records for allocating the file-data space.']]) +
+      pair(panel('Directory · file names', '<div class="os-tree"><strong>Root directory /</strong><span>No files yet</span></div>'),
+        panel('Allocation record · space use', '<div class="os-allocation"><b>Blocks 0–7</b><span>Free for file data</span></div>')) + storageBlocks('formatted'),
+      'Formatting establishes the file-system structures. It does not save a photo or create new physical blocks. FAT is one example of an allocation table, not a requirement of every file system.') +
+      check('Immediately after formatting, why are no photos listed?', 'The formatter has created the organisation for storing files, but no photo has been saved. An empty directory is the expected result in this example.') + formatSource(),
+  },
+  {
+    id: 'utility-format-save', title: 'Save · connect photo.jpg to its stored data',
+    html: '<p>Now the OS saves photo.jpg. Assume its data needs two blocks and the OS selects free blocks 2 and 5.</p>' +
+      figure(storageBlocks('saved') + pair(
+        panel('File record · where is this photo?', '<div class="os-map-line"><code>photo.jpg</code><span>→</span><b>blocks 2 and 5</b></div><p>The file name leads to the locations of its data.</p>'),
+        panel('Allocation record · what space remains?', '<div class="os-allocation"><b>2 and 5: in use</b><span>0, 1, 3, 4, 6, 7: free</span></div><p>A later file must not overwrite the blocks still used by this photo.</p>')),
+      'Saving writes the photo data and updates the file-system records. The two blocks belong to one file even though they are not adjacent in this simplified map.') +
+      check('Another file needs one block. Can the OS allocate block 5 to it while retaining this photo unchanged? Explain.', 'No. Block 5 is recorded as in use by photo.jpg. Overwriting it would damage the photo. The OS can choose a free block, such as block 3.') + formatSource(),
+  },
+  {
+    id: 'utility-format-open', title: 'Open · use the records to find the photo again',
+    html: figure(flow([['Choose photo.jpg', 'Find the file name in the directory.'], ['Follow its file record', 'Locate the photo data in blocks 2 and 5.'], ['Read the data', 'Retrieve the data in the recorded order and supply it to the application.']]),
+      'The records created during formatting and updated during saving let the OS organise and locate named files. Renaming the photo changes its name record; it does not require moving these data blocks.') +
+      '<p><strong>Exam description:</strong> A disk formatter prepares a storage volume for use by creating a file system, including structures for organising files and recording their storage locations. A full format may also check for errors. Formatting a volume that already holds files can make them inaccessible.</p>' +
+      check('A drive is almost full, but its files open normally. Which utility would help you investigate the space usage? Explain.', 'Use disk contents analysis to identify the files or folders occupying space. This situation gives no missing file system to create and no inconsistency to repair. Formatting is not the appropriate investigation.', 'Apply it') +
+      '<p>Next, compare tools that scan for threats, rearrange file placement, analyse or repair records, compress files, and make backups.</p>' + formatSource(),
+  },
+];
 
 const virus = {
   id: 'utility-virus-background', title: 'Virus checker',
-  html: figure(
+  html: '<p>A <strong>virus checker</strong> is utility software that detects and handles malicious code. One detection method compares files with known patterns called <strong>virus signatures</strong>. These patterns are stored in an updated detection database; they are different from the digital signatures used to verify messages in Section 6.</p>' + figure(
     '<div class="os-lanes"><div><h4>Foreground · document editor</h4><div class="os-document"><strong>lab-report.txt</strong><span>Results from experiment two…</span><span class="os-cursor">The student continues typing.</span></div></div>' +
     '<div><h4>Background · real-time protection</h4>' +
     flow([['Monitor','A downloaded file arrives while the editor remains open.'],['Scan','Check the file against current virus definitions. Refresh the definitions regularly.'],['Quarantine','A signature matches. Isolate the file to prevent it running, or remove it.']]) + '</div></div>',
     'A virus checker can monitor files in the background as they arrive or open. Regular scans and updated definitions help it recognise known malware. The foreground and background lanes show work during the same interval.') +
+    '<p class="os-footnote">A <strong>virus signature</strong> is a recognised pattern used to identify known malicious code. For example, a file contains pattern V2 and an updated detection database recognises V2. This is different from the private-key digital signatures used to verify messages in Section 6.</p>' +
     sources(citation('13/M/J/23', 'Q6(b)', 'Identify and describe', 11, 9), citation('13/O/N/23', 'Q8(c)', 'Explain', 12, 9),
       '<span>Background operation · Hodder AS &amp; A Level Computer Science, “Virus checker”, PDF pp227–228.</span>'),
 };
@@ -156,20 +193,34 @@ const backup = {
 
 const libraryCall = {
   id: 'library-import-call', title: 'What is a program library?',
-  html: '<p>A program library is a collection of pre-written subroutines that can be called from other programs. Examples include maths routines for square roots, image routines for resizing pictures and compression routines for producing smaller files.</p>' +
-    figure(flow([['Import','<code>import math</code><br>Make the Python maths module available to this program.'],
-      ['Call','<code>side = math.sqrt(81)</code><br>Pass 81 to the square-root routine.'],
-      ['Use the result','<code>side</code> holds <code>9.0</code>.<br>The caller can now use it as a side length.']]),
-    'The caller supplies the arguments the routine expects and uses the documented result.') + sources(libraries),
+  html: '<p>A <strong>program library</strong> is a collection of pre-written subroutines that can be called from other programs. A <strong>routine</strong> is a named piece of code that performs a task. Calling it asks it to perform that task; the input values supplied by the caller are its <strong>arguments</strong>.</p>' +
+    '<p>The caller can use a returned result without writing the routine’s algorithm itself. Examples include maths routines for square roots, image routines for resizing pictures and compression routines for producing smaller files.</p>' +
+    figure(flow([['Make the library available','<code>import math</code><br>This Python statement makes the maths library available.'],
+      ['Input → named operation','<code>side = math.sqrt(81)</code><br>The argument 81 is the input; <code>math.sqrt</code> names the square-root routine.'],
+      ['Returned result → stored value','The routine returns <code>9.0</code>. Here <code>=</code> stores that result in the variable named <code>side</code>; it does not display it.']]),
+    'Input 81 → square-root operation → returned result 9.0. The caller can use this value as a side length. You only need to read this call here, not write Python programs.') +
+    check('For side = math.sqrt(49), identify the argument and returned value. Does this statement display the result?', '49 is the argument. The library routine returns 7.0, which is stored in side. Displaying it needs a separate output statement; the caller reuses the routine without writing its square-root algorithm.') + sources(libraries),
 };
 
 const dll = {
-  id: 'library-dll-loading', title: 'What is a Dynamic Link Library (DLL)?',
-  html: '<p>A Windows DLL is a separate file containing compiled code that applications can link to when they load or while they run.</p>' +
-    figure('<div class="os-apps"><b>Results.exe</b><b>GraphEditor.exe</b></div><div class="os-connector">Both applications call DrawPlot ↓</div>' +
-      '<div class="os-service os-dll"><strong>Plots.dll</strong><span>One installed library supplies the drawing routine. Compatible programs can share its read-only code in memory.</span></div>' +
-      '<div class="os-return">↳ <strong>Compatible update</strong> · Replace the library with a corrected version. The applications can use it on their next run without rebuilding their executables.</div>',
-      'These example executables do not contain their own copy of DrawPlot. Each must be able to load a compatible DLL that provides the expected routine.') + sources(libraries),
+  id: 'library-dll-loading', title: 'DLL · two applications use one drawing routine',
+  html: '<p>A <strong>Dynamic Link Library (DLL)</strong> is a separate file of compiled routines that applications link to when they load or while they run. <strong>Compiled</strong> means already translated for execution; an <strong>executable</strong> is a built program file, such as <code>Results.exe</code>. Linking connects a caller to the library routine it needs.</p>' +
+    '<p>Results and GraphEditor both need to draw a graph. Compare where their drawing code is stored.</p>' +
+    '<p>Calling <code>DrawPlot</code> asks the named routine to draw a graph from the supplied values. Each application uses the drawing code without writing that algorithm itself.</p>' +
+    figure(pair(panel('Separate copies inside the applications', '<div class="os-apps"><b>Results.exe<br>Own DrawPlot code</b><b>GraphEditor.exe<br>Own DrawPlot code</b></div><p>The same drawing code is included in two application files.</p>'),
+      panel('One separate library file', '<div class="os-apps"><b>Results.exe</b><b>GraphEditor.exe</b></div><div class="os-connector">Both call DrawPlot ↓</div><div class="os-service os-dll"><strong>Plots.dll</strong><span>The drawing code is stored here.</span></div>', 'os-positive')),
+      'In the second design, each application calls the routine in a separate Dynamic Link Library (DLL). Its executable does not need its own incorporated copy of that routine.') +
+    check('If the drawing routine needs a correction, which design allows its code to be replaced in one separate installed file?', 'The DLL design. A corrected, compatible Plots.dll can serve both applications. In the first design, each application contains its own copy that must be updated.') + sources(libraries),
+};
+
+const dllUpdate = {
+  id: 'library-dll-update', title: 'DLL · follow a compatible correction',
+  html: '<p>A <strong>compatible</strong> replacement still supplies the interface its callers expect: the routine’s name, accepted arguments and expected result. This lets a corrected DLL replace the old one without rebuilding each calling application.</p>' + figure(flow([['Before the correction', 'Both applications call DrawPlot(values). A bug in Plots.dll draws the labels incorrectly.'],
+    ['Replace Plots.dll', 'The corrected routine still accepts the same arguments and supplies the expected result.'],
+    ['Run the applications again', 'Each loads the corrected library and draws the labels correctly. Neither application executable needs rebuilding.']]),
+    'Compatible applications can also share the DLL’s read-only code in memory. Changing the expected interface can break an existing call, even if the new routine works by itself.') +
+    '<p><strong>Exam description:</strong> A Windows DLL is a separate file containing compiled routines that applications link to when they load or while they run. Sharing separately compiled code can save storage and allow a compatible library correction without recompiling each calling program.</p>' +
+    check('An update renames DrawPlot to DrawChart and removes DrawPlot. Will unchanged applications necessarily work?', 'No. They still request DrawPlot. The update no longer supplies the expected interface, so the call can fail. A shared library update helps only if it remains compatible.', 'Apply it') + sources(libraries),
 };
 
 const benefits = {
@@ -185,6 +236,6 @@ const benefits = {
 export const osMaterials = {
   '5.1.1': [operatingSystem],
   '5.1.2': [memory, files, security, hardware, processes],
-  '5.1.3': [formatter, virus, defrag, repair, compression, backup],
-  '5.1.4': [libraryCall, dll, benefits],
+  '5.1.3': [...formatter, virus, defrag, repair, compression, backup],
+  '5.1.4': [libraryCall, dll, dllUpdate, benefits],
 };

@@ -89,6 +89,15 @@ const professional = [
 ];
 
 const ethics = [
+  material('s7-ethical-consequences', 'Compare ethical and unethical choices in the same situation',
+    '<p><strong>Teacher-written situation:</strong> a programmer finds that a hospital appointment system sometimes shows the wrong patient’s record. A manager asks them to hide the failed test so the software can be delivered on time.</p>' +
+    figure(pair(
+      panel('Ethical action', '<p>Record the failed test, inform authorised project leads and recommend correction before using the affected function.</p><div class="s7-result">Accurate evidence → an informed release decision → less risk to patients</div>', 's7-positive'),
+      panel('Unethical action', '<p>Remove the failed result and tell the client that all tests passed.</p><div class="s7-result">Hidden evidence → false confidence → patients’ records may be exposed or used incorrectly</div>', 's7-negative')
+    ), 'The same technical defect can lead to different consequences because the professional chooses what to disclose and do.') +
+    '<p>Acting ethically can cause an immediate delay or extra testing cost. Those costs do not erase the duty to protect patients and report accurately. Acting unethically may meet a short-term deadline while damaging privacy, trust and professional reputation.</p>' +
+    check('Why is “the programmer might get in trouble” an incomplete explanation of this situation?', 'It ignores the patients and the concealed evidence. Explain how hiding the failed test can cause the client to rely on the faulty system, risking inappropriate disclosure or use of patient records.'),
+    keys('CONSEQUENCES'), ids(3, 2), ['compare-consequences']),
   material('s7-ethics-ms', 'Responsibilities towards colleagues and the public',
     '<p>Start with the people specified by the question. A <strong>stakeholder</strong> is someone affected by a decision or with an interest in it. An ethical answer identifies an action and explains its effect on that person or group.</p>' +
     table('MS points explained · action and consequence', ['People affected', 'Responsible action', 'Reason or effect'], [
@@ -102,15 +111,6 @@ const ethics = [
     source('9618/12/O/N/24 · Q5(a) · 4 marks. The official limit is two marks for colleagues and two for the public; extra detail about only one group cannot earn all four.'),
     keys('STAKEHOLDERS', 'CONSEQUENCES'), ids(3, 1, 2), ['identify-stakeholders']),
   paper('E053', 'Past paper · responsibilities towards two groups', keys('STAKEHOLDERS', 'CONSEQUENCES'), ids(3, 1, 2)),
-  material('s7-ethical-consequences', 'Compare ethical and unethical choices in the same situation',
-    '<p><strong>Teacher-written situation:</strong> a programmer finds that a hospital appointment system sometimes shows the wrong patient’s record. A manager asks them to hide the failed test so the software can be delivered on time.</p>' +
-    figure(pair(
-      panel('Ethical action', '<p>Record the failed test, inform authorised project leads and recommend correction before using the affected function.</p><div class="s7-result">Accurate evidence → an informed release decision → less risk to patients</div>', 's7-positive'),
-      panel('Unethical action', '<p>Remove the failed result and tell the client that all tests passed.</p><div class="s7-result">Hidden evidence → false confidence → patients’ records may be exposed or used incorrectly</div>', 's7-negative')
-    ), 'The same technical defect can lead to different consequences because the professional chooses what to disclose and do.') +
-    '<p>Acting ethically can cause an immediate delay or extra testing cost. Those costs do not erase the duty to protect patients and report accurately. Acting unethically may meet a short-term deadline while damaging privacy, trust and professional reputation.</p>' +
-    check('Why is “the programmer might get in trouble” an incomplete explanation of this situation?', 'It ignores the patients and the concealed evidence. Explain how hiding the failed test can cause the client to rely on the faulty system, risking inappropriate disclosure or use of patient records.'),
-    keys('CONSEQUENCES'), ids(3, 2), ['compare-consequences']),
   material('s7-network-ethics-ms', 'Ethical use of a school network',
     table('MS points explained · school-network responsibilities', ['Accepted consideration', 'What it means in this setting'], [
       ['Respect privacy', 'Do not browse or disclose another pupil’s private information without authority.'],
@@ -173,7 +173,7 @@ const licensing = [
     ])}`, 'Being allowed to look at source is not enough if the licence withholds the required modification or redistribution rights.') +
     '<p>The <strong>Open Source Initiative (OSI)</strong> maintains the Open Source Definition and approves licences meeting its criteria. Many licences meet both free-software and open-source definitions. The emphasis differs, but the categories overlap.</p>' +
     note('A licence may require copyright notices to remain in copies or impose conditions on distributing modifications. “Open source” does not mean that the software has no owner or no conditions.') +
-    source(link('https://opensource.org/osd', 'OSI · Open Source Definition')),
+    source('9618/12/O/N/24 · Q5(b)(i): source modification and paid maintenance support the OSI/FSF choice.', link('https://opensource.org/osd', 'OSI · Open Source Definition') + ' · supplementary explanation of permissions; not a replacement for the Cambridge question and mark scheme.'),
     keys('OSI'), ids(5, 2), ['open-source-permissions']),
   material('s7-shareware', 'Shareware · try first, then decide',
     figure(flow([
@@ -187,16 +187,17 @@ const licensing = [
     source('9618/11/O/N/24 · Q7(a) · 2 marks. The MS accepts trying before buying, no initial cost, promotion by users, and feedback for improvements. Two distinct accepted benefits are needed.'),
     keys('SHAREWARE'), ids(5, 3), ['trial-price-and-business']),
   material('s7-commercial', 'Commercial software · licence features and benefits',
-    figure(`<div class="s7-commercial-exchange">${panel('Developer or supplier', `${icon('code')}<p>Creates, supplies or maintains software as a business activity.</p>`)}<div class="s7-exchange-arrows"><span>Software / services →</span><span>← Licence / service fees</span></div>${panel('Customer', `${icon('person')}<p>Receives the use rights and services specified in the agreement.</p>`)}</div>${pair(
+    '<p>The following features describe the commercial-software licence examined in these Cambridge questions. Connect each feature to what the user can do and what the developer receives.</p>' +
+    figure(`<div class="s7-commercial-exchange">${panel('Developer or supplier', `${icon('code')}<p>Supplies the program under a paid licence and retains intellectual property rights.</p>`)}<div class="s7-exchange-arrows"><span>Program and licensed use →</span><span>← Licence fee</span></div>${panel('Customer', `${icon('person')}<p>Receives the use rights and services specified in the agreement.</p>`)}</div>${pair(
       panel('Features', '<p>The program is usually sold for a fee. Users typically have no access to source code or permission to alter or share it. The licence limits use, such as the number of installations.</p>'),
       panel('Benefits', '<p>The developer can earn a fee. Support and maintenance are usually provided, and the software is usually well tested.</p>')
     )}`, 'A commercial licence typically restricts how the software may be used, copied and modified. Check the permissions and support included.') +
     '<p>Use the licence features relevant to the question: payment, source-code access, permission to alter or share the program, installation limits and support. The licence protects the developer’s intellectual property rights. Support and testing are typical benefits, not guarantees.</p>' +
-    note('Commercial describes business activity and proprietary describes restricted permissions. An open-source supplier can charge for software or support. Read the licence to establish the actual rights and restrictions.', 'Price and permissions') +
-    source('9618/11/O/N/24 · Q7(b) · 2 marks. The MS accepts fees for the developer, usually available support and usually well-tested software. Do not change “usually” into “always”.'),
+    note('In a commercial-licence features question, describe the features above. In 9618/12/O/N/24 Q5(b)(i), the business needs source modification and paid maintenance, so the MS accepts OSI/FSF. Charging for maintenance does not remove the source-modification permission stated in that question.', 'Use the licence context in the Cambridge question') +
+    source('9618/12/M/J/25 · Q3(c)(i) · commercial-software licence features.', '9618/11/O/N/24 · Q7(b) · 2 marks. The MS accepts fees for the developer, usually available support and usually well-tested software. Do not change “usually” into “always”.'),
     keys('COMMERCIAL'), ids(5, 4)),
   material('s7-software-comparison', 'Compare the four descriptions using the same questions',
-    table('Software licensing compared', ['Question', 'Free software (FSF)', 'Open source (OSI)', 'Shareware', 'Commercial'], [
+    table('Software licensing compared · Cambridge question contexts', ['Question', 'Free software (FSF)', 'Open source (OSI)', 'Shareware', 'Commercial licence · Cambridge example'], [
       ['Main meaning', 'User freedoms', 'Source access and open-source permissions', 'Evaluation before continued/full use', 'Software supplied under a paid licence with restrictions on use'],
       ['Price', 'May be no-charge or sold', 'May be no-charge or sold', 'Initial trial, then payment under its terms', 'Usually sold for a fee'],
       ['Source code', 'Available for study and changes', 'Available in the form used for modification', 'Not implied by trial access', 'Typically not supplied to users'],
@@ -206,8 +207,8 @@ const licensing = [
       ['Support', 'Community or paid support may be offered', 'Community or paid support may be offered', 'Depends on the trial and purchase terms', 'Often offered; check the agreement'],
       ['Useful when…', 'Users need control and sharing freedoms', 'Users need to inspect, adapt or redistribute', 'Users need to evaluate suitability first', 'The business offer fits the required use and service'],
     ]) +
-    note('Commercial licences commonly restrict source access, modification and redistribution. An open-source program can also be free software and commercially supplied, so charging a fee alone does not establish the permissions. Check the actual licence terms.', 'Check the permissions') +
-    check('A company charges for open-source software and offers optional paid support. Is this a contradiction?', 'No. Open source describes the permissions granted by the licence; commercial describes the business activity. Charging does not remove the source, modification or redistribution rights granted by that licence.'),
+    note('The commercial column describes the Cambridge commercial-licence example, including restricted source access, modification and redistribution. The OSI/FSF answer in the separate source-modification question can still include paid maintenance. Match the question’s requirements to the stated permissions.', 'Read the question before choosing features') +
+    check('A business needs to modify source code and pay the programmer for maintenance. Does the payment requirement rule out the OSI/FSF choice?', 'No. In 9618/12/O/N/24 Q5(b)(i), the MS accepts OSI/FSF: the business can access and modify the source, and the programmer can receive payment for maintenance and updates. State both links to the requirements.'),
     keys('FSF', 'OSI', 'SHAREWARE', 'COMMERCIAL'), ids(5, 1, 2, 3, 4)),
   material('s7-licence-choice', 'Choose from the requirements, then justify the choice',
     '<p>The business in the past paper wants to change the source to meet its needs and pay for maintenance. A payment requirement does not force the choice to be proprietary software.</p>' +

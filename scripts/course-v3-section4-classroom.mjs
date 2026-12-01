@@ -27,7 +27,7 @@ function tableMarkup(material) {
 }
 
 function materialMarkup(material, heading = 'h3') {
-  const { type, title, caption, body, code, sources } = material;
+  const { type, title, intro, caption, body, steps, code, sources } = material;
   let visual = '';
   if (type === 'figure' || type === 'diagram') {
     const picture = type === 'figure' ? `<img src="../..${esc(material.asset)}" alt="${esc(material.alt)}" decoding="async">` : material.svg;
@@ -45,7 +45,8 @@ function materialMarkup(material, heading = 'h3') {
     visual = `<div class="s4-lab" data-s4-lab="${esc(material.lab)}" data-s4-config="${esc(JSON.stringify(config))}"${material.controls ? ` data-s4-controls="${esc(JSON.stringify(material.controls))}"` : ''}>${markup}</div>`;
   } else if (type !== 'text') throw new Error(`Unsupported Section 4 material: ${type}`);
   const references = sources?.length ? `<p class="s4-sources">${sources.map(s => `<a href="${esc(s.url)}">${esc(s.label)}</a>`).join(' · ')}</p>` : '';
-  return `<${heading} tabindex="-1">${esc(title)}</${heading}>${visual}${body ? `<p class="s4-body">${esc(body)}</p>` : ''}${code ? `<pre class="s4-code" tabindex="0"><code>${esc(code)}</code></pre>` : ''}${references}`;
+  const answer = material.answer ? `<details class="exam-reveal s4-understanding"><summary>Check your explanation — teacher-written</summary><p>${esc(material.answer)}</p></details>` : '';
+  return `<${heading} tabindex="-1">${esc(title)}</${heading}>${intro ? `<p class="s4-body">${esc(intro)}</p>` : ''}${visual}${body ? `<p class="s4-body">${esc(body)}</p>` : ''}${steps?.length ? `<ol class="s4-body">${steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>` : ''}${code ? `<pre class="s4-code" tabindex="0"><code>${esc(code)}</code></pre>` : ''}${answer}${references}`;
 }
 
 function paperMarkup(lesson, id, index) {

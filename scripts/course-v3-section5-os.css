@@ -93,8 +93,15 @@
 .os-sources { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2em .9em; color: #476172; font-size: .82em; line-height: 1.4; }
 .os-sources > span { display: inline-block; }
 .os-pages { white-space: nowrap; }
+.s5-understanding-check { margin-block: 1rem; padding: .75rem 1rem; border-left: 3px solid #397a83; background: #f0f7f5; }
+.s5-understanding-check > p { margin: 0; }
+.s5-pages .s5-recap { margin-block: .75rem; }
+.s5-pages .s5-recap > p { padding-inline: .75rem; line-height: 1.6; }
+.os-storage-blocks { margin-block: 1rem; }
+.os-storage-blocks .os-block b { font-size: .9em; overflow-wrap: anywhere; }
 
 @container os-visual (max-width: 620px) {
+  .os-storage-blocks .os-blocks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .os-pair, .os-lanes { grid-template-columns: 1fr; }
   .os-flow { grid-template-columns: 1fr; }
   .os-flow > li + li::before { content: "↓"; left: 1rem; top: -.97rem; }

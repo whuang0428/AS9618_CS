@@ -8,6 +8,7 @@ import { courseV3Lessons } from './course-v3-content.mjs';
 import { section6Journey, section6Route } from './course-v3-section6-journey.mjs';
 import { section6ExtraPapers } from './course-v3-section6-extra-papers.mjs';
 import { section6PapersForLesson, renderSection6Classroom, renderSection6Overview, section6PaperObjectives, section6PaperCoverageNotes } from './course-v3-section6-classroom.mjs';
+import securityModels from './course-v3-section6-models.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const lessons = courseV3Lessons.filter(l => l.section === 6);
@@ -97,6 +98,56 @@ test('seven interactive mechanisms and both encryption instances are present', (
   assert.equal(kinds.length, 8);
   const validation = groups.find(g => g.number === '6.2.2');
   for (const name of ['range','format','length','presence','existence','limit','check digit']) assert.ok(validation.materials.some(m => m.title.toLowerCase().includes(name)), name);
+});
+
+test('signature and firewall introductions teach one decision before the full experiments', () => {
+  const sequence = groups.find(g => g.number === '6.1.3').materials;
+  const position = id => sequence.findIndex(m => m.id === id);
+  const signatureOrder = ['s6-encryption-overview', 's6-signature-problem', 's6-signature-digest', 's6-signature-prerequisites', 's6-signature-process', 's6-signature-contrast'];
+  signatureOrder.forEach((id, index) => {
+    assert.ok(position(id) >= 0, id);
+    if (index) assert.ok(position(id) > position(signatureOrder[index - 1]), id);
+  });
+  const digest = sequence[position('s6-signature-digest')].html;
+  for (const message of ['Student AB012: 46', 'Student AB012: 64']) assert.ok(digest.includes(securityModels.digest(message)));
+  const signature = sequence[position('s6-signature-process')].html;
+  assert.doesNotMatch(signature, /data-s6-field="tamper"[^>]*\bchecked/);
+  assert.match(signature, /unchanged signed content/);
+  assert.ok(position('s6-firewall-first-rule') < position('s6-firewall-process'));
+  const basicFirewall = sequence[position('s6-firewall-first-rule')].html;
+  assert.doesNotMatch(basicFirewall, /data-s6-field=/, 'The first decision does not expose the extended controls.');
+  assert.match(basicFirewall, /port 443/);
+  assert.match(basicFirewall, /Port 22/);
+  const checks = sequence.filter(m => /class="exam-reveal s6-choice"/.test(m.html));
+  assert.ok(checks.length >= 4);
+  checks.forEach(m => assert.doesNotMatch(m.html, /<details[^>]*\bopen/));
+});
+
+test('new control concepts are explained before the first experiment and block parity has a teaching route', () => {
+  const byId = id => materials.find(m => m.id === id).html;
+  for (const [id, phrase] of [
+    ['s6-encryption-overview', 'A key is a value used by the algorithm.'],
+    ['s6-checksum', 'A checksum is a check value calculated from a block of data'],
+    ['s6-byte-parity', 'The sender adds a parity bit'],
+  ]) {
+    const html = byId(id), explanation = html.indexOf(phrase), experiment = html.indexOf('class="s6-lab"');
+    assert.ok(explanation >= 0 && explanation < experiment, id);
+    assert.doesNotMatch(html.slice(0, explanation), /<details|<noscript/);
+  }
+  assert.match(byId('s6-byte-parity'), /Before choosing.*Block parity.*Four corners.*href="#s6-block-parity"/);
+  assert.ok(materials.some(m => m.id === 's6-block-parity'));
+  assert.match(byId('s6-firewall-first-rule'), /firewall is a security system/);
+  assert.doesNotMatch(byId('s6-threat-controls-table'), /certificate warnings/);
+});
+
+test('presence and existence examples follow the same six-character student ID rule', () => {
+  const byId = id => materials.find(m => m.id === id).html;
+  assert.match(byId('s6-format-check'), /Student ID must contain two uppercase letters followed by four digits/);
+  const identifiers = ['s6-presence-check', 's6-existence-check'].flatMap(id => [...byId(id).matchAll(/\b[A-Z]{2}\d+\b/g)].map(match => match[0]));
+  assert.ok(identifiers.includes('ZZ9999'));
+  assert.ok(identifiers.includes('AB0123'));
+  assert.ok(identifiers.includes('CD0345'));
+  assert.ok(identifiers.every(id => /^[A-Z]{2}\d{4}$/.test(id)));
 });
 
 test('official crops retain original identities, reviewed geometry, hashes and dimensions', () => {

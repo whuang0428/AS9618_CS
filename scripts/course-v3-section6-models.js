@@ -59,9 +59,9 @@ const section6Models = (() => {
     const detected = sample === 'known' || sample === 'recent' && updated;
     const signatureLabel = sample === 'known' ? 'V1' : sample === 'recent' ? 'V2' : 'V?';
     const definitions = updated ? ['V1','V2'] : ['V1'];
-    const files = status => lane('FILE → SCANNER → NORMAL EXECUTION', [item('download.exe', `Sample ${signatureLabel}`), item('Detection database', definitions.join(', ')), item('File state', status, status.includes('Quarantine') || status === 'Deleted' ? 'pass' : 'active')]);
+    const files = status => lane('FILE → SCANNER → NORMAL EXECUTION', [item('download.exe', `Contains pattern ${signatureLabel}`), item('Detection database recognises', definitions.join(', ')), item('File state', status, status.includes('Quarantine') || status === 'Deleted' ? 'pass' : 'active')]);
     const frames = [
-      frame('1 · An executable arrives', 'The file has not been run. The selected sample is known to this simulation to contain a virus.', [lane('FILE → SCANNER → NORMAL EXECUTION', [item('download.exe', `Sample ${signatureLabel}`), item('Older detection database', 'V1'), item('File state', 'Waiting for scan')])]),
+      frame('1 · An executable arrives', 'The file has not been run. The selected sample is known to this simulation to contain a virus.', [lane('FILE → SCANNER → NORMAL EXECUTION', [item('download.exe', `Contains pattern ${signatureLabel}`), item('Older detection database recognises', 'V1'), item('File state', 'Waiting for scan')])]),
       frame('2 · Maintain detection information', updated ? 'An update supplies V2 as well as V1. Unknown signatures can still be absent.' : 'The older database knows only V1; information about V2 is missing.', [files('Database ready')]),
       frame('3 · Scan and compare', 'This demonstration compares file patterns with known virus signatures. Real anti-virus may also monitor suspicious behaviour.', [files(detected ? 'Pattern matched' : 'No matching pattern')]),
       frame('4 · Interpret the detection result', detected ? 'A matching signature flags the infected file; stop normal execution.' : 'No match is found. The undetected infected file remains present; a clean scan is not proof of safety.', [files(detected ? 'Execution blocked' : 'Undetected file remains')]),

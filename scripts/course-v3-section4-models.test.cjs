@@ -138,6 +138,29 @@ test('trace follows taken loop branches, leaves ACC unchanged on compare and out
   assert.equal(M.view(finish(M.createLab('trace'))).memory[6], 42);
 });
 
+test('beginner countdown stops at zero before introducing memory operands or character output', () => {
+  for (const count of [1, 2, 3, 4]) {
+    const initial = freeze(set(M.createLab('trace'), { program: 'countdown', count }));
+    const frames = M.frames(initial), result = M.view(finish(initial));
+    const decrements = result.rows.filter(row => row.instruction === 'DEC ACC');
+    assert.deepEqual(decrements.map(row => row.acc), Array.from({ length: count }, (_, i) => count - i - 1));
+    assert.deepEqual(result.rows.filter(row => row.instruction === 'JPN 21').map(row => row.pc), [...Array(count - 1).fill(21), 24]);
+    assert.equal(result.acc, 0);
+    assert.equal(result.output, '');
+    assert.deepEqual(result.memory, {});
+    assert.equal(result.rows.at(-1).instruction, 'END');
+    for (let i = 1; i < frames.length; i += 1) {
+      const stepped = advance(initial, i);
+      assert.deepEqual(M.view(M.labAction(stepped, 'back')), M.view(advance(initial, i - 1)));
+    }
+    assert.deepEqual(M.labAction(finish(initial), 'reset'), initial);
+  }
+  const markup = L.initialMarkup('trace', { program: 'countdown', count: 2 }, ['count']);
+  assert.match(markup, /data-s4-setting="count"/);
+  assert.doesNotMatch(markup, /data-s4-setting="program"|LDD 90|OUT/);
+  assert.equal(M.view(M.labAction(finish(set(M.createLab('trace'), { program: 'countdown' })), 'count', 1)).step, 0);
+});
+
 test('all 8-bit shifts and rotations match independent arithmetic references at every input and shift width', () => {
   for (let value = 0; value <= 255; value += 1) for (let n = 0; n <= 8; n += 1) {
     const signed = value > 127 ? value - 256 : value;

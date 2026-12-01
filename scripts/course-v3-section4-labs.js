@@ -215,11 +215,12 @@
     return svg(`${v.mode} addressing. Operand ${v.operand}. Effective address ${v.effective ?? 'not resolved'}, ACC ${v.acc ?? 'not loaded'}.`, d, 378);
   }
   function traceVisual(v) {
+    const countdown = v.config.program === 'countdown';
     let d = box(20, 20, 240, 94, 'NEXT PC', v.halted ? 'Program ended' : v.pc) + box(300, 20, 240, 94, 'ACC', v.acc) + box(580, 20, 240, 94, 'COMPARISON', v.comparison === null ? 'Not set' : v.comparison ? 'True' : 'False');
     d += box(70, 158, 320, 92, 'JUST EXECUTED', v.current === null ? 'No instruction yet' : `${v.current}: ${v.source[v.current - v.origin]}`, v.current !== null);
-    d += box(450, 158, 320, 92, 'OUTPUT', v.output || 'No character yet');
+    d += countdown ? box(450, 158, 320, 92, 'STARTING COUNT', v.config.count) : box(450, 158, 320, 92, 'OUTPUT', v.output || 'No character yet');
     d += text(420, 298, 'A taken branch changes the next PC. It does not change the listing.', 19);
-    return svg(`Execution trace. Next PC ${v.pc}, ACC ${v.acc}, output ${v.output || 'none'}.`, d, 322);
+    return svg(`Execution trace. ${v.halted ? 'Program ended' : `Next PC ${v.pc}`}, ACC ${v.acc}${countdown ? '' : `, output ${v.output || 'none'}`}.`, d, 322);
   }
   function bitsVisual(v) {
     const maskMode = ['AND', 'OR', 'XOR'].includes(v.operation);
@@ -296,7 +297,7 @@
       const labels = { immediate: ['Value 18', 'Value 24', 'Value 42'], direct: ['Address 300', 'Address 301', 'Address 302'], indirect: ['Pointer at 310', 'Pointer at 311', 'Pointer at 312'], indexed: ['IX = 2', 'IX = 3', 'IX = 4'], relative: ['Displacement −4', 'Displacement 0', 'Displacement +3'] };
       result += field('variant', 'Experiment condition', labels[c.mode].map((label, i) => [i, label]), c.variant);
     }
-    if (type === 'trace') result += field('program', 'Program', [['sum', 'Load, add and store'], ['loop', 'Count down, compare and output'], ['character', 'Read a character and output the next'], ['branch', 'Accept A; reject other input']], c.program) + (c.program === 'loop' ? field('count', 'Starting loop count', [1, 2, 3, 4], c.count) : '');
+    if (type === 'trace') result += field('program', 'Program', [['sum', 'Load, add and store'], ['countdown', 'Count down and stop at zero'], ['loop', 'Count down, compare and output'], ['character', 'Read a character and output the next'], ['branch', 'Accept A; reject other input']], c.program) + (['countdown', 'loop'].includes(c.program) ? field('count', 'Starting loop count', [1, 2, 3, 4], c.count) : '');
     if (type === 'trace' && ['character', 'branch'].includes(c.program)) result += field('input', 'Input character', ['A', 'B'], c.input);
     if (type === 'bits') {
       result += field('value', 'Original 8-bit value', [[166, '10100110 (166 / −90)'], [150, '10010110 (150 / −106)'], [151, '10010111 (151 / −105)'], [64, '01000000 (64)'], [52, '00110100 (52)'], [17, '00010001 (17)'], [255, '11111111 (255 / −1)'], [128, '10000000 (128 / −128)'], [0, '00000000 (0)']], c.value);
@@ -319,8 +320,13 @@
       return `<div class="s4-lab-columns">${table('Source: one word per line', ['Address', 'Assembly / data'], sourceRows, v.row)}${table('Pass 1 symbol table', ['Label', 'Address'], Object.entries(v.symbols))}${table('Pass 2 object code · illustrative 16-bit encoding', ['Address', 'Resolved instruction / data', 'Binary code / data'], v.output.map(item => [item.address, item.resolved, item.word]), v.output.length - 1)}</div>`;
     }
     if (type === 'trace') {
-      const rows = v.rows.map(row => [row.address, row.instruction, row.acc, row.ix, row.pc, row.comparison === null ? '—' : row.comparison ? 'True' : 'False', row.output || '—', row.stored ?? '—']);
-      return `<div class="s4-lab-columns">${table('Program listing', ['Address', 'Instruction'], v.source.map((line, i) => [v.origin + i, line]), v.current === null ? -1 : v.current - v.origin)}${table(rows.length ? `Execution trace · ${Math.max(1, rows.length - 5)}–${rows.length} of ${rows.length} executed instructions` : 'Execution trace · no instruction executed yet', ['Address', 'Instruction', 'ACC', 'IX', 'Next PC', 'Compare', 'Output', 'M[6]'], rows.slice(-6), Math.min(rows.length, 6) - 1)}</div>${rows.length > 6 ? `<details class="s4-lab-trace-details"><summary>Show the complete trace (${rows.length} rows)</summary>${table('Complete execution trace', ['Address', 'Instruction', 'ACC', 'IX', 'Next PC', 'Compare', 'Output', 'M[6]'], rows, rows.length - 1)}</details>` : ''}`;
+      const countdown = v.config.program === 'countdown';
+      const headers = countdown ? ['Address', 'Instruction', 'ACC', 'Next PC', 'Compare'] : ['Address', 'Instruction', 'ACC', 'IX', 'Next PC', 'Compare', 'Output', 'M[6]'];
+      const rows = v.rows.map(row => {
+        const comparison = row.comparison === null ? '—' : row.comparison ? 'True' : 'False';
+        return countdown ? [row.address, row.instruction, row.acc, row.pc, comparison] : [row.address, row.instruction, row.acc, row.ix, row.pc, comparison, row.output || '—', row.stored ?? '—'];
+      });
+      return `<div class="s4-lab-columns">${table('Program listing', ['Address', 'Instruction'], v.source.map((line, i) => [v.origin + i, line]), v.current === null ? -1 : v.current - v.origin)}${table(rows.length ? `Execution trace · ${Math.max(1, rows.length - 5)}–${rows.length} of ${rows.length} executed instructions` : 'Execution trace · no instruction executed yet', headers, rows.slice(-6), Math.min(rows.length, 6) - 1)}</div>${rows.length > 6 ? `<details class="s4-lab-trace-details"><summary>Show the complete trace (${rows.length} rows)</summary>${table('Complete execution trace', headers, rows, rows.length - 1)}</details>` : ''}`;
     }
     if (type === 'bits' && v.visible) return `<div class="s4-lab-grid">${readout('Outgoing bits', v.outgoing || 'None / not a shift')}${readout('Inserted / wrapped bits', v.inserted || 'None / not a shift')}${readout('Signed left-shift overflow', v.operation === 'ASL' ? v.overflow ? 'Yes: product is out of range' : 'No' : 'Not this operation')}</div>`;
     return '';
@@ -338,6 +344,7 @@
     assembler: 'Illustrative fixed-length encoding: each word is 16 bits. Instructions use an 8-bit opcode plus an 8-bit address; data use all 16 bits. DATA is a teaching label in the model, displayed as a value declaration in the listing. These opcode bit patterns are not an official examination instruction encoding.',
     addressing: 'All addresses are denary. Immediate supplies a value; direct, indirect and indexed load data. The relative example calculates a branch target from a stated, already-incremented PC base. No invented relative mnemonic is used.',
     trace: 'One click executes one whole instruction. Comparison changes only on CMP or CMI; JPN uses that result. Register values are denary. OUT produces an ASCII character. END stops this program and returns control to the operating system.',
+    countdown: 'One click executes one whole instruction. DEC ACC decreases the count; CMP #0 checks for zero without changing ACC. JPN repeats the loop when the comparison is False. END finishes the program.',
     bits: 'All words are exactly 8 bits. Logical shifts discard outgoing bits; arithmetic right copies the sign bit; cyclic shifts wrap bits. Arithmetic left has the same bit movement as logical left but requires signed overflow checking. ASL, ASR, ROL and ROR are descriptive operation labels here, not additional mnemonics in the supplied Cambridge instruction set; LSL and LSR are supplied mnemonics. Changing a setting restarts from the original byte.',
     performance: 'Abstract comparison only, not real device timings or a benchmark. Assume ideal parallel work, no coordination overhead, comparable work per clock, no overlap between the three phases, and fixed access costs of 1 unit per cache hit and 5 per miss. A larger cache helps only when it improves useful hit rate. Processor designs can do different work per clock; compare a specified workload.',
     ports: 'The examples assume compatible ports, signals and cables. USB capabilities vary by version and device. A display adapter may need active signal conversion. A physical connector fitting is not sufficient evidence of compatibility.',
@@ -346,7 +353,13 @@
     const v = M.view(state), type = state.type;
     const changes = v.changes.length ? `<div class="s4-lab-grid" aria-label="Values changed during this step">${v.changes.map(({ name, from, to }) => readout(name, `${from} → ${to}`, true)).join('')}</div>` : '';
     const fields = settings(type, state.config, controls);
-    return `${fields}<div class="s4-lab-visual" tabindex="0" role="region" aria-label="Interactive ${escape(type)} diagram; scroll horizontally if needed">${visuals[type](v)}</div>${changes}<div class="s4-lab-progress"><strong>${escape(v.title)}</strong><span>Step ${v.step} / ${v.total}</span></div><p class="s4-lab-status" role="status" aria-live="polite" aria-atomic="true">${escape(v.message)}</p><div class="s4-lab-controls">${button('play', playing ? 'Pause' : 'Play', v.complete)}${button('back', 'Previous step', !canBack)}${button('step', v.complete ? 'Complete' : ['bits', 'ports', 'performance'].includes(type) && v.step === v.total - 1 ? 'Reveal and explain' : 'Next step', v.complete)}${button('reset', 'Restart this experiment')}</div>${extra(type, v)}${note(type === 'memory' && !state.config.showInstructions ? 'Addresses identify storage locations. A read copies a value; a write replaces it. Reading does not empty a location. Green marks the selected location.' : notes[type])}${fields ? note('Changing a setting restarts this experiment. Predict the change before stepping again.') : ''}`;
+    const flagKey = ['busCycle', 'fetch', 'registerFlow'].includes(type) ? note('Status · Z is the zero flag. After arithmetic, 1 means the result was zero and 0 means it was not. A comparison in this model sets 1 for equality. The initial Z = 0 is a starting state, not a previous calculation.') : '';
+    const explanation = type === 'bits' && state.config.family === 'logical'
+      ? 'All words are exactly 8 bits. Logical shifts discard outgoing bits and insert zeros. LSL and LSR are the supplied Cambridge mnemonics. Changing a setting restarts from the original byte.'
+      : type === 'bits' && state.config.family === 'masks'
+        ? 'Align each mask bit with the data bit in the same position. AND can test or clear bits, OR can set bits, and XOR can toggle bits. Each experiment starts from the original 8-bit value.'
+        : notes[type === 'trace' && state.config.program === 'countdown' ? 'countdown' : type];
+    return `${flagKey}${fields}<div class="s4-lab-visual" tabindex="0" role="region" aria-label="Interactive ${escape(type)} diagram; scroll horizontally if needed">${visuals[type](v)}</div>${changes}<div class="s4-lab-progress"><strong>${escape(v.title)}</strong><span>Step ${v.step} / ${v.total}</span></div><p class="s4-lab-status" role="status" aria-live="polite" aria-atomic="true">${escape(v.message)}</p><div class="s4-lab-controls">${button('play', playing ? 'Pause' : 'Play', v.complete)}${button('back', 'Previous step', !canBack)}${button('step', v.complete ? 'Complete' : ['bits', 'ports', 'performance'].includes(type) && v.step === v.total - 1 ? 'Reveal and explain' : 'Next step', v.complete)}${button('reset', 'Restart this experiment')}</div>${extra(type, v)}${note(type === 'memory' && !state.config.showInstructions ? 'Addresses identify storage locations. A read copies a value; a write replaces it. Reading does not empty a location. Green marks the selected location.' : explanation)}${fields ? note('Changing a setting restarts this experiment. Predict the change before stepping again.') : ''}`;
   }
   const configured = (type, config = {}) => Object.entries(config).reduce((state, [key, value]) => M.labAction(state, key, value), M.createLab(type));
   const api = {

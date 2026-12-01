@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { courseV3Lessons } from './course-v3-content.mjs';
 import { section4Journey, section4Route, section4PaperObjectives, section4PaperCoverageNotes } from './course-v3-section4-journey.mjs';
-import { section4PapersForLesson } from './course-v3-section4-classroom.mjs';
+import { section4PapersForLesson, renderSection4Classroom } from './course-v3-section4-classroom.mjs';
 import { section4ExtraPapers } from './course-v3-section4-extra-papers.mjs';
 import { imageDimensions } from './image-dimensions.mjs';
 import models from './course-v3-section4-models.js';
@@ -154,6 +154,7 @@ function assertTerms(value, terms) {
 test('architecture, performance analogies and port diagrams cover the specified distinctions', () => {
   const opening = materials.get('4.1.1');
   assert.deepEqual(opening.map(m => m.type), ['diagram', 'figure']);
+  assertTerms(opening[0].body, [/address is a location number/, /address 5 contains the number 24/, /without emptying/]);
   assert.match(opening[1].title, /ENIAC/);
   assert.ok(opening[1].sources.some(s => /archives|docsteach|upenn/.test(s.url)));
   const comparison = materials.get('4.1.2');
@@ -171,25 +172,28 @@ test('architecture, performance analogies and port diagrams cover the specified 
     assert.deepEqual(cells, [address, String(word), typeof word === 'string' ? 'Instruction' : 'Data']);
   }
   assertTerms(drawing, [/>1\. Fetch the instruction</, />Address 1 supplies ADD 5\.</, />2\. Read the data</, />Address 5 supplies 24\.</]);
-  assertTerms(comparison[1].body, [/18 \+ 24 = 42/, /SUB 5/, /18 − 24 = −6/, /STO 6/]);
+  assertTerms([comparison[1].body, ...(comparison[1].steps ?? [])].join(' '), [/18 \+ 24 = 42/, /SUB 5/, /18 − 24 = −6/, /STO 6/]);
   assert.ok(materialOfType('4.1.3', 'table').length);
-  const [registers, flow] = materials.get('4.1.4');
+  const registerMaterials = materials.get('4.1.4');
+  const registers = registerMaterials.find(m => m.title === 'Register roles in the 9618 model');
   assert.deepEqual(registers.rows.map(row => row[0].match(/\((\w+)\)/)[1]), ['PC', 'MDR', 'MAR', 'ACC', 'IX', 'CIR', 'SR']);
   assert.ok(registers.headers.length >= 3);
-  assert.equal(flow.lab, 'registerFlow');
+  assert.ok(registerMaterials.findIndex(m => m.answer) < registerMaterials.indexOf(registers), 'Check the basic read before the complete reference table.');
+  assert.equal(registerMaterials.filter(m => m.lab === 'registerFlow').length, 0, 'Indexed instructions must wait until addressing has been taught.');
   assert.ok(materialOfType('4.1.5', 'lab').some(m => m.lab === 'busCycle'));
   for (const [number, count] of Object.entries({ '4.1.6': 2, '4.1.7': 1, '4.1.8': 1, '4.1.9': 1 })) {
     assert.equal(materialOfType(number, 'diagram').length, count, number);
   }
-  const description = number => materials.get(number).map(m => [m.body, m.caption, m.code, m.rows?.flat().join(' ')].filter(Boolean).join(' ')).join(' ');
+  const description = number => materials.get(number).map(m => [m.intro, m.body, m.steps?.join(' '), m.caption, m.code, m.rows?.flat().join(' ')].filter(Boolean).join(' ')).join(' ');
   const cores = materialOfType('4.1.6', 'diagram')[1];
   assertTerms(cores.svg, [/20 \+ \(80 ÷ 2\) \+ 4 = 64/, /100 ÷ 64 ≈ 1\.56×/]);
   assertTerms(description('4.1.6'), [/communicat/i, /100 ÷ 64 ≈ 1\.56×/]);
+  assertTerms(description('4.1.6'), [/\[10, 20, 30, 40\]/, /\[15, 25, 35, 45\]/, /core 1.*file A.*core 2.*file B/, /separate instruction sequences/]);
   const bus = materialOfType('4.1.7', 'diagram')[0];
   assertTerms(bus.svg, [/256 ÷ 32 = 8 transfers/, /256 ÷ 64 = 4 transfers/]);
   assertTerms(description('4.1.7'), [/256 ÷ 32 = 8/, /256 ÷ 64 = 4/]);
   assertTerms(description('4.1.7'), [/65 bits/, /three transfers/, /256 addresses/]);
-  assertTerms(description('4.1.8'), [/6 ns at 1 GHz/, /3 ns at 2 GHz/]);
+  assertTerms(description('4.1.8'), [/6 ns at 1 GHz/, /3 ns at 2 GHz/, /1,000,000,000 cycles per second/, /Time per cycle = 1 ÷ frequency/]);
   assert.match(description('4.1.9'), /miss, hit, miss, hit/i);
   const sockets = ['4.1.10', '4.1.11', '4.1.12'].map(number => materials.get(number)[0]);
   const plug = sockets[1].companion;
@@ -221,18 +225,76 @@ test('FDE notation and interrupt examples expose the instruction boundary and th
   assert.ok(rtn.sources.some(s => s.url.endsWith('9618_s25_ms_13.pdf#page=5')));
   const mixed = materialOfType('4.1.15', 'diagram')[0];
   assertTerms(mixed.svg, [/Hardware/i, /Software/i]);
-  assert.deepEqual(materialOfType('4.1.16', 'lab').map(m => m.config.event), ['keyboard', 'io', 'timer']);
+  assert.deepEqual(materialOfType('4.1.16', 'lab').map(m => m.config.event), ['io', 'keyboard', 'timer']);
   const service = materialOfType('4.1.17', 'lab')[0];
   assert.equal(service.config.arrival, 'during');
   const handling = materialOfType('4.1.17', 'table')[0].rows.flat().join(' ');
   assertTerms(handling, [/pending/i, /stack/i, /ISR/i, /restor/i, /PC = 2/, /ACC = 42/]);
+  const requests = materialOfType('4.1.17', 'table').find(m => m.title === 'Two requests: waiting does not mean accepted');
+  assertTerms(requests.body, [/Pending means requested but not yet accepted/, /Enabled means acceptance is permitted/, /priority chooses between eligible requests/]);
+  assert.match(materials.get('4.1.17').find(m => m.answer).answer, /must also be enabled/);
+});
+
+test('concept introductions precede their first visual without changing the route', () => {
+  const introductions = [
+    ['4.1.1', 0, /opcode specifies the operation/],
+    ['4.1.2', 1, /ACC.*working storage location/],
+    ['4.1.5', 0, /system bus.*signal lines/],
+    ['4.1.14', 0, /right to left.*\[\[MAR\]\]/],
+    ['4.1.16', 0, /pending request.*Enabled.*priority/],
+    ['4.2.1', 2, /assembler is a translator program/i],
+    ['4.2.2', 0, /symbol table records each label and its assigned address/],
+    ['4.3.3', 0, /bit mask is a bit pattern/],
+  ];
+  for (const [number, index, explanation] of introductions) {
+    const material = materials.get(number)[index];
+    assert.match(material.intro, explanation);
+    const lesson = lessons.find(l => section4Journey[l.sequenceIndex].groups.some(g => g.number === number));
+    const page = renderSection4Classroom({ ...lesson, pastPaperQuestions: section4PapersForLesson(lesson, pool) }, { renderPractice: () => '', navigation: '' });
+    const card = page.split(`id="${number}--${index + 1}"`)[1].split('</section>')[0];
+    const intro = card.indexOf(esc(material.intro));
+    const visual = card.search(/<(?:figure|div class="s4-lab")/);
+    assert.ok(intro >= 0 && (visual < 0 || intro < visual), `${number}: introductory identity must be visible before the visual`);
+    assert.doesNotMatch(card.slice(0, intro), /<details|<noscript/);
+  }
+});
+
+test('beginner checks precede the complete register and instruction references', () => {
+  const registers = materials.get('4.1.4');
+  const read = registers.find(m => m.title === 'Follow one value into the CPU');
+  assert.deepEqual(read.rows.map(row => row[1]), ['MAR = 5', 'MDR = 24', 'ACC = 24']);
+  assert.ok(registers.find(m => m.answer && /MDR receives 24/.test(m.answer)));
+  assert.ok(registers.find(m => m.answer && /CIR still holds LDD 5/.test(m.answer)));
+  assert.equal(materialOfType('4.1.14', 'lab').some(m => m.lab === 'registerFlow'), false);
+  const addressing = materials.get('4.2.4');
+  assert.ok(addressing.findIndex(m => m.lab === 'registerFlow') > addressing.findIndex(m => m.title.startsWith('Indexed addressing')));
+  const instructions = materials.get('4.2.3');
+  assert.equal(instructions[0].code, 'LDM #18\nADD #2\nEND');
+  const countdown = instructions.find(m => m.config?.program === 'countdown');
+  assertTerms(countdown.steps.join(' '), [/ACC is 1.*false.*returns to DEC/, /ACC is 0.*true.*does not jump.*END/]);
+  const branch = instructions.find(m => m.title === 'A first branch: decide which instruction comes next');
+  assertTerms(branch.steps.join(' '), [/true.*jumps to address 4.*skipping/, /false.*address 3.*ADD #1 runs/]);
+  assert.ok(instructions.findIndex(m => m.answer && /Execute 0, 1, 2, 3, 4/.test(m.answer)) < instructions.findIndex(m => m.title === 'Mnemonic, operand form and effect'));
+  assert.ok(instructions.findIndex(m => m.lab === 'trace' && m.config.program === 'countdown') < instructions.findIndex(m => m.title === 'Mnemonic, operand form and effect'));
+  const registersTrace = instructions.find(m => m.title === 'Change ACC and IX one instruction at a time');
+  assert.deepEqual(registersTrace.rows.map(row => row.slice(1, 3)), [['0', '0'], ['0', '2'], ['7', '2'], ['7', '7'], ['7', '8'], ['8', '8']]);
+  const scores = addressing.find(m => m.title === 'Read three scores with one fixed base');
+  assert.deepEqual(scores.rows.map(row => row.slice(1)), [['0', '400 + 0 = 400', '72'], ['1', '400 + 1 = 401', '85'], ['2', '400 + 2 = 402', '68']]);
+  for (const page of [21, 24, 26, 27]) {
+    const lesson = lessons.find(l => l.sequenceIndex === page);
+    const html = renderSection4Classroom({ ...lesson, pastPaperQuestions: section4PapersForLesson(lesson, pool) }, { renderPractice: () => '' });
+    assert.match(html, /class="exam-reveal s4-understanding"/);
+    assert.doesNotMatch(html, /<details[^>]*s4-understanding[^>]*\bopen/);
+    for (const m of section4Journey[page].groups.flatMap(g => g.materials).flatMap(m => [m, m.companion]).filter(m => m?.answer)) assert.ok(html.includes(esc(m.answer)));
+  }
 });
 
 test('assembly modes, official instruction groups and bit manipulation have worked examples', () => {
   assert.equal(materialOfType('4.2.1', 'diagram').length, 3);
   assert.deepEqual(materialOfType('4.2.2', 'lab').map(m => m.lab), ['assemblyStages', 'assembler']);
-  const instructionSet = materialOfType('4.2.3', 'table')[0];
+  const instructionSet = materialOfType('4.2.3', 'table').find(m => m.title === 'Mnemonic, operand form and effect');
   assert.ok(instructionSet.sources.some(s => /cambridgeinternational\.org\/.*syllabus\.pdf/.test(s.url)));
+  assertTerms(instructionSet.body, [/single general-purpose register/, /special-purpose registers/, /same ACC/]);
   assert.deepEqual(unique(instructionSet.rows.map(row => row[0])).slice(0, 5), [
     'Data movement', 'Input and output of data', 'Arithmetic operations', 'Unconditional and conditional instructions', 'Compare instructions',
   ]);
@@ -244,7 +306,7 @@ test('assembly modes, official instruction groups and bit manipulation have work
   assert.deepEqual(addressing.map(m => m.title.split(' ')[0]), ['Immediate', 'Direct', 'Indirect', 'Indexed', 'Relative']);
   const evidence = [[/LDM #18/], [/LDD 300/, /18/], [/LDI 310/, /300/, /18/], [/LDX 298/, /IX = 2/, /300/], [/100/, /\+3/, /103/, /203/]];
   addressing.forEach((m, i) => assertTerms(m.caption, evidence[i]));
-  const trace = materialOfType('4.2.4', 'table')[0].rows;
+  const trace = materialOfType('4.2.4', 'table').find(m => m.title === 'Completed branch trace with input A').rows;
   assert.deepEqual(trace.map(row => parseInt(row[0], 10)), [180, 181, 182, 183, 184, 185, 187, 188]);
   assert.equal(trace.at(-1).at(-1), 'B');
   const shifts = materialOfType('4.3.2', 'table')[0].rows;
@@ -287,9 +349,9 @@ test('worked examples include the referenced visual or interactive material on t
   }
   const symbols = materials.get('4.2.2')[2].companion;
   assert.deepEqual(symbols.rows.map(([name, addr]) => [name, addr]), [['START','0'], ['FIRST','4'], ['SECOND','5'], ['TOTAL','6']]);
-  const relocation = materials.get('4.2.4')[4];
+  const relocation = materials.get('4.2.4').find(m => m.title.startsWith('Relative addressing'));
   assertTerms(relocation.svg.replace(/<desc>.*?<\/desc>/, ''), [/100 \+ 3 = 103/, /200 \+ 3 = 203/]);
-  const branch = materials.get('4.2.4')[6].companion;
+  const branch = materials.get('4.2.4').find(m => m.title === 'Completed branch trace with input A').companion;
   assert.equal(branch.lab, 'trace');
   assert.equal(branch.config.program, 'branch');
   assert.ok(branch.controls.includes('input'));
@@ -333,7 +395,7 @@ for (const lesson of lessons) {
       inCard.forEach(({ material: m, index }) => {
         const card = cards.get(`${item.id}--${index + 1}`);
         assert.ok(card, item.id);
-        for (const text of [m.title, m.caption, m.body, m.code].filter(Boolean)) hasContent(card, text);
+        for (const text of [m.title, m.intro, m.caption, m.body, ...(m.steps ?? []), m.code, m.answer].filter(Boolean)) hasContent(card, text);
         for (const citation of m.sources ?? []) {
           assert.equal(new URL(citation.url).protocol, 'https:');
           hasContent(card, citation.label);
