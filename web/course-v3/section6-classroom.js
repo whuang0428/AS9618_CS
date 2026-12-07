@@ -40,6 +40,8 @@
       const surface = peers[0] === card ? topic : card;
       const heading = surface.querySelector('h2,h3');
       if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+      const scrollMargin = `${root.querySelector('.s6-toolbar').getBoundingClientRect().height + 12}px`;
+      for (const target of [surface, card, ...card.querySelectorAll('.s6-anchor')]) target.style.scrollMarginTop = scrollMargin;
       surface.scrollIntoView({ block: 'start' });
     }
   }
@@ -120,7 +122,7 @@
     if (material.parentElement.closest(zoomable)) return;
     const button = document.createElement('button');
     button.type = 'button'; button.className = 's6-enlarge';
-    button.textContent = material.matches('.s6-lab') ? 'Enlarge interactive' : material.matches('.s6-table-scroll') ? 'Enlarge table' : material.matches('.official-extract') ? 'Enlarge original extract' : 'Enlarge figure';
+    button.textContent = material.dataset.s6EnlargeLabel || (material.matches('.s6-lab') ? 'Enlarge interactive' : material.matches('.s6-table-scroll') ? 'Enlarge table' : material.matches('.official-extract') ? 'Enlarge original extract' : 'Enlarge figure');
     const home = document.createComment('teaching material');
     const heading = material.closest('[data-s6-card]')?.querySelector('.s6-card-heading');
     if (heading && !material.matches('.official-extract')) heading.append(button);
@@ -154,6 +156,7 @@
     if (printState) return;
     if (dialog.open) { dialog.close(); restore?.(); restore = undefined; }
     printState = [...root.querySelectorAll('details')].map(element => [element, element.open]);
+    root.querySelectorAll('[data-s6-key-fallback]').forEach(element => { element.open = true; });
     root.querySelectorAll('[data-s6-topic],[data-s6-card]').forEach(el => { el.hidden = false; });
     if (printRequest) {
       root.dataset.printMode = printRequest;

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewDate": "2026-12-01",
+  "reviewDate": "2026-12-07",
   "baseline": {
     "learner": "Students have mastered preceding chapters and basic pseudocode.",
     "language": "English teaching; Chinese review notes.",
@@ -67,10 +67,10 @@
       "S8.11"
     ],
     "objectives": 181,
-    "teachingMaterials": 264,
-    "coreTeachingMaterials": 255,
+    "teachingMaterials": 267,
+    "coreTeachingMaterials": 258,
     "optionalTeachingMaterials": 9,
-    "reconciliation": "The planned 273 raw records included 10 S7 original-paper cards and omitted one renderer-created S4 FDE review. The active teaching denominator is 273 - 10 + 1 = 264. Original questions remain available as assessment evidence, not teaching definitions."
+    "reconciliation": "The planned 273 raw records included 10 S7 original-paper cards and omitted one renderer-created S4 FDE review. The active teaching denominator is 273 - 10 + 1 = 264. Original questions remain available as assessment evidence, not teaching definitions. On 2026-12-07, three core Section 6 key-pair and key-use materials were added: 264 + 3 = 267."
   },
   "method": {
     "inventory": "Full active-route inventory before concentrated edits. First mention, first necessary understanding and adequate teaching are distinct.",
@@ -4465,12 +4465,12 @@
       "conceptIds": [
         "s6-security"
       ],
-      "contentHash": "cda96568ed3810402f3b1c62a5c80124701c66e373aca9ad217006c77ca2fcfe",
+      "contentHash": "d7247b570895f0a093016abf91bbb3ed8fa9e8dcf4876898d7cbe721cc36c1dd",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "Marks.csv被未授权删除导致无法读取，access与backup分别对应阻止/恢复，定义覆盖动作和后果。",
-        "contentHash": "cda96568ed3810402f3b1c62a5c80124701c66e373aca9ad217006c77ca2fcfe"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline ebb7fc75255beb0683a84f7e6128e3494e81b1fa975b30888708655716d3e40f）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "d7247b570895f0a093016abf91bbb3ed8fa9e8dcf4876898d7cbe721cc36c1dd"
       },
       "initialStatus": "pass",
       "initialReason": "删除事件、保护/恢复作用与security定义相接，backup为S5前置。"
@@ -4496,12 +4496,12 @@
       "conceptIds": [
         "s6-privacy"
       ],
-      "contentHash": "a6279b5c96b83672737c73ef44f817dc10a7dd9b1c4092f3f670d69dcc691125",
+      "contentHash": "e1bd2caa3673a715ad3d2482e034a5444bc3cfb754a4dbbec6f2ce9e46339c21",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "医疗信息内容未改却送广告商，具体说明准确不等于隐私获保护。",
-        "contentHash": "a6279b5c96b83672737c73ef44f817dc10a7dd9b1c4092f3f670d69dcc691125"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 405bd8788f1183ec5fe769698c0590f5403436b7f50560817cc177836e92b611）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "e1bd2caa3673a715ad3d2482e034a5444bc3cfb754a4dbbec6f2ce9e46339c21"
       },
       "initialStatus": "pass",
       "initialReason": "未改准确记录仍未授权披露的反例清楚，定义直接可见。"
@@ -4527,12 +4527,12 @@
       "conceptIds": [
         "s6-integrity"
       ],
-      "contentHash": "7ba17920114eef3979243d193347171722c77d89478d50bec7f20574f1617eaf",
+      "contentHash": "34b9743fb86cd7722620c9c36ebfc67db1c1bb546002c32589ea06458a6d4760",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "授权教师把46录成64，允许编辑不保证准确；完整性也覆盖缺失与不一致。",
-        "contentHash": "7ba17920114eef3979243d193347171722c77d89478d50bec7f20574f1617eaf"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline f19e72757eaf31018d6b5e29679822d4275fc6c4643c5b31db517015d7a4e0b7）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "34b9743fb86cd7722620c9c36ebfc67db1c1bb546002c32589ea06458a6d4760"
       },
       "initialStatus": "pass",
       "initialReason": "授权用户46录成64的反例独立于身份验证，accuracy/completeness/consistency均明确。"
@@ -4560,12 +4560,12 @@
         "s6-privacy",
         "s6-integrity"
       ],
-      "contentHash": "f100aae0a4a71d3aeb10bf6e27de5beb88f6c5644434726cd6fca3d4c0eddd38",
+      "contentHash": "78ef620500e8342c3d4c6596be8ad83a67af6dbfe46b9ec2cd5ad4bf0444ee44",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "三问题并排且明确非互斥，未授权披露可同时安全/隐私，避免硬选唯一标签。",
-        "contentHash": "f100aae0a4a71d3aeb10bf6e27de5beb88f6c5644434726cd6fca3d4c0eddd38"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline f805921d596fedbd66893038aad50a12452fc40db4df64b34dd522ac7e33ab5e）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "78ef620500e8342c3d4c6596be8ad83a67af6dbfe46b9ec2cd5ad4bf0444ee44"
       },
       "initialStatus": "pass",
       "initialReason": "三问题及交集边界明确，不让学生互斥分类。"
@@ -4593,12 +4593,12 @@
         "s6-protection-targets",
         "s6-encryption"
       ],
-      "contentHash": "3bc63558e5fd9370d0a78e24a5b3d392153ba504df509f3b021581c4315ecc20",
+      "contentHash": "444155d51552ad625648ff434deee3302c5595a1bdd35244a7dd1642341acb57",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "运行系统与流出数据副本两对象有示例和措施目的；后续加密机制尚不要求在本卡执行。",
-        "contentHash": "3bc63558e5fd9370d0a78e24a5b3d392153ba504df509f3b021581c4315ecc20"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 4a2546191a1839c12dfebb4ad458a57e6dac373e069370be15aeacaed8f02d68）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "444155d51552ad625648ff434deee3302c5595a1bdd35244a7dd1642341acb57"
       },
       "initialStatus": "pass",
       "initialReason": "系统/数据对象明确；authentication与encryption作功能性预告并给出动作，不要求此时配置。"
@@ -4626,12 +4626,12 @@
         "s6-protection-targets",
         "s6-encryption"
       ],
-      "contentHash": "3e2068fda19d4869a19006b0488733a295d1fc45c1e0881ae78ef934ad479435",
+      "contentHash": "961f6c29258c6f564140761a932b3e06ea7256a9902d5c28208cc4d8cd835ac9",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "加密文件在但应用不能运行、服务器好但导出可读两例各指定后果，能解释保护目标不同。",
-        "contentHash": "3e2068fda19d4869a19006b0488733a295d1fc45c1e0881ae78ef934ad479435"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 9868dfdc77cd3c18709642384a007fdb37d8b76e21462b88308272b7faa2cf08）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "961f6c29258c6f564140761a932b3e06ea7256a9902d5c28208cc4d8cd835ac9"
       },
       "initialStatus": "pass",
       "initialReason": "系统停工/副本外泄两例清晰；encrypted在前卡已有不可读功能预告。"
@@ -4659,12 +4659,12 @@
         "s6-authentication",
         "s6-permissions"
       ],
-      "contentHash": "dbc23db0efb0fb3a6dcb632a3701bf36b8e31c525611cc7f55201ed85dfaf87b",
+      "contentHash": "6eb3fbb3710295af851ea862fdf46b381788223c6a3cad0a94b9a81ebb900906",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "账户声称身份→认证证据→权限表，用户名不是秘密和账户可归责的意义明确。",
-        "contentHash": "dbc23db0efb0fb3a6dcb632a3701bf36b8e31c525611cc7f55201ed85dfaf87b"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 737b58cd66ba871eed70915055625f76ab95e7d6442d5c23f639e487bb7ac95d）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "6eb3fbb3710295af851ea862fdf46b381788223c6a3cad0a94b9a81ebb900906"
       },
       "initialStatus": "pass",
       "initialReason": "身份声明、证据检查、权限矩阵及记录归属均具体；账号不是秘密清楚。"
@@ -4692,12 +4692,12 @@
         "s6-authentication",
         "s6-permissions"
       ],
-      "contentHash": "5aad33f417213ed7564f8fcb8a130d52456ed41ccd8d1aa83deb3c5f99c10ad6",
+      "contentHash": "efa31b26db34a217691c8c2d30a51bbf01fee78e139a24a7d1937af48cf0d5b8",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "正确密码只进入权限检查而非自动准许删除；失窃密码反例区分证据通过与真实本人。",
-        "contentHash": "5aad33f417213ed7564f8fcb8a130d52456ed41ccd8d1aa83deb3c5f99c10ad6"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 222776a6e158ecddc2702fdd046b0d7d958575b121169ad3a1a707a15cc8788a）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "efa31b26db34a217691c8c2d30a51bbf01fee78e139a24a7d1937af48cf0d5b8"
       },
       "initialStatus": "pass",
       "initialReason": "对错分支和认证后仍检查权利明确；不把正确密码等同真实本人。"
@@ -4711,10 +4711,10 @@
       "objectiveIds": [
         "S6.03.A07"
       ],
-      "decision": "reorder",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "key/ciphertext及加密定义在第一次编辑控件之后；可前移现有解释，不需重教ASCII/XOR。 修复：对应身份/首用说明已就地补充或前移，实验说明按主题收窄；保持原材料与检查。",
-      "structure": "交互在前→定义及key短释在后",
+      "reason": "在现有定义与实验前明确同一个秘密密钥的对称加密安排，再引出不同密钥安排。",
+      "structure": "定义及同一秘密密钥说明→现有对称加密实验",
       "task": {
         "prompt": "If only the decryption key changes, why may the readable result fail to match?",
         "expected": "The key controls recovery; the appropriate key is required to reverse the transformation.",
@@ -4724,15 +4724,164 @@
         "s6-encryption",
         "s6-key"
       ],
-      "contentHash": "9b3607b129908fee766a2be70647909f6e9740b3ef7200dbfc757844cec0fa96",
+      "contentHash": "34fe771f2e4cce7efce9023f608856e60e5f7eb55e140c747173ea44f1ba2aa6",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "plaintext/ciphertext/algorithm/key定义已移到实验前；同一密钥恢复的教学模型与签名双密钥预告清楚。 独立Chrome逐步核对默认5个可见状态；讲解与状态更新相符。",
-        "contentHash": "9b3607b129908fee766a2be70647909f6e9740b3ef7200dbfc757844cec0fa96"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline f42ed02b0c81bdb74989fad05999aef7a1a61d0c4845025d620dcc0deea9e367）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "34fe771f2e4cce7efce9023f608856e60e5f7eb55e140c747173ea44f1ba2aa6"
       },
       "initialStatus": "partial",
       "initialReason": "key/ciphertext及加密定义在第一次编辑控件之后；可前移现有解释，不需重教ASCII/XOR。"
+    },
+    {
+      "section": 6,
+      "lesson": 34,
+      "groupId": "s6-1-3",
+      "id": "s6-key-pair-basics",
+      "scope": "core",
+      "objectiveIds": [
+        "S6.03.A07"
+      ],
+      "decision": "clarify",
+      "status": "pass",
+      "reason": "在可操作场景内建立密钥配对及公开/保密边界；以配对私钥判断区分公钥副本的持有人与其对应关系。",
+      "structure": "创建办公室密钥对→只选择分享一把→判断副本匹配哪把私钥；每步一个任务和一句解释。",
+      "task": {
+        "prompt": "Which private key matches this public-key copy?",
+        "expected": "The office’s private key; the teacher holds a copy of the office’s public key.",
+        "delivery": "published",
+        "evidence": {
+          "materialId": "s6-key-pair-basics",
+          "quote": "Which private key matches this public-key copy?",
+          "runtime": {
+            "labId": "s6-key-pair-lab",
+            "actions": [
+              "create-pair",
+              "share-public"
+            ],
+            "surface": "stage",
+            "contentHash": "b8d7a4a28a62d1a19bcefe2b2fa74cf617d77013b3f7d9af26c09d5b9a595109"
+          }
+        }
+      },
+      "conceptIds": [
+        "s6-key",
+        "s6-key-pair"
+      ],
+      "contentHash": "b8d7a4a28a62d1a19bcefe2b2fa74cf617d77013b3f7d9af26c09d5b9a595109",
+      "independentReview": {
+        "reviewer": "/root/interactive_review",
+        "status": "pass",
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 1db4c5b13c82e02f3c7fe31c82ffa6f56fc56df242f96b4738cc031e4651e021）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "b8d7a4a28a62d1a19bcefe2b2fa74cf617d77013b3f7d9af26c09d5b9a595109",
+        "runtimeObservations": [
+          {
+            "labId": "s6-key-pair-lab",
+            "surface": "stage",
+            "actions": [
+              "create-pair",
+              "share-public"
+            ],
+            "stateHash": "e21aab91d76163003ead88c540b4855cbce8bd7ebcf5127562b9ae5ac8575e62",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          },
+          {
+            "labId": "s6-key-pair-lab",
+            "surface": "stage",
+            "actions": [
+              "create-pair"
+            ],
+            "stateHash": "14c858dc3d9fc74722f4ae4a7decef5ea2b9492768fa1b8a80a2b9f29d8a32a7",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          }
+        ]
+      }
+    },
+    {
+      "section": 6,
+      "lesson": 34,
+      "groupId": "s6-1-3",
+      "id": "s6-public-key-encryption",
+      "scope": "core",
+      "objectiveIds": [
+        "S6.03.A07"
+      ],
+      "decision": "clarify",
+      "status": "pass",
+      "reason": "让每个操作任务都有符合当前可用密钥的有效下一步；错误接收者路径不再假设办公室有教师私钥或要求从全错选项中解密。",
+      "structure": "先选接收者公钥；选错后可更正或观察失败投递，并请求重新加密；仅正确接收者路径进入可解的办公室公私钥选择。",
+      "task": {
+        "prompt": "Request a new copy encrypted for the office",
+        "expected": "Ask the teacher to encrypt a new message copy with the office’s public key; the teacher’s private key stays with the teacher.",
+        "delivery": "published",
+        "evidence": {
+          "materialId": "s6-public-key-encryption",
+          "quote": "Request a new copy encrypted for the office",
+          "runtime": {
+            "labId": "s6-public-key-encryption-lab",
+            "actions": [
+              "encrypt-teacher",
+              "send"
+            ],
+            "surface": "stage",
+            "contentHash": "23559f3fe0f20626ccb5035d91de08428114d1e5104c8abd22b58d37746f7daf"
+          }
+        }
+      },
+      "conceptIds": [
+        "s6-encryption",
+        "s6-key-pair",
+        "s6-public-key-encryption"
+      ],
+      "contentHash": "23559f3fe0f20626ccb5035d91de08428114d1e5104c8abd22b58d37746f7daf",
+      "independentReview": {
+        "reviewer": "/root/interactive_review",
+        "status": "pass",
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline b7e79e409804a7e35795c98afa38d2d19eee08ea62ee1cc6d6a94e6d78c4ae92）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "23559f3fe0f20626ccb5035d91de08428114d1e5104c8abd22b58d37746f7daf",
+        "runtimeObservations": [
+          {
+            "labId": "s6-public-key-encryption-lab",
+            "surface": "stage",
+            "actions": [
+              "encrypt-teacher",
+              "send"
+            ],
+            "stateHash": "0e7ec67c581f2fb8860b25393942a52ea258429b59d3db7727a74da5a36bfe0b",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。错误收件人任务正确恢复为请求教师改用Office公钥重新加密；不交换私钥。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          },
+          {
+            "labId": "s6-public-key-encryption-lab",
+            "surface": "stage",
+            "actions": [],
+            "stateHash": "938cfd770ef8bc59537e89bd61fc91e59f1f22dc8a2e9281d0e30b11539c90d5",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          },
+          {
+            "labId": "s6-public-key-encryption-lab",
+            "surface": "stage",
+            "actions": [
+              "encrypt-office",
+              "send",
+              "decrypt-office-private",
+              "test-interceptor"
+            ],
+            "stateHash": "f92dc386cfed3d168b920bcd1f2967144e08ce92b7599ce5f68ec096684aacd8",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          }
+        ]
+      }
     },
     {
       "section": 6,
@@ -4743,13 +4892,13 @@
       "objectiveIds": [
         "S6.03.A02"
       ],
-      "decision": "retain",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "改分动机、签名用途与可读不等于失效充分；当前可见问题只要求sender/content层面的解释，并不要求尚未教的public key。折叠教师答可后续精简，但不据此误报主任务前置缺失。",
-      "structure": "改分案例→签名用途→提前依赖公钥的检查",
+      "reason": "保留来源与完整性动机，并减少重复段落。",
+      "structure": "成绩改变图→一句签名目的→独立判断。",
       "task": {
         "prompt": "Does being able to read a signed mark show that the signature has failed?",
-        "expected": "No; signing checks origin/content, not confidentiality. The current question's full checking method needs later key teaching.",
+        "expected": "No; signing checks the approved content and sender evidence, not confidentiality.",
         "delivery": "published",
         "evidence": {
           "materialId": "s6-signature-problem",
@@ -4759,12 +4908,12 @@
       "conceptIds": [
         "s6-digital-signature"
       ],
-      "contentHash": "d636df1dde1bcb3d70ee4c6e5f2dd4cf53a074756b15c7389dd3c16ae0eb8538",
+      "contentHash": "5390ddf3362b66db94e6b984cffa1c4dbb9f9bc86fd09e0c2404ef64615c890c",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "46→64的传输篡改先提出要核实谁批准什么内容；可读与签名失败不混同。",
-        "contentHash": "d636df1dde1bcb3d70ee4c6e5f2dd4cf53a074756b15c7389dd3c16ae0eb8538"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 1aab5df637c65097fd4617fc12518e53fff17a1d7a37f05ee4b0939fb70752f8）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "5390ddf3362b66db94e6b984cffa1c4dbb9f9bc86fd09e0c2404ef64615c890c"
       },
       "initialStatus": "pass",
       "initialReason": "改分动机、签名用途与可读不等于失效充分；当前可见问题只要求sender/content层面的解释，并不要求尚未教的public key。折叠教师答可后续精简，但不据此误报主任务前置缺失。"
@@ -4778,10 +4927,10 @@
       "objectiveIds": [
         "S6.03.A02"
       ],
-      "decision": "retain",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "hash/digest身份、8hex样例、同消息可重复和collision边界完整；无需手算真实hash。",
-      "structure": "两消息摘要表→限制→未签摘要替换问题",
+      "reason": "在签名互动前保留必要hash定义和不等于身份/事实正确性的区别。",
+      "structure": "两组摘要对照→一句定义→未签名摘要替换判断。",
       "task": {
         "prompt": "If an attacker replaces both message and unsigned digest, do matching digests identify the teacher?",
         "expected": "No; anyone can recompute the unprotected digest.",
@@ -4795,12 +4944,12 @@
         "s6-digital-signature",
         "s6-digest-hash"
       ],
-      "contentHash": "eaabebbb12759c6745f933eeadddb545e88acbd6926dd31c6741d04bbf6250fd",
+      "contentHash": "ca0f96b8521bdcf87b6b04a9cbdc02c92775cc2bc88914f5c858a33e41576890",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "两条消息对应8位hex digest，固定过程/固定长度先解释，碰撞与原值真实无保证的限制明确。",
-        "contentHash": "eaabebbb12759c6745f933eeadddb545e88acbd6926dd31c6741d04bbf6250fd"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 8a78bdf56524866e9cfd5383a6cfa7ed9fa01cd4c553917f16fc14475e2e3389）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "ca0f96b8521bdcf87b6b04a9cbdc02c92775cc2bc88914f5c858a33e41576890"
       },
       "initialStatus": "pass",
       "initialReason": "hash/digest身份、8hex样例、同消息可重复和collision边界完整；无需手算真实hash。"
@@ -4814,26 +4963,31 @@
       "objectiveIds": [
         "S6.03.A02"
       ],
-      "decision": "retain",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "两key角色、信任归属和hash不可逆均在实验前可见，CIE简化口径明确。",
-      "structure": "签名/验签流程→两key面板",
+      "reason": "先用简短标注讲密钥角色，再让学生执行签名流程。",
+      "structure": "教师私钥签名/教师公钥验证两块标签→一句归属与可信渠道→私钥保密判断。",
       "task": {
-        "prompt": "Which key remains secret and which is used by the recipient?",
-        "expected": "Sender's private key remains secret; corresponding trusted public key checks the signature.",
-        "delivery": "review-probe"
+        "prompt": "Does the office need the teacher’s private key?",
+        "expected": "No; the teacher retains the private key while the office verifies with the teacher’s corresponding public key.",
+        "delivery": "published",
+        "evidence": {
+          "materialId": "s6-signature-prerequisites",
+          "quote": "Does the office need the teacher’s private key?"
+        }
       },
       "conceptIds": [
         "s6-digital-signature",
         "s6-digest-hash",
-        "s6-signing-keys"
+        "s6-signing-keys",
+        "s6-key-pair"
       ],
-      "contentHash": "f66b17f8347de6902cc6a7ad479b7ece4c2f74e723d26184ca377ad2fcb93ca4",
+      "contentHash": "93469ac1a58e291e90edbe6cbc41aa4e1ff7c670a0bb1fb41df4f1d664b20af8",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "私钥保密用于签、可信公钥用于验；hash不可反推消息，密钥分工有具体消息链。",
-        "contentHash": "f66b17f8347de6902cc6a7ad479b7ece4c2f74e723d26184ca377ad2fcb93ca4"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 9f3064e952dcf43eca2f0acb2e8edd9d4e194bf8953ee081f411b8ccf8d669c8）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "93469ac1a58e291e90edbe6cbc41aa4e1ff7c670a0bb1fb41df4f1d664b20af8"
       },
       "initialStatus": "pass",
       "initialReason": "两key角色、信任归属和hash不可逆均在实验前可见，CIE简化口径明确。"
@@ -4847,14 +5001,30 @@
       "objectiveIds": [
         "S6.03.A02"
       ],
-      "decision": "retain",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "前置摘要/key已教，操作输入到比较输出完整；altered与wrong key有后续对照。",
-      "structure": "六步签名交互→步骤化总结",
+      "reason": "签名和可用密钥持续可见；验证前不提前用摘要颜色透露比较结果；错误公钥需重试，正确公钥检出篡改是完成验证任务。",
+      "structure": "hash→选择签名密钥→模拟原样或篡改投递→hash received→从办公室可用公钥验证；正确检出篡改与选错钥分别反馈。",
       "task": {
-        "prompt": "What stays unchanged when only the transmitted message is altered?",
-        "expected": "The original signature; the newly computed received-message digest changes.",
-        "delivery": "review-probe"
+        "prompt": "Office: choose a public key to verify the teacher’s signature",
+        "expected": "Choose the teacher’s public signing key; correctly checking the altered message detects a digest mismatch and rejects the signature for this content.",
+        "delivery": "published",
+        "evidence": {
+          "materialId": "s6-signature-process",
+          "quote": "Office: choose a public key to verify the teacher’s signature",
+          "runtime": {
+            "labId": "s6-signature-lab",
+            "actions": [
+              "hash",
+              "sign-private",
+              "send",
+              "tamper",
+              "hash-received"
+            ],
+            "surface": "stage",
+            "contentHash": "290cd9f8d5b39db915c3a4e0ca68638c19f27561c595f9bddbefcf63f7154fcc"
+          }
+        }
       },
       "conceptIds": [
         "s6-digital-signature",
@@ -4862,12 +5032,71 @@
         "s6-signing-keys",
         "s6-signature-verification"
       ],
-      "contentHash": "03d9359b8248a81f76fca4e1a23ba47db31c3652cea637e219a49ff5c5cddc99",
+      "contentHash": "290cd9f8d5b39db915c3a4e0ca68638c19f27561c595f9bddbefcf63f7154fcc",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "sender hash/sign/send与receiver recover/hash/compare分阶段，依赖前卡已完整建立。 独立Chrome逐步核对默认6个可见状态；讲解与状态更新相符。",
-        "contentHash": "03d9359b8248a81f76fca4e1a23ba47db31c3652cea637e219a49ff5c5cddc99"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 18a45134b3133f52e4fe4ec26760c5d540bef4714f50e1e3e7f9e093197a76d5）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "290cd9f8d5b39db915c3a4e0ca68638c19f27561c595f9bddbefcf63f7154fcc",
+        "runtimeObservations": [
+          {
+            "labId": "s6-signature-lab",
+            "surface": "stage",
+            "actions": [
+              "hash",
+              "sign-private",
+              "send",
+              "tamper",
+              "hash-received"
+            ],
+            "stateHash": "02007428889887beb780a371ed214f0a6d7efa8496763bbdf0af4fdeed5bd447",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。篡改后选择教师公钥为正确操作，FAIL是正确检出内容变化；不是学生选错key。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          },
+          {
+            "labId": "s6-signature-lab",
+            "surface": "stage",
+            "actions": [
+              "hash"
+            ],
+            "stateHash": "f5da85d23fae1c8324e79a0b66c3ddf93093b1baaf7ff94c3851705deb431fdf",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          },
+          {
+            "labId": "s6-signature-lab",
+            "surface": "stage",
+            "actions": [
+              "hash",
+              "sign-private",
+              "send",
+              "keep",
+              "hash-received"
+            ],
+            "stateHash": "3a0908c5d8fee730a0515fbc6cd0b6f8bdac481f2833fb8674ac307cba94efd0",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          },
+          {
+            "labId": "s6-signature-lab",
+            "surface": "stage",
+            "actions": [
+              "hash",
+              "sign-private",
+              "send",
+              "tamper",
+              "hash-received",
+              "verify-teacher"
+            ],
+            "stateHash": "596e56e3fb5428cb94fb2b2c4ef8b7b527d3513fea8b705f033b1c9f1c3506a5",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。篡改后选择教师公钥为正确操作，FAIL是正确检出内容变化；不是学生选错key。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          }
+        ]
       },
       "initialStatus": "pass",
       "initialReason": "前置摘要/key已教，操作输入到比较输出完整；altered与wrong key有后续对照。"
@@ -4881,18 +5110,14 @@
       "objectiveIds": [
         "S6.03.A02"
       ],
-      "decision": "retain",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "原样/篡改/错key三控制变量和事实错误迁移齐全。",
-      "structure": "三实验表→事实真伪检查",
+      "reason": "用一张完整流程图呈现数据、密钥、处理步骤和分支关系；保留原卡ID与顺序，取消旧表格及判断题。",
+      "structure": "教师M→hash→D→私钥签名S；M与S传输后分成办公室重新哈希D1与公钥验证D2两路，汇合比较并接受或拒绝。",
       "task": {
-        "prompt": "Can a valid signature prove the teacher's original mark was factually correct?",
-        "expected": "No; it checks signed content and sender evidence, not the real-world correctness of the mark.",
-        "delivery": "published",
-        "evidence": {
-          "materialId": "s6-signature-contrast",
-          "quote": "Can a passing signature check prove the real mark was 64?"
-        }
+        "prompt": "Trace how the office obtains D1 and D2, then explain when it accepts or rejects the received message’s signature.",
+        "expected": "Hash the received message with the same H to obtain D1; use the trusted teacher public key to obtain D2 from the signature in this simplified exam model; accept only if processing succeeds and D1 equals D2, otherwise reject.",
+        "delivery": "review-probe"
       },
       "conceptIds": [
         "s6-digital-signature",
@@ -4900,15 +5125,52 @@
         "s6-signing-keys",
         "s6-signature-verification"
       ],
-      "contentHash": "ca4fd825c61d2828fb537e1b11be93afe7631018a37b0373f7bfe2695b47f3d4",
+      "contentHash": "143823a1c4729cf4349c08eb5f552543b9345183028ec24f452c36a8eacc9920",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "unchanged/altered/wrong key只改一条件；教师签了错误64的迁移检验真实性不等于内容未变。",
-        "contentHash": "ca4fd825c61d2828fb537e1b11be93afe7631018a37b0373f7bfe2695b47f3d4"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 1478075a2763f228e333d5cd9ffc94aa17deda140d5ec06c3a0ef2b90bad46a4）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "143823a1c4729cf4349c08eb5f552543b9345183028ec24f452c36a8eacc9920"
       },
       "initialStatus": "pass",
       "initialReason": "原样/篡改/错key三控制变量和事实错误迁移齐全。"
+    },
+    {
+      "section": 6,
+      "lesson": 34,
+      "groupId": "s6-1-3",
+      "id": "s6-encryption-vs-signature",
+      "scope": "core",
+      "objectiveIds": [
+        "S6.03.A02",
+        "S6.03.A07"
+      ],
+      "decision": "clarify",
+      "status": "pass",
+      "reason": "保留学生独立选择所有者与密钥用途的可见练习，不重复长篇流程。",
+      "structure": "两行密钥归属对照→保密回信和签署通知两道迁移题。",
+      "task": {
+        "prompt": "For a confidential reply, use a separate encryption pair: whose public key should the office choose?",
+        "expected": "Choose the teacher’s public encryption key because the teacher receives the confidential reply.",
+        "delivery": "published",
+        "evidence": {
+          "materialId": "s6-encryption-vs-signature",
+          "quote": "For a confidential reply, use a separate encryption pair: whose public key should the office choose?"
+        }
+      },
+      "conceptIds": [
+        "s6-key-pair",
+        "s6-public-key-encryption",
+        "s6-digital-signature",
+        "s6-signing-keys"
+      ],
+      "contentHash": "6199e407ceb2d679effa3a039a737e5948313eadb37e4ff587db2618946a3c2a",
+      "independentReview": {
+        "reviewer": "/root/interactive_review",
+        "status": "pass",
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 4f8c837a30a0e5a7bd43a20505ddd78ab581c5aa0fb8f6aede657c7d31ac6768）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "6199e407ceb2d679effa3a039a737e5948313eadb37e4ff587db2618946a3c2a"
+      }
     },
     {
       "section": 6,
@@ -4919,10 +5181,10 @@
       "objectiveIds": [
         "S6.03.A03"
       ],
-      "decision": "retain",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "enrolment、template、capture→compare、两种误判和ridge特征均解释，图色不作评分。",
-      "structure": "注册流程→认证比较→误判表→特征图",
+      "reason": "先定义生物识别，再展示登记模板、采集比较与两种误判；删除ridge-ending补充图和特征点说明，保留核心认证机制。",
+      "structure": "概念短定义→注册模板→认证比较→误判表→核心考试描述与NIST指纹插图。",
       "task": {
         "prompt": "How can a legitimate user be rejected without changing their identity?",
         "expected": "A poor or varying capture may fail the matching threshold: false rejection.",
@@ -4934,12 +5196,12 @@
         "s6-biometric-template",
         "s6-biometric-errors"
       ],
-      "contentHash": "cf31da5170a4938564ad502fd84f00dc764f479d6893eb5a06b2f55dedd9ad4a",
+      "contentHash": "6369ae920375a8b72ebb7db82c6f41608ddb5bb16bc4b3e258b4890dde95b7e5",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "注册采集→特征模板→关联账户与后续新采集比较分开；ridge ending图与误拒/误受说明充足。",
-        "contentHash": "cf31da5170a4938564ad502fd84f00dc764f479d6893eb5a06b2f55dedd9ad4a"
+        "notes": "独立冷读删除结果：ridge-ending图/位置方向解释已去除；physical/behavioural定义在流程前，注册时采集、提取模板、关联账户与认证时新捕获/匹配仍完整；保留false acceptance/rejection和认证/权限分离。1366/390实际页面与原NIST插图已检查。Cambridge 2027–2029 syllabus v3 p24要求biometrics而不要求该细节图。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "6369ae920375a8b72ebb7db82c6f41608ddb5bb16bc4b3e258b4890dde95b7e5"
       },
       "initialStatus": "pass",
       "initialReason": "enrolment、template、capture→compare、两种误判和ridge特征均解释，图色不作评分。"
@@ -4955,8 +5217,8 @@
       ],
       "decision": "clarify",
       "status": "pass",
-      "reason": "端口身份及固定输入/规则/输出明确；firewall作为规则过滤安全系统的身份仍可直接说出，不只是路径中一堵墙。 修复：对应身份/首用说明已就地补充或前移，实验说明按主题收窄；保持原材料与检查。",
-      "structure": "固定TCP443/22规则图→预测题",
+      "reason": "软件界面与硬件设备实图先建立形态认识，再用固定规则练习允许/阻断；图片默认拒绝状态和空规则列表如实标明。",
+      "structure": "防火墙定义→Gufw与FortiGate实图→部署形态边界→固定端口规则→预测题。",
       "task": {
         "prompt": "Does allowing port443 establish that its contents are harmless?",
         "expected": "No; it passes the stated rule, not a general malware guarantee.",
@@ -4970,12 +5232,12 @@
         "s6-firewall",
         "s6-service-port"
       ],
-      "contentHash": "639d05b8c34474fe7688e7da6c39c4ba21e9784963ff3627940ab9764af68139",
+      "contentHash": "d5adee27336309c14d0c3419d31469a6f02775114556be78db99435e8a46e56c",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "先定义规则过滤，再固定方向/服务器/协议只换443/22，allow不代表内容安全的追问可解。",
-        "contentHash": "639d05b8c34474fe7688e7da6c39c4ba21e9784963ff3627940ab9764af68139"
+        "notes": "逐图打开原始Gufw与FortiGate图像：前者Enabled、Deny incoming、空规则列表，后者型号6501F及端口明确；caption没有把未添加Allow控件当成规则。软件/硬件实现和host/network部署分开说明，硬件运行软件、网络防火墙也可软件实现，符合NIST800-41。1366/390双模式、各自放大、来源链接和比例检查通过；最终390原始尺寸可用键盘左右滚动。最终PDF18页双图+caption完整，19页允许/拒绝两规则均整行。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "d5adee27336309c14d0c3419d31469a6f02775114556be78db99435e8a46e56c"
       },
       "initialStatus": "partial",
       "initialReason": "端口身份及固定输入/规则/输出明确；firewall作为规则过滤安全系统的身份仍可直接说出，不只是路径中一堵墙。"
@@ -4989,9 +5251,9 @@
       "objectiveIds": [
         "S6.03.A04"
       ],
-      "decision": "retain",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "固定起点与单条件变化已分步；host/network身份与bypass效应有输出；复杂控件有前卡铺垫。",
+      "reason": "保留单条件变化和路径范围实验；Protected server在入站时是目的、出站时是来源，Destination port仍为目的端口，规则按匹配动作允许或阻断。",
       "structure": "设置步骤→多规则交互→定义",
       "task": {
         "prompt": "If the traffic bypasses the firewall, can these rules block it?",
@@ -5004,49 +5266,16 @@
         "s6-firewall-placement",
         "s6-connection-state"
       ],
-      "contentHash": "60560c82350bf9a1a4db2aaf525307db7ee4a6d14ed13d753edf27f0a604bd1b",
+      "contentHash": "53ab297814b7e96819c91e8f3485c1d0e45eef358f1e0a072119a53ea08e32eb",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "先列starting case再仅改一项；明确扩展原两条规则，host/network覆盖差别与existing connection由模型逐步解释。 独立Chrome逐步核对默认7个可见状态；讲解与状态更新相符。",
-        "contentHash": "60560c82350bf9a1a4db2aaf525307db7ee4a6d14ed13d753edf27f0a604bd1b",
+        "notes": "已独立实际操作每尺寸10场景：方向×public/staff×22/443共8，加host已建立连接和bypass。Protected server入站to/出站from与服务目的端口明确；独立按规则预判ALLOW/DENY/NOT INSPECTED后检查实际结果，匹配规则的动作而非“匹配就是允许”；通行不推断无恶意内容。Back/Next恢复及Reset通过。保留先固定场景对比443/22再一次改一条件的教学顺序。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "53ab297814b7e96819c91e8f3485c1d0e45eef358f1e0a072119a53ea08e32eb",
         "runtimeObservations": [
           {
             "labId": "s6-firewall-lab",
-            "inputs": {
-              "placement": "network",
-              "direction": "inbound",
-              "port": "22",
-              "target": "public",
-              "established": false,
-              "bypass": false
-            },
-            "step": 1,
             "surface": "stage",
-            "stateHash": "c37ba78c56dbfe5939612eb2beaa6baf2cb5c5bb2f8610759dee5209a021c260",
-            "notes": "Independent Chrome: completed the default inbound/public/22 run and read this exact visible step.",
-            "observedOn": "2026-12-01",
-            "environment": "Local HTTP preview in Chrome"
-          },
-          {
-            "labId": "s6-firewall-lab",
-            "inputs": {
-              "placement": "network",
-              "direction": "inbound",
-              "port": "22",
-              "target": "public",
-              "established": false,
-              "bypass": false
-            },
-            "step": 3,
-            "surface": "stage",
-            "stateHash": "a8b43a8800a41a6782a06887501aa8d0ae9ef23308a9f5325f8dfb4b280a284d",
-            "notes": "Independent Chrome: completed the default inbound/public/22 run and read this exact visible step.",
-            "observedOn": "2026-12-01",
-            "environment": "Local HTTP preview in Chrome"
-          },
-          {
-            "labId": "s6-firewall-lab",
             "inputs": {
               "placement": "network",
               "direction": "inbound",
@@ -5056,14 +5285,31 @@
               "bypass": false
             },
             "step": 7,
-            "surface": "stage",
-            "stateHash": "cab14adb91aecfb881e4a3b41c22421ffe1e0f911ae6e932a9a7571dce125ee2",
-            "notes": "Independent Chrome: completed the default inbound/public/22 run and read this exact visible step.",
-            "observedOn": "2026-12-01",
-            "environment": "Local HTTP preview in Chrome"
+            "stateHash": "83d8d3f3e4eb1e6956a5f6cf3e246d725c9ff27a22827d3e4afbcde796c798f5",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
           },
           {
             "labId": "s6-firewall-lab",
+            "surface": "stage",
+            "inputs": {
+              "placement": "network",
+              "direction": "inbound",
+              "port": "22",
+              "target": "public",
+              "established": false,
+              "bypass": false
+            },
+            "step": 1,
+            "stateHash": "8cf22aa9f1ca736be68df89a5359a22b5dcc6e1b8820b31beec63f074af3cacf",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          },
+          {
+            "labId": "s6-firewall-lab",
+            "surface": "stage",
             "inputs": {
               "placement": "host",
               "direction": "inbound",
@@ -5073,11 +5319,27 @@
               "bypass": false
             },
             "step": 1,
+            "stateHash": "0685a10c87e3e4d5b9977da1d9de436968c1d5d17ef48cae8593b9c838bf71fa",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
+          },
+          {
+            "labId": "s6-firewall-lab",
             "surface": "stage",
-            "stateHash": "e9c0ef032aa6c881c3905b42db78679e50271c122dcd393f34de61f5637e4619",
-            "notes": "Independent Chrome: changing placement to Host restarts at Step 1 and immediately explains that it protects one computer.",
-            "observedOn": "2026-12-01",
-            "environment": "Local HTTP preview in Chrome"
+            "inputs": {
+              "placement": "network",
+              "direction": "inbound",
+              "port": "22",
+              "target": "public",
+              "established": false,
+              "bypass": false
+            },
+            "step": 3,
+            "stateHash": "ebc10130a374ec3c356d703dfcc3b175330450fd42d3503f3a735206938366af",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
           }
         ],
         "runtimeOrder": [
@@ -5094,7 +5356,7 @@
             "afterStep": 7,
             "sequenceQuote": "Compare two ports: run once with 443, then again with 22.",
             "taskQuote": "Extend the comparison: return to the starting case, then change one condition: an existing permitted connection, traffic direction, firewall location, or a path that bypasses the filter.",
-            "notes": "The page instructs the learner to complete the 443 then 22 guided runs before extending the comparison. The default 22 run displays network scope at Step 1 and the established-connection rule at Step 3, before its final Step 7. Changing to Host resets to its explanatory Step 1; the heading is an instruction preview, not evidence that the extension task was already performed."
+            "notes": "本轮实际重放network 1/3/7步与host 1步，并额外完成方向/目标/端口、已建立与绕过10场景；先443/22对比、再一次改一条件的静态任务句与基线一致。"
           }
         ]
       },
@@ -5110,10 +5372,10 @@
       "objectiveIds": [
         "S6.03.A05"
       ],
-      "decision": "retain",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "S5已教checker/virus signature/quarantine；本卡前置模式身份和V1/V2标签到位，无需再报无定义。",
-      "structure": "模式短释→更新/检测/隔离交互",
+      "reason": "以真实测试检测界面连接扫描、检出和隔离操作；明确EICAR不是实际感染，并保留V1/V2/未知模式的机制实验与限制。",
+      "structure": "ClamTk测试文件实图→病毒特征短释→更新/检测/隔离/删除交互→考试描述。",
       "task": {
         "prompt": "Does an updated database guarantee recognition ofV? absent from both databases?",
         "expected": "No; this pattern-only model can miss an unknown signature.",
@@ -5124,12 +5386,12 @@
         "s6-quarantine",
         "s6-virus"
       ],
-      "contentHash": "fa56945237885ef4fb3a946f14c6450e571de1dd4ac817b6812dc3e7733d71ba",
+      "contentHash": "859e10b6bd134b0c416b4580c5026f8ff9e7b6b53f2ac61e20e1ab276c20682e",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "virus signature是识别恶意代码模式且区别数字签名；V1/V2定义数据库与更新/隔离/删除的观察目标明确。 独立Chrome逐步核对默认6个可见状态；讲解与状态更新相符。",
-        "contentHash": "fa56945237885ef4fb3a946f14c6450e571de1dd4ac817b6812dc3e7733d71ba"
+        "notes": "原始ClamTk图确为EICAR检测与多引擎Analysis，有Quarantine/Delete；正文显式无害测试文件，不冒称真正病毒感染。每尺寸12组合(sample3×update2×response2)实际逐步操作：旧库识别V1、更新加入V2、未知V?仍漏检；更新/扫描/解释/隔离保留/删除各自状态清楚，未检出不能强行隔离删除。所有lane改RESPONSE，无执行暗示。52场景记录含各步可见文字，双模式/原始尺寸放大/无JS/PDF26页图caption通过。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "859e10b6bd134b0c416b4580c5026f8ff9e7b6b53f2ac61e20e1ab276c20682e"
       },
       "initialStatus": "pass",
       "initialReason": "S5已教checker/virus signature/quarantine；本卡前置模式身份和V1/V2标签到位，无需再报无定义。"
@@ -5143,10 +5405,10 @@
       "objectiveIds": [
         "S6.03.A06"
       ],
-      "decision": "retain",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "本卡先示秘密收集，再扫描隔离删除与远端副本，工具名称和动作已足够建立身份。",
-      "structure": "本地/远端双状态实验→作用边界",
+      "reason": "以真实集成防护界面认识软件，但不把空检测历史说成检出间谍软件；本地/远端实验继续说明移除与已泄露信息不同，未泄露时换密码标为预防性操作。",
+      "structure": "秘密监控与反间谍定义→Windows Security实图→本地/远端状态实验→条件化密码恢复说明。",
       "task": {
         "prompt": "After local spyware removal, what happens to keystrokes already sent away?",
         "expected": "The third party may retain them; an exposed password still needs replacement.",
@@ -5157,38 +5419,38 @@
         "s6-antispyware",
         "s6-spyware"
       ],
-      "contentHash": "11a47af360e42d0461bca137ecc192500a1ce1cadba6f0d8491dd0211ff3560a",
+      "contentHash": "f30843d00e9501863b1e489a08392c47eb3310411accd15650bc56cf19687e6e",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "默认实验需读初始监控/记录状态，随后把本地删除与第三方已得副本区分；正文解释停止进一步收集而不撤回已披露。 独立Chrome逐步核对默认5个可见状态；讲解与状态更新相符。",
-        "contentHash": "11a47af360e42d0461bca137ecc192500a1ce1cadba6f0d8491dd0211ff3560a",
+        "notes": "原始Microsoft Protection history只有恢复建议，无spyware检出；caption准确只说查看历史且没有检测威胁，功能由官方Defender FAQ支持集成anti-spyware。每尺寸4组合(disclosed×replacePassword)实际到末步：无泄露+换密码为预防性；泄露后即使本地移除与换密码，第三方旧副本仍保留。已泄露密码用trusted system替换。双模式/原始尺寸放大/无JS及PDF30页完整图caption通过。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "f30843d00e9501863b1e489a08392c47eb3310411accd15650bc56cf19687e6e",
         "runtimeObservations": [
           {
             "labId": "s6-antispyware-lab",
+            "surface": "result",
             "inputs": {
               "disclosed": true,
               "replacePassword": false
             },
             "step": 1,
-            "surface": "stage",
-            "stateHash": "0485143500c2c3507ea3c768d57c7f7e9c86ca4baf15e107c8311a8968148314",
-            "notes": "Independent Chrome: the default first stage explains secret capture before the result asks the learner to predict the next state.",
-            "observedOn": "2026-12-01",
-            "environment": "Local HTTP preview in Chrome"
+            "stateHash": "d1d606ceb3f30396fd8cd35fa179e4044f89ddeab56a18f5561101b7d858eb85",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
           },
           {
             "labId": "s6-antispyware-lab",
+            "surface": "stage",
             "inputs": {
               "disclosed": true,
               "replacePassword": false
             },
             "step": 1,
-            "surface": "result",
-            "stateHash": "d1d606ceb3f30396fd8cd35fa179e4044f89ddeab56a18f5561101b7d858eb85",
-            "notes": "Independent Chrome: the default first stage explains secret capture before the result asks the learner to predict the next state.",
-            "observedOn": "2026-12-01",
-            "environment": "Local HTTP preview in Chrome"
+            "stateHash": "0485143500c2c3507ea3c768d57c7f7e9c86ca4baf15e107c8311a8968148314",
+            "notes": "最终安全配图版本在独立Chrome中实际执行此精确输入/动作并核对舞台可见文本。仅排除aria-hidden装饰箭头；未用隐藏fallback冒充live。",
+            "observedOn": "2026-12-07",
+            "environment": "Isolated Chrome via Playwright at 1366px; final security-images generation"
           }
         ]
       },
@@ -5224,12 +5486,12 @@
         "s6-antivirus",
         "s6-antispyware"
       ],
-      "contentHash": "2a2e7be0b05d205b45efa68410a449646257b0f4b2d84d8081df77aabbf8b3ee",
+      "contentHash": "dad20c351941530258b4f15f324c2758928cf116c1e1ff68ccab141314eb5333",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "每种控制用一个能回答的问题和剩余风险，要求按情境解释机制而非堆产品名。",
-        "contentHash": "2a2e7be0b05d205b45efa68410a449646257b0f4b2d84d8081df77aabbf8b3ee"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 0c683b43808c462c4ca7aed98e9116e3984ad2570b62eef6f4e28af875738db4）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "dad20c351941530258b4f15f324c2758928cf116c1e1ff68ccab141314eb5333"
       },
       "initialStatus": "pass",
       "initialReason": "每控件回答的问题及残余风险并列，不堆产品名，支持选措施。"
@@ -5255,12 +5517,12 @@
       "conceptIds": [
         "s6-virus"
       ],
-      "contentHash": "161b96818a041eaca6de71b0db6cac446fd180e38b784750b7a15052faff7fcc",
+      "contentHash": "9aad5c7e54f1067e3713175e827248033b5f88683dcf2d4e5c47530e8fd32011",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "附宿主→运行→复制→危害四阶段明确，未打开文件存在不等于已执行、传播不等于破坏。",
-        "contentHash": "161b96818a041eaca6de71b0db6cac446fd180e38b784750b7a15052faff7fcc"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 71542e87cfd9d7b1d8929dfb39d45214620493f7f601b2fc4d2bd3093d060d48）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "9aad5c7e54f1067e3713175e827248033b5f88683dcf2d4e5c47530e8fd32011"
       },
       "initialStatus": "pass",
       "initialReason": "host身份由有用程序+附加病毒代码图示，execute/replicate/damage分别说明。"
@@ -5287,12 +5549,12 @@
         "s6-antispyware",
         "s6-spyware"
       ],
-      "contentHash": "4ddc5f7890c50eb73b3eaba683b07328dcb4048897ffd779bea0680aff4a4db0",
+      "contentHash": "c6334836dcf9e6043b7b3ad3ab23750cf9a7a50f5804d7e61b66f805a67ef55e",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "秘密采集登录/浏览信息再传第三方，keylogger例与不必自复制对比病毒；删除不消除流出副本。",
-        "contentHash": "4ddc5f7890c50eb73b3eaba683b07328dcb4048897ffd779bea0680aff4a4db0"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 9ba4b9871288ff704504901ada1b85de7608c22a3d1ebdfd8bf9fc3da2af2d7b）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "c6334836dcf9e6043b7b3ad3ab23750cf9a7a50f5804d7e61b66f805a67ef55e"
       },
       "initialStatus": "pass",
       "initialReason": "monitoring、keylogger、发送及不必复制已区分，继承前实验的本地/远端边界。"
@@ -5318,12 +5580,12 @@
       "conceptIds": [
         "s6-hacking"
       ],
-      "contentHash": "f7807bd56fad849e10ee46dfa6479fe07f19d64d3e307f2e6a6c2a2e947989d6",
+      "contentHash": "a78a41ef815e636a722990acaca75bbdc4152bfcbb2005080b2e983278e8c5d6",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "人作为未授权行为者与恶意软件区别清楚，失窃密码通过登录不使访问合法。",
-        "contentHash": "f7807bd56fad849e10ee46dfa6479fe07f19d64d3e307f2e6a6c2a2e947989d6"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 3d5a4382f19e797afdd084875b5deb98cb94996049ed424d508503892dda869d）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "a78a41ef815e636a722990acaca75bbdc4152bfcbb2005080b2e983278e8c5d6"
       },
       "initialStatus": "pass",
       "initialReason": "人作为行为者与恶意软件区分，未经授权与成功通过密码检查不混淆。"
@@ -5349,12 +5611,12 @@
       "conceptIds": [
         "s6-phishing"
       ],
-      "contentHash": "fdbe05abbd584e4449a812b30f1dc4f2cf2c166c56d1ed7e98c17379433641df",
+      "contentHash": "37d01a992b4e6ceaeff66e95d07fb3dcd42e661aa2c060879de9e02a7c35a9bb",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "模拟学校邮件的冒充/催促/收集链有实际文本，无需安装恶意软件即可泄露信息。",
-        "contentHash": "fdbe05abbd584e4449a812b30f1dc4f2cf2c166c56d1ed7e98c17379433641df"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline f1cc2fb32efc4d336943a09dc4c868bf603a72e4be24a6ae2e273b9b82a870d7）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "37d01a992b4e6ceaeff66e95d07fb3dcd42e661aa2c060879de9e02a7c35a9bb"
       },
       "initialStatus": "pass",
       "initialReason": "伪邮件、冒充、诱导、披露链明确；social engineering虽未独立定义但本例等于通过欺骗诱导人操作。"
@@ -5381,12 +5643,12 @@
         "s6-phishing",
         "s6-pharming"
       ],
-      "contentHash": "136223baa513649cad54509ed787aaf496a9a4b132a0239ea1d10f9146cd3c6e",
+      "contentHash": "6a3dec8478ff8700240be8c59a779cb8f50f66c8334aa6251d5c034b21d1e2a0",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "引用已学Section2名称解析，typed domain保持不变但IP去向改变；与诱导点链接的phishing差别直接对照。",
-        "contentHash": "136223baa513649cad54509ed787aaf496a9a4b132a0239ea1d10f9146cd3c6e"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 6366afa423ec34dc5ef3839d966a7cd29a4d4ccee0b719bd68f73a428af577a2）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "6a3dec8478ff8700240be8c59a779cb8f50f66c8334aa6251d5c034b21d1e2a0"
       },
       "initialStatus": "pass",
       "initialReason": "DNS已明确引用S2实际桥梁，同域名/不同IP对照足够；不重教网络。"
@@ -5419,12 +5681,12 @@
         "s6-phishing",
         "s6-pharming"
       ],
-      "contentHash": "277c327709d9505b32697d0b5b009d65fc47f2dd4b92259c88f78d9c9cd31790",
+      "contentHash": "8dd601052b8271912750b8c56cba6bb4726a734825c0859aebf301c2a282bdec",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "各威胁的预防、切断步骤、事后恢复和剩余风险成列；pharming现在用独立核实路径，不隐含要求证书机制。",
-        "contentHash": "277c327709d9505b32697d0b5b009d65fc47f2dd4b92259c88f78d9c9cd31790"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 802c45f7f3dff54824a2337a1dc32d4660016158c57160aeef6438263abe549f）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "8dd601052b8271912750b8c56cba6bb4726a734825c0859aebf301c2a282bdec"
       },
       "initialStatus": "partial",
       "initialReason": "五威胁干预和恢复有因果；certificate warning首次需指导用户行动但证书身份未教，可用可信独立核验已有措辞替换或短释。"
@@ -5438,10 +5700,10 @@
       "objectiveIds": [
         "S6.06.A01"
       ],
-      "decision": "retain",
+      "decision": "clarify",
       "status": "pass",
-      "reason": "L034已经教key和过程；这里重复全流程并允许变输入，未出现新必须前置。",
-      "structure": "完整加解密交互",
+      "reason": "完整实验前回顾对称加密，并链接早先接收者公私钥保密传输；不重复扩展实验。",
+      "structure": "同一秘密密钥回顾及公钥加密链接→完整加解密交互",
       "task": {
         "prompt": "If the ciphertext is copied by an interceptor, has encryption necessarily failed?",
         "expected": "No; confidentiality concerns understanding the protected content without the key.",
@@ -5451,12 +5713,12 @@
         "s6-encryption",
         "s6-key"
       ],
-      "contentHash": "5c0cd5b66d9bd39b9bf413e3f68b143cbe8ef21276994836c5426d056893aff6",
+      "contentHash": "4b9f0ac94e3d5f2cac27087b1f694376b37d0420fbd5e6643d8feb86e35d72a7",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "复用前课已定义的加密实验，用原文/密文/密钥/恢复对比，不要求手算XOR模型。 独立Chrome逐步核对默认5个可见状态；讲解与状态更新相符。",
-        "contentHash": "5c0cd5b66d9bd39b9bf413e3f68b143cbe8ef21276994836c5426d056893aff6"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 107ca298d833b311b7f6331af81c8ab28c378061acb509c5dcba3b69588ea719）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "4b9f0ac94e3d5f2cac27087b1f694376b37d0420fbd5e6643d8feb86e35d72a7"
       },
       "initialStatus": "pass",
       "initialReason": "L034已经教key和过程；这里重复全流程并允许变输入，未出现新必须前置。"
@@ -5483,12 +5745,12 @@
         "s6-encryption",
         "s6-key"
       ],
-      "contentHash": "ad18309e8e8c30bdc95566dfd506cc8ac5455856a50d391a18f6dca6021dc314",
+      "contentHash": "535b120834f5516017d99279524dec55d67b809cd81b82bc7a0d4957032ab854",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "plaintext→encrypt→ciphertext→decrypt→recovered五步连接输入/算法/密钥/输出，保密不等于防删除或证明真实。",
-        "contentHash": "ad18309e8e8c30bdc95566dfd506cc8ac5455856a50d391a18f6dca6021dc314"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline e75221ecad640d366617ce464837003b762e9d29430fc1542f3b3bf9d79a045c）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "535b120834f5516017d99279524dec55d67b809cd81b82bc7a0d4957032ab854"
       },
       "initialStatus": "pass",
       "initialReason": "五阶段对象和algorithm/key区别、保密边界明确。"
@@ -5516,12 +5778,12 @@
         "s6-authentication",
         "s6-permissions"
       ],
-      "contentHash": "4d41332e95c2d22437d1c361ecb36fb95014a9c69cbbd10ce061353ef9d3563f",
+      "contentHash": "be5d0a92506f82be01da103da65250ce477568fb02e9e89e3033507804f55fdf",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "同一Marks.csv先认证再请求删除并拒绝；教师46→48与reviewer删失败的状态表可验证。",
-        "contentHash": "4d41332e95c2d22437d1c361ecb36fb95014a9c69cbbd10ce061353ef9d3563f"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline cf3626d9490de7bb4865d93975f47ecaaf6140eecb470fc00c59cd584af238bb）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "be5d0a92506f82be01da103da65250ce477568fb02e9e89e3033507804f55fdf"
       },
       "initialStatus": "pass",
       "initialReason": "认证通过却删除被拒的状态链清楚，rights及数据变化可观察。"
@@ -5547,12 +5809,12 @@
       "conceptIds": [
         "s6-permissions"
       ],
-      "contentHash": "315a9ac6889a718d1ed3c7227194df5b513d20f75836662cf544ce2f1c9c4f39",
+      "contentHash": "71dce2a8cb9fd3986776721f1c701c6909d18d01ce5959a7d53356fa497b10e7",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "不同账户/数据/操作/执行权限四点配同一情境；允许写不证明写对，流出副本另需保护。",
-        "contentHash": "315a9ac6889a718d1ed3c7227194df5b513d20f75836662cf544ce2f1c9c4f39"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 8eec4f332d7e79e318fdbda3bb49ee54c110c40cae94c905973d66bf31a86685）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "71dce2a8cb9fd3986776721f1c701c6909d18d01ce5959a7d53356fa497b10e7"
       },
       "initialStatus": "pass",
       "initialReason": "从矩阵到解释，数据对象和操作双维度及原文件/副本边界齐全。"
@@ -5580,12 +5842,12 @@
         "s6-integrity",
         "s6-validation"
       ],
-      "contentHash": "4f4e84ce8464e0f8633e7be2a3484011ce6ae9e2006d6f345427267149141000",
+      "contentHash": "34bd7c194ebd25acb53ff5e67c0dac79c0c0ab7e17b2a5febf4eb33c95779ee1",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "46误输64仍在0–75内，与76失败对比，规则合格不等于事实正确。",
-        "contentHash": "4f4e84ce8464e0f8633e7be2a3484011ce6ae9e2006d6f345427267149141000"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 43b2745c360368966ba75a8607cab9a68e3f8f8f1cd1f15846a7a835570749cb）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "34bd7c194ebd25acb53ff5e67c0dac79c0c0ab7e17b2a5febf4eb33c95779ee1"
       },
       "initialStatus": "pass",
       "initialReason": "规则0..75与错误但合理64明确，身份/目的/局限齐全。"
@@ -5613,12 +5875,12 @@
         "s6-integrity",
         "s6-verification"
       ],
-      "contentHash": "2515026eb25e753899d737b4cf0efb6b0f14a0806bc5cded8feafeac507612c6",
+      "contentHash": "88c54a4ea8395f735a0839a68ff9005e98ecbef5bd5ce3cbb31cb93829427f14",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "来源46与输入64明确对照；输入与传输两种核对对象有范围说明。",
-        "contentHash": "2515026eb25e753899d737b4cf0efb6b0f14a0806bc5cded8feafeac507612c6"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline ded5a97d4489ea2f9aaae005a5dd68af2ffe52035b862f51b6954b796565409e）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "88c54a4ea8395f735a0839a68ff9005e98ecbef5bd5ce3cbb31cb93829427f14"
       },
       "initialStatus": "pass",
       "initialReason": "来源对照、独立输入与传输检查概括，来源本身真伪留后表。"
@@ -5647,12 +5909,12 @@
         "s6-verification",
         "s6-range"
       ],
-      "contentHash": "ab4138a710869c57de2fbf4193a9d42bcf9ac0d55f2d8193123d3ffa984b8406",
+      "contentHash": "0b7992f4b41498bffbb1fb7cb73c3dccd5d9bbb6dc7e2feddab540088c68c48b",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "同一64在规则通过/来源比对失败，加错源64仍双通过的反例，概念边界充分。",
-        "contentHash": "ab4138a710869c57de2fbf4193a9d42bcf9ac0d55f2d8193123d3ffa984b8406"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 43ba4e05e9d059e5542c0ca1380bed7fbf9f8716fc4bcc4652a10fe1f6f70011）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "0b7992f4b41498bffbb1fb7cb73c3dccd5d9bbb6dc7e2feddab540088c68c48b"
       },
       "initialStatus": "pass",
       "initialReason": "问题、方法、同值不同判定和错误来源双通过清楚。"
@@ -5679,12 +5941,12 @@
         "s6-validation",
         "s6-range"
       ],
-      "contentHash": "6f44626e24542ad8e13046d85b4d5742c64fcf5ef686ebc43abe99a511e7061f",
+      "contentHash": "2f7acf90c7341fbd37ff3a495003932e42c4fb7f98043ba341b52e0d213e716a",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "0和75含边界、76失败，两个界限与整数输入明确。",
-        "contentHash": "6f44626e24542ad8e13046d85b4d5742c64fcf5ef686ebc43abe99a511e7061f"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline e69053eb6df68722b27c876a99fe54893e0eddb8e4f0755f7f38d63f51e6ec43）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "2f7acf90c7341fbd37ff3a495003932e42c4fb7f98043ba341b52e0d213e716a"
       },
       "initialStatus": "pass",
       "initialReason": "双边界含等号与边界内外实例齐全，基础比较运算已掌握。"
@@ -5711,12 +5973,12 @@
         "s6-validation",
         "s6-format"
       ],
-      "contentHash": "3a96e95636982b062611b742def701ea151b521e91c7b0c8da004b429dfc5543",
+      "contentHash": "05b1fb1c7de27f4fd4ed31479c53f001d2ea39128860336968e69d55c0bc5072",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "先规定两大写字母四数字，再比较同长但字符位置不同，图例与文字说明足够。",
-        "contentHash": "3a96e95636982b062611b742def701ea151b521e91c7b0c8da004b429dfc5543"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 95fd0221caadd7c3a78533815b1103f95f7e65f96ef4003f463a9bd9190d8b61）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "05b1fb1c7de27f4fd4ed31479c53f001d2ea39128860336968e69d55c0bc5072"
       },
       "initialStatus": "pass",
       "initialReason": "两大写字母四数字规则共用，颜色有字词图例，等长不等格式可区分。"
@@ -5744,12 +6006,12 @@
         "s6-format",
         "s6-length"
       ],
-      "contentHash": "d2f32b4dde383a3913cef9416d29796689967c3ff6b2538fe122b881a2110fa0",
+      "contentHash": "97b8d1d8944c7ec412f2898a7c71baabdb1ac8fc2f3b2199f70726682be52c3c",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "6位通过、5位失败、123456长度对但格式错，准确隔离长度条件。",
-        "contentHash": "d2f32b4dde383a3913cef9416d29796689967c3ff6b2538fe122b881a2110fa0"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline f5b15aea4fdfff9827fe40fae3fa621179a00282f165918c99d2401e97621064）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "97b8d1d8944c7ec412f2898a7c71baabdb1ac8fc2f3b2199f70726682be52c3c"
       },
       "initialStatus": "pass",
       "initialReason": "正好6字符与5字符对照及123456反例明确，前导零计数已提示。"
@@ -5777,12 +6039,12 @@
         "s6-format",
         "s6-presence"
       ],
-      "contentHash": "824978e3f3fdcab0fb8d0035e285ca01f4357cd8d8bf58a6a55dd7a77ea713bc",
+      "contentHash": "7d480b1cd6fccc9745392401fe6872aa652b79d8c90089d96b696c37d4f86c45",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "空值失败、ZZ9999非空通过，明确presence不代表有效或存在。",
-        "contentHash": "824978e3f3fdcab0fb8d0035e285ca01f4357cd8d8bf58a6a55dd7a77ea713bc"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 5ddc68e179ec9fd4056ffc9d1d99137912ac0b5b872e76b8184f7ea86af16106）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "7d480b1cd6fccc9745392401fe6872aa652b79d8c90089d96b696c37d4f86c45"
       },
       "initialStatus": "pass",
       "initialReason": "空/非空与必填标记用途明确，非空不证明存在。"
@@ -5811,12 +6073,12 @@
         "s6-presence",
         "s6-existence"
       ],
-      "contentHash": "c337997ddc8d98225a40e95ab8c91c888d6289a5ae6b8f47e9d5acc19f4bd5d2",
+      "contentHash": "827dbb8273622078a7033c738cf82dc4e3035c4a56aa8f2f85a4d77461c12ba8",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "ZZ9999虽格式正确但不在AB0123/CD0345列表，与AB0123通过对照，lookup对象具体。",
-        "contentHash": "c337997ddc8d98225a40e95ab8c91c888d6289a5ae6b8f47e9d5acc19f4bd5d2"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 41795b2d2ce7df304ea8abd0590d03f9a3cc697af957bc5da676592f3bc1901f）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "827dbb8273622078a7033c738cf82dc4e3035c4a56aa8f2f85a4d77461c12ba8"
       },
       "initialStatus": "pass",
       "initialReason": "同一ID规则、存储列表、成功和失败对照完整。"
@@ -5843,12 +6105,12 @@
         "s6-validation",
         "s6-limit"
       ],
-      "contentHash": "0eb3b55b899f616b4e90da5de247c460e2cdb60b73ab9067f1a903a740f7e15d",
+      "contentHash": "ff76a89d7f4d6fbe32f1dcad7216326dac0c1037bdf569b0b1d173f7516d57d1",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "非负文件大小作为输入前提，8/10/11MiB只有上限10，避免把限值偷偷变范围检查。",
-        "contentHash": "0eb3b55b899f616b4e90da5de247c460e2cdb60b73ab9067f1a903a740f7e15d"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 46407074daab23446fa2df7fcc0473f452156bafe4408af965d41040135472b1）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "ff76a89d7f4d6fbe32f1dcad7216326dac0c1037bdf569b0b1d173f7516d57d1"
       },
       "initialStatus": "pass",
       "initialReason": "非负文件大小是已知输入域，单上限区别range明确。"
@@ -5876,12 +6138,12 @@
         "s6-validation",
         "s6-check-digit"
       ],
-      "contentHash": "719ac522709af513d7fcc18660eaf7528b77875fd75a98efbdff25d79dc70948",
+      "contentHash": "aedd916acdf1eb389f7a9316827b53963a24df9dfd1892e68e7cea2f9bfe16d9",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "4726按3/1/3/1得31加9到40，重算比较9/8示例完整，并说明不能定位错误或保证全对。",
-        "contentHash": "719ac522709af513d7fcc18660eaf7528b77875fd75a98efbdff25d79dc70948"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 5d0f7fcbad6e3a6fb5bf65c0c5b4f0e92207bf606d273943d8812577fbd57d32）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "aedd916acdf1eb389f7a9316827b53963a24df9dfd1892e68e7cea2f9bfe16d9"
       },
       "initialStatus": "pass",
       "initialReason": "最终数字身份、计算、追加、重算与比较链完整，并限制算法差异和检测能力。"
@@ -5910,12 +6172,12 @@
         "s6-verification",
         "s6-entry-verification"
       ],
-      "contentHash": "66ee28487c9a03d72ee3730378e04dd37f0dfcc38cd2a15020b1b0d02448f398",
+      "contentHash": "2df1e97766b870abb121e4615fbf8c5b1d7b0ad71c09245af41b45fe6e8a3db0",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "人比来源和电脑比两次独立输入分别展开；失败回看原件，不把第一项默认真或取平均。",
-        "contentHash": "66ee28487c9a03d72ee3730378e04dd37f0dfcc38cd2a15020b1b0d02448f398"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline c81d856e2317e48d3d4cdb1ac2ff52a0c041b23e9122a8f94c7c523e470a50aa）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "2df1e97766b870abb121e4615fbf8c5b1d7b0ad71c09245af41b45fe6e8a3db0"
       },
       "initialStatus": "pass",
       "initialReason": "比较者、对象、独立第二次输入和错后处理明示，不把第一份自动正确。"
@@ -5945,12 +6207,12 @@
         "s6-block-parity",
         "s6-undetected-errors"
       ],
-      "contentHash": "c30ddd025488b60f2890d88ee16c061d5549dae62c0c4cce77a4ec70bb45535a",
+      "contentHash": "c74f67ab37004d4dfb56799ed6e86bb4d65aeeac0af199e0dbbc7eed60c40efc",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "定义与Byte起步现位于实验前；明确读下卡构建row/column后再选Block/四角，避免提前要求块校验。 独立Chrome逐步核对默认5个可见状态；讲解与状态更新相符。",
-        "contentHash": "c30ddd025488b60f2890d88ee16c061d5549dae62c0c4cce77a4ec70bb45535a"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 51647529371a6515ff56aad3a0429a827f9fa938d53c32ca01a3bc316b4aad4e）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "c74f67ab37004d4dfb56799ed6e86bb4d65aeeac0af199e0dbbc7eed60c40efc"
       },
       "initialStatus": "partial",
       "initialReason": "even/odd、checking bit及计数规则有首步与正文解释；Block tab及four corners选项在block教学前开放，若试操作会先依赖后文。"
@@ -5980,12 +6242,12 @@
         "s6-block-parity",
         "s6-undetected-errors"
       ],
-      "contentHash": "7376fe726d7b29a1b6f04dc76e9d3f818ba0da024d2512cd84c284062c91d1e9",
+      "contentHash": "b70c63f206cb7a6a61217bcf559e913fb4ad432fcebb149aed4307956269f383",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "发送端逐行/列补位、传输保持校验位、接收row2/column5交点翻转并复核完整，单错误假设与四角例明确。",
-        "contentHash": "7376fe726d7b29a1b6f04dc76e9d3f818ba0da024d2512cd84c284062c91d1e9"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 60de5658ffd089bdb5fc9508e28f2710ed64db0f8d8ab1ba3b84bc89343f6f89）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "b70c63f206cb7a6a61217bcf559e913fb4ad432fcebb149aed4307956269f383"
       },
       "initialStatus": "pass",
       "initialReason": "先构造行位/列字节，再发送和单bit交叉定位，保留one-error限制，表示有明确标签。"
@@ -6014,12 +6276,12 @@
         "s6-checksum",
         "s6-undetected-errors"
       ],
-      "contentHash": "5c971b3781f984e984935c7b5488948ecb61a07f864a8360415d6ea523ed6049",
+      "contentHash": "a72ec7679819b756278f589b3fb906ccf174bfbcfcec0ca2c61fdbbc491f9bc3",
       "independentReview": {
-        "reviewer": "/root/audit_structure_checks",
+        "reviewer": "/root/interactive_review",
         "status": "pass",
-        "notes": "先定义从块数据算check value，再实验及sender/receiver同算法比较；匹配只是未检出、sum-mod256为指定示例。 独立Chrome逐步核对默认5个可见状态；讲解与状态更新相符。",
-        "contentHash": "5c971b3781f984e984935c7b5488948ecb61a07f864a8360415d6ea523ed6049"
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 6ee8c7e312ac35cf4d96e3538b92488cf4fd1e6e1c7e6ca925ba3908ff5f6d22）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。",
+        "contentHash": "a72ec7679819b756278f589b3fb906ccf174bfbcfcec0ca2c61fdbbc491f9bc3"
       },
       "initialStatus": "partial",
       "initialReason": "sum/mod规则有过程和反例，但checksum新对象身份及用途在实验前没有一句简明定义；基础取余不算缺口。"
@@ -12786,7 +13048,7 @@
       },
       "purpose": {
         "materialId": "s6-encryption-overview",
-        "quote": "In this encryption example the same secret value recovers the message."
+        "quote": "the same secret key is used to encrypt and decrypt the message."
       },
       "process": {
         "materialId": "s6-encryption-description",
@@ -12822,13 +13084,191 @@
       }
     },
     {
+      "id": "s6-key-pair",
+      "section": 6,
+      "label": "Public/private key pair and correspondence",
+      "kind": "related algorithm values",
+      "firstMention": {
+        "materialId": "s6-key-pair-basics",
+        "quote": "Meet the key pair: create, share and keep"
+      },
+      "firstRequired": {
+        "materialId": "s6-key-pair-basics",
+        "quote": "Which key may the teacher receive?",
+        "runtime": {
+          "labId": "s6-key-pair-lab",
+          "actions": [
+            "create-pair"
+          ],
+          "surface": "stage",
+          "contentHash": "b8d7a4a28a62d1a19bcefe2b2fa74cf617d77013b3f7d9af26c09d5b9a595109"
+        }
+      },
+      "teaching": {
+        "materialId": "s6-key-pair-basics",
+        "quote": "These different, mathematically related keys belong to the office; share the public key and keep the private key secret.",
+        "runtime": {
+          "labId": "s6-key-pair-lab",
+          "actions": [
+            "create-pair"
+          ],
+          "surface": "stage",
+          "contentHash": "b8d7a4a28a62d1a19bcefe2b2fa74cf617d77013b3f7d9af26c09d5b9a595109"
+        }
+      },
+      "purpose": {
+        "materialId": "s6-key-pair-basics",
+        "quote": "The teacher holds a copy of the office’s public key, which still matches the office’s private key.",
+        "runtime": {
+          "labId": "s6-key-pair-lab",
+          "actions": [
+            "create-pair",
+            "share-public"
+          ],
+          "surface": "stage",
+          "contentHash": "b8d7a4a28a62d1a19bcefe2b2fa74cf617d77013b3f7d9af26c09d5b9a595109"
+        }
+      },
+      "process": {
+        "materialId": "s6-key-pair-basics",
+        "quote": "share the public key and keep the private key secret.",
+        "runtime": {
+          "labId": "s6-key-pair-lab",
+          "actions": [
+            "create-pair"
+          ],
+          "surface": "stage",
+          "contentHash": "b8d7a4a28a62d1a19bcefe2b2fa74cf617d77013b3f7d9af26c09d5b9a595109"
+        }
+      },
+      "prerequisites": [
+        "s6-key"
+      ],
+      "distinction": "教师持有办公室公钥的副本；复制不改变公钥数值，也不改变它与办公室私钥的配对关系，私钥仍须保密。",
+      "check": {
+        "prompt": "Which private key matches this public-key copy?",
+        "expected": "The office’s private key; the teacher holds a copy of the office’s public key.",
+        "delivery": "published",
+        "evidence": {
+          "materialId": "s6-key-pair-basics",
+          "quote": "Which private key matches this public-key copy?",
+          "runtime": {
+            "labId": "s6-key-pair-lab",
+            "actions": [
+              "create-pair",
+              "share-public"
+            ],
+            "surface": "stage",
+            "contentHash": "b8d7a4a28a62d1a19bcefe2b2fa74cf617d77013b3f7d9af26c09d5b9a595109"
+          }
+        }
+      },
+      "status": "pass",
+      "notes": "先定义数字key，再在创建后的可见互动步骤教授相关而不同的公私钥、公钥可分享与私钥保密；分享副本后判断与哪把私钥配对，区分副本持有人和密钥对的对应关系。私钥误分享会真实显示泄露，重启示例不会声称现实泄露可撤回。",
+      "application": {
+        "kind": "teaching-check",
+        "lesson": 34,
+        "anchor": "s6-encryption-vs-signature",
+        "quote": "For a confidential reply, use a separate encryption pair: whose public key should the office choose?",
+        "conceptUse": "在收发角色反转后正确识别接收者的公钥及其配对私钥。",
+        "scope": "core",
+        "conceptRole": "core-concept",
+        "verifiedInRenderedHtml": true,
+        "disclosures": [],
+        "contentHash": "ccecfbb6933d4b460fd10fee4de34d5b2cd5424ff644a0dcbf6e653e2c58756f"
+      }
+    },
+    {
+      "id": "s6-public-key-encryption",
+      "section": 6,
+      "label": "Receiver public-key encryption and private-key decryption",
+      "kind": "confidentiality mechanism",
+      "firstMention": {
+        "materialId": "s6-public-key-encryption",
+        "quote": "Keep the message confidential: choose the receiver’s keys"
+      },
+      "firstRequired": {
+        "materialId": "s6-public-key-encryption",
+        "quote": "Choose a public key for a message to the office",
+        "runtime": {
+          "labId": "s6-public-key-encryption-lab",
+          "actions": [],
+          "surface": "stage",
+          "contentHash": "23559f3fe0f20626ccb5035d91de08428114d1e5104c8abd22b58d37746f7daf"
+        }
+      },
+      "teaching": {
+        "materialId": "s6-public-key-encryption",
+        "quote": "Use the receiver’s school-verified public key to encrypt a confidential message.",
+        "runtime": {
+          "labId": "s6-public-key-encryption-lab",
+          "actions": [],
+          "surface": "stage",
+          "contentHash": "23559f3fe0f20626ccb5035d91de08428114d1e5104c8abd22b58d37746f7daf"
+        }
+      },
+      "purpose": {
+        "materialId": "s6-public-key-encryption",
+        "quote": "Send a confidential mark",
+        "runtime": {
+          "labId": "s6-public-key-encryption-lab",
+          "actions": [],
+          "surface": "stage",
+          "contentHash": "23559f3fe0f20626ccb5035d91de08428114d1e5104c8abd22b58d37746f7daf"
+        }
+      },
+      "process": {
+        "materialId": "s6-public-key-encryption",
+        "quote": "Encrypt with the receiver’s public key · Decrypt with their private key",
+        "runtime": {
+          "labId": "s6-public-key-encryption-lab",
+          "actions": [
+            "encrypt-office",
+            "send",
+            "decrypt-office-private",
+            "test-interceptor"
+          ],
+          "surface": "stage",
+          "contentHash": "23559f3fe0f20626ccb5035d91de08428114d1e5104c8abd22b58d37746f7daf"
+        }
+      },
+      "prerequisites": [
+        "s6-encryption",
+        "s6-key-pair"
+      ],
+      "distinction": "保密传输选择接收者的加密密钥对；公钥可被任何人用于发送新密文，因此加密本身不证明发送者。",
+      "check": {
+        "prompt": "For a confidential reply, use a separate encryption pair: whose public key should the office choose?",
+        "expected": "Use the teacher’s public encryption key because the teacher receives the reply.",
+        "delivery": "published",
+        "evidence": {
+          "materialId": "s6-encryption-vs-signature",
+          "quote": "For a confidential reply, use a separate encryption pair: whose public key should the office choose?"
+        }
+      },
+      "status": "pass",
+      "notes": "检查目的、可用密钥和操作可解性：错误接收者在发送前明确提示；仍发送则直接请求教师用办公室公钥重新加密，教师私钥不转移。正确接收者才选择办公室的公钥或私钥解密，公钥错误可重试私钥。密文、原成绩和两把公钥保持可见，拦截者有公钥仍缺私钥。正式material task与独立见证覆盖失败恢复，不再只采样成功路径。",
+      "application": {
+        "kind": "teaching-check",
+        "lesson": 34,
+        "anchor": "s6-encryption-vs-signature",
+        "quote": "For a confidential reply, use a separate encryption pair: whose public key should the office choose?",
+        "conceptUse": "保密回信必须选择新接收者教师的公钥，而不是发信办公室公钥。",
+        "scope": "core",
+        "conceptRole": "core-concept",
+        "verifiedInRenderedHtml": true,
+        "disclosures": [],
+        "contentHash": "ccecfbb6933d4b460fd10fee4de34d5b2cd5424ff644a0dcbf6e653e2c58756f"
+      }
+    },
+    {
       "id": "s6-digital-signature",
       "section": 6,
       "label": "Digital signature",
       "kind": "checking evidence",
       "firstMention": {
         "materialId": "s6-signature-problem",
-        "quote": " answer that question. A digital signature supplies checking evidence about the sender and the signed content; hiding"
+        "quote": "A digital signature checks the claimed sender and unchanged content while the message can remain readable."
       },
       "firstRequired": {
         "materialId": "s6-signature-problem",
@@ -12836,15 +13276,23 @@
       },
       "teaching": {
         "materialId": "s6-signature-problem",
-        "quote": "A digital signature supplies checking evidence about the sender and the signed content; hiding the message is a separate job."
+        "quote": "A digital signature checks the claimed sender and unchanged content while the message can remain readable."
       },
       "purpose": {
         "materialId": "s6-signature-problem",
-        "quote": "The office must decide whether this is the unchanged message approved by the teacher."
+        "quote": "checks the claimed sender and unchanged content"
       },
       "process": {
-        "materialId": "s6-signature-prerequisites",
-        "quote": "the sender encrypts the digest using the sender’s private key."
+        "materialId": "s6-signature-process",
+        "quote": "The teacher’s private signing key creates a signature that others can check with the corresponding public key.",
+        "runtime": {
+          "labId": "s6-signature-lab",
+          "actions": [
+            "hash"
+          ],
+          "surface": "stage",
+          "contentHash": "290cd9f8d5b39db915c3a4e0ca68638c19f27561c595f9bddbefcf63f7154fcc"
+        }
       },
       "prerequisites": [
         "s6-integrity"
@@ -12852,7 +13300,7 @@
       "distinction": "签名证据不是保密，也不保证真实世界原始分数。",
       "check": {
         "prompt": "Does being able to read a signed mark show that the signature has failed?",
-        "expected": "No; signing checks origin/content, not confidentiality. The current question's full checking method needs later key teaching.",
+        "expected": "No; signing checks the approved content and sender evidence, not confidentiality.",
         "delivery": "published",
         "evidence": {
           "materialId": "s6-signature-problem",
@@ -12860,7 +13308,7 @@
         }
       },
       "status": "pass",
-      "notes": "",
+      "notes": "签名动机卡与展开答案先要求来源/未改动层面的判断，完整密钥操作在后续签名密钥卡教授。",
       "application": {
         "kind": "teaching-check",
         "lesson": 34,
@@ -12886,7 +13334,7 @@
       "kind": "summary transformation",
       "firstMention": {
         "materialId": "s6-signature-digest",
-        "quote": "the content: calculate a digest One hash algorithm, two messages Message Digest in this teaching model Wha"
+        "quote": "First compare the content: calculate a digest"
       },
       "firstRequired": {
         "materialId": "s6-signature-digest",
@@ -12894,11 +13342,11 @@
       },
       "teaching": {
         "materialId": "s6-signature-digest",
-        "quote": "A hashing algorithm follows a fixed procedure to produce a fixed-length summary called a digest."
+        "quote": "A hash function calculates a fixed-length summary called a digest; changing this mark changes its digest."
       },
       "purpose": {
         "materialId": "s6-signature-digest",
-        "quote": "The receiver hashes the message actually received."
+        "quote": "Changing the two digits changes the value in this example."
       },
       "process": {
         "materialId": "s6-signature-digest",
@@ -12941,40 +13389,57 @@
     {
       "id": "s6-signing-keys",
       "section": 6,
-      "label": "Private key and trusted public key",
+      "label": "Sender signing and verification keys",
       "kind": "key roles",
       "firstMention": {
         "materialId": "s6-signature-prerequisites",
-        "quote": "In this simplified exam model, the sender encrypts the digest using the sender’s private key."
+        "quote": "Switch to the teacher’s signing key pair"
       },
       "firstRequired": {
-        "materialId": "s6-signature-process",
-        "quote": "Change the message in transit or select a different public key. Predict which comparison will fail."
+        "materialId": "s6-signature-prerequisites",
+        "quote": "Does the office need the teacher’s private key?"
       },
       "teaching": {
         "materialId": "s6-signature-prerequisites",
-        "quote": "Private key Kept secret by the sender. Used to create the signature."
+        "quote": "Teacher’s private signing key Teacher signs."
       },
       "purpose": {
         "materialId": "s6-signature-prerequisites",
-        "quote": "Trusted public key Available to the receiver and reliably associated with the sender. Used to check the signature."
+        "quote": "Teacher’s public signing key Office verifies."
       },
       "process": {
-        "materialId": "s6-signature-prerequisites",
-        "quote": "the sender encrypts the digest using the sender’s private key."
+        "materialId": "s6-signature-process",
+        "quote": "Verification needs the public signing key corresponding to the teacher’s private signing key.",
+        "runtime": {
+          "labId": "s6-signature-lab",
+          "actions": [
+            "hash",
+            "sign-private",
+            "send",
+            "keep",
+            "hash-received"
+          ],
+          "surface": "stage",
+          "contentHash": "290cd9f8d5b39db915c3a4e0ca68638c19f27561c595f9bddbefcf63f7154fcc"
+        }
       },
       "prerequisites": [
+        "s6-digital-signature",
         "s6-digest-hash",
-        "s6-key"
+        "s6-key-pair"
       ],
       "distinction": "私钥创建/对应可信公钥检查；公钥不能创造正确私钥签名。",
       "check": {
-        "prompt": "Which key remains secret and which is used by the recipient?",
-        "expected": "Sender's private key remains secret; corresponding trusted public key checks the signature.",
-        "delivery": "review-probe"
+        "prompt": "Does the office need the teacher’s private key?",
+        "expected": "No; the teacher retains the private key while the office verifies with the teacher’s corresponding public key.",
+        "delivery": "published",
+        "evidence": {
+          "materialId": "s6-signature-prerequisites",
+          "quote": "Does the office need the teacher’s private key?"
+        }
       },
       "status": "pass",
-      "notes": "保持CIE简化encrypt-digest/decrypt-signature措辞，不改原题。 首用记录已区分worked example与后续要求；图内解释本身属于教学。",
+      "notes": "签名和验证选项对应当前角色实际展示的密钥；教师私钥不转移，办公室公钥副本均持续可见。选错验证钥不能判断内容是否改变，必须重试签名者公钥。考试简化描述在Full explanation，不充当默认可见前置。",
       "application": {
         "kind": "teaching-check",
         "lesson": 34,
@@ -13000,41 +13465,50 @@
       "kind": "comparison state",
       "firstMention": {
         "materialId": "s6-signature-contrast",
-        "quote": ": unchanged, altered and wrong key Use the same original message and signature in all three cases Run Change "
+        "quote": "Digital signature: follow the complete data flow"
       },
       "firstRequired": {
         "materialId": "s6-signature-contrast",
-        "quote": "key A. Pause and explain Predict each result before returning to the experiment. Then consider a new case: the teacher "
+        "quote": "6 · Compare Does D1 = D2?"
       },
       "teaching": {
         "materialId": "s6-signature-contrast",
-        "quote": "The original signature stays fixed; the received-message digest differs."
+        "quote": "New digest D1 D1 = H(M′) Recovered digest D2 D2 comes from signature S"
       },
       "purpose": {
         "materialId": "s6-signature-contrast",
-        "quote": "this key cannot verify the signature made with private key A."
+        "quote": "Signature accepted Supports unchanged signed content Signature rejected Received content fails the check"
       },
       "process": {
-        "materialId": "s6-signature-contrast",
-        "quote": "Compare the signed digest with the hash of the received message: they match."
+        "materialId": "s6-signature-process",
+        "quote": "You chose the correct public key; verification detects the changed message because its digest differs from the signed digest.",
+        "runtime": {
+          "labId": "s6-signature-lab",
+          "actions": [
+            "hash",
+            "sign-private",
+            "send",
+            "tamper",
+            "hash-received",
+            "verify-teacher"
+          ],
+          "surface": "stage",
+          "contentHash": "290cd9f8d5b39db915c3a4e0ca68638c19f27561c595f9bddbefcf63f7154fcc"
+        }
       },
       "prerequisites": [
         "s6-digital-signature",
         "s6-digest-hash",
         "s6-signing-keys"
       ],
-      "distinction": "内容变、key错和事实错误是三个不同问题；PASS不证明原始事实。",
+      "distinction": "正确公钥检出篡改是正确完成验证，签名对该内容无效；错误公钥既不能证明原文未改，也不能据此认定已改。签名仍不证明原始事实正确。",
       "check": {
-        "prompt": "Can a valid signature prove the teacher's original mark was factually correct?",
-        "expected": "No; it checks signed content and sender evidence, not the real-world correctness of the mark.",
-        "delivery": "published",
-        "evidence": {
-          "materialId": "s6-signature-contrast",
-          "quote": "Can a passing signature check prove the real mark was 64?"
-        }
+        "prompt": "Trace how the office obtains D1 and D2, then explain when it accepts or rejects the received message’s signature.",
+        "expected": "Hash the received message with the same H to obtain D1; use the trusted teacher public key to obtain D2 from the signature in this simplified exam model; accept only if processing succeeds and D1 equals D2, otherwise reject.",
+        "delivery": "review-probe"
       },
       "status": "pass",
-      "notes": "",
+      "notes": "整张流程图连通教师原消息、摘要、私钥签名、消息与签名传输，以及办公室重新哈希、可信教师公钥验证、D1/D2比较和拒绝路径。取消旧对照表与原事实判断题，check改为审计用流程追踪问题，不声称页面另有该题；现有S6-L02-Q2仍是真实应用练习。运行时process证据继续覆盖正确公钥检出篡改。",
       "application": {
         "kind": "teaching-check",
         "lesson": 34,
@@ -13064,7 +13538,7 @@
       },
       "firstRequired": {
         "materialId": "s6-biometrics",
-        "quote": "Compare corresponding features in a fresh capture, allowing for capture variation."
+        "quote": "Compare features"
       },
       "teaching": {
         "materialId": "s6-biometrics",
@@ -13088,7 +13562,7 @@
         "delivery": "review-probe"
       },
       "status": "pass",
-      "notes": " 首用记录已区分worked example与后续要求；图内解释本身属于教学。",
+      "notes": "生物识别的物理/行为特征定义在注册与认证图前；先登记模板再比较新采集。已删除ridge-ending图及说明，不再依赖该补充例子建立核心概念。",
       "application": {
         "kind": "teaching-check",
         "lesson": 34,
@@ -13118,7 +13592,7 @@
       },
       "firstRequired": {
         "materialId": "s6-biometrics",
-        "quote": "Compare corresponding features in a fresh capture, allowing for capture variation."
+        "quote": "Compare features"
       },
       "teaching": {
         "materialId": "s6-biometrics",
@@ -13130,7 +13604,7 @@
       },
       "process": {
         "materialId": "s6-biometrics",
-        "quote": "A reference template can record the positions and directions of such features."
+        "quote": "Compare features Stored template"
       },
       "prerequisites": [
         "s6-biometrics"
@@ -13142,7 +13616,7 @@
         "delivery": "review-probe"
       },
       "status": "pass",
-      "notes": " 首用记录已区分worked example与后续要求；图内解释本身属于教学。",
+      "notes": "模板由登记时提取的特征形成并关联账户；随后比较新采集与已存模板。核心过程不要求特征点坐标、方向或匹配分数计算。",
       "application": {
         "kind": "teaching-check",
         "lesson": 34,
@@ -13172,7 +13646,7 @@
       },
       "firstRequired": {
         "materialId": "s6-biometrics",
-        "quote": "Compare corresponding features in a fresh capture, allowing for capture variation."
+        "quote": "False rejection, for example after a poor capture."
       },
       "teaching": {
         "materialId": "s6-biometrics",
@@ -13184,7 +13658,7 @@
       },
       "process": {
         "materialId": "s6-biometrics",
-        "quote": "Compare corresponding features in a fresh capture, allowing for capture variation."
+        "quote": "Registered user Rejected False rejection, for example after a poor capture. Impostor Accepted False acceptance: an incorrect match."
       },
       "prerequisites": [
         "s6-biometrics",
@@ -13197,7 +13671,7 @@
         "delivery": "review-probe"
       },
       "status": "pass",
-      "notes": " 首用记录已区分worked example与后续要求；图内解释本身属于教学。",
+      "notes": "两种误判在各自情境行内命名并解释，首用引用误判表本身；不再把后面的已删除特征补充图当作误判知识的使用位置。真实应用检查仍为S6-L02-Q3。",
       "application": {
         "kind": "teaching-check",
         "lesson": 34,
@@ -13223,7 +13697,7 @@
       "kind": "security control",
       "firstMention": {
         "materialId": "s6-firewall-first-rule",
-        "quote": "A first firewall decision: may this request reach the website? A firewall is a security sys"
+        "quote": "A first firewall decision: may this request reach the website?"
       },
       "firstRequired": {
         "materialId": "s6-firewall-first-rule",
@@ -13231,7 +13705,7 @@
       },
       "teaching": {
         "materialId": "s6-firewall-first-rule",
-        "quote": "A firewall is a security system that checks and filters network traffic using configured rules."
+        "quote": "A firewall is a security system that checks network traffic and applies configured rules to allow or block it."
       },
       "purpose": {
         "materialId": "s6-firewall-first-rule",
@@ -13255,7 +13729,7 @@
         }
       },
       "status": "pass",
-      "notes": "机制已具体，仅补对象身份，不再新加复杂例子。 本轮已补首次可见解释；等待独立语义复审。",
+      "notes": "真实Gufw界面和FortiGate专用设备区分部署形态；硬件也运行软件，网络防火墙也可以是软件实现。匹配规则可以允许或阻断，不把所有匹配误说成允许。",
       "application": {
         "kind": "teaching-check",
         "lesson": 34,
@@ -13356,7 +13830,7 @@
           },
           "step": 7,
           "surface": "stage",
-          "contentHash": "60560c82350bf9a1a4db2aaf525307db7ee4a6d14ed13d753edf27f0a604bd1b",
+          "contentHash": "53ab297814b7e96819c91e8f3485c1d0e45eef358f1e0a072119a53ea08e32eb",
           "sequenceQuote": "Compare two ports: run once with 443, then again with 22."
         }
       },
@@ -13375,7 +13849,7 @@
           },
           "step": 1,
           "surface": "stage",
-          "contentHash": "60560c82350bf9a1a4db2aaf525307db7ee4a6d14ed13d753edf27f0a604bd1b"
+          "contentHash": "53ab297814b7e96819c91e8f3485c1d0e45eef358f1e0a072119a53ea08e32eb"
         }
       },
       "purpose": {
@@ -13397,7 +13871,7 @@
           },
           "step": 1,
           "surface": "stage",
-          "contentHash": "60560c82350bf9a1a4db2aaf525307db7ee4a6d14ed13d753edf27f0a604bd1b"
+          "contentHash": "53ab297814b7e96819c91e8f3485c1d0e45eef358f1e0a072119a53ea08e32eb"
         }
       },
       "prerequisites": [
@@ -13454,7 +13928,7 @@
           },
           "step": 7,
           "surface": "stage",
-          "contentHash": "60560c82350bf9a1a4db2aaf525307db7ee4a6d14ed13d753edf27f0a604bd1b",
+          "contentHash": "53ab297814b7e96819c91e8f3485c1d0e45eef358f1e0a072119a53ea08e32eb",
           "sequenceQuote": "Compare two ports: run once with 443, then again with 22."
         }
       },
@@ -13473,7 +13947,7 @@
           },
           "step": 3,
           "surface": "stage",
-          "contentHash": "60560c82350bf9a1a4db2aaf525307db7ee4a6d14ed13d753edf27f0a604bd1b"
+          "contentHash": "53ab297814b7e96819c91e8f3485c1d0e45eef358f1e0a072119a53ea08e32eb"
         }
       },
       "purpose": {
@@ -13495,7 +13969,7 @@
           },
           "step": 3,
           "surface": "stage",
-          "contentHash": "60560c82350bf9a1a4db2aaf525307db7ee4a6d14ed13d753edf27f0a604bd1b"
+          "contentHash": "53ab297814b7e96819c91e8f3485c1d0e45eef358f1e0a072119a53ea08e32eb"
         }
       },
       "prerequisites": [
@@ -13536,7 +14010,7 @@
       "kind": "security software",
       "firstMention": {
         "materialId": "s6-antivirus-process",
-        "quote": "Anti-virus software · recognise and isolate infection A virus signature is a pattern "
+        "quote": "Anti-virus software · recognise and isolate infection"
       },
       "firstRequired": {
         "materialId": "s6-antivirus-process",
@@ -13564,7 +14038,7 @@
         "delivery": "review-probe"
       },
       "status": "pass",
-      "notes": "",
+      "notes": "真实ClamTk图中的EICAR是无害测试文件；前景多引擎报告不当成全部由本地ClamAV生成。实验仍区分定义更新、漏检、隔离与删除，界面实图不代替机制解释。",
       "application": {
         "kind": "teaching-check",
         "lesson": 34,
@@ -13590,7 +14064,7 @@
       "kind": "containment state",
       "firstMention": {
         "materialId": "s6-antivirus-process",
-        "quote": "Compare an older detection database with an updated one, then choose quarantine or deletion."
+        "quote": "ClamTk shows its detection and a Quarantine action"
       },
       "firstRequired": {
         "materialId": "s6-antivirus-process",
@@ -13645,7 +14119,7 @@
       "kind": "security software",
       "firstMention": {
         "materialId": "s6-antispyware-process",
-        "quote": "Anti-spyware · detect collection and stop further disclosure Interactive walkthrough Re"
+        "quote": "Anti-spyware · detect collection and stop further disclosure"
       },
       "firstRequired": {
         "materialId": "s6-antispyware-process",
@@ -13653,7 +14127,7 @@
       },
       "teaching": {
         "materialId": "s6-antispyware-process",
-        "quote": "Anti-spyware · detect collection and stop further disclosure"
+        "quote": "Spyware secretly monitors activity or collects information. Anti-spyware detects and disables or removes it; modern anti-virus products often include this protection."
       },
       "purpose": {
         "materialId": "s6-antispyware-process",
@@ -13673,7 +14147,7 @@
         "delivery": "review-probe"
       },
       "status": "pass",
-      "notes": " 标题已建立检测秘密采集并阻止继续泄露的具体用途，图内Step2进一步显示扫描对象；无需强制等待后置考试概括。",
+      "notes": "定义在界面与实验前；Microsoft Defender Antivirus有集成反间谍防护，但该Protection history截图未显示检出威胁，不冒充检测示例。实验区分本地移除和远端已泄露副本，末步按实际泄露/换密码组合解释恢复或预防。",
       "application": {
         "kind": "teaching-check",
         "lesson": 34,
@@ -13699,7 +14173,7 @@
       "kind": "malware mechanism",
       "firstMention": {
         "materialId": "s6-antivirus-process",
-        "quote": "Anti-virus software · recognise and isolate infection A virus signature is a pattern "
+        "quote": "Anti-virus software · recognise and isolate infection"
       },
       "firstRequired": {
         "materialId": "s6-virus-route",
@@ -13766,7 +14240,7 @@
           },
           "step": 1,
           "surface": "result",
-          "contentHash": "11a47af360e42d0461bca137ecc192500a1ce1cadba6f0d8491dd0211ff3560a"
+          "contentHash": "f30843d00e9501863b1e489a08392c47eb3310411accd15650bc56cf19687e6e"
         }
       },
       "teaching": {
@@ -13780,7 +14254,7 @@
           },
           "step": 1,
           "surface": "stage",
-          "contentHash": "11a47af360e42d0461bca137ecc192500a1ce1cadba6f0d8491dd0211ff3560a"
+          "contentHash": "f30843d00e9501863b1e489a08392c47eb3310411accd15650bc56cf19687e6e"
         }
       },
       "purpose": {

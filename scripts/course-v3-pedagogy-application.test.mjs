@@ -43,7 +43,7 @@ test('every audited concept cites a current, reachable student application check
     try { checkApplication(concept.application, pages.get(lesson)); }
     catch (error) { throw new Error(`${concept.id}: ${error.message}`, { cause: error }); }
   }
-  assert.equal(ledger.concepts.length, 243);
+  assert.equal(ledger.concepts.length, 245);
 });
 
 const question = '<p>Predict the result for a new input.</p><details><summary>Answer</summary><p>The result is 7.</p></details>';

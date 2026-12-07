@@ -3,6 +3,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import section6Models from './course-v3-section6-models.js';
+import section6KeyModels from './course-v3-section6-key-models.js';
+import { renderKeyFlowStage } from './course-v3-section6-key-flows.mjs';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
@@ -92,7 +94,7 @@ export function inspectEvidenceHtml(html, { disclosure } = {}) {
     if (Object.hasOwn(attrs, 'hidden')) hidden.push('hidden attribute');
     if (attrs['aria-hidden'] === 'true') hidden.push('aria-hidden');
     if (/(?:display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:\D|$))/i.test(attrs.style ?? '')) hidden.push('inline hidden style');
-    if (/(?:^|\s)(?:hidden|sr-only|visually-hidden|exam-reveal|s6-lab-fallback)(?:\s|$)/.test(attrs.class ?? '')) hidden.push('hidden/answer/fallback class');
+    if (/(?:^|\s)(?:hidden|sr-only|visually-hidden|exam-reveal|s6-lab-fallback|s6-key-explanation-full)(?:\s|$)/.test(attrs.class ?? '')) hidden.push('hidden/answer/fallback class');
     if (blockTags.has(node.tag)) append(' ', hidden, inside, summary);
     const folded = node.tag === 'details' && !Object.hasOwn(attrs, 'open') && node !== selected;
     for (const child of node.children) visit(child, folded && child.tag !== 'summary' ? [...hidden, 'closed details'] : hidden, inside, summary);
@@ -124,9 +126,36 @@ export function materialFingerprint(material) {
   })));
 }
 
-// Deliberately narrow: only the two S6 walkthroughs with independently observed
-// first-use evidence. Text comes from the current model, never the hidden fallback.
+function inspectKeyFlowEvidence(material, reference, labs) {
+  if (material.section !== 6 || labs.length !== 1) throw new Error('Identify exactly one S6 key flow.');
+  if ((reference.surface ?? 'stage') !== 'stage') throw new Error('Key-flow evidence must use its visible stage.');
+  if (reference.step !== undefined || reference.inputs !== undefined) throw new Error('Key-flow evidence uses an action trail, not arbitrary steps or inputs.');
+  const lab = labs[0], kind = lab.attrs['data-s6-key-flow'], actions = reference.actions;
+  if (!section6KeyModels.kinds.includes(kind)) throw new Error('Unknown key-flow kind.');
+  if (!Array.isArray(actions) || actions.length > 64 || actions.some(action => typeof action !== 'string')) throw new Error('Record a bounded list of key-flow action IDs.');
+  const stages = findElements(material.html, node => Object.hasOwn(node.attrs, 'data-s6-key-stage') && node.start > lab.start && node.end < lab.end);
+  if (stages.length !== 1) throw new Error('The key flow must have one live stage.');
+  const stage = stages[0], marker = 'PEDAGOGY_KEY_FLOW_STAGE_MARKER';
+  const html = material.html.slice(0, stage.contentStart) + marker + material.html.slice(stage.contentEnd);
+  const stream = inspectEvidenceHtml(html), anchor = stream.text.indexOf(marker);
+  if (anchor < 0 || !marker.split('').every((_, index) => stream.visibility[anchor + index])) throw new Error('Key-flow evidence cannot come from hidden or folded content.');
+  let state = section6KeyModels.initial(kind);
+  for (const action of actions) {
+    if (!section6KeyModels.view(state).choices.some(choice => choice.id === action)) throw new Error(`Action ${action} is not available at this point in the key flow.`);
+    state = section6KeyModels.act(state, action);
+  }
+  const text = inspectEvidenceHtml(renderKeyFlowStage(state)).visibleText;
+  return { text, anchor, surface: 'stage', step: actions.length + 1, actions,
+    contentHash: materialFingerprint(material),
+    stateHash: sha256(JSON.stringify(canonical({ labId: reference.labId, actions, surface: 'stage', text }))) };
+}
+
+// Runtime evidence comes from a checked live model state and its renderer, never
+// the hidden fallback; an independent browser witness is required below.
 export function inspectRuntimeEvidence(material, reference) {
+  const keyFlows = findElements(material.html, node => node.attrs.id === reference?.labId && Object.hasOwn(node.attrs, 'data-s6-key-flow'));
+  if (keyFlows.length) return inspectKeyFlowEvidence(material, reference, keyFlows);
+  if (reference?.actions !== undefined) throw new Error('Action trails require an identified key-flow component.');
   const surface = reference?.surface ?? 'stage';
   if (!['stage', 'result'].includes(surface)) throw new Error('Runtime surface must be the live stage or its result.');
   const fields = { firewall: ['placement', 'direction', 'port', 'target', 'established', 'bypass'], antispyware: ['disclosed', 'replacePassword'] };
@@ -166,13 +195,13 @@ export function inspectRuntimeEvidence(material, reference) {
   const values = [state.title, state.caption, ...state.lanes.flatMap(lane => [lane.label, ...lane.items.flatMap(item => [item.label, item.value])]),
     ...(state.rules ? ['Read in order: stop at the first match', 'Rule Test Action This step', ...state.rules.flatMap(rule => [rule.number, rule.description, rule.decision, rule.status])] : [])];
   const text = normalizeEvidenceText(surface === 'stage' ? values.join(' ') : state.conclusion || 'Predict the next state, then select Next step.');
-  return { text, anchor, surface, contentHash: materialFingerprint(material), stateHash: sha256(JSON.stringify(canonical({ labId: reference.labId, inputs, step: reference.step, surface, text }))) };
+  return { text, anchor, surface, step: reference.step, contentHash: materialFingerprint(material), stateHash: sha256(JSON.stringify(canonical({ labId: reference.labId, inputs, step: reference.step, surface, text }))) };
 }
 
 const runtimeSources = {
   4: ['classroom.mjs', 'classroom.js', 'classroom.css', 'models.js', 'labs.js'],
   5: ['classroom.mjs', 'classroom.css', 'pages.js', 'pages.css', 'os.css', 'development.css', 'translators.css', 'translator-models.js', 'translators.js', 'programs.mjs'],
-  6: ['classroom.mjs', 'classroom.js', 'classroom.css', 'materials.css', 'models.js', 'labs.js', 'labs.css'],
+  6: ['classroom.mjs', 'classroom.js', 'classroom.css', 'materials.css', 'models.js', 'labs.js', 'labs.css', 'key-models.js', 'key-flows.mjs', 'key-flows.js', 'key-flows.css'],
   7: ['classroom.mjs', 'classroom.js', 'classroom.css', 'materials.css', 'ai.css', 'models.js', 'labs.js'],
   8: ['classroom.mjs', 'classroom.js', 'classroom.css', 'dbms.mjs', 'dbms.js', 'dbms-worker.js', 'dbms-store.js', 'dbms-data.mjs', 'dbms.css'],
 };
@@ -325,7 +354,11 @@ export function validateAudit(ledger, inventory) {
     try { state = inspectRuntimeEvidence(material, runtime); }
     catch (error) { report('INVALID_RUNTIME_EVIDENCE', conceptId, `${field}: ${error.message}`); return null; }
     const review = byId.get(material.id)?.independentReview;
-    const observation = asArray(review?.runtimeObservations).find(item => item.labId === runtime.labId && item.step === runtime.step && (item.surface ?? 'stage') === state.surface && JSON.stringify(canonical(item.inputs)) === JSON.stringify(canonical(runtime.inputs)));
+    const observation = asArray(review?.runtimeObservations).find(item => item.labId === runtime.labId &&
+      (item.surface ?? 'stage') === state.surface &&
+      (Array.isArray(runtime.actions)
+        ? JSON.stringify(item.actions) === JSON.stringify(runtime.actions)
+        : item.actions === undefined && item.step === runtime.step && JSON.stringify(canonical(item.inputs)) === JSON.stringify(canonical(runtime.inputs))));
     if (review?.status !== 'pass' || review.contentHash !== state.contentHash || !observation || observation.stateHash !== state.stateHash || !meaningful(observation.notes)) {
       report('UNOBSERVED_RUNTIME_EVIDENCE', conceptId, `${field}: this exact input state and step need a current independent browser observation.`); return null;
     }
@@ -346,7 +379,7 @@ export function validateAudit(ledger, inventory) {
       const quote = normalizeEvidenceText(reference.quote), offset = state.text.indexOf(quote);
       if (offset < 0) { report('RUNTIME_QUOTE_NOT_FOUND', conceptId, `${field}: quotation is not displayed in this exact model state.`); return null; }
       if (state.text.indexOf(quote, offset + quote.length) !== -1) { report('AMBIGUOUS_QUOTE', conceptId, `${field}: runtime quotation needs a unique occurrence.`); return null; }
-      return { material, position: [state.anchor, reference.runtime.step, state.surface === 'result' ? 1 : 0, offset], quote, runtime: reference.runtime };
+      return { material, position: [state.anchor, state.step, state.surface === 'result' ? 1 : 0, offset], quote, runtime: reference.runtime };
     }
     if (reference.disclosure !== undefined && (!meaningful(reference.disclosure) || byConcept.get(conceptId)?.scope !== 'optional')) {
       report('INVALID_DISCLOSURE_SCOPE', conceptId, `${field}: only an explicitly optional concept may cite an exact details summary.`); return null;
@@ -383,6 +416,9 @@ export function validateAudit(ledger, inventory) {
   }
   const located = new Map();
   const isAfter = (left, right) => orderCompare(left.material.order, right.material.order) > 0 || orderCompare(left.material.order, right.material.order) === 0 && orderCompare(left.position, right.position) > 0;
+  const isDifferentRuntimeBranch = (earlier, later) => earlier?.material.id === later?.material.id &&
+    earlier?.runtime?.labId === later?.runtime?.labId && Array.isArray(earlier?.runtime?.actions) && Array.isArray(later?.runtime?.actions) &&
+    !earlier.runtime.actions.every((action, index) => later.runtime.actions[index] === action);
   for (const concept of byConcept.values()) {
     if (!/^s[4-8]-[a-z0-9-]+$/.test(concept.id) || Number(concept.id[1]) !== concept.section) report('CONCEPT_IDENTITY', concept.id, 'Use a section-prefixed concept ID such as s8-foreign-key.');
     if (concept.scope !== undefined && !['core', 'optional'].includes(concept.scope)) report('CONCEPT_SCOPE', concept.id, 'Concept scope must be core or optional; omitted scope means core.');
@@ -395,6 +431,7 @@ export function validateAudit(ledger, inventory) {
     const refs = Object.fromEntries(['firstMention', 'firstRequired', 'teaching', 'purpose', 'process'].map(field => [field, resolveReference(concept[field], concept.id, field)]));
     located.set(concept.id, refs);
     if (refs.firstMention && refs.firstRequired && isAfter(refs.firstMention, refs.firstRequired)) report('MENTION_AFTER_USE', concept.id, 'The declared first mention occurs after the first required use.');
+    if (isDifferentRuntimeBranch(refs.firstMention, refs.firstRequired) || isDifferentRuntimeBranch(refs.teaching, refs.firstRequired)) report('RUNTIME_BRANCH_MISMATCH', concept.id, 'The required action must follow the observed teaching path, not a different interactive branch.');
     const branch = Object.values(refs).find(ref => ref?.disclosure);
     if (branch) {
       const sameBranch = ref => ref?.material.id === branch.material.id && ref?.disclosure === branch.disclosure;
@@ -413,6 +450,7 @@ export function validateAudit(ledger, inventory) {
     if (!dependency) { report('UNKNOWN_PREREQUISITE', concept.id, `Unknown prerequisite ${prerequisite}; baseline tokens are limited to the agreed prior chapters and pseudocode.`); continue; }
     const teaching = located.get(prerequisite)?.teaching, use = located.get(concept.id)?.firstRequired;
     if (teaching && use && isAfter(teaching, use)) report('PREREQUISITE_AFTER_USE', concept.id, `${prerequisite} is taught after it is needed.`);
+    if (isDifferentRuntimeBranch(teaching, use)) report('RUNTIME_BRANCH_MISMATCH', concept.id, `${prerequisite} is taught on a different interactive branch from its required use.`);
     if (concept.scope !== 'optional' && use?.material.scope === 'core' && (dependency.scope === 'optional' || teaching?.material.scope === 'optional' || located.get(prerequisite)?.firstRequired?.material.scope === 'optional')) report('OPTIONAL_CORE_DEPENDENCY', concept.id, `Core learning cannot require optional concept ${prerequisite}.`);
   }
   const visited = new Set(), active = new Set();

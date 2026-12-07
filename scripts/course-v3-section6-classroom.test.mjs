@@ -9,6 +9,9 @@ import { section6Journey, section6Route } from './course-v3-section6-journey.mjs
 import { section6ExtraPapers } from './course-v3-section6-extra-papers.mjs';
 import { section6PapersForLesson, renderSection6Classroom, renderSection6Overview, section6PaperObjectives, section6PaperCoverageNotes } from './course-v3-section6-classroom.mjs';
 import securityModels from './course-v3-section6-models.js';
+import keyModels from './course-v3-section6-key-models.js';
+import { renderKeyFlowStage } from './course-v3-section6-key-flows.mjs';
+import { findElements, inspectEvidenceHtml } from './course-v3-pedagogy-audit.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const lessons = courseV3Lessons.filter(l => l.section === 6);
@@ -73,7 +76,7 @@ test('old links resolve, anchors stay unique and answers start closed in both so
     lesson.units.forEach((u, i) => assert.ok(identifiers.includes(`unit-${i + 1}`), `${lesson.route} unit ${i + 1}`));
     for (const id of ['lesson-contents','classroom-unit','visual-and-core','practice','past-paper-questions','original-exam-style-question','summary']) assert.ok(identifiers.includes(id));
     const open = [...html.matchAll(/<details\b[^>]*\bopen[^>]*>/g)].map(m => m[0]);
-    assert.ok(open.every(tag => tag.includes('exam-question-sheet')), 'Only the original question may start expanded');
+    assert.ok(open.every(tag => tag.includes('exam-question-sheet') || tag.includes('s6-key-explanation-full')), 'Only original questions and the no-JavaScript key walkthrough may start expanded');
     assert.match(html, /data-mode="reading"/, 'No-JS fallback must show complete material');
   }
   assert.match(rendered(published[0]), /id="e045"[^>]*href="\.\.\/lesson-036\/#e045"/);
@@ -89,13 +92,14 @@ test('overview links reach all nine topics and both checkpoint starts', () => {
   for (const lesson of published) for (const group of section6Route(lesson.sequenceIndex)) assert.ok(html.includes(`href="../${lesson.route}/#${group.id}"`));
 });
 
-test('seven interactive mechanisms and both encryption instances are present', () => {
+test('three guided key flows complement the existing mechanisms and both symmetric encryption instances', () => {
   const html = materials.map(m => m.html).join('');
   const kinds = [...html.matchAll(/data-s6-lab="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(sorted(unique(kinds)), sorted(['antivirus','antispyware','checksum','encryption','firewall','parity','signature']));
+  assert.deepEqual(sorted(unique(kinds)), sorted(['antivirus','antispyware','checksum','encryption','firewall','parity']));
   assert.equal(kinds.filter(k => k === 'encryption').length, 2);
   assert.equal(kinds.filter(k => k === 'parity').length, 1, 'Byte and block share one switchable experiment');
-  assert.equal(kinds.length, 8);
+  assert.equal(kinds.length, 7);
+  assert.deepEqual([...html.matchAll(/data-s6-key-flow="([^"]+)"/g)].map(match => match[1]), ['pair', 'encryption', 'signature']);
   const validation = groups.find(g => g.number === '6.2.2');
   for (const name of ['range','format','length','presence','existence','limit','check digit']) assert.ok(validation.materials.some(m => m.title.toLowerCase().includes(name)), name);
 });
@@ -103,7 +107,7 @@ test('seven interactive mechanisms and both encryption instances are present', (
 test('signature and firewall introductions teach one decision before the full experiments', () => {
   const sequence = groups.find(g => g.number === '6.1.3').materials;
   const position = id => sequence.findIndex(m => m.id === id);
-  const signatureOrder = ['s6-encryption-overview', 's6-signature-problem', 's6-signature-digest', 's6-signature-prerequisites', 's6-signature-process', 's6-signature-contrast'];
+  const signatureOrder = ['s6-encryption-overview', 's6-key-pair-basics', 's6-public-key-encryption', 's6-signature-problem', 's6-signature-digest', 's6-signature-prerequisites', 's6-signature-process', 's6-signature-contrast', 's6-encryption-vs-signature'];
   signatureOrder.forEach((id, index) => {
     assert.ok(position(id) >= 0, id);
     if (index) assert.ok(position(id) > position(signatureOrder[index - 1]), id);
@@ -111,8 +115,9 @@ test('signature and firewall introductions teach one decision before the full ex
   const digest = sequence[position('s6-signature-digest')].html;
   for (const message of ['Student AB012: 46', 'Student AB012: 64']) assert.ok(digest.includes(securityModels.digest(message)));
   const signature = sequence[position('s6-signature-process')].html;
-  assert.doesNotMatch(signature, /data-s6-field="tamper"[^>]*\bchecked/);
-  assert.match(signature, /unchanged signed content/);
+  assert.match(signature, /id="s6-signature-lab"[^>]*data-s6-key-flow="signature"/);
+  const firstSignatureStage = findElements(signature, node => Object.hasOwn(node.attrs, 'data-s6-key-stage'))[0];
+  assert.doesNotMatch(firstSignatureStage.html, /data-s6-key-action="(?:tamper|verify-office)"/, 'Later decisions are not exposed on the first step.');
   assert.ok(position('s6-firewall-first-rule') < position('s6-firewall-process'));
   const basicFirewall = sequence[position('s6-firewall-first-rule')].html;
   assert.doesNotMatch(basicFirewall, /data-s6-field=/, 'The first decision does not expose the extended controls.');
@@ -121,6 +126,45 @@ test('signature and firewall introductions teach one decision before the full ex
   const checks = sequence.filter(m => /class="exam-reveal s6-choice"/.test(m.html));
   assert.ok(checks.length >= 4);
   checks.forEach(m => assert.doesNotMatch(m.html, /<details[^>]*\bopen/));
+});
+
+test('guided key stages teach ownership before the choice and expose one operation at a time', () => {
+  const sequence = groups.find(g => g.number === '6.1.3').materials;
+  const byId = id => sequence.find(m => m.id === id).html;
+  assert.equal(sequence.find(m => /\b(?:public|private) key\b/i.test(m.html)).id, 's6-key-pair-basics');
+  const shareState = keyModels.act(keyModels.initial('pair'), 'create-pair');
+  const shareHtml = renderKeyFlowStage(shareState), shareText = inspectEvidenceHtml(shareHtml).visibleText;
+  for (const concept of [/mathematical/i, /public key/i, /private key/i, /secret/i, /shar/i, /office/i]) assert.match(shareText, concept);
+  assert.ok(shareHtml.indexOf('data-s6-key-explanation') < shareHtml.indexOf('data-s6-key-action'), 'Explain the current choice before asking for an action.');
+  for (const [id, kind] of [['s6-key-pair-basics', 'pair'], ['s6-public-key-encryption', 'encryption'], ['s6-signature-process', 'signature']]) {
+    const html = byId(id), stage = findElements(html, node => Object.hasOwn(node.attrs, 'data-s6-key-stage'));
+    assert.equal(stage.length, 1);
+    assert.match(html, new RegExp(`data-s6-key-flow="${kind}"`));
+    assert.doesNotMatch(stage[0].html, /<select|<input|<textarea/);
+    const explanations = findElements(stage[0].html, node => Object.hasOwn(node.attrs, 'data-s6-key-explanation'));
+    assert.equal(explanations.length, 1);
+    assert.ok(inspectEvidenceHtml(explanations[0].html).visibleText.split(/\s+/).length <= 30);
+    assert.equal(findElements(stage[0].html, node => Object.hasOwn(node.attrs, 'data-s6-key-operation')).length, 1);
+    assert.match(html, /<summary>Full explanation<\/summary>/);
+  }
+});
+
+test('new key materials are independent classroom cards without moving old bookmarks', () => {
+  const lesson = published.find(l => l.sequenceIndex === 34);
+  const html = rendered(lesson);
+  const cards = html.split('<section class="s6-material"').slice(1);
+  assert.equal(cards.length, 17);
+  for (const id of ['s6-key-pair-basics', 's6-public-key-encryption', 's6-encryption-vs-signature']) {
+    const card = cards.find(card => card.startsWith(` id="${id}"`));
+    assert.ok(card, id);
+    assert.match(card, /^[^>]*\bdata-s6-card\b/);
+  }
+  for (const alias of ['unit-2', 'S6.03.A02']) {
+    assert.match(cards.find(card => card.includes(`id="${alias}"`)), /^ id="s6-signature-problem"/);
+  }
+  assert.match(cards.find(card => card.includes('id="unit-7"')), /^ id="s6-encryption-overview"/);
+  const laterLesson = rendered(published.find(l => l.sequenceIndex === 36));
+  assert.match(laterLesson, /href="\.\.\/lesson-034\/#s6-public-key-encryption"/);
 });
 
 test('new control concepts are explained before the first experiment and block parity has a teaching route', () => {
@@ -138,6 +182,47 @@ test('new control concepts are explained before the first experiment and block p
   assert.ok(materials.some(m => m.id === 's6-block-parity'));
   assert.match(byId('s6-firewall-first-rule'), /firewall is a security system/);
   assert.doesNotMatch(byId('s6-threat-controls-table'), /certificate warnings/);
+  const biometrics = byId('s6-biometrics');
+  assert.doesNotMatch(biometrics, /ridge ending|s6-biometric-feature|positions and directions/i);
+  const definition = biometrics.indexOf('Biometric authentication uses a physical or behavioural characteristic.');
+  assert.ok(definition >= 0 && definition < biometrics.indexOf('s6-biometric-lanes'), 'Define biometrics before its enrolment and comparison process.');
+  const template = biometrics.indexOf('Record distinguishing features as a reference template.');
+  assert.ok(template >= 0 && template < biometrics.indexOf('Compare features'), 'The template is introduced before the new capture is compared with it.');
+});
+
+test('real security references retain source identity, local bytes and accessible enlargement', () => {
+  const assets = JSON.parse(readFileSync(join(root, 'scripts/course-v3-section6-teaching-assets.json'), 'utf8')).assets;
+  for (const [role, materialId, sourceType] of [
+    ['firewall-software', 's6-firewall-first-rule', /screenshot/i],
+    ['firewall-hardware', 's6-firewall-first-rule', /photo/i],
+    ['antivirus', 's6-antivirus-process', /screenshot/i],
+    ['antispyware', 's6-antispyware-process', /screenshot/i],
+  ]) {
+    const records = assets.filter(asset => asset.teachingRole === role);
+    assert.equal(records.length, 1, `${role} needs one recorded real source.`);
+    const asset = records[0];
+    assert.match(asset.sourceType, sourceType);
+    for (const field of ['sourcePage', 'sourceImage']) assert.equal(new URL(asset[field]).protocol, 'https:');
+    for (const field of ['credit', 'reuseBasis', 'teachingUse', 'visualReview']) assert.ok(asset[field]?.trim(), `${role}: ${field}`);
+    assert.match(asset.asset, /^\/assets\/course-v3\/section-6\//);
+    const assetPath = join(root, 'web', asset.asset.replace(/^\//, ''));
+    assert.equal(sha(readFileSync(assetPath)), asset.sha256, `${role}: local bytes must match the reviewed source.`);
+    const material = materials.find(item => item.id === materialId);
+    const figures = findElements(material.html, node => node.tag === 'figure' && node.attrs['data-s6-reference'] === role);
+    assert.equal(figures.length, 1, `${role} must appear in its matching teaching material.`);
+    const figure = figures[0];
+    assert.ok(Object.hasOwn(figure.attrs, 'data-s6-figure'), 'Use the existing enlargement affordance.');
+    const images = findElements(figure.html, node => node.tag === 'img');
+    assert.equal(images.length, 1);
+    const attrs = images[0].attrs;
+    assert.equal(resolve(root, 'web/course-v3/lesson-034', attrs.src), assetPath);
+    assert.ok(attrs.alt?.trim());
+    for (const dimension of ['width', 'height']) {
+      assert.ok(Number.isInteger(asset[dimension]) && asset[dimension] > 0);
+      assert.equal(Number(attrs[dimension]), asset[dimension]);
+    }
+    assert.ok(findElements(figure.html, node => node.tag === 'a' && node.attrs.href === asset.sourcePage).length, `${role} must expose its source link.`);
+  }
 });
 
 test('presence and existence examples follow the same six-character student ID rule', () => {

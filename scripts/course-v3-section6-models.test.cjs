@@ -52,6 +52,21 @@ test('firewall placement changes scope without pretending bypassed traffic was i
   assert.match(M.firewall({established:true}).frames.at(-1).conclusion,/malicious content/);
 });
 
+test('firewall traffic describes the protected server as destination inbound and source outbound', () => {
+  for (const placement of ['host','network']) for (const target of ['public','staff']) {
+    for (const direction of ['inbound','outbound']) {
+      const result = M.firewall({placement,target,direction,port:443});
+      const first = result.frames[0].lanes[0];
+      const request = first.items.find(item=>item.label==='Traffic').value;
+      assert.equal(first.label,direction==='inbound'?'EXTERNAL → PROTECTED':'PROTECTED → EXTERNAL');
+      assert.match(request,new RegExp(`${direction==='inbound'?'to':'from'} protected ${target} server`));
+      assert.match(request,/destination port 443/);
+      assert.equal(result.frames.at(-1).lanes[0].items.find(item=>item.label==='Request').value,request);
+      if(direction==='outbound') assert.equal(result.rule,3,'The protected server is the source; it does not become a remote destination filter.');
+    }
+  }
+});
+
 test('an anti-virus update adds recognition, quarantine and deletion remain different outcomes', () => {
   assert.equal(M.antivirus({sample:'recent',updated:false}).detected,false);
   assert.equal(M.antivirus({sample:'recent',updated:true}).detected,true);
@@ -71,6 +86,24 @@ test('local spyware removal and password replacement cannot recall a disclosed c
     assert.equal(result.frames.at(-1).lanes[1].items[0].value,'Recorded keystrokes retained');
   }
   assert.equal(M.antispyware({disclosed:false}).remoteCopy,false);
+});
+
+test('spyware recovery wording distinguishes an exposed password from a precautionary replacement', () => {
+  for (const disclosed of [false,true]) for (const replacePassword of [false,true]) {
+    const result = M.antispyware({disclosed,replacePassword});
+    const last = result.frames.at(-1);
+    assert.equal(result.oldCredentialExposed,disclosed);
+    assert.equal(result.oldCredentialReplaced,replacePassword);
+    if(disclosed) {
+      assert.match(last.caption,/exposed password/);
+      assert.match(last.caption,replacePassword?/not recalled/:/still knows/);
+    } else {
+      assert.match(last.caption,/no earlier disclosure/);
+      assert.doesNotMatch(last.caption,/exposed|still knows/);
+      assert.match(last.caption,replacePassword?/precaution/:/stops further capture/);
+    }
+    assert.match(last.lanes[0].items.find(item=>item.label==='Password status').value,replacePassword?/New password/:/Original password retained/);
+  }
 });
 
 test('encryption models the same reversible operation at both ends, including UTF-8 text', () => {
@@ -158,6 +191,9 @@ test('lab markup has independent controls and complete no-script computed walkth
   }
   const block=renderSection6Lab('parity',{id:'test-block',variant:'block'});
   assert.match(block,/data-s6-field="mode" value="block"/); assert.match(block,/role="tablist"/); assert.match(block,/Parity byte/);
+  const firewall=renderSection6Lab('firewall',{id:'test-firewall-labels'});
+  assert.match(firewall,/>Protected server</); assert.match(firewall,/>Destination port</);
+  assert.doesNotMatch(firewall,/>Destination server</);
   assert.throws(()=>renderSection6Lab('parity'),/unique, safe/);
   assert.throws(()=>renderSection6Lab('unknown',{id:'test'}),/Unknown/);
 });

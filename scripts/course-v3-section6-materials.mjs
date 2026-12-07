@@ -1,6 +1,8 @@
 import { renderSection6Lab } from './course-v3-section6-labs.mjs';
+import { renderKeyFlow } from './course-v3-section6-key-flows.mjs';
 import { checkDigitExample, checkDigitWeights, parityExample, blockCounts } from './course-v3-section6-examples.mjs';
 import securityModels from './course-v3-section6-models.js';
+import { readFileSync } from 'node:fs';
 
 // Editable teaching figures. Official extracts remain separate from these explanations.
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -18,6 +20,12 @@ const arrow = label => `<div class="s6-arrow"><span aria-hidden="true">→</span
 const strip = (...items) => `<div class="s6-diagram-strip">${items.join('')}</div>`;
 const material = (id, title, html) => ({ id, title, html });
 const check = (prompt, answer) => `<aside class="s6-callout"><h4>Pause and explain</h4><p>${prompt}</p><details class="exam-reveal s6-choice"><summary>Check your explanation — teacher-written</summary><p>${answer}</p></details></aside>`;
+const referenceAssets = new Map(JSON.parse(readFileSync(new URL('./course-v3-section6-teaching-assets.json', import.meta.url), 'utf8')).assets.filter(asset => asset.teachingRole).map(asset => [asset.teachingRole, asset]));
+const realReference = (role, title, caption, enlargeLabel) => {
+  const asset = referenceAssets.get(role);
+  if (!asset) throw new Error(`Missing Section 6 reference image: ${role}`);
+  return `<figure class="s6-visual s6-security-reference" data-s6-figure data-s6-reference="${role}" data-s6-enlarge-label="${esc(enlargeLabel)}"><h4>${title}</h4><p class="s6-reference-zoom-hint">Scroll sideways for image detail.</p><div class="s6-reference-image" tabindex="0" role="region" aria-label="${esc(title)} image"><img src="../..${esc(asset.asset)}" width="${asset.width}" height="${asset.height}" loading="lazy" decoding="async" alt="${esc(asset.alt)}"></div><figcaption><p>${caption}</p><p class="s6-reference-credit"><a href="${esc(asset.sourcePage)}">${esc(asset.credit)}</a> · <a href="${esc(asset.licenseUrl)}">${esc(asset.licenseLabel)}</a></p></figcaption></figure>`;
+};
 
 const icons = {
   file: '<path d="M20 7h22l12 12v38H20zM42 7v14h12M28 32h18M28 41h18M28 50h11"/>',
@@ -29,6 +37,70 @@ const icons = {
   fingerprint: '<path d="M10 35c0-16 9-26 22-26s22 10 22 26M17 42V30c0-10 6-15 15-15s15 7 15 17v12M24 51V31c0-6 3-9 8-9s8 4 8 9v17M32 31v25M11 43l-1 9M46 53l2-4"/>',
 };
 const icon = name => `<svg class="s6-icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${icons[name] ?? icons.file}</svg>`;
+function signatureFlowchart() {
+  const text = (x, y, value, cls = '', anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${esc(value)}</text>`;
+  const node = (x, y, w, h, title, detail, tone = '') => `<g class="s6-signature-node ${tone}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>${text(x + w / 2, y + 31, title, 's6-signature-node-title')}${text(x + w / 2, y + 57, detail, 's6-signature-node-detail')}</g>`;
+  const edge = path => `<path class="s6-signature-edge" d="${path}" marker-end="url(#s6-signature-map-arrow)"/>`;
+  const digest = securityModels.digest('Student AB012: 46');
+  return figure(`<p class="s6-signature-model-label">Digital signature · simplified exam model</p>
+    <p class="s6-signature-scroll-hint">Scroll sideways to follow the whole diagram.</p>
+    <div class="s6-signature-map-scroll" tabindex="0" role="region" aria-label="Complete digital signature flowchart; scroll horizontally on narrow screens">
+      <svg class="s6-signature-map" viewBox="0 0 1200 1210" role="img" aria-labelledby="s6-signature-map-title s6-signature-map-description">
+        <title id="s6-signature-map-title">From teacher to office: message, digest, signature and verification</title>
+        <desc id="s6-signature-map-description">The teacher hashes message M into digest D, then uses the teacher's private signing key to encrypt D into signature S in this simplified exam model. A separate readable copy of M and signature S travel to the office. The office hashes received message M′ with the same algorithm to get D1, and uses the previously verified teacher public key to recover D2 from S. If signature processing fails, reject it. Otherwise compare D1 with D2: a match supports unchanged signed content; a mismatch rejects the signature for the received content. Neither the private key nor a separate unsigned digest is sent.</desc>
+        <defs><marker id="s6-signature-map-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+        <rect class="s6-signature-lane s6-signature-teacher" x="2" y="2" width="1196" height="294" rx="14"/>
+        ${text(24, 38, 'TEACHER · SENDER', 's6-signature-lane-title', 'start')}
+        ${node(700, 62, 240, 70, 'Teacher’s private key', 'Signing pair · kept secret', 's6-signature-key')}
+        ${edge('M820 132V164')}
+        ${node(24, 168, 220, 76, 'Message M', 'Student AB012: 46')}
+        ${edge('M244 206H282')}
+        ${node(286, 168, 150, 76, '1 · Hash', 'H(M)', 's6-signature-process-node')}
+        ${edge('M436 206H474')}
+        ${node(478, 168, 165, 76, 'Digest D', digest, 's6-signature-digest')}
+        ${edge('M643 206H696')}
+        ${node(700, 168, 240, 76, '2 · Sign digest D', 'Encrypt D (exam model)', 's6-signature-process-node')}
+        ${edge('M940 206H982')}
+        ${node(986, 168, 190, 76, 'Signature S', 'Signed digest', 's6-signature-signed')}
+        ${edge('M134 244V371H386')}
+        ${text(247, 355, 'Readable copy of M', 's6-signature-edge-label')}
+        ${edge('M1081 244V411H814')}
+        ${text(974, 394, 'Copy of S', 's6-signature-edge-label')}
+        <g class="s6-signature-packet"><rect x="390" y="328" width="420" height="128" rx="12"/>
+          ${text(600, 359, '3 · Send from teacher to office', 's6-signature-node-title')}
+          ${text(600, 397, 'Message M  +  Signature S', 's6-signature-packet-data')}
+          ${text(600, 432, 'No private key is sent', 's6-signature-node-detail')}
+        </g>
+        ${text(24, 470, 'NETWORK TRANSFER', 's6-signature-lane-title', 'start')}
+        <rect class="s6-signature-lane s6-signature-office" x="2" y="500" width="1196" height="708" rx="14"/>
+        ${text(24, 537, 'OFFICE · RECEIVER', 's6-signature-lane-title', 'start')}
+        <path class="s6-signature-edge" d="M600 456V560"/>
+        ${edge('M600 560H270V580')}${edge('M600 560H790V580')}
+        ${node(130, 584, 280, 76, 'Received message M′', 'Use the content that arrived')}
+        ${node(670, 584, 240, 76, 'Received signature S', 'Keep it for verification', 's6-signature-signed')}
+        ${edge('M270 660V710')}${edge('M790 660V710')}
+        ${node(130, 714, 280, 80, '4 · Apply the same hash H', 'Calculate H(M′)', 's6-signature-process-node')}
+        ${node(670, 714, 240, 80, '5 · Verify signature', 'Decrypt S (exam model)', 's6-signature-process-node')}
+        ${node(945, 704, 231, 76, 'Teacher’s public key', 'Previously school-verified', 's6-signature-key')}
+        ${edge('M945 742H914')}
+        ${edge('M270 794V851')}${edge('M790 794V851')}
+        ${node(130, 855, 280, 76, 'New digest D1', 'D1 = H(M′)', 's6-signature-digest')}
+        ${node(670, 855, 240, 76, 'Recovered digest D2', 'D2 comes from signature S', 's6-signature-digest')}
+        ${edge('M910 781H932V893H956')}
+        ${node(960, 855, 216, 76, 'Cannot verify?', 'Reject the signature', 's6-signature-reject')}
+        ${edge('M270 931V1004H466')}${edge('M790 931V1004H734')}
+        <g class="s6-signature-decision"><path d="M600 948L730 1004L600 1060L470 1004Z"/>
+          ${text(600, 995, '6 · Compare', 's6-signature-node-title')}${text(600, 1022, 'Does D1 = D2?', 's6-signature-node-detail')}
+        </g>
+        <path class="s6-signature-edge" d="M600 1060V1084"/>
+        ${edge('M600 1084H270V1110')}${edge('M600 1084H810V1110')}
+        ${text(410, 1073, 'YES · MATCH', 's6-signature-edge-label')}${text(805, 1073, 'NO · MISMATCH', 's6-signature-edge-label')}
+        ${node(90, 1114, 360, 76, 'Signature accepted', 'Supports unchanged signed content', 's6-signature-accept')}
+        ${node(630, 1114, 360, 76, 'Signature rejected', 'Received content fails the check', 's6-signature-reject')}
+      </svg>
+    </div>`,
+    'The message remains readable: the digest is signed, not the message encrypted for confidentiality. Recovering a digest does not reverse the hash. A valid signature supports the sender and unchanged content; it does not prove that the original mark was correct. Actual signature algorithms differ from this simplified encrypt/decrypt model.');
+}
 const parityGrid = (id, rows, received = false) => {
   const counts = blockCounts(rows), x = 86, y = 52, size = 32;
   return `<svg class="s6-parity-figure" viewBox="0 0 430 238" role="img" aria-labelledby="${id}-title ${id}-description"><title id="${id}-title">${received ? 'Received block: row 2 and column 5 fail even parity' : 'Sender: three complete data rows and a column-parity byte'}</title><desc id="${id}-description">Rows: ${rows.join(', ')}. ${received ? 'The changed bit is row 2, column 5. It is 1 instead of the transmitted 0.' : 'The last bit of each data row is its parity bit. The last row supplies column parity.'}</desc>
@@ -101,53 +173,56 @@ const measures = [
     source('9618/13/O/N/23 · Q3(a)(iii) · passwords as a system protection measure (QP p4; MS p4).', '9618/13/O/N/25 · Q5(d), 4 marks · authentication and permissions protect database data (QP p8; MS p9).')),
   material('s6-encryption-overview', 'Encryption · protect readable content',
     exam('Encryption uses an algorithm and a key to transform readable plaintext into ciphertext. Someone intercepting it cannot understand the content without the appropriate decryption key. Section 6.1.6 follows the complete process.') +
-    '<p class="s6-callout">A key is a value used by the algorithm. In this encryption example the same secret value recovers the message. The signature example that follows uses two related keys with different jobs.</p>' +
+    '<p class="s6-callout">A key is a value used by the algorithm. This is <strong>symmetric encryption</strong>: the same secret key is used to encrypt and decrypt the message. Next, meet a different arrangement that uses two related keys.</p>' +
     renderSection6Lab('encryption', { id: 's6-encryption-overview-lab', variant: 'overview' }) +
     source('9618/11/M/J/25 · Q7(a), 3 marks · key, ciphertext and unreadability if intercepted (QP p12; MS p11).')),
+  material('s6-key-pair-basics', 'Meet the key pair: create, share and keep',
+    renderKeyFlow('pair', { id: 's6-key-pair-lab' })),
+  material('s6-public-key-encryption', 'Keep the message confidential: choose the receiver’s keys',
+    renderKeyFlow('encryption', { id: 's6-public-key-encryption-lab' })),
   material('s6-signature-problem', 'Why sign a message that anyone can read?',
     figure(strip(record('Teacher sends', 'Student AB012: 46'), arrow('Message changed in transit'), record('Office receives', 'Student AB012: 64')),
-      'The office must decide whether this is the unchanged message approved by the teacher. Readable text alone cannot answer that question. A digital signature supplies checking evidence about the sender and the signed content; hiding the message is a separate job.') +
-    check('If the office can still read the mark, does that show the signature has failed? What needs checking?', 'No. A signature need not hide the message. Check that the signed content verifies using the teacher’s trusted public key; a readable but altered message must fail that check.')),
+      'A digital signature checks the claimed sender and unchanged content while the message can remain readable.') +
+    check('If the office can still read the mark, does that show the signature has failed? What needs checking?', 'No. A signature need not hide the message. The office needs to check whether this is the unchanged content approved by the teacher. Being readable does not answer either question.')),
   material('s6-signature-digest', 'First compare the content: calculate a digest',
     figure(table('One hash algorithm, two messages', ['Message', 'Digest in this teaching model', 'What to compare'], [
       ['Student AB012: 46', securityModels.digest('Student AB012: 46'), 'Calculating again from exactly this message gives this same value.'],
       ['Student AB012: 64', securityModels.digest('Student AB012: 64'), 'Changing the two digits changes the value in this example.'],
-    ]), 'A hashing algorithm follows a fixed procedure to produce a fixed-length summary called a digest. Here both results contain eight hexadecimal characters. You need to understand the comparison, not calculate this demonstration’s hash by hand.') +
-    '<p class="s6-callout">The receiver hashes the message actually received. Different messages can share a digest, so a digest is not a unique identity for every possible message. It also does not establish whether the original mark is factually correct.</p>' +
-    check('Suppose someone replaces both the message and an unsigned digest with newly calculated values. Would matching digests alone identify the teacher?', 'No. Anyone who knows the hash algorithm can calculate a digest. The receiver needs evidence tied to the teacher, which is why the next step signs the digest using the teacher’s private key.')),
-  material('s6-signature-prerequisites', 'Bind the digest to the sender: two related keys',
-    figure(flow([['Teacher’s message', 'Start with the readable mark and calculate its digest.'], ['Create the digital signature', 'In this simplified exam model, the sender encrypts the digest using the sender’s private key.'], ['Check the signature', 'The receiver decrypts the signature using the corresponding sender public key, then compares the recovered digest with a fresh hash of the received message.']]) +
-      pair(panel('Private key', `${icon('lock')}<p>Kept secret by the sender. Used to create the signature.</p>`), panel('Trusted public key', `${icon('person')}<p>Available to the receiver and reliably associated with the sender. Used to check the signature.</p>`)),
-      'The keys have different jobs: the teacher’s secret key creates the signature; the corresponding trusted public key checks it. Knowing the public key does not provide the private key needed to create the teacher’s signature. Recovering the signed digest does not reverse the hash into the original message.') +
-    source('9618/11/M/J/25 · Q7(b), 5 marks · hash, digest, signature and receiver comparison (QP p12; MS p11).')),
-  material('s6-signature-process', 'Digital signatures · create, send and verify', renderSection6Lab('signature', { id: 's6-signature-lab' }) +
-    exam([
-      '<strong>Sender: hash.</strong> Apply the hashing algorithm to the message to produce a digest.',
-      '<strong>Sender: sign and send.</strong> Encrypt the digest using the sender’s private key to create the digital signature. Send the message and signature.',
-      '<strong>Receiver: recover and hash.</strong> Decrypt the signature using the corresponding sender public key to reproduce the digest. Hash the received message using the same hashing algorithm.',
-      '<strong>Receiver: compare.</strong> Compare the two digests. If they match, the document has not changed in this example.',
-    ]) + '<p class="s6-callout">The signature does not hide the message. Encryption for confidentiality is a separate operation.</p>' +
+    ]), 'A hash function calculates a fixed-length summary called a digest; changing this mark changes its digest.') +
+    '<p class="s6-callout">A digest alone proves neither who sent a message nor whether its content is true; different messages can share a digest.</p>' +
+    check('Suppose someone replaces both the message and an unsigned digest with newly calculated values. Would matching digests alone identify the teacher?', 'No. Anyone who knows the hash algorithm can calculate a digest. The office needs evidence that only the teacher can create but that the office can check. A matching unsigned digest does not supply that evidence.')),
+  material('s6-signature-prerequisites', 'Switch to the teacher’s signing key pair',
+    figure(pair(panel('Teacher’s private signing key', `${icon('lock')}<p>Teacher signs.</p>`),
+      panel('Teacher’s public signing key', `${icon('person')}<p>Office verifies.</p>`)),
+      'Both keys belong to the teacher; the office obtains the public key through a school-verified channel.') +
+    check('Does the office need the teacher’s private key?', 'No. The private key stays with the teacher; the office checks the signature using the corresponding teacher public key.')),
+  material('s6-signature-process', 'Digital signatures · sign, send and test',
+    renderKeyFlow('signature', { id: 's6-signature-lab' }) +
     source('9618/11/M/J/25 · Q7(b), 5 marks · creating and checking a digital signature (QP p12; MS p11).')),
-  material('s6-signature-contrast', 'Try three cases: unchanged, altered and wrong key',
-    table('Use the same original message and signature in all three cases', ['Run', 'Change only this input', 'What to watch'], [
-      ['1 · Unchanged', 'Replacement off; public key A', 'Compare the signed digest with the hash of the received message: they match.'],
-      ['2 · Altered in transit', 'Replacement on: room A becomes room B; keep public key A', 'The original signature stays fixed; the received-message digest differs.'],
-      ['3 · Wrong public key', 'Replacement off; select public key B', 'The content is unchanged, but this key cannot verify the signature made with private key A.'],
+  material('s6-signature-contrast', 'Digital signature: follow the complete data flow', signatureFlowchart()),
+  material('s6-encryption-vs-signature', 'Choose the owner, then the key',
+    table('Two purposes, two key pairs', ['Purpose', 'Teacher uses', 'Office uses'], [
+      ['Confidential message', 'Office public encryption key', 'Office private encryption key'],
+      ['Signed message', 'Teacher private signing key', 'Teacher public signing key'],
     ]) +
-    check('Predict each result before returning to the experiment. Then consider a new case: the teacher mistakenly signs mark 64 and it arrives unchanged. Can a passing signature check prove the real mark was 64?', 'Runs 1, 2 and 3 give PASS, FAIL and FAIL respectively. A signature can support the sender and unchanged signed content; it cannot establish that the teacher’s original value was true. An unchanged signed mistake can pass.')),
+    check('For a confidential reply, use a separate encryption pair: whose public key should the office choose?', 'The teacher’s public encryption key: the teacher is now the receiver and keeps the corresponding private key.') +
+    check('The office signs a notice using its signing pair: whose private key creates the signature?', 'The office’s private signing key: the office is now the signer, and the teacher verifies with the corresponding office public signing key.')),
   material('s6-biometrics', 'Biometrics · enrol first, then compare a new capture',
+    '<p>Biometric authentication uses a physical or behavioural characteristic. A fingerprint is one example.</p>' +
     figure('<div class="s6-biometric-lanes"><div><h4>Enrolment · first registration</h4>' + flow([['Capture', 'A sensor captures the legitimate user’s fingerprint or face.'], ['Extract features', 'Record distinguishing features as a reference template.'], ['Associate', 'Store the protected template with the correct account.']]) + '</div><div><h4>Authentication · later attempt</h4>' +
       strip(`<div class="s6-biometric-print">${icon('fingerprint')}<strong>New capture</strong></div>`, arrow('Compare features'), `<div class="s6-biometric-print">${icon('fingerprint')}<strong>Stored template</strong></div>`) +
       '<div class="s6-match-gate">Sufficient match? <span>Yes → accept the identity claim</span><span>No → reject or try again</span></div></div></div>' +
       table('A match is a decision, not certainty', ['Actual person', 'System decision', 'Meaning'], [['Registered user', 'Rejected', 'False rejection, for example after a poor capture.'], ['Impostor', 'Accepted', 'False acceptance: an incorrect match.']]),
-      'Biometric authentication uses a physical or behavioural characteristic. A match is followed by a separate access-rights decision. The face-recognition exam example also includes AI training; that is not a required step to describe every biometric device.') +
-    figure('<svg class="s6-biometric-feature" viewBox="0 0 430 120" role="img" aria-label="Simplified fingerprint ridges: the circled point is a ridge ending, where the middle ridge stops."><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M20 30C70 15 135 15 220 30M20 60C70 45 120 45 170 60M20 90C70 75 135 75 220 90"/><circle cx="170" cy="60" r="13"/><path d="M184 60H245"/></g><text x="255" y="65" class="s6-grid-label">Ridge ending</text></svg>',
-      'The circled ridge ending is one identifiable feature: a point where a ridge stops. A reference template can record the positions and directions of such features. Compare corresponding features in a fresh capture, allowing for capture variation. This simplified drawing illustrates one feature; one matching point alone does not authenticate a person, and you do not need to calculate a matching score.') +
+      'A match is followed by a separate access-rights decision. The face-recognition exam example also includes AI training; that is not a required step to describe every biometric device.') +
     exam('Capture the user’s biometric features and compare them with the stored reference for that user. A sufficient match permits authentication. Examples include fingerprints, facial features and iris patterns.') +
     source('9618/11/M/J/24 · Q5(c)(ii), 4 marks · capture a face, analyse features and determine a likely match (QP p12; MS p6).') +
     '<figure class="s6-visual s6-fingerprint-reference" data-s6-figure><img src="../../assets/course-v3/section-6/nist-biometric-fingerprints.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="NIST illustration containing six coloured fingerprint images with visible ridge patterns."><figcaption><strong>Fingerprint features in context.</strong> Notice the ridge patterns. The colours illustrate the fingerprints; they are not authentication scores. This image supplements the capture-and-compare process above. Credit: <a href="https://www.nist.gov/image/biometric-fingerprints-colored">N. Hanacek/NIST</a>.</figcaption></figure>'),
   material('s6-firewall-first-rule', 'A first firewall decision: may this request reach the website?',
-    '<p>A firewall is a security system that checks and filters network traffic using configured rules. It can be implemented in software on a computer or in a network device.</p>' +
+    '<p>A firewall is a security system that checks network traffic and applies configured rules to allow or block it.</p>' +
+    '<div class="s6-security-gallery">' +
+    realReference('firewall-software', 'Software firewall · on a computer', 'Gufw configures the computer’s UFW firewall. This historical screenshot shows incoming traffic denied by default, with no custom rules listed.', 'Enlarge software firewall') +
+    realReference('firewall-hardware', 'Hardware firewall · a dedicated device', 'This FortiGate 6501F appliance is a hardware firewall. Between networks, a firewall applies rules to traffic that passes through it.', 'Enlarge hardware firewall') +
+    '</div><p class="s6-callout">Both forms apply rules. A hardware appliance also runs firewall software; a network firewall can also be software based.</p>' +
     figure(strip(record('Outside the school', 'Incoming TCP request'), arrow('Pass through firewall'), record('School public server', 'Requested service')) +
       table('A deliberately small rule set for new incoming requests', ['Rule', 'Meaning', 'Decision'], [
         ['1 · Public web server, TCP port 443', 'The request is for the school’s secure website.', 'Allow'],
@@ -157,12 +232,17 @@ const measures = [
   material('s6-firewall-process', 'Extend the firewall example: direction, connections and location',
     '<aside class="s6-callout"><h4>Try one change at a time</h4><ol><li><strong>Set the starting case:</strong> Network boundary, Inbound, Public web server; both checkboxes off.</li><li><strong>Compare two ports:</strong> run once with 443, then again with 22.</li><li><strong>Extend the comparison:</strong> return to the starting case, then change one condition: an existing permitted connection, traffic direction, firewall location, or a path that bypasses the filter.</li></ol><p>This extended model adds existing-connection and outgoing rules to the first example.</p></aside>' +
     renderSection6Lab('firewall', { id: 's6-firewall-lab' }) +
-    exam('A firewall checks incoming and outgoing traffic against configured rules, such as permitted addresses or ports. It allows matching traffic and blocks traffic that fails the rules. A host firewall protects one computer; a network firewall filters traffic that crosses the network boundary.') +
+    exam('A firewall checks incoming and outgoing traffic against configured rules, using information such as addresses, ports and protocol. It applies the matching rule’s allow or block action. A host firewall protects one computer; a network firewall filters traffic crossing its network boundary.') +
     source('9618/11/M/J/24 · Q5(c)(i), 3 marks · incoming/outgoing traffic, rules and blocking (QP p12; MS p6).', '9618/12/M/J/24 · Q3(a)(i), 3 marks · this question excludes authentication (QP p5; MS p5).')),
-  material('s6-antivirus-process', 'Anti-virus software · recognise and isolate infection', '<p class="s6-callout">A <strong>virus signature</strong> is a pattern used to recognise known malicious code. In this experiment V1 and V2 label those patterns; the detection database lists the patterns it recognises. A virus signature is different from a private-key digital signature used to verify a message.</p>' + renderSection6Lab('antivirus', { id: 's6-antivirus-lab' }) +
+  material('s6-antivirus-process', 'Anti-virus software · recognise and isolate infection',
+    realReference('antivirus', 'Anti-virus · ClamTk / ClamAV test detection', '<strong>EICAR is a harmless test file, not a real virus.</strong> ClamTk shows its detection and a Quarantine action; the open Analysis window lists several engines’ reports.', 'Enlarge anti-virus screenshot') +
+    '<p class="s6-callout">A <strong>virus signature</strong> is a pattern used to recognise known malicious code. In this experiment V1 and V2 label those patterns; the detection database lists the patterns it recognises. A virus signature is different from a private-key digital signature used to verify a message.</p>' + renderSection6Lab('antivirus', { id: 's6-antivirus-lab' }) +
     exam('Anti-virus software scans files or memory for known virus signatures and may monitor suspicious behaviour. When it detects a virus, it blocks execution, quarantines the infected file or removes the infection. Update its definitions so that it can recognise newly identified viruses.') +
     source('9618/13/M/J/23 · Q6(b), 2 marks · scanning, known definitions, isolation or removal (QP p11; MS p9).', '9618/13/O/N/23 · Q8(c), 3 marks · reducing malware risks (QP p12; MS p9).')),
-  material('s6-antispyware-process', 'Anti-spyware · detect collection and stop further disclosure', renderSection6Lab('antispyware', { id: 's6-antispyware-lab' }) +
+  material('s6-antispyware-process', 'Anti-spyware · detect collection and stop further disclosure',
+    '<p>Spyware secretly monitors activity or collects information. Anti-spyware detects and disables or removes it; modern anti-virus products often include this protection.</p>' +
+    realReference('antispyware', 'Integrated anti-spyware · Microsoft Defender Antivirus', 'Microsoft Defender Antivirus includes anti-spyware protection. Its actions can be reviewed in the Windows Security app; this screenshot shows the history page without a detected threat.', 'Enlarge anti-spyware screenshot') +
+    renderSection6Lab('antispyware', { id: 's6-antispyware-lab' }) +
     exam('Anti-spyware scans for recognised spyware or suspicious monitoring activity and removes, disables or quarantines it. Keep its definitions updated. Removing spyware stops further local collection, but does not retrieve information already sent to another person.') +
     source('9618/13/M/J/23 · Q6(b), 2 marks · anti-spyware is an accepted protection tool (QP p11; MS p9).')),
   material('s6-complementary-controls', 'Use complementary controls',
@@ -225,7 +305,9 @@ const precautions = [
 ];
 
 const dataProtection = [
-  material('s6-encryption-full', 'Encryption · follow plaintext, ciphertext and the key', renderSection6Lab('encryption', { id: 's6-encryption-full-lab', variant: 'full' })),
+  material('s6-encryption-full', 'Encryption · follow plaintext, ciphertext and the key',
+    '<p class="s6-callout">This experiment revisits <strong>symmetric encryption</strong>: encrypt and decrypt using the same secret key. For the other arrangement, recall <a href="../lesson-034/#s6-public-key-encryption">public-key encryption using the receiver’s public key and corresponding private key</a>.</p>' +
+    renderSection6Lab('encryption', { id: 's6-encryption-full-lab', variant: 'full' })),
   material('s6-encryption-description', 'Describe the complete encryption process',
     figure(flow([['Plaintext', 'Start with readable data such as “Student AB012: 46”.'], ['Encrypt', 'Apply an encryption algorithm with the encryption key.'], ['Ciphertext', 'Store or transmit the transformed data. An interceptor sees this protected form.'], ['Decrypt', 'The authorised recipient uses the appropriate decryption algorithm and key.'], ['Recovered plaintext', 'With the correct key, the recipient recovers the original readable message.']]),
       'The algorithm specifies the transformation; the key controls it. Protect the key as well as the ciphertext. This chapter’s interactive cipher is a teaching example, not a claim about the strength of a production encryption system.') +

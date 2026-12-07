@@ -1,5 +1,22 @@
 # Section 6 source review
 
+## Real security-product references, 2026-12-07
+
+The standalone ridge-ending figure and explanation were removed. The biometric enrolment, feature-template comparison and authentication teaching remain. The [2027–2029 syllabus, Version 3, p24](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=24) names biometrics, firewall, anti-virus and anti-spyware; the removed detail is not a separately named requirement.
+
+Four real reference images are stored locally with source pages, licenses, dimensions, SHA-256 hashes and visual checks in `scripts/course-v3-section6-teaching-assets.json`:
+
+| Topic | Reference | What the picture supports |
+|---|---|---|
+| Software firewall | Historical Gufw interface, GPL 2 or later | Enabled firewall, default deny for incoming traffic, empty custom-rule list. The rule-entry controls are not active rules. |
+| Hardware firewall | FortiGate 6501F appliance, Premeditated / Wikimedia Commons, CC BY-SA 4.0 | A real dedicated firewall with network ports; no configuration or performance is inferred from its appearance. The local file is Wikimedia's proportional 1280 px thumbnail. |
+| Anti-virus | ClamTk / ClamAV EICAR test detection, GPL 2 or later / Artistic 1.0 | A test signature and quarantine/delete actions. EICAR is harmless; the foreground Analysis window contains several engines' reports, not only local ClamAV results. |
+| Integrated anti-spyware | Microsoft Defender Antivirus / Windows Security, Microsoft screenshot permission | The Protection history page where protection actions can be reviewed. This particular image has no detected or quarantined threat. The whole screenshot and required Microsoft credit are retained. |
+
+The [Canadian Centre for Cyber Security firewall guidance](https://www.cyber.gc.ca/en/guidance/firewall-security-considerations-itsap80039) distinguishes hardware/software implementation from network/host deployment: network firewalls can be software based. The classroom examples therefore do not make these categories equivalent. A matching rule's action may be allow or block; the port-rule experiment does not inspect file contents for malware.
+
+[Microsoft's protection-history documentation](https://support.microsoft.com/en-us/windows/security/windows-security/protection-history-in-the-windows-security-app) distinguishes quarantine from removal. Its [anti-malware FAQ](https://support.microsoft.com/en-us/defender/antivirus-and-antimalware-software-faq) confirms that protection against viruses and spyware can be integrated into one product. The [EICAR reference](https://www.eicar.org/download-anti-malware-testfile/) establishes that the pictured sample is a test file. These sources support the mechanisms and captions, not product recommendations or additional exam requirements.
+
 Reviewed 2026-11-16. The original 9618 question papers and mark schemes were read from the teacher-owned archive at `/Users/kw/Documents/Teaching/AS CS 9618/past-papers`. The search covered all 18 Paper 1 variants from May/June and October/November 2023–2025. This is a source and assessment review, not evidence that every taught detail has appeared in an examination.
 
 ## Checkpoint selections
