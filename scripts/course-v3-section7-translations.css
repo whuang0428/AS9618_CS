@@ -1,0 +1,49 @@
+.s7-classroom [data-s7-translation] {
+  cursor: help;
+}
+.s7-classroom [data-s7-translation]:hover,
+.s7-classroom [data-s7-translation]:focus-visible,
+.s7-classroom [data-s7-translation-active] {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #8ba49c;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.s7-classroom [data-s7-translation]:focus-visible {
+  outline: 2px solid #146576;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.s7-classroom .s7-translation-hint {
+  margin: .5rem 0 0;
+  color: #536860;
+  font-size: .85rem;
+}
+.s7-classroom .s7-translation-tooltip {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 24px));
+  max-height: min(320px, calc(100dvh - 24px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 17px;
+  border: 1px solid #a7c4b8;
+  border-radius: 10px;
+  background: #f3faf6;
+  color: #173e35;
+  box-shadow: 0 8px 28px #173e352e;
+  font: 500 17px/1.75 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  user-select: text;
+}
+.s7-classroom .s7-translation-tooltip[hidden] { display: none; }
+@media print {
+  .s7-classroom .s7-translation-tooltip,
+  .s7-classroom .s7-translation-hint { display: none !important; }
+  .s7-classroom [data-s7-translation] { text-decoration: none; outline: none; }
+}

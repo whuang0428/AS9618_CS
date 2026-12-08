@@ -1,5 +1,25 @@
 # Section 6 source review
 
+## Worm syllabus scope and real threat images, 2026-12-08
+
+The live Cambridge [2027–2029 syllabus, Version 3](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=24) was checked against the [official update](https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf). Page 24, AS section 6.1, names malware (virus, spyware), hackers, phishing and pharming; neither worm nor worms appears in the complete document. Page 11 maps AS to Papers 1–2 and sections 1–12. The 2024–2025 and 2026 official syllabuses have the same p24 threat list. This supports treating worm as unlisted supplementary material, not claiming that the word can never appear in an examination scenario. No new compulsory worm topic was added.
+
+Five original photographs/screenshots were inspected and copied locally with author, source, licence, dimensions and SHA-256 recorded in `scripts/course-v3-section6-teaching-assets.json`. These are static illustrations; no malware or scanning program was downloaded or run.
+
+- **Virus (Windows):** a 9 August 2015 Microsoft Community contributor screenshot of Windows 10 Defender reporting Virus:Win32/Sality.AT. The Microsoft threat description independently identifies Sality.AT as a file-infector. The unchanged image supports detection, not a visible replication sequence or proof of complete removal. The migrated contributor is labelled Anonymous. Microsoft terms and the source are recorded; no Creative Commons or public-domain licence is claimed. External redistribution permission was not established by this source check.
+- **Spyware:** FlippyFlink’s PyKeylogger example log, with its attribution and GPL screenshot terms retained. It shows typed text and application-window titles; the caption identifies demonstration data and does not invent a victim or secret installation.
+- **Hackers:** Gordon Lyon’s historical Zenmap interface, licensed as a GPL screenshot on Commons. It shows services on a host, not a completed intrusion. The caption distinguishes authorised testing from an attacker finding targets; the original unauthorised-access explanation remains the teaching definition.
+- **Phishing:** Chris Lappas’s CC BY-SA 4.0 screenshot of an English email impersonating Apple. The visible account-lock warning and verification button support the caption. The source’s partly obscured recipient details are preserved; no destination link was opened or added as a working lesson link.
+- **Pharming:** CCPSupporter’s CC BY-SA 4.0 DNS-hijacking record. It supports the changed name-to-address mechanism only. The caption does not relabel this record as a confirmed fake-login or credential-theft incident; the existing pharming diagram supplies that complete process.
+
+Each image remains unedited, and has a named enlarge control in the lesson. The presentation gives each image a separate screen so the original cannot crowd out the mechanism diagram. Full citations remain accessible in the figure’s source notes.
+
+## Biometric examples beside the fingerprint image, 2026-12-08
+
+A new source check searched the local **2023–2025 Paper 1** archive: May/June and October/November variants 11/12/13, 18 question papers and 18 mark schemes, totalling 491 pages. Keyword matches were checked against the original page images. **9618/11 M/J 2024 Q5(c)(ii), QP p12 / MS p6**, explicitly uses facial recognition as biometric authentication; **9618/11 M/J 2025 Q4(a), QP/MS p7**, also uses facial recognition to identify a customer and associate an account. E6S05 (9618/13 O/N 2025 Q5(d), MS p9) mentions biometrics without specifying a type. Speech-to-text for food orders, face detection for camera focus and face-to-face communication were excluded.
+
+The short list next to **Fingerprint features in context** therefore labels facial recognition with its exact QP/MS reference, and fingerprint recognition and iris recognition as additional teaching examples. The latter two were not found as named methods in the checked set; this is not a claim about every historical paper. The local archive does not include 2021 or 2022, and no prediction of a future exam question is made. The NIST image and credit remain unchanged.
+
 ## Anti-spyware example simplification, 2026-12-08
 
 The official MS pages were inspected again: **9618/13 M/J 2023 Q6(b), MS p9** supports scanning/checking a database of known spyware, removal or quarantine, and updates. **9618/13 O/N 2023 Q8(c), MS p9** supplies the broader anti-malware points of regular scans, quarantine/removal and definition updates. Their totals remain two marks for the two-software question and three marks respectively; the three demonstration steps are not labelled as three awarded marks. **E047: 9618/12 O/N 2023 Q5(c), MS p6**, and **E6S02: 9618/12 O/N 2025 Q5(e), MS p8**, explicitly associate spyware with secretly recording activity/keystrokes and sending records to another person.

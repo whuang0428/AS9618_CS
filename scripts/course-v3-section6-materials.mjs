@@ -216,7 +216,7 @@ const measures = [
       'A match is followed by a separate access-rights decision. The face-recognition exam example also includes AI training; that is not a required step to describe every biometric device.') +
     exam('Capture the user’s biometric features and compare them with the stored reference for that user. A sufficient match permits authentication. Examples include fingerprints, facial features and iris patterns.') +
     source('9618/11/M/J/24 · Q5(c)(ii), 4 marks · capture a face, analyse features and determine a likely match (QP p12; MS p6).') +
-    '<figure class="s6-visual s6-fingerprint-reference" data-s6-figure><img src="../../assets/course-v3/section-6/nist-biometric-fingerprints.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="NIST illustration containing six coloured fingerprint images with visible ridge patterns."><figcaption><strong>Fingerprint features in context.</strong> Notice the ridge patterns. The colours illustrate the fingerprints; they are not authentication scores. This image supplements the capture-and-compare process above. Credit: <a href="https://www.nist.gov/image/biometric-fingerprints-colored">N. Hanacek/NIST</a>.</figcaption></figure>'),
+    '<figure class="s6-visual s6-fingerprint-reference" data-s6-figure><img src="../../assets/course-v3/section-6/nist-biometric-fingerprints.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="NIST illustration containing six coloured fingerprint images with visible ridge patterns."><figcaption><strong>Fingerprint features in context.</strong> Notice the ridge patterns. The colours illustrate the fingerprints; they are not authentication scores. This image supplements the capture-and-compare process above.<ul class="s6-facts"><li><strong>Facial recognition</strong> — QP + MS: 9618/11 M/J24 Q5(c)(ii).</li><li><strong>Fingerprint recognition</strong> — additional teaching example.</li><li><strong>Iris recognition</strong> — additional teaching example.</li></ul>Credit: <a href="https://www.nist.gov/image/biometric-fingerprints-colored">N. Hanacek/NIST</a>.</figcaption></figure>'),
   material('s6-firewall-first-rule', 'A first firewall decision: may this request reach the website?',
     '<p>A firewall is a security system that checks network traffic and applies configured rules to allow or block it.</p>' +
     '<div class="s6-security-gallery">' +
@@ -248,15 +248,16 @@ const measures = [
     exam('Anti-spyware scans for recognised spyware or suspicious monitoring activity and removes, disables or quarantines it. Keep its definitions updated. Removing spyware stops further local collection, but does not retrieve information already sent to another person.') +
     '<details class="s6-antispyware-extension"><summary>Optional extension: information already sent</summary><p>Removing spyware stops further collection and transmission. Information already sent may still be held by the recipient. If a password was exposed, replace it through a trusted system; changing it does not retrieve the earlier records.</p></details>' +
     source('9618/13/M/J/23 · Q6(b), 2 marks · anti-spyware is an accepted protection tool (QP p11; MS p9).')),
-  material('s6-complementary-controls', 'Use complementary controls',
-    table('Different controls answer different questions', ['Control', 'Question it answers', 'What still needs another control'], [
-      ['Account + authentication', 'Does this evidence match the claimed identity?', 'Which files may this account read or change?'],
-      ['Access rights', 'May this account perform this operation?', 'Is the supplied value accurate?'],
-      ['Firewall', 'May this traffic pass the configured rules?', 'Does permitted traffic contain malicious software?'],
-      ['Anti-virus / anti-spyware', 'Can this software recognise and stop the detected malware?', 'What about a new, unrecognised threat or information already disclosed?'],
-      ['Encryption', 'Can someone without the key read this copy?', 'Can the service run, and has a signed message changed?'],
-      ['Digital signature', 'Does the signed content verify against the sender’s trusted public key?', 'Can another person read an unencrypted message?'],
-    ]) + '<p class="s6-callout">Choose the measure for the stated risk, then explain its mechanism. Naming several products is not a substitute for describing how one protects the system or data.</p>'),
+  material('s6-complementary-controls', 'Security methods · when to use each one',
+    table('Match the method to the situation', ['Method', 'Typical situation'], [
+      ['Authentication · passwords / biometrics', 'Signing in to an account: check the supplied password or biometric data against the stored record.'],
+      ['Access rights', 'Students may view their marks, but only teachers may edit them: set read and write permissions.'],
+      ['Firewall', 'Network traffic must be filtered: allow or block incoming and outgoing traffic using rules.'],
+      ['Anti-virus', 'A downloaded file may contain a virus: scan it, then quarantine or remove a detected infection.'],
+      ['Anti-spyware', 'A program secretly records keystrokes: detect and remove the spyware.'],
+      ['Encryption', 'A laptop may be stolen or a message intercepted: keep the data unreadable without the decryption key.'],
+      ['Digital signature', 'Receiving a signed document: verify the sender and check that the signed content is unchanged.'],
+    ]) + '<p class="s6-callout">Use more than one method when a situation has several risks.</p>'),
 ];
 
 const threats = [
@@ -265,23 +266,27 @@ const threats = [
       flow([['Arrive', 'An infected file or program reaches the computer, for example in a download.'], ['Execute', 'The user or system runs the infected host, activating the virus.'], ['Replicate', 'The virus copies itself into other suitable files or programs.'], ['Damage or disrupt', 'The virus may change or delete files or interfere with normal operation.']]),
       'A virus is malicious code that attaches to a host and replicates when the infected host runs. Replication and damage are separate features: the way it spreads is not the same as its harmful effect.') +
     facts(['A virus is a type of malware.', 'An unopened infected file can be present without its code having run.', 'Copying a file is not itself proof that a virus infected it.']) +
+    realReference('virus-example', 'Windows example · a file virus is detected', 'Windows Defender on Windows 10 reports Virus:Win32/Sality.AT, a virus that infects other program files. This 2015 screenshot shows detection; it does not show the virus spreading.', 'Enlarge Windows virus screenshot') +
     source('9618/11/O/N/25 · Q8(a), 2 marks across two threats · self-replication and file modification/deletion identify the virus description (QP p14; MS p13).')),
   material('s6-spyware-route', 'Spyware · secretly collect and send information',
     figure(strip(`<div class="s6-object">${icon('computer')}<strong>User activity</strong><span>Typing a login or browsing</span></div>`, arrow('Secret capture'), record('Spyware log', 'Keys / sites / details', 'Collected without informed permission'), arrow('Transmit'), `<div class="s6-object">${icon('person')}<strong>Third party</strong><span>Receives the captured information</span></div>`) +
       '<div class="s6-callout"><strong>The original document can stay unchanged.</strong> The problem is the secret collection and disclosure.</div>',
       'Spyware is malware that monitors activity or collects information without the user’s knowledge. A keylogger is one example. The information may be stored and sent to a third party.') +
     facts(['It does not need to replicate like a virus.', 'The target can be passwords, browsing activity or other private information.', 'Deleting local spyware does not erase copies already sent away.']) +
+    realReference('spyware-example', 'Real example · recorded keystrokes', 'This PyKeylogger demonstration log records typed text and application-window titles. Secret recording of this kind can expose private information; this sample is not a record of a victim being attacked.', 'Enlarge keylogger log') +
     source('9618/12/O/N/23 · Q5(c), 4 marks across phishing and spyware · monitoring, keystrokes and disclosure (QP p8; MS p6).')),
   material('s6-hacker-route', 'Hackers · gaining access without authorisation',
     figure(strip(`<div class="s6-object">${icon('person')}<strong>Unauthorised person</strong><span>Attempts to enter the system</span></div>`, arrow('Stolen password or software weakness'), `<div class="s6-object">${icon('computer')}<strong>Protected system</strong><span>Access is not legitimately permitted</span></div>`) +
       table('Possible consequences after unauthorised access', ['Read', 'Modify', 'Delete / disrupt'], [['Copy confidential records.', 'Change records or settings.', 'Remove files or prevent authorised use.']]),
       'In this security topic, hacking means unauthorised access to a computer system or its data. The person may use guessed or stolen passwords or exploit a software weakness.') +
     facts(['A person is the actor; a virus or spyware is software.', 'A stolen correct password may pass the login check without making the access authorised.', 'Do not assume every successful intrusion deletes data; identify the stated consequence.']) +
+    realReference('hacker-example', 'Real tool · finding network services', 'Zenmap lists a host’s network services. Such tools can support authorised security testing or help an attacker find targets; this screenshot does not show a successful intrusion.', 'Enlarge network-scanning interface') +
     source('9618/12/O/N/25 · Q5(e), 3 marks · unauthorised access and suitable precautions (QP p9; MS p8).')),
   material('s6-phishing-route', 'Phishing · a deceptive message prompts the victim to act',
     figure('<div class="s6-message"><div class="s6-message-head"><strong>Simulated email · no working links</strong><span>Claims to be: School account support</span></div><h4>“Your account closes today”</h4><p>“Follow this link and enter your password to keep your account.”</p><div class="s6-fake-link">school-account-help.example · imitation sign-in page</div></div>' +
       flow([['Impersonate', 'The message claims to come from a trusted organisation.'], ['Persuade', 'An urgent request encourages a click, reply or disclosure.'], ['Collect', 'The victim supplies passwords or personal details to the attacker.']]),
       'Phishing is a social-engineering attack. The deception works through the victim’s response; malware does not have to be installed for the attacker to obtain the information.') +
+    realReference('phishing-example', 'Real example · an email impersonating Apple', 'The email claims the account is locked and asks the reader to verify it. A trusted-looking identity and an urgent request encourage the victim to follow the link.', 'Enlarge phishing email') +
     source('9618/12/O/N/23 · Q5(c) · phishing email description (QP p8; MS p6).', '9618/13/O/N/23 · Q8(b), 2 marks · compare phishing with pharming (QP p12; MS p8).')),
   material('s6-pharming-route', 'Pharming · the destination changes despite the intended address',
     '<p>Recall <a href="../lesson-014/#dns-delivery">Section 2: resolve the name, then request the page</a>. The name lookup supplies an IP address; the web server at the destination supplies the page. Here the lookup result changes while the typed domain stays the same.</p>' +
@@ -290,6 +295,7 @@ const threats = [
       '<div class="s6-callout">The user may type the genuine domain. Malicious changes to name resolution or local configuration redirect the request to another destination.</div>',
       'These IP addresses are reserved documentation examples. Pharming redirects a user to a fake website, where private information may be collected. Unlike the phishing email route, it need not depend on persuading the victim to click the supplied link.') +
     facts(['Both phishing and pharming can imitate a trusted organisation and seek personal information.', 'Phishing centres on a deceptive message and user response.', 'Pharming centres on a changed route to a website.']) +
+    realReference('pharming-example', 'Real mechanism · a changed DNS answer', 'This published DNS-hijacking record returns an unrelated IP address for the requested domain. It illustrates the changed lookup that can enable pharming; a fake website is not shown.', 'Enlarge DNS lookup record') +
     source('9618/13/O/N/23 · Q8(b), 2 marks · one difference and one similarity (QP p12; MS p8).', '9618/11/O/N/25 · Q8(a) · identifying pharming from redirection (QP p14; MS p13).')),
 ];
 

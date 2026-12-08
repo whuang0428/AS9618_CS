@@ -208,13 +208,23 @@ const runtimeSources = {
   7: ['classroom.mjs', 'classroom.js', 'classroom.css', 'materials.css', 'ai.css', 'models.js', 'labs.js'],
   8: ['classroom.mjs', 'classroom.js', 'classroom.css', 'dbms.mjs', 'dbms.js', 'dbms-worker.js', 'dbms-store.js', 'dbms-data.mjs', 'dbms.css'],
 };
+// Optional activities with an isolated owner do not change other materials'
+// dependencies. Shared controllers and styles remain in runtimeSources above.
+const materialRuntimeSources = {
+  's6-passwords': ['scripts/course-v3-section6-password-flash.js', 'scripts/course-v3-section6-password-flash.css'],
+  ...Object.fromEntries([
+    's7-bcs', 's7-ieee', 's7-professional-purpose', 's7-professional-duties',
+    's7-membership-ms', 's7-code-purpose-ms',
+  ].map(id => [id, ['mjs', 'js', 'css'].map(extension => `scripts/course-v3-section7-translations.${extension}`)])),
+};
+function sourceHashes(files) {
+  return Object.fromEntries(files.map(file => [file, sha256(readFileSync(join(projectRoot, file)))]));
+}
 function runtimeHashes(section) {
   const files = runtimeSources[section].map(suffix => `scripts/course-v3-section${section}-${suffix}`);
   files.push('scripts/course-v3-classroom.css');
   if (section === 5) files.push('scripts/course-v3-section4-models.js');
-  return Object.fromEntries(files.map(file => {
-    return [file, sha256(readFileSync(join(projectRoot, file)))];
-  }));
+  return sourceHashes(files);
 }
 function assetHashes(html) {
   const result = {};
@@ -237,6 +247,7 @@ export async function loadActiveInventory() {
   const lessons = courseV3Lessons.filter(lesson => lesson.section >= 4 && lesson.section <= 8).sort((a, b) => a.sequenceIndex - b.sequenceIndex);
   const pool = courseV3Lessons.flatMap(lesson => lesson.pastPaperQuestions);
   const hashes = Object.fromEntries([4, 5, 6, 7, 8].map(section => [section, runtimeHashes(section)]));
+  const materialHashes = Object.fromEntries(Object.entries(materialRuntimeSources).map(([id, files]) => [id, sourceHashes(files)]));
   const materials = [];
   for (const lesson of lessons) {
     const section = lesson.section, module = modules[section - 4], journey = module[`section${section}Journey`][lesson.sequenceIndex];
@@ -263,7 +274,7 @@ export async function loadActiveInventory() {
           scope: material.optional ? 'optional' : 'core', objectiveIds: [...(material.objectiveIds ?? group.objectiveIds ?? [])],
           objectiveMapping: material.objectiveIds ? 'material' : 'inherited-group',
           order: [lesson.sequenceIndex, groupIndex, materialIndex], html,
-          runtimeHashes: hashes[section], assetHashes: assetHashes(html),
+          runtimeHashes: materialHashes[id] ? { ...hashes[section], ...materialHashes[id] } : hashes[section], assetHashes: assetHashes(html),
         };
         Object.assign(item, inspectEvidenceHtml(html));
         item.contentHash = materialFingerprint(item);

@@ -4699,12 +4699,12 @@
         "s6-authentication",
         "s6-permissions"
       ],
-      "contentHash": "ac3726878959e3105eee9c8c7e8ef5109ea5487aa7dacd8dbd60ed477a6d98d4",
+      "contentHash": "69d87bfa05a0df539cfb85830ff2c44f1cf32c0c28cf3288a70950ec6a98a240",
       "independentReview": {
         "reviewer": "/root/deck_runtime",
         "status": "pass",
-        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 222776a6e158ecddc2702fdd046b0d7d958575b121169ad3a1a707a15cc8788a）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。",
-        "contentHash": "ac3726878959e3105eee9c8c7e8ef5109ea5487aa7dacd8dbd60ed477a6d98d4",
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 222776a6e158ecddc2702fdd046b0d7d958575b121169ad3a1a707a15cc8788a）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。\n2026-12-08 独立增量复核：新增 JS/CSS 仅关联本材料，原正文和共享依赖不变。实际 Chrome 验证空白起始、两字符串依次显示约 500.4/501ms、期间 Next/Replay 锁定、自动回空白、Replay/Esc、全屏、导航取消及放大原节点返回。活动是可选课堂回忆，不据此判断密码强度。",
+        "contentHash": "69d87bfa05a0df539cfb85830ff2c44f1cf32c0c28cf3288a70950ec6a98a240",
         "reviewedOn": "2026-12-08"
       },
       "initialStatus": "pass",
@@ -5213,12 +5213,12 @@
         "s6-biometric-template",
         "s6-biometric-errors"
       ],
-      "contentHash": "077398912c34bfda4b5ec7a5d7f22cc67c88fa3709ba3fa79d928e7a3e7b96b0",
+      "contentHash": "7410fbf9ef6c0b9e14aa90ce2e5a22650c4ebf7d31db8d819c18b9f9f3861816",
       "independentReview": {
         "reviewer": "/root/deck_runtime",
         "status": "pass",
-        "notes": "独立冷读删除结果：ridge-ending图/位置方向解释已去除；physical/behavioural定义在流程前，注册时采集、提取模板、关联账户与认证时新捕获/匹配仍完整；保留false acceptance/rejection和认证/权限分离。1366/390实际页面与原NIST插图已检查。Cambridge 2027–2029 syllabus v3 p24要求biometrics而不要求该细节图。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。",
-        "contentHash": "077398912c34bfda4b5ec7a5d7f22cc67c88fa3709ba3fa79d928e7a3e7b96b0",
+        "notes": "独立冷读删除结果：ridge-ending图/位置方向解释已去除；physical/behavioural定义在流程前，注册时采集、提取模板、关联账户与认证时新捕获/匹配仍完整；保留false acceptance/rejection和认证/权限分离。1366/390实际页面与原NIST插图已检查。Cambridge 2027–2029 syllabus v3 p24要求biometrics而不要求该细节图。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。\n2026-12-08 独立增量复核：三项清单位于指纹图可见说明，明确区分 9618/11 M/J24 Q5(c)(ii) 的 facial recognition 与附加教学例 fingerprint/iris；已核对本地来源复核记录。原定义、模板、认证和误判解释及图像不变。实际 Chrome 的 1366×768、1920×1080、390px 及原课时均可见；桌面无纵向溢出，手机正常纵向滚动且无横向溢出，三张截图已检查。",
+        "contentHash": "7410fbf9ef6c0b9e14aa90ce2e5a22650c4ebf7d31db8d819c18b9f9f3861816",
         "reviewedOn": "2026-12-08"
       },
       "initialStatus": "pass",
@@ -5484,8 +5484,8 @@
       ],
       "decision": "retain",
       "status": "pass",
-      "reason": "每控件回答的问题及残余风险并列，不堆产品名，支持选措施。",
-      "structure": "六控件问题/边界表",
+      "reason": "七种方法与具体使用场景直接对应，区分认证和权限、加密和签名，反病毒与反间谍分别总结。",
+      "structure": "七种方法的Method / Typical situation两列表，无学生问句。",
       "task": {
         "prompt": "Which measure addresses a readable lost copy, and why is a firewall insufficient?",
         "expected": "Encryption protects the copied content; the copy no longer needs to cross that firewall.",
@@ -5501,12 +5501,12 @@
         "s6-antivirus",
         "s6-antispyware"
       ],
-      "contentHash": "49b5151e7e676bba1148eedb9a1fe0b47cc810405e8ce2ba21efbcf0b2e4963f",
+      "contentHash": "2a9afe6f911d87c8def7770685df3c68210874bdade7d45d9f57b6ded5ff572d",
       "independentReview": {
-        "reviewer": "/root/deck_runtime",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 0c683b43808c462c4ca7aed98e9116e3984ad2570b62eef6f4e28af875738db4）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。",
-        "contentHash": "49b5151e7e676bba1148eedb9a1fe0b47cc810405e8ce2ba21efbcf0b2e4963f",
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 0c683b43808c462c4ca7aed98e9116e3984ad2570b62eef6f4e28af875738db4）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。\n2026-12-08 场景总结独立内容复核：七行候选逐项核对通过，认证写登录证据匹配，权限写读写操作，加密保护可读性，签名检查发送者和已签内容；反病毒与反间谍分别对应感染文件和秘密记录按键。没有其他概念直接引用本表旧问句，八个概念关联及两个目标保持。Root另以Chrome核对1366/1920/390下七行内容、阅读切换、原节点放大及PPT可选回顾，旧锚点有效，仍为77屏。",
+        "contentHash": "2a9afe6f911d87c8def7770685df3c68210874bdade7d45d9f57b6ded5ff572d",
         "reviewedOn": "2026-12-08"
       },
       "initialStatus": "pass",
@@ -5533,12 +5533,12 @@
       "conceptIds": [
         "s6-virus"
       ],
-      "contentHash": "b68c17e7a3f05b939399ffb2975d770fe34a7ab2b7a55a081fa6b5d31fa7cb48",
+      "contentHash": "d5ca8211adfb02f974fca2bc1c188e42160153bed19da8def6c8de5d805733c5",
       "independentReview": {
-        "reviewer": "/root/deck_runtime",
+        "reviewer": "/root/presentation_feasibility",
         "status": "pass",
-        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 71542e87cfd9d7b1d8929dfb39d45214620493f7f601b2fc4d2bd3093d060d48）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。",
-        "contentHash": "b68c17e7a3f05b939399ffb2975d770fe34a7ab2b7a55a081fa6b5d31fa7cb48",
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 71542e87cfd9d7b1d8929dfb39d45214620493f7f601b2fc4d2bd3093d060d48）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。\n2026-12-08 真实威胁配图独立内容复核：Raadioga.1000 是真实 EXE 文件病毒演示实拍；只展示执行效果，不声称图中可见复制，也未混用 worm 或 EICAR。 原图和来源已逐一目视核对，原材料涉及的概念引用全部保留且可见。Root Chrome 在1366/1920/390检查对应图片页、原课时、阅读模式与同节点放大，均通过；新图有来源及许可记录，原机制图不变。\n2026-12-08 Windows 配图复核：原始 Windows 10 Defender 截图清楚列出 Virus:Win32/Sality.AT，Microsoft 官方威胁条目确认其为文件感染病毒；字幕只描述检测，不声称看到传播或证明彻底清除。独立原图与来源核查完成，未标注未经证实的 CC 许可；来源及条款如实记录。Root Chrome 1366/1920/390 下检查 PPT、原课时、阅读切换和同节点放大通过；本轮 S6 只有本材料图文和资产哈希改变，原机制教学不变。",
+        "contentHash": "d5ca8211adfb02f974fca2bc1c188e42160153bed19da8def6c8de5d805733c5",
         "reviewedOn": "2026-12-08"
       },
       "initialStatus": "pass",
@@ -5566,12 +5566,12 @@
         "s6-antispyware",
         "s6-spyware"
       ],
-      "contentHash": "ba08a3db2d3efd81eae274adb41780a0b981cd794942cd1265ae1220aef76eed",
+      "contentHash": "89be9212ec885814ee07d77b6b0af6cfc5cfd587b624fce0aa8e595044d892bb",
       "independentReview": {
-        "reviewer": "/root/deck_runtime",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 9ba4b9871288ff704504901ada1b85de7608c22a3d1ebdfd8bf9fc3da2af2d7b）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。",
-        "contentHash": "ba08a3db2d3efd81eae274adb41780a0b981cd794942cd1265ae1220aef76eed",
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 9ba4b9871288ff704504901ada1b85de7608c22a3d1ebdfd8bf9fc3da2af2d7b）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。\n2026-12-08 真实威胁配图独立内容复核：PyKeylogger 图为演示日志，记录输入文字和窗口标题；没有虚构受害者、秘密安装或数据传输证据。 原图和来源已逐一目视核对，原材料涉及的概念引用全部保留且可见。Root Chrome 在1366/1920/390检查对应图片页、原课时、阅读模式与同节点放大，均通过；新图有来源及许可记录，原机制图不变。",
+        "contentHash": "89be9212ec885814ee07d77b6b0af6cfc5cfd587b624fce0aa8e595044d892bb",
         "reviewedOn": "2026-12-08"
       },
       "initialStatus": "pass",
@@ -5598,12 +5598,12 @@
       "conceptIds": [
         "s6-hacking"
       ],
-      "contentHash": "0e31439bae77f1ac8c16d6d0aeeaf47f9a184b59b278a6d7495083251f709ca8",
+      "contentHash": "9f90c1044b313f189f0db7487b1c9cb7df3c8d1906b7953e377b8210df906372",
       "independentReview": {
-        "reviewer": "/root/deck_runtime",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 3d5a4382f19e797afdd084875b5deb98cb94996049ed424d508503892dda869d）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。",
-        "contentHash": "0e31439bae77f1ac8c16d6d0aeeaf47f9a184b59b278a6d7495083251f709ca8",
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 3d5a4382f19e797afdd084875b5deb98cb94996049ed424d508503892dda869d）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。\n2026-12-08 真实威胁配图独立内容复核：Zenmap 原图展示端口与网络服务，明确可用于授权测试或攻击前侦察；不把扫描等同成功入侵。原未经授权访问定义保持。 原图和来源已逐一目视核对，原材料涉及的概念引用全部保留且可见。Root Chrome 在1366/1920/390检查对应图片页、原课时、阅读模式与同节点放大，均通过；新图有来源及许可记录，原机制图不变。",
+        "contentHash": "9f90c1044b313f189f0db7487b1c9cb7df3c8d1906b7953e377b8210df906372",
         "reviewedOn": "2026-12-08"
       },
       "initialStatus": "pass",
@@ -5630,12 +5630,12 @@
       "conceptIds": [
         "s6-phishing"
       ],
-      "contentHash": "136500adb6ce84267a47a739409870a1be9bea6486bba470f8842349d8d73e96",
+      "contentHash": "659a9ffa3faa8f377fc4d3ddd47d9cc52625a30f0df10ff95e93e7f36fb7a331",
       "independentReview": {
-        "reviewer": "/root/deck_runtime",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline f1cc2fb32efc4d336943a09dc4c868bf603a72e4be24a6ae2e273b9b82a870d7）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。",
-        "contentHash": "136500adb6ce84267a47a739409870a1be9bea6486bba470f8842349d8d73e96",
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline f1cc2fb32efc4d336943a09dc4c868bf603a72e4be24a6ae2e273b9b82a870d7）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。\n2026-12-08 真实威胁配图独立内容复核：真实 Apple 冒充邮件的账户锁定与验证按钮支持图注；不推测不可见链接目标。PPT 三处提示对应可见品牌、警告和按钮文字。 原图和来源已逐一目视核对，原材料涉及的概念引用全部保留且可见。Root Chrome 在1366/1920/390检查对应图片页、原课时、阅读模式与同节点放大，均通过；新图有来源及许可记录，原机制图不变。",
+        "contentHash": "659a9ffa3faa8f377fc4d3ddd47d9cc52625a30f0df10ff95e93e7f36fb7a331",
         "reviewedOn": "2026-12-08"
       },
       "initialStatus": "pass",
@@ -5663,12 +5663,12 @@
         "s6-phishing",
         "s6-pharming"
       ],
-      "contentHash": "3b1314a86b19bdc42df1a25faa2f56868da01e63e5c8289d4121b63fda27c0a1",
+      "contentHash": "a3a2b3cf9a599c821aaab9eb72b58c536b3561c3ab1cf2af48bafb9bb806b3d0",
       "independentReview": {
-        "reviewer": "/root/deck_runtime",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 6366afa423ec34dc5ef3839d966a7cd29a4d4ccee0b719bd68f73a428af577a2）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。",
-        "contentHash": "3b1314a86b19bdc42df1a25faa2f56868da01e63e5c8289d4121b63fda27c0a1",
+        "notes": "增量独立复核：正文、标题、顺序、目标、图像与此前独立通过基线逐字段一致（baseline 6366afa423ec34dc5ef3839d966a7cd29a4d4ccee0b719bd68f73a428af577a2）。三处共享运行差异已独立审查：classroom.js只为新增图提供分别命名的放大按钮；materials.css仅去除ridge专用样式并加入新参考图布局/弹窗原始尺寸横移和本卡打印行保护；models.js仅修firewall方向关系、AV lane标题、AS条件文字，决策逻辑未改。其余课堂、实验、key-flow模型/renderer/样式哈希与通过基线一致。本轮52个浏览器场景和15个精确运行见证已完成。\n2026-12-08 独立增量复核：与变更前 inventory 比较，47 项中仅 s6-firewall-process 正文改变，其余 46 项 HTML、全部目标/范围/顺序和资产哈希一致。实际阅读 models.js、labs.js、labs.mjs、labs.css 差异；新 exam 分支仅端口选择，旧高级 API 的 96 组输入输出与基线深比较一致，其他模型和控制分支未改。Chrome 已重放其余 11 条精确运行见证，文本与 stateHash 全部一致；1366/390 两请求各三步、回退、重置、输入清结果、阅读切换和同节点放大通过，12 张截图已查看。 原教学解释审查记录由 /root/interactive_review 完成；本轮确认共享变更未改变该材料的原教学结论。\n2026-12-08 反病毒简化独立复核：47 项中仅 s6-antivirus-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 与本轮基线一致。逐项阅读 models.js、labs.js、labs.mjs 差异；新增 exam 分支固定 V1 感染文件，只选择 quarantine/delete，旧高级模型 12 组合与基线深比较一致，其他控制分支不变。Chrome 已实际重放全部 17 条既有运行见证，可见文本与 stateHash 均一致；新反病毒两响应各三步在 1366/390、Back/Reset/改输入清旧结论、模式切换和原节点放大均通过，代表截图已检查。\n2026-12-08 反间谍简化独立复核：与本轮基线比较，47 项中仅 s6-antispyware-process HTML 改变，其余 46 项正文及全部 scope/objectives/order/assetHashes 不变。逐项阅读 models.js、labs.js、labs.mjs 差异；exam 分支无输入控件，只有三步扫描/检测/移除，Reset 使用对应重启提示；旧高级 API 的 4 组合深比较一致。独立 Chrome 实际重放其余 15 条见证，文本和 stateHash 均不变；新三步在 1366/390、Back/Reset、模式切换及原节点放大通过，6 张截图已查看。\n2026-12-08 真实威胁配图独立内容复核：DNS 劫持原始记录仅作为解析被替换的机制配图，不将其冒充假登录或盗密现场；原 pharming 流程图完整保留。 原图和来源已逐一目视核对，原材料涉及的概念引用全部保留且可见。Root Chrome 在1366/1920/390检查对应图片页、原课时、阅读模式与同节点放大，均通过；新图有来源及许可记录，原机制图不变。",
+        "contentHash": "a3a2b3cf9a599c821aaab9eb72b58c536b3561c3ab1cf2af48bafb9bb806b3d0",
         "reviewedOn": "2026-12-08"
       },
       "initialStatus": "pass",
@@ -6346,12 +6346,13 @@
       "conceptIds": [
         "s7-professional-body"
       ],
-      "contentHash": "f329bc3bc93700d08363911ca264fb7cfc40538c10ea17fec97ec6ede5d9dd50",
+      "contentHash": "22cc6991f56d2ab2e0fb4ce116e55b08de9ce23617aed84c812579418a4627e6",
       "independentReview": {
-        "reviewer": "audit_s4_s6 (independent cold read; author ledger not consulted)",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "BCS组织身份、职责与代码含义可见；将专业规范与程序代码区分，情境提供具体职责。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。",
-        "contentHash": "f329bc3bc93700d08363911ca264fb7cfc40538c10ea17fec97ec6ede5d9dd50"
+        "notes": "BCS组织身份、职责与代码含义可见；将专业规范与程序代码区分，情境提供具体职责。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。\n2026-12-08 中文阅读支持独立复核：六份教学材料的66个实际提示文本块已逐段检查，BCS/IEEE、职业责任、胜任能力、正直、问责及行为守则译义准确，题干与隐藏答案分离。全S7英文HTML与修改前逐字一致；仅本小节六份材料绑定独立translations数据/控制器/样式哈希，不改变原教学目标、顺序、概念证据或官方QP/MS。真实Chrome已检查悬停、聚焦、手机轻触、视口定位、阅读切换、隐藏答案和同节点放大；root已目视检查1366/1920/390截图。",
+        "contentHash": "22cc6991f56d2ab2e0fb4ce116e55b08de9ce23617aed84c812579418a4627e6",
+        "reviewedOn": "2026-12-08"
       }
     },
     {
@@ -6375,12 +6376,13 @@
         "s7-professional-body",
         "s7-ieee"
       ],
-      "contentHash": "3f8c6b94e2f0a339c962eeb96b4d6e013fb29456801a9137fc781ec71330f371",
+      "contentHash": "7eb1360e84f6855b49bad31e5300e57602b2848dfe8796f2dfd6d45671b7a885",
       "independentReview": {
-        "reviewer": "audit_s4_s6 (independent cold read; author ledger not consulted)",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "IEEE的工程专业组织身份及示例可见，未要求先掌握组织缩写的历史。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。",
-        "contentHash": "3f8c6b94e2f0a339c962eeb96b4d6e013fb29456801a9137fc781ec71330f371"
+        "notes": "IEEE的工程专业组织身份及示例可见，未要求先掌握组织缩写的历史。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。\n2026-12-08 中文阅读支持独立复核：六份教学材料的66个实际提示文本块已逐段检查，BCS/IEEE、职业责任、胜任能力、正直、问责及行为守则译义准确，题干与隐藏答案分离。全S7英文HTML与修改前逐字一致；仅本小节六份材料绑定独立translations数据/控制器/样式哈希，不改变原教学目标、顺序、概念证据或官方QP/MS。真实Chrome已检查悬停、聚焦、手机轻触、视口定位、阅读切换、隐藏答案和同节点放大；root已目视检查1366/1920/390截图。",
+        "contentHash": "7eb1360e84f6855b49bad31e5300e57602b2848dfe8796f2dfd6d45671b7a885",
+        "reviewedOn": "2026-12-08"
       }
     },
     {
@@ -6403,12 +6405,13 @@
       "conceptIds": [
         "s7-ethics"
       ],
-      "contentHash": "b23559f8706e7a63b15eccb9af58f042ebb257c7274525b937dbcb067e1d9fe9",
+      "contentHash": "7d4359cbbff1504c0347284618406ef3119f92ac7b15a3ad731e1d0f415e7675",
       "independentReview": {
-        "reviewer": "audit_s4_s6 (independent cold read; author ledger not consulted)",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "先以警告被删的具体行动建立规范用途，再归纳程序员的职责；有因果依据。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。",
-        "contentHash": "b23559f8706e7a63b15eccb9af58f042ebb257c7274525b937dbcb067e1d9fe9"
+        "notes": "先以警告被删的具体行动建立规范用途，再归纳程序员的职责；有因果依据。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。\n2026-12-08 中文阅读支持独立复核：六份教学材料的66个实际提示文本块已逐段检查，BCS/IEEE、职业责任、胜任能力、正直、问责及行为守则译义准确，题干与隐藏答案分离。全S7英文HTML与修改前逐字一致；仅本小节六份材料绑定独立translations数据/控制器/样式哈希，不改变原教学目标、顺序、概念证据或官方QP/MS。真实Chrome已检查悬停、聚焦、手机轻触、视口定位、阅读切换、隐藏答案和同节点放大；root已目视检查1366/1920/390截图。",
+        "contentHash": "7d4359cbbff1504c0347284618406ef3119f92ac7b15a3ad731e1d0f415e7675",
+        "reviewedOn": "2026-12-08"
       }
     },
     {
@@ -6432,12 +6435,13 @@
         "s7-competence-integrity",
         "s7-confidentiality-accountability"
       ],
-      "contentHash": "dccd4ded9b231863889b947ddedd1640b944531ec63f1fa942b81503276f49bd",
+      "contentHash": "3110321854f1eb45b045752419fd91bf854b0f256050662b0fdfc1fbd4066bb5",
       "independentReview": {
-        "reviewer": "audit_s4_s6 (independent cold read; author ledger not consulted)",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "具体职责与受影响对象对应，动作可落实到开发工作；不只列抽象美德。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。",
-        "contentHash": "dccd4ded9b231863889b947ddedd1640b944531ec63f1fa942b81503276f49bd"
+        "notes": "具体职责与受影响对象对应，动作可落实到开发工作；不只列抽象美德。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。\n2026-12-08 中文阅读支持独立复核：六份教学材料的66个实际提示文本块已逐段检查，BCS/IEEE、职业责任、胜任能力、正直、问责及行为守则译义准确，题干与隐藏答案分离。全S7英文HTML与修改前逐字一致；仅本小节六份材料绑定独立translations数据/控制器/样式哈希，不改变原教学目标、顺序、概念证据或官方QP/MS。真实Chrome已检查悬停、聚焦、手机轻触、视口定位、阅读切换、隐藏答案和同节点放大；root已目视检查1366/1920/390截图。",
+        "contentHash": "3110321854f1eb45b045752419fd91bf854b0f256050662b0fdfc1fbd4066bb5",
+        "reviewedOn": "2026-12-08"
       }
     },
     {
@@ -6460,12 +6464,13 @@
       "conceptIds": [
         "s7-membership-benefits"
       ],
-      "contentHash": "e32969acbc89dadbb707d81652905610106307d1419e60777f331791b1949f5b",
+      "contentHash": "bec31ccf4c2b554597af13284f3ce2e5503d4f6011a753d1e17783cf280a2fde",
       "independentReview": {
-        "reviewer": "audit_s4_s6 (independent cold read; author ledger not consulted)",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "成员利益与专业行为要求区分，可依据示例解释加入专业组织的用途。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。",
-        "contentHash": "e32969acbc89dadbb707d81652905610106307d1419e60777f331791b1949f5b"
+        "notes": "成员利益与专业行为要求区分，可依据示例解释加入专业组织的用途。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。\n2026-12-08 中文阅读支持独立复核：六份教学材料的66个实际提示文本块已逐段检查，BCS/IEEE、职业责任、胜任能力、正直、问责及行为守则译义准确，题干与隐藏答案分离。全S7英文HTML与修改前逐字一致；仅本小节六份材料绑定独立translations数据/控制器/样式哈希，不改变原教学目标、顺序、概念证据或官方QP/MS。真实Chrome已检查悬停、聚焦、手机轻触、视口定位、阅读切换、隐藏答案和同节点放大；root已目视检查1366/1920/390截图。",
+        "contentHash": "bec31ccf4c2b554597af13284f3ce2e5503d4f6011a753d1e17783cf280a2fde",
+        "reviewedOn": "2026-12-08"
       }
     },
     {
@@ -6489,12 +6494,13 @@
       "conceptIds": [
         "s7-code-conduct"
       ],
-      "contentHash": "541c9070d6a084e86468b33bb758bea69a412bcf28a24cb032b4ff3f1068c32a",
+      "contentHash": "34c01522610f967e7fbee9c6993635027b756972fa4c07d9dfc91d96f2ff59c5",
       "independentReview": {
-        "reviewer": "audit_s4_s6 (independent cold read; author ledger not consulted)",
+        "reviewer": "/root/deck_content",
         "status": "pass",
-        "notes": "规范目的有行为约束和公众信任的具体落点，与成员个人利益可区分。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。",
-        "contentHash": "541c9070d6a084e86468b33bb758bea69a412bcf28a24cb032b4ff3f1068c32a"
+        "notes": "规范目的有行为约束和公众信任的具体落点，与成员个人利益可区分。 本条为学生路径/可见文本语义复核，不声称新做浏览器操作验收。\n2026-12-08 中文阅读支持独立复核：六份教学材料的66个实际提示文本块已逐段检查，BCS/IEEE、职业责任、胜任能力、正直、问责及行为守则译义准确，题干与隐藏答案分离。全S7英文HTML与修改前逐字一致；仅本小节六份材料绑定独立translations数据/控制器/样式哈希，不改变原教学目标、顺序、概念证据或官方QP/MS。真实Chrome已检查悬停、聚焦、手机轻触、视口定位、阅读切换、隐藏答案和同节点放大；root已目视检查1366/1920/390截图。",
+        "contentHash": "34c01522610f967e7fbee9c6993635027b756972fa4c07d9dfc91d96f2ff59c5",
+        "reviewedOn": "2026-12-08"
       }
     },
     {

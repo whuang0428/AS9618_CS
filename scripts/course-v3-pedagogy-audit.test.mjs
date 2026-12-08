@@ -377,6 +377,41 @@ test('active inventory covers 181 current objectives, S4 page anchors and the se
   for (const material of inventory.materials) assert.ok(material.runtimeHashes['scripts/course-v3-classroom.css']);
 });
 
+test('password recall assets fingerprint their owner without mutating shared material dependencies', async () => {
+  const inventory = await loadActiveInventory();
+  const password = inventory.materials.find(material => material.id === 's6-passwords');
+  const neighbor = inventory.materials.find(material => material.id === 's6-user-accounts');
+  const files = ['scripts/course-v3-section6-password-flash.js', 'scripts/course-v3-section6-password-flash.css'];
+  for (const file of files) {
+    assert.match(password.runtimeHashes[file], /^[a-f0-9]{64}$/);
+    for (const material of inventory.materials.filter(material => material !== password)) {
+      assert.equal(material.runtimeHashes[file], undefined, `${material.id}: unrelated activity dependency`);
+    }
+  }
+  assert.notEqual(password.runtimeHashes, neighbor.runtimeHashes);
+  const original = materialFingerprint(password), other = materialFingerprint(neighbor);
+  password.runtimeHashes[files[0]] = 'changed-password-activity';
+  assert.notEqual(materialFingerprint(password), original);
+  assert.equal(materialFingerprint(neighbor), other);
+});
+
+test('Chinese translation content and runtime are reviewed only with their 7.1.1 teaching materials', async () => {
+  const inventory = await loadActiveInventory();
+  const translated = inventory.materials.filter(material => material.groupId === 's7-1-1');
+  assert.equal(translated.length, 6);
+  for (const extension of ['mjs', 'js', 'css']) {
+    const file = `scripts/course-v3-section7-translations.${extension}`;
+    for (const material of inventory.materials) {
+      if (translated.includes(material)) {
+        assert.match(material.runtimeHashes[file], /^[a-f0-9]{64}$/);
+        const original = materialFingerprint(material);
+        const changed = { ...material, runtimeHashes: { ...material.runtimeHashes, [file]: 'changed-translation' } };
+        assert.notEqual(materialFingerprint(changed), original);
+      } else assert.equal(material.runtimeHashes[file], undefined, `${material.id}: translation is out of scope`);
+    }
+  }
+});
+
 test('CLI reports an absent ledger explicitly and never reports full coverage success', () => {
   const processResult = spawnSync(process.execPath, [fileURLToPath(new URL('./course-v3-pedagogy-audit.mjs', import.meta.url)), '--ledger', '/tmp/as9618-intentionally-absent-pedagogy-ledger.json'], { encoding: 'utf8' });
   assert.equal(processResult.status, 2, processResult.stderr);

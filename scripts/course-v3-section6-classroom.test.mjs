@@ -197,6 +197,11 @@ test('real security references retain source identity, local bytes and accessibl
     ['firewall-hardware', 's6-firewall-first-rule', /photo/i],
     ['antivirus', 's6-antivirus-process', /screenshot/i],
     ['antispyware', 's6-antispyware-process', /screenshot/i],
+    ['virus-example', 's6-virus-route', /screenshot/i],
+    ['spyware-example', 's6-spyware-route', /screenshot/i],
+    ['hacker-example', 's6-hacker-route', /screenshot/i],
+    ['phishing-example', 's6-phishing-route', /screenshot/i],
+    ['pharming-example', 's6-pharming-route', /screenshot/i],
   ]) {
     const records = assets.filter(asset => asset.teachingRole === role);
     assert.equal(records.length, 1, `${role} needs one recorded real source.`);

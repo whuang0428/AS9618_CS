@@ -52,11 +52,11 @@ export const section6PresentationPacing = {
   's6-firewall-process': [[1]],
   's6-antivirus-process': [[0, 1], [2]],
   's6-antispyware-process': [[0, 1], [2]],
-  's6-virus-route': [[0, 2], [1, 3]],
-  's6-spyware-route': [[0, 2, 3]],
-  's6-hacker-route': [[0, 1, 3]],
-  's6-phishing-route': [[0, 1, 2]],
-  's6-pharming-route': [[0, 1], [4]],
+  's6-virus-route': [[0, 2], [1, 3], [4]],
+  's6-spyware-route': [[0, 2, 3], [4]],
+  's6-hacker-route': [[0, 1, 3], [4]],
+  's6-phishing-route': [[0, 1, 2], [3]],
+  's6-pharming-route': [[0, 1], [4], [5]],
   's6-threat-controls-table': [[0, 1], [2], [3, 4]],
   's6-encryption-full': [[1]],
   's6-encryption-description': [[1, 3]],
@@ -180,7 +180,9 @@ function splitMaterial(material) {
         const primary = node.children.filter(child => child.tag && child.tag !== 'figcaption' && !hasClass(child, 's6-reference-zoom-hint'));
         const captionParts = caption?.children.filter(child => child.tag) ?? [];
         const description = captionParts.filter(child => !hasClass(child, 's6-reference-credit')).map(child => outer(html, child)).join('');
-        append(`<figure class="s6-visual s6-deck-photo">${primary.map(child => outer(html, child)).join('')}<figcaption class="s6-deck-photo-caption">${description}</figcaption></figure>`, 'image');
+        const role = node.attrs['data-s6-reference'];
+        const highlights = role === 'phishing-example' ? '<div class="s6-deck-photo-highlights"><section><strong>Impersonation</strong><p>Apple’s name and logo</p></section><section><strong>Pressure</strong><p>“Your Account Has Been Locked”</p></section><section><strong>Requested action</strong><p>“Verify Your Account”</p></section></div>' : '';
+        append(`<figure class="s6-visual s6-deck-photo" data-s6-reference="${esc(role)}">${primary.map(child => outer(html, child)).join('')}${highlights}<figcaption class="s6-deck-photo-caption">${description}</figcaption></figure>`, 'image');
         for (const credit of captionParts.filter(child => hasClass(child, 's6-reference-credit'))) note(outer(html, credit));
       } else if (node.tag === 'figure' && hasClass(node, 's6-fingerprint-reference')) {
         const image = node.children.find(child => child.tag === 'img');
