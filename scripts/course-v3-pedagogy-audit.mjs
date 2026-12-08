@@ -161,9 +161,12 @@ export function inspectRuntimeEvidence(material, reference) {
   const fields = { firewall: ['placement', 'direction', 'port', 'target', 'established', 'bypass'], antispyware: ['disclosed', 'replacePassword'] };
   const labs = findElements(material.html, node => node.attrs.id === reference?.labId && Object.hasOwn(node.attrs, 'data-s6-lab'));
   if (material.section !== 6 || labs.length !== 1 || !fields[labs[0].attrs['data-s6-lab']]) throw new Error('Only an identified firewall or antispyware S6 lab supports runtime evidence.');
-  const lab = labs[0], kind = lab.attrs['data-s6-lab'], inputs = reference.inputs;
-  if (!inputs || !sameList(Object.keys(inputs), fields[kind])) throw new Error('Record all and only the displayed input settings for this lab.');
-  for (const key of fields[kind]) {
+  const lab = labs[0], kind = lab.attrs['data-s6-lab'], inputs = reference.inputs, variant = lab.attrs['data-s6-variant'] ?? '';
+  if (!['', 'exam'].includes(variant)) throw new Error(`Unknown ${kind} runtime variant.`);
+  const displayedFields = variant === 'exam' ? kind === 'firewall' ? ['port'] : [] : fields[kind];
+  const renderedFields = findElements(lab.html, node => Object.hasOwn(node.attrs, 'data-s6-field')).map(node => node.attrs['data-s6-field']);
+  if (!inputs || typeof inputs !== 'object' || Array.isArray(inputs) || !sameList(Object.keys(inputs), displayedFields) || !sameList(renderedFields, displayedFields)) throw new Error('Record all and only the displayed input settings for this lab.');
+  for (const key of displayedFields) {
     const controls = findElements(lab.html, node => node.attrs['data-s6-field'] === key);
     if (controls.length !== 1) throw new Error(`Missing or ambiguous runtime control ${key}.`);
     const control = controls[0];
@@ -189,7 +192,7 @@ export function inspectRuntimeEvidence(material, reference) {
     if (results.length !== 1) throw new Error('The lab must contain its live result.');
     visiblePosition(results[0]);
   }
-  const frames = section6Models[kind](inputs).frames;
+  const frames = section6Models[kind](variant === 'exam' ? { ...inputs, variant } : inputs).frames;
   if (!Number.isInteger(reference.step) || reference.step < 1 || reference.step > frames.length) throw new Error('Runtime step is the observable, one-based step number.');
   const state = frames[reference.step - 1];
   const values = [state.title, state.caption, ...state.lanes.flatMap(lane => [lane.label, ...lane.items.flatMap(item => [item.label, item.value])]),

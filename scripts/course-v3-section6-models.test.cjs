@@ -24,6 +24,29 @@ test('a tamper switch with unchanged replacement content does not invent a diges
   assert.throws(() => M.signature({message:'a'.repeat(121)}),/1–120/);
 });
 
+test('the exam firewall checks two requests in three steps and only delivers allowed traffic', () => {
+  for (const [port, decision, delivery] of [[443, 'ALLOW', 'Receives the data'], [22, 'BLOCK', 'Does not receive this data']]) {
+    const result = M.firewall({ variant: 'exam', port: String(port) });
+    assert.equal(result.frames.length, 3);
+    assert.equal(result.decision, decision);
+    const value = (step, label) => result.frames[step].lanes.flatMap(lane => lane.items).find(item => item.label === label)?.value;
+    assert.equal(value(0, 'From'), 'Internet');
+    assert.equal(value(0, 'To'), 'School web server');
+    assert.equal(value(0, 'Destination port'), String(port));
+    assert.equal(value(1, 'Received port'), String(port));
+    assert.equal(value(1, 'Allowed port'), '443');
+    assert.equal(value(1, 'Comparison'), port === 443 ? 'Matches the rule' : 'Does not match the rule');
+    assert.equal(value(2, 'Firewall action'), decision);
+    assert.equal(value(2, 'School server'), delivery);
+    assert.equal(value(0, 'Firewall action'), undefined, 'Inspecting the request must not reveal the final decision.');
+    assert.equal(value(1, 'Firewall action'), undefined, 'Comparing the rule precedes the final action.');
+    assert.match(result.frames[2].conclusion, /outgoing traffic.*does not prove.*harmless/);
+    assert.ok(result.frames.every(frame => !frame.rules), 'The short walkthrough must not include the extended first-match rule table.');
+  }
+  assert.throws(() => M.firewall({ variant: 'exam', port: 80 }), /two incoming requests/);
+  assert.throws(() => M.firewall({ variant: 'exam', port: 65536 }), /Port/);
+});
+
 test('firewall applies the first matching rule, including permitted replies and default deny', () => {
   for (const [input,rule,decision] of [
     [{direction:'inbound',port:22},4,'DENY'],
@@ -67,6 +90,35 @@ test('firewall traffic describes the protected server as destination inbound and
   }
 });
 
+test('the exam anti-virus scans one known infected file before quarantining or deleting it', () => {
+  const quarantine = M.antivirus({ variant: 'exam' });
+  assert.equal(quarantine.finalState, 'quarantine');
+  for (const [response, action, fileState] of [
+    ['quarantine', 'QUARANTINE', 'Kept in isolation; cannot run normally'],
+    ['delete', 'DELETE', 'Removed from this computer'],
+  ]) {
+    const result = M.antivirus({ variant: 'exam', response });
+    assert.equal(result.frames.length, 3);
+    assert.equal(result.detected, true);
+    assert.deepEqual(result.definitions, ['V1']);
+    assert.equal(result.finalState, response);
+    const value = (step, label) => result.frames[step].lanes.flatMap(lane => lane.items).find(item => item.label === label)?.value;
+    assert.equal(value(0, 'File'), 'download.exe');
+    assert.equal(value(0, 'Look for'), 'Virus signatures');
+    assert.equal(value(1, 'File pattern'), 'V1');
+    assert.equal(value(1, 'Signature database'), 'V1');
+    assert.equal(value(1, 'Match'), 'Virus detected');
+    assert.equal(value(2, 'Detected file'), value(0, 'File'));
+    assert.equal(value(2, 'Action'), action);
+    assert.equal(value(2, 'File state'), fileState);
+    assert.equal(value(0, 'Action'), undefined, 'Scanning precedes the response.');
+    assert.equal(value(1, 'Action'), undefined, 'A match must be established before acting on the file.');
+    assert.deepEqual(result.frames.slice(0, 2), quarantine.frames.slice(0, 2), 'Choosing deletion must not change which file is scanned or whether it matches.');
+    assert.match(result.frames.at(-1).conclusion, /scans regularly.*definitions up to date/);
+  }
+  assert.throws(() => M.antivirus({ variant: 'exam', response: 'ignore' }), /quarantine or deletion/);
+});
+
 test('an anti-virus update adds recognition, quarantine and deletion remain different outcomes', () => {
   assert.equal(M.antivirus({sample:'recent',updated:false}).detected,false);
   assert.equal(M.antivirus({sample:'recent',updated:true}).detected,true);
@@ -76,6 +128,28 @@ test('an anti-virus update adds recognition, quarantine and deletion remain diff
   assert.equal(M.antivirus({sample:'known',response:'delete'}).finalState,'delete');
   assert.equal(M.antivirus({sample:'unknown',response:'delete'}).finalState,'undetected','a selected response cannot remove an undetected sample');
   assert.match(M.antivirus({sample:'unknown'}).frames.at(-1).conclusion,/missed/);
+});
+
+test('the exam anti-spyware identifies a key recorder before removing it and stopping further collection', () => {
+  const result = M.antispyware({ variant: 'exam' });
+  assert.equal(result.frames.length, 3);
+  assert.equal(result.collecting, false);
+  assert.equal(Object.hasOwn(result, 'remoteCopy'), false, 'This short local-removal model must not claim that previously sent information has disappeared.');
+  const value = (step, label) => result.frames[step].lanes.flatMap(lane => lane.items).find(item => item.label === label)?.value;
+  assert.equal(value(0, 'Program'), 'Key recorder');
+  assert.equal(value(0, 'Secret activity'), 'Records and sends keystrokes');
+  assert.equal(value(0, 'Anti-spyware'), 'Scan installed software');
+  assert.equal(value(0, 'Match'), undefined, 'The scan must precede the detection result.');
+  assert.equal(value(1, 'Program'), value(0, 'Program'));
+  assert.equal(value(1, 'Database'), 'Known spyware patterns');
+  assert.equal(value(1, 'Match'), 'Spyware detected');
+  assert.equal(value(1, 'Anti-spyware action'), undefined, 'Detection must precede removal.');
+  assert.equal(value(2, 'Detected spyware'), value(0, 'Program'));
+  assert.equal(value(2, 'Anti-spyware action'), 'Removed');
+  assert.equal(value(2, 'Further recording and sending'), 'Stopped');
+  assert.match(result.frames.at(-1).caption, /further information/);
+  assert.match(result.frames.at(-1).conclusion, /scans regularly.*spyware definitions up to date/);
+  assert.equal(new Set(result.frames.map(frame => JSON.stringify(frame.lanes))).size, 3, 'All three stages must show distinct process states.');
 });
 
 test('local spyware removal and password replacement cannot recall a disclosed copy', () => {

@@ -10,9 +10,9 @@
   function inputs(lab, state) {
     switch (lab.dataset.s6Lab) {
       case 'signature': return {message:value(lab,'message'), altered:value(lab,'altered'), tamper:checked(lab,'tamper'), publicKey:value(lab,'publicKey')};
-      case 'firewall': return {direction:value(lab,'direction'), port:value(lab,'port'), target:value(lab,'target'), placement:value(lab,'placement'), established:checked(lab,'established'), bypass:checked(lab,'bypass')};
-      case 'antivirus': return {sample:value(lab,'sample'), updated:checked(lab,'updated'), response:value(lab,'response')};
-      case 'antispyware': return {disclosed:checked(lab,'disclosed'), replacePassword:checked(lab,'replacePassword')};
+      case 'firewall': return lab.dataset.s6Variant === 'exam' ? {variant:'exam', port:value(lab,'port')} : {direction:value(lab,'direction'), port:value(lab,'port'), target:value(lab,'target'), placement:value(lab,'placement'), established:checked(lab,'established'), bypass:checked(lab,'bypass')};
+      case 'antivirus': return lab.dataset.s6Variant === 'exam' ? {variant:'exam', response:value(lab,'response')} : {sample:value(lab,'sample'), updated:checked(lab,'updated'), response:value(lab,'response')};
+      case 'antispyware': return lab.dataset.s6Variant === 'exam' ? {variant:'exam'} : {disclosed:checked(lab,'disclosed'), replacePassword:checked(lab,'replacePassword')};
       case 'encryption': return {message:value(lab,'message'), key:value(lab,'key'), decryptionKey:value(lab,'decryptionKey')};
       case 'parity': {
         const mode = value(lab,'mode'), preset = value(lab,'preset');
@@ -112,7 +112,7 @@
         const action = button.dataset.s6Action;
         if (action === 'reset') {
           for (const saved of state.defaults) { const el = field(lab,saved.name); el.value = saved.value; if (el.type === 'checkbox') el.checked = saved.checked; }
-          state.flips = []; rebuild(lab,0,'Experiment reset to its original inputs.');
+          state.flips = []; rebuild(lab,0,lab.dataset.s6Lab === 'antispyware' && lab.dataset.s6Variant === 'exam' ? 'Walkthrough restarted. Predict what the scan will find.' : 'Experiment reset to its original inputs.');
         } else if (state.model) {
           state.index = Math.max(0,Math.min(state.model.frames.length-1,state.index+(action === 'next' ? 1 : -1))); draw(lab);
         }

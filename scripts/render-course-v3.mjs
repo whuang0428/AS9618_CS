@@ -43,6 +43,7 @@ import { section12Assessment, section12MockQuestions } from "./course-v3-section
 import { section10Assessments } from "./course-v3-section10-content.mjs";
 import { renderSection6Classroom, renderSection6Overview, section6GroupObjectives, section6PapersForLesson, section6PaperCoverageNotes } from "./course-v3-section6-classroom.mjs";
 import { section6Journey, section6Route } from "./course-v3-section6-journey.mjs";
+import { renderSection6Presentation } from "./course-v3-section6-presentation.mjs";
 import { section6DiagramFiles } from "./course-v3-section6-diagrams.mjs";
 import { section7DiagramFiles } from "./course-v3-section7-diagrams.mjs";
 import { section7AcademicScene } from "./course-v3-section7-academic-scene.mjs";
@@ -168,7 +169,7 @@ const includesLesson = lesson => !selectedSection || lesson.section === selected
 const write = (path, contents) => {
   const name = relative(root, path);
   if (section7Only && name !== 'scripts/course-v3-contract.json' && !/^web\/course-v3\/(?:lesson-(?:03[89]|04[018])\/index\.html|section-7\/index\.html|section7[^/]*)$/.test(name) && !name.startsWith('web/assets/course-v3/section-7/')) return;
-  if (section6Only && name !== 'scripts/course-v3-contract.json' && !/^web\/course-v3\/(?:lesson-03[3-7]\/index\.html|section-6\/index\.html|section6[^/]*)$/.test(name) && !name.startsWith('web/assets/course-v3/section-6/')) return;
+  if (section6Only && name !== 'scripts/course-v3-contract.json' && !/^web\/course-v3\/(?:lesson-03[3-7]\/index\.html|section-6\/(?:index|presentation)\.html|section6[^/]*)$/.test(name) && !name.startsWith('web/assets/course-v3/section-6/')) return;
   if (section5Only && name !== 'scripts/course-v3-contract.json' &&
       !/^web\/course-v3\/(?:lesson-(?:02[89]|03[0-2])\/index\.html|section-5\/index\.html|section5-(?:pages\.(?:js|css)|translator-models\.js|translators\.js))$/.test(name) &&
       !name.startsWith('web/assets/course-v3/section-5/')) return;
@@ -351,10 +352,10 @@ function pageShell(options) {
   return head + html.slice(end);
 }
 
-function pageShellMarkup({ title, description, body, depth = "lesson", translatorPage = false, assetVersion = "20260901g" }) {
+function pageShellMarkup({ title, description, body, depth = "lesson", translatorPage = false, presentationPage = false, assetVersion = "20260901g" }) {
   const prefix = depth === "root" ? "" : "../";
   const version = assetVersion === "20260929s9" ? "20260929s9r4" : ["20260930s1", "20260930s12", "20260930s11", "20260929s10", "20261116s7", "20261111s5", "20260929s3", "20261111s4"].includes(assetVersion) ? assetVersion : "20260915pastpapers";
-  if (assetVersion === "20261116s6r3") return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${assetVersion}">${['section6.css', 'section6-materials.css', 'section6-labs.css', 'section6-key-flows.css'].map(name => `<link rel="stylesheet" href="${prefix}${name}?v=${assetVersion}">`).join('')}${['course.js', 'section6-models.js', 'section6-key-models.js', 'section6-labs.js', 'section6-key-flows.js', 'section6-classroom.js'].map(name => `<script src="${prefix}${name}?v=${assetVersion}" defer></script>`).join('')}</head><body>${body}</body></html>`;
+  if (assetVersion === "20261116s6r3") return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${assetVersion}">${['section6.css', 'section6-materials.css', 'section6-labs.css', 'section6-key-flows.css', ...(presentationPage ? ['section6-presentation.css'] : [])].map(name => `<link rel="stylesheet" href="${prefix}${name}?v=${assetVersion}">`).join('')}${['course.js', 'section6-models.js', 'section6-key-models.js', 'section6-labs.js', 'section6-key-flows.js', presentationPage ? 'section6-presentation.js' : 'section6-classroom.js'].map(name => `<script src="${prefix}${name}?v=${assetVersion}" defer></script>`).join('')}</head><body>${body}</body></html>`;
   if (assetVersion === "20260930s2") return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${version}"><link rel="stylesheet" href="${prefix}section5.css?v=${version}"><link rel="stylesheet" href="${prefix}section2.css?v=${version}"><link rel="stylesheet" href="${prefix}section2-labs.css?v=${version}"><script src="${prefix}course.js?v=${version}" defer></script><script src="${prefix}section2-models.js?v=${version}" defer></script><script src="${prefix}section2-labs.js?v=${version}" defer></script><script src="${prefix}section2-classroom.js?v=${version}" defer></script><script src="${prefix}section5-classroom.js?v=${version}" defer></script></head><body>${body}</body></html>`;
   if (assetVersion === "20260930s1") return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${version}"><link rel="stylesheet" href="${prefix}section5.css?v=${version}"><link rel="stylesheet" href="${prefix}section1.css?v=${version}"><link rel="stylesheet" href="${prefix}section1-labs.css?v=${version}"><script src="${prefix}course.js?v=${version}" defer></script><script src="${prefix}section1-models.js?v=${version}" defer></script><script src="${prefix}section1-labs.js?v=${version}" defer></script><script src="${prefix}section1-classroom.js?v=${version}" defer></script><script src="${prefix}section5-classroom.js?v=${version}" defer></script></head><body>${body}</body></html>`;
   if (assetVersion === "20260930s12") return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${version}"><link rel="stylesheet" href="${prefix}section5.css?v=${version}"><link rel="stylesheet" href="${prefix}section12.css?v=${version}"><link rel="stylesheet" href="${prefix}section12-labs.css?v=${version}"><script src="${prefix}course.js?v=${version}" defer></script><script src="${prefix}section12-models.js?v=${version}" defer></script><script src="${prefix}section12-labs.js?v=${version}" defer></script><script src="${prefix}section12-classroom.js?v=${version}" defer></script><script src="${prefix}section5-classroom.js?v=${version}" defer></script></head><body>${body}</body></html>`;
@@ -371,7 +372,9 @@ function pageShellMarkup({ title, description, body, depth = "lesson", translato
 
 function renderHeader(currentLesson) {
   const currentSection = currentLesson?.section;
-  return `<header class="site-header"><a class="brand" href="../"><span>Cambridge International AS Level</span><strong>9618 Computer Science · Visual course</strong></a><button class="menu-button" aria-expanded="false" aria-controls="lesson-menu">Sections</button><nav id="lesson-menu">${Object.entries(sectionMeta).map(([section, meta]) => `<a ${String(currentSection) === section ? 'aria-current="page"' : ""} href="../section-${section}/">S${section}</a>`).join("")}</nav></header>`;
+  const presentationStart = section6Journey[currentLesson?.sequenceIndex]?.groups[0].materials[0].id;
+  const presentationLink = currentSection === 6 ? `<a class="s6-back" data-s6-presentation-entry href="../section-6/presentation.html${presentationStart ? '#' + presentationStart : ''}">Present chapter →</a>` : '';
+  return `<header class="site-header"><a class="brand" href="../"><span>Cambridge International AS Level</span><strong>9618 Computer Science · Visual course</strong></a>${presentationLink}<button class="menu-button" aria-expanded="false" aria-controls="lesson-menu">Sections</button><nav id="lesson-menu">${Object.entries(sectionMeta).map(([section, meta]) => `<a ${String(currentSection) === section ? 'aria-current="page"' : ""} href="../section-${section}/">S${section}</a>`).join("")}</nav></header>`;
 }
 
 function renderLesson(lesson, index) {
@@ -569,6 +572,7 @@ for (const [source, target] of [["classroom.css", "section3.css"], ["models.js",
 for (const [source, target] of [["classroom.css", "section4.css"], ["models.js", "section4-models.js"], ["labs.js", "section4-labs.js"], ["classroom.js", "section4-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section4-${source}`), "utf8"));
 if (!selectedSection || section6Only) {
   for (const [source, target] of [["classroom.css", "section6.css"], ["materials.css", "section6-materials.css"], ["labs.css", "section6-labs.css"], ["models.js", "section6-models.js"], ["labs.js", "section6-labs.js"], ["classroom.js", "section6-classroom.js"], ["key-models.js", "section6-key-models.js"], ["key-flows.js", "section6-key-flows.js"], ["key-flows.css", "section6-key-flows.css"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section6-${source}`), "utf8"));
+  for (const suffix of ['js', 'css']) write(join(outRoot, `section6-presentation.${suffix}`), readFileSync(join(root, `scripts/course-v3-section6-presentation.${suffix}`), 'utf8'));
 }
 if (!selectedSection || section5Only) {
   const source = name => readFileSync(join(root, `scripts/course-v3-section5-${name}`), "utf8");
@@ -595,6 +599,12 @@ if (section12Enabled) for (const [source, target] of [["labs.css", "section12-la
 write(join(outRoot, "index.html"), renderCourseIndex());
 for (const [index, lesson] of courseV3Lessons.entries()) if (includesLesson(lesson)) write(join(outRoot, lesson.route, "index.html"), renderLesson(lesson, index));
 for (const section of Object.keys(sectionMeta).map(Number)) if (!selectedSection || section === selectedSection) write(join(outRoot, `section-${section}`, "index.html"), renderSectionIndex(section));
+if (!selectedSection || section6Only) write(join(outRoot, 'section-6', 'presentation.html'), pageShell({
+  title: 'Section 6 · Interactive presentation',
+  description: 'Present security, privacy and data integrity as one continuous chapter, with live experiments and original exam checkpoints.',
+  assetVersion: '20261116s6r3', presentationPage: true,
+  body: renderSection6Presentation(courseV3Lessons.filter(lesson => lesson.section === 6), { renderPractice }),
+}));
 write(join(root, "web", "index.html"), renderGateway());
 write(join(root, "web", "assessments", "index.html"), renderAssessmentBank());
 const assessmentMarkdownPath = join(root, "assessments", "assessment-bank.md");
@@ -868,7 +878,10 @@ if (selectedSection) {
   const belongsToSection = asset => asset.path.startsWith(`web/assets/course-v3/section-${scopedSection}/`) || asset.path.startsWith(`web/assets/past-paper-questions/s${scopedSection}-`);
   const ownAssets = contract.assets.filter(belongsToSection);
   // S5's new inline diagrams replace three former lead images in the active manifest.
-  const retained = (section5Only || section6Only || section7Only || section8Only) ? previous.assets.filter(asset => !belongsToSection(asset)) : previous.assets;
+  const currentOwnPaths = new Set(ownAssets.map(asset => asset.path));
+  const retained = section6Only
+    ? previous.assets.filter(asset => !belongsToSection(asset) || currentOwnPaths.has(asset.path))
+    : (section5Only || section7Only || section8Only) ? previous.assets.filter(asset => !belongsToSection(asset)) : previous.assets;
   const merged = new Map(retained.map(asset => [asset.path, asset]));
   ownAssets.forEach(asset => merged.set(asset.path, asset));
   previous.assets = [...merged.values()];
@@ -878,4 +891,4 @@ if (selectedSection) {
   Object.assign(contract, previous);
 }
 write(join(root, "scripts", "course-v3-contract.json"), `${JSON.stringify(contract, null, 2)}\n`);
-console.log(section7Only ? "Rendered Section 7: five subsections, four lesson pages, Paper 1 review, chapter overview and local browser assets." : section6Only ? "Rendered Section 6: five lesson pages, chapter overview, two checkpoints and local browser assets." : section5Only ? "Rendered Section 5: five lesson pages, chapter overview and local browser assets." : section4Only ? "Rendered Section 4: seven lesson pages, section overview and local browser assets." : section2Only ? "Rendered Section 2: eight lesson pages, section overview and local browser assets." : section1Only ? "Rendered Section 1: six lesson pages, section overview and local browser assets." : section12Only ? "Rendered Section 12: nine lesson pages, section overview and local browser assets." : section11Only ? "Rendered Section 11: twelve lesson pages, section overview and local browser assets." : section10Only ? "Rendered Section 10: fourteen lesson pages, section overview and local browser assets." : section9Only ? "Rendered Section 9: nine lesson pages, section overview and local browser assets." : section8Only ? "Rendered Section 8: eleven subsections, three checkpoints, six lesson pages and one shared Library DBMS." : `Rendered ${courseV3Meta.lessonCount} course pages, ${Object.keys(sectionMeta).length} sections, ${legacyMigration.sourceLessonCount} compatibility entries and ${assets.length} assets.`);
+console.log(section7Only ? "Rendered Section 7: five subsections, four lesson pages, Paper 1 review, chapter overview and local browser assets." : section6Only ? "Rendered Section 6: five lesson pages, chapter overview, continuous presentation, two checkpoints and local browser assets." : section5Only ? "Rendered Section 5: five lesson pages, chapter overview and local browser assets." : section4Only ? "Rendered Section 4: seven lesson pages, section overview and local browser assets." : section2Only ? "Rendered Section 2: eight lesson pages, section overview and local browser assets." : section1Only ? "Rendered Section 1: six lesson pages, section overview and local browser assets." : section12Only ? "Rendered Section 12: nine lesson pages, section overview and local browser assets." : section11Only ? "Rendered Section 11: twelve lesson pages, section overview and local browser assets." : section10Only ? "Rendered Section 10: fourteen lesson pages, section overview and local browser assets." : section9Only ? "Rendered Section 9: nine lesson pages, section overview and local browser assets." : section8Only ? "Rendered Section 8: eleven subsections, three checkpoints, six lesson pages and one shared Library DBMS." : `Rendered ${courseV3Meta.lessonCount} course pages, ${Object.keys(sectionMeta).length} sections, ${legacyMigration.sourceLessonCount} compatibility entries and ${assets.length} assets.`);

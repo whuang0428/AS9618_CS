@@ -150,6 +150,34 @@ function runtimeFixture() {
   return state;
 }
 
+test('exam firewall evidence follows its rendered variant and exact displayed inputs', () => {
+  const material = { ...runtimeFixture().inventory.materials[0], html: renderSection6Lab('firewall', { id: 'exam-firewall', variant: 'exam' }) };
+  const reference = { labId: 'exam-firewall', inputs: { port: '443' }, step: 3 };
+  assert.match(inspectRuntimeEvidence(material, reference).text, /Firewall action ALLOW/);
+  assert.match(inspectRuntimeEvidence(material, { ...reference, inputs: { port: '22' } }).text, /Firewall action BLOCK/);
+  assert.throws(() => inspectRuntimeEvidence(material, { ...reference, step: 4 }), /one-based step/);
+  assert.throws(() => inspectRuntimeEvidence(material, { ...reference, inputs: { port: '80' } }), /Unknown runtime choice/);
+  assert.throws(() => inspectRuntimeEvidence(material, { ...reference, inputs: { port: '443', variant: 'exam' } }), /all and only/);
+  assert.throws(() => inspectRuntimeEvidence({ ...material, html: material.html.replace('data-s6-variant="exam"', 'data-s6-variant="unknown"') }, reference), /Unknown firewall runtime variant/);
+  assert.throws(() => inspectRuntimeEvidence({ ...material, html: material.html.replace('data-s6-variant="exam"', 'data-s6-variant=""') }, reference), /all and only/);
+  assert.throws(() => inspectRuntimeEvidence({ ...material, html: material.html.replace('<div class="s6-lab-controls">', '<div class="s6-lab-controls"><input data-s6-field="bypass" hidden>') }, reference), /all and only/);
+});
+
+test('exam antispyware evidence requires an explicit empty settings object and no rendered inputs', () => {
+  const material = { ...runtimeFixture().inventory.materials[0], html: renderSection6Lab('antispyware', { id: 'exam-antispyware', variant: 'exam' }) };
+  const reference = { labId: 'exam-antispyware', inputs: {}, step: 3 };
+  assert.match(inspectRuntimeEvidence(material, reference).text, /spyware/i);
+  assert.throws(() => inspectRuntimeEvidence(material, { ...reference, step: 4 }), /one-based step/);
+  for (const inputs of [undefined, [], { disclosed: true }, { variant: 'exam' }]) {
+    assert.throws(() => inspectRuntimeEvidence(material, { ...reference, inputs }), /all and only/);
+  }
+  assert.throws(() => inspectRuntimeEvidence({ ...material, html: material.html.replace('data-s6-variant="exam"', 'data-s6-variant="unknown"') }, reference), /Unknown antispyware runtime variant/);
+  assert.throws(() => inspectRuntimeEvidence({ ...material, html: material.html.replace('<header class="s6-lab-header">', '<input data-s6-field="disclosed" hidden><header class="s6-lab-header">') }, reference), /all and only/);
+  const advanced = { ...material, html: renderSection6Lab('antispyware', { id: 'exam-antispyware' }) };
+  assert.throws(() => inspectRuntimeEvidence(advanced, reference), /all and only/);
+  assert.match(inspectRuntimeEvidence(advanced, { ...reference, inputs: { disclosed: true, replacePassword: false }, step: 1 }).text, /spyware/i);
+});
+
 test('explicit observed runtime evidence and its guided task preserve actual step order', () => {
   const state = runtimeFixture();
   assert.equal(validateAudit(state.ledger, state.inventory).complete, true, JSON.stringify(validateAudit(state.ledger, state.inventory).errors));

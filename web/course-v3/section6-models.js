@@ -38,9 +38,19 @@ const section6Models = (() => {
     { number: 3, description: 'New outbound TCP to port 443', decision: 'ALLOW' },
     { number: 4, description: 'Anything else (default)', decision: 'DENY' },
   ];
-  function firewall({ direction = 'inbound', port = 22, established = false, target = 'public', placement = 'network', bypass = false } = {}) {
+  function firewall({ direction = 'inbound', port = 22, established = false, target = 'public', placement = 'network', bypass = false, variant = '' } = {}) {
     port = Number(port);
     if (!Number.isInteger(port) || port < 1 || port > 65535) throw new RangeError('Port must be an integer from 1 to 65535.');
+    if (variant === 'exam') {
+      if (![443, 22].includes(port)) throw new Error('Choose one of the two incoming requests.');
+      const allowed = port === 443, decision = allowed ? 'ALLOW' : 'BLOCK';
+      const frames = [
+        frame('1 · Inspect the traffic', 'The firewall checks the incoming data. In this example, it reads the destination port, which identifies the requested service.', [lane('INCOMING REQUEST', [item('From', 'Internet'), item('To', 'School web server'), item('Destination port', port)])]),
+        frame('2 · Compare with the rules', 'The configured rule allows website requests on port 443. Requests to other ports are blocked.', [lane('COMPARE', [item('Received port', port), item('Allowed port', 443), item('Comparison', allowed ? 'Matches the rule' : 'Does not match the rule', 'active')])]),
+        frame('3 · Allow or block', allowed ? 'Port 443 meets the rule, so the firewall allows the data through.' : 'Port 22 does not meet the rule, so the firewall blocks the data.', [lane('RESULT', [item('Incoming request', `Port ${port}`), item('Firewall action', decision, allowed ? 'pass' : 'fail'), item('School server', allowed ? 'Receives the data' : 'Does not receive this data')])], { conclusion: 'A firewall can check outgoing traffic too. Allowing data does not prove that its contents are harmless.' }),
+      ];
+      return { kind: 'firewall', frames, decision, rule: allowed ? 1 : 2 };
+    }
     if (!['inbound','outbound'].includes(direction) || !['public','staff'].includes(target) || !['network','host'].includes(placement)) throw new Error('Choose a listed traffic option.');
     const rule = established ? 1 : direction === 'inbound' && target === 'public' && port === 443 ? 2 : direction === 'outbound' && port === 443 ? 3 : 4;
     const decision = bypass ? 'NOT INSPECTED' : firewallRules[rule - 1].decision;
@@ -54,7 +64,17 @@ const section6Models = (() => {
     return { kind: 'firewall', frames, rule: bypass ? null : rule, decision, rules: firewallRules };
   }
 
-  function antivirus({ sample = 'recent', updated = false, response = 'quarantine' } = {}) {
+  function antivirus({ sample = 'recent', updated = false, response = 'quarantine', variant = '' } = {}) {
+    if (variant === 'exam') {
+      if (!['quarantine','delete'].includes(response)) throw new Error('Choose quarantine or deletion.');
+      const quarantined = response === 'quarantine';
+      const frames = [
+        frame('1 · Scan the file', 'Anti-virus software scans the file for virus signatures: patterns of known malicious code. The file has not been run.', [lane('SCAN', [item('File', 'download.exe'), item('Anti-virus', 'Scan file contents', 'active'), item('Look for', 'Virus signatures')])]),
+        frame('2 · Compare with known signatures', 'The file contains pattern V1. It matches a known virus signature in the database, so the virus is detected.', [lane('COMPARE', [item('File pattern', 'V1'), item('Signature database', 'V1'), item('Match', 'Virus detected', 'changed')])]),
+        frame('3 · Quarantine or delete', quarantined ? 'Quarantine keeps the detected file isolated so it cannot run normally.' : 'Delete removes this detected file from the computer.', [lane('RESPONSE', [item('Detected file', 'download.exe'), item('Action', quarantined ? 'QUARANTINE' : 'DELETE', 'active'), item('File state', quarantined ? 'Kept in isolation; cannot run normally' : 'Removed from this computer', 'pass')])], { conclusion: 'Run scans regularly and keep virus definitions up to date.' }),
+      ];
+      return { kind: 'antivirus', frames, detected: true, definitions: ['V1'], finalState: response };
+    }
     if (!['known','recent','unknown'].includes(sample) || !['quarantine','delete'].includes(response)) throw new Error('Choose a listed sample and response.');
     const detected = sample === 'known' || sample === 'recent' && updated;
     const signatureLabel = sample === 'known' ? 'V1' : sample === 'recent' ? 'V2' : 'V?';
@@ -71,7 +91,15 @@ const section6Models = (() => {
     return { kind: 'antivirus', frames, detected, definitions, finalState: detected ? response : 'undetected' };
   }
 
-  function antispyware({ disclosed = true, replacePassword = false } = {}) {
+  function antispyware({ disclosed = true, replacePassword = false, variant = '' } = {}) {
+    if (variant === 'exam') {
+      const frames = [
+        frame('1 · Scan installed programs', 'An installed spyware program secretly records keystrokes and sends them to another person. Anti-spyware scans the installed software.', [lane('SCAN', [item('Program', 'Key recorder'), item('Secret activity', 'Records and sends keystrokes', 'changed'), item('Anti-spyware', 'Scan installed software', 'active')])], { conclusion: 'Predict what the scan should detect, then select Next step.' }),
+        frame('2 · Compare with known spyware', 'Compare the program with a database of known spyware. A match identifies this program as spyware.', [lane('DETECT', [item('Program', 'Key recorder'), item('Database', 'Known spyware patterns'), item('Match', 'Spyware detected', 'changed')])]),
+        frame('3 · Remove the detected spyware', 'Remove this detected program to stop it recording and sending further information.', [lane('REMOVE', [item('Detected spyware', 'Key recorder'), item('Anti-spyware action', 'Removed', 'active'), item('Further recording and sending', 'Stopped', 'pass')])], { conclusion: 'Run scans regularly and keep spyware definitions up to date.' }),
+      ];
+      return { kind: 'antispyware', frames, collecting: false };
+    }
     const route = (local, remote, password) => [lane('LOCAL COMPUTER', [item('Monitoring component', local), item('Password status', password)]), lane('THIRD PARTY', [item('Previously received copy', remote, remote === 'Recorded keystrokes retained' ? 'changed' : '')])];
     const remote = disclosed ? 'Recorded keystrokes retained' : 'No disclosure in this example';
     const frames = [
