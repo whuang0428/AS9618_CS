@@ -42,7 +42,9 @@ test('the requested five subsections preserve four routes, 19 objectives and 18 
     for (const group of ownGroups) for (const material of group.materials) {
       assert.ok(material.id && material.title && (material.html || material.paperId));
       assert.ok(material.unitKeys.length && material.unitKeys.every(key => group.unitKeys.includes(key)));
-      assert.ok(material.objectiveIds.length && material.objectiveIds.every(id => group.objectiveIds.includes(id)));
+      if (material.paperId) assert.deepEqual(material.objectiveIds, section7PaperObjectives[material.paperId]);
+      else assert.ok(material.objectiveIds.length);
+      assert.ok(material.objectiveIds.every(id => group.objectiveIds.includes(id)));
     }
   }
 });
@@ -63,6 +65,7 @@ test('body diagrams precede membership analysis, and four software figures prece
   const licences = groups.find(group => group.number === '7.1.4').materials;
   assert.deepEqual(licences.slice(0, 4).map(m => m.id), ['s7-free-software', 's7-open-source', 's7-shareware', 's7-commercial']);
   for (const m of licences.slice(0, 4)) assert.match(m.html, /class="s7-visual"/);
+  assert.match(inspectEvidenceHtml(licences[0].html).visibleText, /Source access is needed for freedom 1, to study and change the program, and freedom 3, to share the version you changed/);
   assert.equal(licences[4].id, 's7-software-comparison');
   assert.match(licences[4].html, /<table>/);
 });
@@ -88,6 +91,9 @@ test('all 12 original parts and 33 marks are assigned once after their cumulativ
   assert.deepEqual(papers.find(p => p.id === 'E054A').parts, [{ part: '5(b)(i)', marks: 3 }]);
   assert.deepEqual(papers.find(p => p.id === 'E7D03B').parts, [{ part: '8(b)', marks: 3 }]);
   assert.deepEqual(papers.find(p => p.id === 'E7D03C').parts, [{ part: '8(c)', marks: 4 }]);
+  for (const [id, objectives] of [['E052', ids(1, 1)], ['E053', ids(3, 1, 2)], ['E054A', ids(5, 5)], ['E7D01', []]]) {
+    assert.deepEqual(papers.find(p => p.id === id).objectiveIds, objectives, id);
+  }
 });
 
 test('paper allocation works with the default lesson pool as well as the complete section pool', () => {
@@ -123,11 +129,28 @@ test('AS AI navigation excludes nine background materials while retaining their 
   assert.match(html, /<details class="s7-background" id="s7-ai-background">/);
   const coreIds = [...html.matchAll(/<section[^>]*id="([^"]+)" data-s7-card\b/g)].map(match => match[1]);
   assert.deepEqual(coreIds.slice(0, 2), ['s7-ai-meaning', 's7-ai-social-impacts']);
-  assert.equal(coreIds.length, source.length - optional.length);
+  assert.deepEqual(coreIds, [...source.filter(material => !material.optional).map(material => material.id), 's7-ai-exit-ticket']);
   for (const material of optional) {
     assert.ok(html.includes(`id="${material.id}" data-s7-optional`), material.id);
     assert.ok(!coreIds.includes(material.id));
     assert.ok(html.includes(material.html));
+  }
+});
+
+test('the AI exit ticket uses the original teacher questions after the Cambridge questions', () => {
+  const lesson = published.find(item => item.sequenceIndex === 41);
+  const html = rendered(lesson);
+  const start = html.indexOf('id="s7-ai-exit-ticket"');
+  const end = html.indexOf('</section>', start);
+  assert.ok(start > html.indexOf('id="attempt-e055"'));
+  const ticket = html.slice(start, end);
+  assert.match(ticket, /6 teacher marks separately from the Cambridge questions/);
+  assert.doesNotMatch(ticket, /data-exam-role\b|<details[^>]*\bopen\b/);
+  assert.deepEqual([...ticket.matchAll(/data-question-id="([^"]+)"/g)].map(match => match[1]), ['S7-L04-Q5', 'S7-L04-Q8']);
+  for (const id of ['S7-L04-Q5', 'S7-L04-Q8']) {
+    assert.equal(lesson.practice.find(question => question.id === id).marks, 3);
+    assert.equal(html.match(new RegExp(`data-question-id="${id}"`, 'g')).length, 1);
+    assert.match(ticket, new RegExp(`id="${id}"`));
   }
 });
 
@@ -172,14 +195,14 @@ function optionalBackgroundHarness(initialHash = '') {
   const modes = { ...button(), querySelectorAll: () => modeButtons };
   const nav = { querySelector: selector => selector === '[data-s7-prev]' ? previous : selector === '[data-s7-next]' ? next : hide };
   const heading = { focus() {} };
-  const topic = { dataset: { label: 'AI' }, querySelector: () => heading, scrollIntoView() {}, querySelectorAll: () => cards };
-  const card = id => ({ id, hidden: false, closest: () => topic, querySelector: () => heading, scrollIntoView() {}, getBoundingClientRect: () => ({ top: 0, bottom: 200 }) });
+  const topic = { dataset: { label: 'AI' }, style: {}, querySelector: () => heading, scrollIntoView() {}, querySelectorAll: () => cards };
+  const card = id => ({ id, hidden: false, style: {}, closest: () => topic, querySelector: () => heading, scrollIntoView() {}, getBoundingClientRect: () => ({ top: 0, bottom: 200 }) });
   const cards = [card('s7-ai-meaning'), card('s7-ai-social-impacts')];
   const background = { open: false, parentElement: cards[0], matches: selector => selector === 'details' };
-  const target = { id: 's7-ai-neural-networks', parentElement: background, matches: () => false, closest: selector => selector === '[data-s7-card]' ? cards[0] : selector === '[data-s7-optional]' ? target : topic, querySelector: () => heading, scrollIntoView: () => scrolls.push(target.id) };
+  const target = { id: 's7-ai-neural-networks', style: {}, parentElement: background, matches: () => false, closest: selector => selector === '[data-s7-card]' ? cards[0] : selector === '[data-s7-optional]' ? target : topic, querySelector: () => heading, scrollIntoView: () => scrolls.push(target.id) };
   const rootElement = {
     dataset: {},
-    querySelector: selector => ({ '.s7-navigation': nav, '.s7-mode-switch': modes, '.s7-directory': directory, '[data-s7-position]': position, '.s7-print-controls': {}, '.s7-toolbar': { getBoundingClientRect: () => ({ bottom: 0 }) } })[selector],
+    querySelector: selector => ({ '.s7-navigation': nav, '.s7-mode-switch': modes, '.s7-directory': directory, '[data-s7-position]': position, '.s7-print-controls': {}, '.s7-toolbar': { getBoundingClientRect: () => ({ bottom: 0, height: 152 }) } })[selector],
     querySelectorAll: selector => selector === '[data-s7-card]' ? cards : selector === '[data-s7-topic]' ? [topic] : selector === '.s7-reference[open], .s7-background[open]' ? (background.open ? [background] : []) : [],
     addEventListener() {}, dispatchEvent() {}, append() {},
   };
@@ -205,6 +228,7 @@ test('classroom Next skips optional background and old deep links open it in cla
   assert.equal(harness.background.open, true);
   assert.deepEqual(harness.cards.map(card => card.hidden), [false, true]);
   assert.deepEqual(harness.scrolls, ['s7-ai-neural-networks']);
+  assert.equal(harness.target.style.scrollMarginTop, '164px');
   harness.next.click();
   assert.equal(harness.background.open, false);
   assert.equal(harness.location.hash, '#s7-ai-social-impacts');

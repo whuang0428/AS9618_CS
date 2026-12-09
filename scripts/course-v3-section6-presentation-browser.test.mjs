@@ -206,12 +206,20 @@ test('fragments, backwards navigation, directory and reload preserve the request
     assert.equal(await step(page), completeStep, 'Returning to the previous slide shows its last reveal.');
 
     const directory = page.locator('[data-deck-directory]');
-    await directory.locator('summary').click();
-    const destination = await directory.locator('a[href^="#"]').last().getAttribute('href');
-    await directory.locator('a[href^="#"]').last().click();
-    assert.equal(await currentId(page), decodeURIComponent(destination.slice(1)));
-    assert.equal(await step(page), 0);
-    assert.equal(await directory.evaluate(element => element.open), false);
+    const firstSlides = await page.locator('[data-deck-slide]').evaluateAll(slides => {
+      const first = new Map();
+      for (const slide of slides) {
+        if (!first.has(slide.dataset.topicId)) first.set(slide.dataset.topicId, slide.id);
+      }
+      return [...first];
+    });
+    for (const [topic, destination] of firstSlides) {
+      await directory.locator('summary').click();
+      await directory.locator(`[data-deck-topic-link="${topic}"]`).click();
+      assert.equal(await currentId(page), destination, topic);
+      assert.equal(await step(page), 0);
+      assert.equal(await directory.evaluate(element => element.open), false);
+    }
     await go(page, fragmented, 1);
     assert.match(new URL(page.url()).hash, /~step=1$/);
     await page.reload();
@@ -219,6 +227,49 @@ test('fragments, backwards navigation, directory and reload preserve the request
     assert.equal(await currentId(page), fragmented);
     assert.equal(await step(page), 1);
     assert.equal(await page.locator('[data-deck-slide]:visible').count(), 1);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('Lesson 036 prints the permissions stimulus and separate exit ticket with answers closed', { skip, timeout: 60000 }, async () => {
+  const browser = await launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto(new URL('/course-v3/lesson-036/#S6-L04-Q3', base).href);
+    const exercise = page.locator('[data-question-id="S6-L04-Q3"]');
+    assert.match(await exercise.getByRole('row', { name: /Payroll clerk/ }).innerText(), /Allow\s+Allow\s+Deny/);
+    assert.match(await exercise.getByRole('row', { name: /Department manager/ }).innerText(), /Allow\s+Deny\s+Deny/);
+    assert.equal(await exercise.locator('details').evaluate(element => element.open), false);
+
+    await page.evaluate(() => { window.print = () => window.dispatchEvent(new Event('beforeprint')); });
+    await page.locator('[data-s6-print="questions"]').click();
+    await page.emulateMedia({ media: 'print' });
+    const exitTicket = page.locator('#s6-security-exit-ticket');
+    assert.equal(await exercise.getByRole('table').isVisible(), true);
+    assert.equal(await exercise.locator('details').isVisible(), false);
+    assert.equal(await exitTicket.getByText(/protect its computer system/i).isVisible(), true);
+    assert.equal(await exitTicket.locator('.practice-question details').isVisible(), false);
+  } finally { await browser.close(); }
+});
+
+test('the parity question offers keyboard access to named data tables before any answers', { skip, timeout: 60000 }, async () => {
+  const browser = await launch();
+  try {
+    const { page, errors } = await newPage(browser, { width: 390, height: 844 });
+    await go(page, 'attempt-e6i03');
+    await active(page).getByRole('button', { name: /Open question and answer controls/ }).click();
+    const question = page.getByRole('dialog').locator('[data-question-id="E6I03"]');
+    const text = question.locator('[data-exam-role="question-text"]');
+    await text.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    const byte = text.getByRole('table', { name: 'Byte with the parity bit left blank' });
+    const block = text.getByRole('table', { name: 'Bytes received by computer B' });
+    assert.equal(await byte.getByRole('cell', { name: 'Blank' }).isVisible(), true);
+    assert.equal(await block.getByRole('columnheader', { name: 'Column 8 (parity bit)' }).isVisible(), true);
+    assert.equal(await block.getByRole('rowheader', { name: 'Parity byte', exact: true }).isVisible(), true);
+    assert.equal(await block.getByRole('row').count(), 6);
+    assert.equal(await question.locator('[data-exam-role="solution"]').evaluate(element => element.open), false);
+    assert.equal(await question.locator('[data-exam-role="mark-scheme"]').evaluate(element => element.open), false);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });

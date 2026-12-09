@@ -1,4 +1,5 @@
 import { section6Route } from './course-v3-section6-journey.mjs';
+import { section6ExitTicketCard } from './course-v3-section6-classroom.mjs';
 import { renderPastPaperQuestion } from './course-v3-past-paper-render.mjs';
 import { findElements, inspectEvidenceHtml } from './course-v3-pedagogy-audit.mjs';
 
@@ -322,7 +323,7 @@ function signatureSlides(material) {
   }));
 }
 
-export function section6PresentationSlides(lessons) {
+export function section6PresentationSlides(lessons, renderPractice) {
   const slides = [];
   for (const lesson of lessons.filter(lesson => lesson.section === 6).sort((a, b) => a.sequenceIndex - b.sequenceIndex)) {
     for (const group of section6Route(lesson.sequenceIndex)) {
@@ -339,6 +340,9 @@ export function section6PresentationSlides(lessons) {
           const id = `attempt-${paper.id.toLowerCase()}`;
           slides.push({ ...context, id, materialId: id, title: paper.title, objectiveIds: paper.objectiveIds ?? [], kind: 'paper', html: `<div class="s6-deck-paper-cover"><p class="s6-deck-kicker">Original Cambridge question · ${paper.marks} marks</p><p>Read the complete question and its command word. Keep the answers closed while you work.</p><button type="button" data-deck-open="${id}-notes">Open question and answer controls ↗</button></div>`, notes: renderPastPaperQuestion(paper, index, { ...lesson, separateExamGuidance: true, collapsibleQuestion: false }) });
         });
+      } else if (group.exitTicket) {
+        const card = section6ExitTicketCard(group, lesson, renderPractice);
+        slides.push({ ...context, ...card, materialId: card.id, objectiveIds: lesson.securityExitTicket.objectiveIds, kind: 'question' });
       } else {
         for (const material of group.materials) {
           const parts = splitMaterial(material);
@@ -364,9 +368,12 @@ export function section6PresentationSlides(lessons) {
 }
 
 export function renderSection6Presentation(lessons, helpers = {}) {
-  const slides = section6PresentationSlides(lessons);
-  const topics = [...new Map(slides.map(slide => [slide.topicId, slide])).values()];
-  const directory = topics.map(slide => `<li><a href="#${slide.id}" data-deck-topic-link="${slide.topicId}">${esc(slide.topicTitle)}</a></li>`).join('');
+  const slides = section6PresentationSlides(lessons, helpers.renderPractice);
+  const topics = new Map();
+  for (const slide of slides) {
+    if (!topics.has(slide.topicId)) topics.set(slide.topicId, slide);
+  }
+  const directory = [...topics.values()].map(slide => `<li><a href="#${slide.id}" data-deck-topic-link="${slide.topicId}">${esc(slide.topicTitle)}</a></li>`).join('');
   const screens = slides.map(slide => `<section class="s6-deck-slide" id="${slide.id}" data-deck-slide data-material-id="${slide.materialId}" data-source-materials="${[slide.materialId, ...(slide.sourceMaterials ?? [])].join(' ')}" data-lesson="${slide.lesson}" data-topic-id="${slide.topicId}" data-title="${esc(slide.title)}" data-objectives="${(slide.objectiveIds ?? []).join(' ')}" data-deck-kind="${slide.kind}" data-deck-part="${slide.part ?? 1}"${!slide.parts || slide.part === slide.parts ? ' data-deck-material-end' : ''}>
     ${(slide.aliases ?? []).map(id => `<span id="${id}" class="s6-deck-alias" aria-hidden="true"></span>`).join('')}<header class="s6-deck-slide-heading"><div><p class="s6-deck-kicker">${esc(slide.topicTitle)}${slide.parts > 1 ? ` <span>· ${slide.part} / ${slide.parts}</span>` : ''}</p><h2 tabindex="-1">${esc(slide.title)}</h2></div><div class="s6-deck-tools" data-deck-tools>${slide.materialId === 's6-signature-process' ? '<button type="button" data-deck-open="s6-signature-complete-figure">Complete signature diagram ↗</button>' : ''}${slide.notes && slide.kind !== 'paper' ? `<button type="button" class="s6-deck-notes-button" data-deck-open="${slide.id}-notes">Explanation &amp; sources ↗</button>` : ''}</div></header>
     ${slide.context ? `<p class="s6-deck-context">${slide.context}</p>` : ''}<div class="s6-deck-body">${slide.html}</div>

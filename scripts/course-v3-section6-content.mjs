@@ -20,6 +20,20 @@ const q = (lesson, n, prompt, objectiveIds, answerPoints, commonError, exam = fa
 const e = (lesson, n, ...args) => q(lesson, n, ...args, true);
 const objective = (r, n, text) => [ids(r, n)[0], text];
 
+const personnelPermissions = table("Personnel-file permissions", ["Role", "Read", "Modify", "Delete"], [
+  ["Payroll clerk", "Allow", "Allow", "Deny"],
+  ["Department manager", "Allow", "Deny", "Deny"],
+  ["Visitor", "Deny", "Deny", "Deny"],
+]);
+
+const systemProtectionQuestion = {
+  ...q(1, 3, "Explain why a company must protect its computer system as well as encrypt its stored customer files. Give two different consequences of system compromise.", ids(2, 1), [
+    "Malware may prevent authorised staff from running the customer application.",
+    "An attacker controlling an authenticated session may read or alter data after the application decrypts it.",
+  ], "Relate the consequence to the running system rather than repeating that data is valuable."),
+  commandWord: "Explain",
+};
+
 const lessons = {
   1: {
     subtitle: "Distinguish three properties of data, then explain why both stored information and the processing system need protection.",
@@ -38,7 +52,7 @@ const lessons = {
     practice: [
       q(1, 1, "Identify the principal data concern in each case and justify it: a school publishes private medical details; a marks total is calculated incorrectly; an intruder destroys stored files.", ids(1, 1), ["Privacy: medical information is disclosed inappropriately.", "Integrity: the recorded result is inaccurate.", "Security: an unauthorised person causes data loss."], "Justify each classification from the event; accept a further property only with a valid explanation."),
       q(1, 2, "Explain why password protection does not ensure that an entered examination mark is accurate. Give an example of a protected but inaccurate value.", ids(1, 1), ["A password restricts access but does not compare the entered mark with its source.", "For example, an authorised teacher may enter 64 instead of the actual 46."], "A password is not a validation or verification check."),
-      q(1, 3, "Explain why a company must protect its computer system as well as encrypt its stored customer files. Give two different consequences of system compromise.", ids(2, 1), ["Malware may prevent authorised staff from running the customer application.", "An attacker controlling an authenticated session may read or alter data after the application decrypts it."], "Relate the consequence to the running system rather than repeating that data is valuable."),
+      systemProtectionQuestion,
       q(1, 4, "Explain why securing a server room is insufficient when staff carry unencrypted copies of records on removable drives.", ids(2, 1), ["The removable copy is outside the protection of the server room.", "Someone finding the drive can read its contents unless the copy itself is protected."], "Consider the location of each copy."),
     ],
     authoredExamQuestions: [
@@ -161,12 +175,15 @@ const lessons = {
       unit("RIGHTS", "Apply access rights to data", ids(6, 2), [
         "Access rights associate users or roles with permitted actions on a resource. Read permits viewing, modify permits alteration, and delete permits removal. A service checks the requested operation against these permissions after identifying the user.",
         "Least privilege gives a role only the rights needed for its work. Restricting read access supports confidentiality; restricting changes supports integrity. Rights on a server do not protect an unencrypted copy outside that server, and authorised users can still make mistakes.",
-      ], [table("Personnel-file permissions", ["Role", "Read", "Modify", "Delete"], [["Payroll clerk", "Allow", "Allow", "Deny"], ["Department manager", "Allow", "Deny", "Deny"], ["Visitor", "Deny", "Deny", "Deny"]]), worked("Evaluate three requests", [["Clerk edits salary", "Modify is allowed, so the service permits the operation."], ["Manager deletes a record", "Delete is denied, so the service rejects the request even after successful login."], ["Visitor reads a copied file", "The server matrix is not consulted for an external unencrypted copy; that copy needs its own protection."]])], "Knowing who logged in is not the same as permitting the operation they request.", "Which two rights let a user inspect and amend a record but not remove it?", "Read and modify; do not grant delete."),
+      ], [personnelPermissions, worked("Evaluate three requests", [["Clerk edits salary", "Modify is allowed, so the service permits the operation."], ["Manager deletes a record", "Delete is denied, so the service rejects the request even after successful login."], ["Visitor reads a copied file", "The server matrix is not consulted for an external unencrypted copy; that copy needs its own protection."]])], "Knowing who logged in is not the same as permitting the operation they request.", "Which two rights let a user inspect and amend a record but not remove it?", "Read and modify; do not grant delete."),
     ],
     practice: [
       q(4, 1, "Describe how a sender makes a readable data file unintelligible during transfer and how the intended receiver restores it.", ids(6, 1), ["The sender encrypts plaintext with an algorithm and key to produce ciphertext.", "The receiver uses the correct decryption key and algorithm to recover the plaintext."], "Distinguish ciphertext from a hash digest."),
       q(4, 2, "Explain why keeping an unprotected decryption key on the same lost drive as an encrypted archive weakens its confidentiality protection.", ids(6, 1), ["The finder obtains the information needed to decrypt the archive as well as the ciphertext.", "Using that key may allow recovery of the readable records."], "The key needs protection as well as the encrypted file."),
-      q(4, 3, "Using the personnel-file permissions table, state whether a payroll clerk may modify a record, a department manager may delete one, and a visitor may read one. Explain why successful login does not change these decisions.", ids(6, 2), ["The clerk may modify the record.", "The manager may not delete it.", "The visitor may not read it.", "Authentication does not replace the operation-specific permission checks."], "Apply each row and operation rather than assuming every logged-in user has full access."),
+      {
+        ...q(4, 3, "Using the personnel-file permissions table, state whether a payroll clerk may modify a record, a department manager may delete one, and a visitor may read one. Explain why successful login does not change these decisions.", ids(6, 2), ["The clerk may modify the record.", "The manager may not delete it.", "The visitor may not read it.", "Authentication does not replace the operation-specific permission checks."], "Apply each row and operation rather than assuming every logged-in user has full access."),
+        table: personnelPermissions,
+      },
       q(4, 4, "Suggest rights for an auditor who must view invoices without changing or removing them. Explain why these rights do not protect an unencrypted invoice copied to an outsider's drive.", ids(6, 2), ["Grant read but deny modify and delete.", "The outsider reads a separate copy without consulting the original system's permission checks."], "Permissions are enforced by the system controlling the resource."),
     ],
     authoredExamQuestions: [
@@ -174,6 +191,7 @@ const lessons = {
       e(4, 2, "A research assistant must add observations and correct their own entries; a reviewer must only read them. Suggest suitable permissions for each role and explain how this arrangement supports data integrity without proving that an observation is true.", ids(6, 2), ["Allow the assistant to create observations and modify only their own records.", "Give the reviewer read access without modification rights.", "Restricting changes reduces alteration by users who have no editing role.", "An authorised assistant may still record an incorrect observation, so permission does not establish truth."], "Use the stated resource scope, not unrestricted write access to all records."),
       e(4, 3, "An attacker erases an encrypted backup but never discovers its key. Explain the different effects on confidentiality and availability, then suggest a way to improve recovery.", ids(6, 1), ["The attacker has not gained readable content, so the incident does not itself demonstrate lost confidentiality.", "Erasing the backup removes that recovery copy and therefore harms availability.", "A separate protected backup copy allows recovery if one copy is destroyed."], "Do not claim encryption makes data undeletable."),
     ],
+    securityExitTicket: systemProtectionQuestion,
     summary: [["Transform", "Plaintext becomes ciphertext; the correct key enables recovery."], ["Protect the key", "An exposed key can expose an encrypted copy."], ["Permit operations", "Read, modify and delete are separate decisions."], ["Combine controls", "Encryption protects contents; permissions govern use of controlled resources."]],
   },
   5: {

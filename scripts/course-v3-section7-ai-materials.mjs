@@ -1,11 +1,10 @@
 // Section 7.1.5: teacher-authored explanations. Original paper cards are inserted by the renderer.
-import { figure, panel, pair, flow, table, note, source, check, material, icon } from './course-v3-section7-materials.mjs';
+import { figure, panel, pair, flow, table, note, source, check, material, paper, icon } from './course-v3-section7-materials.mjs';
 import { labMarkup } from './course-v3-section7-labs.mjs';
 
 const ids = (...numbers) => numbers.map(n => `S7.06.A${String(n).padStart(2, '0')}`);
 const keys = (...names) => names.map(name => `S7-AI-${name}`);
 const card = (id, title, html, names, objectives, aliases = []) => material(id, title, html, keys(...names), ids(...objectives), aliases);
-const paper = (paperId, title, objectives) => ({ id: `attempt-${paperId.toLowerCase()}`, title, paperId, unitKeys: keys(objectives.includes(2) ? 'APPLICATIONS' : 'SOCIAL'), objectiveIds: ids(...objectives), aliases: [] });
 const link = (url, title) => `<a href="${url}" target="_blank" rel="noopener">${title}</a>`;
 const learningScope = () => '<p class="s7-ai-scope">Background beyond AS Section 7 · Machine learning, deep learning, reinforcement learning, supervised/unsupervised learning and artificial neural networks are named in A Level Section 18. AS Section 7 requires understanding AI, its applications and its social, economic and environmental impacts. The learning examples here support understanding; their terminology is not an additional AS requirement.</p>';
 const optionalLab = (name, title) => `<details class="s7-choice s7-ai-extension"><summary>${title}</summary><p class="s7-ai-scope">Optional teacher-operated example · invented teaching data; no live AI service.</p>${labMarkup[name]}<noscript><p>The static explanation above remains available. Enable JavaScript to operate this example.</p></noscript></details>`;
@@ -140,8 +139,8 @@ export const section7AiMaterials = [
     check('Develop the point “AI homework tools can increase inequality” using the situation.', 'Pupils without reliable devices or internet access may receive less of the extra help available to other pupils, widening differences in learning opportunity.'),
     ['SOCIAL'], [3]),
 
-  paper('E7D02', 'Past paper · one ethical impact of classroom monitoring', [3]),
-  paper('E7D03C', 'Past paper · social impacts of AI homework help', [3]),
+  paper('E7D02', 'Past paper · one ethical impact of classroom monitoring', keys('SOCIAL')),
+  paper('E7D03C', 'Past paper · social impacts of AI homework help', keys('SOCIAL')),
 
   card('s7-ai-fairness', 'An overall success rate can hide unequal access',
     figure(pair(
@@ -200,7 +199,7 @@ export const section7AiMaterials = [
     check('Why is “the device produces sound” not yet a developed social benefit?', 'It describes the output. Explain who gains access and what barrier is reduced, such as a visually impaired shopper hearing information they cannot easily read.'),
     ['APPLICATIONS', 'SOCIAL'], [2, 3]),
 
-  paper('E055', 'Past paper · explain the device and its social benefits', [2, 3]),
+  paper('E055', 'Past paper · explain the device and its social benefits', keys('APPLICATIONS', 'SOCIAL')),
 
   card('s7-ai-application-transfer', 'Explain other applications: input → AI task → output → use',
     table('Teacher-written application examples', ['Application', 'Input', 'AI task', 'Output and use'], [

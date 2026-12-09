@@ -4,14 +4,16 @@ import { section7AiMaterials } from './course-v3-section7-ai-materials.mjs';
 const ids = (r, ...ns) => ns.map(n => `S7.${String(r).padStart(2, '0')}.A${String(n).padStart(2, '0')}`);
 const unique = values => [...new Set(values)];
 
+// List only objectives directly represented by an accepted answer, separately
+// from the teaching units used to place the questions in the classroom route.
 export const section7PaperObjectives = {
   E051: ids(2, 2),
-  E052: [...ids(1, 2), ...ids(2, 2)],
-  E053: [...ids(1, 2), ...ids(3, 1, 2)],
+  E052: ids(1, 1),
+  E053: ids(3, 1, 2),
   E7D03B: ids(3, 1),
   E054B: ids(4, 1),
-  E054A: ids(5, 1, 2, 4, 5),
-  E7D01: ids(5, 3, 4),
+  E054A: ids(5, 5),
+  E7D01: [],
   E7D02: ids(6, 3),
   E7D03C: ids(6, 3),
   E055: ids(6, 2, 3),
@@ -19,12 +21,12 @@ export const section7PaperObjectives = {
 
 export const section7PaperCoverageNotes = {
   E051: 'Tests benefits of membership. The two body diagrams explain BCS and IEEE separately; naming the bodies alone does not answer this question.',
-  E052: 'Tests the purpose of a professional code, including expectations and consequences. It does not ask students to reproduce every rule of an organisation.',
+  E052: 'Tests the purpose of a professional code, including expectations and consequences. Assess membership benefits and applying ethical duties separately.',
   E053: 'Tests responsibilities to colleagues and the public, with at most two marks for each group. Ethical/unethical comparisons and justified decisions receive separate teacher-written checks.',
   E7D03B: 'Tests three other ethical considerations on a school network. The required shared context already gives spreading malware; this must not be repeated as an answer.',
   E054B: 'Tests why the programmer should copyright the software. The lesson distinguishes copyright ownership from licence permission and does not imply universal registration requirements.',
-  E054A: 'Tests licensing for source modification and paid maintenance. The official scheme uses FSF and OSI as category shorthand; these are organisations, not two named licence texts.',
-  E7D01: 'Tests benefits of shareware and commercial distribution, with at most two marks for each. Usually available support or testing is not a guarantee about every commercial offer.',
+  E054A: 'Tests choosing a licence for source modification and paid maintenance. Either category accepted by the official scheme is sufficient. Assess the FSF freedoms, the role of the OSI and commercial licence features separately.',
+  E7D01: 'Tests benefits of shareware and commercial distribution, with at most two marks for each. Assess trial restrictions, source access and permitted use separately.',
   E7D02: 'Tests one developed ethical impact of classroom AI monitoring. A developed benefit or concern may be creditworthy; one positive and one negative are not required.',
   E7D03C: 'Tests social impacts of AI homework help. The scheme has a four-mark total, not a fixed two-mark limit for each impact or a required positive/negative balance.',
   E055: 'Tests an AI image-to-translated-speech process and social benefits. It does not directly test learning methods, economic or environmental impacts; those are explicitly labelled teaching explanations and transfer checks.',
@@ -32,11 +34,14 @@ export const section7PaperCoverageNotes = {
 
 function topic(number, title, materials) {
   if (!Array.isArray(materials) || !materials.length) throw new Error(`Missing materials for ${number}`);
+  const assessed = materials.map(material => material.paperId
+    ? { ...material, objectiveIds: section7PaperObjectives[material.paperId] }
+    : material);
   return {
-    number, id: `s${number.replaceAll('.', '-')}`, title, materials,
-    unitKeys: unique(materials.flatMap(m => m.unitKeys ?? [])),
-    objectiveIds: unique(materials.flatMap(m => m.objectiveIds ?? [])),
-    papers: materials.map(m => m.paperId).filter(Boolean),
+    number, id: `s${number.replaceAll('.', '-')}`, title, materials: assessed,
+    unitKeys: unique(assessed.flatMap(m => m.unitKeys ?? [])),
+    objectiveIds: unique(assessed.flatMap(m => m.objectiveIds ?? [])),
+    papers: assessed.map(m => m.paperId).filter(Boolean),
   };
 }
 

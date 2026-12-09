@@ -267,7 +267,7 @@ Completed trace
 - LDR sets IX=2 while ACC remains 0.
 - LDX forms effective address 200+2=202.
 - It loads Memory[202]=72 into ACC and keeps IX=2.
-- OUT emits ASCII H and retains ACC=72.
+- OUT outputs ASCII H and retains ACC=72.
 - The execution addresses are 30,31,32,33 with next PC 31,32,33,then return to OS.
 
 Original marking guidance: award one mark per numbered point within the stated allocation. Accept equivalent correct explanations. A completed trace is evidence; its rows are not separate automatic marks.

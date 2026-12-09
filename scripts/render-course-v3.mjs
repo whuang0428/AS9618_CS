@@ -747,7 +747,9 @@ const contract = {
       pastPaperCoverageNotes: Object.fromEntries(lesson.pastPaperQuestions.map(question => [question.id, section4PaperCoverageNotes[question.id]])),
     } : {}),
     ...(lesson.section === 6 ? {
-      classroomRoute: section6Route(lesson.sequenceIndex).map(({ id, number, title, papers, checkpoint }) => ({ id, number, title, papers, checkpoint: Boolean(checkpoint) })),
+      classroomRoute: section6Route(lesson.sequenceIndex).map(({ id, number, title, papers, checkpoint, exitTicket }) => ({
+        id, number, title, papers, checkpoint: Boolean(checkpoint), ...(exitTicket ? { exitTicket: lesson.securityExitTicket.id } : {}),
+      })),
       pastPaperCoverageNotes: Object.fromEntries(lesson.pastPaperQuestions.map(question => [question.id, section6PaperCoverageNotes[question.id]])),
     } : {}),
     ...(lesson.section === 5 ? {
@@ -893,5 +895,7 @@ if (selectedSection) {
   }
   Object.assign(contract, previous);
 }
+// Use the same path order after a full render or a scoped merge.
+contract.assets.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
 write(join(root, "scripts", "course-v3-contract.json"), `${JSON.stringify(contract, null, 2)}\n`);
 console.log(section7Only ? "Rendered Section 7: five subsections, four lesson pages, Paper 1 review, chapter overview and local browser assets." : section6Only ? "Rendered Section 6: five lesson pages, chapter overview, continuous presentation, two checkpoints and local browser assets." : section5Only ? "Rendered Section 5: five lesson pages, chapter overview and local browser assets." : section4Only ? "Rendered Section 4: seven lesson pages, section overview and local browser assets." : section2Only ? "Rendered Section 2: eight lesson pages, section overview and local browser assets." : section1Only ? "Rendered Section 1: six lesson pages, section overview and local browser assets." : section12Only ? "Rendered Section 12: nine lesson pages, section overview and local browser assets." : section11Only ? "Rendered Section 11: twelve lesson pages, section overview and local browser assets." : section10Only ? "Rendered Section 10: fourteen lesson pages, section overview and local browser assets." : section9Only ? "Rendered Section 9: nine lesson pages, section overview and local browser assets." : section8Only ? "Rendered Section 8: eleven subsections, three checkpoints, six lesson pages and one shared Library DBMS." : `Rendered ${courseV3Meta.lessonCount} course pages, ${Object.keys(sectionMeta).length} sections, ${legacyMigration.sourceLessonCount} compatibility entries and ${assets.length} assets.`);

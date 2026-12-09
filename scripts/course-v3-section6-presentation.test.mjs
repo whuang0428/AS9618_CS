@@ -57,10 +57,18 @@ test('the continuous deck covers all topics, materials and objectives in teachin
   assert.ok(explanations.every(node => has(node, 'open')), 'Without JavaScript explanations remain expanded.');
   assert.ok(nodes.filter(node => node.tag === 'details' && /(?:^|\s)exam-reveal(?:\s|$)/.test(node.attrs.class ?? '')).every(node => !has(node, 'open')), 'Default reading must not expose answers or mark schemes.');
   assert.equal(materials.length, 47);
-  assert.equal(routes.filter(topic => !topic.checkpoint).length, 9);
+  assert.equal(routes.filter(topic => topic.number).length, 9);
   assert.equal(routes.filter(topic => topic.checkpoint).length, 2);
+  assert.equal(routes.filter(topic => topic.exitTicket).length, 1);
   assert.deepEqual(unique(slides.map(slide => slide.attrs['data-topic-id'])), routes.map(topic => topic.id));
   assert.deepEqual(unique(slides.map(slide => Number(slide.attrs['data-lesson']))), [33, 34, 35, 36, 37]);
+  const directoryLinks = nodes.filter(node => has(node, 'data-deck-topic-link'));
+  assert.deepEqual(directoryLinks.map(link => link.attrs['data-deck-topic-link']), routes.map(topic => topic.id));
+  for (const [index, topic] of routes.entries()) {
+    const first = slides.find(slide => slide.attrs['data-topic-id'] === topic.id);
+    const destination = topic.checkpoint ? `${topic.id}-start` : first.attrs.id;
+    assert.equal(directoryLinks[index].attrs.href, `#${destination}`, `${topic.id}: the directory starts the topic at its first screen.`);
+  }
 
   const expectedObjectives = lessons.flatMap(lesson => lesson.objectives.map(([id]) => id));
   assert.equal(expectedObjectives.length, 32);
@@ -255,6 +263,19 @@ test('checkpoints retain the original question order, marks, extracts and review
   }
 });
 
+test('the exit ticket follows the Data Security papers and has its own teacher marking points', () => {
+  const index = slides.findIndex(slide => slide.attrs['data-topic-id'] === 's6-security-exit-ticket');
+  assert.equal(slides[index - 1].attrs.id, 'attempt-e6s05');
+  const exitTicket = slides[index];
+  assert.match(exitTicket.html, /separate from the 20-mark Cambridge checkpoint/);
+  const [question] = findElements(exitTicket.html, node => node.attrs['data-question-id'] === 'S6-L01-Q3');
+  assert.match(question.html, /2 teacher marks/);
+  assert.equal(question.attrs['data-objectives'], 'S6.02.A01');
+  const [answer] = findElements(question.html, node => node.tag === 'details');
+  assert.ok(answer && !has(answer, 'open'));
+  assert.equal(findElements(answer.html, node => node.tag === 'li').length, 2);
+});
+
 test('IDs, ARIA references, local links and overlay targets resolve without leaving the chapter', () => {
   const ids = nodes.filter(node => has(node, 'id')).map(node => node.attrs.id);
   assert.equal(unique(ids).length, ids.length, `Duplicate IDs: ${unique(ids.filter((id, index) => ids.indexOf(id) !== index)).join(', ')}`);
@@ -306,5 +327,30 @@ test('generated entry points and hashed browser assets use the independent prese
     const entry = join(root, 'web/course-v3', path);
     const links = findElements(readFileSync(entry, 'utf8'), node => node.tag === 'a' && node.attrs.href);
     assert.ok(links.some(link => new URL(link.attrs.href, new URL(path, new URL('../', pageUrl))).pathname === pageUrl.pathname), `${path}: missing presentation entry`);
+  }
+});
+
+test('checkpoint question headings and reading guidance leave assessed answers to the solutions', () => {
+  const cases = [
+    ['E6S05', 'lesson-036', /\b(?:authentication|access rights)\b/i, [/authentication/i, /access rights/i]],
+    ['E6I02', 'lesson-037', /\b(?:byte|block|(?:7|seven)[ -]bits?)\b/i, [/\bblock\b/i, /\bbyte\b/i]],
+  ];
+  for (const [id, lessonRoute, answersInPrompt, expectedSolution] of cases) {
+    const cover = slides.find(slide => slide.attrs.id === `attempt-${id.toLowerCase()}`);
+    assert.ok(cover, `${id}: missing presentation cover`);
+    assert.doesNotMatch(cover.attrs['data-title'], answersInPrompt);
+
+    const lesson = readFileSync(join(root, 'web/course-v3', lessonRoute, 'index.html'), 'utf8');
+    for (const surface of [cover.html, lesson]) {
+      const [question] = findElements(surface, node => node.attrs['data-question-id'] === id);
+      assert.ok(question, `${id}: missing question`);
+      const [heading] = findElements(question.html, node => node.tag === 'h3');
+      const [guidance] = findElements(question.html, node => node.attrs['data-exam-role'] === 'reading');
+      const [solution] = findElements(question.html, node => node.attrs['data-exam-role'] === 'solution');
+      assert.doesNotMatch(inspectEvidenceHtml(heading.html).text, answersInPrompt);
+      assert.doesNotMatch(inspectEvidenceHtml(guidance.html).text, answersInPrompt);
+      assert.ok(!has(solution, 'open'), `${id}: the solution must start closed`);
+      for (const answer of expectedSolution) assert.match(inspectEvidenceHtml(solution.html).text, answer);
+    }
   }
 });

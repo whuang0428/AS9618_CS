@@ -556,7 +556,7 @@ export const section6ExtraPapers = [
       }
     ],
     "marks": 4,
-    "title": "Separate authentication from access rights",
+    "title": "Protecting customer records",
     "commandWord": "Describe",
     "objectiveIds": [
       "S6.03.A01",
@@ -876,7 +876,7 @@ export const section6ExtraPapers = [
       }
     ],
     "marks": 5,
-    "title": "Complete the byte and block parity process",
+    "title": "Complete the parity description",
     "commandWord": "Complete",
     "objectiveIds": [
       "S6.08.A03"
@@ -885,7 +885,7 @@ export const section6ExtraPapers = [
       "S6.08"
     ],
     "reading": [
-      "Complete the five gaps in order. The paragraph describes both a parity bit for each seven-bit data group and a parity byte for a block."
+      "Choose from the supplied terms. Read each whole sentence, then check that the completed description explains what the sender adds and why."
     ],
     "solution": [
       {

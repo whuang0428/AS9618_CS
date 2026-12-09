@@ -1,5 +1,6 @@
 import { section6Journey, section6Route } from './course-v3-section6-journey.mjs';
 import { section6ExtraPapers } from './course-v3-section6-extra-papers.mjs';
+import { section6QuestionText } from './course-v3-section6-question-text.mjs';
 import { renderPastPaperQuestion } from './course-v3-past-paper-render.mjs';
 import { escapeGuidedHtml as esc } from './course-v3-section5-classroom.mjs';
 
@@ -35,8 +36,18 @@ export function section6PapersForLesson(lesson, paperPool) {
   return [...new Set(selected)].map(id => {
     const paper = pool.find(p => p.id === id);
     if (!paper) throw new Error(`Missing S6 question ${id}`);
-    return { ...paper, objectiveIds: section6PaperObjectives[id] };
+    const questionText = section6QuestionText[id];
+    if (!questionText) throw new Error(`Missing text version of Section 6 question ${id}`);
+    return { ...paper, objectiveIds: section6PaperObjectives[id], questionText };
   });
+}
+
+export function section6ExitTicketCard(group, lesson, renderPractice) {
+  return {
+    id: `${group.id}-question`,
+    title: 'When the computer system is compromised',
+    html: `<p class="s6-callout">Extra teacher-written practice. The marks are separate from the 20-mark Cambridge checkpoint.</p>${renderPractice(lesson.securityExitTicket, 0, 6)}`,
+  };
 }
 
 export function renderSection6Classroom(lesson, helpers) {
@@ -54,8 +65,9 @@ export function renderSection6Classroom(lesson, helpers) {
     const checkpoint = Boolean(group.checkpoint);
     const cards = checkpoint ? [{ id: `${group.id}-start`, title: group.title,
       html: `<div class="s6-boundary-intro"><p class="s6-eyebrow">Pause · retrieve · apply</p><h3>${group.id.includes('security') ? 'Data Security complete' : 'Data Integrity complete'}</h3><p>Use what you have learned to answer ${group.papers.length} original question groups. Read each command word and mark allocation. Keep the solutions and official mark schemes closed until you have attempted the questions.</p><p class="s6-checkpoint-total">${group.papers.reduce((n, id) => n + lesson.pastPaperQuestions.find(p => p.id === id).marks, 0)} marks</p></div>` },
-      ...group.papers.map((id, i) => ({ id: `attempt-${id.toLowerCase()}`, title: lesson.pastPaperQuestions.find(p => p.id === id).title, html: question(id, i) }))] : group.materials;
-    return `<article class="s6-group${checkpoint ? ' s6-boundary' : ''}" data-s6-topic id="${group.id}" data-label="${esc(label(group))}"><header class="s6-group-heading">${group.number ? `<p class="s6-eyebrow">${group.number}</p>` : ''}<h2 tabindex="-1">${esc(group.title)}</h2></header>${cards.map(card => {
+      ...group.papers.map((id, i) => ({ id: `attempt-${id.toLowerCase()}`, title: lesson.pastPaperQuestions.find(p => p.id === id).title, html: question(id, i) }))]
+      : group.exitTicket ? [section6ExitTicketCard(group, lesson, helpers.renderPractice)] : group.materials;
+    return `<article class="s6-group${checkpoint || group.exitTicket ? ' s6-boundary' : ''}" data-s6-topic id="${group.id}" data-label="${esc(label(group))}"><header class="s6-group-heading">${group.number ? `<p class="s6-eyebrow">${group.number}</p>` : ''}<h2 tabindex="-1">${esc(group.title)}</h2></header>${cards.map(card => {
       const oldUnit = lesson.units.findIndex(unit => unit.unitKey === card.unitKey);
       const objectives = card.objectiveIds ?? [];
       const aliases = [...(card.aliases ?? []), ...(oldUnit >= 0 ? [`unit-${oldUnit + 1}`, lesson.units[oldUnit].syllabusId] : []), ...objectives];

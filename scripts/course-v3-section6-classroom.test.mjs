@@ -48,7 +48,7 @@ test('nine requested subsections preserve all 32 objectives and 26 original unit
 
 test('two independent checkpoint boundaries contain exactly the approved questions and marks', () => {
   const route = lessons.flatMap(l => section6Route(l.sequenceIndex));
-  assert.deepEqual(route.map(g => g.number ?? 'checkpoint'), ['6.1.1','6.1.2','6.1.3','6.1.4','6.1.5','6.1.6','checkpoint','6.2.1','6.2.2','6.2.3','checkpoint']);
+  assert.deepEqual(route.map(g => g.number ?? (g.checkpoint ? 'checkpoint' : g.id)), ['6.1.1','6.1.2','6.1.3','6.1.4','6.1.5','6.1.6','checkpoint','s6-security-exit-ticket','6.2.1','6.2.2','6.2.3','checkpoint']);
   const boundaries = route.filter(g => g.checkpoint);
   assert.deepEqual(boundaries.map(g => g.papers), [['E045','E6S01','E6S02','E6S03','E6S04','E6S05'], ['E6I01','E049','E6I02','E6I03','E6I04']]);
   assert.deepEqual(boundaries.map(g => g.papers.reduce((n, id) => n + allPapers.find(p => p.id === id).marks, 0)), [20, 17]);
@@ -65,6 +65,32 @@ test('original practice is retained and restrictive paper prompts have precise m
   assert.deepEqual(section6PaperObjectives.E046, ['S6.03.A04']);
   for (const paper of allPapers) assert.ok(section6PaperCoverageNotes[paper.id]);
   for (const lesson of published) for (const q of [...lesson.practice, ...lesson.optionalPractice]) assert.ok(rendered(lesson).includes(`id="${q.id}"`));
+});
+
+test('Lesson 036 supplies the permissions table within the question and keeps the exit ticket separate', () => {
+  const lesson = published.find(l => l.sequenceIndex === 36);
+  const html = readFileSync(join(root, 'web/course-v3', lesson.route, 'index.html'), 'utf8');
+  const [question] = findElements(html, node => node.attrs['data-question-id'] === 'S6-L04-Q3');
+  const [table] = findElements(question.html, node => node.tag === 'table');
+  const rows = findElements(table.html, node => node.tag === 'tr');
+  assert.deepEqual(rows.map(row => findElements(row.html, node => ['th', 'td'].includes(node.tag)).map(cell => inspectEvidenceHtml(cell.html).text)), [
+    ['Role', 'Read', 'Modify', 'Delete'],
+    ['Payroll clerk', 'Allow', 'Allow', 'Deny'],
+    ['Department manager', 'Allow', 'Deny', 'Deny'],
+    ['Visitor', 'Deny', 'Deny', 'Deny'],
+  ]);
+  const [answer] = findElements(question.html, node => node.tag === 'details');
+  assert.ok(table.start < answer.start, 'The stimulus must be available before revealing the answer.');
+
+  const [checkpoint] = findElements(html, node => node.attrs.id === 's6-security-checkpoint');
+  const [exitTicket] = findElements(html, node => node.attrs.id === 's6-security-exit-ticket');
+  assert.ok(checkpoint.end <= exitTicket.start);
+  assert.match(exitTicket.html, /separate from the 20-mark Cambridge checkpoint/);
+  const [exitQuestion] = findElements(exitTicket.html, node => node.attrs['data-question-id'] === 'S6-L01-Q3');
+  const original = published.find(l => l.sequenceIndex === 33).practice.find(q => q.id === 'S6-L01-Q3');
+  assert.ok(inspectEvidenceHtml(exitQuestion.html).visibleText.includes(original.prompt));
+  assert.deepEqual(lesson.securityExitTicket.answerPoints, original.answerPoints);
+  assert.equal(exitQuestion.attrs['data-objectives'], 'S6.02.A01');
 });
 
 test('old links resolve, anchors stay unique and answers start closed in both source views', () => {

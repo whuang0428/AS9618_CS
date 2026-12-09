@@ -8,6 +8,7 @@
   const modes = root.querySelector('.s7-mode-switch');
   const directory = root.querySelector('.s7-directory');
   const position = root.querySelector('[data-s7-position]');
+  const toolbar = root.querySelector('.s7-toolbar');
   const prev = nav.querySelector('[data-s7-prev]');
   const next = nav.querySelector('[data-s7-next]');
   let index = 0;
@@ -23,6 +24,10 @@
     directory.open = false;
     root.querySelectorAll('.s7-reference[open], .s7-background[open]').forEach(element => { element.open = false; });
   }
+  function scrollTo(target) {
+    target.style.scrollMarginTop = `${Math.ceil(toolbar.getBoundingClientRect().height) + 12}px`;
+    target.scrollIntoView({ block: 'start' });
+  }
   function display(scroll = false) {
     const card = cards[index], topic = card.closest('[data-s7-topic]');
     const peers = [...topic.querySelectorAll('[data-s7-card]')];
@@ -30,7 +35,7 @@
     topics.forEach(element => { element.hidden = !reading && element !== topic; });
     cards.forEach(element => { element.hidden = !reading && element !== card; });
     position.hidden = nav.hidden = reading;
-    nav.querySelector('[data-s7-hide]').hidden = !card.querySelector('.exam-reveal,.s7-choice,[data-s7-lab]');
+    nav.querySelector('[data-s7-hide]').hidden = !card.querySelector('.exam-reveal,.s7-choice,.practice-question details,[data-s7-lab]');
     position.textContent = `${topic.dataset.label} · ${peers.indexOf(card) + 1} / ${peers.length}`;
     directory.querySelectorAll('a').forEach(link => link.setAttribute('aria-current', link.pathname === location.pathname && link.hash === '#' + topic.id ? 'location' : 'false'));
     modes.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.s7Mode === root.dataset.mode)));
@@ -42,7 +47,7 @@
       const surface = card === peers[0] ? topic : card;
       const heading = surface.querySelector('h2,h3');
       heading?.focus({ preventScroll: true });
-      surface.scrollIntoView({ block: 'start' });
+      scrollTo(surface);
     }
   }
   function followHash() {
@@ -59,14 +64,15 @@
     if (card) {
       index = cards.indexOf(card);
       for (let element = target; element && element !== card; element = element.parentElement) if (element.matches('details')) element.open = true;
-      display(true);
-      if (target.closest('[data-s7-optional]')) {
-        target.querySelector('h4')?.focus({ preventScroll: true });
-        target.scrollIntoView({ block: 'start' });
+      const optional = target.closest('[data-s7-optional]');
+      display(!optional);
+      if (optional) {
+        optional.querySelector('h4')?.focus({ preventScroll: true });
+        scrollTo(optional);
       }
     } else {
       for (let element = target; element && element !== root; element = element.parentElement) if (element.matches('details')) element.open = true;
-      target.scrollIntoView({ block: 'start' });
+      scrollTo(target);
     }
   }
   function move(delta) {
@@ -88,7 +94,7 @@
     const button = event.target.closest('[data-s7-mode]');
     if (!button || button.dataset.s7Mode === root.dataset.mode) return;
     if (reading) {
-      const top = root.querySelector('.s7-toolbar').getBoundingClientRect().bottom;
+      const top = toolbar.getBoundingClientRect().bottom;
       const bottom = Math.max(top + 1, window.innerHeight / 2);
       const overlaps = cards.map(card => {
         const rect = card.getBoundingClientRect();

@@ -114,6 +114,9 @@ export const section6SecurityCheckpoint = {
   id: 's6-security-checkpoint', title: 'Data Security checkpoint · 20 marks',
   papers: ['E045', 'E6S01', 'E6S02', 'E6S03', 'E6S04', 'E6S05'], checkpoint: true,
 };
+const section6SecurityExitTicket = {
+  id: 's6-security-exit-ticket', title: 'Data Security exit ticket', exitTicket: true,
+};
 export const section6IntegrityCheckpoint = {
   id: 's6-integrity-checkpoint', title: 'Data Integrity checkpoint · 17 marks',
   papers: ['E6I01', 'E049', 'E6I02', 'E6I03', 'E6I04'], checkpoint: true,
@@ -121,7 +124,7 @@ export const section6IntegrityCheckpoint = {
 
 export const section6Route = page => [
   ...section6Journey[page].groups,
-  ...(page === 36 ? [section6SecurityCheckpoint] : page === 37 ? [section6IntegrityCheckpoint] : []),
+  ...(page === 36 ? [section6SecurityCheckpoint, section6SecurityExitTicket] : page === 37 ? [section6IntegrityCheckpoint] : []),
 ];
 
 // Exact diagrams remain editable HTML/SVG; this credited image supplies a concrete reference.

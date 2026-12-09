@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 ARCHIVE = DIST / "AS9618-CS-2027-2029-course.zip"
 SIDECAR = ARCHIVE.with_suffix(".zip.sha256")
+CLASSROOM_PAGE_LINKS = ("data-prev-page", "data-next-page")
 
 
 def sha256(path: Path) -> str:
@@ -47,10 +48,11 @@ def release_bytes(path: Path) -> bytes:
             return match.group(0)
         return prefix + url._replace(path=url.path + "index.html").geturl() + quote
 
-    # Direct file browsing does not resolve directory links to index.html.
-    # Rewrite only the packaged HTML, including older bookmark redirects.
+    # Direct file browsing needs an explicit index.html for anchors, redirects
+    # and the page targets read by classroom navigation buttons.
     html = content.decode("utf-8")
-    for pattern in (r'(\bhref=")([^"]+)(")', r'(\bcontent="\d+;\s*url=)([^"]+)(")'):
+    link_attributes = "|".join(("href", *CLASSROOM_PAGE_LINKS))
+    for pattern in (rf'(\b(?:{link_attributes})=")([^"]+)(")', r'(\bcontent="\d+;\s*url=)([^"]+)(")'):
         html = re.sub(pattern, explicit_index, html)
     return html.encode("utf-8")
 
@@ -164,7 +166,7 @@ class Section6Html(HTMLParser):
             self.anchors.append(converted)
         elif tag == "a":
             self.anchors.append(tag)
-        for name in ("href", "src", "xlink:href"):
+        for name in ("href", "src", "xlink:href", *CLASSROOM_PAGE_LINKS):
             value = attrs.get(name)
             if not value:
                 continue
@@ -249,30 +251,16 @@ def build_section6() -> None:
 
 def main() -> None:
     contract = json.loads((ROOT / "scripts/course-v3-contract.json").read_text(encoding="utf-8"))
+    helper = ROOT / "scripts/course-v3-release-sources.mjs"
+    result = subprocess.run(["node", str(helper)], cwd=ROOT, check=True, stdout=subprocess.PIPE, text=True)
+    source_manifest = json.loads(result.stdout)
     source_manifest_path = ROOT / "scripts/past-paper-source-manifest.json"
-    source_manifest = json.loads(source_manifest_path.read_text(encoding="utf-8"))
-    crop_specs = json.loads((ROOT / "scripts/past-paper-extracts.json").read_text(encoding="utf-8"))
-    registered_extracts: dict[Path, str] = {}
-    source_ids = set()
-    for question in source_manifest["questions"]:
-        source_ids.add(question["id"])
-        spec = {k: crop_specs[question["id"]][k] for k in ("qp", "ms", "insert") if k in crop_specs[question["id"]]}
-        spec_hash = hashlib.sha256(json.dumps(spec, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-        if question["extractReview"].get("cropSpecSha256") != spec_hash:
-            raise SystemExit(f"Crop changed since visual review: {question['id']}")
-        if question["sourceType"] != "past-paper" or question["extractReview"].get("status") != "verified":
-            raise SystemExit(f"Unverified past-paper source: {question['id']}")
-        for kind in ("qp", "ms"):
-            if not question[kind]["extracts"]:
-                raise SystemExit(f"Missing official {kind} content: {question['id']}")
-        for extract in question["qp"]["extracts"] + question["ms"]["extracts"] + question.get("inserts", []):
-            asset_path = ROOT / "web" / extract["asset"].lstrip("/")
-            if not asset_path.is_file() or sha256(asset_path) != extract["sha256"]:
-                raise SystemExit(f"Changed or missing official extract: {extract['asset']}")
-            registered_extracts[asset_path] = extract["sha256"]
-    course_source_ids = {q["id"] for lesson in contract["lessons"] for q in lesson["pastPaperQuestions"]}
-    if course_source_ids != source_ids:
-        raise SystemExit("Course and source manifest disagree on the selected past-paper questions.")
+    source_manifest_bytes = (json.dumps(source_manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    registered_extracts = {
+        ROOT / "web" / extract["asset"].lstrip("/")
+        for question in source_manifest["questions"]
+        for extract in question["qp"]["extracts"] + question["ms"]["extracts"] + question.get("inserts", [])
+    }
     files: set[Path] = {
         ROOT / "README.md",
         ROOT / "course-v3-map.md",
@@ -291,10 +279,10 @@ def main() -> None:
     }
     add_tree(files, ROOT / "web/assessments")
     add_tree(files, ROOT / "web/resources")
-    # The presentation reuses the S6 models, experiments and teaching styles.
-    # Include the chapter runtimes as well as the new presentation controller.
+    add_tree(files, ROOT / "web/assets/vendor/pglite")
+    # Every chapter has generated styles and experiment scripts beside its pages.
     for extension in ("js", "css"):
-        files.update((ROOT / "web/course-v3").glob(f"section6*.{extension}"))
+        files.update((ROOT / "web/course-v3").glob(f"section*.{extension}"))
     for section in range(1, 13):
         files.add(ROOT / "web/course-v3" / f"section-{section}" / "index.html")
     for lesson in contract["lessons"]:
@@ -311,18 +299,11 @@ def main() -> None:
     missing = sorted(str(path.relative_to(ROOT)) for path in files if not path.is_file())
     if missing:
         raise SystemExit(f"Release inputs are missing: {missing}")
+    if not registered_extracts.issubset(files):
+        raise SystemExit("Course package is missing a registered question or mark-scheme extract.")
     forbidden = [path for path in files if (path.suffix.lower() == ".pdf" or "past-paper" in path.parent.name) and path not in registered_extracts]
     if forbidden:
         raise SystemExit(f"Unregistered source material entered release: {forbidden}")
-
-    manifest_files = []
-    for path in sorted(files):
-        content = release_bytes(path)
-        manifest_files.append({
-            "path": path.relative_to(ROOT).as_posix(),
-            "sha256": hashlib.sha256(content).hexdigest(),
-            "bytes": len(content),
-        })
 
     manifest = {
         "schemaVersion": 2,
@@ -334,21 +315,23 @@ def main() -> None:
             if lesson["kind"] == "teaching"
         ),
         "legacyCompatibilityCount": 151,
-        "files": manifest_files,
+        "files": [],
     }
-    manifest_bytes = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
 
     DIST.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(ARCHIVE, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for source in sorted(files):
-            info = zipfile.ZipInfo(source.relative_to(ROOT).as_posix(), date_time=(2026, 9, 1, 0, 0, 0))
+            content = source_manifest_bytes if source == source_manifest_path else release_bytes(source)
+            name = source.relative_to(ROOT).as_posix()
+            manifest["files"].append({"path": name, "sha256": hashlib.sha256(content).hexdigest(), "bytes": len(content)})
+            info = zipfile.ZipInfo(name, date_time=(2026, 9, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            archive.writestr(info, release_bytes(source), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            archive.writestr(info, content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         manifest_info = zipfile.ZipInfo("release-manifest.json", date_time=(2026, 9, 1, 0, 0, 0))
         manifest_info.compress_type = zipfile.ZIP_DEFLATED
         manifest_info.external_attr = 0o644 << 16
-        archive.writestr(manifest_info, manifest_bytes, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+        archive.writestr(manifest_info, (json.dumps(manifest, indent=2) + "\n").encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 
     digest = sha256(ARCHIVE)
     SIDECAR.write_text(f"{digest}  {ARCHIVE.name}\n", encoding="utf-8")

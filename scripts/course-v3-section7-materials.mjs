@@ -27,7 +27,7 @@ export const icon = name => `<svg class="s7-icon" viewBox="0 0 64 64" aria-hidde
 
 const ids = (r, ...ns) => ns.map(n => `S7.${String(r).padStart(2, '0')}.A${String(n).padStart(2, '0')}`);
 const keys = (...names) => names.map(name => `S7-${name}`);
-const paper = (paperId, title, unitKeys, objectiveIds) => ({ id: `attempt-${paperId.toLowerCase()}`, title, paperId, unitKeys, objectiveIds, aliases: [] });
+export const paper = (paperId, title, unitKeys) => ({ id: `attempt-${paperId.toLowerCase()}`, title, paperId, unitKeys, aliases: [] });
 const link = (url, title) => `<a href="${url}" target="_blank" rel="noopener">${title}</a>`;
 
 const professional = [
@@ -73,7 +73,7 @@ const professional = [
     note('Example: “The body provides training, helping the programmer keep their skills up to date.” State a distinct benefit and connect it to professional work. Merely naming BCS and IEEE does not explain why membership matters.', 'Build an explanation') +
     source('9618/13/O/N/24 · Q5(b) · 3 marks. Teacher paraphrase of accepted MS ideas; one mark per accepted point, maximum three. The MS also accepts legal advice. Check the particular body’s services before making a real membership decision.'),
     keys('BODIES'), ids(2, 2)),
-  paper('E051', 'Past paper · explain professional membership', keys('BODIES'), ids(2, 2)),
+  paper('E051', 'Past paper · explain professional membership', keys('BODIES')),
   material('s7-code-purpose-ms', 'What is the purpose of a code of conduct?',
     figure(flow([
       ['Set expectations', 'Describe the professional behaviour required of members.'],
@@ -85,7 +85,7 @@ const professional = [
     source('9618/12/O/N/25 · Q2(b) · 2 marks. The MS accepts distinct purposes such as expected behaviour, consequences, good practice, safe professional work and public trust. Two accepted points are enough for this question.') +
     check('Give one purpose of a code and one benefit of membership. Why are these not the same answer?', 'A code establishes the behaviour expected of members. Membership can provide training to update technical skills. The first explains a professional standard; the second explains support available to the member.'),
     keys('DUTIES', 'BODIES'), [...ids(1, 2), ...ids(2, 2)]),
-  paper('E052', 'Past paper · purpose of a code of conduct', keys('DUTIES', 'BODIES'), [...ids(1, 2), ...ids(2, 2)]),
+  paper('E052', 'Past paper · purpose of a code of conduct', keys('DUTIES', 'BODIES')),
 ];
 
 const ethics = [
@@ -110,7 +110,7 @@ const ethics = [
     note('“Give constructive feedback so a colleague can improve the program” develops one responsibility. “Be ethical” does not identify an action or explain its effect.', 'Write an explained responsibility') +
     source('9618/12/O/N/24 · Q5(a) · 4 marks. The official limit is two marks for colleagues and two for the public; extra detail about only one group cannot earn all four.'),
     keys('STAKEHOLDERS', 'CONSEQUENCES'), ids(3, 1, 2), ['identify-stakeholders']),
-  paper('E053', 'Past paper · responsibilities towards two groups', keys('STAKEHOLDERS', 'CONSEQUENCES'), ids(3, 1, 2)),
+  paper('E053', 'Past paper · responsibilities towards two groups', keys('STAKEHOLDERS', 'CONSEQUENCES')),
   material('s7-network-ethics-ms', 'Ethical use of a school network',
     table('MS points explained · school-network responsibilities', ['Accepted consideration', 'What it means in this setting'], [
       ['Respect privacy', 'Do not browse or disclose another pupil’s private information without authority.'],
@@ -121,7 +121,7 @@ const ethics = [
     ]) +
     source('9618/11/O/N/25 · Q8(b) · 3 marks. The opening context already supplies spreading malware. Give three other considerations; repeating malware does not meet “other”. The explanations here are teacher-written applications of the MS points.'),
     keys('STAKEHOLDERS'), ids(3, 1)),
-  paper('E7D03B', 'Past paper · three other ethical considerations', keys('STAKEHOLDERS'), ids(3, 1)),
+  paper('E7D03B', 'Past paper · three other ethical considerations', keys('STAKEHOLDERS')),
   material('s7-ethical-judgement', 'Justify a response using the actual consequences',
     figure(flow([
       ['Identify', 'What is being done, and who is affected?'],
@@ -155,13 +155,13 @@ const copyright = [
     check('A company buys one copy of a program and gives copies to every customer. Why is payment alone insufficient?', 'Payment for a copy does not establish permission to distribute customer copies. The company must check the licence and obtain the necessary rights; otherwise its distribution may infringe copyright.') +
     source('The check is teacher-written. Its reasoning applies the distinction between ownership and permission; it is not an additional official mark scheme.'),
     keys('COPYRIGHT'), ids(4, 1)),
-  paper('E054B', 'Past paper · why copyright the program?', keys('COPYRIGHT'), ids(4, 1)),
+  paper('E054B', 'Past paper · why copyright the program?', keys('COPYRIGHT')),
 ];
 
 const licensing = [
   material('s7-free-software', 'Free software · four freedoms for the user',
     figure(`<div class="s7-freedom-hub">${icon('person')}<strong>The user has freedoms</strong><span>“Free” describes permission, not a price tag.</span></div><div class="s7-four">${panel('0 · Run', `${icon('computer')}<p>Run the program for any purpose.</p>`)}${panel('1 · Study and change', `${icon('code')}<p>Read the source, understand it and change how it works.</p>`)}${panel('2 · Share originals', `${icon('share')}<p>Redistribute copies of the original program.</p>`)}${panel('3 · Share changes', `${icon('code')}<p>Distribute copies of your modified version.</p>`)}</div>`,
-      'Source access is needed to study and modify the program. The licence can still impose obligations, such as retaining notices.') +
+      'Source access is needed for freedom 1, to study and change the program, and freedom 3, to share the version you changed. The licence can still impose obligations, such as retaining notices.') +
     '<p>The <strong>Free Software Foundation (FSF)</strong> promotes these user freedoms. Free software can be sold, and a developer can charge for maintenance. A no-charge download that withholds these freedoms is not free software in this sense.</p>' +
     source(link('https://static.fsf.org/nosvn/posters/handout-four-freedoms.pdf', 'FSF · the four freedoms') + ' · concept definition. The FSF is an organisation, not the name of one individual licence.'),
     keys('FSF'), ids(5, 1), ['free-software-freedoms']),
@@ -221,7 +221,7 @@ const licensing = [
     source('9618/12/O/N/24 · Q5(b)(i) · 3 marks: one for the licence category and up to two for the explanation. Source access/modification and the ability to earn income are accepted ideas.') +
     check('A charity must modify a tool and distribute it to ten centres. Offer A permits both with notices retained. Offer B allows one unmodified installation. Which fits?', 'Offer A: it permits the required changes and distribution to the centres. Retain the required notices. Check maintenance and staff costs separately; permission to modify does not supply the skills to do it.'),
     keys('LICENCE-CHOICE'), ids(5, 1, 2, 4, 5), ['choose-a-licence']),
-  paper('E054A', 'Past paper · choose a licence for source changes and maintenance', keys('FSF', 'OSI', 'COMMERCIAL', 'LICENCE-CHOICE'), ids(5, 1, 2, 4, 5)),
+  paper('E054A', 'Past paper · choose a licence for source changes and maintenance', keys('FSF', 'OSI', 'LICENCE-CHOICE')),
   material('s7-trial-commercial-ms', 'Explain benefits to users and developers',
     table('MS ideas · avoid repeating the same benefit', ['Model', 'User benefit', 'Developer benefit'], [
       ['Shareware', 'Try the program before purchase to check whether it is suitable.', 'Feedback can identify improvements; users may promote the software to other customers.'],
@@ -230,7 +230,7 @@ const licensing = [
     note('“Try before buying” and “see if it suits the user before purchase” describe the same benefit. Select distinct points for the available marks.', 'Avoid duplication') +
     source('9618/11/O/N/24 · Q7(a–b) · 4 marks: up to two for shareware and two for commercial. The question does not require a fixed one-user/one-developer split; this table helps you understand who benefits.'),
     keys('SHAREWARE', 'COMMERCIAL'), ids(5, 3, 4)),
-  paper('E7D01', 'Past paper · benefits of shareware and commercial software', keys('SHAREWARE', 'COMMERCIAL'), ids(5, 3, 4)),
+  paper('E7D01', 'Past paper · benefits of shareware and commercial software', keys('SHAREWARE', 'COMMERCIAL')),
 ];
 
 export const section7CoreMaterials = {

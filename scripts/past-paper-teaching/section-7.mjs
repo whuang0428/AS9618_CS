@@ -4,7 +4,7 @@ export default {
  solution:['The body supplies ethical guidelines so the programmer and clients know the standards expected of the work. It can provide training that keeps the programmer’s skills up to date. It can also offer professional support, including advice when ethical problems arise.'],
  marking:['The maximum is three, with one mark for each accepted point. The scheme also accepts reputation, entry requirements, recognition and legal advice; naming several bodies earns no extra credit.'],
  mistakes:['“It is good for programmers” does not identify a benefit. A professional body is not the same as the programmer’s employer.']},
- E052:{title:'State the purpose of a code of conduct',commandWord:'Describe',
+ E052:{title:'Describe the purpose of a code of conduct',commandWord:'Describe',
  reading:['Describe what the code establishes. You do not need to invent a disciplinary case or list an organisation’s rules.'],
  solution:['A code of conduct sets out the behaviour and professional standards expected of members. It also explains the consequences of failing to follow those standards.'],
  marking:['Two accepted purpose statements earn the two available marks. The scheme also accepts promoting safe professional work, good practice and public trust.'],

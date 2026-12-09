@@ -22,7 +22,7 @@ export const section7ExtraPapers = [
       }
     ],
     "marks": 4,
-    "title": "Explain the benefits of trial and commercial distribution",
+    "title": "Benefits of shareware and commercial distribution",
     "commandWord": "Give",
     "objectiveIds": [
       "S7.05.A03",
@@ -32,7 +32,7 @@ export const section7ExtraPapers = [
       "S7.05"
     ],
     "reading": [
-      "Treat the two parts separately. For each licence model, give two different benefits and identify who benefits: the user, the developer, or both. A shareware trial can help someone decide whether the program suits their needs."
+      "Answer both parts. Give two distinct benefits for each licence."
     ],
     "solution": [
       {

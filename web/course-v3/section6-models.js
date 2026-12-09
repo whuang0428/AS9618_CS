@@ -182,9 +182,12 @@ const section6Models = (() => {
     if (scenario === 'custom') arrived = parseBytes(received ?? sent);
     if (scenario === 'single') arrived[0] += arrived[0] === 255 ? -1 : 1;
     if (scenario === 'cancelling') {
-      const a = sent.findIndex(byte => byte < 255), b = sent.findIndex((byte,i) => byte > 0 && i !== a);
-      if (a < 0 || b < 0) throw new RangeError('For a cancelling example use at least two bytes, with one below 255 and a different one above 0.');
-      arrived[a] += 1; arrived[b] -= 1;
+      const increaseIndex = sent.findIndex((byte, index) => byte < 255 &&
+        sent.some((candidate, otherIndex) => candidate > 0 && otherIndex !== index));
+      if (increaseIndex < 0) throw new RangeError('For a cancelling example use at least two bytes, with one below 255 and a different one above 0.');
+      const decreaseIndex = sent.findIndex((byte, index) => byte > 0 && index !== increaseIndex);
+      arrived[increaseIndex] += 1;
+      arrived[decreaseIndex] -= 1;
     }
     if (arrived.length !== sent.length) throw new RangeError('The sender and receiver must have the same number of bytes in this example.');
     const sentSum = sent.reduce((a,b) => a+b,0), receivedSum = arrived.reduce((a,b) => a+b,0), sentChecksum = sentSum % 256, receivedChecksum = receivedSum % 256, matches = sentChecksum === receivedChecksum;

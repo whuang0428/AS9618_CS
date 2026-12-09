@@ -159,6 +159,14 @@
     for (const lab of labs) if (target === lab || target.contains(lab)) reset(lab);
   }
   document.addEventListener('s7:reset', resetWithin);
-  document.addEventListener('s7:hide', resetWithin);
+  document.addEventListener('s7:hide', event => {
+    for (const lab of labs) {
+      if (event.target !== lab && !event.target.contains(lab)) continue;
+      state(lab).step = -1;
+      if (['ethics', 'pipeline'].includes(lab.dataset.s7Lab)) drawSequence(lab);
+      else hide(lab);
+      say(lab, 'Make a prediction before revealing the explanation.');
+    }
+  });
   labs.forEach(initialise);
 })();

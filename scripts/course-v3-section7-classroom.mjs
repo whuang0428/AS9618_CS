@@ -1,11 +1,13 @@
 import { section7Journey, section7LegacyGroups, section7PaperObjectives } from './course-v3-section7-journey.mjs';
 import { section7PaperPool } from './course-v3-section7-paper-selections.mjs';
+import { section7QuestionText } from './course-v3-section7-question-text.mjs';
 import { renderPastPaperQuestion } from './course-v3-past-paper-render.mjs';
 import { escapeGuidedHtml as esc } from './course-v3-section5-classroom.mjs';
 
 const lessonUrl = page => `../lesson-${String(page).padStart(3, '0')}/`;
 const anchor = id => `<span class="s7-anchor" id="${esc(id)}"></span>`;
 const label = group => `${group.number} · ${group.title}`;
+const aiExitQuestionIds = ['S7-L04-Q5', 'S7-L04-Q8'];
 
 export function section7GroupObjectives(group, lesson) {
   const owned = new Set(lesson.objectives.map(([id]) => id));
@@ -22,7 +24,9 @@ export function section7PapersForLesson(lesson, pool = lesson.pastPaperQuestions
   return selected.map(id => {
     const paper = papers.find(item => item.id === id);
     if (!paper) throw new Error(`Missing S7 paper ${id}`);
-    return { ...paper, objectiveIds: section7PaperObjectives[id] };
+    const questionText = section7QuestionText[id];
+    if (!questionText) throw new Error(`Missing text version of Section 7 question ${id}`);
+    return { ...paper, objectiveIds: section7PaperObjectives[id], questionText };
   });
 }
 
@@ -35,6 +39,18 @@ export function renderSection7Classroom(lesson, helpers) {
     ...materials.flatMap(material => [...(material.html ?? '').matchAll(/\sid="([^"]+)"/g)].map(match => match[1])),
   ]);
   const alias = id => { if (seen.has(id)) return ''; seen.add(id); return anchor(id); };
+  const practice = [...lesson.practice, ...lesson.optionalPractice];
+  const exitQuestions = page === 41 ? aiExitQuestionIds.map(id => {
+    const question = practice.find(item => item.id === id);
+    if (!question) throw new Error(`Missing S7 exit question ${id}`);
+    return question;
+  }) : [];
+  const renderPractice = (question, index) => alias(question.id) + helpers.renderPractice(question, index, 7);
+  const exitTicket = exitQuestions.length ? `<section class="s7-material s7-exit-ticket" id="s7-ai-exit-ticket" data-s7-card data-label="AI impacts exit ticket">
+    <header class="s7-card-heading"><h3 tabindex="-1">AI impacts exit ticket</h3></header>
+    <p>Answer these two teacher-written questions independently. Record the ${exitQuestions.reduce((total, question) => total + question.marks, 0)} teacher marks separately from the Cambridge questions.</p>
+    ${exitQuestions.map(renderPractice).join('')}
+  </section>` : '';
   const explicitAliases = new Set(materials.flatMap(material => material.aliases ?? []));
   const firstPaper = materials.find(material => material.paperId)?.id;
   const oldAliases = material => Object.entries(section7LegacyGroups[page]).filter(([id, key]) =>
@@ -75,7 +91,7 @@ export function renderSection7Classroom(lesson, helpers) {
       const heading = optional ? 'h4' : 'h3';
       return `<section class="s7-material${material.paperId ? ' s7-paper-material' : ''}" id="${esc(material.id)}" ${optional ? 'data-s7-optional' : 'data-s7-card'} data-label="${esc(material.title)}" data-objectives="${material.objectiveIds.join(' ')}" data-unit-keys="${material.unitKeys.join(' ')}">${anchors}<header class="s7-card-heading"><${heading} tabindex="-1">${esc(material.title)}</${heading}></header>${html}</section>`;
     };
-    return `<article class="s7-group" data-s7-topic id="${group.id}" data-label="${esc(label(group))}"><header class="s7-group-heading"><p class="s7-eyebrow">${group.number}</p><h2 tabindex="-1">${esc(group.title)}</h2></header>${core.map(material => renderMaterial(material)).join('')}</article>`;
+    return `<article class="s7-group" data-s7-topic id="${group.id}" data-label="${esc(label(group))}"><header class="s7-group-heading"><p class="s7-eyebrow">${group.number}</p><h2 tabindex="-1">${esc(group.title)}</h2></header>${core.map(material => renderMaterial(material)).join('')}${group.number === '7.1.5' ? exitTicket : ''}</article>`;
   }).join('');
   return `<main class="s7-classroom" data-s7-classroom data-mode="reading" data-prev-page="${page > 38 ? lessonUrl(page - 1) + '#last-material' : ''}" data-next-page="${page < 41 ? lessonUrl(page + 1) : ''}">
     <header class="s7-titlebar"><div><a href="../section-7/" class="s7-back">← Ethics and ownership</a><h1>${esc(journey.title)}</h1></div></header>
@@ -84,7 +100,7 @@ export function renderSection7Classroom(lesson, helpers) {
     ${alias('classroom-unit')}<div id="visual-and-core">${body}</div>
     <nav class="s7-navigation" aria-label="Teaching navigation" hidden><button type="button" data-s7-prev>← Previous</button><button type="button" data-s7-hide>Hide answers</button><button type="button" data-s7-next>Next →</button></nav>
     <div class="s7-print-controls" hidden><button type="button" data-s7-print="questions">Print Practice and exam questions</button><button type="button" data-s7-print="answers">Print with answers</button></div>
-    <details class="s7-reference" id="practice"><summary>Teacher-written practice</summary>${[...lesson.practice, ...lesson.optionalPractice].map((question, index) => alias(question.id) + helpers.renderPractice(question, index, 7)).join('')}</details>
+    <details class="s7-reference" id="practice"><summary>Teacher-written practice</summary>${exitQuestions.length ? '<p><a href="#s7-ai-exit-ticket">AI impacts exit ticket</a></p>' : ''}${practice.map((question, index) => exitQuestions.includes(question) ? '' : renderPractice(question, index)).join('')}</details>
     <details class="s7-reference" id="summary"><summary>Learning goals and chapter outline</summary><ul>${lesson.objectives.map(([, text]) => `<li>${esc(text)}</li>`).join('')}</ul><ol>${contents}</ol><p>Cambridge 9618 · 2027–2029 syllabus, Version 3 · Section 7. The five subsection numbers organise this course. Teaching diagrams and explanations are teacher-written; official questions and mark schemes are labelled separately.</p></details>
     <noscript><p>The full reading view is available without JavaScript. Enable JavaScript for classroom navigation, enlargement and optional experiments.</p></noscript>${helpers.navigation ?? ''}
   </main><footer><p>Cambridge AS Computer Science 9618 · Ethics and ownership</p></footer>`;

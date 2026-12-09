@@ -43,13 +43,15 @@ from urllib.parse import unquote, urlsplit
 archive = Path('dist/AS9618-CS-2027-2029-section-6.zip')
 class Document(HTMLParser):
  def __init__(self):
-  super().__init__(); self.ids=set(); self.refs=[]; self.disabled=0; self.external=0
+  super().__init__(); self.ids=set(); self.refs=[]; self.disabled=0; self.external=0; self.classroom_links=None
  def handle_starttag(self, tag, pairs):
   attrs=dict(pairs)
   if 'id' in attrs:self.ids.add(attrs['id'])
   if tag=='span' and attrs.get('aria-disabled')=='true':self.disabled+=1
   for key in ['href','src','xlink:href']:
    if key in attrs:self.refs.append(attrs[key])
+  if 'data-s6-classroom' in attrs:
+   self.classroom_links=(attrs['data-prev-page'],attrs['data-next-page'])
   if tag=='a' and attrs.get('href','').startswith('https://'):self.external+=1
  handle_startendtag=handle_starttag
 with zipfile.ZipFile(archive) as z:
@@ -81,6 +83,11 @@ with zipfile.ZipFile(archive) as z:
    assert target in names,(name,ref,target)
    if url.fragment and target in docs:
     assert unquote(url.fragment) in docs[target].ids,(name,ref)
+ for number in range(33,38):
+  name=f'web/course-v3/lesson-{number:03d}/index.html'
+  previous=f'../lesson-{number-1:03d}/index.html#last-material' if number>33 else ''
+  following=f'../lesson-{number+1:03d}/index.html' if number<37 else ''
+  assert docs[name].classroom_links==(previous,following),(name,docs[name].classroom_links)
  assert sum(doc.disabled for doc in docs.values())>0
  assert sum(doc.external for doc in docs.values())>0
  assert len(docs)==8
@@ -110,6 +117,10 @@ with tempfile.TemporaryDirectory() as tmp:
  assert '<em>Read later</em></span>' in result and 'href="../outside/"' not in result
  assert '<a href="https://example.com/source">Source</a>' in result
  assert '<svg viewBox="0 0 5 5"><path d="M0 0H5"/></svg>' in result
+ source.write_text('<main data-prev-page="../inside/#last-material" data-next-page="../inside/?lesson=6"></main>')
+ result=module.release_bytes(source).decode()
+ assert 'data-prev-page="../inside/index.html#last-material"' in result
+ assert 'data-next-page="../inside/index.html?lesson=6"' in result
  try:module.local_web_reference(source,'../../../outside.png')
  except ValueError:pass
  else:raise AssertionError('Escaped public tree')

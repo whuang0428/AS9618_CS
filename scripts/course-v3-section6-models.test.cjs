@@ -249,6 +249,20 @@ test('checksum uses sender and receiver data independently and demonstrates canc
   assert.equal(M.checksum({original:[100,100,80],received:[101,99,80],scenario:'custom'}).receivedChecksum,24);
 });
 
+test('cancelling checksum changes use different bytes regardless of input order', () => {
+  for (const [original, received] of [['100,0', [99, 1]], ['0,100', [1, 99]]]) {
+    const result = M.checksum({ original, scenario: 'cancelling' });
+    assert.deepEqual(result.received, received);
+    assert.equal(result.dataChanged, true);
+    assert.equal(result.matches, true);
+    assert.equal(result.sentChecksum, 100);
+    assert.equal(result.receivedChecksum, 100);
+  }
+  for (const original of [[100], [0, 0], [255, 255]]) {
+    assert.throws(() => M.checksum({ original, scenario: 'cancelling' }), /at least two bytes/);
+  }
+});
+
 test('invalid checksum bytes cannot produce a plausible stale result', () => {
   for (const original of ['', '256', '-1','1.5','12oops','1,,2',Array(9).fill(1)]) assert.throws(()=>M.checksum({original}),/1–8 integer bytes/);
   assert.throws(()=>M.checksum({original:[0,0],scenario:'cancelling'}),/cancelling/);
