@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How AI models learn · Optional reading · Computer Science 9618</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="reading.css">
+  <script defer src="reading.js"></script>
+</head>
+<body>
+  <header id="topics">
+    <a id="return" href="../index.html#ai" target="_top">Return to Section 7</a>
+    <p class="eyebrow">Optional reading · A Level 18.1</p>
+    <h1>How AI models learn</h1>
+    <p>AS Section 7 covers artificial intelligence (AI), its applications and its impacts. These extra examples explore learning methods beyond AS. All data and checks here are teacher-written.</p>
+  </header>
+  <main>
+    <details id="s7-ai-core-terms" name="topic">
+      <summary>Data, labels, models and inference</summary>
+      <section>
+        <p>A parcel sorter needs to read handwritten digits. How does it turn a patch of dark and light pixels into a number?</p>
+        <table>
+          <thead><tr><th>Term</th><th>What the sorter uses</th></tr></thead>
+          <tbody>
+            <tr><th>Input data</th><td>The brightness of the pixels in a cropped image of one digit.</td></tr>
+            <tr><th>Label</th><td>The checked answer attached to an example, such as the digit 7.</td></tr>
+            <tr><th>Model</th><td>The structure and values stored in the software that map pixels to a predicted digit.</td></tr>
+            <tr><th>Training</th><td>The program adjusts the model using many images and their labels.</td></tr>
+            <tr><th>Inference</th><td>The program uses the trained model to predict a digit on a new parcel. Its values can stay fixed.</td></tr>
+          </tbody>
+        </table>
+        <p><b>Check</b> Yesterday the program adjusted its values. Today it reads a parcel without changing them. What happens today?</p>
+        <details><summary>Show checking points</summary>
+          <p>Name the process and identify what happens to the stored values.</p>
+          <details><summary>Sample answer</summary><p>This is inference. The sorter uses yesterday’s model to read a new digit and leaves the fitted values unchanged.</p></details>
+        </details>
+      </section>
+    </details>
+
+    <details id="s7-ai-building-routes" name="topic">
+      <summary>Expert rules and machine learning</summary>
+      <section>
+        <p>Ravi monitors a pump. Its motor is at <b>84 °C</b> and its vibration is <b>6 mm/s</b>. Two programs suggest an inspection. Where did each get its knowledge?</p>
+        <table>
+          <thead><tr><th>Expert rules</th><th>Machine learning (ML)</th></tr></thead>
+          <tbody>
+            <tr><td>An engineer writes a rule. If the motor exceeds 80 °C and vibration exceeds 5 mm/s, flag a possible fault.</td><td>A program learns patterns from earlier readings paired with the faults engineers later found.</td></tr>
+            <tr><td>Both conditions hold for this pump, so the rule triggers an alert.</td><td>The trained model predicts a high risk of failure from the same readings.</td></tr>
+          </tbody>
+        </table>
+        <p>Both methods can help Ravi decide what to inspect. Either can be wrong. A system can also combine the two.</p>
+        <p><b>Check</b> Vibration falls to 4 mm/s. Can you predict both outputs from the information above?</p>
+        <details><summary>Show checking points</summary>
+          <p>Test both rule conditions. Decide whether you have the fitted model.</p>
+          <details><summary>Sample answer</summary><p>The temperature still exceeds 80 °C, but 4 mm/s fails the vibration test. The rule stays silent. I need the learned model to predict its result.</p></details>
+        </details>
+      </section>
+    </details>
+
+    <details id="s7-ai-training-and-use" name="topic">
+      <summary>Training, testing and using a model</summary>
+      <section>
+        <p>A sorter recognises every digit it has practised on. Will it read a new writer’s digits reliably?</p>
+        <table>
+          <thead><tr><th>Image set</th><th>What happens</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><th>Training</th><td>Adjust the model using its errors on labelled examples.</td><td>50 of 50 correct after training</td></tr>
+            <tr><th>Test</th><td>Keep these images out of training. Compare predictions with checked answers.</td><td>16 of 20 correct</td></tr>
+            <tr><th>New parcel</th><td>Use the model to read an image with no answer supplied.</td><td>Predicted 7, still unchecked</td></tr>
+          </tbody>
+        </table>
+        <p>A test should include handwriting like the writing the sorter will face. The 80% test result measures success on that sample.</p>
+        <p><b>Check</b> A manager advertises perfect recognition. Which evidence challenges that claim?</p>
+        <details><summary>Show checking points</summary>
+          <p>Distinguish the practice images from the independent examples. Give the actual error count.</p>
+          <details><summary>Sample answer</summary><p>The model saw the 50 training examples while learning. It missed four digits on the 20 separate test images, so the claim fails on new handwriting.</p></details>
+        </details>
+      </section>
+    </details>
+
+    <details id="s7-ai-family-relationships" name="topic">
+      <summary>AI, machine learning and deep learning</summary>
+      <section>
+        <p>AI includes reasoning with rules and learning from examples. A learned model can use a <b>decision tree</b>, which branches on questions, or a <b>neural network</b>, which passes values between layers of connected units.</p>
+        <table>
+          <thead><tr><th>Fault diagnosis method</th><th>AI</th><th>ML</th><th>Deep learning</th></tr></thead>
+          <tbody>
+            <tr><th>Engineer’s fixed rules</th><td>Yes</td><td>No</td><td>No</td></tr>
+            <tr><th>Decision tree learned from records</th><td>Yes</td><td>Yes</td><td>No</td></tr>
+            <tr><th>Trained network with several internal layers</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+        <p><b>Deep learning</b> uses neural networks with multiple hidden layers. It is part of ML, which is part of AI. The kind of model and the kind of feedback it receives are separate questions.</p>
+        <p><b>Check</b> A program learns a tree of questions from examples. Must it be a neural network?</p>
+        <details><summary>Show checking points</summary>
+          <p>Identify the evidence for learning and the structure of this model.</p>
+          <details><summary>Sample answer</summary><p>It uses ML because it learns from examples. A decision tree branches on questions and can work without a neural network.</p></details>
+        </details>
+      </section>
+    </details>
+
+    <details id="s7-ai-neural-networks" name="topic">
+      <summary>Artificial neural networks and weights</summary>
+      <section>
+        <p>A small network receives three readings and produces two scores. Each circle represents a calculation. A line carries a value to the next layer. Its <b>weight</b> is a number that scales that value.</p>
+        <figure>
+          <svg viewBox="0 0 324 154" role="img" aria-label="Three inputs, four units in the first hidden layer, three in the second, and two output units. One path through both hidden layers is highlighted.">
+            <g text-anchor="middle"><text x="24" y="16">Input</text><text x="115" y="16">Hidden 1</text><text x="209" y="16">Hidden 2</text><text x="296" y="16">Output</text></g>
+            <g class="lines">
+              <path d="M24 50L115 36M24 50L115 70M24 50L115 104M24 50L115 138 M24 87L115 36M24 87L115 70M24 87L115 104M24 87L115 138 M24 124L115 36M24 124L115 70M24 124L115 104M24 124L115 138"/>
+              <path d="M115 36L209 50M115 36L209 87M115 36L209 124 M115 70L209 50M115 70L209 87M115 70L209 124 M115 104L209 50M115 104L209 87M115 104L209 124 M115 138L209 50M115 138L209 87M115 138L209 124"/>
+              <path d="M209 50L296 68M209 50L296 106 M209 87L296 68M209 87L296 106 M209 124L296 68M209 124L296 106"/>
+              <path class="trace" d="M24 87L115 70L209 87L296 68"/>
+            </g>
+            <g class="nodes">
+              <circle cx="24" cy="50" r="9"/><circle cx="24" cy="87" r="9"/><circle cx="24" cy="124" r="9"/>
+              <circle cx="115" cy="36" r="9"/><circle cx="115" cy="70" r="9"/><circle cx="115" cy="104" r="9"/><circle cx="115" cy="138" r="9"/>
+              <circle cx="209" cy="50" r="9"/><circle cx="209" cy="87" r="9"/><circle cx="209" cy="124" r="9"/>
+              <circle cx="296" cy="68" r="9"/><circle cx="296" cy="106" r="9"/>
+            </g>
+          </svg>
+          <figcaption>Follow the heavy line from input 2 to the upper output. Other connections also contribute to that score.</figcaption>
+        </figure>
+        <p>Training can adjust the weights. For an input of 4, a weight of 0.5 passes a contribution of 2. A weight of 0.25 passes 1.</p>
+        <p><b>Check</b> What makes this a deep network? Would that alone guarantee a correct prediction?</p>
+        <details><summary>Show checking points</summary>
+          <p>Count the hidden layers. Explain what evidence would establish performance on new cases.</p>
+          <details><summary>Sample answer</summary><p>There are two hidden layers between input and output. Training adjusts weights, but the network can still make mistakes. Test it on separate, representative examples.</p></details>
+        </details>
+      </section>
+    </details>
+
+    <details id="s7-ai-supervised-learning" name="topic">
+      <summary>Supervised learning with labelled examples</summary>
+      <section>
+        <p>A sorter must distinguish 7 from 2. During <b>supervised learning</b>, the program compares a prediction with a supplied target answer and uses the error to adjust the model.</p>
+        <table class="digits">
+          <thead><tr><th>Image</th><th>Prediction</th><th>Checked label</th><th>Match?</th></tr></thead>
+          <tbody>
+            <tr><td><svg viewBox="0 0 48 48" role="img" aria-label="Handwritten seven"><path d="M9 9Q24 7 39 8Q27 25 21 41M15 24L35 23"/></svg></td><td>2</td><td>7</td><td>No</td></tr>
+            <tr><td><svg viewBox="0 0 48 48" role="img" aria-label="Handwritten two"><path d="M8 17C13 -1 41 3 35 17Q32 24 10 39Q28 36 41 39"/></svg></td><td>2</td><td>2</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+        <p>A label can name a class, such as a digit, or give a measured value. Once a person has checked the labels, the program can train without anyone watching every calculation.</p>
+        <p><b>Check</b> An engineer records a motor’s vibration today and its hours of operation before failure. The model predicts time to failure. Which value is the label?</p>
+        <details><summary>Show checking points</summary>
+          <p>Distinguish the measurement used to predict from the result being predicted.</p>
+          <details><summary>Sample answer</summary><p>The vibration reading is the input. The actual number of hours before failure is the target label.</p></details>
+        </details>
+      </section>
+    </details>
+
+    <details id="s7-ai-unsupervised-learning" name="topic">
+      <summary>Unsupervised learning and clustering</summary>
+      <section>
+        <p>Four library users borrowed books last month. The program receives two counts per user and no target groups. <b>Clustering</b> finds groups of similar records. This is one kind of unsupervised learning.</p>
+        <figure>
+          <svg viewBox="0 0 320 207" role="img" aria-label="Fiction and non-fiction books borrowed. A at 8 and 1 and B at 7 and 2 form one cluster. C at 1 and 8 and D at 2 and 7 form another.">
+            <path class="grid" d="M46 16H296 M46 91H296 M171 16V166 M296 16V166"/>
+            <path class="axes" d="M46 16V166H296"/>
+            <g text-anchor="middle">
+              <text x="46" y="182">0</text><text x="171" y="182">5</text><text x="296" y="182">10</text>
+              <text x="171" y="202">Fiction books</text><text transform="translate(14 91) rotate(-90)">Non-fiction books</text>
+            </g>
+            <g text-anchor="end"><text x="39" y="171">0</text><text x="39" y="96">5</text><text x="39" y="21">10</text></g>
+            <ellipse cx="83.5" cy="53.5" rx="31" ry="21"/><ellipse cx="233.5" cy="143.5" rx="31" ry="21"/>
+            <circle cx="71" cy="46" r="5"/><circle cx="96" cy="61" r="5"/><circle cx="221" cy="136" r="5"/><circle cx="246" cy="151" r="5"/>
+            <g class="leaders"><path d="M71 46L124 36 M96 61L124 67 M221 136L195 126 M246 151L195 155"/></g>
+            <text x="128" y="40">C (1, 8)</text><text x="128" y="72">D (2, 7)</text>
+            <g text-anchor="end"><text x="191" y="130">B (7, 2)</text><text x="191" y="160">A (8, 1)</text></g>
+          </svg>
+          <figcaption>Read fiction first, then non-fiction. A and B borrowed mostly fiction. The outlines show one possible grouping.</figcaption>
+        </figure>
+        <p><b>Check</b> The librarian now supplies a category for each user and trains a model to predict that category for new users. What changed?</p>
+        <details><summary>Show checking points</summary>
+          <p>Identify the new information and how the model uses it.</p>
+          <details><summary>Sample answer</summary><p>The librarian supplied target labels. Learning to predict those labels is supervised learning. The first task found groups from the counts alone.</p></details>
+        </details>
+      </section>
+    </details>
+
+    <details id="s7-ai-reinforcement-learning" name="topic">
+      <summary>Reinforcement learning and rewards</summary>
+      <section>
+        <p>A simulated robot observes its position and nearby obstacles. Its current strategy selects a move. The simulator returns the new position and a numerical <b>reward</b> for the outcome.</p>
+        <table>
+          <caption>Three possible actions from the same starting square A</caption>
+          <thead><tr><th>Move</th><th>New observation</th><th>Reward</th></tr></thead>
+          <tbody>
+            <tr><th>Right</th><td>Reached the goal at B</td><td>+10</td></tr>
+            <tr><th>Left</th><td>Moved to a clear square</td><td>−1</td></tr>
+            <tr><th>Up</th><td>Hit a wall and stayed at A</td><td>−5</td></tr>
+          </tbody>
+        </table>
+        <p>In <b>reinforcement learning</b> the robot tries actions and uses feedback to improve its strategy. It aims to increase the expected total reward over a route. A useful move can have a small cost now if it leads to a larger reward later.</p>
+        <p><b>Check</b> A new layout moves the goal. Is the earlier reward of +10 an instruction to turn right again?</p>
+        <details><summary>Show checking points</summary>
+          <p>Distinguish feedback about a past outcome from a target action in the new layout.</p>
+          <details><summary>Sample answer</summary><p>The +10 rewarded reaching B in the first layout. It does not supply the correct action in the new one. The robot must consider the new position of the goal.</p></details>
+        </details>
+      </section>
+    </details>
+
+    <details id="s7-ai-learning-comparison" name="topic">
+      <summary>Supervised, unsupervised and reinforcement learning</summary>
+      <section>
+        <p>At one library the computer can learn in different ways. Identify what information the learner receives.</p>
+        <table>
+          <thead><tr><th>Approach</th><th>Evidence and purpose</th></tr></thead>
+          <tbody>
+            <tr><th>Supervised</th><td>Book cover images come with checked titles. Learn to read a title from a new image.</td></tr>
+            <tr><th>Unsupervised</th><td>Borrowing records carry no target categories. Find groups with similar habits.</td></tr>
+            <tr><th>Reinforcement</th><td>A shelving robot receives rewards for the outcomes of its actions. Learn a route strategy that increases expected total reward.</td></tr>
+          </tbody>
+        </table>
+        <p>A neural network can be used in any of these approaches. Several learning methods can work together.</p>
+        <p><b>Check</b> A robot learns by copying the correct turn supplied at each junction. Later it explores a new building and earns points for successful deliveries. How does the feedback differ?</p>
+        <details><summary>Show checking points</summary>
+          <p>Identify the information supplied in each task and match each to a learning approach.</p>
+          <details><summary>Sample answer</summary><p>Correct turns provide target labels for supervised learning. Delivery points reward the result of a route, so the robot can learn a strategy by reinforcement.</p></details>
+        </details>
+      </section>
+    </details>
+  </main>
+  <footer><a href="#topics">Back to topics</a></footer>
+</body>
+</html>

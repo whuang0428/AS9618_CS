@@ -1,0 +1,85 @@
+.sound-lab {
+  display: grid;
+  gap: .65rem;
+}
+.sound-lab-settings, .sound-lab-playback, .sound-lab figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .9rem;
+}
+.sound-lab-settings { align-items: end; }
+.sound-lab-settings label {
+  display: grid;
+  gap: .15rem;
+  font-size: clamp(.9rem, 1.2vw, 1.13rem);
+  font-weight: 600;
+}
+.sound-lab-settings select { width: 100%; }
+.sound-views {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(17rem, 1fr);
+  gap: .65rem;
+}
+.sound-lab figure {
+  padding: .55rem .75rem .3rem;
+  border: 1px solid #cbd6c8;
+  border-radius: 5px;
+  background: #f7f9f2;
+}
+.sound-lab figcaption {
+  gap: .2rem 1rem;
+  font-size: clamp(.85rem, 1.1vw, 1.05rem);
+  color: var(--ink);
+}
+.sound-lab .sound-probe {
+  background: #fffaf0;
+  font-size: clamp(.9rem, 1.25vw, 1.15rem);
+  font-variant-numeric: tabular-nums;
+}
+.sound-probe figcaption { font-size: 1.05em; font-weight: 650; }
+.sound-probe dl { display: grid; gap: .15rem; margin: .45em 0; }
+.sound-probe dl > div, .sound-error-value, .sound-error-scale {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .6rem;
+}
+.sound-probe dd { margin: 0; font-weight: 600; }
+.sound-error-value { color: #793714; }
+.sound-error-track {
+  height: .62rem; margin-top: .28rem; border-radius: 2px;
+  background: #eadfca; overflow: hidden;
+}
+.sound-error-track i { display: block; height: 100%; background: #9c451c; }
+.sound-error-scale { font-size: .81em; margin-top: .23em; color: #546155; }
+.sound-ref-key::before, .sound-sample-key::before {
+  display: inline-block;
+  content: '';
+  margin-right: .35em;
+  vertical-align: middle;
+}
+.sound-ref-key::before { width: 1.1em; border-top: 2px solid #15675a; }
+.sound-sample-key::before { width: .53em; height: .53em; border-radius: 50%; background: #9c451c; }
+.sound-lab canvas {
+  display: block;
+  width: 100%;
+  height: clamp(8.5rem, 20vh, 12rem);
+}
+.sound-lab output {
+  color: var(--pine);
+  font-size: clamp(.95rem, 1.45vw, 1.35rem);
+  font-variant-numeric: tabular-nums;
+}
+.sound-lab-playback { gap: .4rem; }
+@media (max-width: 760px) {
+  .sound-views { grid-template-columns: 1fr; }
+  .sound-lab canvas { height: 6.5rem; }
+}
+@media (max-width: 520px) {
+  .sound-lab, .sound-views { gap: .35rem; }
+  .sound-probe dl { margin: .12rem 0; }
+  .sound-lab canvas { height: 6rem; }
+  .sound-lab-settings { gap: .15rem .35rem; }
+  .sound-lab-settings button { padding-inline: .45rem; }
+  .sound-lab-settings select { padding-inline: .3rem; }
+  .sound-lab figcaption { font-size: .81rem; }
+  .sound-lab figure { padding-inline: .35rem; }
+}

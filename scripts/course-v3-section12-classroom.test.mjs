@@ -4,7 +4,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { courseV3Lessons } from './course-v3-content.mjs';
+import { createRequire } from 'node:module';
+import { courseV3Lessons } from './active-course.mjs';
 import { section12Journey, section12Modules, section12Sessions, section12PaperObjectives, section12PaperCoverageNotes } from './course-v3-section12-journey.mjs';
 import { section12GroupObjectives, section12PapersForLesson, renderSection12Classroom, renderSection12Overview } from './course-v3-section12-classroom.mjs';
 import { labMarkup } from './course-v3-section12-labs.mjs';
@@ -45,6 +46,40 @@ function fragment(html, lesson, group) {
 }
 const owner = id => lessons.find(lesson => section12Journey[lesson.sequenceIndex].groups.some(group => group.id === id));
 const linkFor = (id, phase) => `../${owner(id).route}/#${id}--${phase}`;
+
+test('a direct visit to lesson 089 teaches the data categories using a different source from E104', () => {
+  const group = section12Journey[89].groups.find(item => item.papers.includes('E104'));
+  const lesson = owner(group.id);
+  const part = fragment(rendered(lesson), lesson, group);
+  const check = part.indexOf(`id="${group.id}--check"`);
+  assert.ok(check > 0 && part.indexOf(`id="${group.id}--papers"`) > check);
+  const before = part.slice(0, check);
+  for (const id of ids(7, 1, 2)) assert.ok(section12GroupObjectives(group, lesson).includes(id), id);
+  assert.match(before, /Normal data.*Extreme valid data.*boundary testing.*Abnormal data/);
+  assert.match(before, /whole grams from 5 to 50.*5 to 25 grams inclusive[\s\S]*cannot send 4 or 5\.5/);
+  for (const [category, value, expected] of [
+    ['Normal', 12, 'Accepted'], ['Boundary / extreme', 5, 'Accepted'],
+    ['Boundary / extreme', 25, 'Accepted'], ['Abnormal', 26, 'Rejected']
+  ]) assert.ok(before.includes(`<th scope="row">${category}</th><td>${value}</td><td>${expected}</td>`));
+  assert.doesNotMatch(before, /0[–-]60|\b6[01]\b/, 'Keep the sensor endpoints and first rejected value for the independent question.');
+});
+
+test('development checks require an observable action, ordered debugging and independent expectations', () => {
+  for (const [id, evidence] of [
+    ['develop-module-code', /PROCEDURE BookingController\(\)[\s\S]*CALL BookingController\(\)/],
+    ['develop-state-events', /self-loop[\s\S]*shortest sequence/],
+    ['develop-error-location', /Set a breakpoint[\s\S]*Single-step[\s\S]*watch window[\s\S]*report window/],
+    ['develop-manual-review', /source code[\s\S]*test plan[\s\S]*expected results/],
+    ['develop-test-record', /check digit[\s\S]*MOD 10[\s\S]*109 produces 0/],
+    ['develop-amend-interface', /line count[\s\S]*absent from the data[\s\S]*time limit/],
+  ]) {
+    const lesson = owner(id);
+    const part = fragment(rendered(lesson), lesson, groups.find(item => item.id === id));
+    const check = part.indexOf(`id="${id}--check"`);
+    assert.match(part.slice(0, check), evidence, id);
+    if (id !== 'develop-module-code') assert.match(part.slice(check), /<details class="s12-challenge">[\s\S]*<details class="s5-answer">/, id);
+  }
+});
 
 test('the nine stable routes retain all 30 unit keys and all 34 Section 12 objectives', () => {
   assert.deepEqual(lessons.map(lesson => lesson.sequenceIndex), Array.from({ length: 9 }, (_, i) => 84 + i));
@@ -138,6 +173,8 @@ test('every concept provides concrete material, recall, explanation, a worked ex
       assert.ok(group.check.prompt.trim() && group.check.answer.trim(), group.id);
       const part = fragment(html, lesson, group);
       const opening = part.slice(part.indexOf(`id="${group.id}--observe"`), part.indexOf(`id="${group.id}--prepare"`));
+      const summary = part.indexOf('>Key points</h3>');
+      assert.ok(summary > part.indexOf(`id="${group.id}--explain"`) && summary < part.indexOf(`id="${group.id}--worked"`), group.id);
       assert.match(opening, /class="s12-stimulus"/);
       assert.doesNotMatch(opening, /class="s5-starting-example"/, `${group.id}: opening must not leak the later solution`);
       for (const phase of ['observe', 'prepare', 'explain', 'worked', 'check', 'recap']) assert.ok(part.includes(`id="${group.id}--${phase}"`), `${group.id}: ${phase}`);
@@ -317,4 +354,41 @@ test('local original QP, MS and insert PDFs match all sixteen registered source 
       assert.equal(digest(bytes), expectedHash, filename);
     });
   }
+});
+
+const browserModule = process.env.AS9618_PLAYWRIGHT_MODULE;
+test('the published state table shows both cancellation paths, self-loops and the edited guard', {
+  skip: !browserModule && 'Set AS9618_PLAYWRIGHT_MODULE to inspect the state table in offline Chrome.',
+}, async () => {
+  const browser = await createRequire(import.meta.url)(browserModule).chromium.launch({ channel: 'chrome' });
+  try {
+    for (const viewport of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
+      const page = await browser.newPage({ viewport, offline: true });
+      await page.goto(new URL('../web/course-v3/lesson-086/index.html#develop-state-events', import.meta.url).href);
+      await page.locator('[data-s5-mode="reading"]').click();
+      const lab = page.locator('[data-s12-lab="states"]');
+      const matrix = lab.locator('.s12-transition-matrix');
+      const action = name => lab.locator(`[data-s12-action="${name}"]`).click();
+      const rows = matrix.locator('tbody tr');
+      const validSubmit = rows.first().locator('td').first();
+      assert.equal(await rows.count(), 3);
+      assert.match(await validSubmit.innerText(), /Pending.*Guard TRUE/s);
+      for (const index of [1, 2]) assert.equal(await rows.nth(index).locator('td').last().innerText(), 'Draft');
+      await action('next');
+      assert.match(await validSubmit.innerText(), /Last event/);
+      await action('next');
+      await action('next');
+      assert.match(await rows.nth(2).locator('td').nth(1).innerText(), /Confirmed.*Last event/s);
+      await action('back');
+      assert.match(await rows.nth(1).locator('td').nth(1).innerText(), /Last event/);
+      await action('reset');
+      assert.equal(await matrix.locator('.s12-transition-taken').count(), 0);
+      await lab.locator('.s12-lab-setup > summary').click();
+      await lab.locator('[data-s12-input="seats"]').fill('9');
+      await action('prepare');
+      assert.match(await validSubmit.innerText(), /Draft.*Guard FALSE/s);
+      assert.ok(await matrix.evaluate(table => table.clientWidth <= table.closest('article').clientWidth));
+      await page.close();
+    }
+  } finally { await browser.close(); }
 });

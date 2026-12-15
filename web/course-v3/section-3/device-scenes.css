@@ -1,0 +1,104 @@
+/* Hardware silhouettes, transfers and readouts stay in the same places between frames. */
+.dc-scene {
+  margin: 0;
+  color: #182e29;
+}
+.dc-sheet {
+  display: block;
+  width: 100%;
+  max-height: 270px;
+  overflow: visible;
+}
+.dc-sheet.dc-narrow { display: none; }
+.dc-text {
+  text-anchor: middle;
+  fill: #1b3430;
+  font: 600 17px system-ui, sans-serif;
+}
+.dc-caption {
+  font-size: 16px;
+  fill: #52635c;
+  font-weight: 550;
+}
+.dc-name { font-size: 18px; }
+.dc-status, .dc-wire-label, .dc-thumb-label { font-size: 16px; }
+.dc-wire-label { fill: #465c54; font-weight: 500; }
+.dc-route path:first-child {
+  stroke: #91a09a;
+  fill: none;
+  stroke-width: 2.5;
+}
+.dc-route .dc-tip { fill: #71837b; }
+.dc-route.is-active path:first-child { stroke: #16775e; stroke-width: 5; }
+.dc-route.is-active .dc-tip { fill: #126950; }
+.dc-body,.dc-drive,.dc-card,.dc-camera,.dc-bezel,.dc-button,
+.dc-lamp-off,.dc-lamp-on,.dc-lens-rim,.dc-lens {
+  stroke: #253e37;
+  stroke-width: 2;
+}
+.dc-body,.dc-drive { fill: #b7c8ba; }
+.dc-card,.dc-bezel,.dc-camera { fill: #435d52; }
+.dc-chip { fill: #344a41; stroke: #192f29; stroke-width: 2; }
+.dc-chip.is-active { stroke: #239b73; stroke-width: 3; }
+.dc-chip-label { fill: white; font-size: 14px; }
+.dc-chip-value,.dc-chip-off { fill: #e8f8bf; font: 650 16px ui-monospace, monospace; }
+.dc-chip-off { fill: #e1e4da; }
+.dc-screen-value,.dc-readout { font: 700 18px ui-monospace, monospace; }
+.dc-key,.dc-paper { fill: #fcfaf1; }
+.dc-key { stroke: #35493e; stroke-width: 1; }
+.dc-key.is-active { fill: #f5c65f; stroke-width: 2; }
+.dc-button-label { font-size: 13px; font-family: ui-monospace, monospace; }
+.dc-button { fill: #9fb98b; }
+.dc-pins,.dc-button-glint,.dc-eject,.dc-rays,.dc-contacts {
+  fill: none;
+  stroke: #51675a;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+.dc-button-glint { stroke: #dfebcc; }
+.dc-contacts { stroke: #e9c576; stroke-width: 4; }
+.dc-eject { stroke: #96651a; }
+.dc-lcd,.dc-drive-label { fill: #dceac3; }
+.dc-lcd-off,.dc-lens { fill: #293c36; }
+.dc-screw,.dc-lens-rim { fill: #a2b2a6; }
+.dc-glint { fill: #d3edcf; }
+.dc-enclosure { fill: #f2f6eb; stroke: #7c9183; stroke-width: 2; stroke-dasharray: 7 5; }
+.dc-lamp-off { fill: #cbd3cd; }
+.dc-lamp-on { fill: #ffce5a; }
+.dc-rays { stroke: #af791b; stroke-width: 3; }
+.dc-photo { fill: #e1f0f1; stroke: #526764; }
+.dc-sun { fill: #e49b37; }
+.dc-hills { fill: #548464; }
+.dc-boat { fill: #ae4e39; }
+.dc-choice:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.dc-choice span { font-size: .86em; }
+.dc-choice button { font-weight: 600; }
+@media (min-width: 960px) {
+  .visual:has(> .dc-choice:not([hidden])) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    align-items: center;
+  }
+  .dc-choice:not([hidden]) { grid-area: 1 / 2; justify-self: end; }
+  .dc-choice:not([hidden]) + .frame { display: contents; }
+  .dc-choice:not([hidden]) + .frame > h2 { grid-area: 1 / 1; margin: 0; }
+  .dc-choice:not([hidden]) + .frame > figure { grid-column: 1 / -1; margin-top: 6px; }
+  .dc-choice:not([hidden]) + .frame > .frame-note,
+  .dc-choice:not([hidden]) ~ .frame-tools { grid-column: 1 / -1; }
+}
+@media (max-width: 620px) {
+  .dc-sheet.dc-wide { display: none; }
+  .dc-sheet.dc-narrow { display: block; max-height: 365px; }
+  .dc-caption { font-size: 13px; }
+  .dc-name { font-size: 15px; }
+  .dc-wire-label,.dc-status,.dc-thumb-label { font-size: 14px; }
+}
+.dc-recorder-shell,.dc-camera-shell { fill: #f2f4e9; stroke: #51675b; stroke-width: 2.5; }
+.dc-recorder-rim { fill: none; stroke: #becbbb; stroke-width: 1; }
+.dc-slot { fill: #283c34; stroke: #869c88; stroke-width: 2; }
+.dc-pointer { fill: none; stroke: #52655a; stroke-width: 1.5; }
+.dc-shutter { fill: #9aad93; stroke: #52665a; stroke-width: 1.5; }
+.dc-grip { fill: none; stroke: #bbc6b4; stroke-width: 5; stroke-linecap: round; }
+.dc-sensor-light { fill: #a3cebe; }
+.dc-sensor-dark { fill: #d5e3ae; }

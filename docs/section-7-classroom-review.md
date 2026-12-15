@@ -1,6 +1,26 @@
-# Section 7：五小节课堂整改
+# Section 7 · Ethics and ownership
 
-更新日期：2026-11-16。教学源为 [journey](../scripts/course-v3-section7-journey.mjs)，题源与评分边界见[来源核验](section-7-source-review.md)。学生页面以英文为主；7.1.1 提供逐段中文悬浮提示。
+## 2026-12-15 题前教学复核
+
+逐卷对照 [9618 考纲 2027–2029 V3 第 25 页](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=25) 与 2023–2025 年 5/6 月和 10/11 月 11、12、13 卷共 18 套题干和评分标准，含跨章小问。以下列出本轮修订依据，后文保留此前验收记录。
+
+- **第 40 课** 9618/11 O/N 2024 Q7(a–b)（QP 第 13 页，MS 第 9 页）分别要求写出两项优点。E7D01 已同时关联 S7.05.A03 和 S7.05.A04。[许可方式对照](../web/course-v3/section-7/index.html#benefits-summary) 从使用者和开发者两方比较试用反馈、收入、支持和测试。
+- **第 41 课** 9618/11 M/J 2023 Q4(c)（MS 第 7 页）将识别目标、触发录像和依据运动方向选择摄像机作为可得分环节。[连续画面演示](../web/course-v3/section-7/index.html#tracking) 用同一只狐狸的横坐标变化比较向右移动和向左移动。单帧不足以判断方向。[应用总结](../web/course-v3/section-7/index.html#application-summary) 后，[门口摄像机题](../web/course-v3/section-7/index.html#tracking-transfer) 改为判断是否向左靠近入口。
+- 交叉核对 9618/11 M/J 2024 Q5(c)(ii)、9618/11 M/J 2025 Q4(a) 的识别过程，9618/11 O/N 2024 Q6 的车牌识别和 9618/13 M/J 2024 Q7(b) 的语音指令。课件共 78 页、15 张总结、17 组真题、9 道自拟题。
+
+## 2026-12-14 正式课件
+
+[打开正式课件](../web/course-v3/section-7/index.html)。从课程目录的 038–041 课可直达[职业伦理](../web/course-v3/section-7/index.html#professional-ethics)、[病历错误](../web/course-v3/section-7/index.html#record-error)、[版权](../web/course-v3/section-7/index.html#copyright)和 [AI](../web/course-v3/section-7/index.html#ai)。共 76 页，**Contents → Summaries only** 列出 15 个总结。17 组真题含 19 小问，共 55 分。另有 8 道教师题，共 30 分。点击 **Reveal marking points** 后才会出现 **Show sample answer**。
+
+[试讲操作](../teacher/index.html#chapter/7) · [19 项教学目标](../teacher/index.html#goals/7) · [QP/MS 核验](../web/course-v3/section-7/papers/sources.json) · [九项机器学习选读](../web/course-v3/section-7/reading/index.html)
+
+旧 V3 课号和 V2 035–038 课书签按内容跳转。V2 自编题转到同主题讲解或迁移题。原 V3 的 31 道练习、7.1.1 中文提示与打印保留在补充页。可直接打开 [038](../web/course-v3/section-7/lessons/lesson-038/index.html?view=reading)、[039](../web/course-v3/section-7/lessons/lesson-039/index.html?view=reading)、[040](../web/course-v3/section-7/lessons/lesson-040/index.html?view=reading)、[041](../web/course-v3/section-7/lessons/lesson-041/index.html?view=reading)。补充页沿用全课共享样式和控制器，复制主线课件时无需这些页面。
+
+运行 `node scripts/render-course-v3.mjs --section7` 只刷新目录、兼容入口、补充页、相关资源、复习课及课程清单。正式入口直接保留。设置 `AS9618_PLAYWRIGHT_MODULE` 后运行 `node scripts/test-course-v3-section7-deck.mjs` 和 `node --test scripts/course-v3-section7-redirects.test.mjs` 可复测正式课件和旧书签。两种视口下断网回归 14 项通过，入口与书签回归 5 项通过。
+
+## 原四课及补充阅读的历史记录
+
+更新日期：2026-11-16。教学源为 journey (archive `scripts/course-v3-section7-journey.mjs`)，题源与评分边界见[来源核验](section-7-source-review.md)。学生页面以英文为主；7.1.1 提供逐段中文悬浮提示。
 
 ## 教学结构
 
@@ -20,7 +40,7 @@ E054 拆为许可与版权两个完整小问；E7D03 拆为网络伦理与 AI �
 
 ## 双模式与材料
 
-[课堂 renderer](../scripts/course-v3-section7-classroom.mjs)、[controller](../scripts/course-v3-section7-classroom.js)与[样式](../scripts/course-v3-section7-classroom.css)仅作用于 S7。运行时不加载 S5 或 S6 的课堂 controller。
+课堂 renderer (归档 `scripts/course-v3-section7-classroom.mjs`)、controller (archive `scripts/course-v3-section7-classroom.js`)与样式 (归档 `scripts/course-v3-section7-classroom.css`)仅作用于 S7。运行时不加载 S5 或 S6 的课堂 controller。
 
 - **Classroom** 默认每次显示一份材料，支持上一步／下一步及跨页面衔接。五小节目录在每页都可访问。
 - **Full reading** 展示同一份 DOM 的完整内容；切回课堂时按当前阅读区域定位。
@@ -29,7 +49,7 @@ E054 拆为许可与版权两个完整小问；E7D03 拆为网络伦理与 AI �
 - 无 JavaScript 时保留全文、原题及可展开的解释。导航、放大和实验需 JavaScript。
 - 保留练习打印与带答案打印；打印结束恢复此前模式和展开状态。
 
-教学材料由 [core materials](../scripts/course-v3-section7-materials.mjs)及 [AI materials](../scripts/course-v3-section7-ai-materials.mjs)提供。图解使用可编辑 HTML／SVG；表格在窄屏局部滚动。AI 保留四个可选本地实验：识别／翻译／语音流程、分组准确率、成本、环境比较。它们默认折叠，数据为教学示例，不调用在线 AI。既有伦理与许可模型的源文件仍保留，不强制插入主教学顺序。
+教学材料由 core materials (archive `scripts/course-v3-section7-materials.mjs`)及 AI materials (archive `scripts/course-v3-section7-ai-materials.mjs`)提供。图解使用可编辑 HTML／SVG；表格在窄屏局部滚动。AI 保留四个可选本地实验：识别／翻译／语音流程、分组准确率、成本、环境比较。它们默认折叠，数据为教学示例，不调用在线 AI。既有伦理与许可模型的源文件仍保留，不强制插入主教学顺序。
 
 ## 内容与考核边界
 

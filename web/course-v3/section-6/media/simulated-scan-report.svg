@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 490" width="880" height="490" role="img" aria-labelledby="title desc">
+  <title id="title">Simulated scan report</title>
+  <desc id="desc">Two fictional scans flag one file and then two. Neither reports any transfer.</desc>
+  <rect width="880" height="490" rx="10" fill="#f7faf4"/>
+  <rect width="880" height="80" rx="10" fill="#183f36"/>
+  <g font-family="system-ui, sans-serif" font-size="27" fill="#163e35">
+    <text x="34" y="51" fill="white" font-size="32" font-weight="700">Scan history</text>
+    <text x="842" y="50" text-anchor="end" fill="#dcf09d">Classroom simulation</text>
+    <text x="35" y="130">PC 1 · same two files checked twice</text>
+    <path d="M35 202H845 M35 286H845 M35 370H845" stroke="#aac6b6" stroke-width="2"/>
+    <g font-weight="650"><text x="35" y="188">Time</text><text x="186" y="188">File A</text>
+      <text x="420" y="188">File B</text><text x="687" y="188">Flagged</text></g>
+    <g fill="#ffe2c2"><rect x="175" y="217" width="161" height="52" rx="5"/>
+      <rect x="175" y="302" width="161" height="52" rx="5"/><rect x="409" y="302" width="161" height="52" rx="5"/></g>
+    <g fill="#813200"><text x="186" y="252">Detected</text><text x="186" y="337">Detected</text><text x="420" y="337">Detected</text></g>
+    <text x="35" y="252">09:00</text><text x="420" y="252">No match</text><text x="687" y="252">1 of 2</text>
+    <text x="35" y="337">09:05</text><text x="687" y="337">2 of 2</text>
+    <text x="35" y="430">A detection log does not show whether data left the PC.</text>
+  </g>
+</svg>

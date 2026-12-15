@@ -19,10 +19,26 @@
       if (wrapper) wrapper.hidden = Boolean(field.when && Object.entries(field.when).some(([name, options]) => !options.includes(values[name])));
     });
   }
+  function stateTable(run, frame) {
+    const events = ['submit', 'pay', 'cancel'];
+    const last = frame.table?.rows.at(-1);
+    const {seats, available} = run.inputs;
+    const rows = run.nodes.map(before => {
+      const cells = events.map(event => {
+        const result = Models.bookingTransition(before, event, seats, available);
+        const current = before === last?.[0] && event === last[1];
+        const guard = result.guard === null ? '' : `<small>Guard ${Models.shown(result.guard)}</small>`;
+        return `<td${current ? ' class="s12-transition-taken"' : ''}>${esc(result.state)}${guard}${current ? '<small>Last event</small>' : ''}</td>`;
+      }).join('');
+      const here = before === frame.focus ? '<small>Current state</small>' : '';
+      return `<tr><th scope="row">${esc(before)}${here}</th>${cells}</tr>`;
+    }).join('');
+    return `<table class="s12-transition-matrix"><caption>Next state for ${seats} requested, ${available} available</caption><thead><tr><th scope="col">Current state</th>${events.map(event => `<th scope="col">${event}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+  }
   function visual(run, frame) {
     const box = (node, index) => `<span class="s12-lab-node${frame.focus === node ? ' is-current' : ''}"${frame.focus === node ? ' aria-current="step"' : ''}><small>${run.key === 'structure' ? index ? 'Child module' : 'Main module' : 'Stage / state'}</small>${esc(node)}</span>`;
     if (run.key === 'structure') return `<div class="s12-lab-tree"><div>${box(run.nodes[0], 0)}</div><svg class="s12-lab-tree-branches" viewBox="0 0 900 60" aria-hidden="true"><path d="M450 0V18M150 18H750M150 18V52M450 18V52M750 18V52M143 44L150 52L157 44M443 44L450 52L457 44M743 44L750 52L757 44" fill="none" stroke="currentColor" stroke-width="3"/></svg><div class="s12-lab-children">${run.nodes.slice(1).map((node, index) => box(node, index + 1)).join('')}</div><p class="s12-lab-tree-links">The main module calls a child. The child returns control to the main module.</p></div>`;
-    if (run.key === 'states') return `<div class="s12-lab-states">${run.nodes.map((node, index) => `${index ? `<span class="s12-lab-edge"><strong>${index === 1 ? 'submit' : 'pay'}</strong>→<small>${index === 1 ? 'valid request' : 'payment'}</small></span>` : ''}${box(node, index)}`).join('')}</div><p class="s12-lab-state-key">cancel: Pending / Confirmed → Draft. An invalid submit in Draft, or any other unlisted event, stays in the same state.</p>`;
+    if (run.key === 'states') return stateTable(run, frame);
     return `<div class="s12-lab-stages">${run.nodes.map(box).join('')}</div>`;
   }
   function tableMarkup(table) {

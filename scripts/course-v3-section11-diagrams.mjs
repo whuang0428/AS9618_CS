@@ -1,3 +1,5 @@
+import { svgTable } from './course-v3-svg-table.mjs';
+
 // Reproducible teaching diagrams with explicit state and flow descriptions.
 export const countGraph = {
   start:"start",
@@ -81,28 +83,44 @@ function additionalDiagrams() {
   const strings=text(32,42,'Code = "CS2046AB"; positions start at 1')+
     [..."CS2046AB"].map((c,i)=>text(103+i*112,95,String(i+1),22)+box(70+i*112,112,90,60,[c],i>=2&&i<=5?"#d7efe9":"#f1f5fa")).join("")+
     text(34,224,'MID(Code, 3, 4) = "2046"')+text(550,224,'RIGHT(Code, 2) = "AB"')+
-    arrow("M260 240V280")+arrow("M750 240V280")+box(34,294,970,62,['Label <- Digits & "-" & Suffix'])+
-    arrow("M510 356V394")+text(365,435,'OUTPUT "2046-AB"');
-  const selection=text(34,42,"Same input: Mark = 85")+text(34,96,"Two independent IF statements")+text(548,96,"One IF / ELSE structure")+
-    box(34,120,455,88,['Mark >= 50 is TRUE','OUTPUT "Pass"'])+arrow("M262 208V250")+
-    box(34,262,455,88,['Mark >= 80 is TRUE','OUTPUT "Distinction"'])+arrow("M262 350V409")+
-    box(34,421,455,88,["Observed output:","Pass, then Distinction"])+
-    box(548,120,456,88,['Mark >= 80 is TRUE','OUTPUT "Distinction"'])+arrow("M958 208V409")+
-    text(592,279,"ELSE is skipped",22)+text(592,313,"No second classification",22)+box(548,421,456,88,["Observed output:","Distinction"]);
+    text(35,295,'Label <- Digits & "-" & Suffix')+
+    svgTable({ x: 35, y: 320, widths: [260, 200, 230, 270],
+      headers: ['Digits', 'Separator', 'Suffix', 'Label'], rows: [['2046', '- (hyphen)', 'AB', '2046-AB']] });
+  const selection=text(34,55,"Input to both programs: Mark = 85")+
+    svgTable({ x: 34, y: 95, widths: [200, 375, 395],
+      headers: ['Trace', 'Two separate IFs', 'One IF / ELSE'],
+      rows: [
+        ['First test', '85 >= 50: TRUE', '85 >= 80: TRUE'],
+        ['First output', 'Pass', 'Distinction'],
+        ['Next decision', '85 >= 80: TRUE', 'ELSE skipped'],
+        ['Next output', 'Distinction', 'No second output'],
+        ['Output count', '2', '1'],
+      ] });
   const nested=text(34,42,"Row runs 1 to 2; each Column loop runs 1 to 3")+
     [0,1].map(r=>[0,1,2].map(c=>box(180+c*267,85+r*130,220,75,[`${r*3+c+1}. (${r+1}, ${c+1})`])).join("")).join("")+
     arrow("M400 121H443")+arrow("M667 121H710")+arrow("M934 160V187H140V252H178")+arrow("M400 251H443")+arrow("M667 251H710")+
     text(34,348,"After (1,3): Row becomes 2; the inner loop starts at Column 1.",22)+text(34,384,"2 rows × 3 columns = 6 body executions",22);
-  const returns=text(34,42,"DeliveryFee(Quantity): trace two separate calls")+
-    box(34,80,455,95,["Quantity = 0","Zero test is TRUE"])+box(548,80,456,95,["Quantity = 4","Zero test is FALSE"])+arrow("M260 175V210")+arrow("M775 175V210")+
-    box(34,223,455,95,["RETURN 0.0","Later RETURN is skipped"])+box(548,223,456,95,["RETURN 2.0 + 4 * 0.5","Return 4.0"])+arrow("M260 318V368")+arrow("M775 318V368")+
-    box(34,382,455,95,["Caller: Fee <- 0.0","OUTPUT Fee gives 0.0"])+box(548,382,456,95,["Caller: Fee <- 4.0","OUTPUT Fee gives 4.0"])+text(34,537,"Only one RETURN executes in each call; then the caller resumes.",22);
-  const interfaces=text(34,42,"One accepted-mark slot: input, decide, then record")+
-    box(34,80,280,95,["Main","INPUT Mark"])+box(600,80,400,95,["ValidMark(Mark)","returns BOOLEAN"])+
-    arrow("M314 108H598")+text(355,97,"Mark value",21)+arrow("M600 155H316")+text(354,150,"TRUE / FALSE",21)+
-    box(34,241,440,126,["UNTIL result:","FALSE: retry this slot","TRUE: call RecordMark"])+arrow("M170 175V239")+
-    arrow("M474 310H598")+text(484,288,"TRUE",20)+box(600,241,400,126,["RecordMark","BYVAL Mark","BYREF Total, Passed"])+
-    box(34,455,440,104,["Caller accumulators:","Total and Passed"])+arrow("M800 367V506H476")+text(553,442,"reference updates",21)+text(34,604,"After three accepted slots, main outputs Total / 3 and Passed.",22);
+  const returns=text(34,52,"Trace the same function with two arguments")+
+    svgTable({ x: 34, y: 85, widths: [260, 330, 380],
+      headers: ['DeliveryFee', 'Quantity = 0', 'Quantity = 4'],
+      rows: [
+        ['Quantity = 0?', 'TRUE', 'FALSE'],
+        ['Early RETURN', '0.0', 'Skipped'],
+        ['Later RETURN', 'Skipped', '2.0 + 4 × 0.5 = 4.0'],
+        ['Caller stores Fee', '0.0', '4.0'],
+        ['OUTPUT Fee', '0.0', '4.0'],
+      ] })+text(34,510,"Each call ends as soon as its RETURN executes.",22);
+  const interfaces=text(34,48,"First mark slot · initially Total = 0 and Passed = 0")+
+    svgTable({ x: 34, y: 85, widths: [155, 190, 295, 155, 175],
+      headers: ['Input Mark', 'ValidMark', 'RecordMark', 'Total', 'Passed'],
+      rows: [
+        ['−1', 'FALSE', 'No call; retry slot', '0', '0'],
+        ['70', 'TRUE', 'Called once', '70', '1'],
+      ] })+
+    text(34,344,"ValidMark returns a BOOLEAN to the caller’s UNTIL test.",22)+
+    text(34,400,"RecordMark reads Mark by value. It updates Total and Passed by",22)+
+    text(34,434,"reference in caller storage. The input is still 70 after the call.",22)+
+    text(34,515,"After three accepted slots, main outputs Total / 3 and Passed.",22);
   const io=(x,y,w,label)=>`<polygon points="${x+20},${y} ${x+w},${y} ${x+w-20},${y+70} ${x},${y+70}" fill="#eff7f6" stroke="#176a70" stroke-width="2"/>${text(x+30,y+43,label,22)}`;
   const decision=(x,y,label)=>`<polygon points="${x+210},${y} ${x+420},${y+68} ${x+210},${y+136} ${x},${y+68}" fill="#eff7f6" stroke="#176a70" stroke-width="2"/>${text(x+50,y+75,label,22)}`;
   const terminal=(x,y,w,label)=>`<rect x="${x}" y="${y}" width="${w}" height="56" rx="28" fill="#eff7f6" stroke="#176a70" stroke-width="2"/>${text(x+30,y+36,label,22)}`;

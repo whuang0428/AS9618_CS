@@ -1,5 +1,21 @@
 # Section 9 beginner classroom redesign
 
+## 2026-12-15 考纲与真题复核
+
+按 [2027–2029 考纲 v2](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf) 印刷页 27–28 的 9.1–9.2 两栏核对。Paper 2 复核范围为 2023–2025 年 5/6 月和 10/11 月 21、22、23 三个组件，共 18 套 QP/MS。原频率表用于定位，能力判断依据题干和评分点。以下卷号 S 表示 5/6 月，W 表示 10/11 月，页码依次为 QP、MS 的印刷页。表内是备课证据，只有章节原已选题继续展示原图。
+
+**补充核对（不计入 36 套统计）**　[9618/23 O/N 2022 Q3 题卷与评分标准](https://ciebuddy.com/mark-schemes/9618/w22-23)。[S9.03 的有序步骤](../web/course-v3/lesson-049/index.html#s9-u01)可用这道 5 分题做口头迁移。只用自然语言说明如何分别累加正数与负数，涵盖两个初值、提示和输入、按正负分类、停止条件和最终输出。原题明确排除伪代码。
+
+| 代表题与分值 | 教学入口 | 题前讲解与迁移检查 |
+|---|---|---|
+| 22/S/23 Q7(a)(i–ii) 5 分，14 / 9；23/S/23 Q7(a)(iii) 2 分，12 / 7 | [049 · 抽象](../web/course-v3/lesson-049/index.html#s9-u01) | 依据任务取舍资料，逐项说明作用，并识别事件触发的操作。用归还设备检查学生能否区分更新记录和改变可用状态。E067 两问均考资料取舍，自动标成控制结构会造成漏判。 |
+| 21/S/25 Q1(c) 3 分，3 / 6；21/S/24 Q1(c) 3 分，3 / 4 | [050 · 分解](../web/course-v3/lesson-050/index.html#s9-u16)、[051 · 标识符](../web/course-v3/lesson-051/index.html#s9-u03) | 结合背景描述模块的工作及可独立测试的理由。标识符表区分用途、示例和初值。迁移到折扣金额。 |
+| 23/S/23 Q1(d) 4 分，3 / 3；22/W/25 Q1(a) 4 分，2 / 5 | [054 · 复合语句](../web/course-v3/lesson-054/index.html#s9-u05)、[053 · 嵌套操作](../web/course-v3/lesson-053/index.html#s9-u11) | 分类要覆盖同一行内的计算和输出、判断中的函数调用及其外层循环。要求学生逐项标明职责。 |
+| 21/S/24 Q2(a) 5 分，4 / 5；22/W/25 Q2 5 分，3 / 6–7 | [054 · 流程图](../web/course-v3/lesson-054/index.html#s9-u07)、[053 · 停止条件](../web/course-v3/lesson-053/index.html#s9-u12) | 分离总次数和成功次数，追踪分支汇合及停止输入的位置。核对先满、先遇终止值和首项即终止。 |
+| 22/W/23 Q5 6 分，10–11 / 8；21/S/25 Q4(b) 6 分，8–9 / 9 | [053 · 跟踪表](../web/course-v3/lesson-053/index.html#s9-u10)、[060 · 变动下标](../web/course-v3/lesson-060/index.html#booking-array-elements) | 逐句更新，先读旧值、再写新值，记录最后一次条件检查。变式要求复算第二轮。 |
+
+20 个教学组均在 Explain 末尾复用 Key points，保留原有 4 个表示转换方向和独立练习。新增 6 个折叠变式。093 复习原有第一组标题和摘要是模板占位文字，现已补入第 9 章的实际复习动作。
+
 ## Scope and teaching decisions
 
 The course serves a mixed-entry class. The core path introduces variables, assignment, data types, Boolean decisions and execution before using them. Optional challenges provide additional work without making the core explanations optional. Student pages are English. Explanations develop concrete examples; exam recaps use Cambridge terminology. Official extracts and teacher-written explanations remain separate.

@@ -1,0 +1,53 @@
+.mc-bar, .mc-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35em .8em; }
+.visual .mc-bar h2 { margin: 0; }
+.mc-bar { margin-bottom: .6em; }
+.mc-power { display: inline-flex; align-items: center; gap: .42em; color: #34574b; font: 650 .82em ui-monospace, monospace; }
+.mc-power i { width: .76em; height: .76em; border-radius: 100%; background: #ced2ca; border: 1px solid #6e8277; }
+.mc-power i.on { background: #188355; }
+.mc-latch-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(15px,2.5vw,35px); align-items: center; }
+.mc-latch-layout figure, .mc-compare figure { min-width: 0; }
+.mc-diagram { display: block; width: 100%; height: auto; }
+.mc-text { fill: #223e33; text-anchor: middle; font: 650 16px system-ui,sans-serif; }
+.mc-start { text-anchor: start; }
+.mc-small { font-size: 14px; }
+.mc-wire,.mc-copper,.mc-switch,.mc-direction,.mc-ground,.mc-filament,.mc-threshold,.mc-charge-arrow { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.mc-wire,.mc-copper,.mc-switch { stroke: #718177; stroke-width: 2.7; }
+.mc-wire[data-level="1"],.mc-charge-arrow { stroke: #a44916; stroke-width: 4; }
+.mc-wire[data-level="?"] { stroke-dasharray: 4 4; }
+.mc-direction { stroke: #34483e; stroke-width: 2; }
+.mc-junction,.mc-pin { fill: #42574b; }
+.mc-ground,.mc-filament { stroke: #435549; stroke-width: 1.8; }
+.mc-gate-body,.mc-bubble,.mc-lamp { fill: #f5f7e9; stroke: #35594d; stroke-width: 2.4; }
+.mc-highlight .mc-gate-body { fill: #e1efd6; stroke: #197857; stroke-width: 3.3; }
+.mc-signal rect { fill: #f2f4ee; stroke: #aab6a9; stroke-width: 1; }
+.mc-signal[data-level="1"] rect { fill: #ffe5b9; stroke: #ab591e; }
+.mc-digit,.mc-number { font: bold 16px ui-monospace,monospace; }
+[data-mc-lamp][data-level="1"] .mc-lamp { fill: #ffcb56; stroke: #a3551b; }
+.mc-latch-layout figcaption,.mc-compare figcaption { color: #475d52; font-size: .82em; line-height: 1.35; }
+.mc-inspect { min-width: 0; }
+.mc-inspect > p:first-child { font-size: .92em; margin-bottom: .4em; }
+.mc-reading { display: grid; grid-template-columns: .7fr 1.1fr .8fr; align-items: baseline; gap: 6px; padding: .3em 0; border-top: 1px solid var(--line); font: 600 .93em ui-monospace,monospace; }
+.mc-reading strong { color: var(--pine); }
+.mc-pending { display: block; margin: -.15em 0 .3em; color: #785225; }
+.visual .mc-note { margin: .6em 0 0; color: #354c40; font-size: .94em; }
+.mc-inputs { display: flex; flex-wrap: wrap; gap: .4em; margin-bottom: 0; }
+.mc-refresh { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; font-size: .9em; }
+.mc-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(14px,2vw,30px); }
+.mc-compare figure { border-top: 1px solid var(--line); padding-top: .4em; }
+.mc-compare .mc-diagram { max-height: 180px; }
+.mc-header { font-size: .94em; }
+.mc-header span { font-family: ui-monospace,monospace; font-size: .88em; }
+.mc-gauge { stroke: #87968b; fill: #f3f5ec; }
+.mc-gauge-fill,.mc-charge-dot { fill: #377d58; }
+.mc-threshold { stroke: #644526; stroke-width: 2; stroke-dasharray: 4 3; }
+@media (max-width: 760px) {
+  .mc-latch-layout,.mc-compare { grid-template-columns: 1fr; gap: .65em; }
+  .mc-compare .mc-diagram { max-height: 145px; }
+  .mc-latch-layout figcaption,.mc-compare figcaption { font-size: .86em; }
+}
+
+@media (min-width:761px) and (max-height:810px) {
+  .mc-latch-layout .mc-diagram { max-height:245px; }
+  .mc-compare .mc-diagram { max-height:158px; }
+  .visual .mc-note { margin-top:.32em; }
+}

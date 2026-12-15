@@ -1,5 +1,24 @@
 # Section 10 beginner classroom redesign
 
+## 2026-12-15 考纲与真题复核
+
+核对 [2027–2029 考纲 v2](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf) 第 28–29 页 10.1–10.4 两栏，并回查 2023–2025 年两季 21–23 共 18 套 QP/MS。S、W 分别表示 5/6 月及 10/11 月，页码为 QP / MS。以下为代表性备课证据，含综合题和替代方法。42 个教学组补入题前 Key points，新增 17 道折叠变式。
+
+**补充核对（不计入 36 套统计）**　[9618/22 O/N 2022 Q3(a) 题卷与评分标准](https://ciebuddy.com/mark-schemes/9618/w22-22)。[S10.08 的抽象数据类型](../web/course-v3/lesson-066/index.html#booking-adt-contract)先区分存储什么数据、允许哪些操作，再举出栈以外的例子。原题可选[队列](../web/course-v3/lesson-068/index.html#booking-queue-behaviour)或[链表](../web/course-v3/lesson-069/index.html#booking-linked-nodes)，还要说明两项特征。这里考的是 ADT 实例，定义另行检查。
+
+| 代表题与分值 | 教学入口 | 检查学生能否完成的动作 |
+|---|---|---|
+| 22/S/23 Q2(a–c) 9 分，3 / 3–4；23/S/25 Q7(b)(ii) 4 分，18 / 14 | [058 · DATE](../web/course-v3/lesson-058/index.html#booking-calendar-date)、[083 · 日期转换](../web/course-v3/lesson-083/index.html#program-booking-complete-design) | 按给定接口拆、组日期，区分日号和星期索引，给出跨年结果。 |
+| 21/S/23 Q6 6 分，10–11 / 7；21/W/23 Q4(b) 3 分，7 / 6 | [062 · 选行与均值](../web/course-v3/lesson-062/index.html#booking-grid-totals-and-conditions) | 只对有效值同时更新总数和计数，逐列重置，处理分母为零。比较复合条件、嵌套 IF 和隔行遍历。 |
+| 23/W/24 Q4(b)(i–ii) 8 分，8–9 / 7–9；22/W/25 Q4(c) 4 分，7 / 9 | [061 · 查表](../web/course-v3/lesson-061/index.html#booking-one-dimensional-choice) | 先初始化再标记区间，避免后续不匹配覆盖已命中的结果。越界值不得访问数组。 |
+| 22/S/25 Q7(a) 8 分，14–15 / 16–19 | [063 · 查找条件](../web/course-v3/lesson-063/index.html#booking-linear-search-method)、[备选路径](../web/course-v3/lesson-063/index.html#booking-linear-search-code) | 先检查键范围。比较条件循环、FOR 内提前返回、连续编号映射、按有序区间二分。通过有空洞和乱序的反例说明适用条件。AS 10.2 要求线性查找，二分只作此类开放题的选讲。 |
+| 23/W/23 Q2(a) 5 分，4 / 5；21/S/25 Q4(b) 6 分，8–9 / 9 | [061 · 极值](../web/course-v3/lesson-061/index.html#booking-find-extremes)、[064 · 中间写入](../web/course-v3/lesson-064/index.html#booking-bubble-pass) | 同步记录极值和位置，解释并列规则。读给定移位算法时保留临时重复值，不追加为须默写的排序算法。 |
+| 22/S/23 Q8(b) 7 分，18–19 / 12–13；21/W/24 Q3(c) 4 分，7 / 6 | [065 · 文件复制](../web/course-v3/lesson-065/index.html#booking-file-round-trip)、[连续读取](../web/course-v3/lesson-065/index.html#booking-file-read-eof) | 只插入一次，覆盖空文件及末尾插入。比较顺序复制与小范围键数组，三行滑动与跳至指定行。 |
+| 21/S/25 Q7(b)(i–ii) 12 分，16–18 / 13–14；22/S/25 Q5(b) 8 分，10–11 / 12–13 | [065 · 模式](../web/course-v3/lesson-065/index.html#booking-file-write-and-append)、[分组](../web/course-v3/lesson-065/index.html#booking-file-transform) | 区分空文件和不存在，检查关闭后切换模式。比较有序分组和按类别累计，验证末组、交错记录和非零输出。 |
+| 22/W/24 Q8(b–d) 11 分，20–21 / 12；23/W/25 Q8(c)(i–iii) 5 分，21 / 17 | [065 · 持久化](../web/course-v3/lesson-065/index.html#booking-file-persistence)、[071 · 记录数组](../web/course-v3/lesson-071/index.html#booking-combine-indexed) | 将数值及布尔字段编码为文本，选择分隔、长度或逐字段换行方案，构造不同文件名。解释混合类型需要记录或编码。 |
+| 22/W/24 Q3 7 分，6 / 6；23/S/23 Q3(b)(ii) 5 分，7 / 4；22/W/23 Q8(c) 4 分，20 / 14 | [067 · 栈指针](../web/course-v3/lesson-067/index.html#booking-stack-array)、[068 · 排队](../web/course-v3/lesson-068/index.html#booking-queue-behaviour) | 分清指向栈顶和指向下一空位。用出栈或下标读取保存，说明消息次序、容量、单元长度和空队列问题。 |
+| 21/S/24 Q3(a–b) 8 分，6–7 / 6；23/W/24 Q3(b–c) 8 分，5–6 / 6–7 | [070 · 空闲链](../web/course-v3/lesson-070/index.html#booking-linked-free-list) | 构造完整空闲链和表尾空指针。用平行数组或记录数组追踪实际顺序。AS 10.4 按操作和状态验收，不额外要求默写 ADT 实现。 |
+
 ## Teaching decisions
 
 Students have met variables, assignment, conditions and loops but need short reminders when those ideas are used. The continuing example is a school event booking desk. One booking introduces types and record fields; multiple bookings introduce arrays, processing and saved text; waiting requests and undo actions motivate queues and stacks. Linked-list operations use explicit node diagrams and storage tables.

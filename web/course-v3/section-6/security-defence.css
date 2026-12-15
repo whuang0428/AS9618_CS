@@ -1,0 +1,46 @@
+/* Evidence on the protected computer and in the separate recipient's store. */
+.df-boundary { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:.7em; align-items:stretch; margin:.5em 0; }
+.df-zone { min-width:0; margin:0; border:2px solid #58766a; border-radius:6px; background:#f0f5ed; padding:.45em .65em .6em; }
+.df-zone.outside { background:#fbf1df; border-color:#956b3e; border-style:dashed; }
+.df-zone legend { padding:0 .25em; font-weight:700; font-size:.92em; line-height:1.15; }
+.df-ledger { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.3em .7em; margin:0; font-size:.89em; line-height:1.25; }
+.df-ledger dt, .df-ledger dd { margin:0; padding:.18em 0; border-bottom:1px solid #a9bbb0; }
+.df-ledger dd { font-weight:700; text-align:right; }
+.df-ledger dt:last-of-type,.df-ledger dd:last-child { border-bottom:0; }
+.df-store { display:flex; flex-wrap:wrap; gap:.28em .4em; align-items:center; margin:.25em 0; }
+.df-file { display:inline-flex; align-items:center; gap:.35em; border:1.4px solid #687f78; background:#fff; border-radius:2px; padding:.14em .4em; font:600 .87em/1.25 ui-monospace,Menlo,monospace; }
+.df-file.bad { border-color:#9a422e; color:#773222; background:repeating-linear-gradient(-45deg,#fcece3 0px,#fcece3 6px,#fff6ec 6px,#fff6ec 12px); }
+.df-file.bad::before { content:'V'; border-radius:2px; background:#883d28; color:#fff; padding:0 .15em; font-size:.85em; }
+.df-file.log { border-style:dashed; background:#fff9ed; }
+.df-count { display:block; color:#34514e; font-size:.88em; font-weight:650; }
+.df-flag { display:inline-block; border-bottom:2px solid #727d7a; font-weight:700; }
+.df-flag.pass { color:#215642; border-color:#477e56; }
+.df-flag.stop { color:#833923; border-color:#aa6546; border-bottom-style:double; }
+.df-screen { display:block; color:#253c41; font:600 .91em/1.25 ui-monospace,Menlo,monospace; overflow-wrap:anywhere; }
+.df-sitekey { display:flex; align-items:center; flex-wrap:wrap; gap:.3em 1em; margin:.3em 0; color:#34514e; font-size:.87em; }
+.df-sitekey b,.df-sitekey code { font-size:inherit; }
+.df-comparison th:first-child { width:24%; }
+.df-comparison td { vertical-align:top; }
+.visual .df-comparison { margin-top:.35em; }
+.df-comparison small { display:block; font-size:.83em; color:#3e5453; }
+@media (max-width:650px) {
+  .df-boundary { gap:.28em; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); font-size:.91em; }
+  .df-zone { padding:.3em; }
+  .df-ledger { grid-template-columns:1fr; gap:0; }
+  .df-ledger dt { border-bottom:0; padding-bottom:0; }
+  .df-ledger dd { text-align:left; padding:0 0 .25em; }
+  .df-file { padding:.13em .18em; }
+}
+@media (min-width:780px) and (max-height:810px) {
+  #stage[data-slide="phishing-pharming"] .frame > :is(.sec-lead,.sec-question) { margin:.14em 0; }
+  #stage[data-slide="phishing-pharming"] .visit-window p { margin:.25em 0; }
+  #stage:is([data-slide="firewall-rules"],[data-slide="hackers-access"]) .df-comparison :is(th,td) { padding-block:.24em; }
+  #stage:is([data-slide="firewall-rules"],[data-slide="hackers-access"]) .sec-lead { margin-bottom:.36em; }
+}
+@media (max-width:650px) {
+  #stage[data-slide="firewall-rules"] .sec-lead { font-size:.95em; margin-bottom:.3em; }
+  #stage[data-slide="firewall-rules"] .df-comparison :is(th,td) { padding:.22em .25em; }
+}
+@media (min-width:780px) and (max-height:810px) {
+  #stage[data-slide="firewall-rules"] .frame-tools { margin-top:9px; padding-top:8px; }
+}

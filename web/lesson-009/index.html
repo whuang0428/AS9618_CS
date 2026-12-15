@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Lesson 009 has moved · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="../course-v3/course.css?v=20260901h"></head><body><main><section class="course-hero migration-notice"><p class="eyebrow">Course link updated</p><h1>This lesson now has more than one successor.</h1><p class="lead">Choose the current lesson that matches the topic you need.</p><ul class="migration-options"><li><a href="../course-v3/lesson-009/"><strong>S2-L03 · Public and private cloud computing</strong><span>S2.06</span></a></li><li><a href="../course-v3/lesson-010/"><strong>S2-L04 · Wired, wireless and transmission media</strong><span>S2.07–S2.08</span></a></li></ul><p><a class="migration-link" href="../course-v3/">Open the complete course →</a></p></section></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication · AS Computer Science 9618</title><link rel="icon" href="data:">
+<link rel="stylesheet" href="../course-v3/course.css"></head>
+<body><main><section class="course-hero migration-notice"><h1>Section 2 · Communication</h1>
+<p>Choose the topic you want to review.</p>
+<ul class="migration-options"><li><a href="../course-v3/section-2/index.html#cloud-resources">Cloud computing</a></li><li><a href="../course-v3/section-2/index.html#signal-carriers">Transmission media</a></li></ul>
+<p><a class="migration-link" href="../course-v3/index.html">Open the complete course →</a></p></section></main>
+<script>
+  const choices = [{"title":"Cloud computing","start":"cloud-resources","aliases":{"e014":"paper-e014","practice":"cloud-transfer","summary":"cloud-comparison-summary","visual-and-core":"cloud-resources","past-paper-questions":"paper-e014","original-exam-style-question":"paper-e014","unit-1":"cloud-resources","unit-2":"cloud-deployment","unit-3":"cloud-deployment","unit-4":"cloud-dependence","cloud-resources":"cloud-resources","cloud-resources--worked":"cloud-backup","cloud-resources--recap":"cloud-comparison-summary","cloud-models":"cloud-deployment","cloud-models--experiment":"cloud-dependence","cloud-models--check":"cloud-transfer","cloud-models--recap":"cloud-models-summary","cloud-choice":"cloud-dependence","cloud-choice--worked":"cloud-comparison-summary","cloud-choice--worked-1":"cloud-comparison-summary","cloud-choice--worked-2":"cloud-comparison-summary","cloud-choice--worked-3":"cloud-backup","cloud-choice--check":"cloud-transfer","cloud-choice--recap":"cloud-comparison-summary","cloud-choice--papers":"paper-e014"}},{"title":"Transmission media","start":"signal-carriers","aliases":{"e015":"paper-e015","practice":"hospital-link-transfer","summary":"transmission-media-summary","visual-and-core":"signal-carriers","past-paper-questions":"paper-e015","original-exam-style-question":"paper-e015","unit-1":"wired-wireless-choice","unit-2":"copper-and-fibre","unit-3":"microwave-link","unit-4":"satellite-relay","unit-5":"transmission-media-summary","copper-fibre":"copper-and-fibre","wireless-wifi":"radio-wifi","wireless-wifi--worked":"wireless-access-point","wireless-wifi--check":"wired-wireless-choice","microwave-links":"microwave-link","microwave-links--check":"hospital-link-transfer","satellite-links":"satellite-relay","choose-media":"transmission-media-summary","choose-media--worked":"wired-wireless-choice","choose-media--check":"hospital-link-transfer","choose-media--papers":"paper-e015"}}];
+  const extra = {"knowledge-s2-06":"cloud-resources","materials-009-s2-06":"cloud-resources","knowledge-s2-07":"wired-wireless-choice","materials-009-s2-07":"wired-wireless-choice","knowledge-s2-08":"signal-carriers","materials-009-s2-08":"signal-carriers"};
+  const current = new URL(location.href);
+  const target = new URL('../course-v3/section-2/index.html', current);
+  target.search = current.search;
+  target.searchParams.delete('view');
+  let bookmark = current.hash.slice(1).toLowerCase();
+  try { bookmark = decodeURIComponent(bookmark).toLowerCase(); } catch { /* Fallback for malformed links. */ }
+  const phase = bookmark.includes('--') ? bookmark.replace(/-\d+$/, '') : bookmark;
+  const keys = [bookmark, phase, phase.split('--')[0]];
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const destinations = choices.map(choice => {
+    const match = keys.find(key => own(choice.aliases, key));
+    return match ? choice.aliases[match] : '';
+  });
+  const matches = destinations.filter(Boolean);
+  const menu = bookmark === 'lesson-contents' || bookmark === 'lesson-menu';
+  if (menu) target.searchParams.set('contents', '1');
+  const slide = own(extra, bookmark) ? extra[bookmark] : matches.length === 1 ? matches[0] : '';
+  if (slide || menu || choices.length === 1) {
+    target.hash = slide || choices[0].start;
+    location.replace(target.href);
+  } else {
+    document.querySelectorAll('main li a').forEach((link, i) => {
+      target.hash = destinations[i] || choices[i].start;
+      link.href = target.href;
+    });
+  }
+</script></body></html>

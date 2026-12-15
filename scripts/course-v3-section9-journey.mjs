@@ -1,10 +1,16 @@
+import { diagramFor } from './course-v3-section9-diagrams.mjs';
+import { codeFor } from './course-v3-section9-programs.mjs';
+const chart = (key, caption) => {
+  const {asset, alt} = diagramFor(key);
+  return {asset, alt, caption};
+};
 // The same authored sequence supplies classroom steps and independent reading.
 // Ticket examples are teaching scenarios. Original paper wording stays in its source extracts.
 const ids = (requirement, ...numbers) => numbers.map(number => 'S9.' + String(requirement).padStart(2, '0') + '.A' + String(number).padStart(2, '0'));
 const table = (headers, rows) => ({ headers, rows });
 const step = (title, body, extra = {}) => ({ title, body, ...extra });
 const code = lines => lines.join('\n');
-const worked = (title, setup, steps, conclusion) => ({ title, setup, steps, conclusion });
+const worked = (title, setup, steps, conclusion, image) => ({ title, setup, steps, conclusion, image });
 const group = (number, title, unitKeys, objectiveIds, content) => ({
   id: 's9-u' + String(number).padStart(2, '0'), title, unitKeys, objectiveIds, papers: [], ...content,
 });
@@ -44,6 +50,9 @@ const u01 = group(1, 'Give the ticket seller instructions that can be followed',
     step('Replace an aim with defined actions', '“Sell tickets” names a goal but leaves the method open. “Read the quantity; multiply the quantity by 25.00; display the result” supplies operations and their order. A solution expressed as a sequence of defined steps is an algorithm.'),
     step('Ask which facts can change the answer', 'Changing the quantity from two to three changes the total. Changing the poster background from blue to green does not change this calculation. Keep quantity and price when representing this particular task.'),
     step('Name abstraction after making the choice', 'Abstraction removes unnecessary detail while retaining essential features. Its purpose here is to make the price calculation easier to understand. Removing the price would make the representation unusable, even though it would contain less information.'),
+    step('Separate actions from stored facts', 'The booking desk holds a booking ID, an email address and an availability count. When a buyer cancels, locate that booking, release its places and confirm the cancellation. A list of fields alone cannot describe these changes.'),
+    step('Match each field to its use', 'For a theatre reminder, a booking ID finds the customer and a mobile number routes an SMS. A name personalises it. A consent flag controls whether it may be sent. No parcel or sale is involved, so omit the delivery address and payment details.'),
+    step('Decide what changes with the rule', 'For a return offer, use the last visit date to select recipients and a unique code to redeem the offer. A booking history can predict interests or frequency. If the rule uses only stated preferences, the same history may be irrelevant. Include details of the event being offered.'),
   ],
   worked: worked('Change the request, keep the same method', 'The next buyer wants three tickets at 25.00 each. The poster now has a red background.', [
     step('Select the relevant facts', 'Keep quantity 3 and unit price 25.00. The new colour has no role in the stated price rule.'),
@@ -51,7 +60,8 @@ const u01 = group(1, 'Give the ticket seller instructions that can be followed',
     step('Check the model against the purpose', 'A second volunteer can reproduce 75.00. If the task changes to printing matching posters, colour becomes relevant; relevance belongs to a purpose, not permanently to a fact.'),
   ], 'Defined steps make the calculation repeatable; abstraction keeps the information those steps need.'),
   check: { prompt: 'A model keeps the poster colour and quantity but removes the ticket price. Can it calculate the total? Explain the missing information.', answer: 'No. Quantity alone does not determine the total. The model must retain the price or a rule that supplies it. Keeping an unrelated colour does not repair that omission.' },
-  takeaway: 'An algorithm solves a problem using defined steps. Abstraction retains the details essential to the stated purpose.',
+  challenge: { title: 'Try a different case · Teacher-written', prompt: 'When a hired tablet is returned, which two changes are needed for the next hire?', answer: 'Close the current hire for that tablet and mark it available. Its model name alone cannot identify which device was returned.' },
+  takeaway: 'An algorithm solves a problem using defined steps. Abstraction retains the details essential to the stated purpose. For an event, say what the program reads and what it changes.',
   bridge: 'Next, turn the selected facts into a model another person can inspect.',
   trap: 'A shorter description is not automatically a useful abstraction.',
   lab: 'abstraction', labConfig: { variant: 'charge' },
@@ -68,6 +78,7 @@ const u02 = group(2, 'Build and challenge an abstract model', ['S9-ABSTRACTION-M
     step('Represent the facts, not only their names', 'Record a performance identifier and its available places. Record the requested performance and quantity separately. The identifier connects the request to the correct availability record.', { table: table(['Performance', 'Places left'], [['A', '8'], ['B', '0']]) }),
     step('Add the relationship needed for a decision', 'Find the requested performance, then check that quantity is at least one and does not exceed its places left. In ordinary words, request 2 for A fits within 8; request 2 for B does not fit within 0.'),
     step('Test omissions with contrasting cases', 'If the model stores only a total of eight places across all performances, it could wrongly accept a request for B. A useful abstraction removes unrelated detail while preserving distinctions that change the answer.'),
+    step('Turn a reply into operations', 'Read the reply and identify its sender. A YES adds the person to a waiting list. A STOP removes permission for future messages. After a borrowed device is returned, close its loan, lift the borrowing restriction if appropriate and send a receipt. Name the changes, not just the fields.'),
   ],
   worked: worked('Model a new performance', 'Performance C has five places left. Requests R1 and R2 ask for four and six tickets respectively. Ignore seat positions and assume whole-number quantities.', [
     step('Produce the representation', 'Add the row C, 5. Record R1 as performance C, quantity 4, and R2 as performance C, quantity 6. Keep the two trial requests independent.'),
@@ -92,6 +103,8 @@ const u03 = group(3, 'Give changing values meaningful names', ['S9-ALGORITHM-STE
     step('Distinguish text, numbers and truth values', 'BuyerName is text, so use STRING. Quantity is a whole number, so use INTEGER. A paid amount can contain a fractional part, so use REAL. Student records TRUE or FALSE, so use BOOLEAN; it does not store the word “student”.'),
     step('Separate a constant from a variable', 'TicketPrice is fixed at 25.00 for this version of the program. A named constant states the value once and prevents reassignment during the run. A programmer can change that definition for a later version with a new price.'),
     step('Write an identifier table that explains the job', 'An identifier names a data item. Record its name, type and purpose, not just an example value. A declaration gives a variable a type; it does not by itself read a buyer’s name or initialise a count.', { table: table(['Identifier', 'Type', 'Purpose'], [['BuyerName', 'STRING', 'Name shown on the receipt'], ['Quantity', 'INTEGER', 'Number of tickets requested'], ['Student', 'BOOLEAN', 'Whether the buyer receives the student discount'], ['Paid', 'REAL', 'Amount tendered by the buyer']]) }),
+    step('Distinguish a sample from an initial value', 'An example value shows what a variable could hold. An initial value is assigned before a calculation uses it. In an identifier table, TicketsSold can have type INTEGER, purpose “count tickets already sold”, example 24 and initial value 0. A name such as T makes a wrong update harder to spot.'),
+    step('Choose a name for a calendar value', 'If the programme needs to compare booking days, use SaleDate of type DATE for 15/07/2027. A value in quotation marks is text. A name like X conceals the role and makes testing, debugging and later changes harder.'),
   ],
   worked: worked('Describe the data before writing the calculation', 'A buyer called Lee requests four tickets and tenders 100.00. No discount is used in this small example.', [
     step('Choose meaningful identifiers', 'Use BuyerName, Quantity and Paid. Names such as X and Y would make a reader work out which value represents money and which represents tickets.'),
@@ -99,7 +112,8 @@ const u03 = group(3, 'Give changing values meaningful names', ['S9-ALGORITHM-STE
     step('Add the result that will be calculated', 'Total has type REAL and purpose “amount due for this order”. It does not yet have a calculated value merely because it appears in the table. The algorithm must assign that result.'),
   ], 'The identifier table connects each data name to a suitable type and a clear purpose.'),
   check: { prompt: 'A table says Quantity has type 3 and purpose INTEGER. Correct it, then explain whether DECLARE Quantity : INTEGER gives Quantity the value zero.', answer: 'The type is INTEGER; the purpose is the number of tickets requested. The value 3 is an example input. The declaration states a type and does not initialise the variable to zero.' },
-  takeaway: 'Use meaningful identifier names and document each identifier’s data type and purpose.',
+  challenge: { title: 'Try a different case · Teacher-written', prompt: 'A sale starts with no discount. A later sale may earn 2.50. Give a name, type, purpose and initial value for the amount deducted.', answer: 'DiscountAmount, REAL, amount subtracted from the current sale, initially 0.00. An example deduction is 2.50.' },
+  takeaway: 'Use meaningful identifier names and document each identifier’s data type and purpose. Give an example or starting value when requested, and explain how the name helps debugging.',
   bridge: 'Next, make values move through input, assignment and output in a defined order.',
   papers: ['E069'],
   experimentPrompt: 'On paper, keep the identifier-table labels and replace Mina’s current values with Arun’s. Explain why replacing Quantity 2 with 2.5 would be unsuitable, while a Paid value may contain a fractional part.',
@@ -139,6 +153,7 @@ const u05 = group(5, 'Translate a written rule into pseudocode', ['S9-REPRESENTA
     step('Choose one statement for each effect', 'Translate reading into INPUT Quantity. Translate the calculation into Total ← Quantity * TicketPrice. Translate displaying the answer into OUTPUT Total. Choose meaningful names and declare the types required by their roles.'),
     step('Preserve every stated rule', 'Keep the multiplier 25.00 and the original operation order. Changing names consistently is acceptable, but changing the price, adding a discount or displaying only Quantity changes the algorithm.'),
     step('Check equivalence with actual values', 'Follow both versions for Quantity 2 and then Quantity 3. Each should produce 50.00 and 75.00 respectively. Matching one example is useful evidence, but you must also check that the statements preserve the general rule.'),
+    step('Classify a combined action', 'One line can do several jobs. In OUTPUT "Desk " & DeskName, joining two strings with & is processing and displaying the result is output. A file read provides input and a file write produces output. In a classification table mark every applicable column.'),
   ],
   worked: worked('Translate a two-output receipt', 'Structured English: read the buyer’s name and ticket quantity; calculate the total at 25.00 each; display the name followed by the total. Assume available tickets and a positive whole-number quantity.', [
     step('List the data roles', 'BuyerName is STRING, Quantity is INTEGER and Total is REAL. TicketPrice is the fixed constant 25.00. The name is displayed but is not an operand in the multiplication.'),
@@ -146,7 +161,8 @@ const u05 = group(5, 'Translate a written rule into pseudocode', ['S9-REPRESENTA
     step('Trace against the written rule', 'For "Mina" and 2, display Mina followed by 50.00. Quoting "BuyerName" would display the identifier’s spelling instead of the buyer’s name and would fail the rule.'),
   ], 'Translation changes the representation while preserving operations, data dependencies and results.'),
   check: { prompt: 'Independently translate: read a non-negative distance in kilometres and a positive speed in kilometres per hour; divide distance by speed; display the journey time in hours.', answer: code(['DECLARE Distance, Speed, Hours : REAL', 'INPUT Distance', 'INPUT Speed', 'Hours ← Distance / Speed', 'OUTPUT Hours']) },
-  takeaway: 'Structured English and pseudocode must express the same defined operations in the same required order.',
+  challenge: { title: 'Try a different case · Teacher-written', prompt: 'Classify INPUT Seats followed by OUTPUT Seats * 3 under input, process and output. Which statement needs two labels?', answer: 'The first statement is input. The second both multiplies and displays the result, so it needs process and output.' },
+  takeaway: 'Structured English and pseudocode must express the same operations in order. Identify every operation in a combined statement.',
   bridge: 'Next, the written rule will choose between two possible calculations.',
   lab: 'representations', labConfig: { variant: 'sequence' },
   experimentPrompt: 'Match each English action to its statement. Predict the output before revealing the complete translated listing.',
@@ -187,14 +203,24 @@ const u07 = group(7, 'Draw and follow a simple decision', ['S9-REPRESENTATIONS-S
     step('Use the condition to choose a labelled exit', 'Label the diamond’s exits consistently as Yes/No or True/False. For Student TRUE, follow the branch calculating Subtotal × 0.90. The labels represent the truth of the condition, not whether the outcome is desirable.'),
     step('Show where the paths rejoin', 'Connect both Total assignments to the shared output. The join does not execute both assignments; it gives either completed branch a next instruction. Connect the output forward to the end.'),
     step('Verify the arrows with two traces', 'Trace one student and one non-student request. Every required input must be reached before it is used, and exactly one Total must be output. A correct-looking collection of shapes with a missing arrow is not a complete flowchart.'),
+    step('Separate attempts from successes', 'Suppose the desk stops after two visitors request exactly one ticket. Set Attempts and Singles to zero before the input box. Increment Attempts after every input. Increment Singles only on the Yes branch of Quantity = 1. Rejoin the paths before testing Singles = 2. Return the No arrow to input and output Attempts on Yes.'),
+    step('Find a largest value without losing the other inputs', 'For readings 3, 8, 5 put Best ← first reading in a process box. Test each later value against Best in its own diamond. Replace Best only on Yes, then rejoin. Trace 3 → 8 → 8. Keep all inputs to compute the mean with /, since DIV discards the fraction. Output both results in a parallelogram.'),
   ],
   worked: worked('Draw an entry-height decision', 'Read a whole-number Height in centimetres. Display Enter for a height of at least 120; otherwise display Wait. End after that message.', [
     step('Place the shared beginning', 'Connect Start to an input parallelogram labelled INPUT Height, then to a diamond labelled Height >= 120.'),
     step('Draw both outcomes and the end', 'Yes leads to an output parallelogram labelled OUTPUT "Enter". No leads to OUTPUT "Wait". Connect both outputs to End without an arrow from one output to the other.'),
     step('Check the boundary paths', '119 follows No and displays Wait. 120 and 121 follow Yes and display Enter. Replacing >= with > would change the result at 120.'),
-  ], 'A flowchart records operations and control flow through connected symbols and labelled decisions.'),
-  check: { prompt: 'Independently draw a flowchart: input Temperature; below zero output Frost, otherwise output Clear; then end. Afterwards write its equivalent pseudocode.', answer: 'Start → INPUT Temperature → decision Temperature < 0. Yes → OUTPUT "Frost" → End; No → OUTPUT "Clear" → End. Equivalent code: INPUT Temperature; IF Temperature < 0 THEN OUTPUT "Frost" ELSE OUTPUT "Clear" ENDIF, with Temperature declared as REAL. Zero follows the Clear branch.' },
-  takeaway: 'Use suitable symbols, arrowheads and labelled decision paths, then trace each possible outcome.',
+  ], 'A flowchart records operations and control flow through connected symbols and labelled decisions.', chart('height', 'At 120 cm, follow Yes. At 119 cm, follow No.')),
+  check: {
+    prompt: 'Independently draw a flowchart. Input a temperature. Below zero output "Frost", otherwise output "Clear". End after the output. Then write the equivalent pseudocode.',
+    answer: 'Test the boundary. At −1 the Yes branch displays Frost. At 0 the No branch displays Clear.',
+    solutions: [
+      { image: chart('cold', 'Each path displays one message and reaches END.') },
+      { label: 'Equivalent pseudocode', code: codeFor('cold').replace('Temperature : INTEGER', 'Temperature : REAL') },
+    ],
+  },
+  challenge: { title: 'Try a different case · Teacher-written', prompt: 'A survey stops after three Yes answers. Draw the flowchart to report the total replies, then trace No, Yes, Yes, No, Yes.', answer: 'Start → initialise both counts → input reply → increase Replies → decision Yes? Increase YesCount only on Yes. Both branches lead to YesCount = 3? No returns to input. Yes outputs Replies and ends. Replies reaches 5.' },
+  takeaway: 'Use suitable symbols, arrowheads and labelled decision paths, then trace each possible outcome. Keep an attempt counter outside the conditional update of a success counter.',
   bridge: 'Some ticket rules require more than one condition to be true.',
   lab: 'representations', labConfig: { variant: 'selection' },
   experimentPrompt: 'The diagram first stores the full price in Total and changes it only for a student. Its No route keeps that value and reaches the output directly. Trace both routes, then change Student while keeping Quantity fixed and predict the final total.',
@@ -210,6 +236,8 @@ const u08 = group(8, 'Combine conditions without changing the rule', ['S9-LOGIC-
     step('Use OR for genuine alternatives', 'A separate example offers an invitation to a performer OR a helper. Performer OR Helper is TRUE if either or both values are TRUE. This invitation example does not alter the student-only ticket discount.'),
     step('Reverse a whole condition with NOT', 'NOT Available is TRUE when Available is FALSE. To reject the complete valid-quantity rule, use NOT ((Quantity >= 1) AND (Quantity <= PlacesLeft)), or equivalently (Quantity < 1) OR (Quantity > PlacesLeft).'),
     step('Choose counterexamples before trusting the expression', 'Quantity >= 1 OR Quantity <= 8 wrongly admits both 0 and 9: each satisfies one side. Evaluate values at and just outside each boundary, and vary Boolean inputs independently.', { table: table(['Quantity', '>= 1', '<= 8', 'AND result'], [['0', 'FALSE', 'TRUE', 'FALSE'], ['1', 'TRUE', 'TRUE', 'TRUE'], ['8', 'TRUE', 'TRUE', 'TRUE'], ['9', 'TRUE', 'FALSE', 'FALSE']]) }),
+    step('Simplify a condition before tracing', 'For either truth value of P, P OR NOT P is TRUE. Thus (P OR NOT P) AND Ready reduces to Ready. Combining A < B with A = B using OR gives A <= B. Reverse both operands and the sign to write B >= A. Check equality explicitly.'),
+    step('Evaluate arithmetic before comparisons', 'MOD gives the remainder. With N = 7, N MOD 2 = 0 is FALSE. In (N MOD 2 = 0) OR Staff, substitute the Boolean value of Staff last. Avoid replacing a variable with its name as text.'),
   ],
   worked: worked('Add a cancellation status to entry', 'Entry is allowed when a ticket has been paid for and is not cancelled. Let PaidTicket and Cancelled be BOOLEAN inputs.', [
     step('Translate each requirement', 'PaidTicket represents the first requirement. NOT Cancelled represents the requirement that cancellation must be false.'),
@@ -234,6 +262,7 @@ const u09 = group(9, 'Put decisions in an order that preserves the rules', ['S9-
     step('Calculate and keep the amount due', 'For a valid request, calculate the subtotal and apply the student decision. Store or receive the numeric Total and display it. A later comparison must use that value, not the text of a message.'),
     step('Place state changes inside the success branch', 'Read Paid after displaying Total. Only if Paid >= Total should the program calculate change, subtract Quantity from PlacesLeft and confirm the sale. Underpayment leaves PlacesLeft unchanged.'),
     step('Trace conditions in their actual order', 'A later decision can be reached only through the preceding arrows or branches. Checking a high threshold first and sending its false path directly to the end may make a middle band unreachable. Trace a failing example before proposing a repair.'),
+    step('Repair an unreachable band', 'A decision Score >= 80 sends No directly to Fail and Yes to Score >= 50. The second test can never fail. To allow a middle grade, test Score >= 50 first and send Yes to Score >= 80. Trace 49, 50, 79 and 80. Both middle values now reach Pass.'),
   ],
   worked: worked('Compare two payments for the same request', 'Use independent runs with Quantity 2, PlacesLeft 8, Student TRUE and TicketPrice 25.00. First use Paid 40.00, then Paid 45.00.', [
     step('Follow the common path', 'The request fits the eight places. Subtotal is 50.00; the returned or stored Total is 45.00. Display that amount and obtain payment.'),
@@ -258,6 +287,7 @@ const u10 = group(10, 'Replace repeated additions with a FOR loop', ['S9-CONSTRU
     step('State the repetition count with FOR', 'FOR OrderNumber ← 1 TO 4 repeats its body for 1, 2, 3 and 4. The upper bound is included. OrderNumber is the loop counter; TotalTickets records a different quantity.'),
     step('Place operations before, inside and after', 'Initialise TotalTickets to zero before the loop. Put INPUT Quantity and the addition inside it. Put OUTPUT TotalTickets after NEXT OrderNumber so that only the completed total is displayed.'),
     step('Check the state after each pass', 'Record the new input and new total on each iteration. Resetting TotalTickets inside the loop would discard earlier additions. Reading Quantity only before the loop would repeatedly add one old value.', { table: table(['OrderNumber', 'Quantity', 'TotalTickets after addition'], [['1', '2', '2'], ['2', '1', '3'], ['3', '3', '6'], ['4', '2', '8']]) }),
+    step('Trace writes in execution order', 'Give each variable a column in a trace table. Record initialisation first. Read the old values on the right, record the change and use that new value on the next line. For First = 3 and Second = 8, First <- Second followed by Second <- First leaves both at 8. If the table asks for a final failed test, record it without another body execution.'),
   ],
   worked: worked('Write and trace the four-request total', 'Use the inputs 2, 1, 3, 2. All inputs are positive integers and the task requests one final total.', [
     step('Prepare the state', 'Declare the three INTEGER variables and initialise the accumulator once. Its zero means no quantities have yet contributed.'),
@@ -265,7 +295,8 @@ const u10 = group(10, 'Replace repeated additions with a FOR loop', ['S9-CONSTRU
     step('Verify input count and final output', 'The loop consumes four quantities and produces a final total of 8. The output is after the loop; 2, 3 and 6 are intermediate stored values, not required outputs.'),
   ], 'Use a count-controlled loop when the required number of repetitions is known.'),
   check: { prompt: 'Read exactly three REAL payments and output their total once. Write the pseudocode and trace payments 25.00, 45.00 and 50.00.', answer: code(['DECLARE Index : INTEGER', 'DECLARE Paid, TotalPaid : REAL', 'TotalPaid ← 0', 'FOR Index ← 1 TO 3', '    INPUT Paid', '    TotalPaid ← TotalPaid + Paid', 'NEXT Index', 'OUTPUT TotalPaid', '// Running totals: 25.00, 70.00, 120.00. Final output: 120.00.']) },
-  takeaway: 'Initialise once, repeat the input and update the specified number of times, then output the final aggregate.',
+  challenge: { title: 'Try a different case · Teacher-written', prompt: 'Start with A = 2 and B = 5. Repeat A <- A + B then B <- A - 1 twice. Give both pairs at the end of each pass.', answer: 'After the first pass A = 7 and B = 6. After the second A = 13 and B = 12. The second assignment always uses the newly computed A.' },
+  takeaway: 'Initialise once, repeat the input and update the specified number of times, then output the final aggregate. A trace records updates in statement order, including the final test when requested.',
   bridge: 'The next total includes only inputs that meet a condition.',
   lab: 'loops', labConfig: { variant: 'for', values: '2, 1, 3, 2' },
   experimentPrompt: 'Predict each running total, then test moving the initialisation inside the loop. Explain why the final result changes to the last input.',
@@ -280,7 +311,9 @@ const u11 = group(11, 'Add only the inputs that qualify', ['S9-CONSTRUCTS-COMBIN
     step('Read every required input', 'For the small trial, use three iterations even though one value is negative. The negative entry still uses one input position. Reading until three positive values arrive would implement a different requirement.'),
     step('Test the current value inside the loop', 'After obtaining the new value, evaluate Value > 0. If it is TRUE, add Value to Total. If it is FALSE, leave Total unchanged and continue to the next iteration.'),
     step('Distinguish counting from totalling', 'Total ← Total + Value adds the accepted amount. AcceptedCount ← AcceptedCount + 1 would count qualifying entries instead. With 2, -1, 3, the sum is 5 but the number of positive entries is 2.'),
-    step('Prepare a complete response to the question', 'Include required declarations and any requested input prompt. Initialise before repetition and output after it. For E086, extend the count to exactly 100 integers and prompt before each input; do not change the positive-value condition.', { table: table(['Input', 'Value > 0', 'Total after decision'], [['2', 'TRUE', '2'], ['-1', 'FALSE', '2'], ['3', 'TRUE', '5']]) }),
+    step('Prepare a complete response to the question', 'Include required declarations and any requested input prompt. Initialise before repetition and output after it. Decide what must happen for every entry and what must happen only for a qualifying value.', { table: table(['Input', 'Value > 0', 'Total after decision'], [['2', 'TRUE', '2'], ['-1', 'FALSE', '2'], ['3', 'TRUE', '5']]) }),
+    step('Classify nested operations', 'A subroutine is a named block of instructions that another statement can run. A function is a subroutine that supplies a result. In this example the function Qualifies tests the current value. The IF selects an action and the assignment updates Total. A surrounding FOR loop would also add iteration.', { code: 'IF Qualifies(Value) THEN\n    Total ← Total + Value\nENDIF' }),
+    step('Read the whole fragment and its column headings', 'A CASE label or OTHERWISE is part of selection. A WHILE test containing a function call uses both iteration and a subroutine. UNTIL belongs to a loop even when the body is omitted. In a table offering assignment, selection and iteration, a repeated INPUT both stores a value and repeats. In an input/process/output table classify INPUT as input.'),
   ],
   worked: worked('Build the three-input algorithm', 'Read exactly three integers, prompt before each one and output the sum of the positive values once. Use 2, -1, 3.', [
     step('Initialise and choose the loop', 'Declare Index, Value and Total as INTEGER. Set Total to zero before FOR Index ← 1 TO 3. This establishes one running total for the whole task.'),
@@ -288,7 +321,7 @@ const u11 = group(11, 'Add only the inputs that qualify', ['S9-CONSTRUCTS-COMBIN
     step('Check normal and empty-contribution cases', 'The trial produces three prompts followed by final total 5. Inputs 0, -1, -3 still use all three iterations and give final total 0. No positive contribution does not mean no final output.'),
   ], 'Sequence, iteration and selection cooperate, but each controls a different part of the solution.'),
   check: { prompt: 'Independently write pseudocode to read four INTEGER values and total only those from 30 through 70 inclusive. Give the result for 29, 30, 70, 71.', answer: code(['DECLARE Index, Value, Total : INTEGER', 'Total ← 0', 'FOR Index ← 1 TO 4', '    INPUT Value', '    IF (Value >= 30) AND (Value <= 70) THEN', '        Total ← Total + Value', '    ENDIF', 'NEXT Index', 'OUTPUT Total', '// Final output: 100. All four inputs are read.']) },
-  takeaway: 'Read each input once, test it inside the loop, update only on the qualifying branch and output the final result after repetition.',
+  takeaway: 'Read each input once, test it inside the loop and update on the qualifying branch. Identify any function call inside a condition. Output the result after repetition.',
   bridge: 'A fixed count does not suit every task. Next, let a condition determine when input stops.',
   papers: ['E070', 'E086'], lab: 'loops', labConfig: { variant: 'conditional', values: '2, -1, 3' },
   experimentPrompt: 'For 2, -1, 3, predict the loop index, current value and total separately. Try zero and an all-negative set, then explain how a counter would differ from the sum.',
@@ -305,6 +338,7 @@ const u12 = group(12, 'Stop a WHILE loop when its condition becomes false', ['S9
     step('Use WHILE as a pre-condition loop', 'WHILE Quantity > 0 tests before its body. If the first input is 0, the body runs zero times. The final output is still reached after ENDWHILE.'),
     step('Make progress towards another test', 'Inside the body, add the current positive Quantity and read the next Quantity. Execution returns to the test with that new value. Omitting the new input would keep retesting the old positive value indefinitely.'),
     step('Keep the exit value out of processing', 'For 2, 1, 0, only 2 and 1 enter the body. Zero makes the condition FALSE and exits. The total is 3, and a first input of zero leaves the initial total at 0.'),
+    step('Count what is processed, even when input stops early', 'A sentinel is a reserved value that ends input. With 0 as the sentinel, the sequence 4, 8, 0 gives two processed values from three reads. A first input of 0 gives zero processed values. A second termination rule may limit how many items can be stored. Test that limit before reading another item.'),
   ],
   worked: worked('Trace each condition check', 'Read non-negative quantities until 0 and output their total. Trace 2, 1, 0.', [
     step('Prepare and enter', 'Set Total to zero and read 2. Since 2 > 0 is TRUE, enter the body and add 2.'),
@@ -312,7 +346,8 @@ const u12 = group(12, 'Stop a WHILE loop when its condition becomes false', ['S9
     step('Exit and report once', 'The test 0 > 0 is FALSE. Skip the body and output 3 after ENDWHILE.', { code: code(['DECLARE Quantity, Total : INTEGER', 'Total ← 0', 'INPUT Quantity', 'WHILE Quantity > 0', '    Total ← Total + Quantity', '    INPUT Quantity', 'ENDWHILE', 'OUTPUT Total']) }),
   ], 'A WHILE loop may execute zero times because its condition is tested before the body.'),
   check: { prompt: 'Trace the algorithm for input 0, then for 4, 0. Explain what happens if the input at the end of the body is removed.', answer: 'Input 0 gives final output 0 without entering the body. Inputs 4, 0 give final output 4. Removing the new input makes a positive first value repeat indefinitely, repeatedly adding that same value; the condition never receives the stopping value.' },
-  takeaway: 'A pre-condition loop repeats while its condition is true; its body must allow the stopping condition to be reached.',
+  challenge: { title: 'Try a different case · Teacher-written', prompt: 'At most three requests can be stored. Stop on 0. For 2, 4, 5, 9 and for 2, 0, 9, how many values are read and stored?', answer: 'The first sequence fills all three places with three reads. The second takes two reads and stores just 2. In both cases the 9 remains unread.' },
+  takeaway: 'A pre-condition loop repeats while its condition is true; its body must allow the stopping condition to be reached. Separate reads, accepted items and the sentinel.',
   bridge: 'Some tasks need the first action to happen before the condition can be tested.',
   lab: 'loops', labConfig: { variant: 'while', values: '2, 1, 0' },
   experimentPrompt: 'Compare a first input of zero with one positive input followed by zero. Count condition checks separately from executions of the body.',
@@ -321,7 +356,9 @@ const u12 = group(12, 'Stop a WHILE loop when its condition becomes false', ['S9
 const u13 = group(13, 'Use REPEAT when the body must run at least once', ['S9-CONSTRUCTS-ITERATION'], ids(6, 1), {
   question: 'How can a loop test a quantity only after it has asked the buyer for one?',
   observe: 'A request-entry task must ask for a positive whole-number quantity. The buyer enters 0, then -2, then 3. All entries are INTEGER values, but only the last satisfies this exercise’s rule.',
-  stimulus: { title: 'Ask, then decide whether to stop asking', items: ['Attempt 1: 0 → ask again', 'Attempt 2: -2 → ask again', 'Attempt 3: 3 → accept', 'The task must ask at least once'] },
+  stimulus: { title: 'Ask, then decide whether to stop asking', table: table(['Attempt', 'Quantity', 'Quantity > 0', 'Next action'], [
+    ['1', '0', 'FALSE', 'Ask again'], ['2', '−2', 'FALSE', 'Ask again'], ['3', '3', 'TRUE', 'Accept 3'],
+  ]), items: ['Point to the first input that stops the loop.'] },
   prerequisite: { title: 'This example checks a range, not a type', body: 'Assume every supplied input is an INTEGER and that a positive value will eventually be supplied. We only check positivity here; ticket availability will be checked separately. The input must happen before its value can be tested.' },
   steps: [
     step('Place the first action before the condition', 'REPEAT starts the body immediately. Display the prompt and read Quantity inside the body, then test the input at UNTIL. No earlier input is needed for this structure.'),
@@ -344,7 +381,7 @@ const u13 = group(13, 'Use REPEAT when the body must run at least once', ['S9-CO
 
 const u14 = group(14, 'Preserve behaviour in all four conversions', ['S9-REPRESENTATIONS-TO-CODE', 'S9-REPRESENTATIONS-TO-FLOW'], ids(7, 1, 2, 3), {
   question: 'How can different-looking representations read exactly the same inputs and produce the same outputs?',
-  observe: 'Four boxes show the same task in words, pseudocode and two possible diagram arrangements: read three quantities and output their sum. The layout can change, but the input count, additions and final output must agree.',
+  observe: 'Compare the same task in words, pseudocode and two possible flowchart arrangements: read three quantities and output their sum. The layout can change, but the input count, additions and final output must agree.',
   stimulus: { title: 'Things every representation must preserve', items: ['Total starts at 0', 'Exactly 3 new quantities are read', 'Each quantity is added once', 'One final output happens after repetition'] },
   prerequisite: { title: 'Track execution rather than appearance', body: 'You know sequence, decisions, FOR, WHILE and REPEAT. When a FOR loop becomes a flowchart, show the counter’s initial value, comparison and update explicitly. A different arrangement of boxes is acceptable if its directed paths preserve the algorithm.' },
   steps: [
@@ -353,18 +390,27 @@ const u14 = group(14, 'Preserve behaviour in all four conversions', ['S9-REPRESE
     step('Draw from Structured English', 'Choose symbols for each required operation and connect them in order. Show both exits of a decision and where each goes. For a repeated operation, show the return path and the exit to the final output.'),
     step('Draw from pseudocode', 'Expand FOR Index ← 1 TO 3 into Index ← 1, a test Index <= 3, a repeated body, Index ← Index + 1 and a return to the test. When Index reaches 4, exit without reading a fourth quantity.'),
     step('Use a shared trace to compare results', 'Trace quantities 2, 1, 3 in both representations. The intermediate totals must be 2, 3, 6 and the only final output 6. Also inspect the control paths; one matching example cannot excuse a missing branch.'),
+    step('Build text with a loop', 'Prompt for a symbol, input it, then prompt for and input a count. Start with an empty string. While the count is positive, join the symbol to the end with & and decrease the count. Rejoin before the decision. Output once on exit. With K and 2, trace empty → K → KK. With zero, skip the body.'),
+    step('Track a value and its position', 'An array is a numbered collection. In a one-based list [8, 3, 6], begin with Best = 8 and Pos = 1. Starting at index 2, compare each value with Best. On a smaller value update both Best and Pos. Advance on both branches. The final output for the position is 2, whereas the value is 3.'),
+    step('Distinguish a count from a position', 'Visit all positions once. When a name is not the empty string, output it and increment a count initially set to zero. Advance even for blanks. Only after the loop output the count. Three blank names give no names and a final zero.'),
   ],
   worked: worked('Convert the three-input total into a flowchart', 'Source pseudocode initialises Total to zero, repeats input and addition with FOR Index ← 1 TO 3, then outputs Total.', [
     step('Expand the hidden loop control', 'After Start, use a processing rectangle for Total ← 0 and Index ← 1, then a diamond for Index <= 3.'),
     step('Connect the repeated path', 'Yes leads to INPUT Quantity, then Total ← Total + Quantity, then Index ← Index + 1. The arrow returns to the same diamond, not to the initialisation.'),
     step('Connect and verify the exit', 'No leads to OUTPUT Total and End. With 2, 1, 3 the total becomes 6; Index then becomes 4 and the next test exits.'),
-  ], 'The expanded diagram preserves the count-controlled loop even though it makes its control operations visible.'),
+  ], 'The expanded diagram preserves the count-controlled loop even though it makes its control operations visible.', chart('sumThree', 'Trace 2, 1 and 3. After the third addition, Index reaches 4 and the loop exits.')),
   check: {
     prompt: 'Complete four independent tasks before comparing answers.\n\nA — Structured English to pseudocode: read a non-negative whole-number Age. Display "Adult" for an age of at least 18; otherwise display "Minor". Display exactly one message.\n\nB — Flowchart to pseudocode: use the supplied flowchart labelled B. Level is an INTEGER percentage from 0 to 100. Preserve both branch outputs and state the result for Level 20.\n\nC — Structured English to flowchart: read a positive whole-number Quantity; multiply it by 25.00 and store the result in Total; display Total; end.\n\nD — Pseudocode to flowchart: use the supplied listing labelled D. Draw the initialisation, loop test, counter update, return path and final output explicitly.',
     image: { asset: '/assets/course-v3/section-9/refill.svg', alt: 'Task B flowchart: Start, input Level, decision Level less than 20. Yes leads to output Refill; No leads to output No action. Both outputs lead to End.', caption: 'B — Supplied flowchart. Write the equivalent pseudocode before opening the answer.' },
     codeLabel: 'D — Supplied pseudocode',
-    code: code(['DECLARE I, Value, Total : INTEGER', 'Total ← 0', 'FOR I ← 1 TO 2', '    INPUT Value', '    Total ← Total + Value', 'NEXT I', 'OUTPUT Total']),
-    answer: 'A: declare and input Age; use IF Age >= 18 THEN OUTPUT "Adult" ELSE OUTPUT "Minor" ENDIF. B: declare and input Level; use IF Level < 20 THEN OUTPUT "Refill" ELSE OUTPUT "No action" ENDIF. Level 20 outputs No action. C: Start → input parallelogram for Quantity → processing rectangle Total ← Quantity * 25.00 → output parallelogram for Total → End. D: initialise Total=0 and I=1; test I<=2; Yes → input Value → add Value to Total → increment I → return to the test; No → output Total → End. Both diagrams require connected symbols and labelled decision exits where applicable.',
+    code: codeFor('sumTwo').replaceAll('<-', '←'),
+    answer: 'Check the boundaries. Age 18 gives Adult. Level 20 gives No action.',
+    solutions: [
+      { label: 'A · Test the age', code: codeFor('age') },
+      { label: 'B · Check the level', code: codeFor('refill') },
+      { image: chart('ticketTotal', 'C · With Quantity = 3 the output is 75.00.') },
+      { image: chart('sumTwo', 'D · Inputs 4 and −1 give 3. At I = 3 the loop exits before the next input.') },
+    ],
   },
   takeaway: 'Conversions preserve operations, conditions, repetition counts and execution order, not just vocabulary or visual shape.',
   bridge: 'Next, use these conversion skills for a task with two distinct input phases.',
@@ -383,6 +429,9 @@ const u15 = group(15, 'Separate waiting from collecting data', ['S9-REPRESENTATI
     step('Choose a loop for waiting', 'A REPEAT input UNTIL Value = 27 reads at least once and stops on the start signal. A 0 encountered here does not satisfy Value = 27, so waiting continues.'),
     step('Read fresh data when collection begins', 'After the waiting loop finishes, initialise Total to zero and input the next Value. Do not add the Value still holding the starting 27. Use WHILE Value <> 0 to control the collecting loop.'),
     step('Place the update and final output', 'Inside collection, add the current Value and input the next one. A later 27 is added because it is not 0. Output the total only after the collecting loop exits.'),
+    step('Stop on a sentinel or a full array', 'For three spaces numbered 1 to 3 set Next to 1. Test Next > 3 before reading. Read a value and test the stop signal before storing. Otherwise store at Next, increase it and repeat. To display in reverse, start at Next − 1 and count down to 1. Test an immediate stop and a full array.'),
+    step('Terminate early when faults exceed a limit', 'Start an index at 1 and a fault count at 0. If the index exceeds the final position, end. Test the current item with a Boolean function. Increment faults only on FALSE. For at most two faults, warn and end immediately on the third. Both continuing paths must advance before the next test.'),
+    step('Link consecutive positions', 'A link holds the index of the next item. To link positions 1 to 4, start i at 1. While i < 4, set Link[i] to i + 1, then increase i. Set Link[4] separately to the specified null marker, here 0. Trace 2, 3, 4, 0. A link to 5 would point outside the list.'),
   ],
   worked: worked('Trace both phases before drawing', 'Use input sequence 0, 5, 27, 4, 27, 0.', [
     step('Finish the waiting phase', 'Read 0 and 5 without adding either. Reading the first 27 makes the waiting condition true and ends that phase. No collection total includes that 27.'),
@@ -407,6 +456,9 @@ const u16 = group(16, 'Give each module a clear responsibility', ['S9-DECOMPOSIT
     step('State what each part receives and supplies', 'CalculateCharge receives Quantity and Student, uses fixed TicketPrice 25.00 and returns Total. CompletePayment needs Quantity, PlacesLeft, Total and Paid. Naming a module without stating its job or needed data leaves the design incomplete.'),
     step('Choose a returned value when later processing needs it', 'A charge function can return 45.00 so the caller can evaluate Paid >= Total. Merely printing 45.00 does not return it. DisplayReceipt can be a procedure because its required effect is presenting information.'),
     step('Check cooperation and completeness', 'The parts together must satisfy the original rules. Rejected payment must not reduce places; receipt generation must not recalculate a different price. Giving one part ownership of a calculation makes a changed rule easier to apply consistently.', { table: table(['Module', 'Receives', 'Returns or does'], [['CheckQuantity', 'Quantity, PlacesLeft', 'Returns whether the request fits'], ['CalculateCharge', 'Quantity, Student', 'Returns amount due'], ['CompletePayment', 'Quantity, PlacesLeft, Total, Paid', 'Reports result and updates places only on success']]) }),
+    step('Explain the split in the given setting', 'A desk selling tickets needs to check availability, calculate the charge and record the sale. CheckPlaces can be tested with a full performance independently of payment. A change to the price rule then affects CalculateCharge alone. Give both a module name and its job in the problem.'),
+    step('Name modules by their jobs', 'For a cancelled show, FindBookings selects affected orders. GetContact retrieves each address. MakeNotice builds the message. SendNotice delivers it. Split locating a person from contacting them. For a payment, separate reading an ID, fetching credit, calculating a discount, updating the balance and displaying the saving.'),
+    step('Explain why two stages help', 'Several desks can call a single pricing routine. Design and test it once, avoid duplicate code and change it in one place. Save each stage’s output in a different file so it can be compared with the expected result. A correct first file helps locate a later fault.'),
   ],
   worked: worked('Pass the result to the next responsibility', 'Quantity 2, PlacesLeft 8, Student TRUE and Paid 50.00. TicketPrice is 25.00.', [
     step('Check the request', 'CheckQuantity determines that 2 is at least one and no greater than 8. The caller may continue to charging.'),
@@ -414,7 +466,7 @@ const u16 = group(16, 'Give each module a clear responsibility', ['S9-DECOMPOSIT
     step('Complete the accepted sale', 'CompletePayment compares 50.00 with 45.00, calculates change 5.00 and changes PlacesLeft to 6. A receipt can use those confirmed values without repeating the charge calculation.'),
   ], 'A useful decomposition gives each part a distinct job and connects the data required by the other parts.'),
   check: { prompt: 'Decompose a device hire into availability checking, charge calculation and receipt output. The charge is Quantity × 4.00 + 10.00. Identify a suitable function and its inputs and returned value.', answer: 'An availability module checks the requested quantity against devices available. CalculateCharge can be a function receiving Quantity and returning Quantity * 4.00 + 10.00. A receipt procedure receives the accepted hire details and calculated amount and outputs them. Printing the amount alone does not supply the numeric result to a payment comparison.' },
-  takeaway: 'Decomposition creates cooperating sub-problems that can be represented as modules with defined inputs and results or effects.',
+  takeaway: 'Decomposition creates cooperating sub-problems that can be represented as modules with defined inputs and results or effects. Connect a specific module to a benefit such as independent testing.',
   bridge: 'A module name still hides internal work. Next, expand that work until every step is programmable.',
   papers: ['E068'], lab: 'modules', labConfig: { variant: 'return' },
   experimentPrompt: 'Follow 2 and TRUE into CalculateCharge and 45.00 back to its caller. Compare a returned result with a displayed message and identify which can supply the payment comparison.',
@@ -431,11 +483,12 @@ const u17 = group(17, 'Refine an unfinished step into programmable actions', ['S
     step('Replace a broad action with smaller actions', 'Expand the step into obtain payment, compare it with Total, perform successful-sale updates or report failure. This first expansion exposes the decision but still leaves arithmetic to define.'),
     step('Continue until the rules are explicit', 'On success, Change ← Paid - Total and PlacesLeft ← PlacesLeft - Quantity provide the missing calculations. On failure, display insufficient payment and leave PlacesLeft unchanged. Use Paid >= Total to include exact payment.'),
     step('Check the endpoint against examples', 'A leaf such as “process payment correctly” is still unresolved. A comparison, assignment or output with defined operands can be programmed. Trace exact payment and underpayment to check that the refined version preserves the parent task.'),
+    step('Refine a lookup into four steps', 'A numbered table holds a yes or no decision for each locker from 1 to 8. First check the proposed number against both limits. Second, reject an out-of-range number immediately. Third, use a valid number as the table position. Fourth, return the decision stored there. A valid position may contain a negative decision.'),
   ],
-  worked: worked('Refine a selected-number total in words', 'Read exactly four INTEGER values and total only those from 30 to 70 inclusive. This smaller teaching task prepares the control structure used by E072.', [
+  worked: worked('Refine a selected-number total in words', 'Read exactly four INTEGER values and total only those from 20 to 80 inclusive. This smaller teaching task prepares the control structure used by E072.', [
     step('Write the high-level outline', 'Obtain the values, decide which qualify, accumulate their contributions and report the total. This describes the jobs but does not yet state initial values, loop count or the complete condition.'),
-    step('Resolve each unfinished detail', 'Set Total to zero. Read the next value. If it is at least 30 and at most 70, add it to Total. Repeat the reading and decision until four values have been input. Output Total afterwards.'),
-    step('Test the finished refinement', 'For 29, 30, 70, 71, only 30 and 70 contribute, giving 100. Read all four inputs even though two are rejected. For E072, apply its stated count and requested five-step response in words.'),
+    step('Resolve each unfinished detail', 'Set Total to zero. Read the next value. If it is at least 20 and at most 80, add it to Total. Repeat the reading and decision until four values have been input. Output Total afterwards.'),
+    step('Test the finished refinement', 'For 19, 20, 80, 81, only 20 and 80 contribute, giving 100. Read all four inputs even though two are rejected. For E072, apply its stated count and requested five-step response in words.'),
   ], 'A final refinement states enough detail for implementation without requiring invented rules.'),
   check: { prompt: 'Refine “calculate the ticket total” through an intermediate level to programmable operations. Use fixed price 25.00 and a 10% student discount.', answer: 'Intermediate: obtain Quantity and Student; calculate the undiscounted amount; select the final amount; display it. Final: INPUT Quantity; INPUT Student; Subtotal ← Quantity * 25.00; IF Student THEN Total ← Subtotal * 0.90 ELSE Total ← Subtotal ENDIF; OUTPUT Total. Declare suitable variables and assume a positive available quantity.' },
   takeaway: 'Repeatedly expand unresolved steps until the operations, conditions and execution order can be programmed.',

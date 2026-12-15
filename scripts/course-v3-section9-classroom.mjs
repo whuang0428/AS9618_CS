@@ -1,6 +1,6 @@
 import { section9Journey, section9Sessions, section9PaperObjectives } from './course-v3-section9-journey.mjs';
 import { labMarkup } from './course-v3-section9-labs.mjs';
-import { escapeGuidedHtml as esc, renderGuidedFigure, renderGuidedSteps } from './course-v3-section5-classroom.mjs';
+import { escapeGuidedHtml as esc, renderGuidedFigure, renderGuidedSteps } from './shared/guided-render.mjs';
 
 const phaseNames = { observe: 'Observe', prepare: 'Recall', explain: 'Explain', worked: 'Work together', experiment: 'Experiment', check: 'Check', papers: 'Past paper', recap: 'Connect' };
 const groupsInRoute = () => {
@@ -36,7 +36,9 @@ export function section9PapersForLesson(lesson, pool = lesson.pastPaperPool ?? l
 
 function stimulusMarkup(group) {
   if (!group.stimulus?.title || !group.stimulus.items?.length) throw new Error(`Missing concrete opening material: ${group.id}`);
-  return `<section class="s9-stimulus" aria-label="Opening material"><h3>${esc(group.stimulus.title)}</h3><ul>${group.stimulus.items.map(item => `<li>${esc(item)}</li>`).join('')}</ul></section>`;
+  const table = group.stimulus.table;
+  const evidence = table ? `<table><thead><tr>${table.headers.map(label => `<th scope="col">${esc(label)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(([value, ...cells]) => `<tr><th scope="row">${esc(value)}</th>${cells.map(cell => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+  return `<section class="s9-stimulus" aria-label="Opening material"><h3>${esc(group.stimulus.title)}</h3>${evidence}<ul>${group.stimulus.items.map(item => `<li>${esc(item)}</li>`).join('')}</ul></section>`;
 }
 function activityMarkup(group) {
   if (!group.lab) return '';
@@ -54,6 +56,14 @@ function answerMarkup(text) {
   return /\n/.test(value) && /\b(?:DECLARE|INPUT|OUTPUT|FOR|WHILE|REPEAT|IF|ENDIF|NEXT)\b/.test(value)
     ? `<pre class="s5-code" tabindex="0" aria-label="One valid pseudocode answer"><code>${esc(value)}</code></pre>`
     : `<p>${esc(value)}</p>`;
+}
+function checkAnswerMarkup(check) {
+  const note = answerMarkup(check.answer);
+  if (!check.solutions) return note;
+  const examples = check.solutions.map(solution => solution.image
+    ? renderGuidedFigure({ image: solution.image })
+    : `<div><h4>${esc(solution.label)}</h4>${answerMarkup(solution.code)}</div>`).join('');
+  return `${note}<div class="s9-solutions">${examples}</div>`;
 }
 function checkPromptMarkup(check) {
   const paragraphs = check.prompt.split(/\n\s*\n/);
@@ -94,10 +104,10 @@ function renderGroup(group, lesson, helpers, claimed, route) {
     <header class="s5-group-heading"><p class="s5-eyebrow">Design a ticket system · Concept ${String(index + 1).padStart(2, '0')}</p><h2 tabindex="-1">${esc(group.title)}</h2></header>
     ${phase('observe', `<div class="s9-opening${image ? ' s9-opening-with-image' : ''}">${image}<div>${stimulusMarkup(group)}<div class="s5-observe-copy"><p class="s5-eyebrow">Look, then discuss</p><h3>${esc(group.question)}</h3><p>${esc(group.observe)}</p></div></div></div>`)}
     ${group.prerequisite ? phase('prepare', `<div class="s5-prerequisite"><h3>${esc(group.prerequisite.title)}</h3><p>${esc(group.prerequisite.body)}</p></div>`) : ''}
-    ${phase('explain', renderGuidedSteps(group, 'explain', group.steps))}
-    ${phase('worked', `<header class="s5-worked-intro"><h3>${esc(group.worked.title)}</h3><p>${esc(group.worked.setup)}</p></header>${renderGuidedSteps(group, 'worked', group.worked.steps)}${group.worked.conclusion ? `<p class="s5-worked-conclusion" data-s5-worked-conclusion>${esc(group.worked.conclusion)}</p>` : ''}`)}
+    ${phase('explain', renderGuidedSteps(group, 'explain', [...group.steps, { title: 'Key points', body: group.takeaway }]))}
+    ${phase('worked', `<header class="s5-worked-intro"><h3>${esc(group.worked.title)}</h3><p>${esc(group.worked.setup)}</p></header>${renderGuidedSteps(group, 'worked', group.worked.steps, group.worked.image ? renderGuidedFigure(group.worked) : '')}${group.worked.conclusion ? `<p class="s5-worked-conclusion" data-s5-worked-conclusion>${esc(group.worked.conclusion)}</p>` : ''}`)}
     ${group.lab ? phase('experiment', `<p class="s5-predict">${esc(group.experimentPrompt)}</p>${activityMarkup(group)}<noscript><p>Enable JavaScript to operate this activity. The complete worked example remains available above.</p></noscript>`) : ''}
-    ${phase('check', `<div class="s5-check"><p class="s5-eyebrow">Try it yourself · Teacher-written</p>${checkPromptMarkup(group.check)}${group.check.code ? `<p class="s9-source-label">${esc(group.check.codeLabel ?? 'Supplied pseudocode')}</p><pre class="s5-code" tabindex="0" aria-label="Pseudocode for this check"><code>${esc(group.check.code)}</code></pre>` : ''}<details class="s5-answer"><summary>Check your reasoning</summary>${answerMarkup(group.check.answer)}</details></div>${challengeMarkup(group.challenge)}`)}
+    ${phase('check', `<div class="s5-check"><p class="s5-eyebrow">Try it yourself · Teacher-written</p>${checkPromptMarkup(group.check)}${group.check.code ? `<p class="s9-source-label">${esc(group.check.codeLabel ?? 'Supplied pseudocode')}</p><pre class="s5-code" tabindex="0" aria-label="Pseudocode for this check"><code>${esc(group.check.code)}</code></pre>` : ''}<details class="s5-answer"><summary>Check your reasoning</summary>${checkAnswerMarkup(group.check)}</details></div>${challengeMarkup(group.challenge)}`)}
     ${papers.length ? phase('papers', `${paperAnchors}<details class="s5-paper-set" data-s5-question-fold><summary>Attempt the past-paper questions · ${marks} marks</summary>${helpers.renderPastPaperQuestions({ ...lesson, pastPaperQuestions: papers, separateExamGuidance: true, examTiming: [Math.max(3, marks), Math.max(5, marks * 2)] }).replaceAll('loading="lazy"', 'loading="eager"').replaceAll('Reading the question — teacher guidance', 'Hint — reading the question').replaceAll('Solution / model answer — teacher-written', 'Reasoning and model answer — teacher-written')}</details>`) : ''}
     ${phase('recap', `<div class="s5-connection"><p class="s5-eyebrow">Keep this idea</p><h3>${esc(group.takeaway)}</h3><p>${esc(group.bridge)}</p>${next ? `<a class="s9-continue" href="${conceptLink(next)}">Continue: ${esc(next.title)} →</a>` : '<p>You have completed the ticket-system journey. Use More practice to try a different situation.</p>'}</div>${group.trap ? `<details class="s5-misconception"><summary>Check a common misunderstanding</summary><p>${esc(group.trap)}</p></details>` : ''}<details class="s5-objectives"><summary>Learning goals</summary><ul>${lesson.objectives.filter(([id]) => objectives.includes(id)).map(([, text]) => `<li>${esc(text)}</li>`).join('')}</ul></details>`)}
   </article>`;

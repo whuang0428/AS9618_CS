@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { courseV3Lessons } from './course-v3-content.mjs';
+import { courseV3Lessons } from './active-course.mjs';
 import { section10Journey, section10Modules, section10Sessions, section10PaperObjectives, section10PaperCoverageNotes } from './course-v3-section10-journey.mjs';
 import { section10GroupObjectives, section10PapersForLesson, renderSection10Classroom, renderSection10Overview } from './course-v3-section10-classroom.mjs';
 import { section10ExtraPapers } from './course-v3-section10-extra-papers.mjs';
@@ -51,6 +51,49 @@ function fragment(html, lesson, group) {
 }
 const owner = id => lessons.find(lesson => section10Journey[lesson.sequenceIndex].groups.some(group => group.id === id));
 const linkFor = (id, phase) => `../${owner(id).route}/#${id}--${phase}`;
+
+test('Paper 2 variants teach the data assumptions before the independent checks', () => {
+  for (const [id, evidence] of [
+    ['booking-calendar-date', /SETDATE\(4, 1, 2027\)[\s\S]*DAYINDEX returns 2/],
+    ['booking-grid-totals-and-conditions', /31 \/ 2 = 15\.5[\s\S]*Count is zero/],
+    ['booking-linear-search-method', /first larger ID[\s\S]*skip unused rows[\s\S]*Row &lt;- ID - 40/],
+    ['booking-linear-search-code', /Optional extension[\s\S]*Binary search[\s\S]*Low &gt; High/],
+    ['booking-file-round-trip', /first larger key[\s\S]*Inserted[\s\S]*non-empty slots/],
+    ['booking-file-transform', /reset the count to 1[\s\S]*after the loop[\s\S]*24 zero counters/],
+    ['booking-stack-array', /next free location[\s\S]*SP = 4[\s\S]*stack is full/],
+    ['booking-linked-free-list', /FreeHead = 1[\s\S]*Next\[4\] to 0[\s\S]*Nodes\[I\]\.Next/],
+  ]) {
+    const lesson = owner(id);
+    const part = fragment(rendered(lesson), lesson, groups.find(item => item.id === id));
+    const check = part.indexOf(`id="${id}--check"`);
+    assert.match(part.slice(0, check), evidence, id);
+    assert.match(part.slice(check), /<details class="s10-challenge"><summary>Try a different case · Teacher-written<\/summary>[\s\S]*<details class="s5-answer">/, id);
+  }
+});
+
+test('specific marking alternatives are visible before the independent check in Section 10', () => {
+  for (const [id, rule] of [
+    ['booking-declare-and-update', /Ordinary division gives a REAL.*remains a STRING/],
+    ['booking-one-dimensional-choice', /all inclusive ranges.*no range matched/],
+    ['booking-grid-totals-and-conditions', /count all three groups.*INT\(Total \/ Count\)/],
+    ['booking-linear-search-code', /initial sentinel.*second match fails/],
+    ['booking-file-persistence', /two-digit length.*03A\|B02Jo/],
+    ['booking-file-write-and-append', /Hall\.009 and Hall\.010[\s\S]*0099,0 and 0100,0/],
+    ['booking-file-read-eof', /stop at A16[\s\S]*Names\[Index\]/],
+    ['booking-file-round-trip', /Store the result of each call.*Removed.*Kept/],
+    ['booking-file-transform', /destination ID, sender ID, payload[\s\S]*two lines and five characters[\s\S]*DEND[\s\S]*send the count before the file[\s\S]*marker absent from it[\s\S]*after a timeout/],
+    ['booking-stack-array', /Taken\.Exists[\s\S]*possible pops/],
+    ['booking-linked-middle-operations', /Previous = 1 and Current = 3/],
+    ['booking-combine-indexed', /empty booking ID[\s\S]*convert fields 1 and 4 back/],
+    ['booking-combine-access-rules', /every enqueue moves Rear.*every dequeue moves Front/],
+  ]) {
+    const lesson = owner(id);
+    const part = fragment(rendered(lesson), lesson, groups.find(item => item.id === id));
+    const end = part.indexOf(`id="${id}--check"`);
+    assert.ok(end > 0, id);
+    assert.match(part.slice(0, end), rule, id);
+  }
+});
 
 test('the fourteen stable routes retain every unit and cover all 25 Section 10 objectives', () => {
   assert.deepEqual(lessons.map(lesson => lesson.sequenceIndex), Array.from({ length: 14 }, (_, i) => 58 + i));
@@ -123,6 +166,8 @@ test('every concept begins with concrete material and has complete explanation, 
       assert.ok(group.check.prompt.trim() && group.check.answer.trim(), group.id);
       const part = fragment(html, lesson, group);
       const opening = part.slice(part.indexOf(`id="${group.id}--observe"`), part.indexOf(`id="${group.id}--prepare"`));
+      const summary = part.indexOf('>Key points</h3>');
+      assert.ok(summary > part.indexOf(`id="${group.id}--explain"`) && summary < part.indexOf(`id="${group.id}--worked"`), group.id);
       assert.match(opening, /class="s10-stimulus"/);
       assert.doesNotMatch(opening, /<pre\b|class="s5-starting-example"/);
       for (const phase of ['observe', 'explain', 'worked', 'check', 'recap']) assert.ok(part.includes(`id="${group.id}--${phase}"`), `${group.id}: ${phase}`);

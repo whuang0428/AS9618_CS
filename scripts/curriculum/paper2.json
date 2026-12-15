@@ -1,0 +1,3486 @@
+[
+  {
+    "kind": "teaching",
+    "originalLesson": 46,
+    "paper": 2,
+    "section": 9,
+    "sectionTitle": "Algorithm design and problem-solving",
+    "syllabusIds": [
+      "S9.01"
+    ],
+    "title": "Abstraction and abstract models",
+    "objectives": [
+      [
+        "S9.01.A01",
+        "Show an understanding of abstraction"
+      ],
+      [
+        "S9.01.A02",
+        "Need for and benefits of using abstraction"
+      ],
+      [
+        "S9.01.A03",
+        "Describe the purpose of abstraction"
+      ],
+      [
+        "S9.01.A04",
+        "Produce an abstract model of a system by only including essential details"
+      ]
+    ],
+    "sequenceIndex": 49,
+    "lessonKey": "S9-L01",
+    "practiceTiming": "8–11",
+    "examTiming": "5–7",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S9-L01-Q1",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S9.01.A01",
+          "S9.01.A02",
+          "S9.01.A03"
+        ]
+      },
+      {
+        "id": "S9-L01-Q2",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S9.01.A04"
+        ]
+      },
+      {
+        "id": "S9-L01-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S9.01.A01",
+          "S9.01.A04"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 47,
+    "paper": 2,
+    "section": 9,
+    "sectionTitle": "Algorithm design and problem-solving",
+    "syllabusIds": [
+      "S9.02"
+    ],
+    "title": "Decomposition and modular problem solving",
+    "objectives": [
+      [
+        "S9.02.A01",
+        "Describe and use decomposition"
+      ],
+      [
+        "S9.02.A02",
+        "Break down problems into sub-problems leading to the concept of a program module (procedure / function)"
+      ]
+    ],
+    "sequenceIndex": 50,
+    "lessonKey": "S9-L02",
+    "practiceTiming": "9–12",
+    "examTiming": "7–10",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S9-L02-Q1",
+        "commandWord": "Describe",
+        "marks": 5,
+        "objectiveIds": [
+          "S9.02.A01"
+        ]
+      },
+      {
+        "id": "S9-L02-Q2",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S9.02.A02"
+        ]
+      },
+      {
+        "id": "S9-L02-Q3",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S9.02.A01",
+          "S9.02.A02"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 48,
+    "paper": 2,
+    "section": 9,
+    "sectionTitle": "Algorithm design and problem-solving",
+    "syllabusIds": [
+      "S9.03",
+      "S9.04"
+    ],
+    "title": "Algorithms and meaningful identifiers",
+    "objectives": [
+      [
+        "S9.03.A01",
+        "Show understanding that an algorithm is a solution to a problem expressed as a sequence of defined steps"
+      ],
+      [
+        "S9.04.A01",
+        "Use suitable identifier names for the representation of data used by a problem and represent these using an identifier table"
+      ]
+    ],
+    "sequenceIndex": 51,
+    "lessonKey": "S9-L03",
+    "practiceTiming": "9–12",
+    "examTiming": "6–8",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S9-L03-Q1",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S9.03.A01"
+        ]
+      },
+      {
+        "id": "S9-L03-Q2",
+        "commandWord": "Complete",
+        "marks": 3,
+        "objectiveIds": [
+          "S9.04.A01"
+        ]
+      },
+      {
+        "id": "S9-L03-Q3",
+        "commandWord": "Suggest",
+        "marks": 2,
+        "objectiveIds": [
+          "S9.04.A01"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 49,
+    "paper": 2,
+    "section": 9,
+    "sectionTitle": "Algorithm design and problem-solving",
+    "syllabusIds": [
+      "S9.05"
+    ],
+    "title": "Input-process-output solution design",
+    "objectives": [
+      [
+        "S9.05.A01",
+        "Write pseudocode that contains input, process and output"
+      ]
+    ],
+    "sequenceIndex": 52,
+    "lessonKey": "S9-L04",
+    "practiceTiming": "8–11",
+    "examTiming": "0",
+    "reviewMenu": false,
+    "examConnection": {
+      "text": "Use Practice to connect input, processing and output in a complete small program. Revisit those decisions when refining an algorithm and when storing and reversing an input sequence.",
+      "lessons": [
+        55,
+        61
+      ]
+    },
+    "prerequisiteLessons": [
+      51
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S9-L04-Q1",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S9.05.A01"
+        ]
+      },
+      {
+        "id": "S9-L04-Q2",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S9.05.A01"
+        ]
+      },
+      {
+        "id": "S9-L04-Q3",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S9.05.A01"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 50,
+    "paper": 2,
+    "section": 9,
+    "sectionTitle": "Algorithm design and problem-solving",
+    "syllabusIds": [
+      "S9.06"
+    ],
+    "title": "Sequence, selection and iteration",
+    "objectives": [
+      [
+        "S9.06.A01",
+        "Write pseudocode using the three basic constructs of sequence, selection and iteration (repetition)"
+      ]
+    ],
+    "sequenceIndex": 53,
+    "lessonKey": "S9-L05",
+    "practiceTiming": "9–12",
+    "examTiming": "3–5",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      51,
+      52
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S9-L05-Q1",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S9.06.A01"
+        ]
+      },
+      {
+        "id": "S9-L05-Q2",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S9.06.A01"
+        ]
+      },
+      {
+        "id": "S9-L05-Q3",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S9.06.A01"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 51,
+    "paper": 2,
+    "section": 9,
+    "sectionTitle": "Algorithm design and problem-solving",
+    "syllabusIds": [
+      "S9.07"
+    ],
+    "title": "Structured English, flowcharts and pseudocode",
+    "objectives": [
+      [
+        "S9.07.A01",
+        "Document a simple algorithm using a structured English description, a flowchart or pseudocode"
+      ],
+      [
+        "S9.07.A02",
+        "Write pseudocode from: a structured English description; a flowchart"
+      ],
+      [
+        "S9.07.A03",
+        "Draw a flowchart from: a structured English description; pseudocode"
+      ]
+    ],
+    "sequenceIndex": 54,
+    "lessonKey": "S9-L06",
+    "practiceTiming": "16–22",
+    "examTiming": "11–15",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S9-L06-Q1",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S9.07.A01",
+          "S9.07.A02"
+        ]
+      },
+      {
+        "id": "S9-L06-Q2",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S9.07.A02"
+        ]
+      },
+      {
+        "id": "S9-L06-Q3",
+        "commandWord": "Draw",
+        "marks": 4,
+        "objectiveIds": [
+          "S9.07.A03"
+        ]
+      },
+      {
+        "id": "S9-L06-Q4",
+        "commandWord": "Draw",
+        "marks": 5,
+        "objectiveIds": [
+          "S9.07.A03"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 52,
+    "paper": 2,
+    "section": 9,
+    "sectionTitle": "Algorithm design and problem-solving",
+    "syllabusIds": [
+      "S9.08"
+    ],
+    "title": "Stepwise refinement",
+    "objectives": [
+      [
+        "S9.08.A01",
+        "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed"
+      ]
+    ],
+    "sequenceIndex": 55,
+    "lessonKey": "S9-L07",
+    "practiceTiming": "10–14",
+    "examTiming": "8–11",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      52,
+      53
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S9-L07-Q1",
+        "commandWord": "Develop",
+        "marks": 4,
+        "objectiveIds": [
+          "S9.08.A01"
+        ]
+      },
+      {
+        "id": "S9-L07-Q2",
+        "commandWord": "Develop",
+        "marks": 4,
+        "objectiveIds": [
+          "S9.08.A01"
+        ]
+      },
+      {
+        "id": "S9-L07-Q3",
+        "commandWord": "Identify",
+        "marks": 2,
+        "objectiveIds": [
+          "S9.08.A01"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 53,
+    "paper": 2,
+    "section": 9,
+    "sectionTitle": "Algorithm design and problem-solving",
+    "syllabusIds": [
+      "S9.09"
+    ],
+    "title": "Constructing and interpreting logic statements",
+    "objectives": [
+      [
+        "S9.09.A01",
+        "Use logic statements to define parts of an algorithm solution"
+      ]
+    ],
+    "sequenceIndex": 56,
+    "lessonKey": "S9-L08",
+    "practiceTiming": "11–15",
+    "examTiming": "5–8",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S9-L08-Q1",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S9.09.A01"
+        ]
+      },
+      {
+        "id": "S9-L08-Q2",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S9.09.A01"
+        ]
+      },
+      {
+        "id": "S9-L08-Q3",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S9.09.A01"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 54,
+    "paper": 2,
+    "section": 9,
+    "sectionTitle": "Algorithm design and problem-solving",
+    "syllabusIds": [
+      "S9.02",
+      "S9.05",
+      "S9.08"
+    ],
+    "title": "Integrated algorithm design from a word problem",
+    "objectives": [
+      [
+        "S9.02.A01",
+        "Describe and use decomposition"
+      ],
+      [
+        "S9.02.A02",
+        "Break down problems into sub-problems leading to the concept of a program module (procedure / function)"
+      ],
+      [
+        "S9.05.A01",
+        "Write pseudocode that contains input, process and output"
+      ],
+      [
+        "S9.08.A01",
+        "Describe and use the process of stepwise refinement to express an algorithm to a level of detail from which the task may be programmed"
+      ]
+    ],
+    "sequenceIndex": 57,
+    "lessonKey": "S9-L09",
+    "practiceTiming": "17–24",
+    "examTiming": "10–14",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      51,
+      52,
+      53,
+      56
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S9-L09-Q1",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S9.02.A01",
+          "S9.02.A02"
+        ]
+      },
+      {
+        "id": "S9-L09-Q2",
+        "commandWord": "Calculate",
+        "marks": 4,
+        "objectiveIds": [
+          "S9.05.A01"
+        ]
+      },
+      {
+        "id": "S9-L09-Q3",
+        "commandWord": "Develop",
+        "marks": 4,
+        "objectiveIds": [
+          "S9.08.A01"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 55,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.01"
+    ],
+    "title": "Cambridge data types and declarations",
+    "objectives": [
+      [
+        "S10.01.A01",
+        "Select and use INTEGER."
+      ],
+      [
+        "S10.01.A02",
+        "Select and use REAL."
+      ],
+      [
+        "S10.01.A03",
+        "Select and use CHAR and STRING."
+      ],
+      [
+        "S10.01.A04",
+        "Select and use BOOLEAN."
+      ],
+      [
+        "S10.01.A05",
+        "Select and use DATE."
+      ],
+      [
+        "S10.01.A06",
+        "Recognise ARRAY and FILE as Cambridge pseudocode types."
+      ]
+    ],
+    "sequenceIndex": 58,
+    "lessonKey": "S10-L01",
+    "practiceTiming": "11–15",
+    "examTiming": "4–6",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      51,
+      52
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S10-L01-Q1",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.01.A01",
+          "S10.01.A02"
+        ]
+      },
+      {
+        "id": "S10-L01-Q2",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.01.A03"
+        ]
+      },
+      {
+        "id": "S10-L01-Q3",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.01.A04",
+          "S10.01.A05"
+        ]
+      },
+      {
+        "id": "S10-L01-Q4",
+        "commandWord": "Describe",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.01.A06"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 56,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.02"
+    ],
+    "title": "Records: defining, reading and saving structured data",
+    "objectives": [
+      [
+        "S10.02.A01",
+        "Show understanding of the purpose of a record structure to hold a set of data of different data types under one identifier"
+      ],
+      [
+        "S10.02.A02",
+        "Write pseudocode to define a record structure"
+      ],
+      [
+        "S10.02.A03",
+        "Write pseudocode to read data from a record structure and save data to a record structure"
+      ]
+    ],
+    "sequenceIndex": 59,
+    "lessonKey": "S10-L02",
+    "practiceTiming": "12–16",
+    "examTiming": "7–10",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      58
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S10-L02-Q1",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.02.A01"
+        ]
+      },
+      {
+        "id": "S10-L02-Q2",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.02.A02"
+        ]
+      },
+      {
+        "id": "S10-L02-Q3",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.02.A03"
+        ]
+      },
+      {
+        "id": "S10-L02-Q4",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.02.A03"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 57,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.03"
+    ],
+    "title": "Array terminology, indices and bounds",
+    "objectives": [
+      [
+        "S10.03.A01",
+        "Use the technical terms associated with arrays"
+      ],
+      [
+        "S10.03.A02",
+        "Including index, upper and lower bound"
+      ]
+    ],
+    "sequenceIndex": 60,
+    "lessonKey": "S10-L03",
+    "practiceTiming": "9–12",
+    "examTiming": "5–8",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      58
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S10-L03-Q1",
+        "commandWord": "Identify",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.03.A01"
+        ]
+      },
+      {
+        "id": "S10-L03-Q2",
+        "commandWord": "Calculate",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.03.A02"
+        ]
+      },
+      {
+        "id": "S10-L03-Q3",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.03.A01",
+          "S10.03.A02"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 58,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.04",
+      "S10.05"
+    ],
+    "title": "Selecting and using one-dimensional arrays",
+    "objectives": [
+      [
+        "S10.04.A01",
+        "Select a suitable data structure (1D or 2D array) to use for a given task"
+      ],
+      [
+        "S10.05.A01",
+        "Write pseudocode for 1D and 2D arrays"
+      ]
+    ],
+    "sequenceIndex": 61,
+    "lessonKey": "S10-L04",
+    "practiceTiming": "15–21",
+    "examTiming": "11–15",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      60,
+      53
+    ],
+    "practicalLab": "arrays",
+    "practice": [
+      {
+        "id": "S10-L04-Q1",
+        "commandWord": "Select",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.04.A01"
+        ]
+      },
+      {
+        "id": "S10-L04-Q3",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S10.05.A01"
+        ]
+      },
+      {
+        "id": "S10-L04-Q4",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.05.A01"
+        ]
+      },
+      {
+        "id": "S10-L04-Q5",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.05.A01"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S10-L04-Q2",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.05.A01"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 59,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.04",
+      "S10.05"
+    ],
+    "title": "Selecting and using two-dimensional arrays",
+    "objectives": [
+      [
+        "S10.04.A01",
+        "Select a suitable data structure (1D or 2D array) to use for a given task"
+      ],
+      [
+        "S10.05.A01",
+        "Write pseudocode for 1D and 2D arrays"
+      ]
+    ],
+    "sequenceIndex": 62,
+    "lessonKey": "S10-L05",
+    "practiceTiming": "16–22",
+    "examTiming": "6–9",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      61
+    ],
+    "practicalLab": "arrays",
+    "practice": [
+      {
+        "id": "S10-L05-Q1",
+        "commandWord": "Select",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.04.A01"
+        ]
+      },
+      {
+        "id": "S10-L05-Q2",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.05.A01"
+        ]
+      },
+      {
+        "id": "S10-L05-Q3",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S10.05.A01"
+        ]
+      },
+      {
+        "id": "S10-L05-Q4",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.05.A01"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 60,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.06"
+    ],
+    "title": "Linear search using arrays",
+    "objectives": [
+      [
+        "S10.06.A01",
+        "Write and trace a bounded linear search."
+      ],
+      [
+        "S10.06.A02",
+        "Write and trace an ascending bubble sort using adjacent comparisons and a complete swap."
+      ]
+    ],
+    "sequenceIndex": 63,
+    "lessonKey": "S10-L06",
+    "practiceTiming": "13–18",
+    "examTiming": "0",
+    "reviewMenu": false,
+    "examConnection": {
+      "text": "Use Practice to trace a complete search, including a missing item. Apply the search method to finding the first unused loan record after learning functions and record updates.",
+      "lessons": [
+        82
+      ]
+    },
+    "prerequisiteLessons": [
+      61,
+      53
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S10-L06-Q1",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.06.A01"
+        ]
+      },
+      {
+        "id": "S10-L06-Q2",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.06.A01"
+        ]
+      },
+      {
+        "id": "S10-L06-Q3",
+        "commandWord": "Write",
+        "marks": 5,
+        "objectiveIds": [
+          "S10.06.A01"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 61,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.06"
+    ],
+    "title": "Bubble sort using arrays",
+    "objectives": [
+      [
+        "S10.06.A01",
+        "Write and trace a bounded linear search."
+      ],
+      [
+        "S10.06.A02",
+        "Write and trace an ascending bubble sort using adjacent comparisons and a complete swap."
+      ]
+    ],
+    "sequenceIndex": 64,
+    "lessonKey": "S10-L07",
+    "practiceTiming": "16–22",
+    "examTiming": "0",
+    "reviewMenu": false,
+    "examConnection": {
+      "text": "Use Practice to trace comparisons, swaps and early termination. The integrated review applies these steps to two-dimensional data whose paired values must remain together.",
+      "lessons": [
+        93
+      ]
+    },
+    "prerequisiteLessons": [
+      61,
+      53
+    ],
+    "practicalLab": "sorting",
+    "practice": [
+      {
+        "id": "S10-L07-Q1",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.06.A02"
+        ]
+      },
+      {
+        "id": "S10-L07-Q2",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S10.06.A02"
+        ]
+      },
+      {
+        "id": "S10-L07-Q3",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.06.A02"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 62,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.07"
+    ],
+    "title": "Why files are needed and text-file pseudocode",
+    "objectives": [
+      [
+        "S10.07.A01",
+        "Show understanding of why files are needed"
+      ],
+      [
+        "S10.07.A02",
+        "Write pseudocode to handle text files that consist of one or more lines"
+      ]
+    ],
+    "sequenceIndex": 65,
+    "lessonKey": "S10-L08",
+    "practiceTiming": "16–21",
+    "examTiming": "13–18",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      58,
+      53
+    ],
+    "practicalLab": "files",
+    "practice": [
+      {
+        "id": "S10-L08-Q1",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.07.A01"
+        ]
+      },
+      {
+        "id": "S10-L08-Q2",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.07.A02"
+        ]
+      },
+      {
+        "id": "S10-L08-Q3",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S10.07.A02"
+        ]
+      },
+      {
+        "id": "S10-L08-Q4",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.07.A02"
+        ]
+      },
+      {
+        "id": "S10-L08-Q5",
+        "commandWord": "Give",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.07.A01",
+          "S10.07.A02"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 63,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.08"
+    ],
+    "title": "Abstract data types",
+    "objectives": [
+      [
+        "S10.08.A01",
+        "Show understanding that an ADT is a collection of data and a set of operations on those data"
+      ]
+    ],
+    "sequenceIndex": 66,
+    "lessonKey": "S10-L09",
+    "practiceTiming": "9–12",
+    "examTiming": "0",
+    "reviewMenu": false,
+    "examConnection": {
+      "text": "Use Practice to distinguish an abstract data type from its representation. The following lessons use original questions to trace stack, queue and linked-list operations.",
+      "lessons": [
+        67,
+        68,
+        69,
+        70,
+        71
+      ]
+    },
+    "prerequisiteLessons": [
+      49,
+      60
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S10-L09-Q1",
+        "commandWord": "Define",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.08.A01"
+        ]
+      },
+      {
+        "id": "S10-L09-Q2",
+        "commandWord": "Identify",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.08.A01"
+        ]
+      },
+      {
+        "id": "S10-L09-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.08.A01"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 64,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.09",
+      "S10.10"
+    ],
+    "title": "Stacks and LIFO operations",
+    "objectives": [
+      [
+        "S10.09.A01",
+        "Explain stack LIFO behaviour and justify a stack."
+      ],
+      [
+        "S10.09.A02",
+        "Explain queue FIFO behaviour and justify a queue."
+      ],
+      [
+        "S10.09.A03",
+        "Explain linked-list nodes and links and justify a linked list."
+      ],
+      [
+        "S10.10.A01",
+        "Add, edit and delete data while preserving stack behaviour."
+      ],
+      [
+        "S10.10.A02",
+        "Add, edit and delete data while preserving queue behaviour."
+      ],
+      [
+        "S10.10.A03",
+        "Add, edit and delete data while preserving linked-list links."
+      ],
+      [
+        "S10.10.A04",
+        "Describe array implementations of a stack, queue and linked list."
+      ]
+    ],
+    "sequenceIndex": 67,
+    "lessonKey": "S10-L10",
+    "practiceTiming": "13–18",
+    "examTiming": "10–14",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      66,
+      60
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S10-L10-Q1",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.09.A01"
+        ]
+      },
+      {
+        "id": "S10-L10-Q2",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.10.A01",
+          "S10.10.A04"
+        ]
+      },
+      {
+        "id": "S10-L10-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.09.A01",
+          "S10.10.A04"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 65,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.09",
+      "S10.10"
+    ],
+    "title": "Queues and FIFO operations",
+    "objectives": [
+      [
+        "S10.09.A01",
+        "Explain stack LIFO behaviour and justify a stack."
+      ],
+      [
+        "S10.09.A02",
+        "Explain queue FIFO behaviour and justify a queue."
+      ],
+      [
+        "S10.09.A03",
+        "Explain linked-list nodes and links and justify a linked list."
+      ],
+      [
+        "S10.10.A01",
+        "Add, edit and delete data while preserving stack behaviour."
+      ],
+      [
+        "S10.10.A02",
+        "Add, edit and delete data while preserving queue behaviour."
+      ],
+      [
+        "S10.10.A03",
+        "Add, edit and delete data while preserving linked-list links."
+      ],
+      [
+        "S10.10.A04",
+        "Describe array implementations of a stack, queue and linked list."
+      ]
+    ],
+    "sequenceIndex": 68,
+    "lessonKey": "S10-L11",
+    "practiceTiming": "13–18",
+    "examTiming": "8–11",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      66,
+      60
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S10-L11-Q2",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.10.A02",
+          "S10.10.A04"
+        ]
+      },
+      {
+        "id": "S10-L11-Q3",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.09.A02",
+          "S10.10.A02",
+          "S10.10.A04"
+        ]
+      },
+      {
+        "id": "S10-L11-Q4",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.10.A02",
+          "S10.10.A04"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S10-L11-Q1",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.09.A02"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 66,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.09",
+      "S10.10"
+    ],
+    "title": "Linked-list features and operations",
+    "objectives": [
+      [
+        "S10.09.A01",
+        "Explain stack LIFO behaviour and justify a stack."
+      ],
+      [
+        "S10.09.A02",
+        "Explain queue FIFO behaviour and justify a queue."
+      ],
+      [
+        "S10.09.A03",
+        "Explain linked-list nodes and links and justify a linked list."
+      ],
+      [
+        "S10.10.A01",
+        "Add, edit and delete data while preserving stack behaviour."
+      ],
+      [
+        "S10.10.A02",
+        "Add, edit and delete data while preserving queue behaviour."
+      ],
+      [
+        "S10.10.A03",
+        "Add, edit and delete data while preserving linked-list links."
+      ],
+      [
+        "S10.10.A04",
+        "Describe array implementations of a stack, queue and linked list."
+      ]
+    ],
+    "sequenceIndex": 69,
+    "lessonKey": "S10-L12",
+    "practiceTiming": "15–20",
+    "examTiming": "7–10",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      66,
+      60
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S10-L12-Q1",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.09.A03"
+        ]
+      },
+      {
+        "id": "S10-L12-Q2",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.10.A03",
+          "S10.10.A04"
+        ]
+      },
+      {
+        "id": "S10-L12-Q3",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.10.A03",
+          "S10.10.A04"
+        ]
+      },
+      {
+        "id": "S10-L12-Q4",
+        "commandWord": "Give",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.10.A03",
+          "S10.10.A04"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 67,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.10"
+    ],
+    "title": "Implementing ADT operations with arrays",
+    "objectives": [
+      [
+        "S10.10.A01",
+        "Add, edit and delete data while preserving stack behaviour."
+      ],
+      [
+        "S10.10.A02",
+        "Add, edit and delete data while preserving queue behaviour."
+      ],
+      [
+        "S10.10.A03",
+        "Add, edit and delete data while preserving linked-list links."
+      ],
+      [
+        "S10.10.A04",
+        "Describe array implementations of a stack, queue and linked list."
+      ]
+    ],
+    "sequenceIndex": 70,
+    "lessonKey": "S10-L13",
+    "practiceTiming": "14–19",
+    "examTiming": "8–11",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      67,
+      68,
+      69
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S10-L13-Q2",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.10.A02",
+          "S10.10.A04"
+        ]
+      },
+      {
+        "id": "S10-L13-Q3",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.10.A03",
+          "S10.10.A04"
+        ]
+      },
+      {
+        "id": "S10-L13-Q4",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.10.A03",
+          "S10.10.A04"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S10-L13-Q1",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.10.A01",
+          "S10.10.A04"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 68,
+    "paper": 2,
+    "section": 10,
+    "sectionTitle": "Data types and structures",
+    "syllabusIds": [
+      "S10.04",
+      "S10.09"
+    ],
+    "title": "Choosing and combining data structures",
+    "objectives": [
+      [
+        "S10.04.A01",
+        "Select a suitable data structure (1D or 2D array) to use for a given task"
+      ],
+      [
+        "S10.09.A01",
+        "Explain stack LIFO behaviour and justify a stack."
+      ],
+      [
+        "S10.09.A02",
+        "Explain queue FIFO behaviour and justify a queue."
+      ],
+      [
+        "S10.09.A03",
+        "Explain linked-list nodes and links and justify a linked list."
+      ]
+    ],
+    "sequenceIndex": 71,
+    "lessonKey": "S10-L14",
+    "practiceTiming": "18–25",
+    "examTiming": "13–18",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      59,
+      62,
+      65,
+      70
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S10-L14-Q1",
+        "commandWord": "Suggest",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.04.A01"
+        ]
+      },
+      {
+        "id": "S10-L14-Q4",
+        "commandWord": "State",
+        "marks": 4,
+        "objectiveIds": [
+          "S10.05.A01",
+          "S10.07.A02",
+          "S10.09.A01",
+          "S10.09.A02"
+        ]
+      },
+      {
+        "id": "S10-L14-Q5",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S10.02.A03",
+          "S10.05.A01"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S10-L14-Q2",
+        "commandWord": "Justify",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.09.A01",
+          "S10.09.A02"
+        ]
+      },
+      {
+        "id": "S10-L14-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S10.09.A03"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 69,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.01"
+    ],
+    "title": "Translating descriptions into Cambridge pseudocode",
+    "objectives": [
+      [
+        "S11.01.A01",
+        "Implement and write pseudocode from a given design presented as either a program flowchart or structured English"
+      ]
+    ],
+    "sequenceIndex": 72,
+    "lessonKey": "S11-L01",
+    "practiceTiming": "14–20",
+    "examTiming": "10–14",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      53,
+      54
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S11-L01-Q2",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.01.A01"
+        ]
+      },
+      {
+        "id": "S11-L01-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.01.A01"
+        ]
+      },
+      {
+        "id": "S11-L01-Q4",
+        "commandWord": "Write",
+        "marks": 5,
+        "objectiveIds": [
+          "S11.01.A01"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S11-L01-Q1",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.01.A01"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      73,
+      76,
+      77,
+      78
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 70,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.02"
+    ],
+    "title": "Declarations, assignment and input/output",
+    "objectives": [
+      [
+        "S11.02.A01",
+        "Declare and initialise constants."
+      ],
+      [
+        "S11.02.A02",
+        "Declare variables with Cambridge data types."
+      ],
+      [
+        "S11.02.A03",
+        "Assign expression values to variables."
+      ],
+      [
+        "S11.02.A04",
+        "Use arithmetic and logical operators in expressions."
+      ],
+      [
+        "S11.02.A05",
+        "Read keyboard input and write console output."
+      ]
+    ],
+    "sequenceIndex": 73,
+    "lessonKey": "S11-L02",
+    "practiceTiming": "8–12",
+    "examTiming": "5–7",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S11-L02-Q1",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.02.A01",
+          "S11.02.A02"
+        ]
+      },
+      {
+        "id": "S11-L02-Q2",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.02.A03"
+        ]
+      },
+      {
+        "id": "S11-L02-Q3",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.02.A02",
+          "S11.02.A03",
+          "S11.02.A05"
+        ]
+      }
+    ],
+    "optionalPractice": [],
+    "relatedLessons": [
+      58
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 71,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.02"
+    ],
+    "title": "Arithmetic and logical expressions",
+    "objectives": [
+      [
+        "S11.02.A01",
+        "Declare and initialise constants."
+      ],
+      [
+        "S11.02.A02",
+        "Declare variables with Cambridge data types."
+      ],
+      [
+        "S11.02.A03",
+        "Assign expression values to variables."
+      ],
+      [
+        "S11.02.A04",
+        "Use arithmetic and logical operators in expressions."
+      ],
+      [
+        "S11.02.A05",
+        "Read keyboard input and write console output."
+      ]
+    ],
+    "sequenceIndex": 74,
+    "lessonKey": "S11-L03",
+    "practiceTiming": "12–16",
+    "examTiming": "7–10",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      73
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S11-L03-Q1",
+        "commandWord": "Calculate",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.02.A04"
+        ]
+      },
+      {
+        "id": "S11-L03-Q3",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.02.A03",
+          "S11.02.A04"
+        ]
+      },
+      {
+        "id": "S11-L03-Q4",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.02.A04"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S11-L03-Q2",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.02.A04"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      56
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 72,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.03"
+    ],
+    "title": "Built-in routines and string functions",
+    "objectives": [
+      [
+        "S11.03.A01",
+        "Use built-in functions and library routines"
+      ],
+      [
+        "S11.03.A02",
+        "Any functions not given in the pseudocode guide will be provided"
+      ],
+      [
+        "S11.03.A03",
+        "String manipulation functions will always be given"
+      ]
+    ],
+    "sequenceIndex": 75,
+    "lessonKey": "S11-L04",
+    "practiceTiming": "18–24",
+    "examTiming": "8–11",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      73,
+      74
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S11-L04-Q1",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.03.A01"
+        ]
+      },
+      {
+        "id": "S11-L04-Q2",
+        "commandWord": "Calculate",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.03.A01",
+          "S11.03.A03"
+        ]
+      },
+      {
+        "id": "S11-L04-Q3",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.03.A02",
+          "S11.03.A03"
+        ]
+      },
+      {
+        "id": "S11-L04-Q4",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S11.03.A01",
+          "S11.03.A03"
+        ]
+      },
+      {
+        "id": "S11-L04-Q5",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.03.A01",
+          "S11.03.A03"
+        ]
+      }
+    ],
+    "optionalPractice": []
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 73,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.04"
+    ],
+    "title": "IF, ELSE and CASE selection",
+    "objectives": [
+      [
+        "S11.04.A01",
+        "Write IF, ELSE and nested IF statements."
+      ],
+      [
+        "S11.04.A02",
+        "Write a CASE structure."
+      ],
+      [
+        "S11.04.A03",
+        "Write a count-controlled FOR loop."
+      ],
+      [
+        "S11.04.A04",
+        "Write a pre-condition WHILE loop."
+      ],
+      [
+        "S11.04.A05",
+        "Write a post-condition REPEAT loop."
+      ]
+    ],
+    "sequenceIndex": 76,
+    "lessonKey": "S11-L05",
+    "practiceTiming": "10–14",
+    "examTiming": "7–10",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      74
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S11-L05-Q2",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.04.A01"
+        ]
+      },
+      {
+        "id": "S11-L05-Q3",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.04.A02"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S11-L05-Q1",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.04.A01"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 74,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.04"
+    ],
+    "title": "Count-controlled iteration",
+    "objectives": [
+      [
+        "S11.04.A01",
+        "Write IF, ELSE and nested IF statements."
+      ],
+      [
+        "S11.04.A02",
+        "Write a CASE structure."
+      ],
+      [
+        "S11.04.A03",
+        "Write a count-controlled FOR loop."
+      ],
+      [
+        "S11.04.A04",
+        "Write a pre-condition WHILE loop."
+      ],
+      [
+        "S11.04.A05",
+        "Write a post-condition REPEAT loop."
+      ]
+    ],
+    "sequenceIndex": 77,
+    "lessonKey": "S11-L06",
+    "practiceTiming": "14–19",
+    "examTiming": "14–19",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      73,
+      74
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S11-L06-Q1",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.04.A03"
+        ]
+      },
+      {
+        "id": "S11-L06-Q2",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.04.A03"
+        ]
+      },
+      {
+        "id": "S11-L06-Q3",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.04.A03"
+        ]
+      },
+      {
+        "id": "S11-L06-Q4",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.04.A03"
+        ]
+      }
+    ],
+    "optionalPractice": [],
+    "relatedLessons": [
+      62
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 75,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.04"
+    ],
+    "title": "Pre-condition and post-condition loops",
+    "objectives": [
+      [
+        "S11.04.A01",
+        "Write IF, ELSE and nested IF statements."
+      ],
+      [
+        "S11.04.A02",
+        "Write a CASE structure."
+      ],
+      [
+        "S11.04.A03",
+        "Write a count-controlled FOR loop."
+      ],
+      [
+        "S11.04.A04",
+        "Write a pre-condition WHILE loop."
+      ],
+      [
+        "S11.04.A05",
+        "Write a post-condition REPEAT loop."
+      ]
+    ],
+    "sequenceIndex": 78,
+    "lessonKey": "S11-L07",
+    "practiceTiming": "13–18",
+    "examTiming": "10–14",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      73,
+      74,
+      76
+    ],
+    "practicalLab": "subprograms",
+    "practice": [
+      {
+        "id": "S11-L07-Q1",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.04.A05"
+        ]
+      },
+      {
+        "id": "S11-L07-Q2",
+        "commandWord": "Calculate",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.04.A04"
+        ]
+      },
+      {
+        "id": "S11-L07-Q4",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.04.A04",
+          "S11.04.A05"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S11-L07-Q3",
+        "commandWord": "Compare",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.04.A04",
+          "S11.04.A05"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      65
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 76,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.05"
+    ],
+    "title": "Selecting and justifying a loop structure",
+    "objectives": [
+      [
+        "S11.05.A01",
+        "Justify why one loop structure may be better suited to solve a problem than the others"
+      ]
+    ],
+    "sequenceIndex": 79,
+    "lessonKey": "S11-L08",
+    "practiceTiming": "12–17",
+    "examTiming": "4–6",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      77,
+      78
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S11-L08-Q2",
+        "commandWord": "Justify",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.05.A01"
+        ]
+      },
+      {
+        "id": "S11-L08-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.05.A01"
+        ]
+      },
+      {
+        "id": "S11-L08-Q4",
+        "commandWord": "Compare",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.05.A01"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S11-L08-Q1",
+        "commandWord": "Justify",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.05.A01"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 77,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.06"
+    ],
+    "title": "Procedures and parameter passing",
+    "objectives": [
+      [
+        "S11.06.A01",
+        "Define and call a procedure."
+      ],
+      [
+        "S11.06.A02",
+        "Explain when a procedure is appropriate."
+      ],
+      [
+        "S11.06.A03",
+        "Define a procedure with none, one or several parameters."
+      ],
+      [
+        "S11.06.A04",
+        "Pass a parameter by value."
+      ],
+      [
+        "S11.06.A05",
+        "Pass a parameter by reference and trace the caller change."
+      ]
+    ],
+    "sequenceIndex": 80,
+    "lessonKey": "S11-L09",
+    "practiceTiming": "19–25",
+    "examTiming": "8–12",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      73,
+      76
+    ],
+    "practicalLab": "subprograms",
+    "practice": [
+      {
+        "id": "S11-L09-Q2",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.06.A04",
+          "S11.06.A05"
+        ]
+      },
+      {
+        "id": "S11-L09-Q3",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.06.A01",
+          "S11.06.A03",
+          "S11.06.A04",
+          "S11.06.A05"
+        ]
+      },
+      {
+        "id": "S11-L09-Q4",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.06.A03",
+          "S11.06.A05"
+        ]
+      },
+      {
+        "id": "S11-L09-Q5",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.06.A03",
+          "S11.06.A04",
+          "S11.06.A05"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S11-L09-Q1",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.06.A01",
+          "S11.06.A02",
+          "S11.06.A03"
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 78,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.07",
+      "S11.08"
+    ],
+    "title": "Functions, interfaces and return values",
+    "objectives": [
+      [
+        "S11.07.A01",
+        "Define a typed function with RETURN."
+      ],
+      [
+        "S11.07.A02",
+        "Call a function with arguments."
+      ],
+      [
+        "S11.07.A03",
+        "Use the returned value inside an expression."
+      ],
+      [
+        "S11.07.A04",
+        "Explain when a function is appropriate."
+      ],
+      [
+        "S11.08.A01",
+        "Identify a procedure or function header."
+      ],
+      [
+        "S11.08.A02",
+        "Explain a subprogram interface."
+      ],
+      [
+        "S11.08.A03",
+        "Distinguish a parameter from an argument."
+      ],
+      [
+        "S11.08.A04",
+        "Explain a function return value."
+      ]
+    ],
+    "sequenceIndex": 81,
+    "lessonKey": "S11-L10",
+    "practiceTiming": "17–23",
+    "examTiming": "12–17",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      75,
+      76,
+      78,
+      80
+    ],
+    "practicalLab": "subprograms",
+    "practice": [
+      {
+        "id": "S11-L10-Q2",
+        "commandWord": "Identify",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.08.A01",
+          "S11.08.A02",
+          "S11.08.A03",
+          "S11.08.A04"
+        ]
+      },
+      {
+        "id": "S11-L10-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.07.A04"
+        ]
+      },
+      {
+        "id": "S11-L10-Q4",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.07.A01",
+          "S11.07.A02",
+          "S11.07.A03"
+        ]
+      },
+      {
+        "id": "S11-L10-Q5",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.07.A01",
+          "S11.07.A02",
+          "S11.07.A03",
+          "S11.08.A01",
+          "S11.08.A02",
+          "S11.08.A03",
+          "S11.08.A04"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S11-L10-Q1",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.07.A01",
+          "S11.07.A02",
+          "S11.07.A03"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      85
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 79,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.09"
+    ],
+    "title": "Clear and efficient Cambridge pseudocode",
+    "objectives": [
+      [
+        "S11.09.A01",
+        "Write efficient pseudocode"
+      ]
+    ],
+    "sequenceIndex": 82,
+    "lessonKey": "S11-L11",
+    "practiceTiming": "16–22",
+    "examTiming": "14–19",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      61,
+      76,
+      77,
+      80,
+      81
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S11-L11-Q2",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.09.A01"
+        ]
+      },
+      {
+        "id": "S11-L11-Q4",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.09.A01"
+        ]
+      },
+      {
+        "id": "S11-L11-Q5",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S11.09.A01"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S11-L11-Q1",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.09.A01"
+        ]
+      },
+      {
+        "id": "S11-L11-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S11.09.A01"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      63,
+      64
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 80,
+    "paper": 2,
+    "section": 11,
+    "sectionTitle": "Programming",
+    "syllabusIds": [
+      "S11.01",
+      "S11.04",
+      "S11.06",
+      "S11.07"
+    ],
+    "title": "Writing complete program fragments",
+    "objectives": [
+      [
+        "S11.01.A01",
+        "Implement and write pseudocode from a given design presented as either a program flowchart or structured English"
+      ],
+      [
+        "S11.04.A01",
+        "Write IF, ELSE and nested IF statements."
+      ],
+      [
+        "S11.04.A02",
+        "Write a CASE structure."
+      ],
+      [
+        "S11.04.A03",
+        "Write a count-controlled FOR loop."
+      ],
+      [
+        "S11.04.A04",
+        "Write a pre-condition WHILE loop."
+      ],
+      [
+        "S11.04.A05",
+        "Write a post-condition REPEAT loop."
+      ],
+      [
+        "S11.06.A01",
+        "Define and call a procedure."
+      ],
+      [
+        "S11.06.A02",
+        "Explain when a procedure is appropriate."
+      ],
+      [
+        "S11.06.A03",
+        "Define a procedure with none, one or several parameters."
+      ],
+      [
+        "S11.06.A04",
+        "Pass a parameter by value."
+      ],
+      [
+        "S11.06.A05",
+        "Pass a parameter by reference and trace the caller change."
+      ],
+      [
+        "S11.07.A01",
+        "Define a typed function with RETURN."
+      ],
+      [
+        "S11.07.A02",
+        "Call a function with arguments."
+      ],
+      [
+        "S11.07.A03",
+        "Use the returned value inside an expression."
+      ],
+      [
+        "S11.07.A04",
+        "Explain when a function is appropriate."
+      ]
+    ],
+    "sequenceIndex": 83,
+    "lessonKey": "S11-L12",
+    "practiceTiming": "15–22",
+    "examTiming": "16–22",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      77,
+      78,
+      80,
+      81
+    ],
+    "practicalLab": "subprograms",
+    "practice": [
+      {
+        "id": "S11-L12-Q2",
+        "commandWord": "Calculate",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.04.A01",
+          "S11.04.A03",
+          "S11.04.A05"
+        ]
+      },
+      {
+        "id": "S11-L12-Q3",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.06.A01",
+          "S11.06.A02",
+          "S11.06.A03",
+          "S11.06.A04",
+          "S11.06.A05",
+          "S11.07.A01",
+          "S11.07.A02",
+          "S11.07.A03",
+          "S11.07.A04"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S11-L12-Q1",
+        "commandWord": "Write",
+        "marks": 3,
+        "objectiveIds": [
+          "S11.01.A01",
+          "S11.04.A03",
+          "S11.04.A05"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      93
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 81,
+    "paper": 2,
+    "section": 12,
+    "sectionTitle": "Software development",
+    "syllabusIds": [
+      "S12.01"
+    ],
+    "title": "Program-development lifecycle models",
+    "objectives": [
+      [
+        "S12.01.A01",
+        "Explain the purpose of a development life cycle."
+      ],
+      [
+        "S12.01.A02",
+        "Describe analysis, design, coding, testing and maintenance stages."
+      ],
+      [
+        "S12.01.A03",
+        "Explain waterfall principles, benefits and drawbacks."
+      ],
+      [
+        "S12.01.A04",
+        "Explain iterative-development principles, benefits and drawbacks."
+      ],
+      [
+        "S12.01.A05",
+        "Explain RAD principles, benefits and drawbacks."
+      ],
+      [
+        "S12.01.A06",
+        "Choose a lifecycle from the program context."
+      ]
+    ],
+    "sequenceIndex": 84,
+    "lessonKey": "S12-L01",
+    "practiceTiming": "13–18",
+    "examTiming": "7–10",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      50,
+      55
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S12-L01-Q1",
+        "commandWord": "Describe",
+        "marks": 4,
+        "objectiveIds": [
+          "S12.01.A01",
+          "S12.01.A02"
+        ]
+      },
+      {
+        "id": "S12-L01-Q2",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.01.A03"
+        ]
+      },
+      {
+        "id": "S12-L01-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.01.A04"
+        ]
+      },
+      {
+        "id": "S12-L01-Q5",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.01.A03",
+          "S12.01.A04",
+          "S12.01.A05",
+          "S12.01.A06"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S12-L01-Q4",
+        "commandWord": "Describe",
+        "marks": 4,
+        "objectiveIds": [
+          "S12.01.A05",
+          "S12.01.A06"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      91,
+      93
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 82,
+    "paper": 2,
+    "section": 12,
+    "sectionTitle": "Software development",
+    "syllabusIds": [
+      "S12.02"
+    ],
+    "title": "Structure charts and module interfaces",
+    "objectives": [
+      [
+        "S12.02.A01",
+        "Use a structure chart to decompose a problem into sub-tasks and express the parameters passed between the various modules / procedures / functions which are part of the algorithm design"
+      ],
+      [
+        "S12.02.A02",
+        "Describe the purpose of a structure chart"
+      ],
+      [
+        "S12.02.A03",
+        "Construct a structure chart for a given problem"
+      ],
+      [
+        "S12.02.A04",
+        "Derive equivalent pseudocode from a structure chart"
+      ]
+    ],
+    "sequenceIndex": 85,
+    "lessonKey": "S12-L02",
+    "practiceTiming": "22–30",
+    "examTiming": "15–21",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      50,
+      55,
+      80,
+      81
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S12-L02-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.02.A01"
+        ]
+      },
+      {
+        "id": "S12-L02-Q4",
+        "commandWord": "Write",
+        "marks": 4,
+        "objectiveIds": [
+          "S12.02.A04"
+        ]
+      },
+      {
+        "id": "S12-L02-Q5",
+        "commandWord": "Draw",
+        "marks": 6,
+        "objectiveIds": [
+          "S12.02.A01",
+          "S12.02.A03"
+        ]
+      },
+      {
+        "id": "S12-L02-Q6",
+        "commandWord": "Complete",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.02.A01",
+          "S12.02.A04"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S12-L02-Q1",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.02.A01",
+          "S12.02.A02"
+        ]
+      },
+      {
+        "id": "S12-L02-Q2",
+        "commandWord": "Draw",
+        "marks": 4,
+        "objectiveIds": [
+          "S12.02.A01",
+          "S12.02.A03"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      88,
+      93
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 83,
+    "paper": 2,
+    "section": 12,
+    "sectionTitle": "Software development",
+    "syllabusIds": [
+      "S12.03"
+    ],
+    "title": "State-transition diagrams",
+    "objectives": [
+      [
+        "S12.03.A01",
+        "Show understanding of the purpose of state-transition diagrams to document an algorithm"
+      ]
+    ],
+    "sequenceIndex": 86,
+    "lessonKey": "S12-L03",
+    "practiceTiming": "11–16",
+    "examTiming": "10–14",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      54,
+      76
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S12-L03-Q2",
+        "commandWord": "State",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.03.A01"
+        ]
+      },
+      {
+        "id": "S12-L03-Q3",
+        "commandWord": "Compare",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.03.A01"
+        ]
+      },
+      {
+        "id": "S12-L03-Q4",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.03.A01"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S12-L03-Q1",
+        "commandWord": "Describe",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.03.A01"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      93
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 84,
+    "paper": 2,
+    "section": 12,
+    "sectionTitle": "Software development",
+    "syllabusIds": [
+      "S12.04"
+    ],
+    "title": "Finding and correcting program errors",
+    "objectives": [
+      [
+        "S12.04.A01",
+        "Explain ways to expose and avoid faults."
+      ],
+      [
+        "S12.04.A02",
+        "Identify a syntax error."
+      ],
+      [
+        "S12.04.A03",
+        "Identify a logic error."
+      ],
+      [
+        "S12.04.A04",
+        "Identify a run-time error."
+      ],
+      [
+        "S12.04.A05",
+        "Locate the cause of an error."
+      ],
+      [
+        "S12.04.A06",
+        "Correct an identified error and retest."
+      ]
+    ],
+    "sequenceIndex": 87,
+    "lessonKey": "S12-L04",
+    "practiceTiming": "14–20",
+    "examTiming": "13–18",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      73,
+      76,
+      78
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S12-L04-Q1",
+        "commandWord": "Identify",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.04.A02",
+          "S12.04.A03",
+          "S12.04.A04"
+        ]
+      },
+      {
+        "id": "S12-L04-Q3",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.04.A03",
+          "S12.04.A05",
+          "S12.04.A06"
+        ]
+      },
+      {
+        "id": "S12-L04-Q4",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.04.A04",
+          "S12.04.A05",
+          "S12.04.A06"
+        ]
+      },
+      {
+        "id": "S12-L04-Q5",
+        "commandWord": "Locate",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.04.A02",
+          "S12.04.A05",
+          "S12.04.A06"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S12-L04-Q2",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.04.A01"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      88,
+      92
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 85,
+    "paper": 2,
+    "section": 12,
+    "sectionTitle": "Software development",
+    "syllabusIds": [
+      "S12.05"
+    ],
+    "title": "Testing methods through the development process",
+    "objectives": [
+      [
+        "S12.05.A01",
+        "Use a dry run to trace a program manually."
+      ],
+      [
+        "S12.05.A02",
+        "Use a walkthrough to review a program collaboratively."
+      ],
+      [
+        "S12.05.A03",
+        "Explain white-box testing."
+      ],
+      [
+        "S12.05.A04",
+        "Explain black-box testing."
+      ],
+      [
+        "S12.05.A05",
+        "Explain integration testing and a stub."
+      ],
+      [
+        "S12.05.A06",
+        "Explain alpha testing."
+      ],
+      [
+        "S12.05.A07",
+        "Explain beta testing."
+      ],
+      [
+        "S12.05.A08",
+        "Explain acceptance testing."
+      ],
+      [
+        "S12.05.A09",
+        "Select a testing method for a scenario."
+      ]
+    ],
+    "sequenceIndex": 88,
+    "lessonKey": "S12-L05",
+    "practiceTiming": "18–25",
+    "examTiming": "9–13",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      80,
+      81,
+      87
+    ],
+    "practicalLab": "testing",
+    "practice": [
+      {
+        "id": "S12-L05-Q1",
+        "commandWord": "Complete",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.05.A01"
+        ]
+      },
+      {
+        "id": "S12-L05-Q2",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.05.A02"
+        ]
+      },
+      {
+        "id": "S12-L05-Q3",
+        "commandWord": "Explain",
+        "marks": 4,
+        "objectiveIds": [
+          "S12.05.A03",
+          "S12.05.A04",
+          "S12.05.A09"
+        ]
+      },
+      {
+        "id": "S12-L05-Q5",
+        "commandWord": "Identify",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.05.A06",
+          "S12.05.A07",
+          "S12.05.A08",
+          "S12.05.A09"
+        ]
+      },
+      {
+        "id": "S12-L05-Q6",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.05.A05",
+          "S12.05.A09"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S12-L05-Q4",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.05.A05"
+        ]
+      },
+      {
+        "id": "S12-L05-Q7",
+        "commandWord": "Suggest",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.05.A03",
+          "S12.05.A07",
+          "S12.05.A08",
+          "S12.05.A09"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      89,
+      93
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 86,
+    "paper": 2,
+    "section": 12,
+    "sectionTitle": "Software development",
+    "syllabusIds": [
+      "S12.06"
+    ],
+    "title": "Test strategies and test plans",
+    "objectives": [
+      [
+        "S12.06.A01",
+        "Show understanding of the need for a test strategy and test plan and their likely contents"
+      ]
+    ],
+    "sequenceIndex": 89,
+    "lessonKey": "S12-L06",
+    "practiceTiming": "14–20",
+    "examTiming": "8–11",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      88
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S12-L06-Q1",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.06.A01"
+        ]
+      },
+      {
+        "id": "S12-L06-Q2",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.06.A01"
+        ]
+      },
+      {
+        "id": "S12-L06-Q4",
+        "commandWord": "Develop",
+        "marks": 6,
+        "objectiveIds": [
+          "S12.06.A01"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S12-L06-Q3",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.06.A01"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      90,
+      92
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 87,
+    "paper": 2,
+    "section": 12,
+    "sectionTitle": "Software development",
+    "syllabusIds": [
+      "S12.07"
+    ],
+    "title": "Normal, abnormal and boundary test data",
+    "objectives": [
+      [
+        "S12.07.A01",
+        "Choose appropriate test data for a test plan"
+      ],
+      [
+        "S12.07.A02",
+        "Including normal, abnormal and extreme/boundary"
+      ]
+    ],
+    "sequenceIndex": 90,
+    "lessonKey": "S12-L07",
+    "practiceTiming": "14–19",
+    "examTiming": "8–11",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      56,
+      58,
+      89
+    ],
+    "practicalLab": "testing",
+    "practice": [
+      {
+        "id": "S12-L07-Q1",
+        "commandWord": "Give",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.07.A01",
+          "S12.07.A02"
+        ]
+      },
+      {
+        "id": "S12-L07-Q2",
+        "commandWord": "Give",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.07.A01",
+          "S12.07.A02"
+        ]
+      },
+      {
+        "id": "S12-L07-Q3",
+        "commandWord": "Write",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.07.A01",
+          "S12.07.A02"
+        ]
+      },
+      {
+        "id": "S12-L07-Q5",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.07.A01",
+          "S12.07.A02"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S12-L07-Q4",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.07.A01"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      92,
+      93
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 88,
+    "paper": 2,
+    "section": 12,
+    "sectionTitle": "Software development",
+    "syllabusIds": [
+      "S12.08"
+    ],
+    "title": "Corrective, adaptive and perfective maintenance",
+    "objectives": [
+      [
+        "S12.08.A01",
+        "Explain why continuing maintenance is required."
+      ],
+      [
+        "S12.08.A02",
+        "Classify and explain corrective maintenance."
+      ],
+      [
+        "S12.08.A03",
+        "Classify and explain adaptive maintenance."
+      ],
+      [
+        "S12.08.A04",
+        "Classify and explain perfective maintenance."
+      ]
+    ],
+    "sequenceIndex": 91,
+    "lessonKey": "S12-L08",
+    "practiceTiming": "12–17",
+    "examTiming": "5–7",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      84,
+      87,
+      89,
+      90
+    ],
+    "practicalLab": null,
+    "practice": [
+      {
+        "id": "S12-L08-Q1",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.08.A01"
+        ]
+      },
+      {
+        "id": "S12-L08-Q2",
+        "commandWord": "Identify",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.08.A02",
+          "S12.08.A03",
+          "S12.08.A04"
+        ]
+      },
+      {
+        "id": "S12-L08-Q3",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.08.A02",
+          "S12.08.A03"
+        ]
+      },
+      {
+        "id": "S12-L08-Q4",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.08.A01",
+          "S12.08.A03"
+        ]
+      }
+    ],
+    "optionalPractice": [],
+    "relatedLessons": [
+      92,
+      93
+    ]
+  },
+  {
+    "kind": "teaching",
+    "originalLesson": 89,
+    "paper": 2,
+    "section": 12,
+    "sectionTitle": "Software development",
+    "syllabusIds": [
+      "S12.09"
+    ],
+    "title": "Analysing and amending an existing program",
+    "objectives": [
+      [
+        "S12.09.A01",
+        "Analyse an existing program and make amendments to enhance functionality"
+      ]
+    ],
+    "sequenceIndex": 92,
+    "lessonKey": "S12-L09",
+    "practiceTiming": "21–29",
+    "examTiming": "9–13",
+    "reviewMenu": false,
+    "examConnection": null,
+    "prerequisiteLessons": [
+      76,
+      77,
+      80,
+      81,
+      87,
+      89,
+      90,
+      91
+    ],
+    "practicalLab": "testing",
+    "practice": [
+      {
+        "id": "S12-L09-Q2",
+        "commandWord": "Write",
+        "marks": 5,
+        "objectiveIds": [
+          "S12.09.A01"
+        ]
+      },
+      {
+        "id": "S12-L09-Q3",
+        "commandWord": "State",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.09.A01"
+        ]
+      },
+      {
+        "id": "S12-L09-Q5",
+        "commandWord": "Analyse",
+        "marks": 5,
+        "objectiveIds": [
+          "S12.09.A01"
+        ]
+      },
+      {
+        "id": "S12-L09-Q6",
+        "commandWord": "Explain",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.09.A01"
+        ]
+      }
+    ],
+    "optionalPractice": [
+      {
+        "id": "S12-L09-Q1",
+        "commandWord": "Describe",
+        "marks": 3,
+        "objectiveIds": [
+          "S12.09.A01"
+        ]
+      },
+      {
+        "id": "S12-L09-Q4",
+        "commandWord": "Explain",
+        "marks": 2,
+        "objectiveIds": [
+          "S12.09.A01"
+        ]
+      }
+    ],
+    "relatedLessons": [
+      93
+    ]
+  }
+]

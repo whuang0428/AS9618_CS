@@ -1,5 +1,20 @@
 # Section 12 classroom review
 
+## 2026-12-15 考纲与真题复核
+
+依据 [2027–2029 考纲 v2](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf) 印刷页 30–31 的 12.1–12.3 两栏，回查 2023–2025 年 5/6 月和 10/11 月 21–23 共 18 套 QP/MS。S、W 分别表示 5/6 月和 10/11 月，页码为 QP / MS。下表为备课代表题。28 个教学组补入题前 Key points，新增 11 道折叠变式。第 085 课的无参过程在正文和交互模型均以 BookingController() 声明和调用。
+
+| 代表题与分值 | 教学入口 | 题前讲解和独立检查 |
+|---|---|---|
+| 23/W/24 Q7(a) 2 分，12 / 11；22/S/25 Q1(a)(ii) 1 分，2 / 6 | [084 · 生命周期](../web/course-v3/lesson-084/index.html#develop-booking-requirement) | 区分分析产物和设计产物，联系硬件接口选择语言。变式要求把访谈、文件定义、编码和已发布软件适配放到正确阶段。 |
+| 23/S/25 Q6(b) 5 分，12 / 11；22/S/24 Q7(b) 6 分，17 / 10 | [085 · 接口方向](../web/course-v3/lesson-085/index.html#develop-module-data)、[086 · 状态转换](../web/course-v3/lesson-086/index.html#develop-state-events) | 反推函数结果和过程 BYREF 参数。由表画图和由图列最短事件序列，检查空输出、自环及多余的边。 |
+| 22/W/24 Q1(b–c) 5 分，2 / 4；22/S/23 Q5(c–d) 4 分，9 / 5–6 | [087 · IDE 定位](../web/course-v3/lesson-087/index.html#develop-error-location)、[错误与预防](../web/course-v3/lesson-087/index.html#develop-error-types) | 依次说明断点暂停、单步执行、观察窗口如何定位首次错误。区分注释暂时禁用语句和修复逻辑。 |
+| 23/S/23 Q5(a) 3 分，9 / 5；22/S/25 Q2(b)(i) 2 分，4 / 8 | [088 · 走查](../web/course-v3/lesson-088/index.html#develop-manual-review)、[白盒和黑盒](../web/course-v3/lesson-088/index.html#develop-box-testing) | 从可执行程序倒查还需要的源代码、设计和预期输出。独立选择能区分两条路径的输入。 |
+| 23/W/25 Q6(a) 2 分，14 / 11；21/W/23 Q5(b) 4 分，9 / 7 | [089 · 测试计划](../web/course-v3/lesson-089/index.html#develop-test-record)、[090 · 输入序列](../web/course-v3/lesson-090/index.html#develop-test-sequences) | 选择覆盖所有可能余数的有效输入，逐项记录独立预期。另用全负数、无有效值和终止值构造能暴露错误初值的反例。 |
+| 22/W/25 Q5(b) 1 分，8 / 10；22/S/25 Q1(b) 4 分，2 / 6 | [088 · 验收](../web/course-v3/lesson-088/index.html#develop-acceptance)、[091 · 维护类型](../web/course-v3/lesson-091/index.html#develop-maintenance-types) | 以两次请求最后一张票的场景设计签收证据，避免仅重复题中的阶段名称。保留外部环境改变与改进已有功能的分类练习。 |
+| 23/W/23 Q8(b,d) 各 3 分，18、20 / 10–11；21/W/23 Q8(c) 4 分，16 / 9 | [092 · 改动接口](../web/course-v3/lesson-092/index.html#develop-amend-interface) | 处理数据与终止标记冲突、空行和超时，比较预发条数、协商标记、独立类型字段。用第二行恰为结束标记检查是否丢失后续数据。 |
+| 22/S/24 Q8(b–c) 14 分，18–21 / 11–12；22/W/25 Q3(c) 3 分，5 / 8 | [092 · 改动记录](../web/course-v3/lesson-092/index.html#develop-amend-record) | 先去行首空格和注释，再检查空行和计数。保持字段长度及类型可还原，测试整条记录的写回和读回。 |
+
 ## Scope and source baseline
 
 This review covers the local beginner-oriented classroom rebuild of Section 12, Software Development. The nine public routes remain Lessons 084–092. The current course export contains 30 retained unit keys and 34 internal learning objectives. The older count of 25 units in `course-v3-map.md` predates five teaching additions; the source export is the baseline for this change.

@@ -1,0 +1,1202 @@
+{
+  "33": [
+    {
+      "id": "S6-L01-Q1",
+      "prompt": "Identify the principal concern and explain the consequence in each independent case: a school publishes unchanged private medical details; an authorised teacher enters 82 instead of source mark 28; an intruder deletes the only copy of required records. State whether the first incident necessarily establishes lost integrity.",
+      "objectiveIds": [
+        "S6.01.A01"
+      ],
+      "answerPoints": [
+        "The first incident affects privacy and security through unauthorised disclosure; unchanged accurate contents do not by themselves establish an integrity failure.",
+        "The incorrect mark affects integrity because the recorded value differs from the source, even though the teacher may edit it.",
+        "Deleting the only copy causes unauthorised data loss and removes required information; the incident is a security failure and can leave the records incomplete."
+      ],
+      "commonError": "These properties are not mutually exclusive labels. Tie each claim to the stated consequence.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Identify"
+    },
+    {
+      "id": "S6-L01-Q2",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Explain why password protection does not ensure that an entered examination mark is accurate. Give an example of a protected but inaccurate value.",
+      "objectiveIds": [
+        "S6.01.A01"
+      ],
+      "answerPoints": [
+        "A password restricts access but does not compare the entered mark with its source.",
+        "For example, an authorised teacher may enter 64 instead of the actual 46."
+      ],
+      "marks": 2,
+      "commonError": "A password is not a validation or verification check.",
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S6-L01-Q3",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Explain why a company must protect its computer system as well as encrypt its stored customer files. Give two different consequences of system compromise.",
+      "objectiveIds": [
+        "S6.02.A01"
+      ],
+      "answerPoints": [
+        "Malware may prevent authorised staff from running the customer application.",
+        "An attacker controlling an authenticated session may read or alter data after the application decrypts it."
+      ],
+      "marks": 2,
+      "commonError": "Relate the consequence to the running system rather than repeating that data is valuable.",
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S6-L01-Q4",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Explain why securing a server room is insufficient when staff carry unencrypted copies of records on removable drives.",
+      "objectiveIds": [
+        "S6.02.A01"
+      ],
+      "answerPoints": [
+        "The removable copy is outside the protection of the server room.",
+        "Someone finding the drive can read its contents unless the copy itself is protected."
+      ],
+      "marks": 2,
+      "commonError": "Consider the location of each copy.",
+      "commandWord": "Explain"
+    }
+  ],
+  "34": [
+    {
+      "id": "S6-L02-Q2",
+      "prompt": "A sender signs document M with private key K. A receiver already trusts the corresponding sender public key. An attacker replaces M with M2 but sends the old signature unchanged. The supplied conceptual digest values are H(M)=h1 and H(M2)=h2, with h1 different from h2. Describe the receiver’s correct check and result, identify which key it uses, and explain why a signature alone does not hide either document.",
+      "objectiveIds": [
+        "S6.03.A02"
+      ],
+      "answerPoints": [
+        "The receiver hashes the received M2 using the agreed algorithm and obtains h2.",
+        "It decrypts the received signature using the sender’s public key to reproduce the original digest h1.",
+        "It compares h2 with h1. The digests differ, showing that the received message has changed.",
+        "It rejects the claim that M2 is the unchanged signed document; it must not infer that the signature bytes themselves necessarily changed.",
+        "The accompanying document remains readable without separate encryption, so signing alone has not supplied confidentiality."
+      ],
+      "commonError": "Verification must include the received content. A trusted key without a content check is insufficient.",
+      "marks": 5,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S6-L02-Q3",
+      "prompt": "Describe enrolment and later fingerprint authentication for a claimed account. A legitimate enrolled user is rejected after a poor scan, while an impostor is accepted in a different attempt. Identify both errors and explain why a successful match does not automatically permit deletion of a protected record.",
+      "objectiveIds": [
+        "S6.03.A03"
+      ],
+      "answerPoints": [
+        "Enrolment captures the legitimate user’s features and stores a protected reference template for the correct account.",
+        "A later capture supplies comparison features which are checked for a sufficient match against the enrolled reference.",
+        "Rejecting the legitimate user is false rejection; accepting the impostor is false acceptance.",
+        "Authentication evaluates identity; a separate permission check can deny deletion even after a match."
+      ],
+      "commonError": "Identify the actual user as well as the system decision; MATCH does not prove the decision was correct.",
+      "marks": 4,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S6-L02-Q4",
+      "prompt": "A firewall uses the first matching rule: (1) allow traffic belonging to an already permitted connection; (2) allow new inbound TCP connections to the public server on port 443; (3) deny everything else. Describe its decision for a new inbound TCP connection to port 22 and a reply belonging to an already permitted connection. Compare a host firewall with a network-boundary firewall and state why an allowed reply can still need malware checking.",
+      "objectiveIds": [
+        "S6.03.A04"
+      ],
+      "answerPoints": [
+        "The new inbound port-22 connection matches neither rule 1 nor rule 2, so rule 3 denies it.",
+        "The reply matches rule 1 and is allowed without needing to match a later rule.",
+        "A host firewall filters traffic for one computer; a network firewall filters traffic passing through its boundary, not every path that bypasses it.",
+        "Connection properties can satisfy the rules while the reply contains malicious code; permitted traffic is not proof of safe content."
+      ],
+      "commonError": "Apply the supplied rule order and default decision; do not invent a virus test in the rules.",
+      "marks": 4,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S6-L02-Q5",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Explain why anti-virus software needs updates and describe two actions it may take after detecting an infected file.",
+      "objectiveIds": [
+        "S6.03.A05"
+      ],
+      "answerPoints": [
+        "Updates provide information for recognising newly identified viruses.",
+        "It may quarantine the file to prevent normal execution.",
+        "It may remove the malicious code or delete the infected file."
+      ],
+      "marks": 3,
+      "commonError": "Give two different responses rather than two descriptions of scanning.",
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S6-L02-Q6",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Describe what anti-spyware can do about an installed screen-monitoring program and explain why removal may not end every consequence.",
+      "objectiveIds": [
+        "S6.03.A06"
+      ],
+      "answerPoints": [
+        "It can identify the monitoring program using detection rules or suspicious behaviour.",
+        "It can stop, isolate or remove the detected component.",
+        "Previously transmitted screenshots may remain with the recipient."
+      ],
+      "marks": 3,
+      "commonError": "Stopping future collection cannot erase a recipient's existing copy.",
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S6-L02-Q7",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Suggest a control for each risk and explain the match: stolen laptop storage, unauthorised inbound connections, and an infected program. Explain why the first control cannot replace the other two.",
+      "objectiveIds": [
+        "S6.03.A07",
+        "S6.03.A08"
+      ],
+      "answerPoints": [
+        "Encrypt the storage so its contents cannot be read without the key.",
+        "Use a firewall to reject connections disallowed by its rules.",
+        "Use anti-virus software to detect and isolate infected code.",
+        "Encryption does not filter live connections or decide whether a program is malicious."
+      ],
+      "marks": 4,
+      "commonError": "Link each control to its own mechanism.",
+      "commandWord": "Suggest"
+    },
+    {
+      "id": "S6-L02-Q8",
+      "prompt": "A researcher account may read and modify Results.txt but may not delete it. Its stored result starts at 25. Describe the check results for three independent attempts from that state: wrong password then read; correct password then read; correct password then delete. For each, state the check result and the file result. Explain why a stolen correct password does not make its user legitimately authorised.",
+      "objectiveIds": [
+        "S6.03.A01",
+        "S6.03.A08"
+      ],
+      "answerPoints": [
+        "The wrong password fails authentication; no read is granted and the stored result stays 25.",
+        "The correct password authenticates the account; permitted reading returns 25 without changing it.",
+        "The correct password succeeds at login but delete permission is denied; the file remains with result 25.",
+        "An impostor can pass the password check with a stolen password while still lacking legitimate permission to act as the owner."
+      ],
+      "commonError": "Each attempt starts independently at 25; do not treat denied deletion as an update or assume a successful login permits every operation.",
+      "marks": 4,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S6-L02-Q1",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Describe how an account identifier and a password are used at login, and explain why separate staff accounts support accountability.",
+      "objectiveIds": [
+        "S6.03.A01"
+      ],
+      "answerPoints": [
+        "The identifier selects the identity being claimed.",
+        "The system checks the supplied password for that account.",
+        "Individual account records allow actions to be associated with a particular staff identity."
+      ],
+      "marks": 3,
+      "commonError": "Do not treat an account name alone as proof of identity.",
+      "commandWord": "Describe"
+    }
+  ],
+  "35": [
+    {
+      "id": "S6-L03-Q1",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Describe how an infected shared program can spread a virus and state one possible effect on the receiving computer.",
+      "objectiveIds": [
+        "S6.04.A01"
+      ],
+      "answerPoints": [
+        "Viral code is attached to the shared host program.",
+        "Running the infected host allows the code to execute and replicate into other files.",
+        "It may corrupt data, delete files or disrupt processing."
+      ],
+      "marks": 3,
+      "commonError": "Give the host and execution stages, not just the word malware.",
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S6-L03-Q2",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Explain how spyware that records keystrokes could compromise a user's email account.",
+      "objectiveIds": [
+        "S6.04.A02"
+      ],
+      "answerPoints": [
+        "The program covertly records the account identifier and password as they are typed.",
+        "It transmits the captured credentials to a third party.",
+        "The third party can attempt to impersonate the user at the email service."
+      ],
+      "marks": 3,
+      "commonError": "Identify the collected information and its consequence.",
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S6-L03-Q3",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Explain how an unpatched network service can enable unauthorised access and how patching restricts this risk.",
+      "objectiveIds": [
+        "S6.04.A03",
+        "S6.05.A01"
+      ],
+      "answerPoints": [
+        "An attacker may exploit a known flaw in the exposed service.",
+        "The exploit may allow actions without legitimate permission.",
+        "A relevant patch repairs the flaw that provided this entry route."
+      ],
+      "marks": 3,
+      "commonError": "Patching a software flaw is different from changing a weak password.",
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S6-L03-Q4",
+      "type": "Application",
+      "authored": true,
+      "prompt": "An email says a student's account will close unless they sign in through its link. Explain two features of this phishing route and describe one suitable precaution.",
+      "objectiveIds": [
+        "S6.04.A04",
+        "S6.05.A01"
+      ],
+      "answerPoints": [
+        "The sender impersonates a trusted service and uses urgency.",
+        "The link can deliver credentials to a fraudulent page.",
+        "Open the known school site independently or contact school support using trusted details."
+      ],
+      "marks": 3,
+      "commonError": "Do not verify a suspicious link by entering a real password into it.",
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S6-L03-Q5",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Describe how corrupting local name-resolution information can cause pharming even when a user types the correct address. State a suitable precaution.",
+      "objectiveIds": [
+        "S6.04.A05",
+        "S6.05.A01"
+      ],
+      "answerPoints": [
+        "The typed name is translated using the corrupted mapping.",
+        "The resulting destination is an attacker-controlled site rather than the intended server.",
+        "Restrict changes to name-resolution settings and verify a suspicious destination through a known, independent contact before supplying private information."
+      ],
+      "marks": 3,
+      "commonError": "A deceptive email is not necessary for this route.",
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S6-L03-Q6",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Suggest two different precautions for a shared computer where users install unknown downloads, and explain the specific risk addressed by each.",
+      "objectiveIds": [
+        "S6.05.A01"
+      ],
+      "answerPoints": [
+        "Restrict software installation to reduce unapproved executable code entering the system.",
+        "Maintain anti-malware scanning to detect and isolate malicious code that still reaches the computer."
+      ],
+      "marks": 2,
+      "commonError": "Accept another control only when its mechanism addresses the stated installation risk.",
+      "commandWord": "Suggest"
+    }
+  ],
+  "36": [
+    {
+      "id": "S6-L04-Q2",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Explain why keeping an unprotected decryption key on the same lost drive as an encrypted archive weakens its confidentiality protection.",
+      "objectiveIds": [
+        "S6.06.A01"
+      ],
+      "answerPoints": [
+        "The finder obtains the information needed to decrypt the archive as well as the ciphertext.",
+        "Using that key may allow recovery of the readable records."
+      ],
+      "marks": 2,
+      "commonError": "The key needs protection as well as the encrypted file.",
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S6-L04-Q3",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Using the personnel-file permissions table, state whether a payroll clerk may modify a record, a department manager may delete one, and a visitor may read one. Explain why successful login does not change these decisions.",
+      "objectiveIds": [
+        "S6.06.A02"
+      ],
+      "answerPoints": [
+        "The clerk may modify the record.",
+        "The manager may not delete it.",
+        "The visitor may not read it.",
+        "Authentication does not replace the operation-specific permission checks."
+      ],
+      "marks": 4,
+      "commonError": "Apply each row and operation rather than assuming every logged-in user has full access.",
+      "table": {
+        "type": "table",
+        "title": "Personnel-file permissions",
+        "headers": [
+          "Role",
+          "Read",
+          "Modify",
+          "Delete"
+        ],
+        "rows": [
+          [
+            "Payroll clerk",
+            "Allow",
+            "Allow",
+            "Deny"
+          ],
+          [
+            "Department manager",
+            "Allow",
+            "Deny",
+            "Deny"
+          ],
+          [
+            "Visitor",
+            "Deny",
+            "Deny",
+            "Deny"
+          ]
+        ],
+        "preserveText": true
+      },
+      "commandWord": "State"
+    },
+    {
+      "id": "S6-L04-Q4",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Suggest rights for an auditor who must view invoices without changing or removing them. Explain why these rights do not protect an unencrypted invoice copied to an outsider's drive.",
+      "objectiveIds": [
+        "S6.06.A02"
+      ],
+      "answerPoints": [
+        "Grant read but deny modify and delete on the controlled invoice records.",
+        "Read permission permits access to the contents and does not prevent every external copy. An outsider can read an unencrypted separate copy without consulting the original system’s permission checks."
+      ],
+      "marks": 2,
+      "commonError": "Permissions are enforced by the system controlling the resource.",
+      "commandWord": "Suggest"
+    },
+    {
+      "id": "S6-L04-Q5",
+      "prompt": "An invoice starts with Amount=60. Clerk may read and modify it but may not delete it; Auditor may only read it. In order, Clerk changes Amount to 70, Auditor reads it, and Auditor tries to delete it. State each result and the final record. Then explain why this permission matrix cannot establish that 70 is factually correct or protect an unencrypted copy already sent to an outsider.",
+      "objectiveIds": [
+        "S6.06.A02"
+      ],
+      "answerPoints": [
+        "Clerk’s modification is allowed and the stored amount becomes 70.",
+        "Auditor’s read returns 70; the read does not change the record.",
+        "Auditor’s deletion is denied, leaving the invoice present with Amount=70.",
+        "An authorised clerk can still enter a wrong value; the permission check does not compare the amount with the source invoice.",
+        "An outsider can read the independent unencrypted copy without consulting the original service’s permissions."
+      ],
+      "commonError": "Follow the stated order. A denied operation preserves the current value, not necessarily the initial one.",
+      "marks": 5,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "State"
+    },
+    {
+      "id": "S6-L04-Q1",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Describe how a sender makes a readable data file unintelligible during transfer and how the intended receiver restores it.",
+      "objectiveIds": [
+        "S6.06.A01"
+      ],
+      "answerPoints": [
+        "The sender encrypts plaintext with an algorithm and key to produce ciphertext.",
+        "The receiver uses the correct decryption key and algorithm to recover the plaintext."
+      ],
+      "marks": 2,
+      "commonError": "Distinguish ciphertext from a hash digest.",
+      "commandWord": "Describe"
+    }
+  ],
+  "37": [
+    {
+      "id": "S6-L05-Q1",
+      "type": "Application",
+      "authored": true,
+      "prompt": "A source form says 28 but 82 is entered. The allowed range is 0 to 100. Explain the validation result and the result of comparison with the source.",
+      "objectiveIds": [
+        "S6.07.A01",
+        "S6.07.A09"
+      ],
+      "answerPoints": [
+        "82 satisfies the range, so that validation check passes.",
+        "82 differs from 28, so source verification detects a copying error.",
+        "This shows that a valid value need not be the true or intended value."
+      ],
+      "marks": 3,
+      "commonError": "Keep rule compliance separate from faithful copying.",
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S6-L05-Q2",
+      "type": "Application",
+      "authored": true,
+      "prompt": "State which values pass -10 <= Temperature <= 40 from -11, -10, 40 and 41. Then apply the single limit Temperature >= -10 to the same values and explain the difference.",
+      "objectiveIds": [
+        "S6.07.A02",
+        "S6.07.A07"
+      ],
+      "answerPoints": [
+        "The range accepts -10 and 40 only.",
+        "The limit accepts -10, 40 and 41.",
+        "The range has an upper bound as well as a lower bound; the stated limit has only a lower bound."
+      ],
+      "marks": 3,
+      "commonError": "Include the endpoints where equality is allowed.",
+      "commandWord": "State"
+    },
+    {
+      "id": "S6-L05-Q3",
+      "type": "Application",
+      "authored": true,
+      "prompt": "A code must be alphanumeric, six characters long and in the format two uppercase letters followed by four digits. For each check (type, length and format), state which of AB1234, A11234, AB123 and AB#123 pass.",
+      "objectiveIds": [
+        "S6.07.A03",
+        "S6.07.A04",
+        "S6.07.A10"
+      ],
+      "answerPoints": [
+        "Type check passes AB1234, A11234 and AB123. The # in AB#123 is a symbol.",
+        "Length check passes AB1234, A11234 and AB#123. AB123 has five characters.",
+        "Format check passes only AB1234. A11234 has a digit in the second letter position."
+      ],
+      "marks": 3,
+      "commonError": "Assess each check independently. An alphanumeric code may have the wrong length or pattern.",
+      "commandWord": "State"
+    },
+    {
+      "id": "S6-L05-Q4",
+      "type": "Application",
+      "authored": true,
+      "prompt": "The stored product IDs are P10 and P20. Apply presence and existence checks to a blank entry, P20 and P99, and state what each check tests.",
+      "objectiveIds": [
+        "S6.07.A05",
+        "S6.07.A06"
+      ],
+      "answerPoints": [
+        "Presence tests for a non-blank required entry; the blank fails.",
+        "Existence tests for membership in the stored product lookup.",
+        "P20 is present and exists.",
+        "P99 is present but does not exist in that lookup."
+      ],
+      "marks": 4,
+      "commonError": "A supplied value can fail existence without failing presence.",
+      "commandWord": "State"
+    },
+    {
+      "id": "S6-L05-Q5",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Calculate the check digit for data digits 5834 using weights 3,1,3,1. Choose the digit that makes the weighted total plus that digit a multiple of 10. State whether code 58345 passes.",
+      "objectiveIds": [
+        "S6.07.A08"
+      ],
+      "answerPoints": [
+        "The products are 15, 8, 9 and 4.",
+        "Their total is 36, so the check digit is 4.",
+        "58345 fails because its supplied check digit 5 differs from the calculated 4."
+      ],
+      "marks": 3,
+      "commonError": "The weight rule applies to the four data digits, not the appended check digit.",
+      "commandWord": "Calculate"
+    },
+    {
+      "id": "S6-L05-Q6",
+      "type": "Application",
+      "authored": true,
+      "prompt": "An original reference is KX304. A visual check sees KX340 entered. A separate double-entry attempt produces KX304 and KX340. Describe how each check detects an error and how it should be resolved.",
+      "objectiveIds": [
+        "S6.08.A01",
+        "S6.08.A02"
+      ],
+      "answerPoints": [
+        "The visual check compares the entered reference with the original and spots the transposed digits.",
+        "The computer compares the two independently entered strings and flags their mismatch.",
+        "Consult the original source, correct the entry and compare again."
+      ],
+      "marks": 3,
+      "commonError": "Do not choose the first entry as correct without checking the source.",
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S6-L05-Q7",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Calculate the parity bit for seven data bits 1100101 under even parity, then under odd parity. Explain why flipping two bits may evade a byte parity check.",
+      "objectiveIds": [
+        "S6.08.A03",
+        "S6.08.A05"
+      ],
+      "answerPoints": [
+        "The data has four 1 bits, so the even-parity bit is 0.",
+        "The odd-parity bit is 1, giving five 1 bits in total.",
+        "Two flips change the count by an even amount, preserving its odd/even parity."
+      ],
+      "marks": 3,
+      "commonError": "Count the parity bit in the total.",
+      "commandWord": "Calculate"
+    },
+    {
+      "id": "S6-L05-Q8",
+      "prompt": "Calculate the checking bits to complete an even-parity block from these three seven-bit data rows: 1110000, 0101010, 0011001. Append one parity bit at the right of each row, then calculate the transmitted parity byte. Only the second complete row changes during transmission to 01011101. Identify the failed row and column, correct the bit under a single-bit error assumption, and state the final complete block.",
+      "objectiveIds": [
+        "S6.08.A03"
+      ],
+      "answerPoints": [
+        "All three data rows have three 1s, so each row-parity bit is 1. The complete rows are 11100001, 01010101 and 00110011.",
+        "The parity byte is 10000111; it is sent with the complete data rows.",
+        "Only row 2 and column 5 fail even parity, locating the single changed bit at their intersection.",
+        "Change that bit from 1 to 0. The final block is 11100001 / 01010101 / 00110011 / 10000111.",
+        "All final row counts are 4; column counts are 2,2,2,2,0,2,2,4. All are even, confirming the recheck."
+      ],
+      "commonError": "Calculate from the data bits first. Do not silently generate replacement column parity from the corrupted block.",
+      "marks": 5,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Calculate"
+    },
+    {
+      "id": "S6-L05-Q9",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Calculate a checksum for data bytes 200,45,30 using sum modulo 256. If the receiver gets 200,46,30 with the original checksum, calculate its check value and state the decision.",
+      "objectiveIds": [
+        "S6.08.A04"
+      ],
+      "answerPoints": [
+        "The original sum is 275, giving checksum 19.",
+        "The received sum is 276, giving checksum 20.",
+        "20 differs from transmitted 19, so reject the block or request retransmission."
+      ],
+      "marks": 3,
+      "commonError": "Apply the same modulo rule at both ends.",
+      "commandWord": "Calculate"
+    },
+    {
+      "id": "S6-L05-Q10",
+      "type": "Application",
+      "authored": true,
+      "prompt": "Explain why both identical double-entry values and matching transfer checksums can still occur when the information is wrong.",
+      "objectiveIds": [
+        "S6.08.A05"
+      ],
+      "answerPoints": [
+        "The operator can repeat the same incorrect entry, producing identical copies.",
+        "Different data blocks can produce the same checksum, so a changed block may escape detection."
+      ],
+      "marks": 2,
+      "commonError": "Agreement is evidence from a particular check, not proof of truth.",
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S6-L05-Q11",
+      "prompt": "A form requires CustomerID to be non-blank, in the format one uppercase letter followed by two digits, and present in {C10,C20}; BookingCode must have exactly four digits; Age is an integer from 5 to 18 inclusive. The source form says C20 / 0042 / 14, but the submitted record is C99 / 0042 / 12. Identify the checks, state which validation checks pass or fail, compare the submission with the source, and give the corrected accepted record.",
+      "objectiveIds": [
+        "S6.07.A02",
+        "S6.07.A03",
+        "S6.07.A04",
+        "S6.07.A05",
+        "S6.07.A06",
+        "S6.07.A09",
+        "S6.08.A01"
+      ],
+      "answerPoints": [
+        "CustomerID uses presence, format and existence checks. C99 passes presence and format but fails existence in the supplied customer set.",
+        "0042 passes the four-character length and digit-format requirements; preserve the leading zeros.",
+        "12 passes the age range because 5 <= 12 <= 18; this does not prove it is the source age.",
+        "Visual comparison finds two source differences: C99 versus C20 and 12 versus 14.",
+        "Correct to C20 / 0042 / 14, reapply the required validation checks and source comparison, then accept that corrected record when all pass."
+      ],
+      "commonError": "A rejected record can contain some fields that pass. Do not replace a failed identifier by guessing from the lookup.",
+      "marks": 5,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Identify"
+    },
+    {
+      "id": "S6-L05-Q12",
+      "prompt": "A source identifier uses data digits 5834 with weights 3,1,3,1 and a final digit that makes the weighted total a multiple of 10. A clerk instead enters 53844. Calculate the expected final digit for both data values and explain why the check-digit rule and a visual source comparison give different results.",
+      "objectiveIds": [
+        "S6.07.A08",
+        "S6.07.A09",
+        "S6.08.A01",
+        "S6.08.A05"
+      ],
+      "answerPoints": [
+        "5834 has weighted total 15+8+9+4=36 and check digit 4, giving source code 58344.",
+        "5384 has weighted total 15+3+24+4=46 and also needs check digit 4; 53844 passes the rule.",
+        "Visual comparison with 58344 detects the transposition. Passing a check-digit rule does not establish the intended identifier."
+      ],
+      "commonError": "A different data value need not have a different check digit.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Calculate"
+    }
+  ],
+  "38": [
+    {
+      "id": "S7-L01-Q1",
+      "prompt": "Explain two reasons why professional ethics is needed when designing a system that stores private patient records.",
+      "objectiveIds": [
+        "S7.01.A01"
+      ],
+      "answerPoints": [
+        "Patients depend on specialists to protect information they cannot directly control, so professional duties help prevent misuse of that access.",
+        "Rules may not resolve every proposed use of the records, so ethical principles help the designer judge effects on patients."
+      ],
+      "commonError": "Develop each reason using the records context.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L01-Q3",
+      "prompt": "An employee is asked to sign off a system outside their expertise. Explain why obeying the instruction alone is insufficient and suggest a responsible action.",
+      "objectiveIds": [
+        "S7.01.A02"
+      ],
+      "answerPoints": [
+        "Approval without the necessary competence could give others unjustified confidence in the system.",
+        "The employee should disclose the limit of their expertise and seek a suitably qualified review."
+      ],
+      "commonError": "Link the action to the competence problem.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L01-Q5",
+      "prompt": "Explain two ways joining a professional body could help a programmer keep their skills current and respond to pressure to hide a fault.",
+      "objectiveIds": [
+        "S7.02.A02"
+      ],
+      "answerPoints": [
+        "Continuing professional development can help the programmer learn current techniques and recognise limits in their knowledge.",
+        "A professional code gives the programmer recognised standards with which to explain why the fault should be reported."
+      ],
+      "commonError": "Connect each membership benefit to one of the two stated needs.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L01-Q2",
+      "prompt": "State two purposes of ethics in the computing profession.",
+      "objectiveIds": [
+        "S7.01.A01"
+      ],
+      "answerPoints": [
+        "Protect the public interest when computing decisions affect people.",
+        "Promote trustworthy, accountable professional conduct."
+      ],
+      "commonError": "Two restatements of 'doing the right thing' are not two distinct purposes.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "State"
+    },
+    {
+      "id": "S7-L01-Q4",
+      "prompt": "Identify the professional bodies abbreviated BCS and IEEE.",
+      "objectiveIds": [
+        "S7.02.A01"
+      ],
+      "answerPoints": [
+        "BCS: British Computer Society.",
+        "IEEE: Institute of Electrical and Electronics Engineers."
+      ],
+      "commonError": "Give the organisation names rather than examples of software companies.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Identify"
+    }
+  ],
+  "39": [
+    {
+      "id": "S7-L02-Q1",
+      "prompt": "A town publishes named residents' complaints on an open website to show how quickly repairs are handled. Identify two stakeholders and explain one concern for each.",
+      "objectiveIds": [
+        "S7.03.A01"
+      ],
+      "answerPoints": [
+        "Residents who complained may have private contact or complaint details exposed.",
+        "Town staff need to report performance without losing residents' trust through unnecessary disclosure."
+      ],
+      "commonError": "Explain how each group is affected rather than listing unrelated organisations.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Identify"
+    },
+    {
+      "id": "S7-L02-Q2",
+      "prompt": "A developer knows that a delivery app sends drivers to a closed bridge. Explain one consequence for drivers of reporting the error and one of concealing it.",
+      "objectiveIds": [
+        "S7.03.A02"
+      ],
+      "answerPoints": [
+        "Reporting the defect allows the route to be corrected or warned against, helping drivers avoid wasted or unsafe journeys.",
+        "Concealing it leaves drivers relying on a route that cannot be completed, causing delay and possible safety risks."
+      ],
+      "commonError": "Use both actions and make the consequence specific to drivers.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L02-Q5",
+      "prompt": "A response to an attendance proposal says, 'Tracking everyone is good because it is efficient.' Explain two weaknesses in this reasoning and suggest an alternative to continuous location tracking.",
+      "objectiveIds": [
+        "S7.03.A01",
+        "S7.03.A03"
+      ],
+      "answerPoints": [
+        "The claim does not identify whose efficiency improves or how an attendance action causes that improvement.",
+        "Continuous location collection affects students’ privacy even outside the attendance decision, and its necessity has not been established.",
+        "Record arrival at the classroom instead: this still establishes attendance while collecting less information about students’ movements."
+      ],
+      "commonError": "Critique the supplied reasoning rather than inventing a different response.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L02-Q6",
+      "prompt": "A programmer’s colleague finds an error in the programmer’s code for a public timetable. The programmer plans to dismiss the criticism and claim sole credit for the repair. Explain two responsible actions towards the colleague and one towards the public, giving a reason for each.",
+      "objectiveIds": [
+        "S7.03.A01",
+        "S7.03.A02"
+      ],
+      "answerPoints": [
+        "Discuss and accept evidence-based criticism constructively so that the error and the technical work can be improved.",
+        "Acknowledge the colleague’s contribution to finding or repairing the error so that credit is fair and the colleague’s work is recognised.",
+        "Correct the timetable or disclose its known limitation so members of the public do not unknowingly rely on incorrect journey information."
+      ],
+      "commonError": "Address both recipients. Praise without a relevant action does not repair the professional problem.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L02-Q7",
+      "prompt": "A library wants to publish borrowers’ names and loan histories to recover overdue books. Private reminders reach those borrowers. Later, a named borrower privately authorises a librarian to share the title of one lost book with a replacement supplier. Justify a response to each proposal and state one safeguard and one remaining risk for the supplier disclosure.",
+      "objectiveIds": [
+        "S7.03.A01",
+        "S7.03.A03"
+      ],
+      "answerPoints": [
+        "Use private reminders for overdue loans: they meet the stated purpose without exposing every borrower’s reading history.",
+        "The later limited disclosure has a different stated purpose and the borrower’s authorisation; share only what the supplier needs for that replacement rather than treating it as permission to publish all loans.",
+        "Verify the intended supplier/recipient and limit the information to the required book details, excluding unrelated borrowing history.",
+        "A recipient could still retain or misuse the details; communicate the limited purpose and review what information genuinely needs to be sent. The control reduces rather than eliminates risk."
+      ],
+      "commonError": "Neither “never share anything” nor “consent allows every future use” evaluates both sets of conditions.",
+      "marks": 4,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Justify"
+    },
+    {
+      "id": "S7-L02-Q3",
+      "prompt": "A company postpones a booking-system launch to correct a fault that loses reservations. Explain one short-term cost and one longer-term benefit of this decision.",
+      "objectiveIds": [
+        "S7.03.A02"
+      ],
+      "answerPoints": [
+        "Postponement may delay booking revenue or require extra development expenditure.",
+        "Fixing the fault reduces lost reservations and helps retain customers' confidence in future bookings."
+      ],
+      "commonError": "Ethical behaviour does not imply an absence of immediate costs.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L02-Q4",
+      "prompt": "A sports club needs emergency contacts for one weekend trip but proposes keeping them indefinitely for advertising. Justify a more appropriate use of the data and suggest two safeguards.",
+      "objectiveIds": [
+        "S7.03.A03"
+      ],
+      "answerPoints": [
+        "Limit use to the trip's emergency purpose because advertising is a separate use the stated need does not justify.",
+        "Restrict access to staff responsible for emergencies.",
+        "Delete the list after the trip and any justified follow-up period instead of retaining it indefinitely."
+      ],
+      "commonError": "Each safeguard must address access, purpose or retention in this scenario.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Justify"
+    }
+  ],
+  "40": [
+    {
+      "id": "S7-L03-Q1",
+      "prompt": "Explain two reasons why copyright legislation is needed for software that takes a year to develop but can be copied in seconds.",
+      "objectiveIds": [
+        "S7.04.A01"
+      ],
+      "answerPoints": [
+        "Enforceable rights allow the creator to challenge unauthorised copies despite the low cost of making them.",
+        "Control over permitted distribution gives the creator a way to obtain revenue to support the development investment."
+      ],
+      "commonError": "Develop the connection between copying, ownership and investment.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L03-Q2",
+      "prompt": "Describe the four freedoms associated with the FSF's free-software approach and state which need source access.",
+      "objectiveIds": [
+        "S7.05.A01"
+      ],
+      "answerPoints": [
+        "Users may run the software for any purpose.",
+        "Users may study and change how it works; this requires source code.",
+        "Users may redistribute copies.",
+        "Users may distribute modified versions; producing meaningful source modifications requires source access."
+      ],
+      "commonError": "Freedom concerns permitted actions, not a promise that every copy costs nothing.",
+      "marks": 4,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S7-L03-Q3",
+      "prompt": "Explain the role of the OSI and why publishing readable source while prohibiting all modifications does not establish open-source licensing.",
+      "objectiveIds": [
+        "S7.05.A02"
+      ],
+      "answerPoints": [
+        "The OSI assesses licences against its Open Source Definition and approves those meeting the criteria.",
+        "A licence prohibiting all modifications withholds a required open-source permission even if the source can be read."
+      ],
+      "commonError": "Distinguish a licence's permissions from the visibility of a file.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L03-Q5",
+      "prompt": "A business must modify a program's source and pay the programmer for maintenance. Offer A supplies source and permits modification under free-software/open-source terms. Offer B is a commercial licence that permits only use of an unmodified executable. Explain which offer fits and why the payment requirement does not change that choice.",
+      "objectiveIds": [
+        "S7.05.A02",
+        "S7.05.A04"
+      ],
+      "answerPoints": [
+        "Offer A permits the required source changes, whereas B's stated commercial-licence restrictions do not.",
+        "The programmer can receive maintenance fees under A; the payment requirement does not remove its source-modification permission."
+      ],
+      "commonError": "Use the Cambridge source-modification and paid-maintenance context; charging does not by itself rule out OSI/FSF.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L03-Q6",
+      "prompt": "A commercial licence covers five named users for one year, with support only during office hours. State three terms a manager should check before assigning it to eight users who need round-the-clock help for two years.",
+      "objectiveIds": [
+        "S7.05.A04"
+      ],
+      "answerPoints": [
+        "Increase or change the permission to cover all eight users.",
+        "Obtain a term or renewal arrangement covering two years.",
+        "Arrange support availability that covers the required hours."
+      ],
+      "commonError": "Use the stated licence constraints; do not assume payment covers every deployment.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "State"
+    },
+    {
+      "id": "S7-L03-Q7",
+      "prompt": "A volunteer group must modify a program and share it with partner groups. Offer A permits both acts if copyright notices are retained. Offer B permits use only and supplies no source. Justify one choice and state an obligation.",
+      "objectiveIds": [
+        "S7.05.A05"
+      ],
+      "answerPoints": [
+        "Choose A because its modification rights allow the group's required changes.",
+        "Its redistribution rights allow partner groups to receive the adapted copies.",
+        "Keep the specified copyright notices when distributing the software."
+      ],
+      "commonError": "A valid justification uses the offered terms rather than a category label alone.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Justify"
+    },
+    {
+      "id": "S7-L03-Q8",
+      "prompt": "A shop is unsure whether a stock-control program works with its scanner. Its shareware trial includes scanner support for 30 days, and the shop can pay for continued use. Justify using the trial before purchase and explain one limitation.",
+      "objectiveIds": [
+        "S7.05.A03",
+        "S7.05.A05"
+      ],
+      "answerPoints": [
+        "Testing the supplied scanner support can establish compatibility before the shop pays.",
+        "The trial only authorises the stated period, so a successful test still needs a licence purchase for later operation."
+      ],
+      "commonError": "The scenario makes evaluation useful but does not establish indefinite free use.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Justify"
+    },
+    {
+      "id": "S7-L03-Q9",
+      "prompt": "An archive needs software for twelve staff for three years. It must not modify source, but requires a support response within one working day. Offer A permits all installations at no charge with community help and no response commitment. Offer B covers twelve staff for three years and contracts the required response; its cost fits the budget and it forbids redistribution. Justify a choice and one trade-off. Later the archive must distribute an adapted version to partner archives: explain how that change affects the choice and one next step.",
+      "objectiveIds": [
+        "S7.05.A04",
+        "S7.05.A05"
+      ],
+      "answerPoints": [
+        "Choose B initially: its named-user term and contracted response meet the supplied requirements, whereas A does not promise the required response.",
+        "The archive accepts B’s affordable cost and redistribution restriction in exchange for the required service; redistribution and source modification are not initially needed.",
+        "The later adaptation/distribution requirement is not covered by B’s current permissions, so the original recommendation cannot simply be retained.",
+        "Seek suitable changed permissions or compare another product, such as software with explicit modification/redistribution rights and a separate support agreement meeting the response requirement."
+      ],
+      "commonError": "Do not infer modification rights from permission to install, or that community help guarantees a response time.",
+      "marks": 4,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Justify"
+    },
+    {
+      "id": "S7-L03-Q4",
+      "prompt": "A shareware editor stops saving documents after a 21-day trial unless a licence is bought. Explain one benefit of the trial and one action needed for continued full use.",
+      "objectiveIds": [
+        "S7.05.A03"
+      ],
+      "answerPoints": [
+        "The user can test whether the editor suits their work before committing to a purchase.",
+        "The user must obtain the stated paid permission to keep the full saving functionality after the trial."
+      ],
+      "commonError": "Do not describe this time-limited offer as permanently free software.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    }
+  ],
+  "41": [
+    {
+      "id": "S7-L04-Q1",
+      "prompt": "Explain what is meant by artificial intelligence and distinguish recognising a handwritten postcode from storing a postcode typed by a user.",
+      "objectiveIds": [
+        "S7.06.A01"
+      ],
+      "answerPoints": [
+        "AI performs tasks associated with human intelligence, such as interpreting patterns or making inferences.",
+        "Handwriting recognition interprets an image to infer characters, while storing an already typed postcode alone does not demonstrate that task."
+      ],
+      "commonError": "Do not define AI as all uses of computers or only as robots.",
+      "marks": 2,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L04-Q3",
+      "prompt": "An AI payment service flags unusual transactions for staff review. Describe what the model analyses and how its output is used; explain why a flag is not proof of fraud.",
+      "objectiveIds": [
+        "S7.06.A02"
+      ],
+      "answerPoints": [
+        "The model examines features of a new payment in relation to transaction patterns.",
+        "A risk flag directs staff attention to a payment needing investigation.",
+        "A legitimate unusual payment can also be flagged, so further evidence is needed."
+      ],
+      "commonError": "A prediction or classification may be wrong.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S7-L04-Q4",
+      "prompt": "Automatic captions work well for one accent but often misrecognise another. Explain one social benefit and one social risk of using them in an online lesson, and suggest a safeguard.",
+      "objectiveIds": [
+        "S7.06.A03"
+      ],
+      "answerPoints": [
+        "Captions can give students who cannot hear the audio access to the spoken lesson.",
+        "Students relying on poorly recognised speech may receive inaccurate information and unequal access.",
+        "Provide a way to correct captions or supply checked lesson text for affected users."
+      ],
+      "commonError": "Name the students affected and connect the safeguard to caption errors.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L04-Q5",
+      "prompt": "A factory uses an AI system that forecasts machine faults. Explain one economic benefit, one system cost and one possible effect on workers.",
+      "objectiveIds": [
+        "S7.06.A04"
+      ],
+      "answerPoints": [
+        "Earlier repair scheduling can reduce production time lost to unexpected breakdowns.",
+        "Sensors, model operation and integration require expenditure even when forecasts are useful.",
+        "Maintenance staff may need retraining to interpret alerts and plan work differently."
+      ],
+      "commonError": "Do not treat a reduction in emergency repairs as elimination of all maintenance jobs.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L04-Q7",
+      "prompt": "A recruitment firm wants AI to reject applicants automatically. Testing shows good overall accuracy but much poorer results for one group. Evaluate automatic rejection and recommend a safeguard.",
+      "objectiveIds": [
+        "S7.06.A03",
+        "S7.06.A06"
+      ],
+      "answerPoints": [
+        "Automated screening can process applications quickly, reducing routine staff workload.",
+        "The poorer group performance can unfairly exclude suitable applicants, so the overall average is insufficient evidence of fairness.",
+        "Use audited assistance with human review and an appeal route rather than final rejection solely from the model.",
+        "Deployment should depend on investigating the unequal errors and showing that review can address them."
+      ],
+      "commonError": "A judgement must use the supplied group-performance evidence.",
+      "marks": 4,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Evaluate"
+    },
+    {
+      "id": "S7-L04-Q8",
+      "prompt": "A delivery company compares two routing systems over the same month, with the same deliveries. The previous routes use 6000 kWh-equivalent of fuel energy. New routes use 5700, while the AI service adds 200 kWh of operating electricity, including cooling. Calculate the change in the stated operating-energy total. Then calculate it if the service instead adds 400 kWh, and explain why neither calculation alone proves an overall environmental improvement.",
+      "objectiveIds": [
+        "S7.06.A05",
+        "S7.06.A06"
+      ],
+      "answerPoints": [
+        "With 200 kWh additional operation, the new total is 5700 + 200 = 5900 kWh-equivalent, 100 less than the supplied 6000 baseline.",
+        "With 400 kWh additional operation, the new total is 6100 kWh-equivalent, 100 more than the baseline despite shorter-route fuel savings.",
+        "This is the supplied final-energy accounting comparison only. Fuel and electricity can have different emissions per unit; hardware manufacture, lifetime and disposal and other resource impacts are also uncounted, so a broader environmental claim needs further evidence."
+      ],
+      "commonError": "Do not count cooling twice or treat equal energy quantities from different sources as necessarily equal emissions.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Calculate"
+    },
+    {
+      "id": "S7-L04-Q9",
+      "prompt": "A museum device photographs a printed Italian description, translates it into English and reads it aloud. Describe the role and intermediate output of OCR, language processing, translation and text-to-speech. A blurred image causes a wrong recognised word that is then spoken clearly: explain one suitable correction and why clear speech does not establish a correct reading.",
+      "objectiveIds": [
+        "S7.06.A02"
+      ],
+      "answerPoints": [
+        "OCR locates character patterns in the camera image and converts them to text; pixels are not already a recognised character sequence.",
+        "Natural language processing combines the recognised characters into words and compares the words with a database to identify matches in the source language; it may predict incomplete words but cannot guarantee repair of every recognition error.",
+        "Translation compares the words with a database of the chosen language to find matching English words.",
+        "Text-to-speech generates the corresponding audio waveform for playback through the speaker.",
+        "Retake the blurred image or verify and correct the recognised text before relying on the translation. Clear speech can reproduce an incorrect intermediate word, so it does not prove correct recognition."
+      ],
+      "commonError": "The camera supplies images; speech-to-text is not the conversion from translated text to audio.",
+      "marks": 5,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S7-L04-Q2",
+      "prompt": "Describe an AI speech-to-text application using its input, recognition task, output and practical use.",
+      "objectiveIds": [
+        "S7.06.A02"
+      ],
+      "answerPoints": [
+        "Recorded or live speech supplies audio input.",
+        "The system recognises speech patterns and infers the spoken words.",
+        "It produces text that can be used for captions or dictation."
+      ],
+      "commonError": "Connect the stages instead of listing unrelated AI application areas.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Describe"
+    },
+    {
+      "id": "S7-L04-Q6",
+      "prompt": "An AI system reduces a building's heating demand but requires new servers. Explain one environmental benefit and two environmental costs that should be considered.",
+      "objectiveIds": [
+        "S7.06.A05"
+      ],
+      "answerPoints": [
+        "Lower heating demand can reduce fuel or electricity consumption in the building.",
+        "Running and cooling the servers consumes energy and may add emissions.",
+        "Making and eventually replacing the servers uses materials and creates disposal impacts."
+      ],
+      "commonError": "Include the AI equipment's footprint as well as the controlled building's saving.",
+      "marks": 3,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Explain"
+    },
+    {
+      "id": "S7-L04-Q10",
+      "prompt": "In an invented caption test, group A has 160 correct captions out of 200 and group B has 20 correct captions out of 50. Each caption is checked against a reference and counted as a whole correct or incorrect item. Calculate the overall correct percentage and each group’s percentage, then explain one limitation of using the overall figure to approve deployment.",
+      "objectiveIds": [
+        "S7.06.A03",
+        "S7.06.A06"
+      ],
+      "answerPoints": [
+        "The overall rate is (160 + 20) / (200 + 50) × 100 = 72%.",
+        "Group A has 160 / 200 × 100 = 80% correct.",
+        "Group B has 20 / 50 × 100 = 40% correct.",
+        "The overall rate weights the larger group more heavily and hides B’s much poorer access. Check representative group performance and workable correction before deployment; the discrepancy alone does not prove its cause."
+      ],
+      "commonError": "Do not average 80% and 40% without weighting by the different numbers of tested captions.",
+      "marks": 4,
+      "type": "Application",
+      "authored": true,
+      "commandWord": "Calculate"
+    }
+  ]
+}

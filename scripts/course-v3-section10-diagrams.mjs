@@ -1,3 +1,5 @@
+import { svgTable } from './course-v3-svg-table.mjs';
+
 // Numeric diagrams use explicit rows so values and indices remain reviewable.
 export const section10Diagrams = {
   "matrix-totals": {
@@ -8,7 +10,7 @@ export const section10Diagrams = {
   },
   "file-lifecycle": {
     title: "Save, close, extend, close, then read back",
-    custom: "file", height: 850,
+    custom: "file", height: 720,
     notes: ["Names.txt starts with Old. WRITE replaces it with Ada, a blank line and Bo.", "After closing, APPEND adds Cy. Close and reopen FOR READ: four lines, including the blank."],
     facts: ["Initial contents: Old.", "WRITE session: Ada, empty string, Bo; close.", "APPEND session: Cy; close.", "READ session outputs Ada, empty string, Bo, Cy; close; output count 4."],
   },
@@ -100,14 +102,22 @@ function renderConcept(g) {
   const arrow = d => `<path d="${d}" fill="none" stroke="#24576d" stroke-width="3" marker-end="url(#arrow)"/>`;
   let content;
   if (g.custom === "file") content = [
-    box(80,100,940,85,["Before opening: Names.txt contains one line: Old."]),
-    arrow("M550 185 V220"),
-    box(80,225,940,115,["WRITE → write Ada, an empty string, then Bo → CLOSE", "Saved lines: Ada | [blank line] | Bo"]),
-    arrow("M550 340 V380"),
-    box(80,385,940,115,["APPEND → write Cy → CLOSE", "Saved lines: Ada | [blank line] | Bo | Cy"]),
-    arrow("M550 500 V540"),
-    box(80,545,940,115,["READ → while NOT EOF: read, display, count → CLOSE", "Outputs: Ada | [blank line] | Bo | Cy | count 4"]),
-    text(80,710,["[blank line] labels a zero-character line in this diagram.", "It is not the literal text stored or displayed by the program."]),
+    text(40,110,["Names.txt · each column is a snapshot of the same file"],26),
+    svgTable({
+      x: 40, y: 148, widths: [130, 192, 240, 244, 214],
+      headers: ["Line", "Before opening", "After WRITE", "After APPEND", "READ output"],
+      rows: [
+        ["1", "Old", "Ada", "Ada", "Ada"],
+        ["2", "—", "[blank]", "[blank]", "[blank]"],
+        ["3", "—", "Bo", "Bo", "Bo"],
+        ["4", "—", "—", "Cy", "Cy"],
+        ["Lines", "1", "3", "4", "4"],
+      ],
+    }),
+    text(40,560,["WRITE replaces Old. Close the file before reopening it for APPEND.",
+      "APPEND adds Cy on line 4. Close again, then reopen for READ.",
+      "[blank] is a stored line with zero characters. A dash means no line exists.",
+      "Reading stops at EOF after line 4. The blank line counts towards the total."],24),
   ].join("");
   if (g.custom === "linked") content = [
     text(50,110,["1. Insert into empty list: Head 0 → 3"],26),
@@ -118,11 +128,11 @@ function renderConcept(g) {
     box(50,450,195,70,["Head = 0"]), arrow("M245 485 H300"), box(305,450,130,70,["0 / null"]), box(530,450,480,70,["Slot 3 is now available for reuse."]),
   ].join("");
   if (g.custom === "booking") content = [
-    box(335,100,430,75,["Any waiting requests?"]),
-    arrow("M765 138 H865"), text(785,123,["No"]), box(870,103,180,70,["Finish"]),
-    arrow("M550 175 V215"),text(570,204,["Yes"]),
+    '<polygon points="550,80 765,138 550,196 335,138" fill="#eef5f7" stroke="#668494" stroke-width="2"/>' + text(550,144,["Queue empty?"],24,"middle"),
+    arrow("M765 138 H865"), text(785,123,["Yes"]), box(870,103,180,70,["Finish"]),
+    arrow("M550 196 V220"),text(575,211,["No"]),
     box(310,220,480,105,["Dequeue earliest request.","Inspect Occupied[Row, Seat]."]),
-    arrow("M550 325 V365"), box(365,370,370,70,["Is the seat occupied?"]),
+    arrow("M550 325 V353"), '<polygon points="550,355 735,405 550,455 365,405" fill="#eef5f7" stroke="#668494" stroke-width="2"/>' + text(550,413,["Seat occupied?"],24,"middle"),
     arrow("M365 405 H235 V470"),text(255,389,["Yes"]),
     arrow("M735 405 H855 V470"),text(780,389,["No"]),
     box(55,475,425,145,["Keep occupancy unchanged.","Keep undo stack unchanged.","Append REJECT event."]),
@@ -130,7 +140,7 @@ function renderConcept(g) {
     arrow("M235 620 V665 H30 V138 H330"),
     arrow("M855 620 V665 H235"),
     text(320,698,["Both branches return to the queue check."],24),
-    box(80,735,940,85,["Later Undo: pop latest success → restore old state → append UNDO."]),
+    text(55,765,["Later Undo: pop the latest saved record, restore its seat and append UNDO."],24),
   ].join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="${g.height}" viewBox="0 0 1100 ${g.height}" role="img" aria-labelledby="title desc"><title id="title">${esc(g.title)}</title><desc id="desc">${esc(facts(g).join(" "))}</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#24576d"/></marker></defs><rect width="100%" height="100%" fill="white"/><g font-family="Arial, Helvetica, sans-serif">${text(30,55,[g.title],30)}${content}</g></svg>`;
 }

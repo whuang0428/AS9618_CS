@@ -1,8 +1,33 @@
-# Section 8 classroom redesign
+# Section 8 · Databases
 
-Implementation and acceptance record · updated 2026-12-01
+## 2026-12-15 题前教学复核
 
-## Active teaching route
+逐卷对照 [9618 考纲 2027–2029 V3 第 25–27 页](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=25) 与 2023–2025 年 5/6 月和 10/11 月 11、12、13 卷共 18 套题干和评分标准，含跨章小问。以下列出本轮修订依据，后文保留此前验收记录。
+
+**补充核对（不计入 36 套统计）**　[9618/12 O/N 2021 Q6(c)(i–ii) 题卷与评分标准](https://ciebuddy.com/mark-schemes/9618/w21-12)。[S8.07 的 SQL 分类](../web/course-v3/section-8/index.html#languages)可用同一张交易表做两次判断。合计符合条件的数量用 DML，增加日期字段则改动表结构，用 DDL。原题给出语言类别，评分看具体语句。
+
+- 9618/12 O/N 2023 Q2(b)（QP、MS 第 4 页）和 9618/12 O/N 2024 Q6(a)（QP 第 8 页，MS 第 7 页）涉及并发访问、记录锁和表锁。[两个前台的并发更新](../web/course-v3/section-8/index.html#isolation) 展示两人从 5 各加一次为何可能只得到 6，先锁定、读写、释放后让另一方重读即可得到 7。[总结](../web/course-v3/section-8/index.html#files-summary) 后用 [预约最后一个号](../web/course-v3/section-8/index.html#clinic) 要求学生说明锁和重读的作用。
+- 9618/13 M/J 2023 Q4(b)（MS 第 6 页）允许从额外检索键或未选为主键的候选键解释 secondary key。[键的比较](../web/course-v3/section-8/index.html#keys-summary) 将检索用途与唯一性分开。
+- 9618/13 M/J 2025 Q6(d)(i)（MS 第 11 页）可用关系、视图、数据类型和有效性规则作答，见 [结构与完整性](../web/course-v3/section-8/index.html#structure-summary)。9618/13 O/N 2025 Q5(d)（MS 第 9 页）与第六章交叉，[安全总结](../web/course-v3/section-8/index.html#security-summary) 说明双因素认证如何限制凭单一密码登录。
+- 本版共 149 页、18 张总结、20 组真题、13 道自拟题。离线浏览器在 1280 × 720 和 390 × 844 各检查 280 个常规状态，计入评分点和示例答案后各为 346 个。
+
+Approved and published on 14 December 2026. Open the [presentation](../web/course-v3/section-8/index.html) directly in Chrome. The [five-table PostgreSQL workbench](../web/course-v3/section-8/workbench/index.html), [reading lessons](../web/course-v3/section-8/reading/lesson-042/index.html), [experiments](../web/course-v3/section-8/reading/labs.html) and all 58 paper extracts travel with the chapter.
+
+The [review notes](../teacher/index.html#chapter/8), [syllabus mapping](../teacher/index.html#goals/8) and [source audit](../web/course-v3/section-8/papers/sources.json) record the approval evidence. The course index opens the six lesson bookmarks. The 12 earlier lesson URLs forward to teaching slides, reading material or the appropriate workbench panel.
+
+The released workbench has its own browser storage. No existing library, backup or learning progress is migrated. The active course and release tools read the approved public chapter. Historical audits load the earlier authoring sources separately.
+
+## Release checks
+
+- Rebuilding without the 588 retired web files from Sections 1–8, the Section 8 preview, the former Section 8 authoring modules and their answer register produced identical course and Section 6 ZIPs. The 118 published chapter files also matched their extracted copies byte for byte.
+- The standalone course and extracted chapter each passed 31 checks in offline Chrome at 1280 × 720 and 390 × 844. The checks include 149 slides, 334 display states, 354 local destinations and the PostgreSQL workbench. The unpacked student gateway opened all six lesson targets and all 12 compatibility entrances.
+- All 469 original anchors resolved in the default, reading and print modes. Lesson 048 still uses the complete E065 question and its five images. Keep those separate from the four subquestions published in the database chapter.
+
+---
+
+# Historical classroom implementation · 1 December 2026
+
+The following notes describe the earlier lesson cards and their HTTP-only workbench.
 
 The chapter uses English explanations for database beginners. Eleven subsections replace the previous 35-concept route while retaining six public lesson URLs, all 40 objective IDs, all 37 original knowledge-unit links and 35 original concept links. Old stage suffixes resolve to the corresponding replacement material. Where teaching has moved to another page, an explicit bookmark link forwards to that page; the no-JavaScript view retains a usable link.
 

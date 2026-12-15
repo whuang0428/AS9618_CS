@@ -1,0 +1,50 @@
+/* Workbench photographs are native 2× captures. Keep the current record and
+   the instruction visible together, with full-resolution originals one click away. */
+.db-compare .split { align-items:start; gap:.75em 1.4em; }
+.db-compare section { display:grid; justify-items:start; grid-template-columns:minmax(0,1fr); }
+.db-photo { display:block; max-width:100%; border:1px solid var(--line); border-radius:4px; overflow:hidden; cursor:zoom-in; }
+.db-photo:hover { outline:2px solid var(--pine); }
+.db-photo img { display:block; width:100%; }
+.db-compare .db-photo { width:100%; }
+.db-compare section > p { margin:.65em 0 0; }
+.db-compare + p,.db-schema + p { margin-top:.6em; }
+.db-narrow { display:none; }
+[data-slide=model] .db-compare { max-width:45em; margin:auto; }
+[data-slide=model] .split { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); }
+[data-slide=model] .db-photo { max-width:22em; }
+[data-slide=model] section + section .db-photo { max-width:15.8em; }
+[data-slide=schema-instance] .db-photo { max-width:19em; }
+[data-slide=schema-instance] section + section .db-photo { max-width:16em; }
+[data-slide=dictionary] .db-wide { width:min(100%,47em); margin-inline:auto; }
+[data-slide=dictionary] .db-wide .db-photo + .db-photo { margin-top:.24em; }
+[data-slide=dictionary-keys] .db-wide { display:flex; gap:.35em; margin-top:.5em; }
+[data-slide=dictionary-keys] .db-wide .db-photo { flex:1 1 0; min-width:0; }
+[data-slide=rights] .db-compare { margin:1em 0; }
+[data-slide=rights] section + section .db-photo { max-width:23em; }
+[data-slide=rights-groups] .db-compare table { height:7.6em; }
+[data-slide=rights-results] .db-compare .db-photo { max-width:23em; }
+[data-slide=plan] .db-compare .db-photo { max-width:21em; }
+[data-slide=grant-form] .capture img { width:min(100%,67em); max-height:none; }
+.db-schema { display:grid; grid-template-columns:minmax(0,1fr) 22% minmax(0,1fr); max-width:40em; margin:.75em auto; }
+.db-entity { display:grid; grid-template-rows:repeat(3,2.05em); text-align:center; }
+.db-entity > * { display:grid; grid-auto-flow:column; justify-content:center; gap:.32em; align-items:center; }
+.db-entity strong { background:var(--pine); color:white; }
+.db-entity div { border:1px solid var(--line); border-top:none; }
+.db-entity div:first-of-type { background:#e8f4b9; }
+.db-link { display:flex; justify-content:space-between; align-self:start; position:relative; color:var(--pine); font-weight:700; padding:1.25em .32em 0; }
+.db-link svg { position:absolute; inset:2.32em 0 auto; width:100%; height:1.52em; stroke:var(--pine); stroke-width:2.5; fill:none; }
+@media(max-width:760px) {
+  .db-compare .split { grid-template-columns:1fr; gap:.58em; }
+  .db-compare .split section { justify-items:center; }
+  .db-compare .split h2 { margin:0 0 .3em; }
+  .db-compare .split .sql { width:100%; }
+  .db-wide { display:none!important; }
+  .db-narrow { display:block; }
+  [data-slide=model] .db-photo { width:min(100%,14.8em); }
+  [data-slide=model] section + section .db-photo { width:min(100%,10.6em); }
+  [data-slide=schema-instance] .db-photo { max-width:16.5em; }
+  [data-slide=schema-instance] section + section .db-photo { max-width:12em; }
+  [data-slide=rights-groups] .db-compare table { height:auto; }
+  [data-slide=grant-form] .capture img { width:auto; max-height:39svh; }
+  .db-schema { grid-template-columns:minmax(0,1fr) 19% minmax(0,1fr); font-size:clamp(12px,3.85vw,17px); }
+}

@@ -113,6 +113,28 @@ ELSE
     Total <- Quantity * 8.00
 ENDIF
 OUTPUT Total`, [{ input: [4], output: [32] }, { input: [5], output: [37.5] }, { input: [6], output: [45] }]),
+  ticketTotal: program(`
+DECLARE Quantity : INTEGER
+DECLARE Total : REAL
+INPUT Quantity
+Total <- Quantity * 25.00
+OUTPUT Total`, [{ input: [3], output: [75] }]),
+  sumTwo: program(`
+DECLARE I, Value, Total : INTEGER
+Total <- 0
+FOR I <- 1 TO 2
+    INPUT Value
+    Total <- Total + Value
+NEXT I
+OUTPUT Total`, [{ input: [4, -1], output: [3] }]),
+  sumThree: program(`
+DECLARE Index, Quantity, Total : INTEGER
+Total <- 0
+FOR Index <- 1 TO 3
+    INPUT Quantity
+    Total <- Total + Quantity
+NEXT Index
+OUTPUT Total`, [{ input: [2, 1, 3], output: [6] }]),
   sumFour: program(`
 DECLARE Index : INTEGER
 DECLARE Value : INTEGER

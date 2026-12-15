@@ -1,0 +1,61 @@
+.activity-entry { appearance:none; display:inline; border:0; padding:3px 0; border-radius:0; background:transparent; font:inherit; font-size:.85em; font-weight:650; text-align:left; cursor:pointer; }
+#activity-viewer { width:min(1000px,96vw); max-height:94svh; color:#203c36; }
+#activity-viewer .dialog-head { position:sticky; top:0; z-index:2; background:var(--paper,#fafaf3); }
+#activity-viewer .activity-body { padding:12px clamp(12px,2vw,24px) 20px; font-size:clamp(16px,1.4vw,19px); line-height:1.32; }
+#activity-viewer button, #activity-viewer :is(input,select,textarea) { font:inherit; }
+#activity-viewer :is(input,select,textarea) { color:inherit; min-width:0; width:100%; padding:4px 6px; border:1px solid #adb9a7; border-radius:4px; background:white; }
+#activity-viewer [hidden] { display:none!important; }
+#activity-viewer :is(h3,h4,h5) { font-family:inherit; margin:6px 0; font-size:1.1em; line-height:1.2; }
+#activity-viewer .s6-lab-controls { display:flex; flex-wrap:wrap; align-items:start; gap:8px 16px; margin-bottom:10px; }
+#activity-viewer .s6-lab-field { display:grid; flex:1 1 130px; max-width:330px; font-size:.93em; gap:2px; }
+#activity-viewer .s6-parity-modes { width:100%; display:flex; gap:6px; }
+#activity-viewer [role=tab][aria-selected=true] { background:#254b40; color:white; }
+#activity-viewer .s6-lab-stepbar, #activity-viewer .s6-key-step-heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; }
+#activity-viewer .s6-lab-stepbar { justify-content:space-between; border-block:1px solid var(--line); padding:6px 0; }
+#activity-viewer [data-s6-progress], #activity-viewer .s6-key-step { font:600 .88em/1.3 ui-monospace,monospace; }
+#activity-viewer .s6-lab-actions, #activity-viewer .s6-key-actions { display:flex; flex-wrap:wrap; gap:6px; }
+#activity-viewer .s6-lab-actions button, #activity-viewer .s6-key-actions button, #activity-viewer .s6-parity-modes button { min-height:36px; padding:4px 11px; }
+#activity-viewer .s6-key-actions button { display:inline-flex; align-items:center; gap:5px; }
+#activity-viewer [data-s6-key-navigation] { justify-content:flex-end; }
+#activity-viewer .s6-key-flow svg { width:20px; height:20px; flex:none; }
+#activity-viewer .s6-key-explanation, #activity-viewer .s6-lab-explanation { margin:6px 0; }
+#activity-viewer :is(.s6-reading,.s6-key-register,.s6-bit-grid) { width:100%; table-layout:fixed; border-collapse:collapse; font-size:1em; font-variant-numeric:tabular-nums; }
+#activity-viewer caption { font-weight:700; text-align:left; padding:7px 0 3px; }
+#activity-viewer :is(th,td) { border:1px solid #bdcec2; padding:.27em .45em; overflow-wrap:anywhere; }
+#activity-viewer th { text-align:left; background:#edf2e6; }
+#activity-viewer .s6-reading-selected, #activity-viewer .s6-rule-match { background:#275747; color:white; }
+#activity-viewer .s6-bit-grid { text-align:center; }
+#activity-viewer .s6-bit-grid :is(th,td) { text-align:center; padding:.25em .05em; }
+#activity-viewer .s6-bit-grid :is(th,td):first-child { width:4.7em; }
+#activity-viewer .s6-bit-grid :is(button,small,span) { max-width:100%; }
+#activity-viewer .s6-bit-grid button { width:100%; min-height:32px; padding:1px; }
+#activity-viewer .s6-checking-bit { background:#e0eff9; }
+#activity-viewer .s6-result-fail, #activity-viewer .s6-bit-mark { color:#8c3719; font-weight:bold; }
+#activity-viewer .s6-result-pass { color:#225c3e; }
+#activity-viewer .s6-lab-error { color:#8c3719; }
+#activity-viewer .s6-key-prompt, #activity-viewer [data-s6-result] { margin-top:8px; }
+#activity-viewer .activity-recap { margin-top:12px; }
+#activity-viewer .activity-recap ol { padding-left:1.5em; }
+#activity-viewer pre { max-width:100%; white-space:pre-wrap; }
+#activity-viewer .map-window { overflow:auto; max-height:65svh; margin-block:6px; }
+#activity-viewer .map-window svg { width:100%; min-width:740px; height:auto; }
+#activity-viewer [data-map-step="0"] .map-window svg { display:block; min-width:0; max-height:51svh; }
+#activity-viewer .activity-map a { display:inline-block; margin-top:6px; color:var(--pine); text-decoration:underline; }
+@media (max-width:650px) {
+  #activity-viewer { width:100vw; max-width:100vw; max-height:100svh; border-radius:0; }
+  #activity-viewer .dialog-head { padding:8px 12px; }
+  #activity-viewer .dialog-head h2 { font-size:21px; }
+  #activity-viewer .activity-body { padding:8px 10px 14px; font-size:15px; }
+  #activity-viewer .s6-lab-controls { gap:5px 8px; }
+  #activity-viewer .s6-lab-stepbar { gap:5px; }
+  #activity-viewer .s6-lab-actions button { min-height:34px; padding:3px 7px; }
+  #activity-viewer .s6-bit-grid { font-size:12px; }
+}
+
+#activity-viewer .map-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 10px; margin:6px 0; }
+#activity-viewer [data-map-scale] { min-height:34px; padding:3px 10px; }
+#activity-viewer .map-magnified .map-window svg { min-width:1200px; max-height:none; }
+@media (max-width:650px) {
+  #activity-viewer .s6-key-register { font-size:14px; }
+  #activity-viewer .s6-key-register :is(td,th) { padding:.32em .2em; }
+}

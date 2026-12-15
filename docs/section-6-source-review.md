@@ -1,5 +1,10 @@
 # Section 6 source review
 
+## Approved presentation · 14 December 2026
+
+The [question-by-question source audit](../web/course-v3/section-6/papers/sources.json) records the six 2023–2025 sessions, QP and MS page numbers, marks, prerequisites and direct-evidence gaps. The [published extract register](../web/course-v3/section-6/papers/sources.json) identifies the 17 groups and their 46 images. These include two Paper 2 transfer questions on date checks and check digits. The notes below retain the sources and image credits from the supplementary lessons.
+
+
 ## Worm syllabus scope and real threat images, 2026-12-08
 
 The live Cambridge [2027–2029 syllabus, Version 3](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=24) was checked against the [official update](https://www.cambridgeinternational.org/Images/747147-2027-2029-syllabus-update.pdf). Page 24, AS section 6.1, names malware (virus, spyware), hackers, phishing and pharming; neither worm nor worms appears in the complete document. Page 11 maps AS to Papers 1–2 and sections 1–12. The 2024–2025 and 2026 official syllabuses have the same p24 threat list. This supports treating worm as unlisted supplementary material, not claiming that the word can never appear in an examination scenario. No new compulsory worm topic was added.

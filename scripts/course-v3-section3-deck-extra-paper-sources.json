@@ -1,0 +1,717 @@
+{
+  "additions": [
+    {
+      "id": "E3P01",
+      "lesson": 17,
+      "commandWord": "Describe / Identify",
+      "objectiveIds": [
+        "S3.05.A02",
+        "S3.06.A03",
+        "S3.06.A04"
+      ],
+      "sourceType": "past-paper",
+      "syllabusCode": "9618",
+      "year": 2023,
+      "series": "May/June",
+      "component": 11,
+      "parts": [
+        {
+          "part": "4(a)(i)",
+          "marks": 2
+        },
+        {
+          "part": "4(a)(ii)",
+          "marks": 2
+        }
+      ],
+      "marks": 4,
+      "sourceRef": "Cambridge 9618/11 · May/June 2023 · 4(a)(i), 4(a)(ii)",
+      "inserts": [],
+      "ms": {
+        "filename": "9618_s23_ms_11.pdf",
+        "sha256": "9955c377d09a08b7def28b097d0f1a2247d7097b30d59b525eaf73805055898c",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p01-ms-1.png",
+            "page": 7,
+            "bbox": [
+              44,
+              65,
+              552,
+              280
+            ],
+            "width": 1068,
+            "height": 452,
+            "sha256": "c73dd817c7603a737db7e5a9014145767cae3d90995dc6f9b0012ea224d072ac"
+          }
+        ]
+      },
+      "qp": {
+        "filename": "9618_s23_qp_11.pdf",
+        "sha256": "547b5fef50d13125e25642bef9a06c8e96b63e27a742b045043543a87b3c0843",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p01-qp-1.png",
+            "page": 10,
+            "bbox": [
+              44,
+              58,
+              552,
+              441
+            ],
+            "width": 1068,
+            "height": 806,
+            "sha256": "5e33b7c7f8d2d3dcdb964811eb19aace6a8f02322711725688179099d5db51b4"
+          }
+        ]
+      },
+      "extractReview": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "reviewer": "Codex",
+        "method": "Rendering the recorded PDF regions with PyMuPDF 1.27.2.3 reproduced the approved PNG extracts byte for byte.",
+        "renderScale": 2.1,
+        "cropSpecSha256": "09a9c717167650a853af0dcb85b6dd0eea106b1f8ecc166b654962377d64a8e9"
+      }
+    },
+    {
+      "id": "E3P02",
+      "lesson": 16,
+      "commandWord": "Describe",
+      "objectiveIds": [
+        "S3.03.A05",
+        "S3.03.A06"
+      ],
+      "sourceType": "past-paper",
+      "syllabusCode": "9618",
+      "year": 2023,
+      "series": "May/June",
+      "component": 11,
+      "parts": [
+        {
+          "part": "4(b)",
+          "marks": 4
+        }
+      ],
+      "marks": 4,
+      "sourceRef": "Cambridge 9618/11 · May/June 2023 · 4(b)",
+      "inserts": [],
+      "ms": {
+        "filename": "9618_s23_ms_11.pdf",
+        "sha256": "9955c377d09a08b7def28b097d0f1a2247d7097b30d59b525eaf73805055898c",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p02-ms-1.png",
+            "page": 7,
+            "bbox": [
+              44,
+              281,
+              552,
+              395
+            ],
+            "width": 1068,
+            "height": 240,
+            "sha256": "494603c796f0c07d26b8eea869628d4d47285f0feadd2a0c41ceffc29d218d6d"
+          }
+        ]
+      },
+      "qp": {
+        "filename": "9618_s23_qp_11.pdf",
+        "sha256": "547b5fef50d13125e25642bef9a06c8e96b63e27a742b045043543a87b3c0843",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p02-qp-1.png",
+            "page": 10,
+            "bbox": [
+              44,
+              58,
+              552,
+              118
+            ],
+            "width": 1068,
+            "height": 127,
+            "sha256": "d66b6cbbf488626f149e1605912420842474ab6f8ee36202ad465ab568f05e92"
+          },
+          {
+            "asset": "/course-v3/section-3/papers/e3p02-qp-2.png",
+            "page": 10,
+            "bbox": [
+              44,
+              444,
+              552,
+              730
+            ],
+            "width": 1068,
+            "height": 601,
+            "sha256": "01ab7e1d68478c5b0347c268c7ab313861e71137debafc03acf8ef4f2a489235"
+          }
+        ]
+      },
+      "extractReview": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "reviewer": "Codex",
+        "method": "Rendering the recorded PDF regions with PyMuPDF 1.27.2.3 reproduced the approved PNG extracts byte for byte.",
+        "renderScale": 2.1,
+        "cropSpecSha256": "544c9fddd41a64187597f82565791c138ea6a12acff0d8e98d1dab4c8a5a6520"
+      }
+    },
+    {
+      "id": "E3P03",
+      "lesson": 17,
+      "commandWord": "Explain",
+      "objectiveIds": [
+        "S3.07.A03"
+      ],
+      "sourceType": "past-paper",
+      "syllabusCode": "9618",
+      "year": 2024,
+      "series": "May/June",
+      "component": 12,
+      "parts": [
+        {
+          "part": "2(c)",
+          "marks": 3
+        }
+      ],
+      "marks": 3,
+      "sourceRef": "Cambridge 9618/12 · May/June 2024 · 2(c)",
+      "inserts": [],
+      "ms": {
+        "filename": "9618_s24_ms_12.pdf",
+        "sha256": "27327b88c438432d5af97553d3ac09dcfe42f0a35c8d2556fdc9bd90959c7ea0",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p03-ms-1.png",
+            "page": 4,
+            "bbox": [
+              44,
+              420,
+              552,
+              564
+            ],
+            "width": 1068,
+            "height": 303,
+            "sha256": "757b8dbbdf6c40c2965144798769c5f8d98885d16f512bed4524e3062ad58e14"
+          }
+        ]
+      },
+      "qp": {
+        "filename": "9618_s24_qp_12.pdf",
+        "sha256": "871b047e73c2ce0dd3c2dd1c47b7d4e176c886e61af08ffe12c6b9734285d3de",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p03-qp-1.png",
+            "page": 3,
+            "bbox": [
+              44,
+              58,
+              552,
+              92
+            ],
+            "width": 1068,
+            "height": 73,
+            "sha256": "7efb8583d69836476948942be9acb1680628f016cd5bbd71db80b605d23b6046"
+          },
+          {
+            "asset": "/course-v3/section-3/papers/e3p03-qp-2.png",
+            "page": 3,
+            "bbox": [
+              44,
+              537,
+              552,
+              758
+            ],
+            "width": 1068,
+            "height": 465,
+            "sha256": "61786e354a1b7b15fd6391398bb8d18f0872ac7fdfe3202f4d3f771d181547ab"
+          }
+        ]
+      },
+      "extractReview": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "reviewer": "Codex",
+        "method": "Rendering the recorded PDF regions with PyMuPDF 1.27.2.3 reproduced the approved PNG extracts byte for byte.",
+        "renderScale": 2.1,
+        "cropSpecSha256": "96bd974a63b5db6788693039a45aace4ebe89d0d3d7a2866d319137dcc31b44b"
+      }
+    },
+    {
+      "id": "E3P04",
+      "lesson": 20,
+      "commandWord": "Write",
+      "objectiveIds": [
+        "S3.10.A10"
+      ],
+      "sourceType": "past-paper",
+      "syllabusCode": "9618",
+      "year": 2025,
+      "series": "October/November",
+      "component": 12,
+      "parts": [
+        {
+          "part": "9(a)",
+          "marks": 2
+        }
+      ],
+      "marks": 2,
+      "sourceRef": "Cambridge 9618/12 · October/November 2025 · 9(a)",
+      "inserts": [],
+      "ms": {
+        "filename": "9618_w25_ms_12.pdf",
+        "sha256": "4fd455f74ae4abf71a8796095c912a06c77239d6d5a6679ce05ceff1032e7dd8",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p04-ms-1.png",
+            "page": 10,
+            "bbox": [
+              44,
+              637,
+              552,
+              765
+            ],
+            "width": 1068,
+            "height": 270,
+            "sha256": "38a4bddf0367edc19609e1e4004613c769ee5e8d1bd8564090bd5896cb8f716a"
+          }
+        ]
+      },
+      "qp": {
+        "filename": "9618_w25_qp_12.pdf",
+        "sha256": "ea65e75a4182f991cb2117827ee5c6734365b2c5e78686c6d6ef1e00d48fe65b",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p04-qp-1.png",
+            "page": 14,
+            "bbox": [
+              44,
+              59,
+              552,
+              256
+            ],
+            "width": 1068,
+            "height": 415,
+            "sha256": "e9c7ef844c26fbea3d88371a3081d707a7effb0972bfeb3382992d7e71d7f3a5"
+          }
+        ]
+      },
+      "extractReview": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "reviewer": "Codex",
+        "method": "Rendering the recorded PDF regions with PyMuPDF 1.27.2.3 reproduced the approved PNG extracts byte for byte.",
+        "renderScale": 2.1,
+        "cropSpecSha256": "ffe6d5bf57a4646c1a3d559395a5f621026e2987a96666e65b72a35d4f99d13f"
+      }
+    },
+    {
+      "id": "E3P05",
+      "lesson": 20,
+      "commandWord": "Identify",
+      "objectiveIds": [
+        "S3.10.A09"
+      ],
+      "sourceType": "past-paper",
+      "syllabusCode": "9618",
+      "year": 2025,
+      "series": "October/November",
+      "component": 12,
+      "parts": [
+        {
+          "part": "9(b)",
+          "marks": 2
+        }
+      ],
+      "marks": 2,
+      "sourceRef": "Cambridge 9618/12 · October/November 2025 · 9(b)",
+      "inserts": [],
+      "ms": {
+        "filename": "9618_w25_ms_12.pdf",
+        "sha256": "4fd455f74ae4abf71a8796095c912a06c77239d6d5a6679ce05ceff1032e7dd8",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p05-ms-1.png",
+            "page": 11,
+            "bbox": [
+              44,
+              65,
+              552,
+              163
+            ],
+            "width": 1068,
+            "height": 207,
+            "sha256": "29399847a6f9c1f77902d028379a36de9af4bd7f45cad039ea66f6b01ee625cc"
+          }
+        ]
+      },
+      "qp": {
+        "filename": "9618_w25_qp_12.pdf",
+        "sha256": "ea65e75a4182f991cb2117827ee5c6734365b2c5e78686c6d6ef1e00d48fe65b",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p05-qp-1.png",
+            "page": 14,
+            "bbox": [
+              44,
+              261,
+              552,
+              673
+            ],
+            "width": 1068,
+            "height": 866,
+            "sha256": "5884ef26a02ebb5e8ba53a575cd747141e626527aa240d0d4804c7fadea9346a"
+          }
+        ]
+      },
+      "extractReview": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "reviewer": "Codex",
+        "method": "Rendering the recorded PDF regions with PyMuPDF 1.27.2.3 reproduced the approved PNG extracts byte for byte.",
+        "renderScale": 2.1,
+        "cropSpecSha256": "7dec493d3bb247523ca558796abc0c46db7aa8c6946da134fa2c5333f6f67af7"
+      }
+    },
+    {
+      "id": "E3P06",
+      "lesson": 20,
+      "commandWord": "Write",
+      "objectiveIds": [
+        "S3.10.A10"
+      ],
+      "sourceType": "past-paper",
+      "syllabusCode": "9618",
+      "year": 2025,
+      "series": "October/November",
+      "component": 11,
+      "parts": [
+        {
+          "part": "3(b)",
+          "marks": 2
+        }
+      ],
+      "marks": 2,
+      "sourceRef": "Cambridge 9618/11 · October/November 2025 · 3(b)",
+      "inserts": [],
+      "ms": {
+        "filename": "9618_w25_ms_11.pdf",
+        "sha256": "64b2928b1348598cd0be2cda8014405264f0a4303b73665633e4e297217056f4",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p06-ms-1.png",
+            "page": 7,
+            "bbox": [
+              44,
+              258,
+              552,
+              373
+            ],
+            "width": 1068,
+            "height": 243,
+            "sha256": "125f20d7aa0d19a9d9ed0eb28e5ed74de764f90f908a88a365b0197757e0602d"
+          }
+        ]
+      },
+      "qp": {
+        "filename": "9618_w25_qp_11.pdf",
+        "sha256": "2fe1691a0eff789ac686121aac0ae4e7cb3852f9bd321a6542dc6b82fbedf616",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p06-qp-1.png",
+            "page": 7,
+            "bbox": [
+              44,
+              395,
+              552,
+              678
+            ],
+            "width": 1068,
+            "height": 595,
+            "sha256": "154aeca8866c0a930aae89990843cd413e0a1e786c5108df9f510cf9b3974565"
+          }
+        ]
+      },
+      "extractReview": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "reviewer": "Codex",
+        "method": "Rendering the recorded PDF regions with PyMuPDF 1.27.2.3 reproduced the approved PNG extracts byte for byte.",
+        "renderScale": 2.1,
+        "cropSpecSha256": "dcfbc6fabd2336e19e4bd7b817cf8247597a827bfadd6828b3714d098af21d82"
+      }
+    },
+    {
+      "id": "E3P07",
+      "lesson": 20,
+      "commandWord": "Complete",
+      "objectiveIds": [
+        "S3.10.A09"
+      ],
+      "sourceType": "past-paper",
+      "syllabusCode": "9618",
+      "year": 2023,
+      "series": "May/June",
+      "component": 13,
+      "parts": [
+        {
+          "part": "1(b)",
+          "marks": 2
+        }
+      ],
+      "marks": 2,
+      "sourceRef": "Cambridge 9618/13 · May/June 2023 · 1(b)",
+      "inserts": [],
+      "ms": {
+        "filename": "9618_s23_ms_13.pdf",
+        "sha256": "e42d1cc9bdc1e41f9c08fa51f98bdc024d3a0b2984c98b50742f810a6c6762fd",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p07-ms-1.png",
+            "page": 3,
+            "bbox": [
+              44,
+              110,
+              552,
+              374
+            ],
+            "width": 1068,
+            "height": 555,
+            "sha256": "2bc902f9d914282492dfa39bb1dc2502aabe76e537fcc1b3ccb66bf782f8a3cf"
+          }
+        ]
+      },
+      "qp": {
+        "filename": "9618_s23_qp_13.pdf",
+        "sha256": "b53ac2c6e575164af41410a1f4620a102aa2de42ed51fd9bfb586e24221f0d90",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p07-qp-1.png",
+            "page": 2,
+            "bbox": [
+              44,
+              265,
+              557,
+              800
+            ],
+            "width": 1078,
+            "height": 1124,
+            "sha256": "d2bbfc0e582c51469b4220f967d5d6190ac3a36f49b0840774aab0fa45513db8"
+          }
+        ]
+      },
+      "extractReview": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "reviewer": "Codex",
+        "method": "Rendering the recorded PDF regions with PyMuPDF 1.27.2.3 reproduced the approved PNG extracts byte for byte.",
+        "renderScale": 2.1,
+        "cropSpecSha256": "c6dd9401b556449ae328869d19dc9645cb5e57821c15dab5c9c44f1d5c0caf69"
+      }
+    },
+    {
+      "id": "E3P08",
+      "lesson": 20,
+      "commandWord": "Write",
+      "objectiveIds": [
+        "S3.10.A10"
+      ],
+      "sourceType": "past-paper",
+      "syllabusCode": "9618",
+      "year": 2024,
+      "series": "October/November",
+      "component": 11,
+      "parts": [
+        {
+          "part": "5(b)",
+          "marks": 2
+        }
+      ],
+      "marks": 2,
+      "sourceRef": "Cambridge 9618/11 · October/November 2024 · 5(b)",
+      "inserts": [],
+      "ms": {
+        "filename": "9618_w24_ms_11.pdf",
+        "sha256": "e9674e802b5b850509834b1ab1b84008740729d668ae844e9b0142607dbdf1a2",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p08-ms-1.png",
+            "page": 8,
+            "bbox": [
+              44,
+              534,
+              552,
+              596
+            ],
+            "width": 1068,
+            "height": 131,
+            "sha256": "6454d4e2b4c224458d4570a8cdfe1b526b290d8af8f956d584e68b19a1188b1d"
+          }
+        ]
+      },
+      "qp": {
+        "filename": "9618_w24_qp_11.pdf",
+        "sha256": "94d1aed5bc14f0a3fd60da0e932cf5b8b40bd8342550ff0254c19afe89001ef7",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p08-qp-1.png",
+            "page": 11,
+            "bbox": [
+              44,
+              60,
+              552,
+              222
+            ],
+            "width": 1068,
+            "height": 341,
+            "sha256": "50686951ce1dc7e7132ec42f698f73813ae244141f686dfae096341b580f754d"
+          },
+          {
+            "asset": "/course-v3/section-3/papers/e3p08-qp-2.png",
+            "page": 12,
+            "bbox": [
+              44,
+              61,
+              552,
+              614
+            ],
+            "width": 1068,
+            "height": 1162,
+            "sha256": "19ae08b26c21c750028d5532b371d7dbe9ad767afd52440a9823ce5b91674335"
+          }
+        ]
+      },
+      "extractReview": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "reviewer": "Codex",
+        "method": "Rendering the recorded PDF regions with PyMuPDF 1.27.2.3 reproduced the approved PNG extracts byte for byte.",
+        "renderScale": 2.1,
+        "cropSpecSha256": "24a08702ee1b486225f7a804b8a3f0ee0b1c288d654b334fbf28dab0acc6fef1"
+      }
+    },
+    {
+      "id": "E3P09",
+      "lesson": 17,
+      "commandWord": "Explain",
+      "objectiveIds": [
+        "S3.06.A02",
+        "S3.06.A03",
+        "S3.06.A04"
+      ],
+      "sourceType": "past-paper",
+      "syllabusCode": "9618",
+      "year": 2023,
+      "series": "October/November",
+      "component": 13,
+      "parts": [
+        {
+          "part": "7(a)",
+          "marks": 2
+        }
+      ],
+      "marks": 2,
+      "sourceRef": "Cambridge 9618/13 · October/November 2023 · 7(a)",
+      "inserts": [],
+      "ms": {
+        "filename": "9618_w23_ms_13.pdf",
+        "sha256": "c658537dc541755e6829581b37db83a5f9ae4958d765a885732383b5015d12f6",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p09-ms-1.png",
+            "page": 7,
+            "bbox": [
+              44,
+              338,
+              557,
+              454
+            ],
+            "width": 1078,
+            "height": 245,
+            "sha256": "a128bb94154e4fdb87fd89cb0d32c8375fd27219b0176ea592f9a03a11fa3aaf"
+          }
+        ]
+      },
+      "qp": {
+        "filename": "9618_w23_qp_13.pdf",
+        "sha256": "90c2b773f5d16f13ca83a637ca047c2afa31a7a7dad0664fe8522616a9ab3a4e",
+        "extracts": [
+          {
+            "asset": "/course-v3/section-3/papers/e3p09-qp-1.png",
+            "page": 10,
+            "bbox": [
+              44,
+              58,
+              557,
+              237
+            ],
+            "width": 1078,
+            "height": 377,
+            "sha256": "dc59e3f0fd0cc9ac0c642d617a043dc8a8340bb8a74692884fe7317ce4fce542"
+          }
+        ]
+      },
+      "extractReview": {
+        "status": "verified",
+        "date": "2026-12-11",
+        "reviewer": "Codex",
+        "method": "Rendering the recorded PDF regions with PyMuPDF 1.27.2.3 reproduced the approved PNG extracts byte for byte.",
+        "renderScale": 2.1,
+        "cropSpecSha256": "d2cb4dc59002b3bc6072f3d2121a7f849a8ceb151effc1e8f8b751ebc7f2edc8"
+      }
+    }
+  ],
+  "figures": {
+    "E3P04": [
+      {
+        "kind": "qp",
+        "asset": "/course-v3/section-3/papers/e3p04-figure-qp-1.png",
+        "page": 14,
+        "bbox": [
+          76,
+          81,
+          530,
+          204
+        ],
+        "width": 954,
+        "height": 259,
+        "sha256": "062c250fbfd175f5a8a7a4f8e26306425afd5c9eb73ea8463cfe73560f118f79",
+        "renderScale": 2.1
+      }
+    ],
+    "E3P07": [
+      {
+        "kind": "qp",
+        "asset": "/course-v3/section-3/papers/e3p07-figure-qp-1.png",
+        "page": 2,
+        "bbox": [
+          76,
+          290,
+          548,
+          502
+        ],
+        "width": 992,
+        "height": 446,
+        "sha256": "e15f474440988503198b4f33ddb24474b2a92a74036894ee162d055d46765e8c",
+        "renderScale": 2.1
+      }
+    ],
+    "E028": [
+      {
+        "kind": "ms",
+        "asset": "/course-v3/section-3/papers/e028-figure-ms-1.png",
+        "page": 8,
+        "bbox": [
+          125,
+          376,
+          435,
+          476
+        ],
+        "width": 652,
+        "height": 211,
+        "sha256": "498f254efb8f7c3dc72c8fa8ee7ef13c91a31f5007383d96b0a64c3431aee64a",
+        "renderScale": 2.1
+      }
+    ]
+  }
+}

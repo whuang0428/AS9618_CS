@@ -1,5 +1,26 @@
 # Section 6 implementation and acceptance
 
+## 2026-12-15 题前教学复核
+
+逐卷对照 [9618 考纲 2027–2029 V3 第 24 页](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=24) 与 2023–2025 年 5/6 月和 10/11 月 11、12、13 卷共 18 套题干和评分标准，含跨章小问。以下列出本轮修订依据，后文保留此前验收记录。
+
+**补充核对（不计入 36 套统计）**　[9618/11 O/N 2021 Q2(a)–(c) 题卷与评分标准](https://ciebuddy.com/mark-schemes/9618/w21-11)。原题考数据安全与完整性的区别、录入检查以及恶意软件。对照 [S6.02 的保护对象](../web/course-v3/section-6/index.html#system-and-data)再自拟追问。文件仍完好但主机无法提供服务时，受影响的是哪个对象？后一问用于检查系统可用性，单独记录。
+
+- **6.2** 考纲 Notes 列出七项 validation 方法。9618/13 M/J 2023 Q4(d)(i)（QP 第 7–9 页，MS 第 7 页）已经给定 presence，长度、格式和 type check 任选两项，说明规则各得 1 分。9618/12 M/J 2023 Q2(c)(i)（MS 第 4 页）也接受 alphanumeric type check，且将 look-up 和 existence 作为同一检查。[题前演示](../web/course-v3/section-6/index.html#type-check) 让学生判断 A10123 是否符合 AA9999 及 42.5 是否可记为整数分数。[八项对照](../web/course-v3/section-6/index.html#validation-methods-summary) 标明 type check 的真题来源，[剧院座位题](../web/course-v3/section-6/index.html#type-transfer) 和 [阅读版 S6-L05-Q3](../web/course-v3/section-6/reading.html#s6-l05-q3) 分别检验两种情境。
+- 9618/13 O/N 2025 Q7(e)（MS 第 12 页）的三段判断分别对应范围、存在、格式，见 [辨认检查规则](../web/course-v3/section-6/index.html#validation-algorithms)。另核 9618/23 M/J 2023 Q2(b)(i) 的日期上限及 9618/21 O/N 2025 Q6(a) 的校验位漏检。
+- **6.1** 9618/12 M/J 2024 Q3(a)(i)（QP、MS 均第 5 页）允许防火墙或代理服务器，选一项并描述其工作过程。[代理服务器](../web/course-v3/section-6/index.html#proxy-server) 对比访客请求和员工请求，服务器只接受代理直接连接。代理以自己的 IP 转发获准的请求，检查回包。[总结](../web/course-v3/section-6/index.html#firewall-scanners-summary) 后用 [图书馆题](../web/course-v3/section-6/index.html#proxy-transfer) 检查因果链。
+- 9618/13 M/J 2025 Q3(b)、9618/12 O/N 2025 Q5(e)、9618/13 O/N 2025 Q5(d) 要随威胁或受保护对象选择措施。[降低风险](../web/course-v3/section-6/index.html#risk-reduction-summary) 提醒签名扫描可能漏掉新病毒。[保护对象](../web/course-v3/section-6/index.html#data-safeguards) 讲解加密 VPN、物理访问控制、双因素认证和受限数据库视图。课件共 81 页、23 张总结、17 组真题、11 道自拟题。
+
+## Approved presentation · 14 December 2026
+
+[Open the formal presentation](../web/course-v3/section-6/index.html). Its 75 slides include 22 directly accessible summaries, 17 past-paper groups and eight independent teacher-written tasks. [The classroom review](../teacher/index.html#chapter/6) records the tested states and [the syllabus coverage](../teacher/index.html#goals/6) maps both columns of Section 6. The [reading edition](../web/course-v3/section-6/reading.html) covers Lessons 033–037 without JavaScript. [Data Security](../web/course-v3/section-6/checkpoints.html#security) and [Data Integrity](../web/course-v3/section-6/checkpoints.html#integrity) provide the two printable checkpoints. The chapter ZIP opens from its root `index.html` after extraction.
+
+Slides 11, 23–25 and 30–32 display the ten reviewed teaching images where students use them. Select **Enlarge** to inspect the full frame and its source, then **Actual size** to read fine detail. The anti-virus slide places the ClamTk test-file detection beside the quarantine and deletion records. All ten images and the password flash run from the main chapter files. Both the published deck and the review copy were tested offline without the supplementary lessons. [Open the anti-virus slide](../web/course-v3/section-6/index.html#antivirus-response)
+
+Twelve activities and references open on their teaching slides, including the full signature diagram, the key-choice activities and the editable parity and checksum tools. Existing lesson and presentation bookmarks resolve to the corresponding slide, activity, reading section or checkpoint. When the interaction has a different sequence, it opens at the first decision. Both offline ZIP files use only the current chapter resources.
+
+The following dated notes document earlier releases. Their test totals and archive sizes refer to those releases.
+
 ## Five real threat-image screens, 2026-12-08
 
 Virus, spyware, hackers, phishing and pharming now each have a sourced photograph or software/email/DNS screenshot, a short caption and an enlargement control in Lesson 035. The original process diagrams remain. Each image has its own presentation screen, taking the chapter from 77 to **82 screens**, without invalidating existing material bookmarks. The tall phishing email has three large visual cues beside it on desktop; the original image is unchanged and can be enlarged for reading. Full source/licence details remain accessible, and all five assets are included in the offline archive. The syllabus finding about worm and the precise limits of each image are recorded in the source review.
@@ -127,7 +148,7 @@ node --test scripts/course-v3-section6-key-browser.test.mjs
 
 All eight published experiment instances passed next/back/reset, 42 input/option changes, enlargement/return, navigation, reading-mode changes, parity bit controls and error recovery in Chrome; no click failure or page error was reproduced. Signature, firewall, block parity and checksum explanations now separate the process steps. The optional XOR recall uses short binary lines and separate rule/result/recovery items; the whole calculation fits at 390px. Desktop/narrow screenshots were inspected. Content-based resource URLs now prevent stale cached scripts/styles across Sections 4–8. The full integration run passed 600 tests, with no failures and one optional S5 public-PDF skip. No model meaning, original question or existing workspace was changed; trial teaching and physical projection remain unverified.
 
-Reviewed 2026-11-16. Implements the approved [redesign plan](section-6-beginner-redesign-plan.md). Original question selection, source pages, assessment limits and crop provenance are documented in the [source review](section-6-source-review.md).
+Reviewed 2026-11-16. Implements the approved redesign plan (archived as `docs/section-6-beginner-redesign-plan.md`). Original question selection, source pages, assessment limits and crop provenance are documented in the [source review](section-6-source-review.md).
 
 ## Delivered teaching sequence
 

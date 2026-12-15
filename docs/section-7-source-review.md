@@ -1,5 +1,11 @@
 # Section 7 source verification
 
+## Approved presentation · 14 December 2026
+
+The [current source audit](../web/course-v3/section-7/papers/sources.json) lists 17 groups, 19 assessed parts and 55 marks. The [published register](../web/course-v3/section-7/papers/sources.json) identifies the source PDFs and 41 extracts. The [coverage notes](../teacher/index.html#goals/7) distinguish taught examples, recall and transfer. The eight teacher-written tasks carry a separate 30 marks.
+
+## Historical record for the supplementary lessons
+
 Updated on 2026-11-16 for the five-subsection rebuild. This is a working source record; student explanations and original QP/MS extracts remain separately labelled.
 
 ## Official syllabus and teaching scope

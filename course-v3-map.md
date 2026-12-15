@@ -19,7 +19,7 @@ The six stable routes are topic containers, not six fixed lessons. The beginner 
 
 ## Section 2 — Communication
 
-Paper 1.
+Paper 1. The [Communication presentation](web/course-v3/section-2/index.html) opens the chapter. The eight lesson links below open its corresponding topics.
 
 - [Lesson 007 · S2-L01 · Network purpose, models and client types](web/course-v3/lesson-007/) — S2.01, S2.02, S2.03
 - [Lesson 008 · S2-L02 · Topologies, packet paths and design choices](web/course-v3/lesson-008/) — S2.04, S2.05
@@ -32,7 +32,7 @@ Paper 1.
 
 ## Section 3 — Hardware
 
-Paper 1.
+Paper 1. The [Hardware presentation](web/course-v3/section-3/index.html) opens the chapter. Lessons 015–020 open the six teaching units.
 
 - [Lesson 015 · S3-L01 · Input, output, storage and embedded systems](web/course-v3/lesson-015/) — S3.01, S3.02
 - [Lesson 016 · S3-L02 · How input, output and storage devices work](web/course-v3/lesson-016/) — S3.03
@@ -43,7 +43,7 @@ Paper 1.
 
 ## Section 4 — Processor fundamentals
 
-Paper 1.
+Paper 1. The [Processor Fundamentals presentation](web/course-v3/section-4/index.html) opens the chapter. Lessons 021–027 open the seven teaching units. Bus transactions begin in Lesson 021 before the performance comparisons in Lesson 022.
 
 - [Lesson 021 · S4-L01 · Von Neumann architecture, CPU components and registers](web/course-v3/lesson-021/) — S4.01, S4.02, S4.03
 - [Lesson 022 · S4-L02 · System buses, ports and processor performance](web/course-v3/lesson-022/) — S4.04, S4.05, S4.06
@@ -55,7 +55,7 @@ Paper 1.
 
 ## Section 5 — System software
 
-Paper 1.
+Paper 1. Open the [System Software presentation](web/course-v3/section-5/index.html) to teach the chapter in order. The five lesson links below open their corresponding topics. Contents → Summaries only lists the 12 answer-writing summaries.
 
 - [Lesson 028 · S5-L01 · Why operating systems are required](web/course-v3/lesson-028/) — S5.01
 - [Lesson 029 · S5-L02 · Utility software, libraries and linked files](web/course-v3/lesson-029/) — S5.02, S5.03
@@ -75,23 +75,23 @@ Paper 1.
 
 ## Section 7 — Ethics and ownership
 
-Paper 1.
+Paper 1. Open the [Ethics and ownership presentation](web/course-v3/section-7/index.html) for all five topics. Select **Contents → Summaries only** for the 15 summaries.
 
-- [Lesson 038 · S7-L01 · Professional ethics and professional bodies](web/course-v3/lesson-038/) — S7.01, S7.02
-- [Lesson 039 · S7-L02 · Ethical decisions and their consequences](web/course-v3/lesson-039/) — S7.03
-- [Lesson 040 · S7-L03 · Copyright and software licences](web/course-v3/lesson-040/) — S7.04, S7.05
-- [Lesson 041 · S7-L04 · Artificial intelligence applications and impacts](web/course-v3/lesson-041/) — S7.06
+- [Lesson 038 · S7-L01 · Professional ethics and professional bodies](web/course-v3/section-7/index.html#professional-ethics) — S7.01, S7.02
+- [Lesson 039 · S7-L02 · Ethical decisions and their consequences](web/course-v3/section-7/index.html#record-error) — S7.03
+- [Lesson 040 · S7-L03 · Copyright and software licences](web/course-v3/section-7/index.html#copyright) — S7.04, S7.05
+- [Lesson 041 · S7-L04 · Artificial intelligence applications and impacts](web/course-v3/section-7/index.html#ai) — S7.06
 
 ## Section 8 — Databases
 
 Paper 1.
 
-- [Lesson 042 · S8-L01 · From file-based systems to relational databases](web/course-v3/lesson-042/) — S8.01, S8.02
-- [Lesson 043 · S8-L02 · Entity-relationship design and normalisation](web/course-v3/lesson-043/) — S8.03, S8.04
-- [Lesson 044 · S8-L03 · DBMS architecture, integrity, security and backup](web/course-v3/lesson-044/) — S8.05, S8.06
-- [Lesson 045 · S8-L04 · DDL, DML and the role of SQL](web/course-v3/lesson-045/) — S8.07
-- [Lesson 046 · S8-L05 · Understanding and writing SQL data definitions](web/course-v3/lesson-046/) — S8.08, S8.09
-- [Lesson 047 · S8-L06 · Querying and maintaining data with SQL DML](web/course-v3/lesson-047/) — S8.10, S8.11
+- [Lesson 042 · S8-L01 · From file-based systems to relational databases](web/course-v3/section-8/index.html#flat-file) — S8.01, S8.02, S8.03
+- [Lesson 043 · S8-L02 · Normalisation from repeating groups to 3NF](web/course-v3/section-8/index.html#first-nf) — S8.04
+- [Lesson 044 · S8-L03 · Managing the library database](web/course-v3/section-8/index.html#dbms-tour) — S8.05, S8.06
+- [Lesson 045 · S8-L04 · DDL, DML and reading SQL](web/course-v3/section-8/index.html#languages) — S8.07, S8.08
+- [Lesson 046 · S8-L05 · Defining tables with SQL](web/course-v3/section-8/index.html#create-database) — S8.09
+- [Lesson 047 · S8-L06 · Querying and maintaining data with SQL DML](web/course-v3/section-8/index.html#select) — S8.10, S8.11, S8.08
 
 ## Section 9 — Algorithm design and problem-solving
 

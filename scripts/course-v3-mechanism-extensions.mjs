@@ -1,5 +1,6 @@
 // The displayed states are explicit fixtures. The verifier independently executes
 // the operations and checks the SVG cells and directed edges against the results.
+import { svgTable } from './course-v3-svg-table.mjs';
 import { completionMechanisms, completionDiagramTargets } from './course-v3-mechanism-completion.mjs';
 export const extendedDiagramTargets = {
   ...completionDiagramTargets,
@@ -20,9 +21,10 @@ export function extendedMechanisms({ text, box, arrow, decision, io, terminal, e
   const cells = (id,values,x,y,w=130,active=values.map(()=>true)) => `<g data-state="${id}">`+values.map((v,i)=>
     `<g data-cell="${i+1}" data-active="${active[i]}">`+box(x+i*w,y,w-8,64,String(v),active[i]?'#e1f0ed':'#f2f4f6',28)+'</g>').join('')+'</g>';
   const note = (lines,y) => box(35,y,1030,Array.isArray(lines)&&lines.length>1?90:65,lines,'#fff4dd',24);
+  const trace = (widths, headers, rows) => svgTable({x:35, y:106, widths, headers, rows});
   const chain = (labels,y,ids=labels.map((_,i)=>`n${i}`)) => labels.map((label,i)=>box(35+i*265,y,235,90,label,'#eef7f6',25)+(i<labels.length-1?edge(ids[i],ids[i+1],`M${270+i*265} ${y+45}H${300+i*265}`):'')).join('');
   return {
-    ...completionMechanisms({text,box,arrow,decision,io,terminal,edge,note,chain,cells,teal,red}),
+    ...completionMechanisms({text,box,arrow,decision,io,terminal,edge,note,trace,cells,teal,red}),
     buses: {
       title:'A memory read and a memory write use different data directions',height:610,
       facts:['In the processor-controlled model, the address goes from CPU to memory for both reads and writes.', 'For a read, data returns from memory to CPU; for a write, data goes from CPU to memory.', 'READ and WRITE are CPU control outputs. Other control lines, such as interrupt requests, can be inputs.'],
@@ -63,10 +65,12 @@ export function extendedMechanisms({ text, box, arrow, decision, io, terminal, e
     processes: {
       title:'A waiting process lets another ready process use the core',height:610,
       facts:['In this simplified single-core sequence, process A runs, waits for I/O, then becomes ready when I/O completes.', 'While A waits, the OS schedules ready process B. A cannot run again until it is ready and selected.', 'Saving and restoring execution context allows the processes to resume correctly; one core does not execute both instructions at once.'],
-      draw:()=>text(35,112,'Time advances from left to right. Scheduling policy is illustrative.',25)+
-        text(35,185,'CPU core',26)+chain(['A runs','B runs','B runs','A resumes'],215)+
-        text(35,370,'Process A',26)+chain(['Running',['Waiting','for I/O'],['Ready','I/O complete'],'Running'],405)+
-        text(35,567,'I/O completion makes A ready; the scheduler still decides when A runs.',25),
+      draw:()=>trace([245, 220, 275, 290], ["At event", "CPU core", "Process A", "Process B"], [
+        ["0 · Start", "A", "Running", "Ready"],
+        ["1 · A requests I/O", "B", "Waiting for I/O", "Running"],
+        ["2 · Input arrives", "B", "Ready", "Running"],
+        ["3 · Next switch", "A", "Running", "Ready"]
+      ])+text(35,540,'A is eligible when its I/O finishes. The scheduler decides when it next gets the core.',23),
     },
     defrag: {
       title:'Rearrange file blocks without changing the file',height:525,
@@ -85,10 +89,12 @@ export function extendedMechanisms({ text, box, arrow, decision, io, terminal, e
     java: {
       title:'Build bytecode once; execute it on a compatible JVM',height:650,
       facts:['javac compiles .java source into .class bytecode. Bytecode targets the JVM, not a universal physical CPU.', 'Compatible JVMs execute the bytecode on their hosts, using interpretation and possibly JIT compilation.', 'Platform-specific native dependencies and incompatible JVM versions can limit portability.'],
-      draw:()=>chain([['Source','.java'],['javac','compiler'],['Bytecode','.class'],['Compatible','JVM']],140,['source','javac','bytecode','jvm'])+
-        edge('jvm','interpreter','M947 230V310H405V360','Host execution',675,296)+box(255,360,300,100,['Interpreter','executes bytecode'])+
-        edge('jvm','jit','M947 310V360')+box(760,360,305,100,['JIT compiles code','for this host CPU'])+
-        note(['Editing source requires another build before the bytecode reflects the edit.','A JVM is required on each host; the .class file is not native code for every CPU.'],510),
+      draw:()=>trace([285, 365, 380], ["Build and deployment", "Host A · x86", "Host B · ARM"], [
+        ["Source compiled once", "Score.java on developer machine", "Same build"],
+        ["File deployed", "Score.class · bytecode", "Identical Score.class"],
+        ["Installed runtime", "Compatible JVM for A", "Compatible JVM for B"],
+        ["Run same class", "Console displays 7", "Console displays 7"]
+      ])+text(35,505,['A JVM can interpret bytecode or compile parts for its host CPU.','Rebuild after a source edit to include it in the distributed class file.'],24),
     },
     refinement: {
       title:'Refine an average calculation until every step is programmable',height:650,
@@ -101,17 +107,20 @@ export function extendedMechanisms({ text, box, arrow, decision, io, terminal, e
     conditions: {
       title:'Two required restrictions form an intersection',height:570,
       facts:['Eligibility is (Age >= 18) AND NOT Suspended.', 'Both tests must be true: an adult who is suspended is ineligible, and an unsuspended child is ineligible.', 'For (Age < 12) OR Member, either complete condition is sufficient; both can also be true.'],
-      draw:()=>box(35,130,300,105,['Age >= 18','Adult?'])+box(35,310,300,105,['NOT Suspended','Not suspended?'])+
-        edge('adult','and','M335 182H420V265H470')+edge('allowed','and','M335 362H420V285H470')+box(470,220,210,110,'AND')+
-        edge('and','eligible','M680 275H795')+box(795,220,270,110,['Eligible only','if BOTH are true'])+
-        note(['Age 20, Suspended TRUE → TRUE AND FALSE → FALSE.','Age 20, Suspended FALSE → TRUE AND TRUE → TRUE.'],465),
+      draw:()=>trace([255, 265, 295, 215], ["Age", "Suspended", "Condition values", "Eligible?"], [
+        ["17", "FALSE", "FALSE AND TRUE", "No"],
+        ["20", "TRUE", "TRUE AND FALSE", "No"],
+        ["20", "FALSE", "TRUE AND TRUE", "Yes"]
+      ])+text(35,449,'Eligibility = (Age ≥ 18) AND NOT Suspended. Both tests must be true.',23),
     },
     record: {
       title:'A record type is a template; a variable holds field values',height:620,
       facts:['MemberRecord defines Name as STRING, YearGroup as INTEGER and FeesPaid as BOOLEAN.', 'DECLARE Member : MemberRecord creates one variable. Assigning field values is a separate step.', 'The illustrated values Ada, 12 and FALSE are explicitly assigned example values, not declaration defaults.'],
-      draw:()=>text(35,115,'Type definition',28)+box(35,155,440,265,['MemberRecord','Name : STRING','YearGroup : INTEGER','FeesPaid : BOOLEAN'],'#f3f7fa',28)+
-        edge('type','instance','M475 285H625')+text(550,226,['Declare,','then assign'],20,'middle')+box(625,155,440,265,['Member','Name = "Ada"','YearGroup = 12','FeesPaid = FALSE'],'#eef7f6',28)+
-        note(['Member.YearGroup selects one named field; changing it preserves the others.','Creating a record in RAM does not save it to a file.'],480),
+      draw:()=>trace([325, 270, 435], ["MemberRecord field", "Declared type", "Member · stored value"], [
+        ["Name", "STRING", "Ada"],
+        ["YearGroup", "INTEGER", "12"],
+        ["FeesPaid", "BOOLEAN", "TRUE"]
+      ])+text(35,445,['Member.YearGroup selects one field of this variable.','Changing it leaves Name and FeesPaid unchanged.'],24),
     },
     'stack-state': {
       title:'Top marks the active stack, even if an old value remains',height:565,
@@ -139,7 +148,11 @@ export function extendedMechanisms({ text, box, arrow, decision, io, terminal, e
     'file-modes': {
       title:'READ preserves, WRITE replaces, APPEND extends',height:590,
       facts:['Each independent example starts with a file containing the lines Ada and Dan.', 'READ Ada leaves both stored lines unchanged. Opening for WRITE replaces old contents; writing Eve leaves only Eve.', 'Opening for APPEND and writing Eve leaves Ada, Dan, Eve in that order. Close the file after access.'],
-      draw:()=>['READ one line','WRITE "Eve"','APPEND "Eve"'].map((label,i)=>{const x=35+i*365;return text(x,130,label,27)+box(x,165,300,90,['Before: Ada','Dan'])+arrow(`M${x+150} 255V325`)+box(x,325,300,130,i===0?['After: Ada','Dan']:i===1?['After: Eve']:['After: Ada','Dan','Eve'])+text(x,492,i===0?'Returned line: Ada':i===1?'Old lines replaced':'Old lines retained',24);}).join('')+text(35,558,'Choose a mode before access. All three panels start from the original file.',24),
+      draw:()=>trace([250, 300, 225, 255], ["Operation", "Initial file lines", "Value read", "Final file lines"], [
+        ["READ one line", "Ada, Dan", "Ada", "Ada, Dan"],
+        ["WRITE \"Eve\"", "Ada, Dan", "—", "Eve"],
+        ["APPEND \"Eve\"", "Ada, Dan", "—", "Ada, Dan, Eve"]
+      ])+text(35,488,'Each case opens an independent copy and closes it after the operation.',24),
     },
     'file-read': {
       title:'An empty line is data; end of file is a position',height:620,
@@ -151,8 +164,11 @@ export function extendedMechanisms({ text, box, arrow, decision, io, terminal, e
     assignment: {
       title:'Evaluate the right-hand expression before storing its result',height:540,
       facts:['Illustrative update: Total starts at 12 and Increment at 4; execute Total <- Total + Increment.', 'Read the old values 12 and 4, calculate 16, then replace Total with 16. Increment stays 4.', 'The assignment arrow means store; an equals comparison tests whether two values are equal.'],
-      draw:()=>text(35,120,'Statement: Total <- Total + Increment',30)+chain([['Read old values','12 and 4'],['Evaluate RHS','12 + 4 = 16'],['Store result','Total becomes 16'],['Other storage','Increment stays 4']],185)+
-        note(['An assignment may read the same variable that it later overwrites.','INPUT must obtain required values before an expression uses them.'],345),
+      draw:()=>trace([275, 185, 240, 330], ["Action", "Total", "Increment", "Right-hand value"], [
+        ["Before assignment", "12", "4", "—"],
+        ["Read and evaluate", "12", "4", "12 + 4 = 16"],
+        ["Store in Total", "16", "4", "16"]
+      ])+text(35,443,'Total ← Total + Increment reads the old Total before replacing it.',25),
     },
     'for-step': {
       title:'A negative step stops before crossing the lower endpoint',height:535,
@@ -171,17 +187,23 @@ export function extendedMechanisms({ text, box, arrow, decision, io, terminal, e
     lifecycle: {
       title:'Connect each development activity with the evidence it produces',height:860,
       facts:['Analysis defines requirements; design specifies the solution; coding implements it; testing compares actual with expected behaviour; maintenance changes the delivered system.', 'The sequence illustrates the activities, not a rule that feedback is forbidden.', 'Tests or real use can expose a need to revisit requirements, design or code.'],
-      draw:()=>[['Analysis','User requirements and constraints'],['Design','Data, algorithms, interfaces and tests'],['Coding','Implementation of the design'],['Testing','Expected and actual results'],['Maintenance','Changes after delivery']].map(([name,result],i)=>{
-        const y=125+i*132;return box(70,y,300,85,name)+edge(`stage-${i}`,`evidence-${i}`,`M370 ${y+42}H505`)+box(505,y,560,85,result,'#f3f7fa',25)+(i<4?edge(`stage-${i}`,`stage-${i+1}`,`M220 ${y+85}V${y+132}`):'');}).join('')+text(35,826,'Feedback can return the team to an earlier activity when evidence requires it.',25),
+      draw:()=>trace([240, 385, 405], ["Activity", "For a school booking tool", "Evidence to inspect"], [
+        ["Analysis", "Find out who can book", "Agreed user requirements"],
+        ["Design", "Plan data and availability", "Data model and test cases"],
+        ["Coding", "Implement the booking rule", "Source code"],
+        ["Testing", "Try an occupied room", "Expected and actual results"],
+        ["Maintenance", "Add a new room type", "Revised version and tests"]
+      ])+text(35,617,'A failed test can send the team back to its design or requirements.',25),
     },
     iteration: {
       title:'Review a working version, then use feedback in the next cycle',height:650,
       facts:['Each iteration revisits analysis, design, coding and testing to produce a version for review.', 'User feedback changes the priorities or requirements for the next version.', 'A cycle needs agreed scope and stopping criteria; the process is not an instruction to repeat forever.'],
-      draw:()=>chain(['Analyse','Design','Code','Test'],140,['analyse','design','code','test'])+
-        edge('test','review','M947 230V330H715')+box(395,330,320,100,['Working version','User review'])+
-        edge('review','analyse','M395 380H150V230','Feedback',258,358)+
-        edge('review','release','M555 430V505','Agreed criteria met',711,477)+box(395,505,320,80,'Deliver this version')+
-        text(35,627,'Control scope, versions and schedule while findings guide the next cycle.',24),
+      draw:()=>trace([245, 395, 390], ["Booking tool", "Version 1 review", "Version 2 review"], [
+        ["Agreed scope", "Book one room", "Add a date filter"],
+        ["Build and test", "One room can be booked", "Two dates tested"],
+        ["User feedback", "Finding a free date is slow", "Date search meets the need"],
+        ["Next decision", "Plan another iteration", "Release the tested version"]
+      ])+text(35,545,'Each version includes analysis, design, coding and testing. Feedback guides the next cycle.',23),
     },
     stub: {
       title:'A stub tests a caller’s response before the real callee exists',height:675,
@@ -193,18 +215,21 @@ export function extendedMechanisms({ text, box, arrow, decision, io, terminal, e
     phishing: {
       title:'Phishing succeeds by persuading a person to act',height:610,
       facts:['An impersonating message creates a pretext such as an urgent account problem.', 'Following its link can take the user to a fake sign-in page where submitted credentials are captured.', 'An independent known contact or website checks the request without trusting the supplied link.'],
-      draw:()=>chain([['Impersonating','message'],['User follows','its link'],['Fake sign-in','page'],['Credentials','captured']],155,['message','click','fake','capture'])+
-        edge('message','check','M152 245V365')+box(35,365,500,105,['Alternative: verify independently','Use a known contact or saved address'])+
-        text(610,395,['The deception targets the user’s trust.','MFA may limit password theft;','it does not validate every request.'],24)+
-        text(35,570,'A request’s urgency is not evidence that its sender is genuine.',25),
+      draw:()=>trace([275, 395, 360], ["Message evidence", "Example in an inbox", "Independent check"], [
+        ["Displayed sender", "School Office", "A display name can be copied."],
+        ["Message request", "“Sign in now to keep access.”", "Open the saved school portal."],
+        ["Verification", "No such notice on the portal", "Contact the office using\na known number."]
+      ])+text(35,475,['A fraudulent sign-in form can capture submitted details.','Which evidence comes from outside the suspicious message?'],24),
     },
     pharming: {
       title:'Pharming can redirect a correctly typed address',height:620,
       facts:['The user types the intended hostname. A corrupted name-resolution path supplies the attacker-controlled destination.', 'The browser may reach a fraudulent server despite the address being entered correctly.', 'A hostname or certificate mismatch is a warning. HTTPS alone is not proof of the organisation behind a site.'],
-      draw:()=>chain([['User types','intended hostname'],['Name resolution','has been corrupted'],['Wrong server','address supplied'],['Fraudulent','destination']],155,['typed','resolver','wrong-address','fake-server'])+
-        box(35,365,500,110,['Protect name-resolution settings','Investigate certificate/hostname warnings'])+
-        text(610,396,['The changed destination is the mechanism.','A deceptive message is not required','in this example.'],24)+
-        text(35,574,'Correct spelling does not repair corrupted name-resolution information.',25),
+      draw:()=>trace([260, 385, 385], ["Observation", "Expected resolution", "Changed resolution"], [
+        ["Name entered", "portal.example", "portal.example"],
+        ["Address returned", "192.0.2.10", "192.0.2.99"],
+        ["Server reached", "School portal", "Unexpected destination"],
+        ["Action", "Use verified school service", "Report the unexpected destination"]
+      ])+text(35,545,'A correct spelling does not establish which server answered. Addresses are illustrative.',23),
     },
     buffer: {
       title:'A finite buffer absorbs a burst but cannot remove a sustained deficit',height:600,

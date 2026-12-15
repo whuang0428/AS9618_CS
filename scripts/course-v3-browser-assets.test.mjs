@@ -4,33 +4,69 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { courseV3Lessons } from './course-v3-content.mjs';
+import { courseV3Lessons } from './active-course.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../web/course-v3');
 
-test('Sections 4–8 request the current script and stylesheet bytes, including shared translator models', () => {
-  const routes = courseV3Lessons.filter(lesson => lesson.section >= 4 && lesson.section <= 8).map(lesson => lesson.route);
-  routes.push(...[4, 5, 6, 7, 8].map(section => `section-${section}`));
-  for (const route of routes) {
+for (const [section, assetCount, lessonCount] of [[4,11,7], [5,10,5], [6,19,5], [7,10,4], [8,14,6]]) {
+  test(`Section ${section} loads its reviewed local assets and each lesson opens a deck bookmark`, () => {
+    const contract = JSON.parse(readFileSync(resolve(root, '../../scripts/course-v3-contract.json'), 'utf8'));
+    const hashes = new Map(contract.assets.map(item => [item.path, item.sha256]));
+    const directory = `section-${section}`;
+    const chapter = readFileSync(resolve(root, directory, 'index.html'), 'utf8');
+    const assets = [...chapter.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match => match[1]);
+    assert.equal(assets.length, assetCount);
+    for (const name of assets) {
+      const allowed = section === 8 ? /^[a-z-]+\.(?:js|css)$/ : section === 7 ? /^(?:media\/)?[a-z]+\.(?:js|css)$/ : section === 6 ? /^(?:activities\/)?[a-z0-9-]+\.(?:js|css)$/ : /^[a-z]+\.(?:js|css)$/;
+      assert.match(name, allowed);
+      const bytes = readFileSync(resolve(root, directory, name));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), hashes.get(`web/course-v3/${directory}/${name}`), name);
+    }
+    const lessons = courseV3Lessons.filter(item => item.section === section);
+    assert.equal(lessons.length, lessonCount);
+    for (const lesson of lessons) {
+      const html = readFileSync(resolve(root, lesson.route, 'index.html'), 'utf8');
+      assert.doesNotMatch(html, /<script[^>]+src=|<link[^>]+stylesheet/);
+      assert.ok(html.includes(`../${directory}/index.html#`), lesson.route);
+    }
+  });
+}
+
+test('Section 7 supplementary lessons are script-free and use both reviewed stylesheets', () => {
+  const contract = JSON.parse(readFileSync(resolve(root, '../../scripts/course-v3-contract.json'), 'utf8'));
+  const hashes = new Map(contract.assets.map(item => [item.path, item.sha256]));
+  const lessons = courseV3Lessons.filter(lesson => lesson.section === 7);
+  assert.deepEqual(lessons.map(l => l.sequenceIndex), [38, 39, 40, 41]);
+  for (const lesson of lessons) {
+    const route = 'section-7/lessons/' + lesson.route;
     const path = resolve(root, route, 'index.html');
-    const head = readFileSync(path, 'utf8').split('</head>')[0];
-    const assets = [...head.matchAll(/(?:src|href)="([^"?]+\.(?:js|css))\?v=([^"]+)"/g)];
-    assert.ok(assets.length, `${route}: missing browser assets`);
-    for (const [, href, version] of assets) {
+    const html = readFileSync(path, 'utf8');
+    assert.doesNotMatch(html, /<script\b/i, route);
+    assert.match(html, /id="practice"/, route);
+    assert.ok(html.includes('href="../../index.html#' + lesson.presentation.split('#')[1] + '"'), route);
+    const assets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(assets, ['../../chapter.css', '../../reading/lesson.css']);
+    for (const href of assets) {
       const bytes = readFileSync(resolve(dirname(path), href));
-      const current = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-      assert.equal(version, current, `${route}: ${href} can load stale cached bytes`);
+      const current = createHash('sha256').update(bytes).digest('hex');
+      assert.equal(current, hashes.get('web/course-v3/section-7/' + href.slice(6)), route + '/' + href);
     }
   }
 });
 
-test('the DBMS entry versions its local module and worker dependencies without changing their bytes', () => {
-  const script = readFileSync(resolve(root, 'section8-dbms.js'), 'utf8');
-  for (const name of ['dbms-store.js', 'dbms-worker.js']) {
-    const bytes = readFileSync(resolve(root, `section8-${name}`));
-    assert.deepEqual(bytes, readFileSync(resolve(root, `../../scripts/course-v3-section8-${name}`)));
-    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
-    assert.ok(script.includes(`./section8-${name}?v=${hash}`), `${name}: dependency must request its own current bytes`);
-    assert.ok(!script.includes(`./section8-${name}'`), `${name}: no unversioned dependency URL`);
+test('the standalone database, reading lessons and experiments ship the reviewed chapter-local files', () => {
+  const contract = JSON.parse(readFileSync(resolve(root, '../../scripts/course-v3-contract.json'), 'utf8'));
+  const files = contract.assets.filter(({path}) => path.startsWith('web/course-v3/section-8/'));
+  assert.equal(files.length, 117);
+  for (const {path, sha256} of files) {
+    const data = readFileSync(resolve(root, '../..', path));
+    assert.equal(createHash('sha256').update(data).digest('hex'), sha256, path);
   }
+  const html = readFileSync(resolve(root, 'section-8/workbench/index.html'), 'utf8');
+  const scripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(scripts, ['pglite.js', 'engine.js', 'store.js', 'workbench.js']);
+  for (const asset of [...scripts, 'LICENSE']) {
+    assert.ok(files.some(({path}) => path === 'web/course-v3/section-8/workbench/' + asset));
+  }
+  assert.doesNotMatch(JSON.stringify(contract), /assets\/(vendor\/pglite|course-v3\/section-8|past-paper-questions\/s8-)/);
 });

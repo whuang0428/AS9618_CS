@@ -54,3 +54,8 @@
 @media(max-width:900px){.s10-opening-with-image{grid-template-columns:1fr}.s10-classroom{padding:12px 20px 36px}.s10-classroom .s5-navigation{flex-wrap:wrap}.s10-classroom .s5-position{flex-basis:100%;order:-1}.s10-classroom .s5-navigation button{flex:1}.s10-classroom .s5-titlebar{align-items:start;flex-wrap:wrap;gap:12px}}
 @media(max-width:560px){.s10-overview .s5-topic-grid,.s10-route>ol{grid-template-columns:1fr}.s10-classroom{padding:12px 14px 30px}.s10-stimulus,.s10-classroom .s5-step,.s10-classroom .s5-check,.s10-classroom .s5-connection{padding:16px}.s10-classroom .s5-table-scroll table{min-width:450px}.s10-classroom .s5-toolbar{align-items:start;flex-wrap:wrap}.s10-classroom .s5-directory{max-width:none;width:100%}.s10-classroom .s5-directory ol{left:0;right:auto;width:min(490px,90vw)}}
 @media print{.s10-enlarge-table{display:none}.s10-classroom .s5-code{white-space:pre-wrap;overflow:visible}}
+
+@media (max-width:560px) {
+  :is(#booking-file-round-trip--explain-1, #booking-linked-free-list .s10-stimulus) table { min-width:0; table-layout:fixed; font-size:1rem; }
+  :is(#booking-file-round-trip--explain-1, #booking-linked-free-list .s10-stimulus) :is(th,td) { padding:.35rem; overflow-wrap:anywhere; }
+}

@@ -1,0 +1,24 @@
+body.chapter-reading { display:block; overflow:auto; height:auto; padding:clamp(14px,3vw,40px); color:#173c33; background:#fbfbf5; font:17px/1.5 system-ui,sans-serif; }
+.chapter-reading main { display:block; max-width:64rem; min-width:0; margin:auto; }
+.chapter-reading article { display:block; width:auto; margin:1.5rem 0; padding:clamp(12px,3vw,28px); border:1px solid #c9d1c6; background:white; }
+.chapter-reading h1,.chapter-reading h2,.chapter-reading h3 { margin:1em 0 .6em; line-height:1.18; }
+.chapter-reading h1 { font-size:clamp(2rem,5vw,3rem); }
+.chapter-reading h2 { font-size:1.65rem; }
+.chapter-reading h3 { font-size:1.35rem; }
+.chapter-reading h4 { margin:.7em 0 .4em; }
+.chapter-reading a { color:#155c4c; text-decoration:underline; }
+.chapter-reading summary { cursor:pointer; font-weight:650; }
+.chapter-reading .snapshot { padding:.5em 0; border-top:1px solid #d5ddd3; }
+.chapter-reading figure img { display:block; max-width:100%; height:auto; }
+.chapter-reading figure,.chapter-reading svg,.chapter-reading table { max-width:100%; }
+.chapter-reading .back { margin-top:1em; font-size:.9em; }
+@media (max-width:640px) {
+  .chapter-reading .snapshot, .chapter-reading article { overflow-x:auto; }
+}
+@media print {
+  body.chapter-reading { padding:0; background:white; color:black; font-size:10pt; }
+  .chapter-reading article { padding:0; border:0; }
+  .chapter-reading h2 { break-before:page; }
+  .chapter-reading .back,.chapter-reading nav,.chapter-reading article > details:not([open]) { display:none; }
+  .chapter-reading table,.chapter-reading figure,.chapter-reading svg { break-inside:avoid; }
+}

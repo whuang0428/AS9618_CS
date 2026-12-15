@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library DBMS · Section 8 · Databases</title>
+  <link rel="stylesheet" href="workbench.css">
+  <script defer src="pglite.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="workbench.js"></script>
+</head>
+<body data-s8-dbms>
+  <main class="s8-dbms-dialog" data-dbms-dialog>
+    <header class="s8-dbms-header">
+      <h1>Library DBMS</h1>
+      <span>PostgreSQL · local database</span>
+      <a href="../index.html" data-return>Back to slides</a>
+    </header>
+    <noscript>Enable JavaScript to run PostgreSQL. You can still read the worked SQL and tables in the chapter.</noscript>
+    <details class="quick-start">
+      <summary>Using the workbench</summary>
+      <p><strong>Choose a database</strong> and press Connect. To try another role, choose a user and press Select user. These are classroom identities. Data and SQL use the chosen rights. The schema, dictionary and grants are administrative views.</p>
+      <p><strong>Load, then run.</strong> Choose a worked example to load the SQL, or select Write SQL to edit it. Predict the result before pressing Run SQL. Switch to Data and select a table to check its records.</p>
+      <p>Changes are shared between slides in this chapter when browser storage is available. Restore starting library replaces this chapter’s database and teaching backup after confirmation.</p>
+    </details>
+    <div class="s8-dbms-toolbar">
+      <label>Database <select data-dbms-field="database"><option>schoollibrary</option></select></label><button type="button" data-dbms-action="connect">Connect</button>
+      <label>User <select data-dbms-field="user">
+        <option value="postgres">Administrator</option><option value="student_user">Student</option>
+        <option value="librarian_user">Librarian</option></select></label><button type="button" data-dbms-action="user">Select user</button><span data-dbms-field="connected"></span></div>
+    <p class="s8-dbms-status" data-dbms-field="status" role="status" aria-live="polite">Starting the local database…</p>
+    <p class="s8-dbms-storage" data-dbms-field="storage" role="status"></p>
+    <nav class="s8-dbms-tabs" aria-label="DBMS features" role="tablist">
+      <button type="button" role="tab" id="s8-dbms-tab-data" aria-controls="s8-dbms-panel-data" aria-selected="true" tabindex="0" data-dbms-panel="data">Data</button>
+      <button type="button" role="tab" id="s8-dbms-tab-schema" aria-controls="s8-dbms-panel-schema" aria-selected="false" tabindex="-1" data-dbms-panel="schema">Model & schema</button>
+      <button type="button" role="tab" id="s8-dbms-tab-dictionary" aria-controls="s8-dbms-panel-dictionary" aria-selected="false" tabindex="-1" data-dbms-panel="dictionary">Data dictionary</button>
+      <button type="button" role="tab" id="s8-dbms-tab-integrity" aria-controls="s8-dbms-panel-integrity" aria-selected="false" tabindex="-1" data-dbms-panel="integrity">Integrity</button>
+      <button type="button" role="tab" id="s8-dbms-tab-users" aria-controls="s8-dbms-panel-users" aria-selected="false" tabindex="-1" data-dbms-panel="users">Users & groups</button>
+      <button type="button" role="tab" id="s8-dbms-tab-backup" aria-controls="s8-dbms-panel-backup" aria-selected="false" tabindex="-1" data-dbms-panel="backup">Backup & recovery</button>
+      <button type="button" role="tab" id="s8-dbms-tab-sql" aria-controls="s8-dbms-panel-sql" aria-selected="false" tabindex="-1" data-dbms-panel="sql">Developer & SQL</button></nav>
+    <section class="s8-dbms-panel" role="tabpanel" id="s8-dbms-panel-data" aria-labelledby="s8-dbms-tab-data" data-dbms-view="data">
+      <h3>Data management</h3>
+      <p>A table stores records about an entity type. Each record contains values for its fields. Select a table to inspect its records, then use the form or SQL to maintain the data.</p>
+      <label>Table <select data-dbms-field="table"><option value="member">Member</option>
+        <option value="membercard">MemberCard</option><option value="book">Book</option><option value="copy">Copy</option><option value="loan">Loan</option></select></label><div data-dbms-field="records"></div>
+      <details><summary>Add a library member with a form</summary><form data-dbms-form="member" class="s8-dbms-form">
+      <label>MemberID <input name="memberid" type="number" min="1" step="1" value="5" required></label>
+      <label>Name <input name="membername" value="Elena" maxlength="40" required></label>
+      <label>School email <input name="email" type="email" value="elena@school.example" maxlength="80" required></label>
+      <label>Tutor group <input name="tutorgroup" value="8B" maxlength="4"></label><button type="submit">Add member</button></form>
+      <p>This form submits an INSERT statement to the database. The DBMS checks access rights and enforces primary key and unique constraints.</p></details>
+    </section>
+    <section class="s8-dbms-panel" role="tabpanel" id="s8-dbms-panel-schema" aria-labelledby="s8-dbms-tab-schema" data-dbms-view="schema" hidden>
+      <h3>Data modelling and logical schema</h3>
+      <p>Data modelling identifies entities, attributes and relationships. A logical schema describes the database design independently of a particular DBMS. The table definitions below implement that design in PostgreSQL.</p>
+      <details><summary>Table designer: add an attribute</summary><form data-dbms-form="column" class="s8-dbms-form">
+      <label>Table <select name="table" data-dbms-table-options><option value="member">Member</option>
+        <option value="membercard">MemberCard</option><option value="book">Book</option><option value="copy">Copy</option><option value="loan">Loan</option></select></label>
+      <label>Attribute name <input name="column" value="Note" pattern="[A-Za-z_][A-Za-z0-9_]*" maxlength="40" required></label>
+      <label>Type <select name="type"><option>VARCHAR(80)</option><option>CHARACTER(1)</option><option>BOOLEAN</option><option>INTEGER</option><option>REAL</option><option>DATE</option><option>TIME</option></select></label><button type="submit">Add attribute</button></form>
+      <p>The designer issues ALTER TABLE. Inspect the same attribute in the data dictionary.</p></details>
+      <div data-dbms-field="schema"></div>
+    </section>
+    <section class="s8-dbms-panel" role="tabpanel" id="s8-dbms-panel-dictionary" aria-labelledby="s8-dbms-tab-dictionary" data-dbms-view="dictionary" hidden>
+      <h3>Data dictionary</h3>
+      <p>The data dictionary contains metadata, including field names, data types, field sizes and constraints. The DBMS maintains this metadata when a table definition changes. Editing a record changes the stored data, not its field definitions.</p>
+      <button type="button" data-dbms-example="dictionary-add-note">Try adding Member.Note</button><div data-dbms-field="dictionary"></div>
+    </section>
+    <section class="s8-dbms-panel" role="tabpanel" id="s8-dbms-panel-integrity" aria-labelledby="s8-dbms-tab-integrity" data-dbms-view="integrity" hidden>
+      <h3>Data integrity</h3>
+      <p>Data integrity concerns the accuracy and consistency of stored data. The DBMS enforces validation rules and referential integrity constraints. Access rights control which operations a user may perform; authorised operations must still satisfy the constraints.</p>
+      <div class="s8-dbms-actions"><button type="button" data-dbms-example="integrity-duplicate">Duplicate primary key</button><button type="button" data-dbms-example="integrity-orphan">Invalid foreign-key value</button><button type="button" data-dbms-example="integrity-negative">Negative fee</button><button type="button" data-dbms-example="integrity-delete-parent">Delete a referenced member</button></div>
+      <div data-dbms-field="constraints"></div>
+      <p>A single-column foreign key can contain NULL unless another rule, such as NOT NULL or PRIMARY KEY, prevents this. This library requires every loan to identify a member and a copy. Its default referential action rejects deleting a referenced record.</p>
+    </section>
+    <section class="s8-dbms-panel" role="tabpanel" id="s8-dbms-panel-users" aria-labelledby="s8-dbms-tab-users" data-dbms-view="users" hidden>
+      <h3>Access rights for individuals and groups</h3>
+      <p>Select a user above. Student inherits SELECT access rights from the library_readers group. Librarian inherits rights to retrieve, insert, update and delete records from library_writers. Administrator can change table definitions and assign access rights to individuals or groups.</p>
+      <div class="s8-dbms-actions"><button type="button" data-dbms-example="security-read">Read as Student</button><button type="button" data-dbms-example="security-write">Try UPDATE as Student</button></div>
+      <div data-dbms-field="permissions"></div>
+      <details><summary>Administrator: change an individual or group right</summary><form data-dbms-form="grant" class="s8-dbms-form">
+      <label>Subject <select name="subject"><option>student_user</option><option>librarian_user</option><option>library_readers</option><option>library_writers</option></select></label>
+      <label>Right <select name="privilege"><option>SELECT</option><option>INSERT</option><option>UPDATE</option><option>DELETE</option></select></label>
+      <label>Table <select name="table" data-dbms-table-options><option value="member">Member</option>
+        <option value="membercard">MemberCard</option><option value="book">Book</option><option value="copy">Copy</option><option value="loan">Loan</option></select></label>
+      <label>Operation <select name="operation"><option>GRANT</option><option>REVOKE</option></select></label><button type="submit">Apply access right</button></form>
+      <p>Revoking an individual grant does not cancel a right still inherited from a group.</p></details>
+    </section>
+    <section class="s8-dbms-panel" role="tabpanel" id="s8-dbms-panel-backup" aria-labelledby="s8-dbms-tab-backup" data-dbms-view="backup" hidden>
+      <h3>Backup and recovery procedures</h3>
+      <p>A backup is a copy of data that can be used to recover from data loss or corruption. Backup procedures specify how often copies are made, where they are stored, how they are protected and retained, and how restoration is tested. This exercise creates and restores a copy of the database at a particular time.</p>
+      <p data-dbms-field="backup-label">No teaching backup has been made.</p>
+      <div class="s8-dbms-actions"><button type="button" data-dbms-action="backup">Create backup</button><button type="button" data-dbms-example="backup-change">Change Loan 203 after backup</button><button type="button" data-dbms-action="outage">Simulate data unavailable</button><button type="button" data-dbms-action="restore">Restore teaching backup</button></div>
+      <p>A simulated outage hides the live records until recovery. The teaching backup restores the whole database structure, data and grants. Changes after its time are lost from the restored state.</p>
+      <p>The automatic browser save is separate from this teaching backup. Keeping both in one browser is not protection against losing that device.</p>
+    </section>
+    <section class="s8-dbms-panel" role="tabpanel" id="s8-dbms-panel-sql" aria-labelledby="s8-dbms-tab-sql" data-dbms-view="sql" hidden>
+      <div class="editor-side"><h3>Developer interface and query processor</h3>
+      <details><summary>How a query runs</summary><p>The developer interface provides tools for defining tables and creating queries. The query processor interprets SQL, checks its syntax and referenced tables and fields, produces an execution plan and carries out the query. The results and errors below are produced by PostgreSQL.</p></details>
+      <div class="s8-dbms-actions" role="group" aria-label="SQL learning mode"><button type="button" data-dbms-action="guided" aria-pressed="true">Guided example</button><button type="button" data-dbms-action="free" aria-pressed="false">Write SQL</button></div>
+      <label>Worked example <select data-dbms-field="example">
+        <option value="default">Inspect the members</option>
+        <option value="dictionary-add-note">Add a field and inspect the dictionary</option>
+        <option value="integrity-duplicate">Reject a duplicate primary key</option>
+        <option value="integrity-orphan">Reject a missing referenced member</option>
+        <option value="integrity-negative">Reject a negative fee</option>
+        <option value="integrity-delete-parent">Protect a referenced member</option>
+        <option value="security-read">Read as a student</option>
+        <option value="security-write">Try writing as a student</option>
+        <option value="backup-change">Make a change after the backup</option>
+        <option value="select">SELECT … FROM</option>
+        <option value="where">WHERE selects records</option>
+        <option value="order">ORDER BY sorts the result</option>
+        <option value="group">GROUP BY forms one summary per member</option>
+        <option value="join">INNER JOIN follows a reference</option>
+        <option value="aggregate">SUM, COUNT and AVG</option>
+        <option value="combined">Join, filter, group and sort</option>
+        <option value="create-database">1. Create a separate database</option>
+        <option value="create-tables">2. Define the five library tables</option>
+        <option value="insert-fixture">3. Add the five-table library records</option>
+        <option value="alter-column">ALTER TABLE adds an attribute</option>
+        <option value="add-primary-key">Add a primary key to a table</option>
+        <option value="add-foreign-key">Add a foreign key with REFERENCES</option>
+        <option value="insert">INSERT INTO adds a record</option>
+        <option value="update">UPDATE changes selected records</option>
+        <option value="delete">DELETE FROM removes selected records</option></select></label><p data-dbms-field="example-note">Predict the result before running.</p>
+      <label class="s8-dbms-editor">SQL<textarea data-dbms-field="editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" readonly>SELECT * FROM Member ORDER BY MemberID;</textarea></label><div class="s8-dbms-actions"><button type="button" data-dbms-action="run">Run SQL</button><button type="button" data-dbms-action="plan">Explain query plan</button></div></div>
+      <div class="result-side"><h3>PostgreSQL output</h3>
+      <div data-dbms-field="results"><p>Predict the output, then run a statement.</p></div>
+      <details data-dbms-field="plan-details"><summary>Query execution plan</summary><p>EXPLAIN displays the execution plan without executing the SQL statement. The query processor may choose a table scan or an available index. Scanning a small table may cost less than using its index. The plan shows estimates, not measured execution times.</p>
+      <div data-dbms-field="plan"></div></details></div>
+    </section>
+    <footer class="s8-dbms-footer"><button type="button" data-dbms-action="reset">Restore starting library</button><button type="button" data-dbms-action="retry-save">Retry browser save</button><span>Reset replaces this chapter’s records and teaching backup.</span></footer>
+  </main>
+  <script type="application/json" data-dbms-config>{
+  "id": "s8-library-v1",
+  "formatVersion": 1,
+  "seedVersion": 1,
+  "engineVersion": "0.5.8",
+  "defaultDatabase": "schoollibrary",
+  "setup": "CREATE TABLE Member (\n  MemberID INTEGER PRIMARY KEY,\n  MemberName VARCHAR(40) NOT NULL,\n  SchoolEmail VARCHAR(80) UNIQUE NOT NULL,\n  TutorGroup VARCHAR(4),\n  Active BOOLEAN NOT NULL\n);\nCREATE TABLE MemberCard (\n  MemberID INTEGER PRIMARY KEY REFERENCES Member(MemberID),\n  CardCode CHARACTER(6) UNIQUE NOT NULL,\n  IssueDate DATE NOT NULL\n);\nCREATE TABLE Book (\n  BookID INTEGER PRIMARY KEY,\n  Title VARCHAR(60) NOT NULL,\n  Category VARCHAR(20)\n);\nCREATE TABLE Copy (\n  CopyID INTEGER PRIMARY KEY,\n  BookID INTEGER NOT NULL REFERENCES Book(BookID),\n  ShelfCode VARCHAR(8)\n);\nCREATE TABLE Loan (\n  LoanID INTEGER PRIMARY KEY,\n  MemberID INTEGER NOT NULL REFERENCES Member(MemberID),\n  CopyID INTEGER NOT NULL REFERENCES Copy(CopyID),\n  BorrowDate DATE NOT NULL,\n  BorrowTime TIME NOT NULL,\n  Fee REAL NOT NULL CHECK (Fee >= 0),\n  Returned BOOLEAN NOT NULL\n);\nINSERT INTO Member VALUES\n(1, 'Asha', 'asha@school.example', '8A', TRUE),\n(2, 'Ben', 'ben@school.example', '8A', TRUE),\n(3, 'Chen', 'chen@school.example', '8B', FALSE),\n(4, 'Dara', 'dara@school.example', '8B', TRUE);\nINSERT INTO MemberCard VALUES\n(1, 'CARD01', '2027-09-01'),\n(2, 'CARD02', '2027-09-01'),\n(3, 'CARD03', '2027-09-02'),\n(4, 'CARD04', '2027-09-02');\nINSERT INTO Book VALUES\n(1, 'Atlas', 'Reference'),\n(2, 'Orbit', 'Fiction'),\n(3, 'River', 'Fiction');\nINSERT INTO Copy VALUES\n(101, 1, 'A1'),\n(102, 1, 'A1'),\n(103, 2, 'B1'),\n(104, 3, 'B2');\nINSERT INTO Loan VALUES\n(201, 1, 101, '2027-11-01', '09:15:00', 2, FALSE),\n(202, 1, 102, '2027-10-01', '10:00:00', 4, TRUE),\n(203, 2, 102, '2027-11-02', '11:20:00', 6, FALSE),\n(204, 3, 103, '2027-10-03', '14:30:00', 0, TRUE),\n(205, 2, 103, '2027-11-03', '12:10:00', 3, FALSE);",
+  "roles": "CREATE ROLE library_readers;\nCREATE ROLE library_writers;\nCREATE ROLE student_user IN ROLE library_readers;\nCREATE ROLE librarian_user IN ROLE library_writers;\nGRANT SELECT ON ALL TABLES IN SCHEMA public TO library_readers;\nGRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO library_writers;",
+  "examples": {
+    "default": {
+      "title": "Inspect the members",
+      "sql": "SELECT * FROM Member ORDER BY MemberID;",
+      "note": ""
+    },
+    "dictionary-add-note": {
+      "title": "Add a field and inspect the dictionary",
+      "sql": "ALTER TABLE Member ADD Note VARCHAR(80);",
+      "note": "Adds a column, not a member. Compare Schema and Dictionary after running."
+    },
+    "integrity-duplicate": {
+      "title": "Reject a duplicate primary key",
+      "sql": "INSERT INTO Member VALUES (1, 'Another member', 'another@school.example', '8A', TRUE);",
+      "note": "Expected rejection: MemberID 1 already exists. No duplicate member is stored."
+    },
+    "integrity-orphan": {
+      "title": "Reject a missing referenced member",
+      "sql": "INSERT INTO Loan VALUES (207, 99, 104, '2027-11-04', '09:00:00', 1, FALSE);",
+      "note": "Expected rejection: MemberID 99 does not exist."
+    },
+    "integrity-negative": {
+      "title": "Reject a negative fee",
+      "sql": "UPDATE Loan SET Fee = -1 WHERE LoanID = 201;",
+      "note": "Expected rejection: the declared CHECK requires a non-negative fee."
+    },
+    "integrity-delete-parent": {
+      "title": "Protect a referenced member",
+      "sql": "DELETE FROM Member WHERE MemberID = 1;",
+      "note": "Expected rejection: a current card and loans still refer to this member."
+    },
+    "security-read": {
+      "title": "Read as a student",
+      "sql": "SELECT MemberID, MemberName FROM Member ORDER BY MemberID;",
+      "note": "Select Student in the user selector. The readers group can SELECT."
+    },
+    "security-write": {
+      "title": "Try writing as a student",
+      "sql": "UPDATE Loan SET Returned = TRUE WHERE LoanID = 203;",
+      "note": "Run as Student, then Librarian. The same SQL meets different access rights."
+    },
+    "backup-change": {
+      "title": "Make a change after the backup",
+      "sql": "UPDATE Loan SET Returned = TRUE, Fee = 0 WHERE LoanID = 203;",
+      "note": "Create a backup first. After this update, restore it and inspect Loan 203."
+    },
+    "select": {
+      "title": "SELECT … FROM",
+      "sql": "SELECT MemberID, MemberName\nFROM Member\nORDER BY MemberID;",
+      "note": ""
+    },
+    "where": {
+      "title": "WHERE selects records",
+      "sql": "SELECT LoanID, Fee\nFROM Loan\nWHERE Returned = FALSE AND Fee >= 3\nORDER BY LoanID;",
+      "note": ""
+    },
+    "order": {
+      "title": "ORDER BY sorts the result",
+      "sql": "SELECT LoanID, Fee\nFROM Loan\nORDER BY Fee DESC, LoanID ASC;",
+      "note": ""
+    },
+    "group": {
+      "title": "GROUP BY forms one summary per member",
+      "sql": "SELECT MemberID, COUNT(*) AS LoanCount, SUM(Fee) AS TotalFee\nFROM Loan\nGROUP BY MemberID\nORDER BY MemberID;",
+      "note": ""
+    },
+    "join": {
+      "title": "INNER JOIN follows a reference",
+      "sql": "SELECT Member.MemberName, Loan.LoanID\nFROM Member INNER JOIN Loan\nON Member.MemberID = Loan.MemberID\nORDER BY Loan.LoanID;",
+      "note": ""
+    },
+    "aggregate": {
+      "title": "SUM, COUNT and AVG",
+      "sql": "SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee\nFROM Loan;",
+      "note": ""
+    },
+    "combined": {
+      "title": "Combine JOIN, WHERE, GROUP BY and ORDER BY",
+      "sql": "SELECT Member.MemberID, Member.MemberName, COUNT(*) AS LoanCount, SUM(Loan.Fee) AS TotalFee\nFROM Member INNER JOIN Loan ON Member.MemberID = Loan.MemberID\nWHERE Loan.Returned = FALSE\nGROUP BY Member.MemberID, Member.MemberName\nORDER BY SUM(Loan.Fee) DESC, Member.MemberID;",
+      "note": ""
+    },
+    "create-database": {
+      "title": "1. Create a separate database",
+      "sql": "CREATE DATABASE LibraryBuild;",
+      "note": "Run as Administrator. Creating LibraryBuild does not switch the connection. Select librarybuild and Connect next."
+    },
+    "create-tables": {
+      "title": "2. Define the five library tables",
+      "sql": "CREATE TABLE Member (\n  MemberID INTEGER PRIMARY KEY,\n  MemberName VARCHAR(40) NOT NULL,\n  SchoolEmail VARCHAR(80) UNIQUE NOT NULL,\n  TutorGroup VARCHAR(4),\n  Active BOOLEAN NOT NULL\n);\nCREATE TABLE MemberCard (\n  MemberID INTEGER PRIMARY KEY REFERENCES Member(MemberID),\n  CardCode CHARACTER(6) UNIQUE NOT NULL,\n  IssueDate DATE NOT NULL\n);\nCREATE TABLE Book (\n  BookID INTEGER PRIMARY KEY,\n  Title VARCHAR(60) NOT NULL,\n  Category VARCHAR(20)\n);\nCREATE TABLE Copy (\n  CopyID INTEGER PRIMARY KEY,\n  BookID INTEGER NOT NULL REFERENCES Book(BookID),\n  ShelfCode VARCHAR(8)\n);\nCREATE TABLE Loan (\n  LoanID INTEGER PRIMARY KEY,\n  MemberID INTEGER NOT NULL REFERENCES Member(MemberID),\n  CopyID INTEGER NOT NULL REFERENCES Copy(CopyID),\n  BorrowDate DATE NOT NULL,\n  BorrowTime TIME NOT NULL,\n  Fee REAL NOT NULL CHECK (Fee >= 0),\n  Returned BOOLEAN NOT NULL\n);",
+      "note": "Connect to your empty LibraryBuild database first. The shared SchoolLibrary database already contains these tables."
+    },
+    "insert-fixture": {
+      "title": "3. Add the five-table library records",
+      "sql": "INSERT INTO Member VALUES\n(1, 'Asha', 'asha@school.example', '8A', TRUE),\n(2, 'Ben', 'ben@school.example', '8A', TRUE),\n(3, 'Chen', 'chen@school.example', '8B', FALSE),\n(4, 'Dara', 'dara@school.example', '8B', TRUE);\nINSERT INTO MemberCard VALUES\n(1, 'CARD01', '2027-09-01'),\n(2, 'CARD02', '2027-09-01'),\n(3, 'CARD03', '2027-09-02'),\n(4, 'CARD04', '2027-09-02');\nINSERT INTO Book VALUES\n(1, 'Atlas', 'Reference'),\n(2, 'Orbit', 'Fiction'),\n(3, 'River', 'Fiction');\nINSERT INTO Copy VALUES\n(101, 1, 'A1'),\n(102, 1, 'A1'),\n(103, 2, 'B1'),\n(104, 3, 'B2');\nINSERT INTO Loan VALUES\n(201, 1, 101, '2027-11-01', '09:15:00', 2, FALSE),\n(202, 1, 102, '2027-10-01', '10:00:00', 4, TRUE),\n(203, 2, 102, '2027-11-02', '11:20:00', 6, FALSE),\n(204, 3, 103, '2027-10-03', '14:30:00', 0, TRUE),\n(205, 2, 103, '2027-11-03', '12:10:00', 3, FALSE);",
+      "note": "Run only after creating the empty five tables in LibraryBuild."
+    },
+    "alter-column": {
+      "title": "ALTER TABLE adds an attribute",
+      "sql": "ALTER TABLE Member ADD Note VARCHAR(80);",
+      "note": "Schema and Dictionary gain Note. Existing records initially contain NULL for it."
+    },
+    "add-primary-key": {
+      "title": "Add a primary key to a table",
+      "sql": "CREATE TABLE ReadingGroup (GroupID INTEGER, GroupName VARCHAR(40));\nALTER TABLE ReadingGroup ADD PRIMARY KEY (GroupID);",
+      "note": "An extra practice table avoids removing the working library’s primary keys."
+    },
+    "add-foreign-key": {
+      "title": "Add a foreign key with REFERENCES",
+      "sql": "CREATE TABLE ReadingGroupMember (GroupID INTEGER, MemberID INTEGER, PRIMARY KEY (GroupID, MemberID));\nALTER TABLE ReadingGroupMember ADD FOREIGN KEY (MemberID) REFERENCES Member(MemberID);",
+      "note": "Adds an extra practice association table. The new foreign key refers to Member’s existing primary key."
+    },
+    "insert": {
+      "title": "INSERT INTO adds a record",
+      "sql": "INSERT INTO Member (MemberID, MemberName, SchoolEmail, TutorGroup, Active)\nVALUES (5, 'Elena', 'elena@school.example', '8B', TRUE);",
+      "note": "MemberID and SchoolEmail must both be unused. A second identical attempt is correctly rejected."
+    },
+    "update": {
+      "title": "UPDATE changes selected records",
+      "sql": "UPDATE Loan\nSET Returned = TRUE, Fee = 0\nWHERE LoanID = 203;",
+      "note": "Predict which single record changes before running."
+    },
+    "delete": {
+      "title": "DELETE FROM removes selected records",
+      "sql": "DELETE FROM Loan\nWHERE LoanID = 204;",
+      "note": "Removing this loan does not remove its Member or Copy."
+    },
+    "dictionary-add-email": {
+      "title": "Add a field and inspect the dictionary",
+      "sql": "ALTER TABLE Member ADD Note VARCHAR(80);",
+      "note": "Adds a column, not a member. Compare Schema and Dictionary after running."
+    }
+  },
+  "users": [
+    {
+      "id": "postgres",
+      "label": "Administrator",
+      "group": "Database owner"
+    },
+    {
+      "id": "student_user",
+      "label": "Student",
+      "group": "library_readers"
+    },
+    {
+      "id": "librarian_user",
+      "label": "Librarian",
+      "group": "library_writers"
+    }
+  ]
+}</script>
+</body>
+</html>

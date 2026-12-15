@@ -10,20 +10,15 @@ from __future__ import annotations
 
 import argparse
 import collections
+import csv
 import hashlib
 import json
-import math
 import re
 from pathlib import Path
 
-STOPWORDS = {
-    "a", "about", "all", "an", "and", "any", "are", "as", "at", "be", "been",
-    "being", "between", "by", "can", "data", "describe", "different", "each",
-    "for", "from", "give", "how", "identify", "in", "include", "including", "is",
-    "it", "its", "may", "of", "one", "or", "other", "required", "show", "state",
-    "system", "systems", "that", "the", "their", "these", "this", "to", "two",
-    "understanding", "use", "used", "using", "when", "where", "which", "with",
-}
+CURRICULUM = Path(__file__).resolve().parents[1] / "scripts" / "curriculum"
+# Sorted filename + space + SHA-256 + LF for each reviewed QP and MS.
+REVIEWED_CORPUS = "ce48c49a9f2404980c5338295456f2830b1e2e1715600b571b7b57c4a16f7849"
 
 COMMAND_WORDS = (
     "compare", "complete", "construct", "convert", "calculate", "define", "describe",
@@ -31,66 +26,16 @@ COMMAND_WORDS = (
     "outline", "show", "sketch", "state", "suggest", "trace", "write",
 )
 
-SECTION_RULES = {
-    1: (
-        "binary coded decimal", "bcd", "two's complement", "two’s complement", "hexadecimal",
-        "bitmap", "vector graphic", "sampling rate", "sampling resolution", "compression",
-        "character set", "ascii", "unicode", "file size", "binary addition", "overflow",
-    ),
-    2: (
-        "network", "packet", "router", "switch", "ethernet", "protocol", "http", "https",
-        "ftp", "smtp", "pop3", "imap", "topology", "internet", "intranet", "extranet",
-        "bandwidth", "latency", "ip address", "url", "cloud computing",
-    ),
-    3: (
-        "input device", "output device", "storage device", "sensor", "actuator", "monitoring",
-        "control system", "embedded system", "logic gate", "truth table", "boolean expression",
-        "microcontroller", "virtual reality", "touchscreen", "solid state", "optical storage",
-    ),
-    4: (
-        "processor", "cpu", "register", "program counter", "memory address register",
-        "fetch-decode-execute", "fetch decode execute", "interrupt", "assembly language",
-        "addressing mode", "accumulator", "system bus", "bit manipulation", "bitwise",
-    ),
-    5: (
-        "operating system", "utility software", "compiler", "interpreter", "assembler", "linker",
-        "loader", "library file", "ide", "integrated development environment", "syntax error",
-        "runtime error", "logic error", "lexical analysis", "object code",
-    ),
-    6: (
-        "malware", "virus", "spyware", "phishing", "pharming", "firewall", "encryption",
-        "digital signature", "authentication", "authorisation", "password", "biometric",
-        "validation", "verification", "backup", "audit trail", "data integrity", "hacking",
-    ),
-    7: (
-        "copyright", "licence", "license", "open source", "free software foundation",
-        "professional body", "ethics", "ethical", "artificial intelligence", "ai system",
-        "surveillance", "data protection", "privacy",
-    ),
-    8: (
-        "database", "sql", "primary key", "foreign key", "secondary key", "normal form", "3nf",
-        "entity-relationship", "entity relationship", "dbms", "ddl", "dml", "select", "table",
-    ),
-    9: (
-        "algorithm", "flowchart", "structured english", "stepwise refinement", "linear search",
-        "binary search", "bubble sort", "insertion sort", "efficiency", "decomposition", "ipo",
-    ),
-    10: (
-        "data type", "array", "record", "text file", "stack", "queue", "linked list",
-        "abstract data type", "adt", "one-dimensional", "two-dimensional",
-    ),
-    11: (
-        "pseudocode", "procedure", "function", "parameter", "by reference", "by value", "scope",
-        "local variable", "global variable", "iteration", "selection", "loop", "mod", "div",
-        "file handling", "readfile", "writefile", "built-in function", "string handling",
-    ),
-    12: (
-        "program development life cycle", "development life cycle", "structure chart",
-        "state-transition", "state transition", "test data", "normal data", "abnormal data",
-        "extreme data", "boundary data", "maintenance", "corrective", "adaptive", "perfective",
-        "debug", "black-box", "white-box",
-    ),
-}
+def reviewed_parts(requirement_ids: set[str]) -> dict:
+    parts = {}
+    with (CURRICULUM / "past-paper-review.tsv").open(encoding="utf-8") as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            ref = row["sourceRef"]
+            ids = row["requirements"].split()
+            if ref in parts or not ids or len(ids) != len(set(ids)) or not set(ids) <= requirement_ids:
+                raise ValueError(f"Invalid or duplicate reviewed mapping for {ref}")
+            parts[ref] = (int(row["marks"]), ids)
+    return parts
 
 
 def normalise_text(value: str) -> str:
@@ -98,23 +43,6 @@ def normalise_text(value: str) -> str:
     value = re.sub(r"\(cid:\d+\)", " ", value)
     value = re.sub(r"[^a-z0-9+#'<>/=.-]+", " ", value)
     return re.sub(r"\s+", " ", value).strip()
-
-
-def requirement_terms(requirement: dict) -> set[str]:
-    source = " ".join([
-        requirement.get("requirement", ""),
-        requirement.get("notes", ""),
-        " ".join(term for group in requirement.get("requiredGroups", []) for term in group),
-    ])
-    tokens = {
-        token for token in re.findall(r"[a-z][a-z0-9+#'-]{2,}", normalise_text(source))
-        if token not in STOPWORDS
-    }
-    return tokens
-
-
-def extract_pages(pdf_path: Path) -> str:
-    return "\n".join(line for line, _ in extract_question_lines(pdf_path))
 
 
 def extract_question_lines(pdf_path: Path) -> list[tuple[str, float]]:
@@ -161,12 +89,10 @@ def parse_subquestions(pdf_path: Path) -> list[dict]:
     current_part = ""
     parent_part = ""
     parent_left = 0.0
-    main_context: list[str] = []
-    part_context: list[str] = []
     buffer: list[str] = []
 
     def update_label(line: str, left: float) -> str:
-        nonlocal current_question, current_part, parent_part, parent_left, main_context, part_context, buffer
+        nonlocal current_question, current_part, parent_part, parent_left, buffer
         main = re.match(r"^(\d+)\s+(.*)$", line)
         candidate = int(main.group(1)) if main else None
         expected = 1 if current_question is None else current_question + 1
@@ -175,8 +101,6 @@ def parse_subquestions(pdf_path: Path) -> list[dict]:
             current_part = ""
             parent_part = ""
             parent_left = 0.0
-            main_context = []
-            part_context = []
             buffer = []
             line = main.group(2)
         label = re.match(r"^\(([a-z]|[ivxlcdm]+)\)\s*", line, flags=re.I)
@@ -187,7 +111,6 @@ def parse_subquestions(pdf_path: Path) -> list[dict]:
                 parent_part = f"({value})"
                 parent_left = left
                 current_part = parent_part
-                part_context = []
             else:
                 current_part = parent_part + f"({value})"
             buffer = []
@@ -203,10 +126,6 @@ def parse_subquestions(pdf_path: Path) -> list[dict]:
         if current_question is None:
             continue
         buffer.append(line)
-        if not current_part:
-            main_context.append(line)
-        elif current_part == parent_part:
-            part_context.append(line)
         bracket_values = re.findall(r"\[(\d{1,2})\]", line)
         marks = (
             re.findall(r"(?:^|\s)\[(\d{1,2})\]\s*$", line)
@@ -217,13 +136,10 @@ def parse_subquestions(pdf_path: Path) -> list[dict]:
             marks_value = int(mark_text)
             if current_question is None or marks_value <= 0 or marks_value > 15:
                 continue
-            context = main_context + (part_context if current_part != parent_part else [])
-            text = normalise_text(" ".join(context + buffer))
             rows.append({
                 "question": current_question,
                 "part": current_part,
                 "marks": marks_value,
-                "_text": text,
                 "_prompt": normalise_text(" ".join(buffer)),
             })
             buffer = []
@@ -258,50 +174,6 @@ def classify_question_type(command: str, text: str) -> str:
     return "recall"
 
 
-def score_requirement(text: str, requirement: dict, token_idf: dict[str, float]) -> float:
-    text_tokens = set(re.findall(r"[a-z][a-z0-9+#'-]{2,}", text))
-    overlap_score = sum(token_idf.get(token, 1.0) for token in text_tokens & requirement["_tokens"])
-    phrase_score = 0.0
-    for group in requirement.get("requiredGroups", []):
-        if any(normalise_text(term) in text for term in group if len(normalise_text(term)) >= 3):
-            phrase_score += 3.0
-    return overlap_score + phrase_score
-
-
-def classify_section(text: str, paper: int, requirements: list[dict], token_idf: dict[str, float]) -> int:
-    allowed = range(1, 9) if paper == 1 else range(9, 13)
-    rule_scores = {
-        section: sum(3 if " " in phrase else 1 for phrase in phrases if phrase in text)
-        for section, phrases in SECTION_RULES.items() if section in allowed
-    }
-    requirement_scores = {
-        section: max(
-            (score_requirement(text, requirement, token_idf) for requirement in requirements if requirement["section"] == section),
-            default=0.0,
-        )
-        for section in allowed
-    }
-    combined = {
-        section: rule_scores[section] * 4.0 + requirement_scores[section]
-        for section in allowed
-    }
-    return max(combined, key=lambda section: (combined[section], -section))
-
-
-def classify_requirements(text: str, section: int, requirements: list[dict], token_idf: dict[str, float]) -> tuple[str, list[str]]:
-    candidates = []
-    for requirement in requirements:
-        if requirement["section"] != section:
-            continue
-        candidates.append((score_requirement(text, requirement, token_idf), requirement["id"]))
-    candidates.sort(key=lambda item: (-item[0], item[1]))
-    if not candidates:
-        raise ValueError(f"No syllabus requirements for section {section}")
-    primary_score, primary = candidates[0]
-    secondary = [identifier for score, identifier in candidates[1:3] if score >= max(2.0, primary_score * 0.65)]
-    return primary, secondary
-
-
 def paper_metadata(path: Path) -> tuple[str, int, int, str, str]:
     match = re.fullmatch(r"9618_([sw])(\d{2})_qp_([12])([123])\.pdf", path.name)
     if not match:
@@ -314,31 +186,6 @@ def paper_metadata(path: Path) -> tuple[str, int, int, str, str]:
     return reference, year, paper, variant, series
 
 
-def largest_remainder_allocations(section_stats: dict[int, dict], requirement_counts: dict[int, int]) -> dict[int, int]:
-    result: dict[int, int] = {}
-    for paper, sections in ((1, range(1, 9)), (2, range(9, 13))):
-        section_list = list(sections)
-        base = 2
-        remaining = 44 - base * len(section_list)
-        total_requirements = sum(requirement_counts[section] for section in section_list)
-        total_appearances = sum(section_stats[section]["paperAppearances"] for section in section_list) or 1
-        total_marks = sum(section_stats[section]["marks"] for section in section_list) or 1
-        raw = {}
-        for section in section_list:
-            score = (
-                0.50 * requirement_counts[section] / total_requirements
-                + 0.25 * section_stats[section]["paperAppearances"] / total_appearances
-                + 0.25 * section_stats[section]["marks"] / total_marks
-            )
-            raw[section] = base + remaining * score
-            result[section] = math.floor(raw[section])
-        missing = 44 - sum(result[section] for section in section_list)
-        order = sorted(section_list, key=lambda section: (-(raw[section] - math.floor(raw[section])), section))
-        for section in order[:missing]:
-            result[section] += 1
-    return result
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-dir", type=Path, required=True)
@@ -347,16 +194,10 @@ def main() -> None:
     args = parser.parse_args()
 
     syllabus = json.loads(args.syllabus_contract.read_text())
-    requirements = syllabus["requirements"]
-    for requirement in requirements:
-        requirement["_tokens"] = requirement_terms(requirement)
-    document_frequency = collections.Counter(
-        token for requirement in requirements for token in requirement["_tokens"]
-    )
-    token_idf = {
-        token: math.log((1 + len(requirements)) / (1 + count)) + 1
-        for token, count in document_frequency.items()
-    }
+    review = reviewed_parts({row["id"] for row in syllabus["requirements"]})
+    paper1 = json.loads((CURRICULUM / "paper1.json").read_text())["lessons"]
+    paper2 = json.loads((CURRICULUM / "paper2.json").read_text())
+    allocations = collections.Counter(lesson["section"] for lesson in paper1 + paper2)
 
     question_papers = sorted(args.source_dir.rglob("9618_*_qp_[12][123].pdf"))
     mark_schemes = sorted(args.source_dir.rglob("9618_*_ms_[12][123].pdf"))
@@ -380,13 +221,16 @@ def main() -> None:
             raise SystemExit(f"{pdf_path.name}: parsed {total_marks} marks, expected 75")
         paper_totals.append({"reference": reference, "marks": total_marks, "parts": len(rows)})
         for index, row in enumerate(rows, start=1):
-            text = row.pop("_text")
             prompt = row.pop("_prompt")
             command = classify_command(prompt)
             question_type = classify_question_type(command, prompt)
-            section = classify_section(text, paper, requirements, token_idf)
-            primary, secondary = classify_requirements(text, section, requirements, token_idf)
             source_ref = f"{reference} Q{row['question']}{row['part']}"
+            if source_ref not in review:
+                raise ValueError(f"Missing or repeated question part: {source_ref}")
+            marks, (primary, *secondary) = review.pop(source_ref)
+            if marks != row["marks"]:
+                raise ValueError(f"Changed marks for {source_ref}: review the QP and MS again")
+            section = int(primary[1:].split(".")[0])
             entry = {
                 "id": f"PP-{year}-{series.replace('/', '')}-{paper}{variant}-{index:02d}",
                 "sourceRef": source_ref,
@@ -418,8 +262,8 @@ def main() -> None:
     if paper_mark_totals != {"1": 1350, "2": 1350}:
         raise SystemExit(f"Unexpected paper mark totals: {paper_mark_totals}")
 
-    requirement_counts = collections.Counter(requirement["section"] for requirement in requirements)
-    allocations = largest_remainder_allocations(section_stats, requirement_counts)
+    if review:
+        raise ValueError(f"Reviewed parts missing from extracts: {sorted(review)}")
 
     manifest = []
     for path in question_papers + mark_schemes:
@@ -429,10 +273,18 @@ def main() -> None:
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         })
 
+    fingerprint = hashlib.sha256()
+    for item in sorted(manifest, key=lambda f: f["filename"]):
+        fingerprint.update(f"{item['filename']} {item['sha256']}\n".encode())
+    if fingerprint.hexdigest() != REVIEWED_CORPUS:
+        raise ValueError("The QP/MS corpus changed. Recheck the review ledger before regenerating.")
+
     output = {
         "schemaVersion": 1,
         "source": {
             "description": "Teacher-owned Cambridge 9618 papers read outside the public repository",
+            "review": "curriculum/past-paper-review.tsv",
+            "classification": "Reviewed QP/MS topics, primary marks counted once. Secondary requirements include cross-paper skills. Command words and task types are inferred.",
             "window": "2023-2025 May/June and Oct/Nov",
             "questionPapers": len(question_papers),
             "markSchemes": len(mark_schemes),
@@ -446,12 +298,12 @@ def main() -> None:
         },
         "sectionStatistics": {str(section): section_stats[section] for section in range(1, 13)},
         "lessonAllocation": {
-            "paper1TeachingLessons": 44,
-            "paper2TeachingLessons": 44,
-            "paper1ReviewLesson": 45,
-            "paper2ReviewLesson": 90,
+            "paper1TeachingLessons": len(paper1),
+            "paper2TeachingLessons": len(paper2),
+            "paper1ReviewLesson": paper2[0]["sequenceIndex"] - 1,
+            "paper2ReviewLesson": paper2[-1]["sequenceIndex"] + 1,
             "sections": {str(section): allocations[section] for section in range(1, 13)},
-            "formula": "minimum 2 per section; remaining lessons use 50% syllabus breadth, 25% distinct-paper appearances and 25% marks; largest remainder; official section order breaks ties",
+            "formula": "Actual teaching sequence in curriculum/paper1.json and paper2.json, excluding reviews",
         },
         "paperTotals": paper_totals,
         "entries": entries,

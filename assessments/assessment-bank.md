@@ -181,7 +181,7 @@ Complete truth table
 | 1 | 1 | 0 | 0 |
 | 1 | 1 | 1 | 1 |
 
-![NOT A and B feed AND; its output and C feed OR to produce Q.](../web/assets/course-v3/section-3/logic-sectionCheck.svg)
+![NOT A and B feed AND; its output and C feed OR to produce Q.](../web/assessments/figures/logic-sectionCheck.svg)
 
 - Q = ((NOT A) AND B) OR C.
 - A feeds NOT; its output and B feed a two-input AND.
@@ -389,17 +389,17 @@ Award one mark for each point. A generic instruction to be careful does not iden
 
 ### 3. describe - 5 marks
 
-A business allows inbound web requests but blocks unsolicited remote-administration connections. It also encrypts off-site backups and gives auditors read-only invoice access. Describe how the firewall makes its decision, how encryption protects a lost backup and allows recovery, and which invoice operations the auditor may perform. [5]
+A business blocks unsolicited administration connections. Visitors can request web pages only through an intermediary. Describe how a firewall applies this rule and how a reverse proxy prevents direct contact with the internal web server. Explain how encryption protects a lost backup and permits recovery, and what an auditor with read-only access can do. [5]
 
 **Answer and guidance:**
 
-- The firewall compares connection properties with configured rules, such as destination port or service.
-- It permits the allowed web traffic and blocks the disallowed administration traffic.
+- The firewall checks the destination port or service against its rules and blocks disallowed administration traffic.
+- The proxy accepts the visitor's request and forwards a permitted request itself, so the visitor connects only to the proxy.
 - Encryption turns backup plaintext into ciphertext that a finder without the required key cannot normally read.
 - The legitimate user uses the correct decryption key and method to recover plaintext.
 - The auditor may read invoices but may not modify or delete them.
 
-Award one mark per point. Authentication of an auditor does not override read-only permissions.
+Award one mark per point. Credit a rule and its action for the firewall and a separate connection made by the proxy for the second mark.
 
 ### 4. calculate - 5 marks
 
@@ -1043,7 +1043,7 @@ Award one mark for each point, with maxima (a) 3, (b) 4 and (c) 2. Distinguish t
 
 ### 6. explain - 10 marks
 
-A laboratory receives an urgent email asking staff to enter credentials through a link. Its results archive is encrypted and reviewers have read-only access. A source result 36 is entered as 63 under a range rule 0 to 100. A transfer of bytes 90,80,100 uses a sum-modulo-256 checksum. (a) Identify the email threat and suggest a suitable precaution. [2] (b) Explain how encryption protects a stolen archive, how an authorised user recovers it, and how read-only rights control reviewers. [4] (c) Explain why 63 passes validation but fails source verification, calculate the checksum for the given bytes, and explain why changing them to 91,79,100 evades this checksum. [4]
+A laboratory receives an urgent email asking staff to enter credentials through a link. Its results archive is encrypted and reviewers have read-only access. Results must be whole numbers from 0 to 100 inclusive. A source result of 36 is entered as 63. A transfer of bytes 90,80,100 uses a sum-modulo-256 checksum. (a) Identify the email threat and suggest a suitable precaution. [2] (b) Explain how encryption protects a stolen archive, how an authorised user recovers it, and how read-only rights control reviewers. [4] (c) Name the check that rejects 63.5. Explain why 63 passes the range check but fails source verification, calculate the checksum for the given bytes, and explain why changing them to 91,79,100 evades this checksum. [4]
 
 **Answer and guidance:**
 
@@ -1053,12 +1053,12 @@ A laboratory receives an urgent email asking staff to enter credentials through 
 - (b) Decryption with the correct key and method recovers the original plaintext.
 - (b) Reviewers may read the results.
 - (b) The system rejects their requests to modify or delete results.
-- (c) 63 is within 0 to 100, so the range check accepts it.
-- (c) Comparing 63 with source 36 detects a copying mismatch.
+- (c) A type check rejects 63.5 because it is not an integer.
+- (c) The integer 63 is within 0 to 100, but comparison with the source reveals that 36 was copied incorrectly.
 - (c) The total is 270, so the checksum is 14 modulo 256.
 - (c) 91 + 79 + 100 is also 270; the matching checksum misses these cancelling changes.
 
-Award up to 2 marks for (a), 4 for (b) and 4 for (c), one per stated point. Do not award the same explanation twice.
+Award up to 2 marks for (a), 4 for (b) and 4 for (c). In (c), credit type, range with source comparison, the checksum and the cancelling changes separately.
 
 ### 7. Explain - 10 marks
 

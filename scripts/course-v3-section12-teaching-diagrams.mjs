@@ -1,3 +1,4 @@
+import { svgTable } from './course-v3-svg-table.mjs';
 import { uploadStates12 } from './course-v3-section12-programs.mjs';
 
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -7,23 +8,18 @@ const arrow = d => `<path d="${d}" class="arrow"/>`;
 const shell = (title,body,height) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${height}" viewBox="0 0 1200 ${height}" role="img" aria-label="${esc(title)}"><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#17676f" stroke-width="1.5"/></marker></defs><style>text{font-family:Arial,sans-serif;fill:#18364d}.title{font-size:30px;font-weight:700}.heading{font-size:23px;font-weight:700}.body{font-size:21px}.box{fill:#edf5f7;stroke:#254963;stroke-width:2}.arrow{fill:none;stroke:#17676f;stroke-width:3;marker-end:url(#arrow)}.call{fill:none;stroke:#526b80;stroke-width:3}</style><rect width="1200" height="${height}" fill="#fbfcfd"/>${words(35,48,[title],'title')}${body}</svg>`;
 
 const models = () => shell('One booking project: three ways to organise development',
-  words(35,90,['A request accepts INTEGER Quantity from 1 to 30. Users need an understandable refusal message.'])+
-  box(35,125,1130,180,'Waterfall: review stage outputs before proceeding',[
-    'Agree rules → approve design → implement → test → support after delivery',
-    'A working interface may be reviewed late. A changed rule can require earlier work to be revised.',
-    'Useful evidence: agreed requirements, approved design and recorded tests.',
-  ])+
-  box(35,345,1130,180,'Iterative: improve a working version using evidence',[
-    'Version 1: apply the range rule → review: refusal is unclear',
-    'Version 2: explain the permitted range → review: users can complete the task',
-    'Each cycle includes analysis, design, coding and testing for the chosen scope.',
-  ])+arrow('M1125 475 C1185 475 1185 395 1125 395')+
-  box(35,565,1130,180,'RAD: short time boxes with rapid prototypes and available users',[
-    'Prototype → user review → revise within an agreed time box',
-    'Reuse a suitable form component; build separable parts and check their integration.',
-    'Frequent decisions need user access; fast construction still needs testing.',
-  ])+
-  words(35,800,['Choose from the constraints. Short deadlines alone do not make every project suitable for RAD.']),845);
+  words(35,96,['Ticket form: Quantity must be 1 to 30. Users find “Rejected” too vague.']) +
+  svgTable({
+    x: 35, y: 130, widths: [205, 310, 310, 305],
+    headers: ['Decision', 'Waterfall', 'Iterative', 'RAD'],
+    rows: [
+      ['Early evidence', 'Agree the input rule\nand design before coding.', 'Version 1 checks\nthe input range.', 'Build a form prototype\nin a short time box.'],
+      ['User sees', 'A working form may first\nappear late in the project.', 'Users try Version 1:\n“Rejected” is unclear.', 'Users try the prototype\nduring the time box.'],
+      ['Change', 'Review the requirement\nand amend affected work.', 'Version 2 explains\nthe permitted range.', 'Revise the message with\nusers and try it again.'],
+      ['Check', 'Record tests against\nthe agreed requirements.', 'Retest the rule and the\nmessage in Version 2.', 'Test the revised form and\nits integration.'],
+    ],
+  }) +
+  words(35,620,['Choose a model using when feedback is available, the cost of change and the project’s constraints.']),680);
 
 const batch = () => shell('Batch orders: hierarchy, repetition and conditional calls',
   words(35,90,['Grey lines show calls; teal arrows label transferred data. Member is BOOLEAN input data.'])+
@@ -64,34 +60,45 @@ const upload = () => shell('Upload states: the same event can have different out
   words(35,795,['Unshown state/event combinations are unspecified. Do not assume that they are ignored.',
     'Ready is not a terminal state: the next start event can begin another upload.']),880);
 
-const stub = () => shell('Replace the called function while preserving its interface',
-  words(35,90,['Interface: IsAvailable(RoomID : INTEGER) RETURNS BOOLEAN. RoomID is 101 or 102.'])+
-  box(35,150,350,150,'Caller',['Input RoomID','Use returned BOOLEAN','Display the matching message'])+
-  arrow('M385 200 H685')+words(450,176,['RoomID argument'])+
-  box(685,150,480,150,'Temporary replacement',['Version A returns TRUE','Version B returns FALSE','The RoomID argument is unused'])+
-  arrow('M685 265 H385')+words(435,295,['controlled result'])+
-  words(35,355,['A: either ID displays Available. B: either ID displays Unavailable.',
-    'This checks caller branches; it does not establish which room is actually available.'])+
-  arrow('M920 305 V465')+words(935,420,['replace'])+
-  box(685,465,480,155,'Real function for the stated fixture',['Room 101: available','Room 102: unavailable','RETURN RoomID = 101'])+
-  box(35,465,550,155,'Integration evidence after replacement',['101 must display Available.','102 must display Unavailable.','Check both the result and its use by the caller.'])+
-  words(35,695,['The function name, parameter type and result type stay the same across all three versions.']),740);
+const stub = () => shell('Test the caller using controlled return values',
+  words(35,96,['One interface for all three implementations: IsAvailable(RoomID : INTEGER) RETURNS BOOLEAN.'])+
+  svgTable({
+    x: 35, y: 130, widths: [180, 305, 305, 340],
+    headers: ['Caller input', 'Stub A', 'Stub B', 'Real function'],
+    rows: [
+      ['Rule', 'Always return TRUE', 'Always return FALSE', 'RETURN RoomID = 101'],
+      ['101', 'TRUE\nDisplay Available', 'FALSE\nDisplay Unavailable', 'TRUE\nDisplay Available'],
+      ['102', 'TRUE\nDisplay Available', 'FALSE\nDisplay Unavailable', 'FALSE\nDisplay Unavailable'],
+    ],
+  })+
+  words(35,475,['Either room ID can exercise both caller branches with the stubs.',
+    'After replacement, compare each displayed message with the actual room fixture.']),555);
 
 const interfaceChange = () => shell('A configurable pass threshold changes an interface',
-  box(35,120,535,200,'Existing contract',['IsPass(Mark) RETURNS BOOLEAN','Rule: Mark >= 50','Caller supplies one argument.','Four marks → one final pass count.'])+
-  box(630,120,535,200,'Revised contract',['IsPass(Mark, PassMark) RETURNS BOOLEAN','Rule: Mark >= PassMark','Caller supplies two arguments.','Read PassMark once before the four marks.'])+
-  arrow('M575 215 H625')+
-  box(35,370,1130,155,'Keep or deliberately change each responsibility',[
-    'Keep: four validated marks, one initialisation, one increment per pass and one final count.',
-    'Change together: typed header, input of PassMark, comparison and every function call.',
-    'The input sequence now begins with the selected threshold; test fixtures must include it.',
-  ])+
-  box(35,575,535,140,'Compatibility case',['Threshold 50; marks 49,50,69,70','Old count 3; revised count 3.','The original rule is preserved.'])+
-  box(630,575,535,140,'New requirement case',['Threshold 60; same four marks','Revised count 2.','The changed result is required.']),770);
+  svgTable({
+    x: 35, y: 95, widths: [240, 400, 490],
+    headers: ['Interface', 'Fixed threshold', 'Configurable threshold'],
+    rows: [
+      ['Call', 'IsPass(Mark)', 'IsPass(Mark, PassMark)'],
+      ['Comparison', 'Mark >= 50', 'Mark >= PassMark'],
+      ['Input', 'Four marks', 'Read PassMark once, then four marks'],
+    ],
+  })+
+  words(35,380,['Trace the same four marks. Each passing mark increments the count once.'])+
+  svgTable({
+    x: 35, y: 415, widths: [240, 180, 180, 180, 180, 170],
+    headers: ['Implementation', '49', '50', '69', '70', 'Final count'],
+    rows: [
+      ['Original', 'FALSE', 'TRUE', 'TRUE', 'TRUE', '3'],
+      ['PassMark = 50', 'FALSE', 'TRUE', 'TRUE', 'TRUE', '3'],
+      ['PassMark = 60', 'FALSE', 'FALSE', 'TRUE', 'TRUE', '2'],
+    ],
+  })+
+  words(35,695,['Update the typed header, every call, the comparison and the test inputs together.']),750);
 
 const visual=(key,title,alt,facts)=>({type:'reviewed-visual',asset:`/assets/course-v3/section-12/${key}.svg`,title,alt,facts,caption:facts[0],review:'reviewed'});
 export const section12TeachingVisuals = {
-  models:visual('development-models','Compare the organisation of the same project','Three panels compare reviewed waterfall stages, successive iterative versions and RAD prototype time boxes.', ['Relate the project constraints to when users provide feedback and how changes are managed.','The stages still need sound requirements, design and test evidence under each model.']),
+  models:visual('development-models','Compare the organisation of the same project','A table compares the first working evidence, user feedback, revisions and checks for the same booking form.', ['Relate the project constraints to when users provide feedback and how changes are managed.','The stages still need sound requirements, design and test evidence under each model.']),
   batch:visual('batch-orders','Follow repeated orders and conditional calculations','ProcessBatch repeats ProcessOrder for positive OrderCount. ProcessOrder calls ReadOrder, CalculateCost and DisplayCost. CalculateCost calls StandardCost or MemberCost according to Member.', ['Trace the caller hierarchy separately from the labelled data transfers.','Member FALSE selects StandardCost; TRUE selects MemberCost. Both return a REAL result.','OrderCount zero outputs No orders and makes no ProcessOrder call.']),
   upload:visual('upload-states','Read a guarded transition from the current state','Ready, Uploading and Error states with an initial arrow to Ready, a progress loop, valid and invalid completion paths, retry and cancel transitions.',uploadStates12.transitions.map(t=>`${t.from} + ${t.event}${t.condition?` [${t.condition}]`:''} → ${t.to}.`)),
   stub:visual('stub-replacement','Test the caller, then replace the stub','A caller passes RoomID to a BOOLEAN function. Temporary functions return TRUE or FALSE. The real function returns TRUE for 101 and FALSE for 102.', ['After replacing the stub, check both room IDs against the real availability fixture.','A controlled stub result can differ from a real room result without being a caller defect.']),

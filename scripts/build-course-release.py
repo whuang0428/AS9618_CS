@@ -72,7 +72,7 @@ def local_web_reference(source: Path, value: str) -> Path | None:
     return target
 
 
-class Section6Dependencies(HTMLParser):
+class LocalPageDependencies(HTMLParser):
     def __init__(self, source: Path, documents: set[Path]) -> None:
         super().__init__(convert_charrefs=False)
         self.source = source
@@ -106,21 +106,26 @@ class Section6Dependencies(HTMLParser):
     handle_startendtag = handle_starttag
 
 
-def section6_files(documents: set[Path], registered_extracts: set[Path]) -> set[Path]:
+# Keep the existing chapter-package import usable alongside the shared parser.
+Section6Dependencies = LocalPageDependencies
+
+
+def section6_files(documents: set[Path], registered_extracts: set[Path], assets: set[Path]) -> set[Path]:
     files: set[Path] = set()
-    queue = list(documents)
+    queue = list(documents | assets)
     while queue:
         source = queue.pop()
         if source in files:
             continue
-        if not source.is_relative_to((ROOT / "web").resolve()) or not source.is_file():
+        if not source.resolve().is_relative_to((ROOT / "web").resolve()) or not source.is_file():
             raise ValueError(f"Missing or unsafe S6 release dependency: {source}")
-        if source.suffix.lower() == ".pdf" or ("past-paper" in source.parent.name and source not in registered_extracts):
+        in_papers = source.parent == ROOT / "web/course-v3/section-6/papers" and source.name != "sources.json"
+        if source.suffix.lower() == ".pdf" or ((in_papers or "past-paper" in source.parent.name) and source not in registered_extracts):
             raise ValueError(f"Unregistered S6 source material: {source}")
         files.add(source)
         dependencies: set[Path] = set()
         if source.suffix == ".html":
-            parser = Section6Dependencies(source, documents)
+            parser = LocalPageDependencies(source, documents)
             parser.feed(source.read_text(encoding="utf-8"))
             dependencies = parser.files
         elif source.suffix == ".css":
@@ -135,6 +140,20 @@ def section6_files(documents: set[Path], registered_extracts: set[Path]) -> set[
             dependencies = {target for value in refs if (target := local_web_reference(source, value)) is not None}
         queue.extend(dependencies - files)
     return files
+
+
+def section6_course_files(contract: dict, registered_extracts: set[Path]) -> set[Path]:
+    chapter = ROOT / "web/course-v3/section-6"
+    documents = {chapter / "index.html", chapter / "presentation.html",
+                 chapter / "reading.html", chapter / "checkpoints.html", chapter / "checks.html"}
+    for lesson in contract["lessons"]:
+        if lesson["section"] == 6:
+            documents.add(ROOT / lesson["route"])
+    documents.update(ROOT / "web" / f"lesson-{number:03d}/index.html" for number in range(31, 35))
+    # The deck also loads images on demand from JavaScript. The approved
+    # chapter asset list includes the local teaching images and activities.
+    assets = {ROOT / asset["path"] for asset in contract["assets"] if asset["path"].startswith("web/course-v3/section-6/")}
+    return section6_files(documents, registered_extracts, assets)
 
 
 class Section6Html(HTMLParser):
@@ -219,21 +238,20 @@ def build_section6() -> None:
         for question in evidence["questions"]
         for extract in question["qp"]["extracts"] + question["ms"]["extracts"] + question.get("inserts", [])
     }
-    documents = {(ROOT / "web/course-v3/section-6" / name).resolve() for name in ("index.html", "presentation.html")}
-    documents.update((ROOT / lesson["route"]).resolve() for lesson in evidence["lessons"])
-    files = section6_files(documents, registered)
+    contract = json.loads((ROOT / "scripts/course-v3-contract.json").read_text(encoding="utf-8"))
+    files = section6_course_files(contract, registered)
     if not registered.issubset(files):
         raise ValueError("S6 package is missing a registered question or mark-scheme extract.")
     packaged: dict[str, bytes] = {}
     for source in sorted(files):
-        content = source.read_bytes()
+        content = release_bytes(source)
         if source.suffix == ".html":
             parser = Section6Html(source, files)
             parser.feed(content.decode("utf-8"))
             content = "".join(parser.output).encode("utf-8")
         packaged[source.relative_to(ROOT).as_posix()] = content
     packaged["section-6-source-manifest.json"] = (json.dumps(evidence, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    packaged["index.html"] = b'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Section 6 offline presentation</title><style>body{max-width:760px;margin:10vh auto;padding:24px;font:18px/1.65 system-ui;color:#163044;background:#f4f8f4}a{color:#146576}h1{line-height:1.2}small{display:block;margin-top:30px}</style></head><body><h1>Section 6<br>Security, privacy and data integrity</h1><p><a href="web/course-v3/section-6/presentation.html">Open the interactive presentation &#8594;</a></p><p><a href="web/course-v3/section-6/index.html">Open the chapter contents</a></p><p>This package contains Section 6 only: the continuous presentation, five lessons, experiments and their local resources. Links to other course chapters appear as non-linked text. Original external source references remain available when connected to the internet.</p><small>Extract all files before opening this page. The original questions and mark schemes retain their reviewed image bytes. Their source metadata is recorded in section-6-source-manifest.json.</small></body></html>'''
+    packaged["index.html"] = b'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Section 6 offline presentation</title><style>body{max-width:760px;margin:10vh auto;padding:24px;font:18px/1.65 system-ui;color:#163044;background:#f4f8f4}a{color:#146576}h1{line-height:1.2}small{display:block;margin-top:30px}</style></head><body><h1>Section 6<br>Security, privacy and data integrity</h1><p><a href="web/course-v3/section-6/index.html">Open the interactive presentation &#8594;</a></p><p><a href="web/course-v3/section-6/reading.html">Read or print Lessons 033&ndash;037</a></p><p>Extract the whole package before opening this page. Use Contents in the presentation to choose a topic or summary. Each exam question has marking points, a sample answer and local copies of the original question and mark scheme.</p><small>Source details for the 17 exam selections are recorded in section-6-source-manifest.json.</small></body></html>'''
     manifest = {"schemaVersion": 2, "release": "AS9618-CS-2027-2029-section-6", "scope": "Section 6 only", "coursePageCount": 5,
                 "files": [{"path": name, "sha256": hashlib.sha256(content).hexdigest(), "bytes": len(content)} for name, content in sorted(packaged.items())]}
     packaged["release-manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
@@ -259,16 +277,17 @@ def main() -> None:
     registered_extracts = {
         ROOT / "web" / extract["asset"].lstrip("/")
         for question in source_manifest["questions"]
-        for extract in question["qp"]["extracts"] + question["ms"]["extracts"] + question.get("inserts", [])
+        for extract in (question["qp"]["extracts"] + question["ms"]["extracts"]
+                        + question.get("inserts", []) + question.get("figures", []))
     }
     files: set[Path] = {
         ROOT / "README.md",
         ROOT / "course-v3-map.md",
+        ROOT / "docs/classroom-visual-review.md",
         ROOT / "web/index.html",
         ROOT / "web/course-v3/index.html",
         ROOT / "web/course-v3/course.css",
         ROOT / "web/course-v3/course.js",
-        ROOT / "web/course-v3/section-6/presentation.html",
         ROOT / "web/academic-theme.css",
         ROOT / "web/course-v2.css",
         ROOT / "web/stage7-accessibility.css",
@@ -279,10 +298,13 @@ def main() -> None:
     }
     add_tree(files, ROOT / "web/assessments")
     add_tree(files, ROOT / "web/resources")
-    add_tree(files, ROOT / "web/assets/vendor/pglite")
-    # Every chapter has generated styles and experiment scripts beside its pages.
+    files.update(section6_course_files(contract, registered_extracts))
+    files.update(ROOT / 'web/course-v3/shared' / name for name in ('guided-classroom.js', 'guided-classroom.css'))
     for extension in ("js", "css"):
-        files.update((ROOT / "web/course-v3").glob(f"section*.{extension}"))
+        files.update(path for path in (ROOT / "web/course-v3").glob(f"section*.{extension}")
+                     if not path.name.startswith(("section1-","section1.", "section2-", "section2.", "section3-", "section3.", "section4-", "section4.",
+                                               "section5-", "section5.", "section6-", "section6.", "section7-", "section7.",
+                                               "section8-", "section8.")))
     for section in range(1, 13):
         files.add(ROOT / "web/course-v3" / f"section-{section}" / "index.html")
     for lesson in contract["lessons"]:
@@ -293,6 +315,32 @@ def main() -> None:
         files.add(ROOT / "web/course-v3" / f"lesson-{lesson:03d}" / "index.html")
     for lesson in range(1, 152):
         files.add(ROOT / "web" / f"lesson-{lesson:03d}" / "index.html")
+    # These chapter-local scripts and styles are also needed when the extracted
+    # course is opened directly from disk.
+    course_dir = ROOT / "web/course-v3"
+    deck_sections = (1, 2, 3, 4, 5, 7, 8)
+    deck_dirs = {course_dir / f"section-{section}" for section in deck_sections}
+    deck_pages = [directory / name for directory in deck_dirs for name in ("index.html", "checks.html")]
+    deck_pages.extend(ROOT / lesson["route"] for lesson in contract["lessons"] if lesson["section"] in deck_sections)
+    # The optional reading and bilingual lessons load their own local styles and scripts.
+    chapter7 = course_dir / "section-7"
+    deck_pages.append(chapter7 / "reading/index.html")
+    deck_pages.extend(chapter7 / "lessons" / f'lesson-{lesson["sequenceIndex"]:03d}/index.html'
+                      for lesson in contract["lessons"] if lesson["section"] == 7)
+    # These local appendices are opened by the deck at runtime. The workbench
+    # carries its own offline PostgreSQL bundle and licence.
+    chapter8 = course_dir / "section-8"
+    deck_pages.extend([chapter8 / "reading/labs.html", chapter8 / "workbench/index.html"])
+    deck_pages.extend(chapter8 / "reading" / f'lesson-{lesson["sequenceIndex"]:03d}/index.html'
+                      for lesson in contract["lessons"] if lesson["section"] == 8)
+    files.add(chapter8 / "workbench/LICENSE")
+    paper_registers = {directory / "papers/sources.json" for directory in (course_dir / "section-4", course_dir / "section-5", chapter7, chapter8)}
+    files.update(paper_registers)
+    files.update(deck_pages)
+    for page in deck_pages:
+        dependencies = LocalPageDependencies(page, set())
+        dependencies.feed(page.read_text(encoding="utf-8"))
+        files.update(dependencies.files)
     for asset in contract["assets"]:
         files.add(ROOT / asset["path"])
 
@@ -301,7 +349,10 @@ def main() -> None:
         raise SystemExit(f"Release inputs are missing: {missing}")
     if not registered_extracts.issubset(files):
         raise SystemExit("Course package is missing a registered question or mark-scheme extract.")
-    forbidden = [path for path in files if (path.suffix.lower() == ".pdf" or "past-paper" in path.parent.name) and path not in registered_extracts]
+    deck_paper_dirs = {directory / "papers" for directory in deck_dirs}
+    forbidden = [path for path in files
+                 if (path.suffix.lower() == ".pdf" or "past-paper" in path.parent.name or path.parent in deck_paper_dirs)
+                 and path not in paper_registers and path not in registered_extracts]
     if forbidden:
         raise SystemExit(f"Unregistered source material entered release: {forbidden}")
 

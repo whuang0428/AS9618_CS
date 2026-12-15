@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Lesson 012 has moved · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="../course-v3/course.css?v=20260901h"><link rel="canonical" href="../course-v3/lesson-014/"><meta http-equiv="refresh" content="0; url=../course-v3/lesson-014/"></head><body><main><section class="course-hero migration-notice"><p class="eyebrow">Course link updated</p><h1>This lesson has moved.</h1><p class="lead">Continue with S2-L08 · IP addressing, subnetting, URLs and DNS.</p><p><a class="migration-link" href="../course-v3/lesson-014/">Open the current lesson →</a></p></section></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication · AS Computer Science 9618</title><link rel="icon" href="data:">
+</head>
+<body><main><section class="course-hero migration-notice"><h1>Section 2 · Communication</h1>
+<p>Continue to the current lesson.</p>
+<ul class="migration-options"><li><a href="../course-v3/section-2/index.html#ip-interface">IP addressing and resource retrieval</a></li></ul>
+</section></main>
+<script>
+  const choices = [{"title":"IP addressing and resource retrieval","start":"ip-interface","aliases":{"e020":"server-address-paper","e2d05":"browser-paper","practice":"clinic-addresses","summary":"url-dns-summary","visual-and-core":"ip-interface","past-paper-questions":"server-address-paper","original-exam-style-question":"server-address-paper","unit-1":"ip-interface","unit-2":"subnet-prefix","unit-3":"public-private-ip","unit-4":"static-dynamic-ip","unit-5":"url-parts","ip-formats":"ip-interface","ip-formats--explain":"ip-interface","ip-formats--explain-1":"ip-interface","ip-formats--explain-2":"ipv4-format","ip-formats--explain-3":"ipv6-format","ip-formats--explain-4":"ip-format-summary","ip-formats--worked":"ip-format-summary","ip-formats--check":"address-check-paper","ip-formats--recap":"ip-format-summary","subnets":"subnet-prefix","subnets--explain":"subnet-prefix","subnets--explain-1":"subnet-prefix","subnets--explain-2":"subnet-next-hop","subnets--explain-3":"subnet-next-hop","subnets--explain-4":"why-subnet","subnets--explain-5":"subnet-summary","subnets--worked":"subnet-next-hop","subnets--experiment":"subnet-next-hop","subnets--recap":"subnet-summary","public-private":"public-private-ip","public-private--recap":"address-types-summary","static-dynamic":"static-dynamic-ip","static-dynamic--check":"clinic-addresses","static-dynamic--recap":"address-types-summary","static-dynamic--papers":"server-address-paper","url-parts":"url-parts","url-parts--recap":"url-dns-summary","dns-delivery":"dns-resolution","dns-delivery--experiment":"dns-cache-lab","dns-delivery--check":"resource-transfer","dns-delivery--recap":"url-dns-summary","dns-delivery--papers":"browser-paper"}}];
+  const extra = {"knowledge-s2-15":"ip-interface","materials-012-s2-15":"ip-interface","knowledge-s2-16":"url-parts","materials-012-s2-16":"url-parts"};
+  const current = new URL(location.href);
+  const target = new URL('../course-v3/section-2/index.html', current);
+  target.search = current.search;
+  target.searchParams.delete('view');
+  let bookmark = current.hash.slice(1).toLowerCase();
+  try { bookmark = decodeURIComponent(bookmark).toLowerCase(); } catch { /* Fallback for malformed links. */ }
+  const phase = bookmark.includes('--') ? bookmark.replace(/-\d+$/, '') : bookmark;
+  const keys = [bookmark, phase, phase.split('--')[0]];
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const destinations = choices.map(choice => {
+    const match = keys.find(key => own(choice.aliases, key));
+    return match ? choice.aliases[match] : '';
+  });
+  const matches = destinations.filter(Boolean);
+  const menu = bookmark === 'lesson-contents' || bookmark === 'lesson-menu';
+  if (menu) target.searchParams.set('contents', '1');
+  const slide = own(extra, bookmark) ? extra[bookmark] : matches.length === 1 ? matches[0] : '';
+  if (slide || menu || choices.length === 1) {
+    target.hash = slide || choices[0].start;
+    location.replace(target.href);
+  } else {
+    document.querySelectorAll('main li a').forEach((link, i) => {
+      target.hash = destinations[i] || choices[i].start;
+      link.href = target.href;
+    });
+  }
+</script></body></html>

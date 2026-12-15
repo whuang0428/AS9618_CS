@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Lesson 011 has moved · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="../course-v3/course.css?v=20260901h"></head><body><main><section class="course-hero migration-notice"><p class="eyebrow">Course link updated</p><h1>This lesson now has more than one successor.</h1><p class="lead">Choose the current lesson that matches the topic you need.</p><ul class="migration-options"><li><a href="../course-v3/lesson-012/"><strong>S2-L06 · Bit streaming, rates and buffers</strong><span>S2.12</span></a></li><li><a href="../course-v3/lesson-013/"><strong>S2-L07 · Internet, WWW and connection infrastructure</strong><span>S2.13–S2.14</span></a></li></ul><p><a class="migration-link" href="../course-v3/">Open the complete course →</a></p></section></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication · AS Computer Science 9618</title><link rel="icon" href="data:">
+<link rel="stylesheet" href="../course-v3/course.css"></head>
+<body><main><section class="course-hero migration-notice"><h1>Section 2 · Communication</h1>
+<p>Choose the topic you want to review.</p>
+<ul class="migration-options"><li><a href="../course-v3/section-2/index.html#bit-streaming">Bit streaming</a></li><li><a href="../course-v3/section-2/index.html#internet-and-web">Internet services and access</a></li></ul>
+<p><a class="migration-link" href="../course-v3/index.html">Open the complete course →</a></p></section></main>
+<script>
+  const choices = [{"title":"Bit streaming","start":"bit-streaming","aliases":{"e018":"paper-e018","practice":"commentary-transfer","summary":"stream-rates-summary","visual-and-core":"bit-streaming","past-paper-questions":"paper-e018","original-exam-style-question":"paper-e018","unit-1":"bit-streaming","unit-2":"buffer-balance","streaming-methods":"bit-streaming","streaming-methods--explain":"bit-streaming","streaming-methods--explain-1":"bit-streaming","streaming-methods--explain-2":"live-and-recorded","streaming-methods--explain-3":"real-time-chain","streaming-methods--explain-4":"buffer-balance","streaming-methods--recap":"streaming-methods-summary","bit-rates":"video-bit-rate","bit-rates--recap":"stream-rates-summary","buffer-change":"buffer-balance","buffer-change--experiment":"stream-buffer-lab","buffer-change--recap":"stream-rates-summary","streaming-adaptation":"stream-buffer-lab","streaming-adaptation--check":"commentary-transfer","streaming-adaptation--recap":"stream-rates-summary","streaming-adaptation--papers":"paper-e018"}},{"title":"Internet services and access","start":"internet-and-web","aliases":{"e019":"telephone-paper","e2d04":"phone-paper","practice":"festival-access","summary":"fixed-access-summary","visual-and-core":"internet-and-web","past-paper-questions":"telephone-paper","original-exam-style-question":"telephone-paper","unit-1":"internet-and-web","unit-2":"modem-pstn","unit-3":"pstn-circuit","unit-4":"dedicated-lines","unit-5":"cell-phone-network","internet-www":"internet-and-web","internet-www--check":"service-evidence","internet-www--recap":"internet-web-summary","modem-signals":"modem-pstn","modem-signals--recap":"fixed-access-summary","pstn-links":"pstn-circuit","pstn-links--recap":"fixed-access-summary","pstn-links--papers":"telephone-paper","dedicated-links":"dedicated-lines","dedicated-links--worked":"dedicated-line-capacity","dedicated-links--recap":"fixed-access-summary","cellular-links":"cell-phone-network","cellular-links--check":"festival-access","cellular-links--recap":"cell-access-summary","cellular-links--papers":"phone-paper"}}];
+  const extra = {"knowledge-s2-12":"bit-streaming","materials-011-s2-12":"bit-streaming","knowledge-s2-13":"internet-and-web","materials-011-s2-13":"internet-and-web","knowledge-s2-14":"modem-pstn","materials-011-s2-14":"modem-pstn"};
+  const current = new URL(location.href);
+  const target = new URL('../course-v3/section-2/index.html', current);
+  target.search = current.search;
+  target.searchParams.delete('view');
+  let bookmark = current.hash.slice(1).toLowerCase();
+  try { bookmark = decodeURIComponent(bookmark).toLowerCase(); } catch { /* Fallback for malformed links. */ }
+  const phase = bookmark.includes('--') ? bookmark.replace(/-\d+$/, '') : bookmark;
+  const keys = [bookmark, phase, phase.split('--')[0]];
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const destinations = choices.map(choice => {
+    const match = keys.find(key => own(choice.aliases, key));
+    return match ? choice.aliases[match] : '';
+  });
+  const matches = destinations.filter(Boolean);
+  const menu = bookmark === 'lesson-contents' || bookmark === 'lesson-menu';
+  if (menu) target.searchParams.set('contents', '1');
+  const slide = own(extra, bookmark) ? extra[bookmark] : matches.length === 1 ? matches[0] : '';
+  if (slide || menu || choices.length === 1) {
+    target.hash = slide || choices[0].start;
+    location.replace(target.href);
+  } else {
+    document.querySelectorAll('main li a').forEach((link, i) => {
+      target.hash = destinations[i] || choices[i].start;
+      link.href = target.href;
+    });
+  }
+</script></body></html>

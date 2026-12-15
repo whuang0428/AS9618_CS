@@ -1,5 +1,24 @@
 # Section 11 classroom review
 
+## 2026-12-15 考纲与真题复核
+
+核对 [2027–2029 考纲 v2](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf) 第 29–30 页 11.1–11.3 两栏和[伪代码指南](https://www.cambridgeinternational.org/Images/721401-2027-2029-pseudocode-guide.pdf)。查阅 2023–2025 年两季 21–23 共 18 套 QP/MS，核对现有 10 份 insert 的接口名称。S、W 分别表示 5/6 月、10/11 月，页码为 QP / MS。历史题的转换、日期、大小写等接口依各卷说明使用，不把所有旧函数名列为默写要求。40 个教学组补入题前 Key points，新增 21 道折叠变式。下表记录代表性题源。
+
+| 代表题与分值 | 教学入口 | 新增或强化的得分动作与变式 |
+|---|---|---|
+| 23/W/24 Q2(a) 5 分，3 / 5；22/S/24 Q2(b) 5 分，6 / 6 | [072 · 文字转伪代码](../web/course-v3/lesson-072/index.html#program-booking-structured-english)、[流程图转伪代码](../web/course-v3/lesson-072/index.html#program-booking-flowchart) | 在正文讲清一次性操作、循环体、分支汇合和回边。用新输入检查累计、计数和终止。 |
+| 21/S/24 Q6(b) 2 分，14 / 9；21/S/23 Q1(c) 3 分，3 / 3 | [074 · 精度](../web/course-v3/lesson-074/index.html#program-booking-arithmetic)、[等价逻辑](../web/course-v3/lesson-074/index.html#program-booking-logic) | 舍入及容差均需满足题意。检查恒真条件、否定等号边界和输入次序。 |
+| 22/S/25 Q3 8 分，6 / 9；22/W/24 Q6(a–b) 9 分，12–14 / 9 | [075 · 随机数](../web/course-v3/lesson-075/index.html#program-booking-numeric-routines) | 推出含负数的闭区间，保留已接受值，比较拒绝重抽、查禁配表和预列可行组合。 |
+| 23/S/25 Q1(b) 5 分，2 / 6；23/W/25 Q4 6 分，8 / 8–10 | [075 · 转换与字符码](../web/course-v3/lesson-075/index.html#program-booking-supplied-interface)、[字段](../web/course-v3/lesson-075/index.html#program-booking-string-positions) | 判断 IS_NUM、STR_TO_NUM、NUM_TO_STR、ASC、CHR 的参数及返回值。比较定长跳读、预计算字段数和逐字符分隔，检查最后一项及数组上限。 |
+| 22/W/24 Q2(a) 6 分，4 / 5–6；22/S/23 Q6 6 分，10–12 / 7–8 | [075 · 拼接](../web/course-v3/lesson-075/index.html#program-booking-string-join) | 比较循环造串和预制掩码截取。逐行构造或按有限尺寸选择行，测试宽度 1、2 和中间行。 |
+| 23/W/25 Q5(b) 3 分，12 / 11；22/W/24 Q4 6 分，8–9 / 7 | [076 · CASE](../web/course-v3/lesson-076/index.html#program-booking-case)、[078 · 时间条件](../web/course-v3/lesson-078/index.html#program-booking-loop-polarity) | 用选择变量合并重复分支。单循环加标志或两次等待都需按时且只提醒一次。 |
+| 23/S/25 Q1(a) 5 分，2 / 6；21/W/23 Q6 9 分，10–11 / 7–8 | [080 · 作用域与生存期](../web/course-v3/lesson-080/index.html#program-booking-procedure) | 解释局部变量可重用名称、隔离修改及释放存储的原因。比较多次调用时重置本地缓冲区和保留调用者状态的结果。 |
+| 21/W/24 Q4(c) 6 分，9 / 8；23/S/25 Q5 8 分，10–11 / 10 | [081 · 记录返回值](../web/course-v3/lesson-081/index.html#program-booking-function-return)、[遍历](../web/course-v3/lesson-081/index.html#program-booking-function-interface) | 首先验证类型和除数，使用状态与数值字段区分合法零和错误。遍历替换字符、计算奇偶位及检查前后缀。 |
+| 21/W/25 Q6(a–b) 9 分，10–11 / 12–14；23/W/25 Q6(b) 7 分，15 / 12–13 | [082 · 校验位](../web/course-v3/lesson-082/index.html#program-booking-shared-traversal) | 对指定的各位和模 10 规则，分别用 DIV/MOD 和串遍历实现生成及核验。用 3913、3193、3903 检查换位漏检和错误拒绝。 |
+| 23/W/24 Q6 7 分，11 / 10–11；21/W/24 Q6(b) 7 分，13 / 10 | [083 · 日期算法](../web/course-v3/lesson-083/index.html#program-booking-complete-design) | 按指定格式拆日月年，按原月天数进位。用循环数星期或按首日偏移求指定星期，跨年复算。 |
+
+093 中 V3-Q-L090-02 现按题意关联过程与函数的 S11.06.R 和 S11.07.R，并替换通用误区。复习课的必做、选做和原卷小组均检查目标编号是否存在。
+
 ## Scope and teaching decisions
 
 Section 11 continues the school booking system introduced in Section 10. Learners have studied Sections 9 and 10, but every concept recalls the foundation needed at that point. Student-facing content is English, with complete explanations for independent reading. Cambridge terminology and mark schemes guide precision; teacher explanations retain the intermediate reasoning.

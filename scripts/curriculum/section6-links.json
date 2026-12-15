@@ -1,0 +1,339 @@
+{
+  "33": [
+    {
+      "id": "s6-1-1",
+      "number": "6.1.1",
+      "papers": [],
+      "materials": [
+        {
+          "id": "s6-security-example",
+          "aliases": [
+            "unit-1"
+          ]
+        },
+        {
+          "id": "s6-privacy-example",
+          "aliases": []
+        },
+        {
+          "id": "s6-integrity-example",
+          "aliases": []
+        },
+        {
+          "id": "s6-properties-table",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "s6-1-2",
+      "number": "6.1.2",
+      "papers": [],
+      "materials": [
+        {
+          "id": "s6-two-protection-targets",
+          "aliases": [
+            "unit-2"
+          ]
+        },
+        {
+          "id": "s6-two-failures",
+          "aliases": []
+        }
+      ]
+    }
+  ],
+  "34": [
+    {
+      "id": "s6-1-3",
+      "number": "6.1.3",
+      "papers": [],
+      "materials": [
+        {
+          "id": "s6-user-accounts",
+          "aliases": [
+            "unit-1"
+          ]
+        },
+        {
+          "id": "s6-passwords",
+          "aliases": []
+        },
+        {
+          "id": "s6-encryption-overview",
+          "aliases": [
+            "unit-7"
+          ]
+        },
+        {
+          "id": "s6-key-pair-basics",
+          "aliases": []
+        },
+        {
+          "id": "s6-public-key-encryption",
+          "aliases": []
+        },
+        {
+          "id": "s6-signature-problem",
+          "aliases": [
+            "unit-2"
+          ]
+        },
+        {
+          "id": "s6-signature-digest",
+          "aliases": []
+        },
+        {
+          "id": "s6-signature-prerequisites",
+          "aliases": []
+        },
+        {
+          "id": "s6-signature-process",
+          "aliases": []
+        },
+        {
+          "id": "s6-signature-contrast",
+          "aliases": []
+        },
+        {
+          "id": "s6-encryption-vs-signature",
+          "aliases": []
+        },
+        {
+          "id": "s6-biometrics",
+          "aliases": [
+            "unit-3"
+          ]
+        },
+        {
+          "id": "s6-firewall-first-rule",
+          "aliases": [
+            "unit-4"
+          ]
+        },
+        {
+          "id": "s6-firewall-process",
+          "aliases": []
+        },
+        {
+          "id": "s6-antivirus-process",
+          "aliases": [
+            "unit-5"
+          ]
+        },
+        {
+          "id": "s6-antispyware-process",
+          "aliases": [
+            "unit-6"
+          ]
+        },
+        {
+          "id": "s6-complementary-controls",
+          "aliases": []
+        }
+      ]
+    }
+  ],
+  "35": [
+    {
+      "id": "s6-1-4",
+      "number": "6.1.4",
+      "papers": [],
+      "materials": [
+        {
+          "id": "s6-virus-route",
+          "aliases": [
+            "unit-1"
+          ]
+        },
+        {
+          "id": "s6-spyware-route",
+          "aliases": [
+            "unit-2"
+          ]
+        },
+        {
+          "id": "s6-hacker-route",
+          "aliases": [
+            "unit-3"
+          ]
+        },
+        {
+          "id": "s6-phishing-route",
+          "aliases": [
+            "unit-4"
+          ]
+        },
+        {
+          "id": "s6-pharming-route",
+          "aliases": [
+            "unit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6-1-5",
+      "number": "6.1.5",
+      "papers": [],
+      "materials": [
+        {
+          "id": "s6-threat-controls-table",
+          "aliases": [
+            "unit-6"
+          ]
+        }
+      ]
+    }
+  ],
+  "36": [
+    {
+      "id": "s6-1-6",
+      "number": "6.1.6",
+      "papers": [],
+      "materials": [
+        {
+          "id": "s6-encryption-full",
+          "aliases": [
+            "unit-1"
+          ]
+        },
+        {
+          "id": "s6-encryption-description",
+          "aliases": []
+        },
+        {
+          "id": "s6-access-rights",
+          "aliases": [
+            "unit-2"
+          ]
+        },
+        {
+          "id": "s6-access-rights-exam",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "s6-security-checkpoint",
+      "papers": [
+        "E045",
+        "E6S01",
+        "E6S02",
+        "E6S03",
+        "E6S04",
+        "E6S05"
+      ]
+    },
+    {
+      "id": "s6-security-exit-ticket"
+    }
+  ],
+  "37": [
+    {
+      "id": "s6-2-1",
+      "number": "6.2.1",
+      "papers": [],
+      "materials": [
+        {
+          "id": "s6-validation-intro",
+          "aliases": [
+            "unit-1"
+          ]
+        },
+        {
+          "id": "s6-verification-intro",
+          "aliases": []
+        },
+        {
+          "id": "s6-validation-verification-table",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "s6-2-2",
+      "number": "6.2.2",
+      "papers": [],
+      "materials": [
+        {
+          "id": "s6-range-check",
+          "aliases": [
+            "unit-2"
+          ]
+        },
+        {
+          "id": "s6-format-check",
+          "aliases": [
+            "unit-3"
+          ]
+        },
+        {
+          "id": "s6-length-check",
+          "aliases": []
+        },
+        {
+          "id": "s6-presence-check",
+          "aliases": [
+            "unit-4"
+          ]
+        },
+        {
+          "id": "s6-existence-check",
+          "aliases": []
+        },
+        {
+          "id": "s6-limit-check",
+          "aliases": []
+        },
+        {
+          "id": "s6-check-digit",
+          "aliases": [
+            "unit-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6-2-3",
+      "number": "6.2.3",
+      "papers": [],
+      "materials": [
+        {
+          "id": "s6-visual-double-entry",
+          "aliases": [
+            "unit-6"
+          ]
+        },
+        {
+          "id": "s6-byte-parity",
+          "aliases": [
+            "unit-7"
+          ]
+        },
+        {
+          "id": "s6-block-parity",
+          "aliases": [
+            "unit-8"
+          ]
+        },
+        {
+          "id": "s6-checksum",
+          "aliases": [
+            "unit-9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6-integrity-checkpoint",
+      "papers": [
+        "E6I01",
+        "E049",
+        "E6I02",
+        "E6I03",
+        "E6I04"
+      ]
+    }
+  ]
+}

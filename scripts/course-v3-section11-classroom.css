@@ -86,3 +86,8 @@
 @media(max-width:560px){.s11-overview .s5-topic-grid,.s11-route>ol{grid-template-columns:1fr}.s11-classroom{padding:12px 14px 30px}.s11-stimulus,.s11-classroom .s5-step,.s11-classroom .s5-check,.s11-classroom .s5-connection{padding:16px}.s11-classroom .s5-table-scroll table{min-width:450px}.s11-classroom .s5-toolbar{align-items:start;flex-wrap:wrap}.s11-classroom .s5-directory{max-width:none;width:100%}.s11-classroom .s5-directory ol{left:0;right:auto;width:min(490px,90vw)}}
 @media(max-width:560px){.s11-classroom .s5-toolbar{align-items:stretch;flex-wrap:nowrap;position:sticky;top:0}.s11-classroom .s5-phases{flex:0 0 auto;width:100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px 0 6px}.s11-classroom .s5-phases button{flex:0 0 auto;min-height:44px;white-space:nowrap}}
 @media print{.s11-enlarge{display:none}.s11-classroom .s5-code{white-space:pre-wrap;overflow:visible}}
+
+@media (max-width:560px) {
+  #program-booking-complete-interfaces .s11-stimulus table { min-width:0; table-layout:fixed; font-size:1rem; }
+  #program-booking-complete-interfaces .s11-stimulus :is(th,td) { padding:.35rem; overflow-wrap:anywhere; }
+}

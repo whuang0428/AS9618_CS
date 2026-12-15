@@ -1,0 +1,122 @@
+requirement	syllabusPage	objectives	teachingTerms
+S1.01	14	2	kibi, kilo, mebi, mega, gibi, giga, tebi, tera
+S1.02	14	6	binary, denary, hexadecimal, BCD, one's complement, two's complement
+S1.03	14	6	binary, denary, hexadecimal, BCD, complement
+S1.04	14	2	add, subtract, carry, borrow
+S1.05	14	1	overflow, signed, unsigned
+S1.06	14	2	BCD, display, hexadecimal, colour
+S1.07	14	4	ASCII, extended ASCII, Unicode, code point
+S1.08	15	6	pixel, header, image resolution, screen resolution, colour depth, file size
+S1.09	15	3	object, property, drawing list, bitmap, vector
+S1.10	15	4	analogue, digital, sampling rate, sampling resolution, accuracy|accurate, size
+S1.11	15	8	lossy, lossless, text, bitmap, vector, sound|audio, RLE, run length
+S2.01	16	3	share, LAN, WAN
+S2.02	16	3	client, server, peer, failure|fails|unavailable
+S2.03	16	3	thin, thick, processing
+S2.04	16	4	bus, star, mesh, hybrid
+S2.05	16	3	bus, star, mesh, hybrid, packet|frame
+S2.06	16	4	public, private, cloud, cost, internet
+S2.07	16	1	wired, wireless, mobility|move
+S2.08	16	6	copper, fibre, radio, WiFi|Wi Fi, microwave, satellite
+S2.09	16	4	switch, server, NIC|network interface, access point, bridge, repeater
+S2.10	16	2	router, destination, IP
+S2.11	16	3	Ethernet, CSMA, collision, random, backoff|back off|random time|random delay
+S2.12	16	6	real time|live, on demand, bit rate, buffer, broadband|download
+S2.13	16	3	internet, web
+S2.14	16	5	modem, PSTN, dedicated, cell
+S2.15	17	6	IPv4, IPv6, subnet, private, public, static, dynamic
+S2.16	17	3	URL, DNS, domain, address
+S3.01	17	5	input, output, primary, secondary, removable
+S3.02	17	3	embedded, task, update|upgrade|replace|change
+S3.03	17	9	laser, 3D, microphone, speaker, magnetic, flash, optical, touchscreen|touch screen, virtual reality|VR
+S3.04	17	1	buffer, temporary|temporarily, speed|rate
+S3.05	17	2	RAM, ROM, power, startup|start up|boot
+S3.06	17	4	SRAM, DRAM, refresh, cache
+S3.07	17	3	PROM, EPROM, EEPROM, ultraviolet|UV, electrical|electrically
+S3.08	17	3	monitor, control, feedback, actuator
+S3.09	17	2	temperature, pressure, infra red|infrared, sound, light sensor
+S3.10	18	10	NOT, AND, OR, NAND, NOR, XOR, circuit, truth table, expression
+S4.01	19	1	stored program, instructions, data, memory
+S4.02	19	8	PC, MAR, MDR, ACC, IX, CIR, status, general purpose, special purpose
+S4.03	19	1	ALU, CU, clock, IAS
+S4.04	19	1	address bus, data bus, control bus
+S4.05	19	5	core, bus, clock, cache
+S4.06	19	4	USB, HDMI, VGA, DisplayPort
+S4.07	19	2	fetch, execute, PC, MAR, MDR, CIR
+S4.08	19	6	interrupt, priority, register, ISR|service routine, resume|return
+S4.09	20	1	assembly, machine code, opcode
+S4.10	20	2	pass, symbol table, address
+S4.11	20	1	ACC, IX, trace
+S4.12	20	5	movement, input, output, arithmetic, conditional, compare
+S4.13	20–21	6	LDM, LDD, LDI, LDX, LDR, MOV, STO, ADD, SUB, INC, DEC, JMP, CMP, CMI, JPE, JPN, IN, OUT, END
+S4.14	20	2	immediate, direct, indirect, indexed, relative
+S4.15	22	16	logical, arithmetic, cyclic, left, right, mask, AND, OR, XOR, LSL, LSR
+S5.01	23	6	operating system, memory, process, file, security, hardware, recovery
+S5.02	23	6	format, virus, defragment, analysis|analyse, repair, compression, backup|back up
+S5.03	23	3	library, DLL, reuse|re use|reusable, update
+S5.04	23	3	assembler, compiler, interpreter, machine code
+S5.05	23	2	compiler, interpreter, error, executable
+S5.06	23	1	Java, bytecode, JVM
+S5.07	23	8	prompt, syntax, pretty, collapse|fold, single step, breakpoint, variable, expression, report, auto correct|autocorrect
+S6.01	24	1	security, privacy, integrity
+S6.02	24	1	data, system, access
+S6.03	24	9	account, password, signature, biometric, firewall, anti virus|antivirus, anti spyware|antispyware, encryption, proxy server, VPN, two factor
+S6.04	24	5	virus, spyware, hacker, phishing, pharming
+S6.05	24	1	risk, phishing, malware|virus
+S6.06	24	2	encryption, access rights
+S6.07	24	10	validation, verification, range, format, length, presence, existence, limit, check digit, type check, alphanumeric, integer
+S6.08	24	5	visual check, double entry, parity, byte, block, checksum
+S7.01	25	2	ethic, professional, harm
+S7.02	25	2	BCS, IEEE, member
+S7.03	25	3	ethical, permission|consent, consequence|harm
+S7.04	25	1	copyright, permission, copy
+S7.05	25	5	Free Software Foundation, Open Source Initiative, shareware, commercial
+S7.06	25	6	artificial intelligence|AI, social, economic, environmental, recognition, tracking
+S8.01	25	2	file, redundancy|repeated, relational, lock, concurrent|simultaneous
+S8.02	25	5	entity, record, tuple, field, attribute, primary, candidate, secondary, foreign, one to many, one to one, many to many, referential integrity, index
+S8.03	25	1	entity|entities, relationship, diagram
+S8.04	25	5	1NF, 2NF, 3NF, partial, transitive, dependency
+S8.05	26	6	dictionary, model, logical schema, integrity, security, backup, group, rights|permissions
+S8.06	26	2	developer interface, query processor
+S8.07	26	3	SQL, DDL, DML
+S8.08	26	2	SELECT, FROM, WHERE
+S8.09	26	5	CREATE DATABASE, CREATE TABLE, CHARACTER, VARCHAR, BOOLEAN, INTEGER, REAL, DATE, TIME, ALTER TABLE, PRIMARY KEY, FOREIGN KEY, REFERENCES
+S8.10	27	6	SELECT, FROM, WHERE, ORDER BY, GROUP BY, INNER JOIN, COUNT, SUM, AVG
+S8.11	27	3	INSERT INTO, DELETE FROM, UPDATE
+S9.01	27	4	abstraction, model, detail
+S9.02	27	2	decomposition|decompose, module
+S9.03	27	1	algorithm, step, order|sequence
+S9.04	27	1	identifier, type, purpose
+S9.05	27	1	input, process, output
+S9.06	27	1	sequence, selection, iteration|repetition
+S9.07	27	3	structured English, flowchart, pseudocode
+S9.08	28	1	refine, detail|step
+S9.09	28	1	AND, OR, NOT, condition
+S10.01	28	6	INTEGER, REAL, CHAR, STRING, BOOLEAN, DATE, ARRAY, FILE
+S10.02	28	3	record, TYPE, ENDTYPE, field
+S10.03	28	2	index, lower, upper, bound
+S10.04	28	1	1D|one dimensional, 2D|two dimensional, row, column, lookup table|look up table
+S10.05	28	1	ARRAY, FOR, NEXT, index
+S10.06	28	2	linear search, bubble, swap, found, pass, binary search
+S10.07	28	2	text file, OPENFILE, READFILE, WRITEFILE, CLOSEFILE, EOF, APPEND
+S10.08	29	1	abstract data type|ADT, data, operation
+S10.09	29	3	stack, queue, linked list, FIFO|first in first out, LIFO|last in first out
+S10.10	29	4	stack, queue, linked list, array, edit|update, delete|remove, pointer|link
+S11.01	29	1	structured English, flowchart, pseudocode
+S11.02	29	5	CONSTANT, DECLARE, assignment, INPUT, OUTPUT, DIV, MOD, AND, OR, NOT
+S11.03	29	3	integer|INT, RAND, MID, LENGTH, LCASE, UCASE, library
+S11.04	29	5	IF, ELSE, CASE, FOR, REPEAT, UNTIL, WHILE
+S11.05	29	1	FOR, WHILE, REPEAT, condition
+S11.06	30	5	PROCEDURE, CALL, parameter, BYREF, BYVAL|by value
+S11.07	30	4	FUNCTION, RETURNS, RETURN, expression
+S11.08	30	4	header, interface, parameter, argument, return
+S11.09	30	1	loop, repeated|repeat, efficient|efficiency|work
+S12.01	30	6	waterfall, iterative, RAD, analysis, design, coding, testing, maintenance
+S12.02	30	4	structure chart, module, parameter, pseudocode
+S12.03	30	1	state, transition, event
+S12.04	31	6	syntax, logic, run time|runtime, correct
+S12.05	31	9	dry run, walkthrough|walk through, white box, black box, integration, alpha, beta, acceptance, stub
+S12.06	31	1	strategy, test plan, expected, actual
+S12.07	31	2	normal, abnormal, extreme, boundary
+S12.08	31	4	corrective, adaptive, perfective
+S12.09	31	1	change, test, existing|original

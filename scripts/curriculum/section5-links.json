@@ -1,0 +1,304 @@
+{
+  "section5Journey": {
+    "28": {
+      "groups": [
+        {
+          "id": "s5-1-1",
+          "number": "5.1.1",
+          "papers": [],
+          "materials": [
+            {
+              "id": "os-print-comparison",
+              "aliases": [
+                "unit-1",
+                "os-common-services"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s5-1-2",
+          "number": "5.1.2",
+          "papers": [
+            "E5D01"
+          ],
+          "materials": [
+            {
+              "id": "os-memory-protection",
+              "aliases": [
+                "unit-2",
+                "ram-allocation"
+              ]
+            },
+            {
+              "id": "os-file-directory",
+              "aliases": [
+                "unit-4",
+                "files-and-permissions"
+              ]
+            },
+            {
+              "id": "os-authentication-permissions",
+              "aliases": []
+            },
+            {
+              "id": "os-printer-transfer",
+              "aliases": [
+                "unit-5",
+                "device-service"
+              ]
+            },
+            {
+              "id": "os-processor-timeline",
+              "aliases": [
+                "unit-3",
+                "unit-6",
+                "process-turns"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "29": {
+      "groups": [
+        {
+          "id": "s5-1-3",
+          "number": "5.1.3",
+          "papers": [
+            "E5D02",
+            "E5D03",
+            "E041"
+          ],
+          "materials": [
+            {
+              "id": "utility-disk-formatter",
+              "aliases": [
+                "unit-1",
+                "prepare-and-check-storage"
+              ]
+            },
+            {
+              "id": "utility-format-create",
+              "aliases": []
+            },
+            {
+              "id": "utility-format-save",
+              "aliases": []
+            },
+            {
+              "id": "utility-format-open",
+              "aliases": []
+            },
+            {
+              "id": "utility-virus-background",
+              "aliases": [
+                "detect-and-recover"
+              ]
+            },
+            {
+              "id": "utility-defrag-blocks",
+              "aliases": [
+                "hdd-placement"
+              ]
+            },
+            {
+              "id": "utility-disk-analysis-repair",
+              "aliases": [
+                "unit-4"
+              ]
+            },
+            {
+              "id": "utility-file-compression",
+              "aliases": [
+                "unit-5",
+                "compression-and-tool-choice"
+              ]
+            },
+            {
+              "id": "utility-backup-restore",
+              "aliases": [
+                "unit-6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s5-1-4",
+          "number": "5.1.4",
+          "papers": [],
+          "materials": [
+            {
+              "id": "library-import-call",
+              "aliases": [
+                "unit-2",
+                "unit-7",
+                "library-routine"
+              ]
+            },
+            {
+              "id": "library-dll-loading",
+              "aliases": [
+                "unit-3",
+                "unit-8",
+                "dll-sharing"
+              ]
+            },
+            {
+              "id": "library-dll-update",
+              "aliases": []
+            },
+            {
+              "id": "library-developer-benefits",
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    },
+    "30": {
+      "groups": [
+        {
+          "id": "s5-2-1",
+          "number": "5.2.1",
+          "papers": [
+            "E5D04"
+          ],
+          "materials": [
+            {
+              "id": "assembler",
+              "aliases": [
+                "unit-1",
+                "assembly-translation"
+              ]
+            },
+            {
+              "id": "read-translator-program",
+              "aliases": []
+            },
+            {
+              "id": "compiler",
+              "aliases": [
+                "unit-2",
+                "build-and-run"
+              ]
+            },
+            {
+              "id": "interpreter",
+              "aliases": [
+                "unit-3",
+                "interpreted-control-flow"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "31": {
+      "groups": [
+        {
+          "id": "s5-2-2",
+          "number": "5.2.2",
+          "papers": [
+            "E042",
+            "E043"
+          ],
+          "materials": [
+            {
+              "id": "translator-comparison",
+              "aliases": [
+                "unit-1",
+                "translator-choice"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s5-2-3",
+          "number": "5.2.3",
+          "papers": [
+            "E5D05"
+          ],
+          "materials": [
+            {
+              "id": "java-portability",
+              "aliases": [
+                "unit-2",
+                "java-two-stages"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "32": {
+      "groups": [
+        {
+          "id": "s5-2-4",
+          "number": "5.2.4",
+          "papers": [
+            "E5D06",
+            "E044"
+          ],
+          "materials": [
+            {
+              "id": "coding-prompts",
+              "aliases": [
+                "unit-1",
+                "editor-feedback"
+              ]
+            },
+            {
+              "id": "dynamic-syntax",
+              "aliases": []
+            },
+            {
+              "id": "prettyprint-and-fold",
+              "aliases": [
+                "unit-3",
+                "format-and-fold"
+              ]
+            },
+            {
+              "id": "debugging-price",
+              "aliases": [
+                "unit-2",
+                "unit-4",
+                "debug-with-evidence",
+                "ide-debug-controls"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "section5Checkpoint": {
+    "id": "s5-1-checkpoint",
+    "papers": [
+      "E5C01",
+      "E039",
+      "E040"
+    ]
+  },
+  "oldPaperStages": {
+    "device-service--papers": "e5d01",
+    "detect-and-recover--papers": "e5d02",
+    "compression-and-tool-choice--papers": "e5d03",
+    "dll-sharing--papers": "e040",
+    "interpreted-control-flow--papers": "e5d04",
+    "translator-choice--papers": "e042",
+    "java-two-stages--papers": "e5d05",
+    "format-and-fold--papers": "e5d06",
+    "debug-with-evidence--papers": "e044"
+  },
+  "movedBookmarks": {
+    "28": {
+      "e039": "../lesson-029/#e039",
+      "process-turns--papers": "../lesson-029/#e039"
+    },
+    "30": {
+      "e042": "../lesson-031/#e042"
+    }
+  }
+}

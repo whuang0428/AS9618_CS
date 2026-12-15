@@ -40,7 +40,12 @@
 .s10-lab .s10-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
 .s10-lab .s10-columns section { border:1px solid #bbcbd7; border-radius:5px; padding:.7rem; }
 .s10-lab .s10-columns h4 { margin:0 0 .55rem; font-size:1.25rem; }
-.s10-lab .s10-chain { padding:.6rem .75rem; border-left:3px solid #466d87; background:#f1f5f8; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere; line-height:1.65; }
+.s10-lab .s10-order table { min-width:0; }
+.s10-lab .s10-order :is(th,td) { padding:.3em .36em; overflow-wrap:anywhere; }
+.s10-lab .s10-order tbody tr:first-child { background:#edf5ee; font-weight:650; }
+.s10-lab .s10-order.s10-columns section:first-child tr { background:transparent; font-weight:400; }
+@media (max-width:950px) { .s10-lab .s10-order.s10-columns { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:480px) { .s10-lab .s10-order table { font-size:1rem; } .s10-lab .s10-order section { padding:.3em; } }
 .s10-lab .s10-lines { margin:.5rem 0; padding-left:2rem; }
 .s10-lab .s10-lines li { padding:.25rem .4rem; border-bottom:1px solid #d7e0e7; overflow-wrap:anywhere; }
 .s10-lab .s10-lines li.is-focus { background:#e5eff7; font-weight:700; }

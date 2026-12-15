@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Lesson 008 has moved · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="../course-v3/course.css?v=20260901h"><link rel="canonical" href="../course-v3/lesson-008/"><meta http-equiv="refresh" content="0; url=../course-v3/lesson-008/"></head><body><main><section class="course-hero migration-notice"><p class="eyebrow">Course link updated</p><h1>This lesson has moved.</h1><p class="lead">Continue with S2-L02 · Topologies, packet paths and design choices.</p><p><a class="migration-link" href="../course-v3/lesson-008/">Open the current lesson →</a></p></section></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication · AS Computer Science 9618</title><link rel="icon" href="data:">
+</head>
+<body><main><section class="course-hero migration-notice"><h1>Section 2 · Communication</h1>
+<p>Continue to the current lesson.</p>
+<ul class="migration-options"><li><a href="../course-v3/section-2/index.html#network-topology">Network topologies</a></li></ul>
+</section></main>
+<script>
+  const choices = [{"title":"Network topologies","start":"network-topology","aliases":{"e013":"paper-e013","e2d02":"paper-e2d02","practice":"topology-transfer","summary":"topology-paths-summary","visual-and-core":"network-topology","past-paper-questions":"paper-e013","original-exam-style-question":"paper-e013","unit-1":"network-topology","unit-2":"topology-design","topology-paths":"network-topology","topology-paths--explain":"bus-path","topology-paths--explain-1":"bus-path","topology-paths--explain-2":"star-path","topology-paths--explain-3":"mesh-path","topology-paths--explain-4":"hybrid-path","topology-paths--worked":"star-path","topology-paths--worked-1":"star-path","topology-paths--worked-2":"mesh-path","topology-paths--worked-3":"mesh-path","topology-paths--experiment":"topology-fault-lab","topology-paths--check":"star-path","topology-paths--recap":"topology-paths-summary","topology-paths--papers":"paper-e013","topology-failure":"topology-fault-lab","topology-failure--experiment":"topology-fault-lab","topology-failure--check":"topology-design","topology-failure--recap":"topology-paths-summary","topology-failure--papers":"paper-e2d02"}}];
+  const extra = {"knowledge-s2-04":"network-topology","materials-008-s2-04":"network-topology","knowledge-s2-05":"topology-paths-summary","materials-008-s2-05":"topology-paths-summary"};
+  const current = new URL(location.href);
+  const target = new URL('../course-v3/section-2/index.html', current);
+  target.search = current.search;
+  target.searchParams.delete('view');
+  let bookmark = current.hash.slice(1).toLowerCase();
+  try { bookmark = decodeURIComponent(bookmark).toLowerCase(); } catch { /* Fallback for malformed links. */ }
+  const phase = bookmark.includes('--') ? bookmark.replace(/-\d+$/, '') : bookmark;
+  const keys = [bookmark, phase, phase.split('--')[0]];
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const destinations = choices.map(choice => {
+    const match = keys.find(key => own(choice.aliases, key));
+    return match ? choice.aliases[match] : '';
+  });
+  const matches = destinations.filter(Boolean);
+  const menu = bookmark === 'lesson-contents' || bookmark === 'lesson-menu';
+  if (menu) target.searchParams.set('contents', '1');
+  const slide = own(extra, bookmark) ? extra[bookmark] : matches.length === 1 ? matches[0] : '';
+  if (slide || menu || choices.length === 1) {
+    target.hash = slide || choices[0].start;
+    location.replace(target.href);
+  } else {
+    document.querySelectorAll('main li a').forEach((link, i) => {
+      target.hash = destinations[i] || choices[i].start;
+      link.href = target.href;
+    });
+  }
+</script></body></html>

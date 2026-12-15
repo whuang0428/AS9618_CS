@@ -27,6 +27,8 @@
 .s9-opening-with-image{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:24px;max-width:none}
 .s9-classroom .s9-opening .s5-figure img{max-height:390px}
 .s9-stimulus{padding:18px 22px;margin:0 0 20px;border:1px solid var(--s5-line);border-radius:8px;background:#fff}
+.s9-stimulus table{min-width:0;table-layout:fixed;font-variant-numeric:tabular-nums}
+.s9-stimulus :is(th,td){padding:.45em;overflow-wrap:anywhere}
 .s9-stimulus h3{font-size:24px;margin-bottom:10px}
 .s9-stimulus ul{padding-left:24px;margin:0}
 .s9-stimulus li{font-size:20px;line-height:1.5;margin:7px 0}
@@ -83,3 +85,14 @@
 @media(max-width:900px){.s9-opening-with-image,.s9-lab-grid{grid-template-columns:1fr}.s9-classroom{padding:14px 20px 36px}.s9-overview .s5-topic-grid{grid-template-columns:1fr 1fr}.s9-classroom .s5-navigation{flex-wrap:wrap}.s9-classroom .s5-position{flex-basis:100%;order:-1}.s9-classroom .s5-navigation button{flex:1}.s9-classroom .s5-titlebar{align-items:start;flex-wrap:wrap;gap:12px}}
 @media(max-width:560px){.s9-overview .s5-topic-grid{grid-template-columns:1fr}.s9-classroom{padding:12px 14px 30px}.s9-lab,.s9-stimulus,.s9-classroom .s5-step,.s9-classroom .s5-check,.s9-classroom .s5-connection{padding:16px}.s9-lab-controls label{flex-basis:100%}.s9-lab select{width:100%}.s9-lab table,.s9-classroom .s5-table-scroll table{min-width:480px}.s9-classroom .s5-toolbar{align-items:start;flex-wrap:wrap}.s9-classroom .s5-directory{max-width:none;width:100%}.s9-classroom .s5-directory ol{left:0;right:auto;width:min(490px,90vw)}}
 @media print{.s9-lab-controls{display:none}.s9-classroom .s5-code,.s9-lab-code{white-space:pre-wrap;overflow:visible}.s9-classroom .s9-opening .s5-figure img{max-height:280px}.s9-lab{break-inside:avoid}}
+
+.s9-solutions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 18px 18px;align-items:start}
+.s9-solutions h4{margin:0 0 8px}
+.s9-solutions .s5-code{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.s9-solutions .s5-figure img,.s9-classroom .s5-has-media .s5-figure img{max-height:580px}
+@media(max-width:800px){.s9-solutions{grid-template-columns:minmax(0,1fr);padding:0 6px 8px}.s9-solutions .s5-code{font-size:16px;padding:10px}}
+@media(max-width:560px){
+  .s9-classroom .s5-check:has(.s9-solutions){padding-inline:6px}
+  .s9-solutions,.s9-classroom .s5-figure:has(img[src*="section-9/"]) img{padding-inline:0}
+  .s9-classroom .s5-zoom{padding:5px}
+}

@@ -1,0 +1,44 @@
+.visual .ff-list :is(th, td) { padding-block:.19em; }
+.ff-person, .ff-mail { display:inline-block; padding:.02em .4em; border-radius:3px; }
+.ff-person { font-weight:650; white-space:nowrap; }
+.ff-member-1 { background:#e1efd0; color:#224c24; }
+.ff-member-2 { background:#dfedf8; color:#1a476b; }
+.ff-member-3 { background:#f8e9c9; color:#704211; }
+.ff-sum { margin:.7em 0; color:var(--pine); font-size:1.05em; }
+.ff-sum b { font-size:1.25em; }
+.ff-compare { display:grid; grid-template-columns:1.25fr 1fr; gap:1.2em; }
+.ff-compare section { min-width:0; }
+.visual .ff-compare h2 { font-size:1em; }
+.ff-compare p { margin-top:.45em; font-size:.92em; }
+.ff-edits mark { font-weight:600; }
+.ff-edits td:last-child { min-width:14em; }
+@media (max-width:1010px) {
+  .ff-compare { grid-template-columns:minmax(0,1fr); gap:.85em; }
+}
+@media (max-width:760px) {
+  .visual .ff-list :is(th,td), .visual .ff-totals :is(th,td), .visual .ff-edits :is(th,td) {
+    padding:.25em .19em; vertical-align:middle; font-size:14px;
+  }
+  .ff-person, .ff-mail { padding-inline:.18em; }
+  .ff-edits td:last-child { min-width:0; width:61%; }
+  .ff-compare section:first-child .ff-edits th:first-child { width:16%; }
+  .ff-mail, .ff-edits td:last-child { letter-spacing:-.012em; }
+  .ff-compare { gap:.7em; }
+  .visual .ff-compare h2 { margin-bottom:.25em; }
+  .ff-compare p { margin-top:.3em; }
+  [data-slide="repeat"] .frame-note { font-size:16px; }
+}
+@media (max-width:550px) {
+  /* Keep all six fields. Pair the two identifying fields with their details vertically. */
+  .visual .ff-list, .ff-list thead, .ff-list tbody { display:block; }
+  .ff-list tr { display:grid; grid-template-columns:17% 14% 22% 47%; }
+  .visual .ff-list tr > * { display:flex; align-items:center; padding-block:.08em; }
+  .ff-list tr > :nth-child(1), .ff-list tr > :nth-child(4) { grid-row:1; border-bottom:0; }
+  .ff-list tr > :nth-child(2), .ff-list tr > :nth-child(5) { grid-row:2; }
+  .ff-list tr > :nth-child(-n+2) { grid-column:1; }
+  .ff-list tr > :nth-child(3) { grid-area:1 / 2 / 3 / 3; }
+  .ff-list tr > :nth-child(4), .ff-list tr > :nth-child(5) { grid-column:3; }
+  .ff-list tr > :last-child { grid-area:1 / 4 / 3 / 5; }
+  .ff-list tbody td:nth-child(2) { background:#eff3e8; color:var(--muted); font-size:13px; }
+  .ff-list thead th { letter-spacing:-.025em; }
+}

@@ -5,10 +5,11 @@ import { createHash } from 'node:crypto';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
-import { courseV3Lessons } from './course-v3-content.mjs';
+import { courseV3Lessons } from './active-course.mjs';
 import { section9Journey, section9Sessions, section9PaperObjectives, section9PaperCoverageNotes } from './course-v3-section9-journey.mjs';
 import { section9GroupObjectives, section9PapersForLesson, renderSection9Classroom, renderSection9Overview } from './course-v3-section9-classroom.mjs';
 import { labMarkup } from './course-v3-section9-labs.mjs';
+import { section9DiagramFiles } from './course-v3-section9-diagrams.mjs';
 import { renderPastPaperQuestions } from './course-v3-past-paper-render.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,6 +50,20 @@ function fragment(html, lesson, group) {
 }
 const owner = id => lessons.find(lesson => section9Journey[lesson.sequenceIndex].groups.some(group => group.id === id));
 const linkFor = (id, phase) => `../${owner(id).route}/#${id}--${phase}`;
+
+test('mixed operations and trace order are taught before Paper 2 application tasks', () => {
+  const group = groups.find(item => item.id === 's9-u11');
+  const lesson = owner(group.id);
+  const part = fragment(rendered(lesson), lesson, group);
+  const teaching = part.slice(0, part.indexOf('id="s9-u11--check"'));
+  assert.match(teaching, /Qualifies\(Value\)[\s\S]*IF selects an action|IF selects an action[\s\S]*Qualifies\(Value\)/);
+  assert.ok(part.indexOf('id="s9-u11--check"') < part.indexOf('id="s9-u11--papers"'));
+  assert.match(rendered(owner('s9-u05')), /joining two strings[\s\S]*processing[\s\S]*output/);
+  assert.match(rendered(owner('s9-u10')), /trace table[\s\S]*newly computed A/);
+  const review = courseV3Lessons.find(item => item.sequenceIndex === 93);
+  assert.deepEqual(review.summary[0], review.units[0].summary);
+  assert.match(review.summary[0][1], /identifier table.*flowcharts.*pseudocode/);
+});
 
 test('the nine stable routes cover 15 required objectives, 20 concepts and all 24 previous units', () => {
   assert.deepEqual(lessons.map(lesson => lesson.sequenceIndex), [49, 50, 51, 52, 53, 54, 55, 56, 57]);
@@ -103,6 +118,8 @@ test('every opening has concrete material and never reveals later pseudocode as 
       assert.ok(group.check.prompt.trim() && group.check.answer.trim());
       const part = fragment(html, lesson, group);
       const opening = part.slice(part.indexOf(`id="${group.id}--observe"`), part.indexOf(`id="${group.id}--prepare"`));
+      const summary = part.indexOf('>Key points</h3>');
+      assert.ok(summary > part.indexOf(`id="${group.id}--explain"`) && summary < part.indexOf(`id="${group.id}--worked"`), group.id);
       assert.match(opening, /class="s9-stimulus"/);
       assert.doesNotMatch(opening, /<pre\b|class="s5-starting-example"/);
       for (const step of [...group.steps, ...group.worked.steps]) {
@@ -151,6 +168,35 @@ test('all 28 original practice questions remain reachable while core checks and 
     }
   }
   assert.equal(count, 28);
+});
+
+test('worked flowcharts precede practice, and each drawing task has a separate folded diagram', () => {
+  const files = section9DiagramFiles();
+  for (const [id, worked, solutions] of [['s9-u07','height',['cold']], ['s9-u14','sumThree',['ticketTotal','sumTwo']]]) {
+    const lesson = owner(id);
+    const part = fragment(rendered(lesson), lesson, groups.find(group => group.id === id));
+    const check = part.slice(part.indexOf(`id="${id}--check"`));
+    const reveal = check.indexOf('<details class="s5-answer">');
+    const end = check.indexOf('</details>', reveal);
+    assert.ok(reveal > 0 && end > reveal);
+    assert.ok(part.indexOf('/'+worked+'.svg') > part.indexOf(`id="${id}--worked"`));
+    assert.ok(!check.includes('/'+worked+'.svg'));
+    for (const key of solutions) {
+      const asset = '/assets/course-v3/section-9/'+key+'.svg';
+      assert.ok(check.slice(reveal, end).includes('src="../..'+asset+'"'));
+      assert.ok(!part.slice(0,part.indexOf(check)+reveal).includes(asset));
+      assert.equal(readFileSync(join(root,'web',asset),'utf8'),files[key+'.svg']);
+    }
+  }
+  assert.match(files['cold.svg'], /data-from="test" data-to="yes" data-branch="yes"/);
+  assert.match(files['ticketTotal.svg'], /Total ← Quantity \* 25.00/);
+  for (const [key,condition] of [['sumTwo','I &lt;= 2'], ['sumThree','Index &lt;= 3']]) {
+    const svg=files[key+'.svg'];
+    assert.ok(svg.includes(condition));
+    assert.match(svg,/data-from="increment" data-to="test" data-branch="next"/);
+    assert.match(svg,/data-from="test" data-to="output" data-branch="no"/);
+    assert.match(svg,/data-from="test" data-to="input" data-branch="yes"/);
+  }
 });
 
 test('conversion checks provide their visible source image and code before the folded answer', () => {

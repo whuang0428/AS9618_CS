@@ -1,81 +1,85 @@
-# 第 4 章课堂路线与核验
+# Section 4 · Processor Fundamentals 正式课件
 
-[章节入口](../web/course-v3/section-4/index.html)列出 25 个小节、六个真题检查点和 FDE 回顾。Classroom 按图、表、动画和题目逐项前进，Full reading 按同序连续展示。动画可播放、暂停、前进、回退和重置。关闭 JavaScript 后可查看关键帧、步骤和结果。
+## 2026-12-15 考纲及真题复核
 
-| 课页 | 小节 | 课堂内容与分层 |
-| --- | --- | --- |
-| 021 | 4.1.1–4.1.5 | 冯·诺依曼模型与原始 ENIAC、存储程序、两类寄存器。先用地址 5 中的 24 解释 MAR/MDR/ACC，再引入 PC/CIR；七寄存器表用于回顾，随后学习 CPU 部件与总线读写。结构真题 9 分。 |
-| 022 | 4.1.6–4.1.13 | 五幅性能类比图，附像素向量加法、两核分工处理文件和 GHz/ns 换算提示。性能真题 11 分。用实拍照片辨认 USB Standard-A、Type-C、HDMI 插座与插头及 VGA 插座，在汇总表中对照三种接口。接口真题 9 分。 |
-| 023 | 4.1.14 | 从共享内存逐步跟踪 LDD、ADD、STO。图下对照 RTN，周期回顾附两道保留真题。IX/SR 综合动画移至学完寻址之后。 |
-| 024 | 4.1.15–4.1.17 | 中断来源；先跟踪磁盘读取照片完成，再看设备连接和定时器切换任务。执行 ADD 期间到达的请求如何被接受、处理和恢复；用报警与磁盘两个请求区分 pending、enabled、priority。中断真题 8 分。 |
-| 025 | 4.2.1–4.2.2 | 同一条指令的机器码、助记符和翻译关系，以及处理前向引用的两遍汇编。 |
-| 026 | 4.2.3–4.2.4 | 从 LDM/ADD/END、最小 CMP/JPE 分支、2→1→0 倒计时和 LDR/MOV/INC 双寄存器短跟踪开始，再查完整指令表。索引用连续三个分数说明用途，五种寻址之后综合跟踪 IX/SR 和间接比较、字符输出。汇编真题 10 分。 |
-| 027 | 4.3.1–4.3.4 | 八位逻辑、算术和循环移位；先从“置 bit 3”构造 OR 掩码，再计算、检查及控制设备。位运算真题 8 分。另可展开一道旧移位题。 |
+核对[9618 2027–2029 V3 第 19–22 页](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=19)两栏、指令表及脚注，与本地 V2 逐页分词后文本一致。逐份查阅本地 2023–2025 年 M/J、O/N 的 11、12、13 卷，共 18 套 QP 和对应 MS。括号内按题页/评分页及分值记录。教师第 21–27 课保留原有独立检查。
 
-六个检查点合计 18 个选段、55 分。题目、必要的共享条件和官方评分方案来自教师归档中的 Cambridge 原卷。新增的八个题目选段有 19 张独立的原卷和评分裁图。图旁标注来源文件名和页码，教师解析与评分方案分别折叠。完整选段清单在[检查点资料](../scripts/course-v3-section4-checkpoints.mjs)。
+**补充核对（不计入 36 套统计）**　[9618/11 O/N 2021 Q4(d) 题卷与评分标准](https://ciebuddy.com/mark-schemes/9618/w21-11)。[S4.09 的汇编语言与机器码](../web/course-v3/section-4/index.html#assembly-machine)可和第 5 章翻译程序连讲。让学生分别说出汇编器的输入和输出，再用一条指令区分人读的助记符与处理器执行的编码。该题四个空还考查编译与解释。
 
-## 教学口径
+| 题源 | 题前教学与小结 | 换情境核验 |
+|---|---|---|
+| 2023 O/N 11 Q5(a–b)（9/7，4+2 分），考纲第 19、21–22 页 | [寄存器分类](../web/course-v3/section-4/index.html#register-roles)与 `#register-summary` 明确 4.1 把 ACC 列为专用寄存器，4.2、4.3 例机可用的唯一通用寄存器是 ACC。真实处理器可有多个通用寄存器。`#architecture-summary` 补 IAS 的快速存取和易失性。 | 原题已给 MDR、IX、ACC，另举 PC 和 CIR 并分别说明用途。执行 LDD 5 时保留当前指令的是 CIR。 |
+| 2023 O/N 11 Q5(c)(ii)（10/8，5 分），2025 O/N 11 Q6(b)（11/10，2 分），2023 M/J 12 Q5(b)（10/7，4 分） | [处理器性能](../web/course-v3/section-4/index.html#performance-summary)比较通信、共享内存等待、串行任务闲置与散热。增加 RAM 能减少与磁盘之间的数据调入调出，增大缓存能减少对 RAM 的访问。 | 两任务都等对方先产出结果时发生死锁，提高时钟频率也无法解除。 |
+| 2023 M/J 12 Q5(c)(i–ii)（11/7，各 1 分），2024 O/N 11 Q3(b)(ii)（7/6，3 分） | [USB 接入](../web/course-v3/section-4/index.html#usb-connection)从串行传输到电压变化、设备 ID 和驱动。区分 USB 2.0 半双工与 [SuperSpeed 收发通路](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019.pdf#page=138)。 | 从插头外形能判断能否插入，不能仅据外形推出速率。显示器接口题也接受 [DisplayPort](https://www.displayport.org/faq/)，需两端兼容。 |
+| 2024 O/N 12 Q3(b)（5/4，4 分），2025 M/J 13 Q2(c)（4/5，2 分） | `#hdmi-connection`、[接口小结](../web/course-v3/section-4/index.html#ports-summary)对照 HDMI 一线数字音视频与 VGA 模拟视频。传统 HDMI 可用 [TMDS](https://www.hdmi.org/spec/hdmi2) 传输未压缩视频，高带宽可支持更多图像数据。 | 播放器与电视共用接口只有 HDMI、VGA，要以一根线同时传影片画面和声音，选 HDMI。 |
+| 2025 M/J 12 Q1(b–c)（3/4，2+4 分），2023 M/J 11 Q6（13/9，5 分） | [中断优先级](../web/course-v3/section-4/index.html#interrupt-priority)和 `#interrupt-summary` 补 interrupt register 的挂起标志、指令边界检查与清除已处理请求。 | 同时有磁盘与报警请求时先服务符合条件的高优先级项，保留未处理请求。 |
+| 2023 M/J 12 Q3(a–b)（8/6，各 3 分），2025 M/J 12 Q7(a)(ii)（14–15/12，1 分） | `#assembly-labels`、`#two-pass-summary`、`#data-instructions` 说明绝对地址、符号地址及两遍处理。`#arithmetic-io-instructions` 和 `#bit-operands` 区分 #、B、& 与无前缀地址。 | [追踪小结](../web/course-v3/section-4/index.html#trace-summary)中，地址 20 的值是 3。换成 LDM #20 后 ACC 为 20，每次比较失败，JPN 无限循环。 |
+| 2024 O/N 13 Q8(c)（15/8，2 分），2024 O/N 12 Q8(b)(ii)（15/9，3 分），2024 O/N 13 Q7(b)（14/7，3 分），2025 M/J 13 Q5(b)（13/9，2 分），2025 M/J 11 Q8(b)(i)（17/12，1 分） | `#shift-summary` 明示 LSR #n 与 LSL #n 的丢弃端和补零端。[掩码小结](../web/course-v3/section-4/index.html#mask-summary)区分 AND #1 后 CMP #1 判奇、OR #1 置位保留其余位、AND #0 后 CMP #0 检查清空。 | 仅保留位 6 为 1，先 AND #0，再 OR #64。若要求保留其他位，只执行 OR #64。 |
 
-- 2026-12-01 修订补上五处紧邻理解检查：地址与内容、CIR 与 PC、立即数运算、分支另一条路径、索引读。答案默认折叠并标注 teacher-written，沿用课堂切页收起答案的行为。寄存器和指令总表保留全部覆盖，但不再承担首次解释。七寄存器综合动画只在已学 indexed addressing 后出现；所有原有知识点、真题和两遍汇编的用户已有例图保留。
-- 当前主课堂路线为 109 步。课堂应在理解检查处先让学生预测和解释，再展开答案；步数或播放完成不能作为掌握证据。试教时应另换地址/内容或立即数，检查学生能否迁移。
-- 4.3.4 用书桌灯（bit 1）和床头灯（bit 0）讲设备监测与控制。先演示 `LDD → OR → STO`，把 `00000001` 改为 `00000011`；真实灯只在写回时改变。随后独立演示两次 `LDD → XOR → STO`，书桌灯连续“灭 → 亮 → 灭”；第二次读取第一次写回后的字节，可切换初始状态观察“亮 → 灭 → 亮”。AND 检查、AND 关灯另作独立任务，检查不写回，床头灯保持亮。课堂配套练习使用同一情境；Assessment Bank 中的条件设备控制题保留作综合应用。
-- 4.1.2 用一个主存框、一列连续地址展示指令和数据。CPU 从地址 1 取出指令 `ADD 5`，再从同一主存的地址 5 读出数据 24。替换地址 1 的指令后，可用原来的数据运行减法。[Cambridge 9618/11，2022 年 10/11 月 Q5(a) 评分方案，第 6 页](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_w22_ms_11.pdf#page=6)
-- 4.1 依考纲架构清单把 ACC 列入专用寄存器。4.2 指令表按题设将 ACC 作为汇编机可用的通用工作寄存器。示例二进制操作码及其宽度属于课程采用的机器模型。[Cambridge 2027–2029 考纲，第 19–22 页](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=19)
-- 4.1.14 的取指顺序来自 9618/13 May/June 2025 Q2(a)(ii) 评分方案第 5 页。MAR ← [PC]，PC ← [PC] + 1，MDR ← [[MAR]]，CIR ← [MDR]。状态图将译码及各指令的执行步骤分开展示。
-- 一次中断请求可以在外设工作完成时到达。教学案例区分到达与接受，保存现场后进入 ISR，返回时继续主程序；定时器触发的调度另有独立动画。
-- 早期 ENIAC 的配置方式以宾夕法尼亚大学的历史说明为依据。教材使用原始档案照片并在其上叠加位置标记。[美国国家档案馆藏照片 594262](https://docsteach.org/document/eniac-women-programmers/) · [宾夕法尼亚大学 ENIAC 回顾](https://penntoday.upenn.edu/news/penns-eniac-worlds-first-electronic-computer-turns-80)
+## 既有课堂材料与逐题记录
 
-## 本地重建与核验
+2026 年 12 月 14 日审核通过。[打开正式课件](../web/course-v3/section-4/index.html) · [逐题核验表](section-4-source-review.md) · [原卷、页码、裁切坐标和哈希](../web/course-v3/section-4/papers/sources.json)
 
-```sh
-node scripts/render-course-v3.mjs --section4
-node --test scripts/course-v3-section4-classroom.test.mjs scripts/course-v3-section4-models.test.cjs
-python3 -m http.server 8914 --bind 127.0.0.1 --directory web
-```
+7 个教学单元，109 页。目录中的 **Summaries only** 可单看 13 页英文答题总结。32 组真题共 85 分，另有 10 道教师自拟纸笔题。打开问题时先独立作答，**Reveal marking points** 显示评分条件，**Show sample answer** 再显示教师自写的英文答案。原卷及对应官方评分图可分别放大。把整个 `section-4` 文件夹复制到另一处，用 Chrome 打开 `index.html` 即可离线使用。
 
-打开[本地第 4 章](http://127.0.0.1:8914/course-v3/section-4/)。定向构建写入章节入口、七个课页、本章浏览器资源及课程 contract 中的第 4 章数据。原 PDF 校验支持 `AS9618_PAST_PAPER_ROOT`，没有源文件时相应校验报告跳过。
+## 建议先试的演示
 
-浏览器验收使用本机 Chrome。检查项目包括七课课堂路线、跨页返回、完整阅读、旧知识点及真题入口、评分折叠、放大、动画回退，以及无 JavaScript 的关键帧。检查尺寸为 1366×768、1920×1080 和 390×844。投影尺寸使用浏览器视口模拟。
+先打开第 22 页[标量和向量加法](../web/course-v3/section-4/index.html#processor-type)。两行从同一批数开始，每推进一次，各执行一条尚需执行的加法指令。看右列的 **Adds**，下方 **Step** 还包含起始画面。这里没有假设两种指令的耗时相同。
 
-第 4 章的 70 项测试全部通过，无跳过。第 3、5 章的 79 项回归测试也全部通过。课堂路线有 88 步。逐卡核验包括正文引用的材料是否出现在当前卡、动画数值与连线能否一起回退，以及题干所需的原卷图表是否在展开答案之前就能看到。
+| 已推进次数 | Scalar | Vector | 累计加法指令数（标量 / 向量） |
+|---|---|---|---|
+| 0 | 10 20 30 40 | 10 20 30 40 | 0 / 0 |
+| 1 | 15 20 30 40 | 15 25 35 45 | 1 / 1 |
+| 2 | 15 25 30 40 | 15 25 35 45 | 2 / 1 |
+| 3 | 15 25 35 40 | 15 25 35 45 | 3 / 1 |
+| 4 | 15 25 35 45 | 15 25 35 45 | 4 / 1 |
 
+| 入口 | 在图上暂停、预测、复算 |
+|---|---|
+| [外设传输](../web/course-v3/section-4/index.html#peripheral-transfer) | 先指出 RAM 地址 40 和打印机接口地址 80。在第 4 步与第 7 步对照地址、读写信号和数据方向。两次传送的字节都是 65，什么时候才出现在打印机缓冲区？ |
+| [同一主存](../web/course-v3/section-4/index.html#stored-program) → [取指](../web/course-v3/section-4/index.html#fetch-cycle) → [执行](../web/course-v3/section-4/index.html#execute-cycle) | 并排看 ADD 与 SUB，ACC 从 18 得到 42 或 −6。取指页选地址 1，PC 增至 2，MAR 仍是 1。执行页默认第 21 步 MDR 已为 42，地址 6 仍是 0，第 22 步才写入 42。 |
+| [数据总线](../web/course-v3/section-4/index.html#bus-width) → [地址总线](../web/course-v3/section-4/index.html#address-bus-width) → [时钟](../web/course-v3/section-4/index.html#clock-speed) | 第四次传送后，32 位总线已传 128 位，64 位总线传完 256 位。第八次两路都完成。8 条和 9 条地址线最多能选 256 和 512 个位置。时钟每次走一个周期，六个周期分别用 6 ns 和 3 ns。 |
+| [两个核](../web/course-v3/section-4/index.html#processor-cores) → [缓存](../web/course-v3/section-4/index.html#cache-memory) | 单核需 100 个时间单位。两核处理独立页需 20 + 40 + 4 = 64，页间有依赖则需 100。缓存输入 A、A、B、A，第三次请求后两路都访问主存两次，最后一槽累计三次、两槽两次。换 A、B、C、D，两路都读四次。 |
+| [中断现场](../web/course-v3/section-4/index.html#interrupt-context) | 磁盘在 ADD 期间请求服务，先预测在哪一帧可接受。区分 CPU 当前值和栈中保存值。进入例程时 PC 为 200，处理期间 ACC 可变为 0；恢复 PC = 2、ACC = 42 后再把 42 写入主存。 |
+| [两遍汇编](../web/course-v3/section-4/index.html#two-pass-assembler) → [原有例图](../web/course-v3/section-4/index.html#assembler-worked-figure) | 第一遍圈出 FIRST 第一次被引用、第一次被定义的位置。原点改为 10，FIRST 的地址为 14，内容仍为 18。第二遍核对首字 `00000001 00001110`，分别说明操作码和操作数。 |
+| [间接比较与跳转](../web/course-v3/section-4/index.html#indirect-compare) → [索引装载与比较](../web/course-v3/section-4/index.html#indexed-register-flow) | CMI 第一次读 340 得地址 341，第二次读 341 得 65，随后才比较。按键 A 与 B 两路执行 JPN 后，下一地址分别是 183、186。索引装载第 7 步，沿连线读出 ALU 计算 4 + 2，MAR 得 6。第 8 步 MDR 收到 42，第 9 步 ACC 才得到 42，第 15 步比较后 Z 变为 1。 |
+| [索引搜索](../web/course-v3/section-4/index.html#indexed-search) → [汇编跟踪真题](../web/course-v3/section-4/index.html#paper-e036) | 输入 K 时，先在 70 读到 73，再由 IX = 1 选中 71、读到 75，输出 K。改为 I，首次比较即匹配。真题改用另一段含字符输入、读写和跳转的程序，学生自己决定何时重复某一行。 |
+| [算术移位](../web/course-v3/section-4/index.html#arithmetic-shifts) → [六种移位同屏](../web/course-v3/section-4/index.html#shift-comparison) | 对 10010111 算术右移两次，−105 → −53 → −27。再看对照页的 10010110，逻辑与循环右移第一次都得 01001011，第二次分别得 00100101 和 10100101。 |
+| [灯的接口](../web/course-v3/section-4/index.html#device-lights) → [带盖加热器](../web/course-v3/section-4/index.html#interlock) | 灯页选 Toggle twice。第一次 XOR 后 ACC 为 00000011，端口仍为 00000001，桌灯仍灭。执行 STO 时沿第 1 位的线看桌灯亮起，第二次写回后熄灭。加热器的开盖读数 00011001 经测试、重读、清位、写回成为 00010001。合盖一路先结束，00001001 保留。 |
 
-## 2026-11-19 CIE 措辞复核
+## 考纲两栏和题前教学
 
-- 复核范围：第 4 章 25 个教学小节的标题、正文、SVG 标签、动画逐帧说明、折叠练习及教师真题解析。保留原题、评分方案裁图和内部书签。
-- 依据：本地 2027–2029 syllabus Version 2，第 19–22 页；9618/12 May/June 2023 Q3(a)–(b)，MS 第 6 页（提取原文并目视核对）；9618/11 October/November 2023 Q8(a)–(b)，MS 第 10 页。官网 PDF 本次直接下载返回 403，搜索工具提供 Version 2 缓存，因此本次记录不宣称重新验证了最新版版本号。
-- 两遍汇编统一使用 **generate object code**、**symbol table**、**replace symbolic addresses**。移除讲解及交互中的 emit / emitted word，明确 LDD 4 是替换符号地址后的指令表示，其二进制表示才是机器码。第一遍说明补齐移除不必要空白；两遍均逐行读取源代码。
-- 动画中的 16 位编码仍明确标为本课程示例，不能当作 Cambridge 规定的二进制指令格式。word 仅在表示确切存储宽度时保留。
-- 取指循环标题采用考纲 **fetch-execute cycle**，其中仍逐步解释 fetch、decode、execute。OUT 统一用 output；CMI 用“读取该地址存储的第二个地址，再比较其内容”替代 dereference；中断图采用 software interrupt / ISR，去掉 trap / dispatch 等不必要的额外术语。
-- CPU 寄存器、总线、性能因素、接口、五种寻址、移位与掩码均对照上述考纲复读。物理接口照片、类比及标明为教学模型的说明保留，不声称其全部措辞均为官方逐字文本。
+已对照本地 2027–2029 version 2 印刷页 19–22。第 19 页给出架构中 ACC 的指定用途，第 21–22 页的例机将 ACC 作为唯一可用的通用工作寄存器。课件在这两个语境分别说明。两遍汇编的二进制操作码和字段宽度属于页面给定的教学机器。相对寻址按题设给定的参考地址和有符号位移计算。[Cambridge 官方考纲](https://www.cambridgeinternational.org/Images/721397-2027-2029-syllabus.pdf#page=19)
 
-本次定向重建完成；第 4 章 70/70 测试通过。浏览器抽查 lesson-025 的两段汇编动画，确认 Generate object code、符号表、第二遍输出及示例编码说明。
+| 考纲要求 | 学生在题前做什么 | 答题总结与独立检查 |
+|---|---|---|
+| 4.1 Von Neumann、存储程序 | 在[同一主存](../web/course-v3/section-4/index.html#stored-program)找指令和数据，比较只差一条指令的两次运行，对照[原始 ENIAC](../web/course-v3/section-4/index.html#eniac)的开关和接线。 | [架构总结](../web/course-v3/section-4/index.html#architecture-summary)；[计分器](../web/course-v3/section-4/index.html#lab-scores)。 |
+| 通用／专用寄存器；PC、MDR、MAR、ACC、IX、CIR、SR | 从[地址、字、结果](../web/course-v3/section-4/index.html#address-and-contents)到[IX 和状态标志](../web/course-v3/section-4/index.html#index-status)，沿一次传送判读每个寄存器的内容。 | [寄存器用途答法](../web/course-v3/section-4/index.html#register-summary)；[四寄存器](../web/course-v3/section-4/index.html#paper-e029)、[状态寄存器](../web/course-v3/section-4/index.html#paper-e4p02)。 |
+| ALU、CU、clock、IAS；地址、数据、控制总线 | [辨认四部件](../web/course-v3/section-4/index.html#cpu-components)，在[读／写事务](../web/course-v3/section-4/index.html#system-buses)指出源、方向与数值；在[外设传输](../web/course-v3/section-4/index.html#peripheral-transfer)找出暂存位置。 | [架构答题](../web/course-v3/section-4/index.html#architecture-summary)；[更正三项陈述](../web/course-v3/section-4/index.html#paper-e4c01)、[光盘综合题](../web/course-v3/section-4/index.html#paper-e4p11)。 |
+| 处理器类型、核数、位宽、时钟、缓存对性能的影响 | [处理器类型](../web/course-v3/section-4/index.html#processor-type)比较同一批数的操作，沿公共时间轴看两核有无依赖。分别对照[数据线](../web/course-v3/section-4/index.html#bus-width)、[地址线](../web/course-v3/section-4/index.html#address-bus-width)、[时钟](../web/course-v3/section-4/index.html#clock-speed)、[缓存槽数](../web/course-v3/section-4/index.html#cache-memory)，说出各自改变的量。 | [带条件解释性能](../web/course-v3/section-4/index.html#performance-summary)；[同频双核](../web/course-v3/section-4/index.html#paper-e4c03)、[升级选择](../web/course-v3/section-4/index.html#lab-perf)。 |
+| USB、HDMI、VGA 连接外设 | 在[USB](../web/course-v3/section-4/index.html#usb-connection)、[HDMI](../web/course-v3/section-4/index.html#hdmi-connection)、[VGA](../web/course-v3/section-4/index.html#vga-connection)实拍图辨认接口，追踪热插入识别、视频与声音各自的去向。 | [按设备需要选择接口](../web/course-v3/section-4/index.html#ports-summary)；[带扬声器的显示器](../web/course-v3/section-4/index.html#paper-e030)、[档案放映](../web/course-v3/section-4/index.html#lab-ports)。 |
+| Fetch–execute 和寄存器传送记法 | [读单双层方括号](../web/course-v3/section-4/index.html#rtn-notation)；逐帧取指、译码，再在[执行页](../web/course-v3/section-4/index.html#execute-cycle)预测操作数读取、ALU 结果和写回地址。 | [按顺序写 RTN](../web/course-v3/section-4/index.html#fetch-summary)；[写四次传送](../web/course-v3/section-4/index.html#paper-e4p10)、[更换程序地址](../web/course-v3/section-4/index.html#lab-cycle)。 |
+| 中断目的、来源、应用、检测时点、ISR 和恢复 | 在[磁盘、计时器、设备接入](../web/course-v3/section-4/index.html#interrupt-events)中区分事件和所需服务；用[优先级与屏蔽](../web/course-v3/section-4/index.html#interrupt-priority)决定谁可获准，追踪现场保存、恢复。 | [请求到恢复](../web/course-v3/section-4/index.html#interrupt-summary)；[设备请求](../web/course-v3/section-4/index.html#paper-e034)、[温度记录器](../web/course-v3/section-4/index.html#lab-interrupt)。 |
+| 4.2 汇编与机器码；解释并应用两遍汇编 | [区分指令字段与标签](../web/course-v3/section-4/index.html#assembly-machine)，在[两遍汇编](../web/course-v3/section-4/index.html#two-pass-assembler)逐行建符号表，重定位后发出对象码。 | [两遍答法](../web/course-v3/section-4/index.html#two-pass-summary)；[按遍分类](../web/course-v3/section-4/index.html#paper-e035)、[从地址 30 开始的记录器](../web/course-v3/section-4/index.html#assembly-relocate-task)。 |
+| 跟踪简单程序；数据移动、I/O、算术、比较、条件与无条件转移 | [改变比较结果](../web/course-v3/section-4/index.html#compare-branch)，跟踪[倒计时回路](../web/course-v3/section-4/index.html#assembly-loop)、[字符 I/O](../web/course-v3/section-4/index.html#character-io)、[间接比较](../web/course-v3/section-4/index.html#indirect-compare)。[数据移动](../web/course-v3/section-4/index.html#data-instructions)、[算术及 I/O](../web/course-v3/section-4/index.html#arithmetic-io-instructions)、[比较与跳转](../web/course-v3/section-4/index.html#branch-instructions)覆盖示例指令集及操作数。 | [按组给有效指令](../web/course-v3/section-4/index.html#instruction-groups-summary)、[填写跟踪表](../web/course-v3/section-4/index.html#trace-summary)；[按给定子集举例](../web/course-v3/section-4/index.html#paper-e4p08)、[包裹标签](../web/course-v3/section-4/index.html#parcel-trace)。 |
+| 立即、直接、间接、索引、相对寻址 | 从[立即与直接](../web/course-v3/section-4/index.html#immediate-direct)分开数值与位置；对[指针](../web/course-v3/section-4/index.html#indirect-address)两次读取，对[连续分数](../web/course-v3/section-4/index.html#score-index)改变 IX，对[相对位移](../web/course-v3/section-4/index.html#relative-address)先定参考地址，再决定读数或跳转。 | [五种寻址对照](../web/course-v3/section-4/index.html#addressing-summary)；[三种装载](../web/course-v3/section-4/index.html#paper-e4d01)、[档案位置](../web/course-v3/section-4/index.html#archive-records)。 |
+| 4.3 逻辑、算术、循环的左移与右移 | [逻辑](../web/course-v3/section-4/index.html#logical-shifts)、[算术](../web/course-v3/section-4/index.html#arithmetic-shifts)、[循环](../web/course-v3/section-4/index.html#cyclic-shifts)使用等宽位格和真实连线；追出界位、填入位和符号位，分两步处理移动两位。 | [边界规则与写法](../web/course-v3/section-4/index.html#shift-summary)；[从结果反推移位](../web/course-v3/section-4/index.html#paper-e4d03)、[同一字节三种结果](../web/course-v3/section-4/index.html#radio-byte)。 |
+| 用位掩码测试、设置；AND、OR、XOR 的立即与地址形式；LSL、LSR；监测和控制设备 | [按目标构造掩码](../web/course-v3/section-4/index.html#build-mask)，在[操作数页](../web/course-v3/section-4/index.html#bit-operands)对比 15 和 #15；在设备模型分开测试、改 ACC、写回。 | [掩码答法](../web/course-v3/section-4/index.html#mask-summary)、[设备读写答法](../web/course-v3/section-4/index.html#device-mask-summary)；[设置一位](../web/course-v3/section-4/index.html#paper-e4p06)、[指定最终字节](../web/course-v3/section-4/index.html#paper-e4p07)、[水泵控制](../web/course-v3/section-4/index.html#pump-status)。 |
 
+## 题源与图材
 
-## 2026-12-01 集成验证
+本地核查 2023–2025 年 5/6 月、10/11 月六个考季的 36 对 AS QP/MS。选用的 32 组题来自 15 对不同原卷，随预览附 41 张 QP 和 32 张 MS 裁图。逐题所需的题前步骤、卷号、小问、分值、页码和评分限制见[核验表](section-4-source-review.md)。完整符号表与迁移后对象码、成对的设备测试及写回等操作，另用自拟题检验。
 
-已完成定向生成。第4—8章256项检查为255通过、0失败、1跳过；全项目591项为590通过、0失败、1跳过。唯一跳过为第5章可选公开原始PDF目录未配置。Chrome验收了寄存器新步骤与答案切换后收起、两种阅读模式、跨课导航、简单分支表及390px窄屏；已目视检查截图。用户原有汇编示例新增内容全部保留，第025课与本轮开始时字节一致。未进行学生试教或物理投影验收。
+ENIAC 照片来自美国国家档案馆；USB 照片由 Wikideas1 发布为 CC0。HDMI 插座和插头两张照片均署名 D-Kuru/Wikimedia Commons，沿用仓库缩放版和 CC BY-SA 3.0 AT 许可；VGA 照片由 Duncan Lithgow 发布为公有领域。两遍汇编旧图完整随包，手机可打开原图放大。[ENIAC](https://docsteach.org/document/eniac-women-programmers/) · [USB](https://commons.wikimedia.org/wiki/File:USB-A_receptacle.webp) · [HDMI 插座](https://commons.wikimedia.org/wiki/File:HDMI_connector-female_PNr%C2%B00057.jpg) · [HDMI 插头](https://commons.wikimedia.org/wiki/File:HDMI_connector-male-ar_16to9-fs_PNr%C2%B00271.jpg) · [HDMI 许可](https://creativecommons.org/licenses/by-sa/3.0/at/) · [VGA](https://commons.wikimedia.org/wiki/File:SVGA_port.jpg)
 
-## 2026-12-01 全章复审后的第二轮补充
+## 实测记录
 
-- 首图就地解释地址/内容；性能类比补上 `[10,20,30,40] + 5` 与两核处理不同文件的对应；时钟表回忆 GHz、ns 与周期倒数关系。指令表明确 4.1 的专用寄存器清单与 4.2 示例机“single general-purpose register”都指同一个 ACC，保留 Cambridge 两处口径。
-- 中断入口先用“照片读取期间计算平均分”的具体任务。driver、buffer、time slice、scheduler、context、stack 均就地短解释；不要求先理解 USB descriptors 等细节。报警/磁盘表明确采用一种教学策略，区分“已请求”“可接受”“优先级更高”，不宣称所有实际机器使用同一策略。
-- 新 `trace` 配置 `program: 'countdown'` 复用原循环执行逻辑，在零处直接 END；原 `loop` 的字符输出版本及所有原题保留。简化面板只展示指令、ACC、下一地址和比较结果，不显示未使用的 IX、输出或内存列。可选初值 1–4，支持逐步、回退、重置和无 JavaScript 关键帧。
-- LDR/MOV/INC 表跟踪两个独立寄存器；索引表固定 base=400，以 IX=0/1/2 读取 72/85/68；掩码先按 bit 3 的目标推导 OR，再让学生独立构造 AND 清零。迁移答案继续默认折叠。用户已有 `assemblerWorkedExample()` 未改。
-- 完成定向生成后，全项目 597 项检查为 596 通过、0 失败、1 跳过；原先五项旧生成页面差异已消除。唯一跳过仍是 S5 可选公开 PDF 目录未配置。最后的 S5/S6/S8 展示修订再次通过 144 项检查，另有同一项跳过。
-- Chrome 检查了全章补充中的 33 个位置（1366px 与 390px）、答案切页后收起及六课无 JavaScript 阅读；所查视图无页面横向溢出或脚本错误。实际操作倒计时：初值 2 执行 8 条指令、两次 DEC，JPN 的下一地址依次为 21 和 24；初值 1 执行 5 条，回退和重置正常。已目视检查代表性截图。原有汇编示例、第025课、667项素材路径与哈希均保留；未进行学生试教或物理投影验收。
+2026 年 12 月 14 日将运行文件复制到仓库外，在断网 Google Chrome 以 `file://` 打开。1280×720 分别用主屏按钮和方向键走完 109 页、默认设置下的 338 个主屏位置。390×844 也用按钮走完整章。两种尺寸均检查 42 道题初次隐藏答案、教师两次揭晓、全部 QP/MS 原图打开。投屏正文和讲评按钮均在底栏上方，手机长页可纵向滚动。未出现页面横向溢出、外部请求、资源加载或脚本错误。
 
-## 2026-12-01 用户反馈后的交互与阅读复核
+逐页检查 43 个分步演示。每种尺寸遍历 142 组设置、723 个画面状态，核对逐步前进、后退、复位和主要对照区域可见性。另按预期数值核对标量与向量、总线、时钟、缓存、寄存器、中断、寻址、移位和设备写回。下拉框保留给实验输入和单次跟踪条件，例如起始地址、键盘输入和移位位数。跨页回退保留实验状态，回到题目后重新收起答案。
 
-在 GPT 内嵌浏览器实际复现倒计时 Next step 无响应：旧缓存 `section4-models.js?v=20261111s4` 不认识 `countdown`，抛出 `RangeError: Choose one of: sum, loop, character, branch.`，初始化中断但服务器生成的按钮仍可见。第4—8章现在按实际脚本/样式内容生成 SHA 版本；S8 的嵌套 store/worker 也带各自版本。刷新同一内嵌页后，逐步执行 0→8、ACC 归零、重置及放大后继续执行均通过。原来全新 Chrome 的通过记录不能覆盖这个旧缓存场景。
+## 正式入口与维护
 
-14 张现有卡片的多操作/多分支说明改用短引导与转义步骤列表，索引例子的六条指令进入代码区；路线仍109步，原有汇编图函数不变。全部20个实验通过普通/放大/归位/导航回返的步进、回退和重置；另检查27个设置控件、117次选项变化、40次播放/暂停和20次播放中切页。倒计时、分支、掩码的桌面/390px截图已检查。全项目601项为600通过、0失败、1跳过（可选S5公开PDF目录）；含实际浏览器回归。原第025课正文改动仅为本轮步骤化及资源地址更新，未覆盖已有汇编示例。未进行学生试教或物理投影。
+[课时 021](../web/course-v3/lesson-021/index.html) 至 [027](../web/course-v3/lesson-027/index.html) 和旧版 019–025 均保留为兼容入口。原课的 275 个书签已分别在两套路径核验，旧目录链接仍打开目录。旧卡片按概念定位到新课件，原题书签直接打开对应题面。七个单元覆盖 61 项独立学习目标。总线读写在 021 先讲，022 再计算传送次数。027 的数据标签目标可回看 025 的[标签页](../web/course-v3/section-4/index.html#assembly-labels)。
 
-
-## 2026-12-01 概念身份与首次依赖审查
-
-按“已掌握第1—3章及基础伪代码”的起点逐项读了88张主线源材料及1张FDE复习卡；companion包含在所属卡内，原题不混入教学材料分母。审查记录区分首次提名、首次需要理解、实际可见解释、图表/实验过程与独立判断，原有例子可执行不等于概念身份已经说明。
-
-本轮只在需要的材料增加可选intro，在图或实验前短释指令字段、ACC、总线与CPU部件、RTN、中断接受条件、机器码/汇编语言/assembler、symbol table及mask。CPU面板增加Z标志图例；bits实验按logical/masks主题收窄说明。两遍汇编原有例图、全部材料锚点、CIE原题/评分及模型计算保留。现有源检查增加intro的可见顺序与范围验证；独立语义复审、生成后集成结果由本轮总账另记。未声称完成学生试教。
-
-最终总账验收：89/89 材料独立复审通过，61 个目标、61 个概念具备证据，14 项问题已关闭，待处理为 0。实际应用任务均有发布锚点；课末附加练习显式记录展开路径，5 个辅助例子标明与综合任务的关系，不声称各有独立专题测验。GPT 内嵌浏览器实操全部 20 个实验的普通/放大视图、前进、回退、结束和重置，倒计时初值 2 与 1 均有可见状态变化。最终跨章测试及环境限制见 [README 的审查验收](../README.md)。
+直接维护 `web/course-v3/section-4/`。执行 `node scripts/render-course-v3.mjs --section4` 刷新旧课时入口和课程清单，保留正式课件。执行 `node --test scripts/course-v3-section4-*.test.*` 复查映射、模型与课堂操作。设置 `AS9618_PLAYWRIGHT_MODULE` 指向本机 Playwright 后可运行[离线 Chrome 测试](../scripts/course-v3-section4-presentation.test.mjs)。

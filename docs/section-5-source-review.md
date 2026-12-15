@@ -1,5 +1,11 @@
 # Section 5 source and classroom verification
 
+## Approved presentation, 2026-12-14
+
+The [System Software presentation](../web/course-v3/section-5/index.html) includes 14 past-paper groups worth 47 marks. The [paper-by-paper review](../web/course-v3/section-5/papers/sources.json) identifies the papers examined, question and mark-scheme pages, marking conditions, and which parts are taught, reserved for independent practice or used as background. The [syllabus and prerequisite map](../teacher/index.html#goals/5) connects each requirement to teaching and to a later independent task. The [extract register](../web/course-v3/section-5/papers/sources.json) identifies the original PDFs and the exact images used in the presentation. See the [classroom review](section-5-classroom-review.md) for lesson links and worked demonstration checkpoints.
+
+The dated entries below document the earlier lesson pages.
+
 ## Interaction and reading follow-up, 2026-12-01
 
 The program-reading guide now separates Read/Add/Store, True/False branches and source line numbers. Variable meanings sit beside the code. Translator instructions name each action and expected result in ordered steps. The IDE's previously static fold prompt is now a native, keyboard-operable disclosure. All three translators passed their buttons/settings in ordinary, enlarged, returned and Full reading states; 32 materials passed navigation and enlargement, and all five pages passed 390px layout checks. The revised guide was also inspected in GPT's embedded browser. No S5 controller fault was reproduced. The shared cache correction versions current resource bytes; the full integration run passed 600 tests, with zero failures and one optional public-PDF skip. Trial teaching and physical projection remain unverified.
@@ -187,7 +193,7 @@ Combined verification completed on 2026-11-19: scoped pages regenerated; all 39 
 
 ## First-use teaching audit, 2026-12-01
 
-The active five-lesson route contains 29 teaching materials, covering seven mapped requirements and 29 atomic objectives. All 42 audited concepts now have separate first-mention, first-required-use and teaching references, plus a real published application check. The cross-chapter [ledger](../scripts/course-v3-pedagogy-audit.json) preserves the initial findings, repair decisions and independent review evidence. Review probes are separate from actual student exercises; additional past-paper practice is explicitly disclosed and never used as prerequisite teaching.
+The active five-lesson route contains 29 teaching materials, covering seven mapped requirements and 29 atomic objectives. All 42 audited concepts now have separate first-mention, first-required-use and teaching references, plus a real published application check. The cross-chapter [ledger](../teacher/pages.tsv) preserves the initial findings, repair decisions and independent review evidence. Review probes are separate from actual student exercises; additional past-paper practice is explicitly disclosed and never used as prerequisite teaching.
 
 | Location | Repair |
 | --- | --- |

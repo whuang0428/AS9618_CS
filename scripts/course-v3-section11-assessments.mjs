@@ -1,6 +1,14 @@
 import { codeFor } from "./course-v3-section11-programs.mjs";
+const assessmentGoals = {
+  "A-S11-1": ["S11.01.A01","S11.02.A01","S11.02.A02","S11.02.A03","S11.02.A04","S11.02.A05"],
+  "A-S11-2": ["S11.03.A01","S11.03.A02","S11.03.A03"],
+  "A-S11-3": ["S11.04.A01","S11.04.A03","S11.05.A01","S11.09.A01"],
+  "A-S11-4": ["S11.06.A04","S11.06.A05","S11.07.A02","S11.08.A03","S11.08.A04"],
+  "A-P2-3": ["S11.01.A01","S11.02.A01","S11.02.A02","S11.02.A03","S11.02.A04","S11.02.A05","S11.04.A01"],
+  "A-P2-7": ["S11.01.A01","S11.04.A01","S11.04.A04","S11.05.A01","S11.06.A01","S11.06.A03","S11.06.A04","S11.06.A05","S11.07.A01","S11.07.A02","S11.08.A02"],
+};
 const question=(id,marks,commandWord,prompt,requirements,answerPoints,extra={})=>({
-  id,sourceType:"original",section:11,marks,commandWord,prompt,syllabusIds:requirements.map(n=>`S11.${String(n).padStart(2,"0")}`),answerPoints,
+  id,sourceType:"original",section:11,marks,commandWord,prompt,objectiveIds:assessmentGoals[id],syllabusIds:requirements.map(n=>`S11.${String(n).padStart(2,"0")}`),answerPoints,
   guidance:"Award one mark for each listed independent point. Accept equivalent correct pseudocode and explanations that implement the stated rules.",semanticFingerprint:`assessment|S11|${id}|authored`,...extra,
 });
 const supplied=key=>({code:codeFor(key),programKey:key,codeLabel:"Supplied pseudocode",codeCaption:"Use this complete program for the question."});

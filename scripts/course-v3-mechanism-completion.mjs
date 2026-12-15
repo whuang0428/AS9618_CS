@@ -13,39 +13,51 @@ export const completionDiagramTargets = {
   'S12-ERROR-CORRECT':'regression-boundary', 'S12-AMEND-CHANGE':'independent-counts',
 };
 
-export function completionMechanisms({text,box,arrow,decision,io,terminal,edge,note,chain,cells,teal,red}) {
+export function completionMechanisms({text,box,arrow,decision,io,terminal,edge,note,trace,cells,teal,red}) {
+  const mast = (x,y,direction) => `<g transform="translate(${x} ${y}) scale(${direction} 1)" stroke="${teal}" stroke-width="4"><path d="M-3 0l-13 82h33L3 0m-13 56l18-18m-20 33l23-17" fill="none"/><path d="M-9-24Q-18 9 13 19L-9-24Z" fill="#afd2d3"/><path d="M-1 2L18-8" fill="none"/></g>`;
   return {
     'character-code': {
       title:'The character code and the drawn glyph are different things',height:580,
       facts:['ASCII assigns uppercase A the decimal code 65, represented in 7 bits as 1000001.', 'An 8-bit storage representation with leading zero is 01000001. The leading zero does not change the value.', 'A font controls the shape drawn for A; the agreed encoding controls the interpretation of the bits.'],
-      draw:()=>chain([['Character','A'],['ASCII code','65'],['7-bit value','1000001'],['8-bit storage','01000001']],145,['character','code','bits','byte'])+
-        text(35,320,'One character, different glyphs',27)+`<text x="140" y="427" font-family="serif" font-size="86" fill="${teal}">A</text><text x="325" y="427" font-family="sans-serif" font-size="86" fill="${teal}">A</text>`+
-        text(535,372,['Changing the font changes the drawing.','It does not turn ASCII code 65','into a different character code.'],25)+text(35,535,'Use the specified character set or encoding when converting between bits and text.',24),
+      draw:()=>trace([225, 235, 250, 320], ["Character", "Decimal code", "7 bits", "8-bit storage"], [
+        ["A", "65", "1000001", "01000001"]
+      ])+
+        text(35,320,'One character, different glyphs',27)+
+        '<text x="140" y="427" font-family="serif" font-size="86">A</text><text x="325" y="427" font-family="sans-serif" font-size="86">A</text>'+
+        text(535,372,['A font changes the drawing.','Both glyphs have code 65.'],25),
     },
     'microwave-path': {
       title:'A directional link needs an unobstructed path',height:630,
       facts:['A point-to-point microwave link uses aligned antennas and normally requires clear line of sight.', 'The upper schematic has an unobstructed path; the lower path is blocked by a hill.', 'Masts or relay sites can help clear obstacles. This is a path schematic, not a scale drawing or a link-budget calculation.'],
-      draw:()=>text(35,112,'Clear path',27)+box(35,155,220,80,['Aligned','antenna A'])+box(845,155,220,80,['Aligned','antenna B'])+edge('clear-a','clear-b','M255 195H845','Directional beam',550,175)+
-        text(35,326,'Blocked path',27)+box(35,405,220,80,'Antenna A')+box(845,405,220,80,'Antenna B')+
-        `<path d="M340 535L550 365L760 535Z" fill="#e5e9de" stroke="${teal}" stroke-width="2"/>`+
-        arrow('M255 445H445','Blocked',350,420,red)+text(550,493,'Hill',26,'middle')+
-        text(35,595,'Alignment, obstructions, interference and weather affect the usable link.',25),
+      draw:()=>text(35,112,'Clear line of sight',27)+mast(175,170,1)+mast(925,170,-1)+
+        edge('clear-a','clear-b','M193 162H907','Directional beam',550,147)+
+        text(175,290,'A',24,'middle')+text(925,290,'B',24,'middle')+
+        text(35,343,'Same antennas; ridge in the path',27)+mast(175,428,1)+mast(925,428,-1)+
+        '<path d="M239 513L402 458L550 371L728 475L839 513Z" fill="#d1ddc9" stroke="#627763" stroke-width="3"/>'+
+        arrow('M193 420H459','Beam meets rock',332,400,red)+text(550,477,'Ridge',25,'middle')+
+        text(35,593,'Moving a mast or adding a relay can put the path above the obstruction.',24),
     },
     'satellite-path': {
       title:'An uplink goes to the satellite; a downlink returns to Earth',height:620,
       facts:['Ground station A transmits an uplink to the satellite, which relays a downlink to a receiving station.', 'The long radio path introduces propagation delay; satellite coverage can reach remote locations.', 'The diagram shows one relay path and is not to scale. Delay depends on the orbit and path length.'],
-      draw:()=>box(390,125,320,105,['Satellite','Receives and relays'])+box(35,390,300,100,['Ground station A','Transmitter'])+box(765,390,300,100,['Receiving station','Ground, ship or aircraft'])+
-        edge('ground-a','satellite','M185 390V178H390','Uplink',279,161)+edge('satellite','receiver','M710 178H915V390','Downlink',816,161)+
-        `<path d="M35 530H1065" stroke="${teal}" stroke-width="3"/>`+text(35,585,'Coverage can be broad; weather and the long path can affect service quality.',25),
+      draw:()=>'<path d="M35 525Q550 394 1065 525" fill="none" stroke="#74896e" stroke-width="5"/>'+
+        mast(160,407,1)+mast(940,407,-1)+
+        '<g transform="translate(550 165) rotate(12)" stroke="#36596d" stroke-width="4"><rect x="-35" y="-25" width="70" height="50" fill="#e7c386"/><path d="M-35 0h-20m90 0h20"/><path d="M-147-22h92v44h-92ZM55-22h92v44H55Z" fill="#91b6d0"/><path d="M-116-22v44m30-44v44m172-44v44m30-44v44" fill="none"/></g>'+
+        text(550,95,'Satellite relay',26,'middle')+
+        edge('ground-a','satellite','M178 398L516 192','Uplink',315,265)+edge('satellite','receiver','M583 193L922 398','Downlink',805,265)+
+        text(154,547,'Transmitting station',24,'middle')+text(915,547,'Receiving station',24,'middle')+
+        text(35,595,'The signal travels both legs. A longer path increases propagation delay.',24),
     },
     'feedback-cycle': {
       title:'Measure the actual effect, then adjust the next output',height:670,
       facts:['A controller compares a sensor reading with a target and sends an output to an actuator.', 'The actuator changes the physical condition; the sensor measures that condition again.', 'The new reading closes the feedback loop. Disturbances or ineffective actions are detected through the changed reading.'],
-      draw:()=>box(35,135,240,85,['Target','Required value'])+edge('target','controller','M275 177H390')+box(390,135,320,85,['Controller','Compare with reading'])+edge('controller','actuator','M710 177H835')+box(835,135,230,85,['Actuator','Apply output'])+
-        edge('actuator','condition','M950 220V370')+box(765,370,300,100,['Physical condition','Actual effect'])+
-        edge('condition','sensor','M765 420H525')+box(225,370,300,100,['Sensor','Measure again'])+
-        edge('sensor','controller','M375 370V290H550V220','New reading',425,267)+
-        note(['Feedback measures what happened, not merely what was requested.','The controller can continue, adjust or stop its output on the next comparison.'],545),
+      draw:()=>trace([225,220,260,325], ['Sample','Sensor reading','Target','Controller output'], [
+        ['0','18 °C','20 °C','Heater ON'],
+        ['1','19 °C','20 °C','Heater stays ON'],
+        ['2','20 °C','20 °C','Heater OFF'],
+        ['3 · window opens','19 °C','20 °C','Heater ON again']
+      ])+text(35,515,['The sensor measures the physical temperature again after each action.',
+        'At sample 3 the new reading tells the controller that heat has been lost.'],24),
     },
     'alu-control': {
       title:'The CU coordinates the operation; the ALU calculates the result',height:700,
@@ -58,14 +70,21 @@ export function completionMechanisms({text,box,arrow,decision,io,terminal,edge,n
     'execute-load': {
       title:'Executing LDD fetches the operand after the instruction is decoded',height:610,
       facts:['CIR contains LDD 700, PC is 201 and Memory[700] is 45.', 'The CU selects load-direct: MAR becomes 700; the memory read supplies 45 to MDR; ACC receives 45.', 'The instruction fetch is already complete. This operand read does not increment PC again; PC remains 201 unless another control event changes it.'],
-      draw:()=>text(35,115,'Already fetched: CIR = LDD 700; PC = 201.',27)+chain([['CU decodes','Load direct'],['MAR','Address 700'],['Memory read','MDR becomes 45'],['Copy MDR','ACC becomes 45']],170,['decode','mar','mdr','acc'])+
-        note(['MAR holds an address. MDR and ACC hold the value read from that address.','Normal next fetch: PC is still 201; the operand read is not another instruction fetch.'],350)+text(35,555,'Other instructions need different transfers: a store writes; a jump can replace PC.',24),
+      draw:()=>trace([340, 180, 165, 165, 180], ["LDD 700", "MAR", "MDR", "ACC", "PC"], [
+        ["Decode the instruction", "—", "—", "old value", "201"],
+        ["Select address", "700", "—", "old value", "201"],
+        ["Read Memory[700]", "700", "45", "old value", "201"],
+        ["Copy MDR to ACC", "700", "45", "45", "201"]
+      ])+text(35,530,'The instruction was already fetched. Reading its operand leaves PC at 201.',24),
     },
     'indexed-store': {
       title:'Resolve the index, copy the value, then store a copy',height:605,
       facts:['Initially IX = 2 and Memory[402] = 31. Execute LDX 400, then STO 450.', 'LDX reads Memory[400 + 2], so ACC becomes 31; STO copies 31 into Memory[450].', 'The source at 402 remains 31, ACC remains 31 and IX remains 2. Data movement does not consume its source.'],
-      draw:()=>text(35,115,'Execute LDX 400, then STO 450. IX = 2.',27)+chain([['Effective address','400 + 2 = 402'],['Read source','Memory[402] = 31'],['Load ACC','31'],['Store a copy','Memory[450] = 31']],170,['address','source','acc','destination'])+
-        note(['After both instructions: Memory[402] = 31; ACC = 31; IX = 2.','MOV IX has another direction: it copies ACC into IX.'],355),
+      draw:()=>trace([285, 120, 150, 235, 240], ["Instruction", "IX", "ACC", "Memory[402]", "Memory[450]"], [
+        ["Initial state", "2", "—", "31", "0"],
+        ["LDX 400", "2", "31", "31", "0"],
+        ["STO 450", "2", "31", "31", "31"]
+      ])+text(35,450,'Effective address = 400 + IX = 402. Storing the copy preserves its source.',24),
     },
     'device-control': {
       title:'Test on a copy; reload the original before changing a control bit',height:680,
@@ -77,22 +96,32 @@ export function completionMechanisms({text,box,arrow,decision,io,terminal,edge,n
     'os-services': {
       title:'Applications request services through the operating system',height:605,
       facts:['A user chooses Save in an editor; the editor requests a named file operation from the OS.', 'The OS checks permission and coordinates a device driver and storage hardware.', 'The application supplies editing behaviour; the OS supplies shared resource management and services.'],
-      draw:()=>chain([['User','Select Save'],['Application','Request file save'],['Operating system','Coordinate access'],['Driver / hardware','Perform transfer']],165,['user','application','os','hardware'])+
-        edge('hardware','result','M947 255V370H780')+box(400,325,380,100,['Completion or error','Reported to the application'])+text(35,537,'The OS also provides user interfaces and manages other shared computer resources.',24),
+      draw:()=>trace([265, 375, 390], ["Save note.txt", "Writable folder", "Read-only folder"], [
+        ["Editor requests", "Save the word BLUE", "Save the word BLUE"],
+        ["OS checks access", "Permission granted", "Write refused"],
+        ["Driver / storage", "Write the file data", "No write requested"],
+        ["Editor receives", "Saved", "Permission error"]
+      ])+text(35,545,'The same editor uses the common OS service in both folders.',24),
     },
     'printer-services': {
       title:'A queue, driver and buffer solve different printing problems',height:610,
       facts:['Jobs A and B are submitted. B waits in the print queue while A is serviced.', 'The driver supplies device-specific commands; the buffer temporarily holds data being transferred.', 'A completion notification lets the OS coordinate the next work. A queue of jobs is not the same as the buffer of outgoing data.'],
-      draw:()=>chain([['Print queue','A active; B waiting'],['Device driver','Device commands'],['Output buffer','Hold transfer data'],['Printer','Print job A']],170,['queue','driver','buffer','printer'])+
-        edge('printer','os','M947 260V390H775','Completion notification',765,315)+box(365,345,410,90,['OS responds','Schedule further work'])+
-        text(35,546,'Permission is checked before protected data is released to these device services.',24),
+      draw:()=>trace([260, 240, 255, 275], ["Event", "Waiting jobs", "Transfer buffer", "Physical printer"], [
+        ["A starts", "None", "Data for A", "Printing A"],
+        ["B arrives", "B", "Data for A", "Printing A"],
+        ["A completes", "B", "Empty", "Signals completion"],
+        ["OS starts B", "None", "Data for B", "Printing B"]
+      ])+text(35,527,'The driver supplies printer-specific commands. The queue orders jobs; the buffer holds data.',22),
     },
     'backup-restore': {
       title:'A saved recovery version can outlive loss of the working file',height:640,
       facts:['At time 1, version V1 is copied from the working disk to a separate recovery destination.', 'At time 2 the working file becomes V2; it is then lost before another backup.', 'Restoring the saved copy recovers V1, not the unbacked-up V2. Test restoration and keep recovery copies outside the same failure.'],
-      draw:()=>box(35,145,355,100,['Time 1: working disk','V1'])+edge('original','backup','M390 195H710','Backup copy',550,176)+box(710,145,355,100,['Separate recovery copy','V1'])+
-        edge('original','lost','M212 245V345')+box(35,345,355,110,['Time 2: edited to V2','Then working file is lost'],'#fff4dd',25)+
-        edge('backup','restored','M887 245V520H660','Restore V1',953,389)+box(295,475,365,90,['Recovered working file','V1'])+text(35,614,'Backup frequency determines how much work since the last backup may be lost.',24),
+      draw:()=>trace([345, 320, 365], ["Event", "Working disk", "Separate backup"], [
+        ["1 · Copy", "V1", "V1"],
+        ["2 · Edit", "V2", "V1"],
+        ["3 · Disk fails", "Unavailable", "V1"],
+        ["4 · Restore", "V1 on replacement", "V1"]
+      ])+text(35,545,'Which event fixes the latest version that can be recovered?',24),
     },
     'library-call': {
       title:'Use the routine’s contract to supply input and interpret its result',height:595,
@@ -104,17 +133,20 @@ export function completionMechanisms({text,box,arrow,decision,io,terminal,edge,n
     'account-permissions': {
       title:'Establish an identity before checking what that identity may do',height:640,
       facts:['The supplied password is checked against the account’s stored verifier to authenticate the claimed identity.', 'Only after successful login can permissions for that identity authorise an operation.', 'An authenticated account can still be denied a protected file. Separate accounts also support attribution of recorded activity.'],
-      draw:()=>box(35,140,255,90,['Claimed account','Supplied password'])+edge('credentials','authenticate','M290 185H420')+decision(420,115,320,140,['Password check','succeeds?'])+
-        edge('authenticate','deny-login','M740 185H835','NO',788,168)+box(835,140,230,90,['Reject','login'])+
-        edge('authenticate','permissions','M580 255V355','YES',629,306)+box(350,355,460,100,['Check permissions for the account','Allow or deny this operation'])+
-        text(35,577,'A valid password does not give the account every possible access right.',25),
+      draw:()=>trace([250, 260, 250, 270], ["Account attempt", "Identity check", "Write right", "File after request"], [
+        ["Editor, correct login", "Authenticated", "Granted", "New contents"],
+        ["Guest, correct login", "Authenticated", "Refused", "Old contents"],
+        ["Wrong password", "Failed", "Not checked", "Old contents"]
+      ])+text(35,465,'Authentication establishes an identity. Authorisation decides what that identity can do.',24),
     },
     'virus-host': {
       title:'An infected host can carry replication to other files',height:590,
       facts:['A virus attaches to or modifies a host file or program.', 'Executing the infected host can run the virus, which can replicate into further files and run a harmful payload.', 'Sharing an infected host can carry it to another computer. Replication here depends on the host being executed, not merely existing in a folder.'],
-      draw:()=>chain([['Infected host','Contains virus code'],['Host executes','Virus code can run'],['Replication','Other files infected'],['Shared infected file','Reaches another PC']],170,['host','execute','replicate','share'])+
-        edge('execute','payload','M417 260V355')+box(255,355,380,100,['Possible payload','Corrupt or disrupt data'])+
-        text(35,551,'Reduce risk by avoiding untrusted execution and maintaining detection software.',24),
+      draw:()=>trace([275, 340, 415], ["Observation", "Host file", "What the observer can conclude"], [
+        ["Before execution", "Infected file is present", "Presence alone does not show\nthat another file has changed."],
+        ["After execution", "Host program has run", "Other files may be affected.\nIsolate the device for checking."],
+        ["After sharing", "A copy reaches a device", "Scan the received file before use."]
+      ])+text(35,535,'An infected host can carry the virus to another system.',24),
     },
     'module-contract': {
       title:'Pass a calculated result to the module that uses it',height:570,
@@ -126,18 +158,23 @@ export function completionMechanisms({text,box,arrow,decision,io,terminal,edge,n
     'ipo-cost': {
       title:'Inputs and a fixed constant take different routes into the calculation',height:630,
       facts:['ItemPrice is 4.25 and Quantity is 3; fixed postage is 3.50.', 'Processing calculates 4.25 × 3 + 3.50 = 16.25, then outputs Total.', 'Postage is supplied by the problem as a constant, so it need not be input on every run.'],
-      draw:()=>box(35,150,285,120,['INPUT','ItemPrice = 4.25','Quantity = 3'])+edge('input','process','M320 210H430')+box(430,150,330,120,['PROCESS','4.25 × 3 + 3.50','= 16.25'])+
-        edge('process','output','M760 210H865')+box(865,150,200,120,['OUTPUT','Total','16.25'])+
-        box(430,380,330,100,['Fixed postage','3.50'])+edge('constant','process','M595 380V270')+text(35,578,'Use a positive whole Quantity and a non-negative ItemPrice for this example.',24),
+      draw:()=>trace([265, 465, 300], ["Role", "Value or expression", "For this order"], [
+        ["Input", "ItemPrice and Quantity", "4.25 and 3"],
+        ["Fixed charge", "Postage", "3.50"],
+        ["Calculation", "4.25 × 3 + 3.50", "16.25"],
+        ["Output", "Total displayed", "16.25"]
+      ]),
     },
     'ticket-payment': {
       title:'Update availability only after the purchase has sufficient payment',height:860,
       facts:['Quantity = 2, PlacesLeft = 8, Student = TRUE and TicketPrice = 25.00.', 'The quantity is valid; subtotal 50.00 becomes 45.00 with the 10% discount.', 'Paid 50.00 permits confirmation, change 5.00 and PlacesLeft 6. Paid 40.00 does not change PlacesLeft.'],
-      draw:()=>chain([['Check quantity','1 <= 2 <= 8'],['Subtotal','2 × 25.00 = 50.00'],['Student discount','50.00 × 0.9 = 45.00'],['Amount due','Total = 45.00']],135,['quantity','subtotal','discount','total'])+
-        edge('total','payment','M947 225V242H550V255')+decision(375,255,350,135,['Paid >=','45.00?'])+
-        edge('payment','success','M375 322H195V480','YES: Paid 50.00',321,408)+box(35,480,430,170,['Confirm purchase','Change = 5.00','PlacesLeft = 8 - 2 = 6'])+
-        edge('payment','failure','M725 322H890V480','NO: Paid 40.00',756,408)+box(645,480,420,170,['Report insufficient payment','No places sold','PlacesLeft stays 8'])+
-        text(35,765,'An invalid quantity must be rejected before the charge and payment stages.',25),
+      draw:()=>trace([295, 365, 370], ["Purchase of 2 tickets", "Paid 50.00", "Paid 40.00"], [
+        ["Before payment", "8 places left", "8 places left"],
+        ["Student total", "2 × 25.00 × 0.90 = 45.00", "2 × 25.00 × 0.90 = 45.00"],
+        ["Sufficient payment?", "Yes", "No"],
+        ["Change issued", "5.00", "None"],
+        ["Places after decision", "6 · confirmed", "8 · not confirmed"]
+      ])+text(35,610,'The purchase changes the number of places only after the payment condition succeeds.',24),
     },
     'array-index': {
       title:'An array index selects a cell; it is not the stored value',height:565,

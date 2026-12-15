@@ -1,7 +1,7 @@
 import { section10Journey, section10Sessions, section10Modules, section10PaperObjectives } from './course-v3-section10-journey.mjs';
 import { labMarkup } from './course-v3-section10-labs.mjs';
 import { section10ExtraPapers } from './course-v3-section10-extra-papers.mjs';
-import { escapeGuidedHtml as esc, renderGuidedFigure, renderGuidedSteps } from './course-v3-section5-classroom.mjs';
+import { escapeGuidedHtml as esc, renderGuidedFigure, renderGuidedSteps } from './shared/guided-render.mjs';
 
 const phaseNames = { observe: 'Observe', prepare: 'Recall', explain: 'Explain', worked: 'Work together', experiment: 'Experiment', check: 'Check', papers: 'Past paper', recap: 'Connect' };
 const groupsInRoute = () => {
@@ -92,7 +92,7 @@ function renderGroup(group, lesson, helpers, claimed, route) {
     <header class="s5-group-heading"><p class="s5-eyebrow">Build a booking system · Concept ${String(index + 1).padStart(2, '0')}</p><h2 tabindex="-1">${esc(group.title)}</h2></header>
     ${phase('observe', `<div class="s10-opening${image ? ' s10-opening-with-image' : ''}">${image}<div>${stimulusMarkup(group)}<div class="s5-observe-copy"><p class="s5-eyebrow">Look, then discuss</p><h3>${esc(group.question)}</h3><p>${esc(group.observe)}</p></div></div></div>`)}
     ${group.prerequisite ? phase('prepare', `<div class="s5-prerequisite"><h3>${esc(group.prerequisite.title)}</h3><p>${esc(group.prerequisite.body)}</p></div>`) : ''}
-    ${phase('explain', renderGuidedSteps(group, 'explain', group.steps))}
+    ${phase('explain', renderGuidedSteps(group, 'explain', [...group.steps, { title: 'Key points', body: group.takeaway }]))}
     ${phase('worked', `<header class="s5-worked-intro"><h3>${esc(group.worked.title)}</h3><p>${esc(group.worked.setup)}</p></header>${renderGuidedSteps(group, 'worked', group.worked.steps)}${group.worked.conclusion ? `<p class="s5-worked-conclusion" data-s5-worked-conclusion>${esc(group.worked.conclusion)}</p>` : ''}`)}
     ${group.lab ? phase('experiment', `<p class="s5-predict">${esc(group.experimentPrompt)}</p>${activityMarkup(group)}<noscript><p>Enable JavaScript to operate this activity. The complete worked example remains available above.</p></noscript>`) : ''}
     ${phase('check', `<div class="s5-check"><p class="s5-eyebrow">Try it yourself · Teacher-written</p><h3>${esc(group.check.prompt)}</h3>${group.check.code ? `<pre class="s5-code" tabindex="0" aria-label="Pseudocode for this check"><code>${esc(group.check.code)}</code></pre>` : ''}<details class="s5-answer"><summary>Check your reasoning</summary>${answerMarkup(group.check.answer)}</details></div>${challengeMarkup(group.challenge)}`)}

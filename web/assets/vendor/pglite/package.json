@@ -1,6 +1,0 @@
-{
-  "name": "@electric-sql/pglite",
-  "version": "0.5.8",
-  "type": "module",
-  "license": "Apache-2.0"
-}

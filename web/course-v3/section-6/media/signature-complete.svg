@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="s6-signature-map" viewBox="0 0 1200 1210" role="img" aria-labelledby="s6-signature-map-title s6-signature-map-description">
+        <title id="s6-signature-map-title">From teacher to office: message, digest, signature and verification</title>
+        <desc id="s6-signature-map-description">The teacher hashes message M into digest D, then uses the teacher's private signing key to encrypt D into signature S in this simplified exam model. A separate readable copy of M and signature S travel to the office. The office hashes received message M′ with the same algorithm to get D1, and uses the previously verified teacher public key to recover D2 from S. If signature processing fails, reject it. Otherwise compare D1 with D2: a match supports unchanged signed content; a mismatch rejects the signature for the received content. Neither the private key nor a separate unsigned digest is sent.</desc>
+        <style>text{font-family:Arial,sans-serif;fill:#173545}.s6-signature-model-label{font-size:.85em;font-weight:700;color:#59417f;margin:0 0 12px!important}
+.s6-signature-lane{stroke:#cbdce1;stroke-width:1.5;fill:#fff}
+.s6-signature-teacher{fill:#f6f2fb;stroke:#b9a6d3}.s6-signature-office{fill:#edf8f4;stroke:#9ecdc2}
+.s6-signature-lane-title{font-size:22px;font-weight:750;letter-spacing:.04em}
+.s6-signature-node rect,.s6-signature-packet rect{fill:white;stroke:#aabfc9;stroke-width:2}
+.s6-signature-node-title{font-size:19px;font-weight:700}.s6-signature-node-detail{font-size:17px}
+.s6-signature-process-node rect{fill:#e9f2f6;stroke:#568296}.s6-signature-key rect{fill:#eee7f7;stroke:#7254a1;stroke-dasharray:5 3}
+.s6-signature-digest rect{fill:#fff7e8;stroke:#b98d3c}.s6-signature-signed rect{fill:#f3edf9;stroke:#7254a1}
+.s6-signature-packet rect{fill:#173f55;stroke:#173f55}.s6-signature-packet text{fill:white}.s6-signature-packet-data{font-size:25px;font-weight:700}
+.s6-signature-edge{fill:none;stroke:#426579;stroke-width:2.5;stroke-linejoin:round}
+.s6-signature-map marker path{fill:#426579}.s6-signature-edge-label{font-size:16px;fill:#426579}
+.s6-signature-decision path{fill:#fff;stroke:#426579;stroke-width:2}
+.s6-signature-accept rect{fill:#e0f2e8;stroke:#197054}.s6-signature-reject rect{fill:#fff0e8;stroke:#ac4e38}
+.s6-signature-scroll-hint{font-size:.8em;color:#526775;margin:8px 0 0!important}</style><defs><marker id="s6-signature-map-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z"/></marker></defs>
+        <rect class="s6-signature-lane s6-signature-teacher" x="2" y="2" width="1196" height="294" rx="14"/>
+        <text x="24" y="38" text-anchor="start" class="s6-signature-lane-title">TEACHER · SENDER</text>
+        <g class="s6-signature-node s6-signature-key"><rect x="700" y="62" width="240" height="70" rx="10"/><text x="820" y="93" text-anchor="middle" class="s6-signature-node-title">Teacher’s private key</text><text x="820" y="119" text-anchor="middle" class="s6-signature-node-detail">Signing pair · kept secret</text></g>
+        <path class="s6-signature-edge" d="M820 132V164" marker-end="url(#s6-signature-map-arrow)"/>
+        <g class="s6-signature-node "><rect x="24" y="168" width="220" height="76" rx="10"/><text x="134" y="199" text-anchor="middle" class="s6-signature-node-title">Message M</text><text x="134" y="225" text-anchor="middle" class="s6-signature-node-detail">Student AB012: 46</text></g>
+        <path class="s6-signature-edge" d="M244 206H282" marker-end="url(#s6-signature-map-arrow)"/>
+        <g class="s6-signature-node s6-signature-process-node"><rect x="286" y="168" width="150" height="76" rx="10"/><text x="361" y="199" text-anchor="middle" class="s6-signature-node-title">1 · Hash</text><text x="361" y="225" text-anchor="middle" class="s6-signature-node-detail">H(M)</text></g>
+        <path class="s6-signature-edge" d="M436 206H474" marker-end="url(#s6-signature-map-arrow)"/>
+        <g class="s6-signature-node s6-signature-digest"><rect x="478" y="168" width="165" height="76" rx="10"/><text x="560.5" y="199" text-anchor="middle" class="s6-signature-node-title">Digest D</text><text x="560.5" y="225" text-anchor="middle" class="s6-signature-node-detail">7D027A02</text></g>
+        <path class="s6-signature-edge" d="M643 206H696" marker-end="url(#s6-signature-map-arrow)"/>
+        <g class="s6-signature-node s6-signature-process-node"><rect x="700" y="168" width="240" height="76" rx="10"/><text x="820" y="199" text-anchor="middle" class="s6-signature-node-title">2 · Sign digest D</text><text x="820" y="225" text-anchor="middle" class="s6-signature-node-detail">Encrypt D (exam model)</text></g>
+        <path class="s6-signature-edge" d="M940 206H982" marker-end="url(#s6-signature-map-arrow)"/>
+        <g class="s6-signature-node s6-signature-signed"><rect x="986" y="168" width="190" height="76" rx="10"/><text x="1081" y="199" text-anchor="middle" class="s6-signature-node-title">Signature S</text><text x="1081" y="225" text-anchor="middle" class="s6-signature-node-detail">Signed digest</text></g>
+        <path class="s6-signature-edge" d="M134 244V371H386" marker-end="url(#s6-signature-map-arrow)"/>
+        <text x="247" y="355" text-anchor="middle" class="s6-signature-edge-label">Readable copy of M</text>
+        <path class="s6-signature-edge" d="M1081 244V411H814" marker-end="url(#s6-signature-map-arrow)"/>
+        <text x="974" y="394" text-anchor="middle" class="s6-signature-edge-label">Copy of S</text>
+        <g class="s6-signature-packet"><rect x="390" y="328" width="420" height="128" rx="12"/>
+          <text x="600" y="359" text-anchor="middle" class="s6-signature-node-title">3 · Send from teacher to office</text>
+          <text x="600" y="397" text-anchor="middle" class="s6-signature-packet-data">Message M  +  Signature S</text>
+          <text x="600" y="432" text-anchor="middle" class="s6-signature-node-detail">No private key is sent</text>
+        </g>
+        <text x="24" y="470" text-anchor="start" class="s6-signature-lane-title">NETWORK TRANSFER</text>
+        <rect class="s6-signature-lane s6-signature-office" x="2" y="500" width="1196" height="708" rx="14"/>
+        <text x="24" y="537" text-anchor="start" class="s6-signature-lane-title">OFFICE · RECEIVER</text>
+        <path class="s6-signature-edge" d="M600 456V560"/>
+        <path class="s6-signature-edge" d="M600 560H270V580" marker-end="url(#s6-signature-map-arrow)"/><path class="s6-signature-edge" d="M600 560H790V580" marker-end="url(#s6-signature-map-arrow)"/>
+        <g class="s6-signature-node "><rect x="130" y="584" width="280" height="76" rx="10"/><text x="270" y="615" text-anchor="middle" class="s6-signature-node-title">Received message M′</text><text x="270" y="641" text-anchor="middle" class="s6-signature-node-detail">Use the content that arrived</text></g>
+        <g class="s6-signature-node s6-signature-signed"><rect x="670" y="584" width="240" height="76" rx="10"/><text x="790" y="615" text-anchor="middle" class="s6-signature-node-title">Received signature S</text><text x="790" y="641" text-anchor="middle" class="s6-signature-node-detail">Keep it for verification</text></g>
+        <path class="s6-signature-edge" d="M270 660V710" marker-end="url(#s6-signature-map-arrow)"/><path class="s6-signature-edge" d="M790 660V710" marker-end="url(#s6-signature-map-arrow)"/>
+        <g class="s6-signature-node s6-signature-process-node"><rect x="130" y="714" width="280" height="80" rx="10"/><text x="270" y="745" text-anchor="middle" class="s6-signature-node-title">4 · Apply the same hash H</text><text x="270" y="771" text-anchor="middle" class="s6-signature-node-detail">Calculate H(M′)</text></g>
+        <g class="s6-signature-node s6-signature-process-node"><rect x="670" y="714" width="240" height="80" rx="10"/><text x="790" y="745" text-anchor="middle" class="s6-signature-node-title">5 · Verify signature</text><text x="790" y="771" text-anchor="middle" class="s6-signature-node-detail">Decrypt S (exam model)</text></g>
+        <g class="s6-signature-node s6-signature-key"><rect x="945" y="704" width="231" height="76" rx="10"/><text x="1060.5" y="735" text-anchor="middle" class="s6-signature-node-title">Teacher’s public key</text><text x="1060.5" y="761" text-anchor="middle" class="s6-signature-node-detail">Previously school-verified</text></g>
+        <path class="s6-signature-edge" d="M945 742H914" marker-end="url(#s6-signature-map-arrow)"/>
+        <path class="s6-signature-edge" d="M270 794V851" marker-end="url(#s6-signature-map-arrow)"/><path class="s6-signature-edge" d="M790 794V851" marker-end="url(#s6-signature-map-arrow)"/>
+        <g class="s6-signature-node s6-signature-digest"><rect x="130" y="855" width="280" height="76" rx="10"/><text x="270" y="886" text-anchor="middle" class="s6-signature-node-title">New digest D1</text><text x="270" y="912" text-anchor="middle" class="s6-signature-node-detail">D1 = H(M′)</text></g>
+        <g class="s6-signature-node s6-signature-digest"><rect x="670" y="855" width="240" height="76" rx="10"/><text x="790" y="886" text-anchor="middle" class="s6-signature-node-title">Recovered digest D2</text><text x="790" y="912" text-anchor="middle" class="s6-signature-node-detail">D2 comes from signature S</text></g>
+        <path class="s6-signature-edge" d="M910 781H932V893H956" marker-end="url(#s6-signature-map-arrow)"/>
+        <g class="s6-signature-node s6-signature-reject"><rect x="960" y="855" width="216" height="76" rx="10"/><text x="1068" y="886" text-anchor="middle" class="s6-signature-node-title">Cannot verify?</text><text x="1068" y="912" text-anchor="middle" class="s6-signature-node-detail">Reject the signature</text></g>
+        <path class="s6-signature-edge" d="M270 931V1004H466" marker-end="url(#s6-signature-map-arrow)"/><path class="s6-signature-edge" d="M790 931V1004H734" marker-end="url(#s6-signature-map-arrow)"/>
+        <g class="s6-signature-decision"><path d="M600 948L730 1004L600 1060L470 1004Z"/>
+          <text x="600" y="995" text-anchor="middle" class="s6-signature-node-title">6 · Compare</text><text x="600" y="1022" text-anchor="middle" class="s6-signature-node-detail">Does D1 = D2?</text>
+        </g>
+        <path class="s6-signature-edge" d="M600 1060V1084"/>
+        <path class="s6-signature-edge" d="M600 1084H270V1110" marker-end="url(#s6-signature-map-arrow)"/><path class="s6-signature-edge" d="M600 1084H810V1110" marker-end="url(#s6-signature-map-arrow)"/>
+        <text x="410" y="1073" text-anchor="middle" class="s6-signature-edge-label">YES · MATCH</text><text x="805" y="1073" text-anchor="middle" class="s6-signature-edge-label">NO · MISMATCH</text>
+        <g class="s6-signature-node s6-signature-accept"><rect x="90" y="1114" width="360" height="76" rx="10"/><text x="270" y="1145" text-anchor="middle" class="s6-signature-node-title">Signature accepted</text><text x="270" y="1171" text-anchor="middle" class="s6-signature-node-detail">Supports unchanged signed content</text></g>
+        <g class="s6-signature-node s6-signature-reject"><rect x="630" y="1114" width="360" height="76" rx="10"/><text x="810" y="1145" text-anchor="middle" class="s6-signature-node-title">Signature rejected</text><text x="810" y="1171" text-anchor="middle" class="s6-signature-node-detail">Received content fails the check</text></g>
+      </svg>

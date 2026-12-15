@@ -1,0 +1,677 @@
+[
+  {
+    "id": "X2WIRE",
+    "lesson": 10,
+    "commandWord": "Explain",
+    "objectiveIds": [
+      "S2.07.A01"
+    ],
+    "sourceType": "past-paper",
+    "syllabusCode": "9618",
+    "year": 2023,
+    "series": "May/June",
+    "component": 13,
+    "parts": [
+      {
+        "part": "2(d)",
+        "marks": 4
+      }
+    ],
+    "marks": 4,
+    "sourceRef": "Cambridge 9618/13 · May/June 2023 · 2(d)",
+    "inserts": [],
+    "ms": {
+      "filename": "9618_s23_ms_13.pdf",
+      "sha256": "e42d1cc9bdc1e41f9c08fa51f98bdc024d3a0b2984c98b50742f810a6c6762fd",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/university-ms.png",
+          "page": 4,
+          "bbox": [
+            49,
+            281,
+            550,
+            463
+          ],
+          "width": 1002,
+          "height": 364,
+          "sha256": "9be83a268e6b3d4a6091356683f665076c26875214e1fae4f8402a72a73fa84d"
+        }
+      ]
+    },
+    "qp": {
+      "filename": "9618_s23_qp_13.pdf",
+      "sha256": "b53ac2c6e575164af41410a1f4620a102aa2de42ed51fd9bfb586e24221f0d90",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/university-qp-1.png",
+          "page": 3,
+          "bbox": [
+            45,
+            57,
+            556,
+            93
+          ],
+          "width": 1022,
+          "height": 72,
+          "sha256": "0d3c2d64e6efed88105fd7c636b6f363dc3de834b7c431cabc472d389fdb17c7"
+        },
+        {
+          "asset": "/course-v3/section-2/papers/university-qp-2.png",
+          "page": 4,
+          "bbox": [
+            45,
+            57,
+            556,
+            339
+          ],
+          "width": 1022,
+          "height": 564,
+          "sha256": "7ae2973108803e940ad866c43a2bfa7542b724b6c3bd330fa4fd726d37d4f8ac"
+        }
+      ]
+    },
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-12-10",
+      "reviewer": "Codex",
+      "method": "Approved classroom extracts. Every RGB pixel matches the recorded region rendered at twice the original PDF size.",
+      "renderScale": 2,
+      "cropSpecSha256": "b9b5fdf2896800592e333c8bde8101891bc2fd1e2003546a4ce659c6564fc94b"
+    }
+  },
+  {
+    "id": "PS2STAR",
+    "lesson": 8,
+    "commandWord": "Explain",
+    "objectiveIds": [
+      "S2.04.A02",
+      "S2.05.A02"
+    ],
+    "sourceType": "past-paper",
+    "syllabusCode": "9618",
+    "year": 2023,
+    "series": "October/November",
+    "component": 11,
+    "parts": [
+      {
+        "part": "2(d)",
+        "marks": 2
+      }
+    ],
+    "marks": 2,
+    "sourceRef": "Cambridge 9618/11 · October/November 2023 · 2(d)",
+    "inserts": [],
+    "ms": {
+      "filename": "9618_w23_ms_11.pdf",
+      "sha256": "7d42b9e1b7ad513fa40cc2b5ba566b8f3dd4cdded6c0cd661e13f5388aa21348",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/ps2star-ms.png",
+          "page": 5,
+          "bbox": [
+            28,
+            66,
+            566,
+            259
+          ],
+          "width": 1076,
+          "height": 386,
+          "sha256": "22716ac0c8a90c074e689715e9b7500613a13460448b78f5ddf76764efdf2813"
+        }
+      ]
+    },
+    "qp": {
+      "filename": "9618_w23_qp_11.pdf",
+      "sha256": "0aca70a2e79414c1683c81120a9cd3144c4a5b9ad7f411cd95fcd7089d702e69",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/ps2star-qp.png",
+          "page": 5,
+          "bbox": [
+            28,
+            224,
+            566,
+            394
+          ],
+          "width": 1076,
+          "height": 340,
+          "sha256": "37184dc2ef8092427222c5180400ac7a0187e19472ad3925e5f4eacbc13787e7"
+        }
+      ]
+    },
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-12-10",
+      "reviewer": "Codex",
+      "method": "Approved classroom extracts. Every RGB pixel matches the recorded region rendered at twice the original PDF size.",
+      "renderScale": 2,
+      "cropSpecSha256": "2043053bd7a9a71ff516a34a4c855ae08d650b3ff553f139a2ec7a150518e26e"
+    }
+  },
+  {
+    "id": "PS2PUBLIC",
+    "lesson": 9,
+    "commandWord": "Explain / Describe",
+    "objectiveIds": [
+      "S2.06.A02",
+      "S2.06.A03",
+      "S2.06.A04"
+    ],
+    "sourceType": "past-paper",
+    "syllabusCode": "9618",
+    "year": 2023,
+    "series": "October/November",
+    "component": 13,
+    "parts": [
+      {
+        "part": "3(a)(i)",
+        "marks": 2
+      },
+      {
+        "part": "3(a)(ii)",
+        "marks": 4
+      }
+    ],
+    "marks": 6,
+    "sourceRef": "Cambridge 9618/13 · October/November 2023 · 3(a)(i) / 3(a)(ii)",
+    "inserts": [],
+    "ms": {
+      "filename": "9618_w23_ms_13.pdf",
+      "sha256": "c658537dc541755e6829581b37db83a5f9ae4958d765a885732383b5015d12f6",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/ps2public-ms.png",
+          "page": 4,
+          "bbox": [
+            28,
+            66,
+            566,
+            345
+          ],
+          "width": 1076,
+          "height": 558,
+          "sha256": "2f4bde5aa8991b003715f3a5414a31572b5661161da028c8ede6a5169139b9b3"
+        }
+      ]
+    },
+    "qp": {
+      "filename": "9618_w23_qp_13.pdf",
+      "sha256": "90c2b773f5d16f13ca83a637ca047c2afa31a7a7dad0664fe8522616a9ab3a4e",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/ps2public-qp.png",
+          "page": 4,
+          "bbox": [
+            28,
+            55,
+            566,
+            496
+          ],
+          "width": 1076,
+          "height": 882,
+          "sha256": "c4a6a70fed19f52c450d6ea4e22ef53d5af1655f5f3b8871aaeb20962277b532"
+        }
+      ]
+    },
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-12-10",
+      "reviewer": "Codex",
+      "method": "Approved classroom extracts. Every RGB pixel matches the recorded region rendered at twice the original PDF size.",
+      "renderScale": 2,
+      "cropSpecSha256": "98da5f8b306a707a02e27e052cbd9543ca233a2543b159246afebd1458bcba9e"
+    }
+  },
+  {
+    "id": "PS2PRIVATE",
+    "lesson": 9,
+    "commandWord": "Define / Describe",
+    "objectiveIds": [
+      "S2.06.A02",
+      "S2.06.A03"
+    ],
+    "sourceType": "past-paper",
+    "syllabusCode": "9618",
+    "year": 2024,
+    "series": "May/June",
+    "component": 13,
+    "parts": [
+      {
+        "part": "5(a)(i)",
+        "marks": 1
+      },
+      {
+        "part": "5(a)(ii)",
+        "marks": 3
+      }
+    ],
+    "marks": 4,
+    "sourceRef": "Cambridge 9618/13 · May/June 2024 · 5(a)(i) / 5(a)(ii)",
+    "inserts": [],
+    "ms": {
+      "filename": "9618_s24_ms_13.pdf",
+      "sha256": "8d9b06f8ba8f9fba12b8cd725e39c5bda93fe14c1ba6c89912de801671762179",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/ps2private-ms.png",
+          "page": 6,
+          "bbox": [
+            28,
+            370,
+            566,
+            572
+          ],
+          "width": 1076,
+          "height": 404,
+          "sha256": "580754c246108c28877e7b394234ab5c874c9a2ef4e6c4ae66888680c4cf75e1"
+        }
+      ]
+    },
+    "qp": {
+      "filename": "9618_s24_qp_13.pdf",
+      "sha256": "79f3dbe24332c41b155e25ba48d3a8cb75399e98d5bb9cdf9a1e71de0f4645bd",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/ps2private-qp.png",
+          "page": 10,
+          "bbox": [
+            28,
+            72,
+            566,
+            403
+          ],
+          "width": 1076,
+          "height": 662,
+          "sha256": "00560e37397295932a5616baf94ce607aec0e5f8f42f1314e561fe48568b964b"
+        }
+      ]
+    },
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-12-10",
+      "reviewer": "Codex",
+      "method": "Approved classroom extracts. Every RGB pixel matches the recorded region rendered at twice the original PDF size.",
+      "renderScale": 2,
+      "cropSpecSha256": "916db1be12ae8b5b9ab6a0523f198097ff04bc43511e7d27453857cfc7a7fb5a"
+    }
+  },
+  {
+    "id": "X2STREAM",
+    "lesson": 12,
+    "commandWord": "State / Give",
+    "objectiveIds": [
+      "S2.12.A01",
+      "S2.12.A02"
+    ],
+    "sourceType": "past-paper",
+    "syllabusCode": "9618",
+    "year": 2024,
+    "series": "May/June",
+    "component": 11,
+    "parts": [
+      {
+        "part": "2(e)(i)",
+        "marks": 1
+      },
+      {
+        "part": "2(e)(ii)",
+        "marks": 2
+      }
+    ],
+    "marks": 3,
+    "sourceRef": "Cambridge 9618/11 · May/June 2024 · 2(e)(i) / 2(e)(ii)",
+    "inserts": [],
+    "ms": {
+      "filename": "9618_s24_ms_11.pdf",
+      "sha256": "b53a8ca0d83d790364125ad0b74cef676204133d540c9c89f38404dd4d1fca69",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/doorbell-ms.png",
+          "page": 4,
+          "bbox": [
+            49,
+            546,
+            550,
+            711
+          ],
+          "width": 1002,
+          "height": 330,
+          "sha256": "5b4804a0e2fb4a844203dfb9a07b424a163204c51914fb61aec6d84027367441"
+        }
+      ]
+    },
+    "qp": {
+      "filename": "9618_s24_qp_11.pdf",
+      "sha256": "2e39e6c2ee1e65d621df71b4b7fbe41a16f1e4ed8e252fb1612a6d14b13de063",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/doorbell-qp-1.png",
+          "page": 3,
+          "bbox": [
+            45,
+            57,
+            555,
+            393
+          ],
+          "width": 1020,
+          "height": 672,
+          "sha256": "290e99361ed36977ba46cc29098545fc24fb771744cc149d1cd8bf78ce7423ec"
+        },
+        {
+          "asset": "/course-v3/section-2/papers/doorbell-qp-2.png",
+          "page": 5,
+          "bbox": [
+            45,
+            291,
+            555,
+            587
+          ],
+          "width": 1020,
+          "height": 592,
+          "sha256": "56934cb51a7dcf39dad203e642bf55f133f3889bbf69be473be904496df8cc57"
+        }
+      ]
+    },
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-12-10",
+      "reviewer": "Codex",
+      "method": "Approved classroom extracts. Every RGB pixel matches the recorded region rendered at twice the original PDF size.",
+      "renderScale": 2,
+      "cropSpecSha256": "7ff009ac0ed4bb4cfcfe28a35874b05bbc91ae0215ec138eef68c46b27f2bb12"
+    }
+  },
+  {
+    "id": "S25GAME",
+    "lesson": 7,
+    "commandWord": "Explain",
+    "objectiveIds": [
+      "S2.02.A01"
+    ],
+    "sourceType": "past-paper",
+    "syllabusCode": "9618",
+    "year": 2025,
+    "series": "May/June",
+    "component": 13,
+    "parts": [
+      {
+        "part": "3(c)",
+        "marks": 4
+      }
+    ],
+    "marks": 4,
+    "sourceRef": "Cambridge 9618/13 · May/June 2025 · 3(c)",
+    "inserts": [],
+    "ms": {
+      "filename": "9618_s25_ms_13.pdf",
+      "sha256": "a334bec016c753451ae53c56fdfc0b0758b8f2b5a7a06a86307ac100bb7ebd8e",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/s25game-ms.png",
+          "page": 7,
+          "bbox": [
+            45,
+            65,
+            560,
+            217
+          ],
+          "width": 1030,
+          "height": 304,
+          "sha256": "8da5c7a84283521062c3059307f4ee46a1274425072c669e6834c65a400a9b1f"
+        }
+      ]
+    },
+    "qp": {
+      "filename": "9618_s25_qp_13.pdf",
+      "sha256": "b341d6829ba4baf47dbd8d272cb7fd49b448d04a2a16a028e4fb3178c3c64554",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/s25game-qp.png",
+          "page": 7,
+          "bbox": [
+            45,
+            61,
+            560,
+            352
+          ],
+          "width": 1030,
+          "height": 582,
+          "sha256": "317d402ebac329e2f2017b819acf728be191ff6f7a3f86adb5ebc6dd649faae6"
+        }
+      ]
+    },
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-12-10",
+      "reviewer": "Codex",
+      "method": "Approved classroom extracts. Every RGB pixel matches the recorded region rendered at twice the original PDF size.",
+      "renderScale": 2,
+      "cropSpecSha256": "e0f4d3802bcd3bc8408b70879dd96b5e7ec0bdc1c694ac8a7bb750d4cd42c0fd"
+    }
+  },
+  {
+    "id": "S25DRAW",
+    "lesson": 11,
+    "commandWord": "Draw / Describe",
+    "objectiveIds": [
+      "S2.04.A02",
+      "S2.09.A01"
+    ],
+    "sourceType": "past-paper",
+    "syllabusCode": "9618",
+    "year": 2025,
+    "series": "May/June",
+    "component": 12,
+    "parts": [
+      {
+        "part": "6(d)",
+        "marks": 4
+      },
+      {
+        "part": "6(e)",
+        "marks": 3
+      }
+    ],
+    "marks": 7,
+    "sourceRef": "Cambridge 9618/12 · May/June 2025 · 6(d) / 6(e)",
+    "inserts": [],
+    "ms": {
+      "filename": "9618_s25_ms_12.pdf",
+      "sha256": "0b0c41c4a7930853aaaaa00729d4ffd3a3e971948800220344c6ae6a31ec957a",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/s25draw-ms.png",
+          "page": 11,
+          "bbox": [
+            45,
+            65,
+            560,
+            571
+          ],
+          "width": 1030,
+          "height": 1012,
+          "sha256": "f3a5ddf20433ffad3580401a85aa08bc278ed79da125476602a96c8ced9c57b4"
+        }
+      ]
+    },
+    "qp": {
+      "filename": "9618_s25_qp_12.pdf",
+      "sha256": "607722293452744ee7107b7365cac73664d51e0eb0f7487587d038e22467826e",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/s25draw-qp.png",
+          "page": 12,
+          "bbox": [
+            45,
+            60,
+            560,
+            770
+          ],
+          "width": 1030,
+          "height": 1420,
+          "sha256": "30901b6b77486ff9aedfe2de0a113307801501be54c5e67ace3fafcdc65b1bbe"
+        }
+      ]
+    },
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-12-10",
+      "reviewer": "Codex",
+      "method": "Approved classroom extracts. Every RGB pixel matches the recorded region rendered at twice the original PDF size.",
+      "renderScale": 2,
+      "cropSpecSha256": "5701ff55d186547eb7040dfe02e021d05036a66b2206580aac001bfde78d5e8e"
+    }
+  },
+  {
+    "id": "E2XLINE",
+    "lesson": 13,
+    "commandWord": "State",
+    "objectiveIds": [
+      "S2.14.A01",
+      "S2.14.A03"
+    ],
+    "sourceType": "past-paper",
+    "syllabusCode": "9618",
+    "year": 2025,
+    "series": "May/June",
+    "component": 11,
+    "parts": [
+      {
+        "part": "2(c)",
+        "marks": 2
+      }
+    ],
+    "marks": 2,
+    "sourceRef": "Cambridge 9618/11 · May/June 2025 · 2(c)",
+    "inserts": [],
+    "ms": {
+      "filename": "9618_s25_ms_11.pdf",
+      "sha256": "8bf543ddd26e74224f40fd909152e300b9b711eb3644d7e8d07c1d5c3f07521b",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/e2xline-ms.png",
+          "page": 5,
+          "bbox": [
+            45,
+            540,
+            555,
+            670
+          ],
+          "width": 1020,
+          "height": 260,
+          "sha256": "b4ee6a6ea171094c740b595b5059951a06dce57fd7efce7a5c081a637fb3c724"
+        }
+      ]
+    },
+    "qp": {
+      "filename": "9618_s25_qp_11.pdf",
+      "sha256": "bdf74d4f15c620bde7e6fe65f17828bc85c89490ebb9a1a337e2cd0596f4b39a",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/e2xline-qp-stem.png",
+          "page": 4,
+          "bbox": [
+            45,
+            60,
+            555,
+            133
+          ],
+          "width": 1020,
+          "height": 146,
+          "sha256": "dd0dbd93b1a0bd950aef2f40891573f2e40e37f607382bd3ce60db739feae8dc"
+        },
+        {
+          "asset": "/course-v3/section-2/papers/e2xline-qp.png",
+          "page": 5,
+          "bbox": [
+            45,
+            292,
+            555,
+            557
+          ],
+          "width": 1020,
+          "height": 530,
+          "sha256": "c10a8e04a1ab82f7f85204a16430f728e91ccf3139f35de262e909f2602eb43f"
+        }
+      ]
+    },
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-12-10",
+      "reviewer": "Codex",
+      "method": "Approved classroom extracts. Every RGB pixel matches the recorded region rendered at twice the original PDF size.",
+      "renderScale": 2,
+      "cropSpecSha256": "a6a30b4d9ef81bb7dfbdad810328b6793b51c8adb81eb290ed8c07a6f1b81413"
+    }
+  },
+  {
+    "id": "E2XIP",
+    "lesson": 14,
+    "commandWord": "Justify",
+    "objectiveIds": [
+      "S2.15.A01",
+      "S2.15.A02"
+    ],
+    "sourceType": "past-paper",
+    "syllabusCode": "9618",
+    "year": 2025,
+    "series": "October/November",
+    "component": 11,
+    "parts": [
+      {
+        "part": "7(b)",
+        "marks": 2
+      }
+    ],
+    "marks": 2,
+    "sourceRef": "Cambridge 9618/11 · October/November 2025 · 7(b)",
+    "inserts": [],
+    "ms": {
+      "filename": "9618_w25_ms_11.pdf",
+      "sha256": "64b2928b1348598cd0be2cda8014405264f0a4303b73665633e4e297217056f4",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/e2xip-ms.png",
+          "page": 11,
+          "bbox": [
+            45,
+            235,
+            555,
+            391
+          ],
+          "width": 1020,
+          "height": 312,
+          "sha256": "cdea450c219da629c32f08af60e0f806f4726462823e4ee3e3423a2a08afbb74"
+        }
+      ]
+    },
+    "qp": {
+      "filename": "9618_w25_qp_11.pdf",
+      "sha256": "2fe1691a0eff789ac686121aac0ae4e7cb3852f9bd321a6542dc6b82fbedf616",
+      "extracts": [
+        {
+          "asset": "/course-v3/section-2/papers/e2xip-qp.png",
+          "page": 12,
+          "bbox": [
+            45,
+            301,
+            555,
+            528
+          ],
+          "width": 1020,
+          "height": 454,
+          "sha256": "690f929e7d4d45b8662fbeaff89e3e7b0d18e4cd65a959232f10325509ee613b"
+        }
+      ]
+    },
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-12-10",
+      "reviewer": "Codex",
+      "method": "Approved classroom extracts. Every RGB pixel matches the recorded region rendered at twice the original PDF size.",
+      "renderScale": 2,
+      "cropSpecSha256": "d14e842a854be74c86ce189f8d4984ae4ee77cf80b11f9a8fb003927b8dbf72c"
+    }
+  }
+]

@@ -21,6 +21,13 @@
       return `<div class="s10-cell ${focus.includes(index) ? 'is-focus' : index >= sortedFrom ? 'is-settled' : stale ? 'is-stale' : ''}"><small>Index ${index + lower}</small><b>${esc(shown(item))}</b><em>${esc(note || ' ')}</em></div>`;
     }).join('')}</div>`;
   }
+  function waitingOrder(items, indices) {
+    if (!items.length) return '<p>Queue empty</p>';
+    const headers = indices ? ['Removal', 'Array index', 'Item'] : ['Position', 'Person'];
+    return '<div class="s10-order">' + table(headers, items.map((item, i) => [
+      i === 0 ? '1 · front' : i + 1, ...(indices ? [indices[i]] : []), item
+    ])) + '</div>';
+  }
   function numeric(lab, role) {
     const text = value(lab, role).trim();
     if (!text || !Number.isFinite(Number(text))) throw new RangeError('Enter a finite number in every numeric input used by this operation.');
@@ -40,7 +47,7 @@
     files: ['No file handle is open', 'The stored file exists. Open it in an appropriate mode before an operation.'],
     stack: ['Top ← −1', 'The stack starts empty. The first push increases Top to 0 before storing an item.'],
     queue: ['Front ← 0; Rear ← −1; Count ← 0', 'The queue starts empty. The first insertion increases Rear to 0.'],
-    linked: ['Head → active chain; FreeHead → unused chain', 'Logical order follows Next links. The active and free chains together cover every physical slot.'],
+    linked: ['Head and FreeHead are the two starting indices.', 'Logical order follows Next links. The active and free chains together cover every physical slot.'],
     booking: ['Seats: ARRAY[1:4]; Waiting: QUEUE; Undo: STACK', 'Two seats are occupied. Select a seat and predict whether a request changes the array, waiting queue or both.']
   };
   function prepare(lab) {
@@ -109,14 +116,21 @@
       const active = M.queueIndices(state), labels = {};
       labels[state.front] = 'Front';
       if (state.rear >= 0) labels[state.rear] = `${labels[state.rear] ? `${labels[state.rear]} / ` : ''}Rear`;
-      display.innerHTML = cells(state.slots, { active, labels }) + metrics({ Front: state.front, Rear: state.rear, Count: state.count, Capacity: state.slots.length, 'Last returned': state.output }) + `<p class="s10-chain">Removal order: ${active.length ? active.map(i => esc(state.slots[i])).join(' → ') : 'empty'}</p>`;
+      display.innerHTML = cells(state.slots, { active, labels }) + metrics({ Front: state.front, Rear: state.rear, Count: state.count, Capacity: state.slots.length, 'Last returned': state.output }) + waitingOrder(active.map(i => state.slots[i]), active);
     }
     if (type === 'linked') {
       const active = M.chain(state), free = M.chain(state, state.freeHead);
-      const chainText = (indices, data) => indices.length ? `${indices.map(i => `${i}${data ? ` [${esc(state.slots[i].data)}]` : ''}`).join(' → ')} → −1` : '−1 (empty)';
-      display.innerHTML = `<p class="s10-chain"><strong>Head:</strong> ${chainText(active, true)}</p><p class="s10-chain"><strong>FreeHead:</strong> ${chainText(free, false)}</p>${table(['Physical index', 'Data', 'Next', 'Membership'], state.slots.map((node, i) => [i, node.data, node.next, active.includes(i) ? `active · position ${active.indexOf(i) + 1}` : 'free (data may be stale)']))}${metrics({ Head: state.head, FreeHead: state.freeHead, 'Active nodes': active.length, 'Free nodes': free.length })}`;
+      const visits = Array.from({length: Math.max(active.length, free.length)}, (_, i) => {
+        const index = active[i];
+        return [i + 1, index, index == null ? null : state.slots[index].data, free[i]];
+      });
+      display.innerHTML = metrics({ Head: state.head, FreeHead: state.freeHead, 'Active nodes': active.length, 'Free nodes': free.length }) +
+        '<div class="s10-columns s10-order"><section><h4>Physical storage</h4>' +
+        table(['Index', 'Data', 'Next', 'List'], state.slots.map((node, i) => [i, node.data, node.next, active.includes(i) ? 'Active' : 'Free'])) +
+        '</section><section><h4>Follow Next until −1</h4>' + table(['Visit', 'Active index', 'Data', 'Free index'], visits) +
+        '</section></div><p>Start each list at its own head. A free slot can still contain old data.</p>';
     }
-    if (type === 'booking') display.innerHTML = `<h4>Seat array · null means free</h4>${cells(state.seats.map(name => name ?? 'free'), { lower: 1 })}<p class="s10-chain"><strong>Waiting (front first):</strong> ${state.waiting.length ? state.waiting.map(esc).join(' → ') : 'empty'}</p>${metrics({ 'Queue count': state.waiting.length, 'Undo stack depth': state.undo.length })}<p>${esc(state.output ?? 'No operation has run yet.')}</p>`;
+    if (type === 'booking') display.innerHTML = `<h4>Seat array · null means free</h4>${cells(state.seats.map(name => name ?? 'free'), { lower: 1 })}<h4>Waiting queue</h4>${waitingOrder(state.waiting)}${metrics({ 'Queue count': state.waiting.length, 'Undo stack depth': state.undo.length })}<p>${esc(state.output ?? 'No operation has run yet.')}</p>`;
   }
   function apply(lab, action) {
     const session = sessions.get(lab), state = current(lab), type = lab.dataset.s10Lab;

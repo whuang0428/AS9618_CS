@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Network purpose, models and client types · AS 9618</title><link rel="icon" href="data:"><link rel="canonical" href="../../lesson-007/"><meta http-equiv="refresh" content="0; url=../../lesson-007/"></head><body><main><h1>This lesson has moved.</h1><p><a href="../../lesson-007/">Open the current lesson: Network purpose, models and client types</a></p></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication · AS Computer Science 9618</title><link rel="icon" href="data:">
+</head>
+<body><main><section class="course-hero migration-notice"><h1>Section 2 · Communication</h1>
+<p>Continue to the current lesson.</p>
+<ul class="migration-options"><li><a href="../index.html#why-network">Network scope and services</a></li></ul>
+</section></main>
+<script>
+  const choices = [{"title":"Network scope and services","start":"why-network","aliases":{"e2d01":"paper-e2d01","e011":"paper-e011","e012":"paper-e012","practice":"model-choice-transfer","summary":"network-scope-summary","visual-and-core":"why-network","past-paper-questions":"paper-e2d01","original-exam-style-question":"paper-e2d01","unit-1":"why-network","unit-2":"server-requests","unit-3":"client-processing","network-purpose":"why-network","network-purpose--recap":"network-scope-summary","lan-wan":"lan-wan-sites","lan-wan--recap":"network-scope-summary","lan-wan--papers":"paper-e2d01","service-models":"server-requests","service-models--explain":"server-requests","service-models--explain-1":"server-requests","service-models--explain-2":"service-models-summary","service-models--explain-3":"peer-roles","service-models--explain-4":"model-selection","service-models--worked":"model-selection","service-models--experiment":"service-outage","service-models--check":"model-choice-transfer","service-models--recap":"service-models-summary","service-models--papers":"paper-e011","client-processing":"client-processing","client-processing--check":"clients-transfer","client-processing--recap":"client-types-summary","client-processing--papers":"paper-e012"}}];
+  const extra = {};
+  const current = new URL(location.href);
+  const target = new URL('../index.html', current);
+  target.search = current.search;
+  target.searchParams.delete('view');
+  let bookmark = current.hash.slice(1).toLowerCase();
+  try { bookmark = decodeURIComponent(bookmark).toLowerCase(); } catch { /* Fallback for malformed links. */ }
+  const phase = bookmark.includes('--') ? bookmark.replace(/-\d+$/, '') : bookmark;
+  const keys = [bookmark, phase, phase.split('--')[0]];
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const destinations = choices.map(choice => {
+    const match = keys.find(key => own(choice.aliases, key));
+    return match ? choice.aliases[match] : '';
+  });
+  const matches = destinations.filter(Boolean);
+  const menu = bookmark === 'lesson-contents' || bookmark === 'lesson-menu';
+  if (menu) target.searchParams.set('contents', '1');
+  const slide = own(extra, bookmark) ? extra[bookmark] : matches.length === 1 ? matches[0] : '';
+  if (slide || menu || choices.length === 1) {
+    target.hash = slide || choices[0].start;
+    location.replace(target.href);
+  } else {
+    document.querySelectorAll('main li a').forEach((link, i) => {
+      target.hash = destinations[i] || choices[i].start;
+      link.href = target.href;
+    });
+  }
+</script></body></html>

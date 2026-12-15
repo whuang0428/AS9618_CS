@@ -1,0 +1,31 @@
+.board-cover { margin:0; background:#e6ecdf; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.board-cover img { display:block; width:100%; max-height:51vh; object-fit:cover; object-position:center 53%; }
+.board-cover figcaption { display:flex; justify-content:space-between; padding:10px 15px; font-size:15px; font-weight:650; }
+.board-cover figcaption span { color:var(--muted); font-weight:400; }
+.sys-prompt { font-weight:600; margin:0 0 .7em; }
+.sys-example { border-left:4px solid #90aa5c; padding:.5em .85em; margin-top:.7em; background:#f1f5df; }
+.sys-example strong { display:block; color:var(--pine); font:650 12px ui-monospace,monospace; text-transform:uppercase; letter-spacing:.08em; margin-bottom:.3em; }
+.sys-photo-layout { display:grid; grid-template-columns:minmax(240px,.86fr) 1.4fr; align-items:center; gap:clamp(16px,3vw,40px); }
+.sys-photo-layout ol { margin:.3em 0 .6em; padding-left:1.35em; }
+.sys-photo-layout li + li { margin-top:.45em; }
+.sys-photo { width:min(100%,440px); margin:auto; }
+.sys-pins { position:relative; }
+.sys-pins img { display:block; width:100%; border-radius:5px; }
+.sys-pins b { position:absolute; display:grid; place-content:center; width:1.5em; height:1.5em; background:#fffef2; color:#154c3e; border:2px solid #124332; border-radius:50%; transform:translate(-50%,-50%); font:700 19px system-ui,sans-serif; box-shadow:0 1px 3px #0006; }
+.sys-photo figcaption { font-size:.75em; margin-top:.45em; color:var(--muted); }
+.sys-table { overflow-x:auto; }
+.sys-table tbody th { background:transparent; }
+@media(max-width:650px) {
+  .sys-photo-layout { grid-template-columns:1fr; }
+  .sys-photo { width:min(100%,330px); }
+  .sys-table th,.sys-table td { overflow-wrap:normal; hyphens:auto; }
+
+  .sys-table:has(thead th:nth-child(3)) thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  .sys-table:has(thead th:nth-child(3)) :is(table,tbody,tr,th,td) { display:block; width:100%; }
+  .sys-table:has(thead th:nth-child(3)) tr { margin-bottom:.55em; }
+  .sys-table:has(thead th:nth-child(3)) tbody th { background:#e7edde; }
+  .sys-table:has(thead th:nth-child(3)) td { display:grid; grid-template-columns:minmax(7ch,.8fr) 2fr; gap:10px; }
+  .sys-table:has(thead th:nth-child(3)) td::before { content:attr(data-heading); font-size:.9em; font-weight:650; color:var(--pine); }
+
+  .board-cover figcaption { flex-wrap:wrap; gap:3px 8px; }
+}

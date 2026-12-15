@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { courseV3Lessons } from './course-v3-content.mjs';
+import { courseV3Lessons } from './active-course.mjs';
 import { section11Journey, section11Modules, section11Sessions, section11PaperObjectives, section11PaperCoverageNotes } from './course-v3-section11-journey.mjs';
 import { section11GroupObjectives, section11PapersForLesson, renderSection11Classroom, renderSection11Overview } from './course-v3-section11-classroom.mjs';
 import { labMarkup } from './course-v3-section11-labs.mjs';
@@ -45,6 +45,89 @@ function fragment(html, lesson, group) {
 }
 const owner = id => lessons.find(lesson => section11Journey[lesson.sequenceIndex].groups.some(group => group.id === id));
 const linkFor = (id, phase) => `../${owner(id).route}/#${id}--${phase}`;
+
+test('both design representations explicitly teach conversion into pseudocode', () => {
+  for (const [id, rule] of [
+    ['program-booking-structured-english', /structured English into pseudocode.*repeated work/],
+    ['program-booking-flowchart', /pseudocode from a flowchart.*each arrow.*WHILE/],
+  ]) {
+    const group = groups.find(item => item.id === id);
+    assert.match(group.steps.map(step => step.body).join(' '), rule, id);
+    assert.ok(group.steps.some(step => step.code), id);
+  }
+});
+
+test('a direct visit to lesson 072 teaches the constructs assessed by E086 before the first check', () => {
+  const group = section11Journey[72].groups.find(item => item.papers.includes('E086'));
+  const lesson = owner(group.id);
+  const part = fragment(rendered(lesson), lesson, group);
+  const check = part.indexOf(`id="${group.id}--check"`);
+  assert.ok(check > 0 && part.indexOf(`id="${group.id}--papers"`) > check);
+  const before = part.slice(0, check);
+  const targets = [...ids(1, 1), ...ids(2, 2, 3, 5), ...ids(4, 1, 3)];
+  assert.deepEqual(sorted(section11PaperObjectives.E086), sorted(targets));
+  for (const id of targets) assert.ok(section11GroupObjectives(group, lesson).includes(id), id);
+  assert.match(before, /DECLARE Count, Index, Value : INTEGER\s+Count &lt;- 0\s+FOR Index &lt;- 1 TO 3\s+INPUT Value\s+IF Value &gt; 0 THEN\s+Count &lt;- Count \+ 1\s+ENDIF\s+NEXT Index\s+OUTPUT Count/);
+  assert.match(before, /inside the FOR loop[\s\S]*OUTPUT &quot;Enter the number of seats&quot;\s+INPUT Value/);
+  assert.match(before, /Total &lt;- Total \+ Value/);
+  assert.doesNotMatch(before, /TO 100\b/);
+});
+
+test('the integrated review connects every task to a real objective', () => {
+  const review = courseV3Lessons.find(lesson => lesson.sequenceIndex === 93);
+  const valid = new Set(review.objectives.map(([id]) => id));
+  for (const question of [...review.practice, ...review.optionalPractice, ...review.pastPaperQuestions]) {
+    assert.ok(question.objectiveIds?.length && question.objectiveIds.every(id => valid.has(id)), question.id);
+  }
+  assert.deepEqual(review.optionalPractice.find(question => question.id === 'V3-Q-L090-02').objectiveIds, ['S11.06.R', 'S11.07.R']);
+});
+
+test('supplied routines, scope and both check digit methods have worked inputs before practice', () => {
+  for (const [id, evidence] of [
+    ['program-booking-numeric-routines', /INT\(RAND\(9\)\) - 4[\s\S]*Redraw the second/],
+    ['program-booking-supplied-interface', /IS_NUM[\s\S]*STR_TO_NUM[\s\S]*NUM_TO_STR[\s\S]*ASC[\s\S]*CHR\(53\)/],
+    ['program-booking-procedure', /local variable[\s\S]*fresh local storage[\s\S]*global variable/],
+    ['program-booking-function-return', /IF IS_NUM\(A\) AND IS_NUM\(B\)[\s\S]*STR_TO_NUM\(B\) &lt;&gt; 0[\s\S]*RETURN R/],
+    ['program-booking-shared-traversal', /Work MOD 10[\s\S]*Work DIV 10[\s\S]*Value \* 10 \+ \(Total MOD 10\)[\s\S]*RIGHT\(Digits, 1\)[\s\S]*LENGTH\(Digits\) - 1[\s\S]*RETURN \(Total MOD 10\) = Given/],
+    ['program-booking-complete-design', /STR_TO_NUM\(RIGHT\(Stamp, 4\)\)[\s\S]*SETDATE\(D, M, Y\)[\s\S]*DAYINDEX\(FirstDate\)/],
+  ]) {
+    const lesson = owner(id);
+    const part = fragment(rendered(lesson), lesson, groups.find(item => item.id === id));
+    const check = part.indexOf(`id="${id}--check"`);
+    assert.match(part.slice(0, check), evidence, id);
+    assert.match(part.slice(check), /<details class="s11-challenge"><summary>Try a different case · Teacher-written<\/summary>[\s\S]*<details class="s5-answer">/, id);
+  }
+});
+
+test('the marking alternatives are taught in independent examples before each first check', () => {
+  for (const [id, evidence, leak] of [
+    ['program-booking-flowchart', /ResetDesk.*refresh.*REPEAT/],
+    ['program-booking-logic', /squared distance.*squared distances 9 and 16/, /NOT Exempt/],
+    ['program-booking-supplied-interface', /TO_LOWER.*Limit MOD 3/, /ZGAC001|Tries MOD 4/],
+    ['program-booking-case', /CALL ReportError.*remainder/, /below 30|below 20/],
+    ['program-booking-nested-for', /Possible\[0:12\][\s\S]*Possible\[Small \+ Large\]/, /CheckTotal|EasyPoints/],
+    ['program-booking-string-positions', /Ada\/\/note[\s\S]*all-space input/],
+    ['program-booking-string-join', /Blue Room West.*Blue Room\.\.\./],
+    ['program-booking-capacity-sentinel', /sixth ordinary reading/, /99\.9/],
+    ['program-booking-procedure', /23:59:59.*00:00:00/],
+    ['program-booking-procedure-interface', /Percent DIV 25[\s\S]*terminate after sending/],
+    ['program-booking-by-reference', /MONTH\(LastVisit\)[\s\S]*skips rows/, /SQRT\(ThisNum\)/],
+    ['program-booking-function-return', /forwarding stack[\s\S]*LENGTH\(Message\) - 6/],
+    ['program-booking-function-interface', /CountKept[\s\S]*DWest[\s\S]*0, 1, 2, 2 and 3/],
+    ['program-booking-return-paths', /Key &gt;= Low[\s\S]*skip empty IDs/, /Loan\[Index\]\.StudentID/],
+    ['program-booking-invariant', /unchanged name.*before the loop/],
+    ['program-booking-shared-traversal', /index parity[\s\S]*NUM_TO_STR\(Total MOD 10\)/],
+    ['program-booking-complete-design', /DaysInMonth\[Month\]/],
+    ['program-booking-complete-interfaces', /INT\(RAND\(6\)\) \+ 4.*Go lower/, /RAND\(100\)/],
+  ]) {
+    const lesson = owner(id);
+    const part = fragment(rendered(lesson), lesson, groups.find(item => item.id === id));
+    const end = part.indexOf(`id="${id}--check"`);
+    assert.ok(end > 0, id);
+    assert.match(part.slice(0, end), evidence, id);
+    if (leak) assert.doesNotMatch(part.slice(0, end), leak, id);
+  }
+});
 
 test('the twelve stable routes retain all 31 unit keys and all 29 Section 11 objectives', () => {
   assert.deepEqual(lessons.map(lesson => lesson.sequenceIndex), Array.from({ length: 12 }, (_, i) => 72 + i));
@@ -118,6 +201,8 @@ test('every concept provides concrete material, recall, explanation, a worked ex
       assert.ok(group.check.prompt.trim() && group.check.answer.trim(), group.id);
       const part = fragment(html, lesson, group);
       const opening = part.slice(part.indexOf(`id="${group.id}--observe"`), part.indexOf(`id="${group.id}--prepare"`));
+      const summary = part.indexOf('>Key points</h3>');
+      assert.ok(summary > part.indexOf(`id="${group.id}--explain"`) && summary < part.indexOf(`id="${group.id}--worked"`), group.id);
       assert.match(opening, /class="s11-stimulus"/);
       assert.doesNotMatch(opening, /class="s5-starting-example"/, `${group.id}: opening must not leak the later solution`);
       for (const phase of ['observe', 'prepare', 'explain', 'worked', 'check', 'recap']) assert.ok(part.includes(`id="${group.id}--${phase}"`), `${group.id}: ${phase}`);

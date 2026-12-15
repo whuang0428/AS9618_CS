@@ -1,0 +1,2064 @@
+{
+  "lessons": {
+    "7": {
+      "groups": [
+        {
+          "id": "network-purpose",
+          "unitKeys": [
+            "S2-PURPOSE-SCOPE"
+          ],
+          "papers": []
+        },
+        {
+          "id": "lan-wan",
+          "unitKeys": [
+            "S2-PURPOSE-SCOPE"
+          ],
+          "papers": [
+            "E2D01"
+          ]
+        },
+        {
+          "id": "service-models",
+          "unitKeys": [
+            "S2-SERVICE-MODELS"
+          ],
+          "papers": [
+            "E011"
+          ]
+        },
+        {
+          "id": "client-processing",
+          "unitKeys": [
+            "S2-CLIENT-PROCESSING"
+          ],
+          "papers": [
+            "E012"
+          ]
+        }
+      ]
+    },
+    "8": {
+      "groups": [
+        {
+          "id": "topology-paths",
+          "unitKeys": [
+            "S2-TOPOLOGY-LINKS"
+          ],
+          "papers": [
+            "E013"
+          ]
+        },
+        {
+          "id": "topology-failure",
+          "unitKeys": [
+            "S2-TOPOLOGY-FAILURE"
+          ],
+          "papers": [
+            "E2D02"
+          ]
+        }
+      ]
+    },
+    "9": {
+      "groups": [
+        {
+          "id": "cloud-resources",
+          "unitKeys": [
+            "S2-CLOUD-RESOURCES"
+          ],
+          "papers": []
+        },
+        {
+          "id": "cloud-models",
+          "unitKeys": [
+            "S2-PUBLIC-CLOUD",
+            "S2-PRIVATE-CLOUD"
+          ],
+          "papers": []
+        },
+        {
+          "id": "cloud-choice",
+          "unitKeys": [
+            "S2-CLOUD-DEPENDENCE"
+          ],
+          "papers": [
+            "E014"
+          ]
+        }
+      ]
+    },
+    "10": {
+      "groups": [
+        {
+          "id": "copper-fibre",
+          "unitKeys": [
+            "S2-MEDIA-CONSTRAINTS",
+            "S2-MEDIA-CARRIERS"
+          ],
+          "papers": []
+        },
+        {
+          "id": "wireless-wifi",
+          "unitKeys": [
+            "S2-MEDIA-CONSTRAINTS",
+            "S2-MEDIA-CARRIERS"
+          ],
+          "papers": []
+        },
+        {
+          "id": "microwave-links",
+          "unitKeys": [
+            "S2-MICROWAVE"
+          ],
+          "papers": []
+        },
+        {
+          "id": "satellite-links",
+          "unitKeys": [
+            "S2-SATELLITE"
+          ],
+          "papers": []
+        },
+        {
+          "id": "choose-media",
+          "unitKeys": [
+            "S2-MEDIA-SELECTION"
+          ],
+          "papers": [
+            "E015"
+          ]
+        }
+      ]
+    },
+    "11": {
+      "groups": [
+        {
+          "id": "lan-interfaces",
+          "unitKeys": [
+            "S2-LAN-DEVICES"
+          ],
+          "papers": []
+        },
+        {
+          "id": "switch-server",
+          "unitKeys": [
+            "S2-LAN-DEVICES"
+          ],
+          "papers": []
+        },
+        {
+          "id": "bridge-repeater",
+          "unitKeys": [
+            "S2-BRIDGE",
+            "S2-REPEATER"
+          ],
+          "papers": []
+        },
+        {
+          "id": "router-boundaries",
+          "unitKeys": [
+            "S2-ROUTER"
+          ],
+          "papers": [
+            "E2D03"
+          ]
+        },
+        {
+          "id": "ethernet-frames",
+          "unitKeys": [
+            "S2-CSMA-CD"
+          ],
+          "papers": []
+        },
+        {
+          "id": "collision-recovery",
+          "unitKeys": [
+            "S2-CSMA-CD"
+          ],
+          "papers": [
+            "E016",
+            "E017"
+          ]
+        }
+      ]
+    },
+    "12": {
+      "groups": [
+        {
+          "id": "streaming-methods",
+          "unitKeys": [
+            "S2-STREAMING"
+          ],
+          "papers": []
+        },
+        {
+          "id": "bit-rates",
+          "unitKeys": [
+            "S2-BUFFER-RATES"
+          ],
+          "papers": []
+        },
+        {
+          "id": "buffer-change",
+          "unitKeys": [
+            "S2-BUFFER-RATES"
+          ],
+          "papers": []
+        },
+        {
+          "id": "streaming-adaptation",
+          "unitKeys": [
+            "S2-BUFFER-RATES"
+          ],
+          "papers": [
+            "E018"
+          ]
+        }
+      ]
+    },
+    "13": {
+      "groups": [
+        {
+          "id": "internet-www",
+          "unitKeys": [
+            "S2-INTERNET-WWW"
+          ],
+          "papers": []
+        },
+        {
+          "id": "modem-signals",
+          "unitKeys": [
+            "S2-MODEM"
+          ],
+          "papers": []
+        },
+        {
+          "id": "pstn-links",
+          "unitKeys": [
+            "S2-PSTN"
+          ],
+          "papers": [
+            "E019"
+          ]
+        },
+        {
+          "id": "dedicated-links",
+          "unitKeys": [
+            "S2-DEDICATED-LINE"
+          ],
+          "papers": []
+        },
+        {
+          "id": "cellular-links",
+          "unitKeys": [
+            "S2-CELLULAR"
+          ],
+          "papers": [
+            "E2D04"
+          ]
+        }
+      ]
+    },
+    "14": {
+      "groups": [
+        {
+          "id": "ip-formats",
+          "unitKeys": [
+            "S2-IP-FORMATS"
+          ],
+          "papers": []
+        },
+        {
+          "id": "subnets",
+          "unitKeys": [
+            "S2-SUBNET"
+          ],
+          "papers": []
+        },
+        {
+          "id": "public-private",
+          "unitKeys": [
+            "S2-PUBLIC-PRIVATE"
+          ],
+          "papers": []
+        },
+        {
+          "id": "static-dynamic",
+          "unitKeys": [
+            "S2-ASSIGNMENT"
+          ],
+          "papers": [
+            "E020"
+          ]
+        },
+        {
+          "id": "url-parts",
+          "unitKeys": [
+            "S2-DNS-RESOURCE"
+          ],
+          "papers": []
+        },
+        {
+          "id": "dns-delivery",
+          "unitKeys": [
+            "S2-DNS-RESOURCE"
+          ],
+          "papers": [
+            "E2D05"
+          ]
+        }
+      ]
+    },
+    "15": {
+      "groups": [
+        {
+          "id": "data-journey",
+          "papers": []
+        },
+        {
+          "id": "embedded-system",
+          "papers": []
+        },
+        {
+          "id": "embedded-choices",
+          "papers": [
+            "E021"
+          ]
+        }
+      ],
+      "questions": [
+        "V3-013-S3.02-STRUCTURE",
+        "S3-L01-APPLY-1",
+        "S3-L01-APPLY-2",
+        "V3-013-S3.01-ROLES",
+        "V3-013-S3.02-TRADEOFFS"
+      ],
+      "unitCount": 3
+    },
+    "16": {
+      "groups": [
+        {
+          "id": "sound-path",
+          "papers": []
+        },
+        {
+          "id": "magnetic-storage",
+          "papers": [
+            "E3D02"
+          ]
+        },
+        {
+          "id": "flash-storage",
+          "papers": []
+        },
+        {
+          "id": "optical-storage",
+          "papers": []
+        },
+        {
+          "id": "laser-printing",
+          "papers": []
+        },
+        {
+          "id": "three-dimensional-printing",
+          "papers": [
+            "E3D01"
+          ]
+        },
+        {
+          "id": "touch-input",
+          "papers": [
+            "E023"
+          ]
+        },
+        {
+          "id": "virtual-view",
+          "papers": [
+            "E022"
+          ]
+        }
+      ],
+      "questions": [
+        "V3-014-S3.03-LASER",
+        "S3-L02-APPLY-1",
+        "S3-L02-APPLY-2",
+        "S3-L02-APPLY-3",
+        "S3-L02-APPLY-4",
+        "S3-L02-APPLY-5",
+        "V3-014-S3.03-3D",
+        "V3-014-S3.03-MICROPHONE",
+        "V3-014-S3.03-SPEAKERS",
+        "V3-014-S3.03-HDD",
+        "V3-014-S3.03-FLASH",
+        "V3-014-S3.03-OPTICAL",
+        "V3-014-S3.03-TOUCHSCREEN",
+        "V3-014-S3.03-VR"
+      ],
+      "unitCount": 9
+    },
+    "17": {
+      "groups": [
+        {
+          "id": "buffer-transfer",
+          "papers": []
+        },
+        {
+          "id": "working-and-persistent-memory",
+          "papers": []
+        },
+        {
+          "id": "sram-and-dram",
+          "papers": []
+        },
+        {
+          "id": "rom-updates",
+          "papers": [
+            "E3D04"
+          ]
+        },
+        {
+          "id": "memory-system-choices",
+          "papers": [
+            "E024",
+            "E3D03"
+          ]
+        }
+      ],
+      "questions": [
+        "V3-015-S3.06-COMPARE",
+        "S3-L03-APPLY-1",
+        "S3-L03-APPLY-2",
+        "S3-L03-Q1",
+        "V3-015-S3.05-RAM-ROM",
+        "V3-015-S3.07-ROM-TYPES"
+      ],
+      "unitCount": 4
+    },
+    "18": {
+      "groups": [
+        {
+          "id": "sensing-and-monitoring",
+          "papers": []
+        },
+        {
+          "id": "control-action",
+          "papers": []
+        },
+        {
+          "id": "feedback-loop",
+          "papers": [
+            "E025",
+            "E026"
+          ]
+        }
+      ],
+      "questions": [
+        "V3-016-S3.09-SENSORS",
+        "S3-L04-APPLY-1",
+        "S3-L04-APPLY-2",
+        "V3-016-S3.08-COMPARE",
+        "V3-016-S3.09-ACTUATOR",
+        "V3-016-S3.08-FEEDBACK",
+        "S3-L04-Q5"
+      ],
+      "unitCount": 4
+    },
+    "19": {
+      "groups": [
+        {
+          "id": "gate-rules",
+          "papers": []
+        },
+        {
+          "id": "complete-gate-tables",
+          "papers": [
+            "E027"
+          ]
+        }
+      ],
+      "questions": [
+        "S3-L05-Q1",
+        "S3-L05-Q2",
+        "S3-L05-Q3",
+        "S3-L05-Q4"
+      ],
+      "unitCount": 2
+    },
+    "20": {
+      "groups": [
+        {
+          "id": "words-to-circuit",
+          "papers": []
+        },
+        {
+          "id": "read-a-circuit",
+          "papers": []
+        },
+        {
+          "id": "table-to-circuit",
+          "papers": [
+            "E028"
+          ]
+        }
+      ],
+      "questions": [
+        "S3-L06-Q1",
+        "S3-L06-Q3",
+        "S3-L06-Q4",
+        "S3-L06-Q2",
+        "S3-L06-APPLY-1",
+        "S3-L05-APPLY-1"
+      ],
+      "unitCount": 3
+    },
+    "21": {
+      "groups": [
+        {
+          "id": "4.1.1",
+          "aliases": [
+            "memory-addresses",
+            "unit-1"
+          ],
+          "count": 2
+        },
+        {
+          "id": "4.1.2",
+          "aliases": [
+            "stored-instructions"
+          ],
+          "count": 2
+        },
+        {
+          "id": "4.1.3",
+          "aliases": [
+            "unit-3"
+          ],
+          "count": 2
+        },
+        {
+          "id": "4.1.4",
+          "aliases": [
+            "register-jobs"
+          ],
+          "count": 7
+        },
+        {
+          "id": "4.1.5",
+          "aliases": [
+            "cpu-team",
+            "unit-2"
+          ],
+          "count": 3
+        },
+        {
+          "id": "checkpoint-architecture",
+          "kind": "checkpoint",
+          "papers": [
+            "E029",
+            "E4C01",
+            "E4C02"
+          ]
+        }
+      ],
+      "questions": [
+        "S4-L01-Q1",
+        "S4-L01-Q3",
+        "S4-L01-Q4",
+        "S4-L01-Q2"
+      ],
+      "unitCount": 3,
+      "moved": []
+    },
+    "22": {
+      "groups": [
+        {
+          "id": "4.1.6",
+          "aliases": [
+            "performance-conditions",
+            "unit-4"
+          ],
+          "count": 4
+        },
+        {
+          "id": "4.1.7",
+          "aliases": [
+            "bus-capacity",
+            "unit-2"
+          ],
+          "count": 3
+        },
+        {
+          "id": "4.1.8",
+          "aliases": [],
+          "count": 2
+        },
+        {
+          "id": "4.1.9",
+          "aliases": [
+            "cache-reuse",
+            "unit-3"
+          ],
+          "count": 3
+        },
+        {
+          "id": "checkpoint-performance",
+          "kind": "checkpoint",
+          "papers": [
+            "E031",
+            "E4C03",
+            "E4C04"
+          ]
+        },
+        {
+          "id": "4.1.10",
+          "aliases": [
+            "unit-5"
+          ],
+          "count": 3
+        },
+        {
+          "id": "4.1.11",
+          "aliases": [],
+          "count": 3
+        },
+        {
+          "id": "4.1.12",
+          "aliases": [],
+          "count": 3
+        },
+        {
+          "id": "4.1.13",
+          "aliases": [
+            "peripheral-ports"
+          ],
+          "count": 2
+        },
+        {
+          "id": "checkpoint-ports",
+          "kind": "checkpoint",
+          "papers": [
+            "E030",
+            "E4C05",
+            "E4C06"
+          ]
+        }
+      ],
+      "questions": [
+        "S4-L02-Q1",
+        "S4-L02-Q2",
+        "S4-L02-Q3",
+        "S4-L02-Q4",
+        "S4-L02-Q5",
+        "S4-L02-Q6"
+      ],
+      "unitCount": 5,
+      "moved": [
+        "bus-transactions",
+        "unit-1"
+      ]
+    },
+    "23": {
+      "groups": [
+        {
+          "id": "4.1.14",
+          "aliases": [
+            "fetch-an-instruction",
+            "execute-the-calculation",
+            "unit-1",
+            "unit-2"
+          ],
+          "count": 4
+        },
+        {
+          "id": "fde-review",
+          "kind": "review",
+          "papers": [
+            "E032",
+            "E033"
+          ]
+        }
+      ],
+      "questions": [
+        "S4-L03-Q1",
+        "S4-L03-Q2",
+        "S4-L03-Q3",
+        "S4-L03-Q4",
+        "S4-L01-Q5"
+      ],
+      "unitCount": 2,
+      "moved": []
+    },
+    "24": {
+      "groups": [
+        {
+          "id": "4.1.15",
+          "aliases": [
+            "interrupt-events",
+            "unit-1"
+          ],
+          "count": 1
+        },
+        {
+          "id": "4.1.16",
+          "aliases": [],
+          "count": 3
+        },
+        {
+          "id": "4.1.17",
+          "aliases": [
+            "save-service-return",
+            "unit-2"
+          ],
+          "count": 4
+        },
+        {
+          "id": "checkpoint-interrupts",
+          "kind": "checkpoint",
+          "papers": [
+            "E4C07",
+            "E4C08",
+            "E034"
+          ]
+        }
+      ],
+      "questions": [
+        "S4-L04-Q1",
+        "S4-L04-Q2",
+        "S4-L04-Q4",
+        "S4-L04-Q3"
+      ],
+      "unitCount": 2,
+      "moved": []
+    },
+    "25": {
+      "groups": [
+        {
+          "id": "4.2.1",
+          "aliases": [
+            "readable-instructions",
+            "label-addresses",
+            "unit-1",
+            "unit-2"
+          ],
+          "count": 3
+        },
+        {
+          "id": "4.2.2",
+          "aliases": [
+            "two-assembler-passes",
+            "unit-3"
+          ],
+          "count": 3
+        }
+      ],
+      "questions": [
+        "S4-L05-Q2",
+        "S4-L05-Q4",
+        "S4-L05-Q1",
+        "S4-L05-Q3"
+      ],
+      "unitCount": 3,
+      "moved": [
+        "e035",
+        "two-assembler-passes--papers",
+        "past-paper-questions",
+        "original-exam-style-question"
+      ]
+    },
+    "26": {
+      "groups": [
+        {
+          "id": "4.2.3",
+          "aliases": [
+            "instruction-families",
+            "arithmetic-characters",
+            "compare-and-branch",
+            "unit-2",
+            "unit-3",
+            "unit-4",
+            "unit-7"
+          ],
+          "count": 9
+        },
+        {
+          "id": "4.2.4",
+          "aliases": [
+            "immediate-direct",
+            "indirect-indexed",
+            "relative-and-movement",
+            "complete-loop-trace",
+            "unit-1",
+            "unit-5",
+            "unit-6"
+          ],
+          "count": 10
+        },
+        {
+          "id": "checkpoint-assembly",
+          "kind": "checkpoint",
+          "papers": [
+            "E035",
+            "E4D01",
+            "E036"
+          ]
+        }
+      ],
+      "questions": [
+        "S4-L06-Q2",
+        "S4-L06-Q4",
+        "S4-L06-Q6",
+        "S4-L06-Q7",
+        "S4-L06-Q8",
+        "S4-L06-Q1",
+        "S4-L06-Q3",
+        "S4-L06-Q5"
+      ],
+      "unitCount": 7,
+      "moved": []
+    },
+    "27": {
+      "groups": [
+        {
+          "id": "4.3.1",
+          "aliases": [
+            "logical-shifts",
+            "unit-1"
+          ],
+          "count": 2
+        },
+        {
+          "id": "4.3.2",
+          "aliases": [
+            "signed-cyclic-shifts"
+          ],
+          "count": 2
+        },
+        {
+          "id": "4.3.3",
+          "aliases": [
+            "bitwise-operands",
+            "unit-2"
+          ],
+          "count": 3
+        },
+        {
+          "id": "4.3.4",
+          "aliases": [
+            "test-and-control",
+            "unit-3"
+          ],
+          "count": 5
+        },
+        {
+          "id": "checkpoint-bits",
+          "kind": "checkpoint",
+          "papers": [
+            "E4D02",
+            "E037",
+            "E038"
+          ]
+        }
+      ],
+      "questions": [
+        "S4-L07-Q1",
+        "S4-L07-Q3",
+        "S4-L07-Q6",
+        "S4-L07-Q2",
+        "S4-L07-Q4",
+        "S4-L07-Q5"
+      ],
+      "unitCount": 3,
+      "moved": []
+    },
+    "28": {
+      "groups": [
+        {
+          "id": "s5-1-1",
+          "number": "5.1.1",
+          "papers": [],
+          "materials": [
+            {
+              "id": "os-print-comparison",
+              "aliases": [
+                "unit-1",
+                "os-common-services"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s5-1-2",
+          "number": "5.1.2",
+          "papers": [
+            "E5D01"
+          ],
+          "materials": [
+            {
+              "id": "os-memory-protection",
+              "aliases": [
+                "unit-2",
+                "ram-allocation"
+              ]
+            },
+            {
+              "id": "os-file-directory",
+              "aliases": [
+                "unit-4",
+                "files-and-permissions"
+              ]
+            },
+            {
+              "id": "os-authentication-permissions",
+              "aliases": []
+            },
+            {
+              "id": "os-printer-transfer",
+              "aliases": [
+                "unit-5",
+                "device-service"
+              ]
+            },
+            {
+              "id": "os-processor-timeline",
+              "aliases": [
+                "unit-3",
+                "unit-6",
+                "process-turns"
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "S5-L01-Q2",
+        "S5-L01-Q3",
+        "S5-L01-Q4",
+        "S5-L01-Q5",
+        "S5-L01-Q6",
+        "S5-L01-Q7",
+        "S5-L01-Q1"
+      ],
+      "moved": [
+        "e039",
+        "process-turns--papers"
+      ]
+    },
+    "29": {
+      "groups": [
+        {
+          "id": "s5-1-3",
+          "number": "5.1.3",
+          "papers": [
+            "E5D02",
+            "E5D03",
+            "E041"
+          ],
+          "materials": [
+            {
+              "id": "utility-disk-formatter",
+              "aliases": [
+                "unit-1",
+                "prepare-and-check-storage"
+              ]
+            },
+            {
+              "id": "utility-format-create",
+              "aliases": []
+            },
+            {
+              "id": "utility-format-save",
+              "aliases": []
+            },
+            {
+              "id": "utility-format-open",
+              "aliases": []
+            },
+            {
+              "id": "utility-virus-background",
+              "aliases": [
+                "detect-and-recover"
+              ]
+            },
+            {
+              "id": "utility-defrag-blocks",
+              "aliases": [
+                "hdd-placement"
+              ]
+            },
+            {
+              "id": "utility-disk-analysis-repair",
+              "aliases": [
+                "unit-4"
+              ]
+            },
+            {
+              "id": "utility-file-compression",
+              "aliases": [
+                "unit-5",
+                "compression-and-tool-choice"
+              ]
+            },
+            {
+              "id": "utility-backup-restore",
+              "aliases": [
+                "unit-6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s5-1-4",
+          "number": "5.1.4",
+          "papers": [],
+          "materials": [
+            {
+              "id": "library-import-call",
+              "aliases": [
+                "unit-2",
+                "unit-7",
+                "library-routine"
+              ]
+            },
+            {
+              "id": "library-dll-loading",
+              "aliases": [
+                "unit-3",
+                "unit-8",
+                "dll-sharing"
+              ]
+            },
+            {
+              "id": "library-dll-update",
+              "aliases": []
+            },
+            {
+              "id": "library-developer-benefits",
+              "aliases": []
+            }
+          ]
+        },
+        {
+          "id": "s5-1-checkpoint",
+          "papers": [
+            "E5C01",
+            "E039",
+            "E040"
+          ]
+        }
+      ],
+      "questions": [
+        "S5-L02-Q3",
+        "S5-L02-Q4",
+        "S5-L02-Q6",
+        "S5-L02-Q7",
+        "S5-L02-Q8",
+        "S5-L02-Q9",
+        "S5-L02-Q1",
+        "S5-L02-Q2",
+        "S5-L02-Q5"
+      ],
+      "moved": []
+    },
+    "30": {
+      "groups": [
+        {
+          "id": "s5-2-1",
+          "number": "5.2.1",
+          "papers": [
+            "E5D04"
+          ],
+          "materials": [
+            {
+              "id": "assembler",
+              "aliases": [
+                "unit-1",
+                "assembly-translation"
+              ]
+            },
+            {
+              "id": "read-translator-program",
+              "aliases": []
+            },
+            {
+              "id": "compiler",
+              "aliases": [
+                "unit-2",
+                "build-and-run"
+              ]
+            },
+            {
+              "id": "interpreter",
+              "aliases": [
+                "unit-3",
+                "interpreted-control-flow"
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "S5-L03-Q1",
+        "S5-L03-Q2",
+        "S5-L03-Q3"
+      ],
+      "moved": [
+        "e042"
+      ]
+    },
+    "31": {
+      "groups": [
+        {
+          "id": "s5-2-2",
+          "number": "5.2.2",
+          "papers": [
+            "E042",
+            "E043"
+          ],
+          "materials": [
+            {
+              "id": "translator-comparison",
+              "aliases": [
+                "unit-1",
+                "translator-choice"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s5-2-3",
+          "number": "5.2.3",
+          "papers": [
+            "E5D05"
+          ],
+          "materials": [
+            {
+              "id": "java-portability",
+              "aliases": [
+                "unit-2",
+                "java-two-stages"
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "S5-L04-Q2",
+        "S5-L04-Q3",
+        "S5-L04-Q4",
+        "S5-L04-Q1"
+      ],
+      "moved": []
+    },
+    "32": {
+      "groups": [
+        {
+          "id": "s5-2-4",
+          "number": "5.2.4",
+          "papers": [
+            "E5D06",
+            "E044"
+          ],
+          "materials": [
+            {
+              "id": "coding-prompts",
+              "aliases": [
+                "unit-1",
+                "editor-feedback"
+              ]
+            },
+            {
+              "id": "dynamic-syntax",
+              "aliases": []
+            },
+            {
+              "id": "prettyprint-and-fold",
+              "aliases": [
+                "unit-3",
+                "format-and-fold"
+              ]
+            },
+            {
+              "id": "debugging-price",
+              "aliases": [
+                "unit-2",
+                "unit-4",
+                "debug-with-evidence",
+                "ide-debug-controls"
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "S5-L05-Q2",
+        "S5-L05-Q3",
+        "S5-L05-Q4",
+        "S5-L05-Q5",
+        "S5-L05-Q1"
+      ],
+      "moved": []
+    },
+    "33": {
+      "groups": [
+        {
+          "id": "s6-1-1",
+          "number": "6.1.1",
+          "papers": [],
+          "materials": [
+            {
+              "id": "s6-security-example",
+              "aliases": [
+                "unit-1"
+              ]
+            },
+            {
+              "id": "s6-privacy-example",
+              "aliases": []
+            },
+            {
+              "id": "s6-integrity-example",
+              "aliases": []
+            },
+            {
+              "id": "s6-properties-table",
+              "aliases": []
+            }
+          ]
+        },
+        {
+          "id": "s6-1-2",
+          "number": "6.1.2",
+          "papers": [],
+          "materials": [
+            {
+              "id": "s6-two-protection-targets",
+              "aliases": [
+                "unit-2"
+              ]
+            },
+            {
+              "id": "s6-two-failures",
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    },
+    "34": {
+      "groups": [
+        {
+          "id": "s6-1-3",
+          "number": "6.1.3",
+          "papers": [],
+          "materials": [
+            {
+              "id": "s6-user-accounts",
+              "aliases": [
+                "unit-1"
+              ]
+            },
+            {
+              "id": "s6-passwords",
+              "aliases": []
+            },
+            {
+              "id": "s6-encryption-overview",
+              "aliases": [
+                "unit-7"
+              ]
+            },
+            {
+              "id": "s6-key-pair-basics",
+              "aliases": []
+            },
+            {
+              "id": "s6-public-key-encryption",
+              "aliases": []
+            },
+            {
+              "id": "s6-signature-problem",
+              "aliases": [
+                "unit-2"
+              ]
+            },
+            {
+              "id": "s6-signature-digest",
+              "aliases": []
+            },
+            {
+              "id": "s6-signature-prerequisites",
+              "aliases": []
+            },
+            {
+              "id": "s6-signature-process",
+              "aliases": []
+            },
+            {
+              "id": "s6-signature-contrast",
+              "aliases": []
+            },
+            {
+              "id": "s6-encryption-vs-signature",
+              "aliases": []
+            },
+            {
+              "id": "s6-biometrics",
+              "aliases": [
+                "unit-3"
+              ]
+            },
+            {
+              "id": "s6-firewall-first-rule",
+              "aliases": [
+                "unit-4"
+              ]
+            },
+            {
+              "id": "s6-firewall-process",
+              "aliases": []
+            },
+            {
+              "id": "s6-antivirus-process",
+              "aliases": [
+                "unit-5"
+              ]
+            },
+            {
+              "id": "s6-antispyware-process",
+              "aliases": [
+                "unit-6"
+              ]
+            },
+            {
+              "id": "s6-complementary-controls",
+              "aliases": []
+            }
+          ]
+        }
+      ]
+    },
+    "35": {
+      "groups": [
+        {
+          "id": "s6-1-4",
+          "number": "6.1.4",
+          "papers": [],
+          "materials": [
+            {
+              "id": "s6-virus-route",
+              "aliases": [
+                "unit-1"
+              ]
+            },
+            {
+              "id": "s6-spyware-route",
+              "aliases": [
+                "unit-2"
+              ]
+            },
+            {
+              "id": "s6-hacker-route",
+              "aliases": [
+                "unit-3"
+              ]
+            },
+            {
+              "id": "s6-phishing-route",
+              "aliases": [
+                "unit-4"
+              ]
+            },
+            {
+              "id": "s6-pharming-route",
+              "aliases": [
+                "unit-5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s6-1-5",
+          "number": "6.1.5",
+          "papers": [],
+          "materials": [
+            {
+              "id": "s6-threat-controls-table",
+              "aliases": [
+                "unit-6"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "36": {
+      "groups": [
+        {
+          "id": "s6-1-6",
+          "number": "6.1.6",
+          "papers": [],
+          "materials": [
+            {
+              "id": "s6-encryption-full",
+              "aliases": [
+                "unit-1"
+              ]
+            },
+            {
+              "id": "s6-encryption-description",
+              "aliases": []
+            },
+            {
+              "id": "s6-access-rights",
+              "aliases": [
+                "unit-2"
+              ]
+            },
+            {
+              "id": "s6-access-rights-exam",
+              "aliases": []
+            }
+          ]
+        },
+        {
+          "id": "s6-security-checkpoint",
+          "papers": [
+            "E045",
+            "E6S01",
+            "E6S02",
+            "E6S03",
+            "E6S04",
+            "E6S05"
+          ]
+        },
+        {
+          "id": "s6-security-exit-ticket"
+        }
+      ]
+    },
+    "37": {
+      "groups": [
+        {
+          "id": "s6-2-1",
+          "number": "6.2.1",
+          "papers": [],
+          "materials": [
+            {
+              "id": "s6-validation-intro",
+              "aliases": [
+                "unit-1"
+              ]
+            },
+            {
+              "id": "s6-verification-intro",
+              "aliases": []
+            },
+            {
+              "id": "s6-validation-verification-table",
+              "aliases": []
+            }
+          ]
+        },
+        {
+          "id": "s6-2-2",
+          "number": "6.2.2",
+          "papers": [],
+          "materials": [
+            {
+              "id": "s6-range-check",
+              "aliases": [
+                "unit-2"
+              ]
+            },
+            {
+              "id": "s6-format-check",
+              "aliases": [
+                "unit-3"
+              ]
+            },
+            {
+              "id": "s6-length-check",
+              "aliases": []
+            },
+            {
+              "id": "s6-presence-check",
+              "aliases": [
+                "unit-4"
+              ]
+            },
+            {
+              "id": "s6-existence-check",
+              "aliases": []
+            },
+            {
+              "id": "s6-limit-check",
+              "aliases": []
+            },
+            {
+              "id": "s6-check-digit",
+              "aliases": [
+                "unit-5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s6-2-3",
+          "number": "6.2.3",
+          "papers": [],
+          "materials": [
+            {
+              "id": "s6-visual-double-entry",
+              "aliases": [
+                "unit-6"
+              ]
+            },
+            {
+              "id": "s6-byte-parity",
+              "aliases": [
+                "unit-7"
+              ]
+            },
+            {
+              "id": "s6-block-parity",
+              "aliases": [
+                "unit-8"
+              ]
+            },
+            {
+              "id": "s6-checksum",
+              "aliases": [
+                "unit-9"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s6-integrity-checkpoint",
+          "papers": [
+            "E6I01",
+            "E049",
+            "E6I02",
+            "E6I03",
+            "E6I04"
+          ]
+        }
+      ]
+    },
+    "38": {
+      "groups": [
+        {
+          "id": "s7-1-1",
+          "number": "7.1.1",
+          "papers": [
+            "E051",
+            "E052"
+          ],
+          "materials": [
+            {
+              "id": "s7-bcs",
+              "aliases": [
+                "professional-bodies-and-codes"
+              ]
+            },
+            {
+              "id": "s7-ieee",
+              "aliases": []
+            },
+            {
+              "id": "s7-professional-purpose",
+              "aliases": [
+                "reading-assistant-responsibility"
+              ]
+            },
+            {
+              "id": "s7-professional-duties",
+              "aliases": [
+                "duties-in-action"
+              ]
+            },
+            {
+              "id": "s7-membership-ms",
+              "aliases": []
+            },
+            {
+              "id": "attempt-e051",
+              "aliases": [],
+              "paperId": "E051"
+            },
+            {
+              "id": "s7-code-purpose-ms",
+              "aliases": []
+            },
+            {
+              "id": "attempt-e052",
+              "aliases": [],
+              "paperId": "E052"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "S7-L01-Q1",
+        "S7-L01-Q3",
+        "S7-L01-Q5",
+        "S7-L01-Q2",
+        "S7-L01-Q4"
+      ],
+      "units": [
+        {
+          "unitKey": "S7-PURPOSE",
+          "objectiveIds": [
+            "S7.01.A01"
+          ]
+        },
+        {
+          "unitKey": "S7-DUTIES",
+          "objectiveIds": [
+            "S7.01.A02"
+          ]
+        },
+        {
+          "unitKey": "S7-BODIES",
+          "objectiveIds": [
+            "S7.02.A01",
+            "S7.02.A02"
+          ]
+        }
+      ],
+      "moved": [
+        "reading-assistant-responsibility",
+        "duties-in-action",
+        "professional-bodies-and-codes"
+      ]
+    },
+    "39": {
+      "groups": [
+        {
+          "id": "s7-1-2",
+          "number": "7.1.2",
+          "papers": [
+            "E053",
+            "E7D03B"
+          ],
+          "materials": [
+            {
+              "id": "s7-ethical-consequences",
+              "aliases": [
+                "compare-consequences"
+              ]
+            },
+            {
+              "id": "s7-ethics-ms",
+              "aliases": [
+                "identify-stakeholders"
+              ]
+            },
+            {
+              "id": "attempt-e053",
+              "aliases": [],
+              "paperId": "E053"
+            },
+            {
+              "id": "s7-network-ethics-ms",
+              "aliases": []
+            },
+            {
+              "id": "attempt-e7d03b",
+              "aliases": [],
+              "paperId": "E7D03B"
+            },
+            {
+              "id": "s7-ethical-judgement",
+              "aliases": [
+                "justify-a-response"
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "S7-L02-Q1",
+        "S7-L02-Q2",
+        "S7-L02-Q5",
+        "S7-L02-Q6",
+        "S7-L02-Q7",
+        "S7-L02-Q3",
+        "S7-L02-Q4"
+      ],
+      "units": [
+        {
+          "unitKey": "S7-STAKEHOLDERS",
+          "objectiveIds": [
+            "S7.03.A01"
+          ]
+        },
+        {
+          "unitKey": "S7-CONSEQUENCES",
+          "objectiveIds": [
+            "S7.03.A02"
+          ]
+        },
+        {
+          "unitKey": "S7-JUDGEMENT",
+          "objectiveIds": [
+            "S7.03.A03"
+          ]
+        }
+      ],
+      "moved": [
+        "identify-stakeholders",
+        "compare-consequences",
+        "justify-a-response"
+      ]
+    },
+    "40": {
+      "groups": [
+        {
+          "id": "s7-1-3",
+          "number": "7.1.3",
+          "papers": [
+            "E054B"
+          ],
+          "materials": [
+            {
+              "id": "s7-copyright-need",
+              "aliases": [
+                "copyright-and-permission"
+              ]
+            },
+            {
+              "id": "s7-copyright-permission",
+              "aliases": []
+            },
+            {
+              "id": "attempt-e054b",
+              "aliases": [],
+              "paperId": "E054B"
+            }
+          ]
+        },
+        {
+          "id": "s7-1-4",
+          "number": "7.1.4",
+          "papers": [
+            "E054A",
+            "E7D01"
+          ],
+          "materials": [
+            {
+              "id": "s7-free-software",
+              "aliases": [
+                "free-software-freedoms"
+              ]
+            },
+            {
+              "id": "s7-open-source",
+              "aliases": [
+                "open-source-permissions"
+              ]
+            },
+            {
+              "id": "s7-shareware",
+              "aliases": [
+                "trial-price-and-business"
+              ]
+            },
+            {
+              "id": "s7-commercial",
+              "aliases": []
+            },
+            {
+              "id": "s7-software-comparison",
+              "aliases": []
+            },
+            {
+              "id": "s7-licence-choice",
+              "aliases": [
+                "choose-a-licence"
+              ]
+            },
+            {
+              "id": "attempt-e054a",
+              "aliases": [],
+              "paperId": "E054A"
+            },
+            {
+              "id": "s7-trial-commercial-ms",
+              "aliases": []
+            },
+            {
+              "id": "attempt-e7d01",
+              "aliases": [],
+              "paperId": "E7D01"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "S7-L03-Q1",
+        "S7-L03-Q2",
+        "S7-L03-Q3",
+        "S7-L03-Q5",
+        "S7-L03-Q6",
+        "S7-L03-Q7",
+        "S7-L03-Q8",
+        "S7-L03-Q9",
+        "S7-L03-Q4"
+      ],
+      "units": [
+        {
+          "unitKey": "S7-COPYRIGHT",
+          "objectiveIds": [
+            "S7.04.A01"
+          ]
+        },
+        {
+          "unitKey": "S7-FSF",
+          "objectiveIds": [
+            "S7.05.A01"
+          ]
+        },
+        {
+          "unitKey": "S7-OSI",
+          "objectiveIds": [
+            "S7.05.A02"
+          ]
+        },
+        {
+          "unitKey": "S7-SHAREWARE",
+          "objectiveIds": [
+            "S7.05.A03"
+          ]
+        },
+        {
+          "unitKey": "S7-COMMERCIAL",
+          "objectiveIds": [
+            "S7.05.A04"
+          ]
+        },
+        {
+          "unitKey": "S7-LICENCE-CHOICE",
+          "objectiveIds": [
+            "S7.05.A05"
+          ]
+        }
+      ],
+      "moved": [
+        "copyright-and-permission",
+        "free-software-freedoms",
+        "open-source-permissions",
+        "trial-price-and-business",
+        "choose-a-licence"
+      ]
+    },
+    "41": {
+      "groups": [
+        {
+          "id": "s7-1-5",
+          "number": "7.1.5",
+          "papers": [
+            "E7D02",
+            "E7D03C",
+            "E055"
+          ],
+          "materials": [
+            {
+              "id": "s7-ai-meaning",
+              "aliases": [
+                "ai-learning-and-inference"
+              ]
+            },
+            {
+              "id": "s7-ai-core-terms",
+              "aliases": [],
+              "optional": true
+            },
+            {
+              "id": "s7-ai-building-routes",
+              "aliases": [],
+              "optional": true
+            },
+            {
+              "id": "s7-ai-training-and-use",
+              "aliases": [],
+              "optional": true
+            },
+            {
+              "id": "s7-ai-family-relationships",
+              "aliases": [],
+              "optional": true
+            },
+            {
+              "id": "s7-ai-neural-networks",
+              "aliases": [],
+              "optional": true
+            },
+            {
+              "id": "s7-ai-supervised-learning",
+              "aliases": [],
+              "optional": true
+            },
+            {
+              "id": "s7-ai-unsupervised-learning",
+              "aliases": [],
+              "optional": true
+            },
+            {
+              "id": "s7-ai-reinforcement-learning",
+              "aliases": [],
+              "optional": true
+            },
+            {
+              "id": "s7-ai-learning-comparison",
+              "aliases": [],
+              "optional": true
+            },
+            {
+              "id": "s7-ai-social-impacts",
+              "aliases": []
+            },
+            {
+              "id": "attempt-e7d02",
+              "aliases": [],
+              "paperId": "E7D02"
+            },
+            {
+              "id": "attempt-e7d03c",
+              "aliases": [],
+              "paperId": "E7D03C"
+            },
+            {
+              "id": "s7-ai-fairness",
+              "aliases": [
+                "social-access-and-fairness"
+              ]
+            },
+            {
+              "id": "s7-ai-economic-impacts",
+              "aliases": [
+                "economic-costs-and-work"
+              ]
+            },
+            {
+              "id": "s7-ai-environmental-impacts",
+              "aliases": [
+                "environmental-balance"
+              ]
+            },
+            {
+              "id": "s7-ai-reading-pipeline",
+              "aliases": [
+                "page-to-speech"
+              ]
+            },
+            {
+              "id": "s7-ai-reading-benefits",
+              "aliases": []
+            },
+            {
+              "id": "attempt-e055",
+              "aliases": [],
+              "paperId": "E055"
+            },
+            {
+              "id": "s7-ai-application-transfer",
+              "aliases": [
+                "ai-applications-and-use"
+              ]
+            },
+            {
+              "id": "s7-ai-evaluate-use",
+              "aliases": [
+                "evaluate-the-school-pilot"
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "S7-L04-Q1",
+        "S7-L04-Q3",
+        "S7-L04-Q4",
+        "S7-L04-Q5",
+        "S7-L04-Q7",
+        "S7-L04-Q8",
+        "S7-L04-Q9",
+        "S7-L04-Q2",
+        "S7-L04-Q6",
+        "S7-L04-Q10"
+      ],
+      "units": [
+        {
+          "unitKey": "S7-AI-MEANING",
+          "objectiveIds": [
+            "S7.06.A01"
+          ]
+        },
+        {
+          "unitKey": "S7-AI-APPLICATIONS",
+          "objectiveIds": [
+            "S7.06.A02"
+          ]
+        },
+        {
+          "unitKey": "S7-AI-SOCIAL",
+          "objectiveIds": [
+            "S7.06.A03"
+          ]
+        },
+        {
+          "unitKey": "S7-AI-ECONOMIC",
+          "objectiveIds": [
+            "S7.06.A04"
+          ]
+        },
+        {
+          "unitKey": "S7-AI-ENVIRONMENT",
+          "objectiveIds": [
+            "S7.06.A05"
+          ]
+        },
+        {
+          "unitKey": "S7-AI-EVALUATION",
+          "objectiveIds": [
+            "S7.06.A06"
+          ]
+        }
+      ],
+      "moved": [
+        "ai-learning-and-inference",
+        "page-to-speech",
+        "ai-applications-and-use",
+        "social-access-and-fairness",
+        "economic-costs-and-work",
+        "environmental-balance",
+        "evaluate-the-school-pilot"
+      ]
+    }
+  },
+  "section4LegacyPaperGroups": {
+    "E029": "register-jobs",
+    "E030": "peripheral-ports",
+    "E031": "performance-conditions",
+    "E032": "execute-the-calculation",
+    "E034": "save-service-return",
+    "E4D01": "indirect-indexed",
+    "E036": "complete-loop-trace",
+    "E4D02": "signed-cyclic-shifts",
+    "E037": "bitwise-operands",
+    "E038": "test-and-control"
+  },
+  "oldPaperStages": {
+    "device-service--papers": "e5d01",
+    "detect-and-recover--papers": "e5d02",
+    "compression-and-tool-choice--papers": "e5d03",
+    "dll-sharing--papers": "e040",
+    "interpreted-control-flow--papers": "e5d04",
+    "translator-choice--papers": "e042",
+    "java-two-stages--papers": "e5d05",
+    "format-and-fold--papers": "e5d06",
+    "debug-with-evidence--papers": "e044"
+  }
+}

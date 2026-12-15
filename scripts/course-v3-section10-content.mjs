@@ -63,7 +63,15 @@ export function authorSection10Lesson(source) {
   return { ...source, units: source.units.map(u => u.heading.startsWith("Section 10:") ? review : u), practice: [...source.practice.filter(q => q.id !== "V3-Q-L090-01"), ...tasks] };
 }
 
-const assessment = (id, requirements, prompt, answerPoints, extra = {}) => ({ id, section: 10, sourceType: "original", syllabusIds: requirements.map(n => `S10.${String(n).padStart(2, "0")}`), marks: answerPoints.length, commandWord: "explain", prompt, answerPoints, answer: answerPoints.join(" "), guidance: "Award one mark for each listed point. Accept equivalent correct declarations, algorithms and explanations that satisfy the stated task.", semanticFingerprint: `assessment|${id}|authored-s10`, ...extra });
+const assessmentGoals = {
+  "A-S10-1": [...ids(1, 2, 3, 4), ...ids(2, 2, 3)],
+  "A-S10-2": [...ids(3, 2), ...ids(4, 1), ...ids(5, 1), ...ids(6, 1, 2)],
+  "A-S10-3": ids(7, 1, 2),
+  "A-S10-4": [...ids(8, 1), ...ids(9, 1, 2, 3), ...ids(10, 3, 4)],
+  "A-P2-2": [...ids(1, 2, 3, 4), ...ids(2, 2, 3), ...ids(7, 1)],
+  "A-P2-6": [...ids(3, 2), ...ids(5, 1), ...ids(6, 1, 2)],
+};
+const assessment = (id, requirements, prompt, answerPoints, extra = {}) => ({ id, section: 10, objectiveIds: assessmentGoals[id], sourceType: "original", syllabusIds: requirements.map(n => `S10.${String(n).padStart(2, "0")}`), marks: answerPoints.length, commandWord: "explain", prompt, answerPoints, answer: answerPoints.join(" "), guidance: "Award one mark for each listed point. Accept equivalent correct declarations, algorithms and explanations that satisfy the stated task.", semanticFingerprint: `assessment|${id}|authored-s10`, ...extra });
 export const section10Assessments = [
   assessment("A-S10-1", [1, 2], "Write pseudocode for the following task. A stock record must store ItemName, UnitPrice and Available. Define StockRecord with suitable types, declare Item of that type and write an assignment that sets its price to 4.75.", ["TYPE StockRecord and ENDTYPE enclose the field definitions.", "DECLARE ItemName : STRING.", "DECLARE UnitPrice : REAL and DECLARE Available : BOOLEAN.", "DECLARE Item : StockRecord.", "Item.UnitPrice <- 4.75."], { commandWord: "write", answerCode: "TYPE StockRecord\n    DECLARE ItemName : STRING\n    DECLARE UnitPrice : REAL\n    DECLARE Available : BOOLEAN\nENDTYPE\nDECLARE Item : StockRecord\nItem.UnitPrice <- 4.75", answerLanguage: "text" }),
   assessment("A-S10-2", [3, 4, 5, 6], "Write an array declaration for the following task. A table stores one INTEGER score per team for 3 teams and 4 rounds. Declare a suitable array, describe complete nested traversal, and give its capacity. Separately, give the first matching 1-based position for target 6 in [4,6,2,6] and the result of one ascending bubble-sort pass on that array.", ["DECLARE Score : ARRAY[1:3, 1:4] OF INTEGER.", "Loop over teams 1 to 3 and rounds 1 to 4, processing Score[Team, Round].", "The inclusive bounds give 3 × 4 = 12 elements.", "Linear search finds target 6 first at index 2.", "One bubble-sort pass produces [4,2,6,6]."], { commandWord: "write" }),

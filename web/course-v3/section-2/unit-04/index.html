@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wired, wireless and transmission media · AS 9618</title><link rel="icon" href="data:"><link rel="canonical" href="../../lesson-010/"><meta http-equiv="refresh" content="0; url=../../lesson-010/"></head><body><main><h1>This lesson has moved.</h1><p><a href="../../lesson-010/">Open the current lesson: Wired, wireless and transmission media</a></p></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication · AS Computer Science 9618</title><link rel="icon" href="data:">
+</head>
+<body><main><section class="course-hero migration-notice"><h1>Section 2 · Communication</h1>
+<p>Continue to the current lesson.</p>
+<ul class="migration-options"><li><a href="../index.html#signal-carriers">Transmission media</a></li></ul>
+</section></main>
+<script>
+  const choices = [{"title":"Transmission media","start":"signal-carriers","aliases":{"e015":"paper-e015","practice":"hospital-link-transfer","summary":"transmission-media-summary","visual-and-core":"signal-carriers","past-paper-questions":"paper-e015","original-exam-style-question":"paper-e015","unit-1":"wired-wireless-choice","unit-2":"copper-and-fibre","unit-3":"microwave-link","unit-4":"satellite-relay","unit-5":"transmission-media-summary","copper-fibre":"copper-and-fibre","wireless-wifi":"radio-wifi","wireless-wifi--worked":"wireless-access-point","wireless-wifi--check":"wired-wireless-choice","microwave-links":"microwave-link","microwave-links--check":"hospital-link-transfer","satellite-links":"satellite-relay","choose-media":"transmission-media-summary","choose-media--worked":"wired-wireless-choice","choose-media--check":"hospital-link-transfer","choose-media--papers":"paper-e015"}}];
+  const extra = {};
+  const current = new URL(location.href);
+  const target = new URL('../index.html', current);
+  target.search = current.search;
+  target.searchParams.delete('view');
+  let bookmark = current.hash.slice(1).toLowerCase();
+  try { bookmark = decodeURIComponent(bookmark).toLowerCase(); } catch { /* Fallback for malformed links. */ }
+  const phase = bookmark.includes('--') ? bookmark.replace(/-\d+$/, '') : bookmark;
+  const keys = [bookmark, phase, phase.split('--')[0]];
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const destinations = choices.map(choice => {
+    const match = keys.find(key => own(choice.aliases, key));
+    return match ? choice.aliases[match] : '';
+  });
+  const matches = destinations.filter(Boolean);
+  const menu = bookmark === 'lesson-contents' || bookmark === 'lesson-menu';
+  if (menu) target.searchParams.set('contents', '1');
+  const slide = own(extra, bookmark) ? extra[bookmark] : matches.length === 1 ? matches[0] : '';
+  if (slide || menu || choices.length === 1) {
+    target.hash = slide || choices[0].start;
+    location.replace(target.href);
+  } else {
+    document.querySelectorAll('main li a').forEach((link, i) => {
+      target.hash = destinations[i] || choices[i].start;
+      link.href = target.href;
+    });
+  }
+</script></body></html>

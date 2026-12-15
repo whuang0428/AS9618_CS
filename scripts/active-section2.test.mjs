@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {test} from 'node:test';
+
+const runtime = process.env.AS9618_PLAYWRIGHT_MODULE;
+const skip = runtime ? false : 'Set AS9618_PLAYWRIGHT_MODULE to run the offline Chrome check.';
+const entry = new URL('../web/course-v3/section-2/index.html', import.meta.url).href;
+
+for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
+  test('Section 2 · prediction, topology, frame fields and stall boundary at '+viewport.width, {skip}, async () => {
+    const {chromium} = createRequire(import.meta.url)(runtime);
+    const browser = await chromium.launch({channel:'chrome'});
+    try {
+      const page = await browser.newPage({viewport,offline:true,reducedMotion:'reduce'});
+      const errors = [];
+      page.on('pageerror', e=>errors.push(e.message));
+      page.setDefaultTimeout(5000);
+      const go = id=>page.goto(entry+'#'+id);
+      const read = (selector='#stage')=>page.locator(selector).innerText();
+      const click = selector=>page.locator(selector).click();
+      const advance = async (steps=1)=>{ for(let i=0;i<steps;i++) await click('#next'); };
+      await go('network-scope-summary');
+      assert.match(await read(),/manage backups.*virtual link/s);
+      await go('mesh-path');
+      assert.match(await read(),/dedicated link.*other stations/s);
+      await advance(2);
+      assert.match(await read(),/without disconnecting existing links/);
+      await go('switch-draw');
+      assert.match(await read(),/share an attached printer.*server configured as a gateway/s);
+      await go('router-hardware');
+      assert.match(await read(),/lease private addresses.*shared public address/s);
+      await go('router-next-hop');
+      await advance();
+      assert.match(await read(),/new frame for link E/);
+      await advance();
+      assert.match(await read(),/firewall to filter incoming packets/);
+      await go('dns-resolution');
+      await advance();
+      assert.match(await read(),/browser can cache.*until it expires/s);
+      await go('topology-paths-summary');
+      assert.match(await read(),/two tablets and a wireless router/);
+      await go('cloud-comparison-summary');
+      assert.match(await read(),/Switching providers.*500 files/s);
+      await go('ethernet-summary');
+      assert.match(await read(),/widen the delay range.*limits cable length.*energy use.*unpredictable delays.*automatic priority/s);
+      assert.match(await read(),/urgent alarm/);
+      await go('cell-access-summary');
+      assert.match(await read(),/base station antenna.*low-power radio.*simultaneously/s);
+      await go('subnet-summary');
+      assert.match(await read(),/network ID.*host ID.*192\.168\.3\.8\/24.*192\.168\.4\.8\/24/s);
+      await go('client-processing');
+      assert.match(await read(),/5 km/);
+      await advance();
+      assert.equal(await page.locator('.ns-survey .ns-break').count(),2);
+      assert.doesNotMatch(await read(),/Local tool still runs|cannot reply/);
+      await advance();
+      assert.match(await read(),/Local tool still runs/);
+      await go('topology-transfer');
+      assert.equal(await page.locator('.net-sample-map').count(),0);
+      await click('[data-phase="1"]');
+      await click('[data-phase="2"]');
+      assert.equal(await page.locator('.net-sample-map .wire').count(),6);
+      assert.equal(await page.locator('.net-sample-map .in-use').count(),1);
+      await click('[data-enlarge]');
+      assert.match(await read('#source[open]'),/A–Y/);
+      await page.keyboard.press('Escape');
+      await go('cloud-backup');
+      assert.doesNotMatch(await read(),/Restore v2/);
+      await advance();
+      assert.match(await read(),/Restore v2/);
+      await go('ethernet-frame');
+      assert.equal(await page.locator('.tr-fields span').count(),5);
+      await advance();
+      assert.match(await read('.tr-selected'),/Source\s+MAC A/);
+      await advance();
+      assert.match(await read('.tr-selected'),/Destination\s+MAC B/);
+      await go('stream-buffer-lab');
+      for (let i=0;i<4;i++) await click('[data-tr-next]');
+      assert.match(await read('.tr-storage'),/0 Mbit stored/);
+      assert.equal(await page.locator('.tr-stall').count(),0);
+      await click('[data-tr-next]');
+      assert.match(await read('.tr-stall'),/Second 4 completed.*4 Mbit played, 0 left.*Second 5 missed.*2 Mbit available, 4 needed/s);
+      await click('[data-tr-prev]');
+      assert.equal(await page.locator('.tr-stall').count(),0);
+      await page.selectOption('[name=playback]','2');
+      await click('[data-tr-next]');
+      assert.match(await read('.tr-storage'),/8 Mbit stored/);
+      assert.deepEqual(errors,[]);
+    } finally {
+      await browser.close();
+    }
+  });
+}
