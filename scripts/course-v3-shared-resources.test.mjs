@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { readFile, mkdtemp, mkdir, copyFile, rm } from 'node:fs/promises';
 import { dirname, join, resolve, relative } from 'node:path';
@@ -10,22 +9,73 @@ import test from 'node:test';
 const repo=fileURLToPath(new URL('../',import.meta.url));
 const web=join(repo,'web');
 const lessons=Array.from({length:44},(_,i)=>'course-v3/lesson-'+String(i+49).padStart(3,'0')+'/index.html');
-const overview=[9,10,11,12].map(s=>'course-v3/section-'+s+'/index.html');
-const names=['guided-classroom.css','guided-classroom.js'];
+const overview=[...[9,10,11,12].map(s=>'course-v3/section-'+s+'/index.html'),'course-v3/lesson-093/index.html'];
+const moved=[[60,62,'E077'],[69,70,'E083'],[78,79,'E092'],[82,81,'E096']];
+const retired=/["/]section5(?:-classroom\.js|\.css)|\/shared\/guided-classroom\.|\/section(?:9|1[0-2])[-.]|assets\/(?:course-v3|past-paper-questions)\//;
 const circuit='assessments/figures/logic-sectionCheck.svg';
 
-test('48 classroom pages load the current shared control and style, and the assessment owns its circuit',async()=>{
-  const expected=[];
-  for(const name of names) {
-    const bytes=await readFile(join(web,'course-v3/shared',name));
-    assert.deepEqual(bytes,await readFile(join(repo,'scripts/shared',name)));
-    expected.push('../shared/'+name+'?v='+createHash('sha256').update(bytes).digest('hex').slice(0,16));
-  }
-  for(const page of [...lessons,...overview]) {
+test('Paper 2 and review 093 use the approved player and local experiments',async()=>{
+  for(const page of overview) {
     const html=await readFile(join(web,page),'utf8');
-    assert.deepEqual([...html.matchAll(/(?:src|href)="([^"]*\/shared\/[^"]+)"/g)].map(m=>m[1]),expected,page);
-    assert.doesNotMatch(html,/["/]section5(?:-classroom\.js|\.css)/);
+    assert.doesNotMatch(html,retired,page);
+    for(const name of ['deck.css','deck.js','labs.css','labs.js']) {
+      assert.ok(html.includes('"'+name+'"'),page+' '+name);
+      const bytes=await readFile(join(web,dirname(page),name));
+      if(name.startsWith('deck.')) assert.deepEqual(bytes,await readFile(join(repo,'paper2/player',name)));
+      else if(page!==overview.at(-1)) assert.ok(bytes.length,page+' '+name);
+    }
+    for(const name of ['pages.json','segments.json','support.json']){
+      const data=JSON.parse(await readFile(join(web,dirname(page),name),'utf8'));
+      assert.ok(data.length,page+' '+name);
+    }
   }
+});
+
+test('all 44 compatibility entries carry their own offline destinations',async()=>{
+  const routes=JSON.parse(await readFile(join(web,'course-v3/paper2-routes.json'),'utf8'));
+  assert.equal(Object.keys(routes.lessons).length,45);
+  for(const [index,page] of lessons.entries()) {
+    const html=await readFile(join(web,page),'utf8');
+    assert.doesNotMatch(html,retired,page);
+    const targets=routes.lessons[index+49];
+    assert.ok(html.includes(JSON.stringify(targets)),page);
+    for(const key of ['','practice','summary']) assert.ok(html.includes('href="../'+targets[key]+'"'),page+' '+key);
+  }
+  for(const [previous,current,id] of moved) {
+    const old=routes.lessons[previous], target=routes.lessons[current][id];
+    assert.ok(target.endsWith('#'+id.toLowerCase()),id);
+    for(const key of [id,id.toLowerCase(),'past-paper-questions','original-exam-style-question']) {
+      assert.equal(old[key],target,previous+'#'+key);
+    }
+  }
+});
+
+test('every original Paper 2 bookmark resolves in the published course',async()=>{
+  const original=JSON.parse(await readFile(join(repo,'paper2/data/bookmarks.json'),'utf8'));
+  const root=join(web,'course-v3');
+  const routes=JSON.parse(await readFile(join(root,'paper2-routes.json'),'utf8'));
+  const targets=new Map();
+  for(const [key,n] of Object.entries(original.v2)) {
+    const html=await readFile(join(web,key,'index.html'),'utf8');
+    assert.ok(html.includes('course-v3/lesson-'+String(n).padStart(3,'0')+'/index.html'),key);
+    assert.equal(routes.v2[key],routes.lessons[n][''],key);
+  }
+  for(const [n,keys] of Object.entries(original.lessons)) {
+    const links=routes.lessons[n];
+    for(const id of keys) assert.ok(links[id],n+'#'+id);
+    for(const target of Object.values(links)) {
+      const [file,id]=target.split('#');
+      if(!targets.has(file)) {
+        const html=await readFile(join(root,file),'utf8');
+        targets.set(file,new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1])));
+      }
+      const ids=targets.get(file);
+      assert.ok(ids.has(id)||ids.has(id.replace(/-\d+$/,'')),n+' → '+target);
+    }
+  }
+});
+
+test('the assessment owns its circuit',async()=>{
   const bank=JSON.parse(await readFile(join(repo,'scripts/assessment-bank-contract.json'),'utf8'));
   const question=bank.sets.flatMap(s=>s.questions).find(q=>q.answerDiagram==='/'+circuit);
   assert.ok(question);
@@ -47,38 +97,56 @@ async function copyPage(copy,name) {
     paths.add(relative(web,resolve(web,dirname(name),raw.split(/[?#]/)[0])));
   }
   for(const path of paths) {
-    assert.ok(!path.startsWith('..') && !/\/section5(?:-classroom\.js|\.css)$/.test(path),path);
-    assert.ok(!path.startsWith('assets/course-v3/section-3/'),path);
+    assert.ok(!path.startsWith('..') && !retired.test(path),path);
     await mkdir(dirname(join(copy,path)),{recursive:true});
     await copyFile(join(web,path),join(copy,path));
   }
 }
 
 const runtime=process.env.AS9618_PLAYWRIGHT_MODULE;
-test('later chapters and the assessment answer work offline without old Software files or Hardware images', {
+test('Paper 2, review 093 and the assessment answer work offline without retired assets', {
   skip:!runtime && 'Set AS9618_PLAYWRIGHT_MODULE for isolated Chrome'
 },async()=>{
   const copy=await mkdtemp(join(tmpdir(),'as9618-shared-resources-'));
   const browser=await createRequire(import.meta.url)(runtime).chromium.launch({channel:'chrome'});
   try {
-    const representative=[lessons[0],lessons[9],lessons[23],lessons[35]];
-    for(const page of [...representative,...overview,'assessments/index.html']) await copyPage(copy,page);
+    const representative=[lessons[0],lessons[9],lessons[23],lessons[35],overview.at(-1)];
+    const previous=moved.map(([n])=>lessons[n-49]);
+    for(const page of new Set([...representative,...previous,...overview,'assessments/index.html'])) await copyPage(copy,page);
+    await copyPage(copy,'course-v3/lesson-093/checks.html');
+    const review=JSON.parse(await readFile(join(web,'course-v3/paper2-routes.json'),'utf8')).lessons[93];
+    const original=JSON.parse(await readFile(join(repo,'paper2/data/bookmarks.json'),'utf8'));
     for(const viewport of [{width:1280,height:720},{width:390,height:844}]) {
       const page=await browser.newPage({offline:true,viewport});
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
       page.on('requestfailed',r=>errors.push(r.url()));
       page.on('request', r=>{if (!r.url().startsWith(pathToFileURL(copy).href+'/') && !r.url().startsWith('data:')) errors.push(r.url());});
-      for(const document of representative) {
+      for(const [index,document] of representative.entries()) {
         await page.goto(pathToFileURL(join(copy,document)).href);
-        const lesson=page.locator('[data-s5-classroom]');
-        await lesson.locator('[data-s5-mode="reading"]').click();
-        assert.equal(await lesson.getAttribute('data-mode'),'reading');
-        await lesson.locator('[data-s5-mode="classroom"]').click();
-        const position=lesson.locator('.s5-navigation [role="status"]');
-        const before=await position.innerText();
-        await lesson.locator('[data-s5-next]').click();
-        assert.notEqual(await position.innerText(),before,document);
+        await page.locator('body.js .slide.active').waitFor({timeout:5000});
+        assert.equal(fileURLToPath(page.url()),join(copy,overview[index]));
+        await page.locator('#contents').click();
+        await page.locator('#read').click();
+        assert.ok(await page.locator('body.reading').isVisible(),document);
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('.slide:visible').count(),1,document);
+        const before=page.url();
+        if(await page.locator('#apply').isVisible()) await page.locator('#apply').click();
+        await page.locator('#next').click();
+        assert.notEqual(page.url(),before,document);
+      }
+      for(const [n,,id] of moved) {
+        await page.goto(pathToFileURL(join(copy,lessons[n-49])).href+'?from=bookmark#past-paper-questions');
+        await page.locator('body.js .slide.active#'+id.toLowerCase()).waitFor({timeout:5000});
+        assert.equal(new URL(page.url()).search,'?from=bookmark');
+      }
+      for(const id of original.lessons[93]){
+        const destination=pathToFileURL(join(copy,overview.at(-1))).href+'?bookmark='+id+'#'+id;
+        await page.goto(destination);
+        const expected=review[id].split('#');
+        await page.waitForURL(url=>url.pathname.endsWith('/'+expected[0]) && url.hash==='#'+expected[1],{timeout:5000});
+        await page.locator('#'+expected[1]).waitFor({state:'visible',timeout:5000});
       }
       await page.goto(pathToFileURL(join(copy,'assessments/index.html')).href);
       const image=page.locator('img[src="figures/logic-sectionCheck.svg"]');

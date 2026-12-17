@@ -163,6 +163,46 @@ test('Section 8 keeps three checkpoints, their extensions and the separate full 
   for (const file of [...files, path + 'sources.json']) assert.ok(assets.has('web' + file), file);
 });
 
+test('Paper 2 and review 093 publish all reviewed pages and inserts once across the 45 lessons', () => {
+  const lessons = contract.lessons.filter(lesson => lesson.sequenceIndex >= 49);
+  const placements = lessons.flatMap(lesson => lesson.pastPaperQuestions);
+  const ids = new Set(placements.map(question => question.id));
+  assert.equal(lessons.length, 45);
+  assert.equal(placements.length, 46);
+  assert.equal(ids.size, 45);
+  const shared = lessons.filter(lesson => lesson.pastPaperQuestions.some(q => q.id === 'E086'));
+  assert.deepEqual(shared.map(lesson => lesson.sequenceIndex), [53, 72]);
+  assert.deepEqual(lessons.at(-1).pastPaperQuestions.map(q => q.id), ['E108', 'E109']);
+  const sources = courseReleaseSources(contract).questions.filter(source => ids.has(source.id));
+  assert.equal(sources.length, ids.size);
+  assert.equal(sources.reduce((n, q) => n + q.marks, 0), 221);
+  assert.deepEqual(sources.find(q => q.id === 'E086').lessonPlacements, [53, 72]);
+  for (const [id, previous, current] of [['E077',60,62], ['E083',69,70], ['E092',78,79], ['E096',82,81]]) {
+    const source = sources.find(q => q.id === id);
+    assert.equal(source.originalLesson, previous, id);
+    assert.equal(source.lesson, current, id);
+  }
+  for (const id of ['E079L', 'E079B']) {
+    const { cropSpec } = sources.find(q => q.id === id);
+    for (const region of [...cropSpec.qp, ...cropSpec.ms]) assert.equal(region.length, 5);
+  }
+  const qp = sources.flatMap(q => q.qp.extracts);
+  const ms = sources.flatMap(q => q.ms.extracts);
+  const inserts = sources.flatMap(q => q.inserts ?? []);
+  assert.deepEqual([qp.length, ms.length, inserts.length], [71, 49, 18]);
+  const files = new Set([...qp, ...ms, ...inserts].map(clip => 'web' + clip.asset));
+  assert.equal(files.size, 138);
+  const bundled = contract.assets.map(asset => asset.path)
+    .filter(path => /^web\/course-v3\/(?:section-(?:9|1[0-2])|lesson-093)\/papers\//.test(path));
+  assert.deepEqual(new Set(bundled), files);
+  for (const lesson of lessons) for (const q of lesson.pastPaperQuestions) {
+    const section = lesson.sequenceIndex === 93 ? 93 : lesson.section;
+    for (const clip of [...q.qp.extracts, ...q.ms.extracts, ...(q.inserts ?? [])]) {
+      assert.equal(clip.asset, publishedPaperAsset(section, q.id, clip.asset));
+    }
+  }
+});
+
 test('the whole-course manifest rejects missing or altered active sources', () => {
   const missing = structuredClone(contract);
   const lesson = missing.lessons.find(lesson => lesson.pastPaperQuestions.some(question => question.id === 'E6S05'));
@@ -198,4 +238,17 @@ test('the whole-course manifest rejects missing or altered active sources', () =
   const database = changedDatabase.lessons.flatMap(lesson => lesson.pastPaperQuestions).find(q => q.id === 'E8N04');
   database.qp.extracts[2].bbox[1]++;
   assert.throws(() => courseReleaseSources(changedDatabase), /Course contract\/source mismatch: E8N04 qp/);
+
+  const changedReview = structuredClone(contract);
+  const review = changedReview.lessons.at(-1).pastPaperQuestions.find(q => q.id === 'E109');
+  review.inserts[0].bbox[1]++;
+  assert.throws(() => courseReleaseSources(changedReview), /Course contract\/source mismatch: E109 inserts/);
+
+  const changedReuse = structuredClone(contract);
+  const related = changedReuse.lessons.find(lesson => lesson.sequenceIndex === 53);
+  const reuse = related.pastPaperQuestions.find(q => q.id === 'E086');
+  reuse.qp.extracts[0].asset = reuse.qp.extracts[0].asset.replace('section-11', 'section-9');
+  assert.throws(() => courseReleaseSources(changedReuse), /Course contract\/source mismatch: E086 qp/);
+  related.pastPaperQuestions = related.pastPaperQuestions.filter(q => q.id !== 'E086');
+  assert.throws(() => courseReleaseSources(changedReuse), /lesson 53 question selection/);
 });

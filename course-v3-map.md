@@ -1,8 +1,8 @@
 # AS 9618 Visual Teaching Course V3 — course map
 
-- 93 pages: 91 teaching lessons and 2 integrated reviews.
+- 93 numbered routes cover 91 teaching lessons and 2 integrated reviews.
 - 121/121 AS requirements mapped to Cambridge Sections 1–12; S1 number-system applications are taught with the representations in Lesson 002.
-- Fixed page flow: lesson title and objectives → visual overview → core explanation → optional method/worked example → misconception → practice → Past-paper questions and exam technique → summary.
+- Follow each section’s Contents for classroom order. Both reviews can be opened independently.
 
 ## Section 1 — Information representation
 
@@ -93,68 +93,77 @@ Paper 1.
 - [Lesson 046 · S8-L05 · Defining tables with SQL](web/course-v3/section-8/index.html#create-database) — S8.09
 - [Lesson 047 · S8-L06 · Querying and maintaining data with SQL DML](web/course-v3/section-8/index.html#select) — S8.10, S8.11, S8.08
 
+## Paper 1 integrated review
+
+- [Lesson 048 · REV-P1](web/course-v3/lesson-048/index.html)
+
 ## Section 9 — Algorithm design and problem-solving
 
 Paper 2.
 
-- [Lesson 049 · S9-L01 · Abstraction and purposeful models](web/course-v3/lesson-049/) — S9.01
-- [Lesson 050 · S9-L02 · Decomposition into program modules](web/course-v3/lesson-050/) — S9.02
-- [Lesson 051 · S9-L03 · Defined algorithm steps and identifier tables](web/course-v3/lesson-051/) — S9.03, S9.04
-- [Lesson 052 · S9-L04 · Input, process and output in pseudocode](web/course-v3/lesson-052/) — S9.05
-- [Lesson 053 · S9-L05 · Sequence, selection and iteration](web/course-v3/lesson-053/) — S9.06
-- [Lesson 054 · S9-L06 · Structured English, flowcharts and pseudocode](web/course-v3/lesson-054/) — S9.07
-- [Lesson 055 · S9-L07 · Stepwise refinement to programmable detail](web/course-v3/lesson-055/) — S9.08
-- [Lesson 056 · S9-L08 · Logic statements and boundary conditions](web/course-v3/lesson-056/) — S9.09
-- [Lesson 057 · S9-L09 · Integrated design: a ticket purchase](web/course-v3/lesson-057/) — S9.02, S9.05, S9.08
+- [Lesson 049 · S9-L01 · Abstraction and purposeful models](web/course-v3/section-9/index.html#s9-u01) — S9.01
+- [Lesson 050 · S9-L02 · Decomposition into program modules](web/course-v3/section-9/index.html#s9-u16) — S9.02
+- [Lesson 051 · S9-L03 · Defined algorithm steps and identifier tables](web/course-v3/section-9/index.html#s9-u03) — S9.03, S9.04
+- [Lesson 052 · S9-L04 · Input, process and output in pseudocode](web/course-v3/section-9/index.html#s9-u04) — S9.05
+- [Lesson 053 · S9-L05 · Sequence, selection and iteration](web/course-v3/section-9/index.html#s9-u06) — S9.06
+- [Lesson 054 · S9-L06 · Structured English, flowcharts and pseudocode](web/course-v3/section-9/index.html#s9-u05) — S9.07
+- [Lesson 055 · S9-L07 · Stepwise refinement to programmable detail](web/course-v3/section-9/index.html#s9-u17) — S9.08
+- [Lesson 056 · S9-L08 · Logic statements and boundary conditions](web/course-v3/section-9/index.html#s9-u08) — S9.09
+- [Lesson 057 · S9-L09 · Integrated design: a ticket purchase](web/course-v3/section-9/index.html#s9-u18) — S9.02, S9.05, S9.08
 
 ## Section 10 — Data types and structures
 
 Paper 2.
 
-- [Lesson 058 · S10-L01 · Cambridge data types and declarations](web/course-v3/lesson-058/) — S10.01
-- [Lesson 059 · S10-L02 · Records: defining, reading and saving structured data](web/course-v3/lesson-059/) — S10.02
-- [Lesson 060 · S10-L03 · Array terminology, indices and bounds](web/course-v3/lesson-060/) — S10.03
-- [Lesson 061 · S10-L04 · Selecting and using one-dimensional arrays](web/course-v3/lesson-061/) — S10.04, S10.05
-- [Lesson 062 · S10-L05 · Selecting and using two-dimensional arrays](web/course-v3/lesson-062/) — S10.04, S10.05
-- [Lesson 063 · S10-L06 · Linear search using arrays](web/course-v3/lesson-063/) — S10.06
-- [Lesson 064 · S10-L07 · Bubble sort using arrays](web/course-v3/lesson-064/) — S10.06
-- [Lesson 065 · S10-L08 · Why files are needed and text-file pseudocode](web/course-v3/lesson-065/) — S10.07
-- [Lesson 066 · S10-L09 · Abstract data types](web/course-v3/lesson-066/) — S10.08
-- [Lesson 067 · S10-L10 · Stacks and LIFO operations](web/course-v3/lesson-067/) — S10.09, S10.10
-- [Lesson 068 · S10-L11 · Queues and FIFO operations](web/course-v3/lesson-068/) — S10.09, S10.10
-- [Lesson 069 · S10-L12 · Linked-list features and operations](web/course-v3/lesson-069/) — S10.09, S10.10
-- [Lesson 070 · S10-L13 · Implementing ADT operations with arrays](web/course-v3/lesson-070/) — S10.10
-- [Lesson 071 · S10-L14 · Choosing and combining data structures](web/course-v3/lesson-071/) — S10.04, S10.09
+- [Lesson 058 · S10-L01 · Cambridge data types and declarations](web/course-v3/section-10/index.html#booking-number-types) — S10.01
+- [Lesson 059 · S10-L02 · Records: defining, reading and saving structured data](web/course-v3/section-10/index.html#booking-record-definition) — S10.02
+- [Lesson 060 · S10-L03 · Array terminology, indices and bounds](web/course-v3/section-10/index.html#booking-array-elements) — S10.03
+- [Lesson 061 · S10-L04 · Selecting and using one-dimensional arrays](web/course-v3/section-10/index.html#booking-one-dimensional-choice) — S10.04, S10.05
+- [Lesson 062 · S10-L05 · Selecting and using two-dimensional arrays](web/course-v3/section-10/index.html#booking-two-dimensional-choice) — S10.04, S10.05
+- [Lesson 063 · S10-L06 · Linear search using arrays](web/course-v3/section-10/index.html#booking-linear-search-method) — S10.06
+- [Lesson 064 · S10-L07 · Bubble sort using arrays](web/course-v3/section-10/index.html#booking-bubble-pass) — S10.06
+- [Lesson 065 · S10-L08 · Why files are needed and text-file pseudocode](web/course-v3/section-10/index.html#booking-file-persistence) — S10.07
+- [Lesson 066 · S10-L09 · Abstract data types](web/course-v3/section-10/index.html#booking-adt-contract) — S10.08
+- [Lesson 067 · S10-L10 · Stacks and LIFO operations](web/course-v3/section-10/index.html#booking-stack-behaviour) — S10.09, S10.10
+- [Lesson 068 · S10-L11 · Queues and FIFO operations](web/course-v3/section-10/index.html#booking-queue-behaviour) — S10.09, S10.10
+- [Lesson 069 · S10-L12 · Linked-list features and operations](web/course-v3/section-10/index.html#booking-linked-nodes) — S10.09, S10.10
+- [Lesson 070 · S10-L13 · Implementing ADT operations with arrays](web/course-v3/section-10/index.html#booking-implementation-guards) — S10.10
+- [Lesson 071 · S10-L14 · Choosing and combining data structures](web/course-v3/section-10/index.html#booking-combine-indexed) — S10.04, S10.09
 
 ## Section 11 — Programming
 
 Paper 2.
 
-- [Lesson 072 · S11-L01 · Translating descriptions into Cambridge pseudocode](web/course-v3/lesson-072/) — S11.01
-- [Lesson 073 · S11-L02 · Declarations, assignment and input/output](web/course-v3/lesson-073/) — S11.02
-- [Lesson 074 · S11-L03 · Arithmetic and logical expressions](web/course-v3/lesson-074/) — S11.02
-- [Lesson 075 · S11-L04 · Built-in routines and string functions](web/course-v3/lesson-075/) — S11.03
-- [Lesson 076 · S11-L05 · IF, ELSE and CASE selection](web/course-v3/lesson-076/) — S11.04
-- [Lesson 077 · S11-L06 · Count-controlled iteration](web/course-v3/lesson-077/) — S11.04
-- [Lesson 078 · S11-L07 · Post-condition and pre-condition loops](web/course-v3/lesson-078/) — S11.04
-- [Lesson 079 · S11-L08 · Selecting and justifying a loop structure](web/course-v3/lesson-079/) — S11.05
-- [Lesson 080 · S11-L09 · Procedures and parameter passing](web/course-v3/lesson-080/) — S11.06
-- [Lesson 081 · S11-L10 · Functions, interfaces and return values](web/course-v3/lesson-081/) — S11.07, S11.08
-- [Lesson 082 · S11-L11 · Clear and efficient Cambridge pseudocode](web/course-v3/lesson-082/) — S11.09
-- [Lesson 083 · S11-L12 · Building a complete structured program](web/course-v3/lesson-083/) — S11.01, S11.04, S11.06, S11.07
+- [Lesson 072 · S11-L01 · Translating descriptions into Cambridge pseudocode](web/course-v3/section-11/index.html#program-booking-structured-english) — S11.01
+- [Lesson 073 · S11-L02 · Declarations, assignment and input/output](web/course-v3/section-11/index.html#program-booking-data) — S11.02
+- [Lesson 074 · S11-L03 · Arithmetic and logical expressions](web/course-v3/section-11/index.html#program-booking-arithmetic) — S11.02
+- [Lesson 075 · S11-L04 · Built-in routines and string functions](web/course-v3/section-11/index.html#program-booking-numeric-routines) — S11.03
+- [Lesson 076 · S11-L05 · IF, ELSE and CASE selection](web/course-v3/section-11/index.html#program-booking-if) — S11.04
+- [Lesson 077 · S11-L06 · Count-controlled iteration](web/course-v3/section-11/index.html#program-booking-for-bounds) — S11.04
+- [Lesson 078 · S11-L07 · Post-condition and pre-condition loops](web/course-v3/section-11/index.html#program-booking-while) — S11.04
+- [Lesson 079 · S11-L08 · Selecting and justifying a loop structure](web/course-v3/section-11/index.html#program-booking-loop-choice) — S11.05
+- [Lesson 080 · S11-L09 · Procedures and parameter passing](web/course-v3/section-11/index.html#program-booking-procedure) — S11.06
+- [Lesson 081 · S11-L10 · Functions, interfaces and return values](web/course-v3/section-11/index.html#program-booking-function-return) — S11.07, S11.08
+- [Lesson 082 · S11-L11 · Clear and efficient Cambridge pseudocode](web/course-v3/section-11/index.html#program-booking-repeated-decisions) — S11.09
+- [Lesson 083 · S11-L12 · Building a complete structured program](web/course-v3/section-11/index.html#program-booking-complete-design) — S11.01, S11.04, S11.06, S11.07
 
 ## Section 12 — Software development
 
 Paper 2.
 
-- [Lesson 084 · S12-L01 · Program development life cycles](web/course-v3/lesson-084/) — S12.01
-- [Lesson 085 · S12-L02 · Structure charts and module interfaces](web/course-v3/lesson-085/) — S12.02
-- [Lesson 086 · S12-L03 · State-transition diagrams](web/course-v3/lesson-086/) — S12.03
-- [Lesson 087 · S12-L04 · Finding and correcting program errors](web/course-v3/lesson-087/) — S12.04
-- [Lesson 088 · S12-L05 · Testing methods through development](web/course-v3/lesson-088/) — S12.05
-- [Lesson 089 · S12-L06 · Test strategies and test plans](web/course-v3/lesson-089/) — S12.06
-- [Lesson 090 · S12-L07 · Normal, abnormal and boundary test data](web/course-v3/lesson-090/) — S12.07
-- [Lesson 091 · S12-L08 · Corrective, adaptive and perfective maintenance](web/course-v3/lesson-091/) — S12.08
-- [Lesson 092 · S12-L09 · Analysing and amending an existing program](web/course-v3/lesson-092/) — S12.09
+- [Lesson 084 · S12-L01 · Program development life cycles](web/course-v3/section-12/index.html#develop-booking-requirement) — S12.01
+- [Lesson 085 · S12-L02 · Structure charts and module interfaces](web/course-v3/section-12/index.html#develop-module-responsibilities) — S12.02
+- [Lesson 086 · S12-L03 · State-transition diagrams](web/course-v3/section-12/index.html#develop-state-events) — S12.03
+- [Lesson 087 · S12-L04 · Finding and correcting program errors](web/course-v3/section-12/index.html#develop-error-types) — S12.04
+- [Lesson 088 · S12-L05 · Testing methods through development](web/course-v3/section-12/index.html#develop-manual-review) — S12.05
+- [Lesson 089 · S12-L06 · Test strategies and test plans](web/course-v3/section-12/index.html#develop-test-strategy) — S12.06
+- [Lesson 090 · S12-L07 · Normal, abnormal and boundary test data](web/course-v3/section-12/index.html#develop-test-data) — S12.07
+- [Lesson 091 · S12-L08 · Corrective, adaptive and perfective maintenance](web/course-v3/section-12/index.html#develop-maintenance-need) — S12.08
+- [Lesson 092 · S12-L09 · Analysing and amending an existing program](web/course-v3/section-12/index.html#develop-amend-baseline) — S12.09
 
-S12 retains nine lesson routes, 30 base unit keys and 34 objectives. Its beginner classroom journey connects concrete booking materials, prerequisite recall, guided examples, experiments, independent checks and verified past-paper practice. Follow the concept navigation: testing methods lead to data selection in Lesson 090, then test planning in Lesson 089. Suggested 45-minute sessions are flexible. The ten original paper groups assess their documented direct scope; teacher-written checks cover remaining application skills. REV-P2 and the cumulative assessments remain available for consolidation.
+Follow the classroom order from choosing test data in Lesson 090 to planning tests in Lesson 089.
+
+## Paper 2 integrated review
+
+- [Lesson 093 · REV-P2 · Integrated review and pseudocode clinic](web/course-v3/lesson-093/index.html)
+- [Chinese teaching guide for Lessons 049–093](teacher/paper2/index.html)

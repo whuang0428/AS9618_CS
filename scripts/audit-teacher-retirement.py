@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Classify the teaching tree without importing or opening retired teaching files.
+"""Verify the historic Paper 1 retirement and the current formal resources.
 
 The historic snapshot lists the original paths and their SHA-256 digests.
 Only the replacement copies are read now.  Building or testing an isolated
@@ -7,21 +7,25 @@ course is delegated to test-course-cleanup.py.
 """
 import argparse
 from collections import Counter
+import csv
 import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / 'teacher/retirement.tsv'
+TABLE_HASH = '0cd7691cb3fc15fa1e81f77ab8817fb060af24d774ad3a4b8d50bc6124db08bd'
+CURRENT = ROOT / 'dist/retirement/paper1-current.tsv'
 REVIEW = ROOT / 'teacher/deletion-review.tsv'
 FOLDERS = ('web', 'scripts', 'previews', 'docs', 'assessments', 'resources', 'tools')
 OTHER = ('README.md', 'CHAPTER_AUTHORING_GUIDE.md', 'course-v3-map.md',
          'section-5-teaching-review.md', '.github/workflows/deploy-pages.yml')
-DIRECT, MOVE, KEEP, ROUTE = ORDER = ('可直接删除', '迁移后删除', '正式保留', '兼容入口')
+DIRECT, MOVE, KEEP, ROUTE, OTHER_REVIEW = ORDER = ('可直接删除', '迁移后删除', '正式保留', '兼容入口', 'Paper 2 单列')
 HEADER = '分类\t路径\t依据/后续动作\n'
 
 
@@ -85,11 +89,13 @@ def retired(path, copies, original_digest):
 
 
 def active(path, assets):
+    if re.fullmatch(r'web/course-v3/lesson-0(49|[5-8]\d|9[0-2])/index.html', path):
+        return ROUTE, '保留 Paper 2 课号入口与章节定位。'
     if re.fullmatch(r'web/(?:lesson-\d{3}|course-v3/(?:lesson-0(?:0[1-9]|[1-3]\d|4[0-7])|section-2/unit-\d{2}))/index.html', path) or path == 'web/course-v3/section-6/presentation.html':
         return ROUTE, '保留地址和定位。覆盖旧课号、章节锚点、练习及无脚本回退。'
     if path.startswith('web/course-v3/section-7/lessons/'):
         return KEEP, '原地址下的新版阅读与打印页，保留配套样式、练习、中文提示和课堂定位。'
-    if path.startswith('web/course-v3/lesson-048/') or path == 'scripts/curriculum/review-48.json':
+    if path.startswith('web/course-v3/lesson-048/') or path in ('scripts/curriculum/review-48.json', 'scripts/curriculum/review-48-sources.json'):
         return KEEP, 'Paper 1 综合复习。保留八个单元、独立练习及 E064–E066，特别是完整 E065。'
     if re.match(r'web/course-v3/section-[1-8]/', path):
         return KEEP, '正式章内文件。保留主课件、实验、题图、阅读、授权及离线资源。'
@@ -134,13 +140,30 @@ def inventory():
     remaining = sorted(p for p in excluded if (ROOT / p).exists() or (ROOT / p).is_symlink())
     if remaining:
         sys.exit(f'发现 {len(remaining)} 个已退役路径重新出现，请核对 {remaining[:5]}')
+    # The P1 inventory was signed off before the new P2 chapters were installed.
+    # Verify it as an archive and protect all old keep/routes except separately
+    # registered P2 candidates. Never overwrite this snapshot with a current scan.
+    if not TABLE.is_file() or sha256(TABLE) != TABLE_HASH:
+        sys.exit('Paper 1 历史分类表指纹不符，请对照原始归档。')
+    paper2 = set(runpy.run_path(str(ROOT / 'scripts/paper2-retirement.py'))['retirement_register']())
+    if paper2 & (excluded | assets):
+        raise ValueError('Paper 2 单列范围涉及 Paper 1 退役清单或正式资源')
+    with TABLE.open(encoding='utf-8') as source:
+        old_keep = {row['路径'] for row in csv.DictReader(source, delimiter='\t')
+                    if row['分类'] in (KEEP, ROUTE)}
+    current = set(paths())
+    missing = old_keep - paper2 - current
+    if missing:
+        raise ValueError(f'Paper 1 历史保留项或兼容入口缺失 {sorted(missing)}')
     rows = {}
-    for path in sorted(set(paths()) | excluded):
+    for path in sorted(current | excluded):
         if any(ch in path for ch in '\r\n\t'):
             raise ValueError(f'路径不能直接表示为 TSV {path!r}')
         if path in excluded:
             category, reason = retired(path, data['paperCopies'], digests[path])
             rows[path] = category, ('原清单 · ' if path in initial else '扩展清单 · ') + reason
+        elif path in paper2:
+            rows[path] = OTHER_REVIEW, '仅列入 Paper 2 独立核查，不在 Paper 1 已执行清单内。'
         else:
             rows[path] = active(path, assets)
     for asset in contract['assets']:
@@ -152,7 +175,9 @@ def inventory():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--write', action='store_true', help='刷新完整目录，保留已批准的退役核查表')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check', action='store_true', help='只读核对 Paper 1 历史表及正式资源（默认）')
+    mode.add_argument('--write', action='store_true', help='另存当前分类到 dist/retirement/paper1-current.tsv')
     parser.add_argument('--release-status', action='store_true', help='输出未跟踪的现用网页与整课包对照表')
     parser.add_argument('--rehearse', action='store_true', help='运行完整双副本隔离、重建、打包与正式测试')
     args = parser.parse_args()
@@ -173,7 +198,7 @@ def main():
     text = HEADER + ''.join(f'{kind}\t{path}\t{reason}\n' for category in ORDER
                             for path, (kind, reason) in rows.items() if kind == category)
     for title, keys in [('历史与现用合计', rows), ('原清单', batch), ('已退役', excluded),
-                        ('现用', rows.keys() - excluded)]:
+                        ('当前在盘', rows.keys() - excluded)]:
         counts = Counter(rows[p][0] for p in keys)
         print(title, len(keys), ' '.join(f'{k} {counts[k]}' for k in ORDER))
     if (ROOT / '.git').exists():
@@ -185,9 +210,10 @@ def main():
     if not REVIEW.is_file() or REVIEW.read_bytes() != review.encode('utf-8'):
         sys.exit('已批准的退役清单与归档登记不符，停止更新。请对照原始备份。')
     if args.write:
-        TABLE.write_bytes(text.encode('utf-8'))
-    elif not TABLE.is_file() or TABLE.read_bytes() != text.encode('utf-8'):
-        sys.exit(f'{TABLE.name} 与当前快照不一致。请先核查差异，确认后加 --write 更新。')
+        if CURRENT.resolve() != CURRENT:
+            raise ValueError('当前分类报告路径不能经过符号链接')
+        CURRENT.parent.mkdir(parents=True, exist_ok=True)
+        CURRENT.write_bytes(text.encode('utf-8'))
     if args.rehearse:
         subprocess.run([sys.executable, '-B', 'scripts/test-course-cleanup.py'], cwd=ROOT, check=True)
 

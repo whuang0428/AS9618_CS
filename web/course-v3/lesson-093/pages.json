@@ -1,0 +1,102 @@
+[
+  {
+    "id": "review-9",
+    "group": "review-9",
+    "lesson": 93,
+    "title": "Design and trace an algorithm",
+    "phase": "Paper 2 · Review",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-9--transfer",
+    "group": "review-9",
+    "lesson": 93,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-10",
+    "group": "review-10",
+    "lesson": 93,
+    "title": "Choose a data structure",
+    "phase": "Paper 2 · Review",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-10--transfer",
+    "group": "review-10",
+    "lesson": 93,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-11",
+    "group": "review-11",
+    "lesson": 93,
+    "title": "Combine subroutines",
+    "phase": "Paper 2 · Review",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-11--transfer",
+    "group": "review-11",
+    "lesson": 93,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-12",
+    "group": "review-12",
+    "lesson": 93,
+    "title": "Test and amend a program",
+    "phase": "Paper 2 · Review",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-12--transfer",
+    "group": "review-12",
+    "lesson": 93,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e108",
+    "group": "review-12",
+    "lesson": 93,
+    "phase": "Cambridge · E108",
+    "title": "Cambridge 9618/21 · May/June 2025 · 6(a), 6(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e109",
+    "group": "review-12",
+    "lesson": 93,
+    "phase": "Cambridge · E109",
+    "title": "Cambridge 9618/22 · May/June 2024 · 8(a), 8(c)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  }
+]

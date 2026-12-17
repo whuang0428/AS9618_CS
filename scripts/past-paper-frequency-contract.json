@@ -96,7 +96,7 @@
       "11": 12,
       "12": 9
     },
-    "formula": "Actual teaching sequence in curriculum/paper1.json and paper2.json, excluding reviews"
+    "formula": "Actual teaching sequence in scripts/curriculum/paper1.json and paper2/data/s9.json through s12.json, excluding reviews"
   },
   "paperTotals": [
     {

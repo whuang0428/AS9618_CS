@@ -299,12 +299,6 @@ def main() -> None:
     add_tree(files, ROOT / "web/assessments")
     add_tree(files, ROOT / "web/resources")
     files.update(section6_course_files(contract, registered_extracts))
-    files.update(ROOT / 'web/course-v3/shared' / name for name in ('guided-classroom.js', 'guided-classroom.css'))
-    for extension in ("js", "css"):
-        files.update(path for path in (ROOT / "web/course-v3").glob(f"section*.{extension}")
-                     if not path.name.startswith(("section1-","section1.", "section2-", "section2.", "section3-", "section3.", "section4-", "section4.",
-                                               "section5-", "section5.", "section6-", "section6.", "section7-", "section7.",
-                                               "section8-", "section8.")))
     for section in range(1, 13):
         files.add(ROOT / "web/course-v3" / f"section-{section}" / "index.html")
     for lesson in contract["lessons"]:
@@ -318,8 +312,12 @@ def main() -> None:
     # These chapter-local scripts and styles are also needed when the extracted
     # course is opened directly from disk.
     course_dir = ROOT / "web/course-v3"
-    deck_sections = (1, 2, 3, 4, 5, 7, 8)
-    deck_dirs = {course_dir / f"section-{section}" for section in deck_sections}
+    paper2_sections = (9, 10, 11, 12)
+    deck_sections = (1, 2, 3, 4, 5, 7, 8, *paper2_sections)
+    paper2_dirs = {course_dir / f"section-{section}" for section in paper2_sections} | {course_dir / "lesson-093"}
+    files.add(course_dir / "paper2-routes.json")
+    files.update(directory / name for directory in paper2_dirs for name in ("pages.json", "segments.json", "support.json"))
+    deck_dirs = {course_dir / f"section-{section}" for section in deck_sections} | paper2_dirs
     deck_pages = [directory / name for directory in deck_dirs for name in ("index.html", "checks.html")]
     deck_pages.extend(ROOT / lesson["route"] for lesson in contract["lessons"] if lesson["section"] in deck_sections)
     # The optional reading and bilingual lessons load their own local styles and scripts.
@@ -344,7 +342,8 @@ def main() -> None:
     for asset in contract["assets"]:
         files.add(ROOT / asset["path"])
 
-    missing = sorted(str(path.relative_to(ROOT)) for path in files if not path.is_file())
+    # The source manifest is generated above and exists in the ZIP even on a clean checkout.
+    missing = sorted(str(path.relative_to(ROOT)) for path in files if path != source_manifest_path and not path.is_file())
     if missing:
         raise SystemExit(f"Release inputs are missing: {missing}")
     if not registered_extracts.issubset(files):

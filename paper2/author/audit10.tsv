@@ -1,0 +1,47 @@
+原页	原书签	处理	审查依据与课堂检查
+1	booking-number-types	精修	类型表保留单屏，区分带引号的日期和日历值，让学生说明编号 0072 为何不能按整数保存。
+2	booking-declare-and-update	精修	声明与赋值容易混淆，改为按行追踪 Seats，检查声明后未赋值、输出后仍为 4。
+3	e075	保留	E075 已要求独立读字面量，核对布尔值、带引号日期和整数三行，理由仅供讲评。
+4	booking-record-definition	展开	把定义记录类型和创建具体记录分开，再让学生在字段实验中改变付款状态并试填非整数人数。
+5	booking-record-fields--transfer	保留	植物记录更换了场景，要求用点号更新高度，追踪 Rain 为 FALSE 时原浇水状态如何保留。
+6	e076	保留	E076 检查能否写出完整 TYPE 声明，按四组得分条件核对字段名、类型和结束语句。
+7	booking-array-elements	展开	原图赋值后仍为空格，换成有内容的五格数组，再以订单数组示范先取记录后选字段。
+8	booking-array-bounds--experiment	精修	给出读取、覆盖和越界顺序，让学生指出修改第 2 格后哪些下标仍然合法。
+9	booking-one-dimensional-choice	展开	倒序伪代码难直接转为图，补正向读入与反向输出两张循环图，检查退出时 6 和 0 是否被访问。
+10	e078	保留	E078 用更大数组独立画图，核对两次初始化、两条回路及反向输出是否覆盖全部数据。
+11	booking-count-matches	展开	把计数与求和对照后再保留最大值下标，让学生解释全负数时从零开始为何会出错。
+12	booking-find-extremes--transfer	保留	将最大值迁移到最短时间，要求从下界 2 起处理并说明严格比较如何保留首次出现的位置。
+13	booking-two-dimensional-choice	展开	原图标注全空却有 TRUE 赋值，改成可选座位；让学生交换 2 和 3，指出改变的行、列和语句。
+14	booking-nested-traversal--experiment	保留	矩阵逐格追踪已能看见换行，要求在第 2 行第 1 列前预测内层下标和行和变化。
+15	booking-two-dimensional-choice--matrix	展开	嵌套循环前增加零下界计数对比，独立补写行和、总和及重置位置，核对 7、8 与 15。
+16	e077	保留	E077 独立识别维数、分别计数再声明数组，检查两个从零起算的上界均计入。
+17	e079	保留	E079 更换筛选条件，检查学生能否把行号限制与两列任一匹配的括号组合正确。
+18	booking-linear-search-method	精修	提前解释 −1 不能是合法下标，要求区分目标值 3 与它首次出现的位置。
+19	booking-linear-search-code--experiment	精修	先查 3 再查 9，停在失败测试处说明为何没有读取第 6 项。
+20	booking-linear-search-method--search	保留	查找骨架已有双条件与两个分支留空，检验重复值和缺失目标，确保每轮都有进展。
+21	e079l	保留	E079L 比较原程序和可提前停止的查找，要求解释为何后来的匹配不能覆盖首次结果。
+22	booking-bubble-pass	保留	两列数据让学生先指出首个逆序对和随行编号，避免把排序键当作唯一移动的数据。
+23	booking-bubble-complete--experiment	精修	配对实验加上相等键追问，要求核对首趟后两个时间 6 的编号和相对顺序。
+24	booking-bubble-pass--bubble	保留	已分开训练成对交换和终止条件，补写后检查一趟结果、缩界及有序输入的提前退出。
+25	e079b	保留	E079B 独立写完整过程，讲评对照代码行逐项核对九个可得分点及八分上限。
+26	booking-file-persistence	展开	原模式表只给定义，改为从相同文件出发观察三种结果，再追踪 APPEND 增加的一行。
+27	booking-file-read-eof	展开	先辨认中间空行，再对照完整读取循环列出每次 EOF 结果，检查 Ben 后为何不再读取。
+28	booking-file-round-trip--experiment	精修	明确按打开、检查、读取和关闭的次序操作，复位后用相同数据比较追加与覆盖。
+29	booking-file-read-eof--files	保留	两行输入合成一行的骨架已分步，要求解释记录完整的前提和分隔符不能混入字段的原因。
+30	e080	保留	E080 换为三行输入，按题干已有步骤补全缺项，说明怎样区分数据和分隔符。
+31	booking-adt-contract	精修	抽象数据类型改用同一组 A、B 对比不同移除规则，让学生预测每种操作返回谁。
+32	booking-stack-behaviour	展开	原堆叠图未呈现指针，改为连续显示压入 A、压入 B、弹出 B，检查旧值是否仍属栈内。
+33	booking-stack-array--experiment	精修	让学生两次压入后连续三次弹出，记录每次 Top 及返回值，检查空栈被拒时状态保持。
+34	e081	保留	E081 按题设下界重画栈，标出上下指针，并写清栈满及压入成功时的不同返回值。
+35	booking-queue-behaviour	展开	从队尾在末格的实例演示回绕，接着移出队首，要求从 Front 数出仍有效的项目。
+36	booking-queue-circular-array--experiment	精修	给出五次入队、两次出队及再次入队的操作，先预测写入位置再核对计数和双指针。
+37	e082	保留	E082 独立描述两次入队和回绕，检查每个指针变化均对应正确的写入位置。
+38	booking-linked-nodes	展开	使用与实验一致的分散槽位，先跟随 Head 和 Next，再只改数据，区分逻辑位置与物理下标。
+39	booking-linked-middle-operations--experiment	精修	同一位置先更新再回退并插入，比较 Ben 的位置、链长和链接变化。
+40	booking-implementation-guards	展开	用两条指针链分步呈现分配、插入与删除，确保覆盖空闲链接之前已保存后继。
+41	booking-linked-free-list--experiment	精修	在位置 2 插入并删除 Dara，检查两条链恢复，再删除首项观察 Head 的特殊处理。
+42	e083	保留	E083 迁移到新节点名称，检查学生能否保住旧后继并分别更新空闲链和有效链。
+43	e084	保留	E084 把图转成索引表，检查起始指针、空闲指针及空指针是否按题设统一表示。
+44	booking-combine-indexed	保留	单屏按操作选择数据结构，要求给出定位、候位、撤销和重排各自的选择依据。
+45	booking-combine-indexed--part2	展开	转移练习后加同一队列的两种 Rear 定义，学生须说明为何写入相同格却移动顺序不同。
+46	e085	保留	E085 检查能否按卷面约定处理未知栈长、两个转移阶段及每次指针更新。

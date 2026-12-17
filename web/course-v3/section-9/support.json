@@ -1,0 +1,791 @@
+[
+  {
+    "id": "s9-u01--explain",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Explore",
+    "title": "Give the ticket seller instructions that can be followed",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "s9-u01--experiment",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Try it",
+    "title": "Algorithms and abstraction",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u01--summary",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Summary",
+    "title": "Algorithms and abstraction",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u01--check",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u01--transfer",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u02--worked",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Worked example",
+    "title": "What the model cannot tell us",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "s9-u02--experiment",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Try it",
+    "title": "Building an abstract model",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u02--summary",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Summary",
+    "title": "Building an abstract model",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u02--transfer",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u03--summary",
+    "group": "s9-u03",
+    "lesson": 51,
+    "phase": "Summary",
+    "title": "Identifier tables and data types",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u03--check",
+    "group": "s9-u03",
+    "lesson": 51,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u03--transfer",
+    "group": "s9-u03",
+    "lesson": 51,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u04--worked",
+    "group": "s9-u04",
+    "lesson": 52,
+    "phase": "Worked example",
+    "title": "Which way round is the subtraction?",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "s9-u04--summary",
+    "group": "s9-u04",
+    "lesson": 52,
+    "phase": "Summary",
+    "title": "Input, assignment and output",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u04--check",
+    "group": "s9-u04",
+    "lesson": 52,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u04--transfer",
+    "group": "s9-u04",
+    "lesson": 52,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u05--worked",
+    "group": "s9-u05",
+    "lesson": 54,
+    "phase": "Worked example",
+    "title": "Translate a two-output receipt",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "s9-u05--experiment",
+    "group": "s9-u05",
+    "lesson": 54,
+    "phase": "Try it",
+    "title": "Structured English to pseudocode",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u05--summary",
+    "group": "s9-u05",
+    "lesson": 54,
+    "phase": "Summary",
+    "title": "Structured English to pseudocode",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u05--check",
+    "group": "s9-u05",
+    "lesson": 54,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u05--transfer",
+    "group": "s9-u05",
+    "lesson": 54,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u06--summary",
+    "group": "s9-u06",
+    "lesson": 53,
+    "phase": "Summary",
+    "title": "Selection with IF and ELSE",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u06--check",
+    "group": "s9-u06",
+    "lesson": 53,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u06--transfer",
+    "group": "s9-u06",
+    "lesson": 53,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u07--explain",
+    "group": "s9-u07",
+    "lesson": 54,
+    "phase": "Explore",
+    "title": "Draw and follow a simple decision",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "s9-u07--experiment",
+    "group": "s9-u07",
+    "lesson": 54,
+    "phase": "Try it",
+    "title": "Flowchart symbols and labelled branches",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u07--summary",
+    "group": "s9-u07",
+    "lesson": 54,
+    "phase": "Summary",
+    "title": "Flowchart symbols and labelled branches",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u07--check",
+    "group": "s9-u07",
+    "lesson": 54,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u07--transfer",
+    "group": "s9-u07",
+    "lesson": 54,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u08--explain",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Explore",
+    "title": "Combine conditions without changing the rule",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "s9-u08--worked",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Worked example",
+    "title": "Add a cancellation status to entry",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "s9-u08--summary",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Summary",
+    "title": "AND, OR and NOT in compound conditions",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u08--check",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u08--transfer",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u09--experiment",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Try it",
+    "title": "Ordered decisions and updates",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u09--summary",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Summary",
+    "title": "Ordered decisions and updates",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u09--check",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u09--transfer",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u10--summary",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Summary",
+    "title": "FOR loops and running totals",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u10--check",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u10--transfer",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u11--explain",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Explore",
+    "title": "Add only the inputs that qualify",
+    "kind": "sequence",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "s9-u11--summary",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Summary",
+    "title": "Conditional accumulation",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u11--check",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u11--transfer",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u12--summary",
+    "group": "s9-u12",
+    "lesson": 53,
+    "phase": "Summary",
+    "title": "WHILE and sentinel values",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u12--check",
+    "group": "s9-u12",
+    "lesson": 53,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u12--transfer",
+    "group": "s9-u12",
+    "lesson": 53,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u13--summary",
+    "group": "s9-u12",
+    "lesson": 53,
+    "phase": "Summary",
+    "title": "REPEAT and the stopping condition",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u13--transfer",
+    "group": "s9-u12",
+    "lesson": 53,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u14--explain",
+    "group": "s9-u14",
+    "lesson": 54,
+    "phase": "Explore",
+    "title": "Preserve behaviour in all four conversions",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "s9-u14--summary",
+    "group": "s9-u14",
+    "lesson": 54,
+    "phase": "Summary",
+    "title": "Translating between algorithm representations",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u14--transfer",
+    "group": "s9-u14",
+    "lesson": 54,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u15--explain",
+    "group": "s9-u15",
+    "lesson": 54,
+    "phase": "Explore",
+    "title": "Separate waiting from collecting data",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "s9-u15--experiment",
+    "group": "s9-u15",
+    "lesson": 54,
+    "phase": "Try it",
+    "title": "Two phases and changing sentinel rules",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u15--summary",
+    "group": "s9-u15",
+    "lesson": 54,
+    "phase": "Summary",
+    "title": "Two phases and changing sentinel rules",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u15--check",
+    "group": "s9-u15",
+    "lesson": 54,
+    "phase": "Teacher-written · Guided trace",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u15--transfer",
+    "group": "s9-u15",
+    "lesson": 54,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u16--explain",
+    "group": "s9-u16",
+    "lesson": 50,
+    "phase": "Explore",
+    "title": "Give each module a clear responsibility",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "s9-u16--summary",
+    "group": "s9-u16",
+    "lesson": 50,
+    "phase": "Summary",
+    "title": "Decomposition into program modules",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u16--check",
+    "group": "s9-u16",
+    "lesson": 50,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u16--transfer",
+    "group": "s9-u16",
+    "lesson": 50,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u17--summary",
+    "group": "s9-u17",
+    "lesson": 55,
+    "phase": "Summary",
+    "title": "Stepwise refinement",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u17--check",
+    "group": "s9-u17",
+    "lesson": 55,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u17--transfer",
+    "group": "s9-u17",
+    "lesson": 55,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u18--summary",
+    "group": "s9-u18",
+    "lesson": 57,
+    "phase": "Summary",
+    "title": "Tracing a complete transaction",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u18--transfer",
+    "group": "s9-u18",
+    "lesson": 57,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u19--worked",
+    "group": "s9-u19",
+    "lesson": 57,
+    "phase": "Worked example",
+    "title": "What happens either side of a rate change?",
+    "kind": "sequence",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      1
+    ]
+  },
+  {
+    "id": "s9-u19--experiment",
+    "group": "s9-u19",
+    "lesson": 57,
+    "phase": "Try it",
+    "title": "Bands, whole units and calculation order",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u19--summary",
+    "group": "s9-u19",
+    "lesson": 57,
+    "phase": "Summary",
+    "title": "Bands, whole units and calculation order",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u19--check",
+    "group": "s9-u19",
+    "lesson": 57,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u19--transfer",
+    "group": "s9-u19",
+    "lesson": 57,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u20--summary",
+    "group": "s9-u20",
+    "lesson": 57,
+    "phase": "Summary",
+    "title": "Designing and checking a new algorithm",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u20--transfer",
+    "group": "s9-u20",
+    "lesson": 57,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  }
+]

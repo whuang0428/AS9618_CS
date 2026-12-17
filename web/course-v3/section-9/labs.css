@@ -1,0 +1,186 @@
+/* Compact classroom instrument. Keep the controls and the evidence in one reading order. */
+.p2-lab {
+  --ink: #153447; --line: #c9d9db; --muted: #455e6b; --teal: #05645b;
+  --foam: #e4f3ee; --honey: #ffedb4; --paper: #f4f8f8;
+  --lab-code: ui-monospace,"SFMono-Regular",Consolas,monospace;
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.42em;
+  min-width:0; max-width:100%; color:var(--ink); font-size:clamp(17px,1.4vw,22px);
+  line-height:1.32; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.p2-lab * { box-sizing:border-box; min-width:0 }
+.p2-lab [hidden] { display:none !important }
+.p2-lab :is(p,h3,h4,ol,ul,pre,details,fieldset) { margin:0; padding:0; font-size:inherit; line-height:inherit; color:inherit }
+.p2-lab :is(h4,caption) { text-align:left; font-weight:730; padding:.23em 0; color:var(--teal) }
+.p2-lab :is(ol,ul) { padding-left:1.7em }
+.p2-lab :is(code,pre) { background:none; font:95%/1.38 var(--lab-code); color:inherit; white-space:pre-wrap; overflow-wrap:anywhere; border:0; padding:0 }
+.p2-lab :is(label,summary,button) { color:var(--ink); font-size:.91em; line-height:1.24; font-weight:650 }
+.p2-lab :is(input,select,textarea,button) {
+  font-family:inherit; border:1px solid #9db6bc; border-radius:6px; padding:.38em .66em;
+  background:white; max-width:100%; min-height:36px; color:var(--ink); letter-spacing:normal;
+}
+.p2-lab :is(input,select,textarea) { font-size:1em; font-weight:480 }
+.p2-lab label { display:grid; gap:.2em; max-width:100% }
+.p2-lab input[type="number"] { width:8.8em }
+.p2-lab label:has([type="checkbox"]) { display:flex; gap:.38em; align-items:center; min-height:34px }
+.p2-lab input[type="checkbox"] { flex:none; width:1.25em; height:1.25em; min-height:auto; margin:0; accent-color:var(--teal) }
+.p2-lab button { cursor:pointer; white-space:normal; box-shadow:none; text-align:center }
+.p2-lab button:is([data-s9-action="next"],[data-s10-action="next"],[data-s11-action="next"],[data-s12-action="next"],[data-s9-action="reveal"],[data-s10-action="prepare"],[data-s11-action="prepare"],[data-s12-action="prepare"]) { color:white; background:var(--teal); border-color:var(--teal) }
+.p2-lab button:disabled { background:#eef3f4; color:#667681; border-color:#d3dfe1; cursor:default }
+.p2-lab button:not(:disabled):hover { border-color:var(--ink); box-shadow:0 0 0 1px var(--ink) }
+.p2-lab :focus-visible { outline:3px solid #99620a; outline-offset:2px }
+.p2-lab details { border:0; background:transparent }
+.p2-lab details summary { cursor:pointer; color:var(--teal); display:list-item; padding:.2em 0; background:none }
+.p2-lab details[open] { padding:.4em .7em; border-radius:7px; background:var(--paper) }
+.p2-lab details[open] summary { margin-bottom:.4em }
+.p2-lab details[open] p { margin-top:.4em; color:var(--muted); font-size:.94em }
+.p2-lab :is(.s9-lab-controls,.s10-controls,.s11-lab-controls,.s12-lab-controls,.s11-lab-fields,.s12-lab-fields,.lab-tools,.lab-replay) { display:flex; align-items:flex-end; flex-wrap:wrap; gap:.4em .6em }
+.p2-lab :is(.s11-lab-controls,.s12-lab-controls,.lab-replay,.lab-tools) { align-items:center }
+.p2-lab .lab-tools { gap:.15em 1.25em; justify-content:space-between }
+.p2-lab .lab-tools:has(details[open]) { display:grid; grid-template-columns:minmax(0,1fr) }
+.p2-lab .lab-inputs { flex:1; color:var(--muted); font-size:.91em }
+.p2-lab .lab-tools details[open] ~ .lab-inputs { display:none }
+.p2-lab :is(.s9-lab-prediction,.s10-prediction,.s11-lab-prediction,.s12-lab-prediction) { padding:.4em .72em; border-radius:0 6px 6px 0; background:#fff7dc; color:#593b15; border-left:4px solid #c08324 }
+.p2-lab :is(.s11-lab-console,.s12-lab-console) { display:grid; gap:.36em }
+.p2-lab :is(.s9-lab-status,.s10-progress,[data-s11-role=progress],[data-s12-role=progress]) { font-size:.87em; color:var(--muted); font-weight:620 }
+.p2-lab [role="status"][data-error=true],.p2-lab [role="status"][data-rejected=true] { color:#8f2918; font-weight:650 }
+.p2-lab :is(.s11-lab-grid,.s12-lab-grid,.s9-lab-grid,.s10-columns) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85em; align-items:start }
+.p2-lab table { width:100%; min-width:0; max-width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); margin:0; font-size:.94em; line-height:1.24; color:var(--ink) }
+.p2-lab table :is(th,td) { padding:.26em .48em; text-align:left; vertical-align:middle; font:inherit; font-weight:480; color:inherit; border:1px solid var(--line); white-space:normal; background:white; letter-spacing:0; text-transform:none; width:auto }
+.p2-lab table th { font-weight:680; background:var(--paper) }
+.p2-lab table thead th { background:var(--foam); color:#114e46 }
+.p2-lab table :is(.is-changed,.is-focus,.s12-transition-taken) { background:var(--honey); box-shadow:inset 4px 0 #a6640b; font-weight:690 }
+.p2-lab :is(.s9-lab-code,.s11-lab-code,.s12-lab-code,.s9-english-steps) { padding:.47em .25em; background:var(--paper); border-radius:7px; border:1px solid var(--line); overflow:auto; max-height:clamp(220px,38vh,550px); overscroll-behavior:auto }
+.p2-lab :is(.s11-lab-code,.s12-lab-code) ol { padding-left:2.3em }
+.p2-lab :is(.s11-lab-code,.s12-lab-code) li::marker { color:var(--muted); font:500 .82em var(--lab-code) }
+.p2-lab :is(.s11-lab-code,.s12-lab-code) li,.p2-lab .s9-code-line { padding:.065em .45em; min-height:1.44em }
+.p2-lab :is(li.is-current,.s9-code-line[data-current=true]) { background:var(--honey); color:#372301; box-shadow:inset 4px 0 #a6640b }
+.p2-lab .lab-trace { overflow-x:auto }
+.p2-lab .lab-trace table { width:100%; font-size:.89em; white-space:normal }
+.p2-lab .lab-trace tbody tr:last-child th { color:#694415; background:var(--honey) }
+@media(max-width:760px) {
+  .p2-lab { font-size:16px; gap:.38em }
+  .p2-lab :is(.s11-lab-grid,.s12-lab-grid,.s9-lab-grid,.s10-columns) { grid-template-columns:minmax(0,1fr); gap:.32em }
+  .p2-lab :is(.s9-lab-controls,.s10-controls,.s11-lab-controls,.s12-lab-controls,.s11-lab-fields,.s12-lab-fields,.lab-replay) { gap:.36em }
+  .p2-lab :is(button,summary) { font-size:.91em; padding:.4em .45em }
+  .p2-lab table { font-size:.88em }
+  .p2-lab table :is(th,td) { padding:.2em .24em }
+  .p2-lab :is(.s9-lab-code,.s11-lab-code,.s12-lab-code,.s9-english-steps) { max-height:19vh }
+  .p2-lab .lab-tools { align-items:start; gap:.14em .62em }
+}
+@media print {
+  .p2-lab { font-size:11pt }
+  .p2-lab :is(button,.lab-tools,.s9-lab-controls,.s10-controls,.s11-lab-notes,.s12-lab-notes) { display:none }
+  .p2-lab :is(.s9-lab-code,.s11-lab-code,.s12-lab-code,.s9-lab-flow,.lab-trace) { overflow:visible; max-height:none }
+}
+.p2-lab small { display:inline; margin:0; font-size:.84em }
+.p2-lab button:disabled { opacity:1 }
+.p2-lab table :is(th,td) { overflow-wrap:break-word }
+.p2-lab.s9-lab .s9-lab-code pre { font-family:var(--lab-code); font-size:.94em }
+.experiment .lab-task { margin:0; padding:0; border:0; background:transparent }
+.experiment .lab-task summary { font-size:16px; font-weight:650; color:var(--pine); margin-bottom:.2em }
+.experiment .lab-task:not([open]) { float:right; clear:right; position:relative; z-index:1; margin-left:1em }
+.experiment .lab-task[open]:not(:has(+ .is-running)) summary { display:none }
+.experiment .lab-task[open] summary { display:list-item }
+.experiment .canvas:has(.p2-lab.is-running) .overline { display:none }
+.experiment .canvas:has(.p2-lab.is-running) h1 { margin-right:3em; display:inline }
+.experiment .canvas .lab-task:not([open]) summary { padding:.3em .5em }
+@media(max-width:760px) {
+  .p2-lab .lab-tools .lab-inputs { font-size:.86em }
+  .experiment .canvas:has(.p2-lab.is-running) h1 { font-size:17px; margin-right:0 }
+  .p2-lab.is-running .lab-tools,.p2-lab.is-running .lab-tools .lab-inputs { line-height:1.18 }
+  .p2-lab.is-running .lab-tools .lab-inputs { flex-basis:auto }
+}
+@media print {
+  .experiment .lab-task summary { display:none }
+  .experiment .lab-task .lab-prompt { display:block }
+}
+.experiment .p2-lab { clear:both; width:100% }
+.experiment .canvas .lab-task:not([open]) { margin-left:0 }
+.p2-lab .is-compact table tbody tr:last-child th { background:var(--paper); color:var(--ink) }
+.p2-lab .is-compact table thead th:last-child { background:var(--honey); color:#694415 }
+.p2-lab :is([data-s11-role=variables],[data-s12-role=variables]) table :is(th,td) { overflow-wrap:anywhere }
+@media(max-width:760px) {
+  .p2-lab.is-running .lab-inputs { font-size:.87em }
+  .p2-lab.is-running .lab-tools { flex-wrap:nowrap }
+  .p2-lab.s9-lab .lab-trace table { font-size:.87em }
+  .p2-lab.s9-lab .lab-trace table :is(td,th) { padding:.13em .26em }
+}
+@media(max-width:760px) {
+  .p2-lab .lab-tools>details:not([open]) { min-width:max-content }
+}
+
+.p2-lab.s9-lab fieldset { border:1px solid var(--line); border-radius:6px; padding:.35em .75em }
+.p2-lab.s9-lab legend { padding:0 .4em; font-weight:680; color:var(--teal) }
+.p2-lab.s9-lab fieldset .s9-lab-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr)); gap:.1em .6em }
+.p2-lab.s9-lab fieldset label { font-weight:480 }
+.p2-lab.s9-lab .s9-lab-controls { margin:.2em 0 }
+.p2-lab.s9-lab .s9-step-controls .s9-lab-controls { margin:0 }
+.p2-lab.s9-lab .s9-lab-output { display:grid; grid-template-columns:minmax(0,1fr); gap:.45em }
+.p2-lab.s9-lab .s9-lab-table { overflow:auto }
+.p2-lab.s9-lab .s9-lab-grid.s9-representation-grid { grid-template-columns:minmax(0,1fr); gap:.35em }
+.p2-lab.s9-lab .s9-lab-grid.s9-representation-grid[data-view=both] { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+.p2-lab.s9-lab .s9-lab-grid.s9-combined:has(.s9-representation-grid[data-view=both]) { grid-template-columns:1.9fr 1fr }
+.p2-lab.s9-lab .s9-lab-flow { max-height:39vh; overflow:auto; border:1px solid var(--line); border-radius:7px; background:#fff }
+.p2-lab.s9-lab .s9-lab-flow svg { display:block; width:100%; min-width:680px; height:auto }
+.p2-lab.s9-lab .s9-lab-flow .s9-flow-wide { min-width:920px }
+.p2-lab.s9-lab .s9-lab-code pre { white-space:normal; font:inherit }
+.p2-lab.s9-lab .s9-code-line { display:block; white-space:pre-wrap }
+.p2-lab.s9-lab .s9-output-console { margin:.45em 0; background:var(--foam); padding:.45em .62em; border-radius:6px }
+.p2-lab.s9-lab .s9-lab-note { color:var(--muted); font-size:.93em }
+@media(max-width:850px) {
+  .p2-lab.s9-lab .s9-lab-grid.s9-combined:has(.s9-representation-grid[data-view=both]) { grid-template-columns:minmax(0,1fr) }
+  .p2-lab.s9-lab .s9-lab-flow { max-height:19vh }
+  .p2-lab.s9-lab .s9-lab-flow svg { min-width:558px }
+  .p2-lab.s9-lab .s9-lab-flow .s9-flow-wide { min-width:780px }
+}
+.p2-lab.s9-lab button.chart-open { margin-left:.65em; font-size:1em; color:var(--teal) }
+.p2-flow-dialog { width:min(95vw,1150px); max-height:96dvh; padding:12px; background:white; border:0; border-radius:10px }
+.p2-flow-dialog header { display:flex; align-items:center; gap:10px; margin-bottom:8px; justify-content:end }
+.p2-flow-dialog header strong { flex:1; font:600 clamp(14px,1.4vw,20px) ui-monospace,monospace }
+.p2-flow-dialog header button { min-height:34px; flex:none }
+.p2-flow-dialog>div { overflow:auto; max-height:76dvh }
+.p2-flow-dialog svg { display:block; width:100%; height:auto; max-height:76dvh }
+.p2-flow-dialog.magnified svg { min-width:1100px; max-height:none }
+.p2-flow-dialog.magnified svg.s9-flow-wide { min-width:1420px }
+
+.s9-gates,.s9-markers,.s9-parking { gap:2vw; font-size:.93em }
+.s9-rule { fill:var(--ink); font-size:18px; text-anchor:middle }
+.s9-rule .io,.s9-rule .diamond,.s9-rule rect,.s9-rule .s9-arrow { stroke:var(--pine); stroke-width:2; fill:none }
+.s9-rule .diamond { fill:#ffefc6 }
+.s9-rule .io { fill:#e3f1dc }
+.s9-rule .traced path,.s9-rule path.traced { stroke:#b54916; stroke-width:4 }
+.s9-rule .traced text { font-weight:650 }
+.s9-gates .s9-choices,.s9-parking .s9-choices { display:flex; flex-wrap:wrap; align-items:center; gap:.6em; margin:.82em 0 }
+.s9-gates select { font-size:.93em; color:var(--ink); padding:.32em .45em; border:1px solid #688576; border-radius:5px; background:white }
+.s9-gates [role=status] { min-height:2.9em; background:#e8efe3; padding:.5em .65em; border-left:4px solid var(--pine) }
+.s9-stream { display:flex; gap:.42em; margin:.8em 0 }
+.s9-stream b { background:#e8efe3; border-bottom:3px solid var(--pine); text-align:center; padding:.35em 1em }
+.s9-parking p+p { margin:.7em 0 }
+.s9-parking label,.s9-meter div:first-child { display:flex; flex-wrap:wrap; justify-content:space-between; font-weight:650; gap:.4em }
+.s9-parking input { width:100%; accent-color:var(--pine); min-height:30px }
+.s9-meter { padding:1.2em; border-radius:10px; background:#eef3e7; border:1px solid var(--line) }
+.s9-meter output { display:block; margin-top:.75em; font-weight:600; color:var(--pine) }
+.s9-hours { display:flex; gap:4px; margin:.9em 0 }
+.s9-hours span { display:grid; flex:1; background:#fff; border-radius:4px; text-align:center }
+.s9-hours b { font-size:.82em; font-weight:500; padding:.35em }
+.s9-hours i { display:block; background:var(--pine); height:2.5em; border-radius:4px 4px 0 0 }
+.s9-hours span:nth-child(4) { outline:2px dashed #a45123; outline-offset:1px }
+@media(max-width:810px) {
+  .s9-gates,.s9-parking,.s9-markers { gap:16px; grid-template-columns:minmax(0,1fr) }
+  .s9-stream b { flex:1; padding:.4em .2em }
+  .s9-hours b { padding:.3em .1em }
+  .s9-meter { padding:.85em }
+}
+
+
+.s9-shows { font-size:.94em; gap:3vw }
+.s9-shows .s9-choices { display:flex; gap:1.25em; margin:.8em 0 }
+.s9-shows select { padding:.2em .45em; background:white; border:1px solid var(--line); border-radius:.25em }
+.s9-shows figcaption { display:flex; justify-content:space-between; padding:.5em 0; font-weight:650 }
+.s9-performance { display:grid; grid-template-columns:1em minmax(0,1fr) 3em; gap:.6em; align-items:center; padding:.65em .42em; border:2px solid transparent }
+.s9-performance.selected { border-color:var(--pine); background:#ecf2df; border-radius:.3em }
+.s9-performance span { display:grid; grid-template-columns:repeat(8,1fr); gap:4% }
+.s9-performance i { display:grid; place-items:center; aspect-ratio:1; line-height:1; border:1.5px solid var(--pine); border-bottom-width:4px; border-radius:32% 32% 10% 10%; background:#fdfbf7; font-style:normal }
+.s9-performance i:empty { background:var(--lime) }
+.s9-shows [role=status] { border-top:1px solid var(--pine); padding:.65em 0; min-height:5.5em }
+@media(max-width:500px){.s9-performance { font-size:16px }.s9-performance span { gap:2% }}

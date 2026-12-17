@@ -1,0 +1,47 @@
+原页	原书签	处理	审查依据与课堂检查
+1	program-booking-data	展开	原表只给类型，增设赋值前后与双渠道调价示例，要求学生指出哪些值尚未赋值以及调价要改哪一行。
+2	e087	保留	邮资题能检验迁移，要求写出常量名称以外三个不同好处，检查是否重复解释同一点。
+3	program-booking-assignment	精修	补上屏幕提示并区分输入与显示，要求写出输入 3 后的两个输出及顺序。
+4	program-booking-assignment--experiment	精修	说明实验直接赋初值的差别，先改为 6 再回退一步，定位被改写的变量。
+5	program-booking-arithmetic	展开	原表没有整组与余数的对应关系，改用可调时间尺跨过 59 和 60，要求复算整小时与余分。
+6	program-booking-comparisons	展开	原例缺少逻辑化简，补判定中间值和互斥条件，要求分别给出本次结果与所有输入下的等价式。
+7	program-booking-logic--experiment	精修	先固定座位数只改付款状态，再超过余位一张，逐项核对 Valid、Confirm 与 Attention 的关系。
+8	e088	保留	保留布尔表和最简式两个考法，要求分开提交逐行真值及含标识符的化简结果。
+9	program-booking-if	展开	原表直接给最终输出，改为先判断内层是否执行，再逐步跟踪 0、刚好够和超额三种请求。
+10	program-booking-if--part2	展开	原 CASE 无重叠区间，补 1 至 3 与单值 2 的冲突，要求说明不可达原因并调整顺序。
+11	e090	保留	真题分开考查范围被先前标签覆盖和所有值均有去向，要求分别说明两处赋值不能执行的原因。
+12	program-booking-for-bounds	展开	原页直接进入负步长，补默认递增、末次通过和首个越界值，要求对照两个循环写出执行序列。
+13	program-booking-for-step--experiment	精修	明确以 6 为起点，比较终点 0 与 1，要求区分执行次数和累计数值。
+14	program-booking-nested-for	展开	原表压缩了内层重启与求和索引，补逐格访问次序、布尔数组初始化和配对示范，要求解释为何不同组合可写同一格。
+15	program-booking-nested-for--experiment	精修	将暂停点定在第二排首座输出前，要求报出行列及已经完成的访问次数。
+16	e091	保留	先在纸上推出最大得分再决定数组上界，检查全表初值、两种步长以及下标表达式。
+17	program-booking-while	展开	原表看不到第二次读入的作用，补前测追踪实验，要求比较首项为 0 与末项为 0 的读取数和累加数。
+18	program-booking-while--part2	精修	改用与实验一致的变量名和合法区间，要求说明首次读入为何不能省略。
+19	program-booking-repeat--experiment	精修	让学生先试单个 6 再试 0、7、3，解释 UNTIL 为真与 WHILE 为真时控制流有何不同。
+20	program-booking-loop-choice	精修	强调可有多种合适循环，要求用输入次数或首次测试位置为所选循环给出理由。
+21	e093	保留	真题接受两种合理的条件循环，让学生按题干给出一种选择并说明停止信号。
+22	program-booking-attempt-limit	展开	原页只给代码就转画图题，补有向回路和两个出口，要求沿两条路径指出未读输入及最后一个合法下标。
+23	e092	保留	保留空白流程图独立作答，检查信号值不入数组、写满即止以及下标何时更新。
+24	program-booking-structured-english	展开	原页并列给成品代码和图，改先读结构化英语起草，再按图核对并区分正数个数和正数之和。
+25	e086	保留	保留第 9 章真题再练，要求脱离示范检查声明、循环、提示、累加与最终输出位置。
+26	program-booking-numeric-routines	精修	原表只给三个样本，换成六段取值区间，要求解释 5.99 得 6 且最终不可能得到 7。
+27	program-booking-numeric-routines--transfer	保留	偶数转盘考查范围变换，要求用最小和最大可能整数验证表达式。
+28	program-booking-string-positions	展开	原表缺字符位置，补索引图与可调截取实验，要求把长度从 4 改为 2 并保留前导零。
+29	program-booking-string-positions--strings	保留	提取重组已有留空与不同长度验证，要求用 AB9 检查是否误把数字长度写死。
+30	program-booking-supplied-interface--transfer	展开	陌生接口前补从内向外求值示例，换成从 0 编号的规则，要求按给定参数顺序定位字符。
+31	e089	保留	混合表达式题检验对插页的使用，要求给出内层截取结果并检查连接后的实际长度。
+32	program-booking-procedure	展开	原页直接使用两个参数，补无参入口和调用返回顺序，要求对照实参、形参并定位恢复执行的那一行。
+33	program-booking-by-value	展开	补单参数调用追踪，区分局部副本与同一存储位置，要求从初值 7 预测调用者的结果。
+34	program-booking-by-reference--experiment	精修	同一赋值后立即暂停，要求指出哪列回写调用者以及该变化对后续循环判断的影响。
+35	e094	保留	原题追踪循环变量的意外修改，要求分别解释运行逻辑与编译器不能发现该问题的原因。
+36	program-booking-function-return	展开	原表混合返回值与显示值，增设双参数调用，分别在返回、赋值与输出处检查调用者状态。
+37	program-booking-function-return--func	保留	去空格函数已有完整构造与逐字符轨迹，要求改测空文本和末字符保留，判断何时可以返回。
+38	e095	保留	独立编写字符计数函数，检查形参类型、大小写、完整扫描和循环结束后的返回值。
+39	program-booking-return-paths	展开	仅用布尔数组不足以支撑记录更新，补空姓名记录的字段赋值，要求在成功返回前写完目标行。
+40	e096	保留	用首格空、末格空和全满三组输入核验写入次数、搜索边界及两种返回路径。
+41	program-booking-repeated-decisions	展开	原表缺实际代码，改用合并同条件判断和一次遍历求两值，要求指出什么改动会使合并失效。
+42	program-booking-invariant--experiment	精修	比较 0、1、3 份收据各自的乘法次数与输出次数，要求解释零份时保护条件的作用。
+43	program-booking-complete-design	精修	保留简短接口表，先让学生标明每次调用接收什么以及哪些量跨调用保留。
+44	program-booking-complete-design--booking	保留	综合程序已有验证、更新及独立留空，要求圈出三次成功录入后仍未读取的第六项。
+45	program-booking-complete-interfaces--experiment	精修	按每次调用核对 0、3、7、2、4 的累计状态，要求将有效笔数、座位总数和团体笔数分开。
+46	e097	保留	猜数题独立检验跨情境组合，要求检查随机数只生成一次、上下界、两种反馈与相等退出。

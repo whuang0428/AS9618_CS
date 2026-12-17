@@ -152,7 +152,8 @@
   function lesson(l,part) {
     const item=lessons[l];
     const s=item.s;
-    const neighbor=(n,txt)=>lessons[n]?`<a href="#lesson/${n}">${txt} · ${num(n)} ${lessons[n].name}</a>`:'<span></span>';
+    const neighbor=(n,txt)=>lessons[n]?`<a href="#lesson/${n}">${txt} · ${num(n)} ${lessons[n].name}</a>`:
+      n===49?'<a href="paper2/index.html#lesson/49">下一课 · 049 Paper 2</a>':'<span></span>';
     main.innerHTML=`<div class="layout"><aside class="rail"><a class="crumb" href="#chapter/${s}">← ${sectionName(s)} · ${s===9?'Paper 1':chapters[s][0]}</a>
       <div class="rail-links">${item.segments.map(seg=>`<a href="${route(seg)}" data-part="${seg.part}"><span>${pad(seg.part)}</span>${esc(seg.title)}</a>`).join('')}</div>
       <div class="rail-bottom"><a href="#home">查找其他课号</a>${s!==9?`<a href="#goals/${s}">本章目标</a><a href="#audit/${s}">本章审查</a>`:''}</div></aside>
@@ -225,7 +226,7 @@
       <div class="pagelinks">${m.anchors.map(id=>{
         const p=teaching[id];
         return outside(p.href,'第 '+num(p.lesson)+' 课 · '+p.title);
-      }).join('')}</div></div></details>`,
+      }).join('')}${m.ref.startsWith('9618/2')?`<a href="paper2/index.html#marking/${encodeURIComponent(m.ref)}">Paper 2 教案</a>`:''}</div></div></details>`,
       (m,k)=>(!$('#paper').value||m.ref.startsWith('9618/'+$('#paper').value))&&
         (!$('#usage').value||m.selected===($('#usage').value==='yes'))&&
         match([m.ref,m.criteria,...m.anchors,...m.anchors.map(id=>teaching[id].title)],k));
@@ -289,10 +290,10 @@
     const groups=[...new Set(rows.map(r=>r[0]))];
     const count=name=>rows.filter(r=>r[0]===name).length;
     const label=group=>group.endsWith('删除')?'已退役 · 原分类「'+group+'」':group;
-    main.innerHTML=intro('Retirement　/　2026-12-14','文件退役',
+    main.innerHTML=intro('Retirement　/　2026-12-14','第 1–8 章文件退役记录',
       `已按批准清单和 SHA-256 删除 ${(count('可直接删除')+count('迁移后删除')).toLocaleString('en-US')} 个旧文件。保留 ${count('正式保留').toLocaleString('en-US')} 个正式文件、${count('兼容入口')} 个兼容入口及本地备份。`)+
       `<div class="actions"><a href="deletion-review.tsv" download>下载已执行清单及 SHA-256 ↓</a><a href="retirement.tsv" download>原始分类与依据 ↓</a><a href="release-check.tsv" download>未跟踪文件与整课包对照 ↓</a><a href="#report/retirement">查看删除后验证</a></div>
-      <div class="notice"><b>清单保留删除前的分类和核查依据</b><p>两个退役组均已归档并移除。完整课程和第 6 章重新生成后，学生离线包与删除前逐字节一致。备份单独保管，不随课件分发。</p></div>
+      <div class="notice"><b>此处仅展示第 1–8 章退役时的历史清单</b><p>第 9–12 章和第 093 课的替换需另行核对清单。此前两个退役组均已归档并移除。备份单独保管，不随课件分发。</p></div>
       <div class="filters">${filter('group','文件分类',options([['','全部分类'],...groups.map(v=>[v,label(v)+' · '+count(v)])]))}${search('查找文件','路径或保留依据')}</div>`+resultBox;
     listing(rows,([group,path,why])=>`<div class="file">${badge(group.endsWith('删除')?'已退役':group)}<div><code>${esc(path)}</code><p>${group.endsWith('删除')?'原分类「'+group+'」 · 原审核依据　':''}${esc(why)}</p></div></div>`,
       (row,k)=>(!$('#group').value||row[0]===$('#group').value)&&match(row,k));
@@ -303,6 +304,7 @@
     window.onscroll=null;
     const [page,a,b]=location.hash.slice(1).split('/');
     const n=Number(a),s=chapters[n]&&n<9?n:'';
+    if(page==='lesson'&&Number.isInteger(n)&&n>=49&&n<=93)return location.replace('paper2/index.html#lesson/'+n);
     let name='home';
     scrollTo(0,0);
     if(page==='chapter'&&chapters[n]) chapter(n);

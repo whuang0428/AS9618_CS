@@ -1,0 +1,48 @@
+.p2-lab.s12-lab .s12-lab-stages { display:flex; flex-wrap:wrap; gap:.35em .76em; border-bottom:1px solid var(--line) }
+.p2-lab.s12-lab .s12-lab-node { padding:.25em .4em; display:inline-block; font-weight:650; color:var(--muted); border-bottom:3px solid transparent }
+.p2-lab.s12-lab .s12-lab-node small { display:none }
+.p2-lab.s12-lab .s12-lab-node.is-current { background:var(--honey); color:var(--ink); border-color:#a6640b }
+.p2-lab.s12-lab .s12-lab-tree { text-align:center }
+.p2-lab.s12-lab .s12-lab-tree .s12-lab-node { border:1px solid #90afb7; border-radius:6px }
+.p2-lab.s12-lab .s12-lab-tree-branches { display:block; width:100%; height:auto; max-height:44px; color:var(--teal) }
+.p2-lab.s12-lab .s12-lab-children { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); justify-items:center }
+.p2-lab.s12-lab .s12-lab-tree-links { display:none }
+.p2-lab.s12-lab .s12-lab-grid { grid-template-columns:minmax(0,1.64fr) minmax(0,1fr) }
+.p2-lab.s12-lab .s12-lab-grid>section>h4:first-child { display:none }
+.p2-lab.s12-lab .s12-lab-table { overflow:auto }
+.p2-lab.s12-lab .s12-transition-matrix small { display:inline-block; margin-left:.5em; font-size:.84em; color:var(--teal); font-weight:650 }
+.p2-lab.s12-lab .s12-lab-flow { border-left:4px solid var(--teal); background:var(--paper); padding:.35em .58em }
+.p2-lab.s12-lab .s12-lab-step-title { padding:0 }
+.p2-lab.s12-lab .s12-lab-artifact { margin-bottom:.3em }
+.p2-lab.s12-lab td.s12-lab-fail { border-left:3px solid #ac3514; color:#812404; font-weight:690; background:#ffece6 }
+.p2-lab.s12-lab td.s12-lab-pass { color:#095240; font-weight:690; background:var(--foam) }
+.p2-lab.s12-lab .s12-lab-output { padding:0; display:flex; flex-wrap:wrap; gap:.5em; list-style:none }
+@media(max-width:760px) {
+  .p2-lab.s12-lab .s12-lab-grid { grid-template-columns:minmax(0,1fr) }
+  .p2-lab.s12-lab .s12-transition-matrix small { display:block; margin-left:0 }
+  .p2-lab.s12-lab .s12-lab-stages { font-size:.9em; gap:0 .1em }
+  .p2-lab.s12-lab .s12-lab-tree { font-size:.8em }
+}
+.p2-lab.s12-lab .s12-machine { overflow:auto; background:var(--paper); border-radius:6px }
+.p2-lab.s12-lab .s12-machine svg { display:block; margin:auto; width:100%; max-width:712px; min-width:570px; height:auto }
+.p2-lab.s12-lab .s12-machine svg :is(rect,path) { fill:white; stroke:#155849; stroke-width:2.5 }
+.p2-lab.s12-lab .s12-machine svg text { font:600 20px Arial; text-anchor:middle; fill:var(--ink) }
+.p2-lab.s12-lab .s12-machine svg path { fill:none }
+.p2-lab.s12-lab .s12-machine svg .here rect { fill:var(--honey); stroke:#965613; stroke-width:4 }
+.p2-lab.s12-lab .s12-machine svg .travelled path { stroke:#965613; stroke-width:5 }
+.p2-lab.s12-lab .s12-machine svg .travelled text { fill:#824208; font-weight:800 }
+.p2-lab.s12-lab [data-s12-role=variables] table :is(th,td) { padding:.15em .3em }
+.p2-lab.s12-lab .s12-lab-table table :is(th,td) { padding:.17em .34em }
+.p2-lab.s12-lab .s12-machine svg.s12-mobile { display:none }
+.p2-lab.s12-lab .s12-lab-grid>section:first-child:has(.s12-lab-table) { display:flex; flex-direction:column }
+.p2-lab.s12-lab .s12-lab-grid>section:first-child:has(.s12-lab-table) [data-s12-role=table] { order:-1 }
+.p2-lab.s12-lab .s12-lab-table :is(td,th) { overflow-wrap:normal }
+@media(max-width:760px) {
+  .p2-lab.s12-lab .s12-machine svg:not(.s12-mobile) { display:none }
+  .p2-lab.s12-lab .s12-machine svg.s12-mobile { display:block; min-width:0; max-width:400px }
+  .p2-lab.s12-lab .s12-machine svg.s12-mobile text { font-size:15px }
+  .p2-lab.s12-lab .s12-machine svg.s12-mobile .here text { font-weight:780 }
+  .p2-lab.s12-lab .s12-lab-table table { font-size:13.5px }
+  .p2-lab.s12-lab .s12-lab-table table :is(th,td) { padding:.25em .1em }
+  .p2-lab.s12-lab .s12-lab-visual:has(.s12-lab-stages) { display:none }
+}

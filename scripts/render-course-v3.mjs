@@ -7,7 +7,6 @@ const section5Only = process.argv.includes("--section5");
 const section4Only = process.argv.includes("--section4");
 const section3Only = process.argv.includes("--section3");
 if (!section7Only && !section6Only && !section5Only && !section4Only && !section3Only && !process.argv.includes("--section2") && !process.argv.includes("--section1") && !process.argv.includes("--section8") && !process.argv.includes("--section9") && !process.argv.includes("--section10") && !process.argv.includes("--section11") && !process.argv.includes("--section12")) await import("./generate-resource-hub.mjs");
-import { mechanismDiagramFiles } from "./course-v3-mechanism-diagrams.mjs";
 import { imageDimensions } from "./image-dimensions.mjs";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,7 +14,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { courseV3Lessons, courseV3Meta, sectionMeta, unitMaterials } from "./active-course.mjs";
-import illustrations from "./curriculum/illustrations.json" with {type:"json"};
+import { publishPaper2, paper2Assets } from "../paper2/course.mjs";
 import { renderChecks } from './active-checks.mjs';
 import { renderSection7Reading } from "./active-reading7.mjs";
 import { officialAsMapping } from "./syllabus-official-as-mapping.mjs";
@@ -31,14 +30,6 @@ import { section4DeckAssets } from "./course-v3-section4-deck-contract.mjs";
 import { renderSection4LessonRedirect, renderSection4LegacyRedirect } from "./course-v3-section4-redirects.mjs";
 import { section5DeckAssets } from "./course-v3-section5-deck-contract.mjs";
 import { renderSection5LessonRedirect, renderSection5LegacyRedirect } from "./course-v3-section5-redirects.mjs";
-import { section11Assessments } from "./course-v3-section11-assessments.mjs";
-import { section11DiagramFiles } from "./course-v3-section11-diagrams.mjs";
-import { section9DiagramFiles } from "./course-v3-section9-diagrams.mjs";
-import { section10DiagramFiles } from "./course-v3-section10-diagrams.mjs";
-import { section12DiagramFiles } from "./course-v3-section12-diagrams.mjs";
-import { section12ClassroomFigures } from "./course-v3-section12-classroom-figures.mjs";
-import { section12Assessment, section12MockQuestions } from "./course-v3-section12-assessments.mjs";
-import { section10Assessments } from "./course-v3-section10-content.mjs";
 import { section6DeckAssets } from "./course-v3-section6-deck-contract.mjs";
 import { renderSection6Reading } from './course-v3-section6-reading.mjs';
 import { renderSection6LessonRedirect, renderSection6LegacyRedirect, renderSection6PresentationRedirect } from "./course-v3-section6-redirects.mjs";
@@ -46,72 +37,15 @@ import { section7DeckAssets } from "./course-v3-section7-deck-contract.mjs";
 import { renderSection7LessonRedirect, renderSection7LegacyRedirect } from "./course-v3-section7-redirects.mjs";
 import { section8DeckAssets } from "./course-v3-section8-deck-contract.mjs";
 import { renderSection8LessonRedirect, renderSection8LegacyRedirect } from "./course-v3-section8-redirects.mjs";
-import { renderSection9Classroom, renderSection9Overview, section9GroupObjectives, section9PapersForLesson } from "./course-v3-section9-classroom.mjs";
-import { section9Journey, section9Sessions, section9PaperCoverageNotes } from "./course-v3-section9-journey.mjs";
-// A Section 9 rebuild does not evaluate another classroom that may be in progress.
-const { renderSection10Classroom, renderSection10Overview, section10GroupObjectives, section10PapersForLesson } = process.argv.includes('--section9') ? {} : await import("./course-v3-section10-classroom.mjs");
-const { section10Journey = {}, section10Sessions, section10PaperCoverageNotes } = process.argv.includes('--section9') ? {} : await import("./course-v3-section10-journey.mjs");
-
-const section11Enabled = !['--section3', '--section2', '--section1', '--section8', '--section9', '--section10', '--section12'].some(flag => process.argv.includes(flag));
-const { renderSection11Classroom, renderSection11Overview, section11GroupObjectives, section11PapersForLesson } = section11Enabled ? await import("./course-v3-section11-classroom.mjs") : {};
-const { section11Journey = {}, section11Sessions, section11PaperCoverageNotes } = section11Enabled ? await import("./course-v3-section11-journey.mjs") : {};
-
-const section12Enabled = !['--section3', '--section2', '--section1', '--section8', '--section9', '--section10', '--section11'].some(flag => process.argv.includes(flag));
-const { renderSection12Classroom, renderSection12Overview, section12GroupObjectives, section12PapersForLesson } = section12Enabled ? await import('./course-v3-section12-classroom.mjs') : {};
-const { section12Journey = {}, section12Sessions, section12PaperCoverageNotes } = section12Enabled ? await import('./course-v3-section12-journey.mjs') : {};
-
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const section9PaperPool = courseV3Lessons.flatMap(lesson => lesson.pastPaperQuestions);
-const section9ObjectiveText = new Map(courseV3Lessons.filter(lesson => lesson.section === 9).flatMap(lesson => lesson.objectives));
-for (const lesson of courseV3Lessons.filter(lesson => lesson.section === 9)) {
-  // A teaching session may revisit a foundation owned by another stable lesson route.
-  const objectives = new Set([...lesson.objectives.map(([id]) => id), ...section9Journey[lesson.sequenceIndex].groups.flatMap(group => group.objectiveIds)]);
-  lesson.objectives = [...objectives].map(id => {
-    if (!section9ObjectiveText.has(id)) throw new Error(`Unknown Section 9 learning goal ${id}`);
-    return [id, section9ObjectiveText.get(id)];
-  });
-  lesson.pastPaperQuestions = section9PapersForLesson(lesson, section9PaperPool);
-}
-const section10PaperPool = courseV3Lessons.flatMap(lesson => lesson.pastPaperQuestions);
-const section10ObjectiveText = new Map(courseV3Lessons.filter(lesson => lesson.section === 10).flatMap(lesson => lesson.objectives));
-if (!process.argv.includes('--section9')) for (const lesson of courseV3Lessons.filter(lesson => lesson.section === 10)) {
-  const objectives = new Set([...lesson.objectives.map(([id]) => id), ...section10Journey[lesson.sequenceIndex].groups.flatMap(group => group.objectiveIds)]);
-  lesson.objectives = [...objectives].map(id => {
-    if (!section10ObjectiveText.has(id)) throw new Error(`Unknown Section 10 learning goal ${id}`);
-    return [id, section10ObjectiveText.get(id)];
-  });
-  lesson.pastPaperQuestions = section10PapersForLesson(lesson, section10PaperPool);
-}
-const section11PaperPool = courseV3Lessons.filter(lesson => lesson.section === 11).flatMap(lesson => lesson.pastPaperQuestions);
-const section11ObjectiveText = new Map(courseV3Lessons.filter(lesson => lesson.section === 11).flatMap(lesson => lesson.objectives));
-if (section11Enabled) for (const lesson of courseV3Lessons.filter(lesson => lesson.section === 11)) {
-  lesson.legacyPastPaperQuestions = [...lesson.pastPaperQuestions];
-  const objectives = new Set([...lesson.objectives.map(([id]) => id), ...section11Journey[lesson.sequenceIndex].groups.flatMap(group => group.objectiveIds)]);
-  lesson.objectives = [...objectives].map(id => {
-    if (!section11ObjectiveText.has(id)) throw new Error(`Unknown Section 11 learning goal ${id}`);
-    return [id, section11ObjectiveText.get(id)];
-  });
-  lesson.pastPaperQuestions = section11PapersForLesson(lesson, section11PaperPool);
-}
-const section12PaperPool = courseV3Lessons.filter(lesson => lesson.section === 12).flatMap(lesson => lesson.pastPaperQuestions);
-const section12ObjectiveText = new Map(courseV3Lessons.filter(lesson => lesson.section === 12).flatMap(lesson => lesson.objectives));
-if (section12Enabled) for (const lesson of courseV3Lessons.filter(lesson => lesson.section === 12)) {
-  lesson.legacyPastPaperQuestions = [...lesson.pastPaperQuestions];
-  const objectives = new Set([...lesson.objectives.map(([id]) => id), ...section12Journey[lesson.sequenceIndex].groups.flatMap(group => group.objectiveIds)]);
-  lesson.objectives = [...objectives].map(id => {
-    if (!section12ObjectiveText.has(id)) throw new Error(`Unknown Section 12 learning goal ${id}`);
-    return [id, section12ObjectiveText.get(id)];
-  });
-  lesson.pastPaperQuestions = section12PapersForLesson(lesson, section12PaperPool);
-}
 const outRoot = join(root, "web", "course-v3");
 const reviewedAssetRoot = join(root, "web");
 const sourceCss = readFileSync(join(root, "scripts", "shared", "course.css"), "utf8");
 const sourceJs = readFileSync(join(root, "scripts", "shared", "course.js"), "utf8") + "\n" + readFileSync(join(root, "scripts/course-v3-classroom.js"), "utf8") + "\n" + readFileSync(join(root, "scripts/course-v3-past-paper.js"), "utf8");
 const legacyMigration = JSON.parse(readFileSync(join(root, "scripts", "course-v2-migration.json"), "utf8"));
 const assessmentBank = JSON.parse(readFileSync(join(root, "scripts", "assessment-bank-contract.json"), "utf8"));
-assessmentBank.sets = assessmentBank.sets.map(set => set.id === section4Assessment.id ? section4Assessment : set.id === section12Assessment.id ? section12Assessment : set);
-for (const replacement of [section4MockQuestion, ...section10Assessments, ...section11Assessments, ...section12MockQuestions]) {
+assessmentBank.sets = assessmentBank.sets.map(set => set.id === section4Assessment.id ? section4Assessment : set);
+for (const replacement of [section4MockQuestion]) {
   let matches = 0;
   for (const set of assessmentBank.sets) set.questions = set.questions.map(question => {
     if (question.id !== replacement.id) return question;
@@ -128,8 +62,6 @@ const escapeHtml = (value = "") => String(value)
   .replaceAll('"', "&quot;")
   .replaceAll("'", "&#039;");
 const sha256 = (path) => createHash("sha256").update(readFileSync(path)).digest("hex");
-const guidedClassroomFiles = ["guided-classroom.css", "guided-classroom.js"];
-const guidedClassroomVersions = Object.fromEntries(guidedClassroomFiles.map(file => [file, sha256(join(root, "scripts/shared", file)).slice(0, 16)]));
 const section2Only = process.argv.includes('--section2');
 const section1Only = process.argv.includes('--section1');
 const section8Only = process.argv.includes('--section8');
@@ -140,7 +72,7 @@ const section12Only = process.argv.includes('--section12');
 if ([section7Only, section6Only, section5Only, section4Only, section3Only, section2Only, section1Only, section8Only, section9Only, section10Only, section11Only, section12Only].filter(Boolean).length > 1) throw new Error('Choose one scoped section per rebuild.');
 const selectedSection = section7Only ? 7 : section6Only ? 6 : section5Only ? 5 : section4Only ? 4 : section3Only ? 3 : section2Only ? 2 : section1Only ? 1 : section12Only ? 12 : section11Only ? 11 : section10Only ? 10 : section9Only ? 9 : section8Only ? 8 : null;
 // Section 7 also supplies licensing explanations and questions in Paper 1 review.
-const includesLesson = lesson => !selectedSection || lesson.section === selectedSection || (section7Only && lesson.sequenceIndex === 48);
+const includesLesson = lesson => !selectedSection || lesson.section === selectedSection || (section7Only && lesson.sequenceIndex === 48) || (section12Only && lesson.sequenceIndex === 93);
 // A scoped rebuild preserves unrelated work in this shared generated checkout.
 const writeIfChanged = (path, contents) => {
   mkdirSync(dirname(path), { recursive: true });
@@ -172,10 +104,7 @@ const write = (path, contents) => {
   if (section8Only && name !== 'scripts/course-v3-contract.json' && name !== 'web/course-v3/index.html' &&
       !/^web\/course-v3\/lesson-04[2-7]\/index\.html$/.test(name) &&
       !/^web\/lesson-(?:039|04[0-4])\/index\.html$/.test(name)) return;
-  if (section9Only && name !== 'scripts/course-v3-contract.json' && !/^web\/course-v3\/(?:lesson-(?:049|05[0-7])\/index\.html|section-9\/index\.html|section9[^/]*|shared\/guided-classroom\.(?:css|js))$/.test(name) && !name.startsWith('web/assets/course-v3/section-9/')) return;
-  if (section10Only && name !== 'scripts/course-v3-contract.json' && !/^web\/course-v3\/(?:lesson-(?:05[89]|06[0-9]|07[01])\/index\.html|section-10\/index\.html|section10[^/]*|shared\/guided-classroom\.(?:css|js))$/.test(name) && !name.startsWith('web/assets/course-v3/section-10/')) return;
-  if (section11Only && name !== 'scripts/course-v3-contract.json' && !/^web\/course-v3\/(?:lesson-(?:07[2-9]|08[0-3])\/index\.html|section-11\/index\.html|section11[^/]*|shared\/guided-classroom\.(?:css|js))$/.test(name) && !name.startsWith('web/assets/course-v3/section-11/')) return;
-  if (section12Only && name !== 'scripts/course-v3-contract.json' && !/^web\/course-v3\/(?:lesson-(?:08[4-9]|09[0-2])\/index\.html|section-12\/index\.html|section12[^/]*|shared\/guided-classroom\.(?:css|js))$/.test(name) && !name.startsWith('web/assets/course-v3/section-12/')) return;
+  if (selectedSection >= 9 && name !== 'scripts/course-v3-contract.json' && name !== 'web/course-v3/index.html') return;
   writeIfChanged(path, contents);
 };
 const requirementCount = (lessons) => [3, 4, 9, 10, 11, 12].includes(lessons[0]?.section)
@@ -275,10 +204,6 @@ function renderLearningRoute(lesson) {
     const link = n => { const item=courseV3Lessons[n-1]; return `<li><a href="../${item.route}/">Lesson ${String(n).padStart(3,"0")} · ${escapeHtml(item.title)}</a></li>`; };
     return `<aside class="learning-route" aria-label="Preparation and related learning"><p><strong>Before this lesson</strong></p>${lesson.prerequisiteLessons.length ? `<ul>${lesson.prerequisiteLessons.map(link).join("")}</ul>` : '<p>Start with familiar uses of shared files, printers and internet access. This lesson establishes the networking vocabulary.</p>'}${lesson.relatedLessons?.length ? `<p><strong>Related review and later applications</strong></p><p>These connections are not additional prerequisites.</p><ul>${lesson.relatedLessons.map(link).join("")}</ul>` : ''}</aside>`;
   }
-  if (lesson.section === 11) {
-    const link=n=>{const l=courseV3Lessons[n-1];return `<li><a href="../${l.route}/">Lesson ${String(n).padStart(3,"0")} · ${escapeHtml(l.title)}</a></li>`;};
-    return `<aside class="learning-route" aria-label="Preparation and related learning"><p><strong>Before this lesson</strong></p>${lesson.prerequisiteLessons.length ? `<p>Check these foundations before continuing.</p><ul>${lesson.prerequisiteLessons.map(link).join("")}</ul>` : '<p>This lesson supplies the basic declaration and assignment rules needed for the programming learning route.</p>'}${lesson.relatedLessons?.length ? `<p><strong>Related review and later applications</strong></p><p>These links connect the topic to the wider course; they are not additional prerequisites.</p><ul>${lesson.relatedLessons.map(link).join("")}</ul>` : ''}<p><a href="../../resources/practical-labs/#learning-route">Programming learning route</a>${lesson.practicalLab ? ` · <a href="../../resources/practical-labs/#${lesson.practicalLab}">Related practical task</a>` : ''}</p></aside>`;
-  }
   if (!lesson.prerequisiteLessons.length && !lesson.practicalLab) return "";
   const links = lesson.prerequisiteLessons.map(number => courseV3Lessons[number - 1]);
   if (lesson.section === 1) return `<aside class="learning-route" aria-label="Prerequisite lessons"><p><strong>Before this lesson</strong></p><p>Check these foundations before continuing.</p><ul>${links.map(item => `<li><a href="../${item.route}/">Lesson ${String(item.sequenceIndex).padStart(3, "0")} · ${escapeHtml(item.title)}</a></li>`).join("")}</ul></aside>`;
@@ -347,13 +272,9 @@ function pageShell(options) {
   return head + html.slice(end);
 }
 
-function pageShellMarkup({ title, description, body, depth = "lesson", assetVersion = "20260901g" }) {
+function pageShellMarkup({ title, description, body, depth = "lesson" }) {
   const prefix = depth === "root" ? "" : "../";
-  const version = assetVersion === "20260929s9" ? "20260929s9r4" : ["20260930s1", "20260930s12", "20260930s11", "20260929s10", "20261116s7"].includes(assetVersion) ? assetVersion : "20260915pastpapers";
-  if (assetVersion === "20260930s12") return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${version}"><link rel="stylesheet" href="${prefix}shared/guided-classroom.css?v=${guidedClassroomVersions["guided-classroom.css"]}"><link rel="stylesheet" href="${prefix}section12.css?v=${version}"><link rel="stylesheet" href="${prefix}section12-labs.css?v=${version}"><script src="${prefix}course.js?v=${version}" defer></script><script src="${prefix}section12-models.js?v=${version}" defer></script><script src="${prefix}section12-labs.js?v=${version}" defer></script><script src="${prefix}section12-classroom.js?v=${version}" defer></script><script src="${prefix}shared/guided-classroom.js?v=${guidedClassroomVersions["guided-classroom.js"]}" defer></script></head><body>${body}</body></html>`;
-  if (assetVersion === "20260930s11") return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${version}"><link rel="stylesheet" href="${prefix}shared/guided-classroom.css?v=${guidedClassroomVersions["guided-classroom.css"]}"><link rel="stylesheet" href="${prefix}section11.css?v=${version}"><link rel="stylesheet" href="${prefix}section11-labs.css?v=${version}"><script src="${prefix}course.js?v=${version}" defer></script><script src="${prefix}section11-models.js?v=${version}" defer></script><script src="${prefix}section11-labs.js?v=${version}" defer></script><script src="${prefix}section11-classroom.js?v=${version}" defer></script><script src="${prefix}shared/guided-classroom.js?v=${guidedClassroomVersions["guided-classroom.js"]}" defer></script></head><body>${body}</body></html>`;
-  if (assetVersion === "20260929s10") return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${version}"><link rel="stylesheet" href="${prefix}shared/guided-classroom.css?v=${guidedClassroomVersions["guided-classroom.css"]}"><link rel="stylesheet" href="${prefix}section10.css?v=${version}"><link rel="stylesheet" href="${prefix}section10-labs.css?v=${version}"><script src="${prefix}course.js?v=${version}" defer></script><script src="${prefix}section10-models.js?v=${version}" defer></script><script src="${prefix}section10-labs.js?v=${version}" defer></script><script src="${prefix}section10-classroom.js?v=${version}" defer></script><script src="${prefix}shared/guided-classroom.js?v=${guidedClassroomVersions["guided-classroom.js"]}" defer></script></head><body>${body}</body></html>`;
-  if (assetVersion === "20260929s9") return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${version}"><link rel="stylesheet" href="${prefix}shared/guided-classroom.css?v=${guidedClassroomVersions["guided-classroom.css"]}"><link rel="stylesheet" href="${prefix}section9.css?v=${version}"><script src="${prefix}course.js?v=${version}" defer></script><script src="${prefix}section9-models.js?v=${version}" defer></script><script src="${prefix}section9-labs.js?v=${version}" defer></script><script src="${prefix}section9-classroom.js?v=${version}" defer></script><script src="${prefix}shared/guided-classroom.js?v=${guidedClassroomVersions["guided-classroom.js"]}" defer></script></head><body>${body}</body></html>`;
+  const version = "20260915pastpapers";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escapeHtml(description)}"><title>${escapeHtml(title)} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="${prefix}course.css?v=${version}"><script src="${prefix}course.js?v=${version}" defer></script></head><body>${body}</body></html>`;
 }
 
@@ -372,26 +293,10 @@ function renderLesson(lesson, index) {
   if (lesson.section === 3) return renderSection3LessonRedirect(lesson.sequenceIndex);
   if (lesson.section === 2) return renderSection2LessonRedirect(lesson.sequenceIndex);
   if (lesson.section === 1) return renderSection1LessonRedirect(lesson.sequenceIndex);
-  if (lesson.section === 12) return pageShell({
-    title: `${lesson.lessonKey} ${section12Journey[lesson.sequenceIndex].title}`, description: section12Journey[lesson.sequenceIndex].intro, assetVersion: "20260930s12",
-    body: `${renderHeader(lesson)}${renderSection12Classroom(lesson, { renderPractice, renderPastPaperQuestions })}`,
-  }).replace(/^[\t ]+$/gm, '');
-  if (lesson.section === 11) return pageShell({
-    title: `${lesson.lessonKey} ${section11Journey[lesson.sequenceIndex].title}`, description: section11Journey[lesson.sequenceIndex].intro, assetVersion: "20260930s11",
-    body: `${renderHeader(lesson)}${renderSection11Classroom(lesson, { renderPractice, renderPastPaperQuestions })}`,
-  }).replace(/^[\t ]+$/gm, '');
-  if (lesson.section === 10) return pageShell({
-    title: `${lesson.lessonKey} ${section10Journey[lesson.sequenceIndex].title}`, description: section10Journey[lesson.sequenceIndex].intro, assetVersion: "20260929s10",
-    body: `${renderHeader(lesson)}${renderSection10Classroom(lesson, { renderPractice, renderPastPaperQuestions })}`,
-  });
-  if (lesson.section === 9) return pageShell({
-    title: `${lesson.lessonKey} ${section9Journey[lesson.sequenceIndex].title}`, description: section9Journey[lesson.sequenceIndex].intro, assetVersion: "20260929s9",
-    body: `${renderHeader(lesson)}${renderSection9Classroom(lesson, { renderPractice, renderPastPaperQuestions })}`,
-  });
   if (lesson.section === 8) return renderSection8LessonRedirect(lesson.sequenceIndex);
   if (lesson.section === 7) return renderSection7Reading(lesson);
 
-  return pageShell({ title: `${lesson.lessonKey} ${lesson.title}`, assetVersion: lesson.section === 1 ? "20260906s1" : lesson.section === 6 ? "20260915s6" : lesson.section === 7 ? "20260906s7" : lesson.section === 11 ? "20260915s11" : lesson.section === 9 ? "20260907s9" : lesson.section === 10 ? "20260907s10" : lesson.section === 12 ? "20260907s12" : "20260901g", description: lesson.subtitle, body: `${renderHeader(lesson)}<main><section class="lesson-hero"><p class="eyebrow">Lesson ${String(lesson.sequenceIndex).padStart(3, "0")} · ${lesson.lessonKey} · ${lesson.syllabusIds.join("–")}</p><h1>${escapeHtml(lesson.title)}</h1><p class="lead">${escapeHtml(lesson.subtitle)}</p>${lesson.diagnostic?.prompt && lesson.diagnostic?.answer ? `<p class="guiding-question">${escapeHtml(lesson.guidingQuestion)}</p><details class="diagnostic"><summary>Before you start</summary><p>${escapeHtml(lesson.diagnostic.prompt)}</p><details><summary>Check your answer</summary><p>${escapeHtml(lesson.diagnostic.answer)}</p></details></details>${lesson.teachingCheckpoints ? `<details class="diagnostic"><summary>Teaching checkpoints</summary><ul>${lesson.teachingCheckpoints.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul></details>` : ""}` : ""}${lesson.section === 3 ? `<details class="diagnostic"><summary>Jump to a knowledge point</summary><ol>${lesson.units.map((unit, index) => `<li><a href="#unit-${index + 1}">${escapeHtml(unit.heading)}</a></li>`).join("")}</ol></details>` : ""}<div class="objective-ledger"><h2>Learning objectives</h2><ul>${lesson.objectives.map(([id, text]) => `<li data-objective-id="${id}"><span>${id}</span>${escapeHtml(text)}</li>`).join("")}</ul></div>${renderLearningRoute(lesson)}${renderClassroomToolbar(lesson)}${renderLessonContents(lesson)}<div class="exam-print-controls" hidden><button type="button" data-print-exam="questions">Print Practice and exam questions</button><button type="button" data-print-exam="answers">Print with answers</button></div></section>
+  return pageShell({ title: `${lesson.lessonKey} ${lesson.title}`, description: lesson.subtitle, body: `${renderHeader(lesson)}<main><section class="lesson-hero"><p class="eyebrow">Lesson ${String(lesson.sequenceIndex).padStart(3, "0")} · ${lesson.lessonKey} · ${lesson.syllabusIds.join("–")}</p><h1>${escapeHtml(lesson.title)}</h1><p class="lead">${escapeHtml(lesson.subtitle)}</p>${lesson.diagnostic?.prompt && lesson.diagnostic?.answer ? `<p class="guiding-question">${escapeHtml(lesson.guidingQuestion)}</p><details class="diagnostic"><summary>Before you start</summary><p>${escapeHtml(lesson.diagnostic.prompt)}</p><details><summary>Check your answer</summary><p>${escapeHtml(lesson.diagnostic.answer)}</p></details></details>${lesson.teachingCheckpoints ? `<details class="diagnostic"><summary>Teaching checkpoints</summary><ul>${lesson.teachingCheckpoints.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul></details>` : ""}` : ""}${lesson.section === 3 ? `<details class="diagnostic"><summary>Jump to a knowledge point</summary><ol>${lesson.units.map((unit, index) => `<li><a href="#unit-${index + 1}">${escapeHtml(unit.heading)}</a></li>`).join("")}</ol></details>` : ""}<div class="objective-ledger"><h2>Learning objectives</h2><ul>${lesson.objectives.map(([id, text]) => `<li data-objective-id="${id}"><span>${id}</span>${escapeHtml(text)}</li>`).join("")}</ul></div>${renderLearningRoute(lesson)}${renderClassroomToolbar(lesson)}${renderLessonContents(lesson)}<div class="exam-print-controls" hidden><button type="button" data-print-exam="questions">Print Practice and exam questions</button><button type="button" data-print-exam="answers">Print with answers</button></div></section>
   <section class="lesson-stage" id="visual-and-core" data-stage="1-visual-and-core"><header class="stage-heading"><span>01</span><div><p>Concept teaching</p><h2>${lesson.units.some(unit => unit.teachingBlocks) ? "Concept explanations and worked examples" : "Visual overview and core explanation"}</h2></div></header>${lesson.units.map((unit, unitIndex) => renderUnit(unit, unitIndex, lesson)).join("")}</section>
   <section class="lesson-stage" id="practice" data-stage="2-practice"><header class="stage-heading"><span>02</span><div><p>Check understanding</p><h2>Practice questions</h2></div></header><p class="practice-allocation">${lesson.practice.length} core tasks · ${lesson.practice.reduce((n,q)=>n+q.marks,0)} teacher marks · ${minuteRange(lesson.practiceTiming)} minutes (teacher estimate). Explain your reasoning before checking the answer.</p><div class="practice-stack">${lesson.practice.map((question, index) => renderPractice(question, index, lesson.section)).join("")}</div>${lesson.optionalPractice.length ? `<details class="optional-practice"><summary>Optional consolidation · ${lesson.optionalPractice.length} tasks · ${lesson.optionalPractice.reduce((n,q)=>n+q.marks,0)} teacher marks</summary><p>Choose a task when you need another check of this idea.</p>${lesson.optionalPractice.map((question,index)=>renderPractice(question,index,lesson.section)).join("")}</details>` : ""}</section>
   <section class="lesson-stage" id="past-paper-questions" data-stage="3-past-paper-questions"><span id="original-exam-style-question" class="legacy-anchor"></span><header class="stage-heading"><span>03</span><div><p>Exam response</p><h2>Past-paper questions and exam technique</h2></div></header>${renderPastPaperQuestions(lesson)}</section>
@@ -399,20 +304,10 @@ function renderLesson(lesson, index) {
 }
 
 function renderCourseIndex(lessonRecords) {
-  const chapterStarts = new Map(lessonRecords.filter(lesson => lesson.section <= 8)
+  const chapterStarts = new Map(lessonRecords.filter(lesson => lesson.kind === 'teaching')
     .map(lesson => [lesson.sequenceIndex, lesson.presentation.replace(/^web\/course-v3\//, '')]));
   const teachingCount = courseV3Lessons.filter((lesson) => lesson.kind === "teaching").length;
-  return pageShell({ title: "AS 9618 visual teaching course", description: "Complete AS Sections 1–12 in official order with visual materials, practice and verified past-paper questions.", depth: "root", body: `<header class="site-header"><a class="brand" href="./"><span>Cambridge International AS Level</span><strong>9618 Computer Science · Visual course</strong></a></header><main><section class="course-hero"><p class="eyebrow">2027–2029 syllabus · AS Sections 1–12</p><h1>Teach every requirement.</h1><p class="lead">Each knowledge unit begins with a visual overview, followed by its core explanation, any required method or worked example, practice questions and a concise summary.</p><div class="coverage-band"><strong>121/121 requirements</strong><span>${teachingCount} teaching lessons</span><span>2 integrated reviews</span><span>official order</span></div></section><section class="course-sequence"><header><p>Course sequence</p><h2>Paper 1 foundations · Paper 2 problem-solving</h2></header><div class="section-grid">${Object.entries(sectionMeta).map(([section, meta]) => { const lessons = courseV3Lessons.filter((lesson) => lesson.section === Number(section)); return `<article><p>Paper ${meta.paper} · Section ${section}</p><h3>${escapeHtml(meta.title)}</h3><span>${lessons.length} lessons · ${requirementCount(lessons)} requirements</span><a href="section-${section}/index.html">Open section →</a></article>`; }).join("")}</div><h2 class="all-lessons-heading">Complete numbered sequence</h2><ol>${courseV3Lessons.map((lesson) => `<li><a href="${chapterStarts.get(lesson.sequenceIndex) ?? lesson.route + '/index.html'}"><span class="course-number">${String(lesson.sequenceIndex).padStart(3, "0")}</span><div><p>${lesson.lessonKey} · ${lesson.syllabusIds.join("–")}</p><h3>${escapeHtml(lesson.title)}</h3><span>${escapeHtml(lesson.guidingQuestion)}</span></div><b aria-hidden="true">→</b></a></li>`).join("")}</ol></section></main><footer><p>Cambridge International AS Level Computer Science 9618 · 2027–2029</p></footer>` });
-}
-
-function renderSectionIndex(section) {
-  const meta = sectionMeta[section];
-  const lessons = courseV3Lessons.filter((lesson) => lesson.section === section);
-  if (section === 12) return pageShell({ title: `Section 12 ${meta.title}`, description: "Develop, test and maintain a booking program through concrete examples, experiments and past-paper practice.", assetVersion: "20260930s12", body: `${renderHeader({ section })}${renderSection12Overview(lessons)}` });
-  if (section === 11) return pageShell({ title: `Section 11 ${meta.title}`, description: "Learn how to write a booking program through guided examples, experiments and past-paper practice.", assetVersion: "20260930s11", body: `${renderHeader({ section })}${renderSection11Overview(lessons)}` });
-  if (section === 10) return pageShell({ title: `Section 10 ${meta.title}`, description: "Learn how to store and process bookings through guided examples, experiments and past-paper practice.", assetVersion: "20260929s10", body: `${renderHeader({ section })}${renderSection10Overview(lessons)}` });
-  if (section === 9) return pageShell({ title: `Section 9 ${meta.title}`, description: "Design a school ticket system through guided examples, experiments and past-paper practice.", assetVersion: "20260929s9", body: `${renderHeader({ section })}${renderSection9Overview(lessons)}` });
-  return pageShell({ title: `Section ${section} ${meta.title}`, description: `Section ${section} lessons in official syllabus order.`, body: `${renderHeader({ section })}<main><section class="course-hero"><p class="eyebrow">Paper ${meta.paper} · Section ${section}</p><h1>${escapeHtml(meta.title)}</h1><p class="lead">${lessons.length} ${[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].includes(section) ? "lessons" : "continuous teaching units"}. Every knowledge unit presents its visual overview before the core explanation and maps practice to explicit objectives.</p><div class="coverage-band"><strong>${lessons.length} lessons</strong><span>${requirementCount(lessons)} requirements</span><span>default-visible teaching</span><span>responsive materials</span></div></section><section class="course-sequence"><header><p>Official sequence</p><h2>Teach the section in order</h2></header><ol>${lessons.map((lesson) => `<li><a href="../${lesson.route}/"><span class="course-number">${String(lesson.sequenceIndex).padStart(3, "0")}</span><div><p>${lesson.lessonKey} · ${lesson.syllabusIds.join("–")}</p><h3>${escapeHtml(lesson.title)}</h3><span>${escapeHtml(lesson.guidingQuestion)}</span></div><b aria-hidden="true">→</b></a></li>`).join("")}</ol></section></main><footer><p>AS 9618 · Section ${section} ${escapeHtml(meta.title)}</p></footer>` });
+  return pageShell({ title: "AS 9618 visual teaching course", description: "Complete AS Sections 1–12 in official order with visual materials, practice and verified past-paper questions.", depth: "root", body: `<header class="site-header"><a class="brand" href="./"><span>Cambridge International AS Level</span><strong>9618 Computer Science · Visual course</strong></a></header><main><section class="course-hero"><p class="eyebrow">2027–2029 syllabus · AS Sections 1–12</p><h1>Teach every requirement.</h1><p class="lead">Open a section to teach in sequence, or choose a lesson below. Practise with worked examples, interactive demonstrations and past-paper questions.</p><div class="coverage-band"><strong>121/121 requirements</strong><span>${teachingCount} teaching lessons</span><span>2 integrated reviews</span><span>official order</span></div></section><section class="course-sequence"><header><p>Course sequence</p><h2>Paper 1 foundations · Paper 2 problem-solving</h2></header><div class="section-grid">${Object.entries(sectionMeta).map(([section, meta]) => { const lessons = courseV3Lessons.filter((lesson) => lesson.section === Number(section)); return `<article><p>Paper ${meta.paper} · Section ${section}</p><h3>${escapeHtml(meta.title)}</h3><span>${lessons.length} lessons · ${requirementCount(lessons)} requirements</span><a href="section-${section}/index.html">Open section →</a></article>`; }).join("")}</div><h2 class="all-lessons-heading">Complete numbered sequence</h2><ol>${courseV3Lessons.map((lesson) => `<li><a href="${chapterStarts.get(lesson.sequenceIndex) ?? lesson.route + '/index.html'}"><span class="course-number">${String(lesson.sequenceIndex).padStart(3, "0")}</span><div><p>${lesson.lessonKey} · ${lesson.syllabusIds.join("–")}</p><h3>${escapeHtml(lesson.title)}</h3><span>${escapeHtml(lesson.guidingQuestion)}</span></div><b aria-hidden="true">→</b></a></li>`).join("")}</ol></section></main><footer><p>Cambridge International AS Level Computer Science 9618 · 2027–2029</p></footer>` });
 }
 
 function renderGateway() {
@@ -460,7 +355,7 @@ function renderLegacyEntry(oldLesson) {
   const commonHead = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>${pageTitle} · AS 9618</title><link rel="icon" href="data:"><link rel="stylesheet" href="../course-v3/course.css?v=20260901h">`;
   if (successors.length === 1) {
     const successor = successors[0];
-    if (successor.section === 1) {
+    if (successor.section === 1 || successor.paper === 2) {
       const href = `../course-v3/${successor.route}/index.html`;
       return `<!doctype html><html lang="en"><head>${commonHead}<link rel="canonical" href="${href}"><script>location.replace(${JSON.stringify(href)} + location.search + location.hash)</script><noscript><meta http-equiv="refresh" content="0; url=${href}"></noscript></head><body><main><p><a href="${href}">Open ${escapeHtml(successor.title)}</a></p></main></body></html>`;
     }
@@ -499,13 +394,6 @@ function sentenceCase(value) {
 const globalCss = `${sourceCss}\n.question-code{min-width:0;max-width:100%;margin:20px 0}.question-code pre{box-sizing:border-box;max-width:100%;overflow-x:auto;padding:18px;background:#101c2c;color:#eef5f7;font:600 .9rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}.question-code p{overflow-wrap:anywhere}\n/* S1 classroom navigation and formative checks */\nhtml:has(.lesson-toc){scroll-behavior:auto}.lesson-toc{margin-top:32px;padding:24px;background:var(--blue-pale);border:1px solid var(--line)}.lesson-toc h2{font-size:1.35rem;margin:0 0 16px}.lesson-toc ol{columns:2;column-gap:32px;margin:0;padding-left:24px}.lesson-toc li{break-inside:avoid;padding:4px 0}.lesson-toc p{margin-bottom:0}.unit-checkpoint{margin-top:24px;padding:20px;border-left:4px solid var(--teal);background:var(--teal-pale)}.unit-checkpoint h4{margin-top:0}.unit-checkpoint details{margin:12px 0}.back-to-contents{display:inline-block;font-size:.85rem}.knowledge-unit[data-syllabus-id^="S1."],.lesson-toc[id]{scroll-margin-top:110px}@media(max-width:680px){.lesson-toc ol{columns:1}.lesson-toc{padding:18px}.unit-checkpoint{padding:16px}}\n\n/* S8 SQL used during classroom explanation */\n.knowledge-unit[data-syllabus-id^="S8."] .worked-steps pre,[data-question-id^="S8-"] .question-code pre{font-size:.95rem;font-weight:500;line-height:1.6}.knowledge-unit[data-syllabus-id^="S8."] .worked-steps pre code,[data-question-id^="S8-"] .question-code pre code{font:inherit}\n\n/* S9 pseudocode legibility */\n.knowledge-unit[data-syllabus-id^="S9."] .worked-steps pre,.knowledge-unit[data-syllabus-id="REVIEW-2-1"] .worked-steps pre,[data-question-id^="S9-"] .question-code pre{font-size:.95rem;font-weight:500;line-height:1.6}.knowledge-unit[data-syllabus-id^="S9."] .worked-steps pre code,.knowledge-unit[data-syllabus-id="REVIEW-2-1"] .worked-steps pre code,[data-question-id^="S9-"] .question-code pre code{font:inherit}\n\n/* S10 pseudocode legibility */\n@media(max-width:680px){.knowledge-unit[data-syllabus-id^="S10."] .worked-steps li:has(pre)::after{content:"Scroll horizontally to read each complete statement →";display:block;margin-top:8px;font-size:.75rem;color:var(--teal)}}\nbody:has(.lesson-hero [data-objective-id^="S10."]) .source-note{overflow-wrap:anywhere}\n.knowledge-unit[data-syllabus-id^="S10."] .reviewed-visual img{min-width:960px}\n.knowledge-unit[data-syllabus-id^="S10."] .worked-steps pre,.knowledge-unit[data-syllabus-id="REVIEW-2-2"] .worked-steps pre,[data-question-id^="S10-"] .question-code pre{font-size:.95rem;font-weight:500;line-height:1.6}.knowledge-unit[data-syllabus-id^="S10."] .worked-steps pre code,[data-question-id^="S10-"] .question-code pre code{font:inherit}\n\n/* S11 pseudocode legibility */\n.knowledge-unit[data-syllabus-id^="S11."] .reviewed-visual img{min-width:960px}\n.knowledge-unit[data-syllabus-id^="S11."] .worked-steps pre,.knowledge-unit[data-syllabus-id="REVIEW-2-3"] .worked-steps pre,[data-question-id^="S11-"] .question-code pre{font-size:.95rem;font-weight:500;line-height:1.6}.knowledge-unit[data-syllabus-id^="S11."] .worked-steps pre code,[data-question-id^="S11-"] .question-code pre code{font:inherit}\n\n/* S12 diagram and pseudocode legibility */\n.knowledge-unit[data-syllabus-id^="S12."] .reviewed-visual img,[data-question-id^="S12-"] .reviewed-visual img{min-width:1050px}\n.knowledge-unit[data-syllabus-id^="S12."] .worked-steps pre,[data-question-id^="S12-"] .question-code pre{font-size:.95rem;font-weight:500;line-height:1.6}.knowledge-unit[data-syllabus-id^="S12."] .worked-steps pre code,[data-question-id^="S12-"] .question-code pre code{font:inherit}\n\n/* Whole-course additions */\n.knowledge-unit[id^="unit-"]{scroll-margin-top:100px}.question-diagram{margin:18px 0}\n.lead,.stage-heading>*:last-child,.unit-heading>*:last-child,.course-sequence a>*,.worked-steps li{min-width:0}.lead,.unit-heading h3,.teaching-material>h4,.course-sequence h3,.course-sequence div>span{overflow-wrap:anywhere}.lesson-hero .objective-ledger{margin-top:34px}.lead-visual{margin-top:30px;padding:18px;border:1px solid var(--line-dark);background:#f8fbfc}.unit-stage-label{margin:0 0 12px;color:var(--teal);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.core-explanation{margin-top:18px;padding:22px;border-left:4px solid var(--navy);background:white}.core-explanation h4{margin:0 0 10px;color:var(--navy-dark)}.unit-method,.unit-worked-example{margin-top:18px}.material-list ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}.material-list li{display:grid;grid-template-columns:minmax(150px,.42fr) minmax(0,1fr);gap:18px;padding:16px 18px;border-left:4px solid var(--teal);background:#fff}.material-list li strong{color:var(--navy-dark)}.material-list li span{color:var(--ink-soft)}.reviewed-visual .visual-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);background:#fff}.reviewed-visual img{width:100%;min-width:720px;height:auto;object-fit:contain}.visual-transcript{margin-top:14px;padding:12px 14px;border-left:4px solid var(--teal);background:var(--teal-pale)}.visual-transcript summary{cursor:pointer;color:var(--navy-dark);font-weight:800}.visual-transcript ul{margin:8px 0 0;padding-left:20px;font-size:.88rem}.worked-steps{display:grid;min-width:0;gap:12px;margin:0;padding:0;list-style:none;counter-reset:worked}.worked-steps li{max-width:100%;padding:16px 18px;overflow:hidden;border-left:3px solid var(--teal);background:var(--blue-pale)}.worked-steps strong{display:block;color:var(--teal);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase}.worked-steps p{margin:6px 0 0}.worked-steps pre{width:100%;min-width:0;max-width:100%;margin:9px 0 0;padding:15px;overflow-x:auto;background:#101c2c;color:#eef5f7;font:700 .82rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}.exam-question+.exam-question{margin-top:34px;padding-top:34px;border-top:2px solid var(--line-dark)}.exam-question h3{color:var(--navy-dark)}.section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid var(--line-dark);background:var(--line-dark)}.section-grid article{display:flex;min-width:0;min-height:220px;flex-direction:column;padding:24px;background:white}.section-grid p{margin:0;color:var(--teal);font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.section-grid h3{margin:8px 0;font-size:1.4rem;overflow-wrap:anywhere}.section-grid span{color:var(--ink-soft);font-size:.86rem;overflow-wrap:anywhere}.section-grid a{margin-top:auto;padding-top:22px;color:var(--teal);font-weight:800}.gateway-sequence{padding-top:0}.gateway-grid article{min-height:260px}.migration-notice{max-width:900px;margin:72px auto}.migration-link{display:inline-flex;margin-top:20px;padding:13px 18px;background:var(--teal);color:white;font-weight:800}.migration-options{display:grid;gap:12px;margin:30px 0;padding:0;list-style:none}.migration-options a{display:flex;justify-content:space-between;gap:18px;padding:18px;border:1px solid var(--line-dark);background:white}.migration-options span{color:var(--ink-soft)}.topology-precise{grid-column:1/-1;min-width:0}.topology-precise .visual-scroll{max-width:100%;overflow-x:auto}.topology-precise img{min-width:720px}.all-lessons-heading{margin:72px 0 26px}.course-sequence>ol{border-top:1px solid var(--line-dark)}@media(max-width:820px){.section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.course-hero h1{font-size:3rem;overflow-wrap:anywhere}.section-grid{grid-template-columns:1fr}.material-list li{grid-template-columns:1fr;gap:6px}.reviewed-visual img{min-width:680px}.visual-scroll::after{content:'Swipe horizontally to inspect the full visual →';display:block;padding:8px;color:var(--teal);font-size:.72rem;font-weight:700}.migration-options a{align-items:flex-start;flex-direction:column}}`;
 
 mkdirSync(outRoot, { recursive: true });
-const activeFigures = new Set(Object.values(illustrations));
-for (const [name, svg] of Object.entries(mechanismDiagramFiles())) if (activeFigures.has(name)) write(join(root, "web/assets/course-v3/mechanisms", name), svg);
-for (const [name, svg] of Object.entries(section11DiagramFiles())) write(join(root, "web/assets/course-v3/section-11", name), svg);
-for (const [name, svg] of Object.entries(section9DiagramFiles())) write(join(root, "web/assets/course-v3/section-9", name), svg);
-for (const [name, svg] of Object.entries(section12DiagramFiles())) write(join(root, "web/assets/course-v3/section-12", name), svg);
-for (const [name, svg] of Object.entries(section12ClassroomFigures())) write(join(root, "web/assets/course-v3/section-12", name), svg);
-for (const [name, svg] of Object.entries(section10DiagramFiles())) write(join(root, "web/assets/course-v3/section-10", name), svg);
 write(join(outRoot, "course.css"), globalCss + `
 /* Supplied three-column truth tables remain fully visible on phones. */
 :is([data-question-id="S3-L06-Q4"],[data-question-id="S3-L06-EXAM-3"]) .table-scroll{max-width:420px}
@@ -524,13 +412,8 @@ write(join(outRoot, "course.css"), globalCss + `
 `);
 write(join(outRoot, "course.css"), readFileSync(join(outRoot, "course.css"), "utf8") + readFileSync(join(root, "scripts/course-v3-classroom.css"), "utf8") + readFileSync(join(root, "scripts/course-v3-past-paper.css"), "utf8"));
 write(join(outRoot, "course.js"), sourceJs);
-for (const file of guidedClassroomFiles) write(join(outRoot, "shared", file), readFileSync(join(root, "scripts/shared", file), "utf8"));
 write(join(root, "web/resources/practical-labs/index.html"), renderPracticalLabs());
-for (const [source, target] of [["classroom.css", "section9.css"], ["models.js", "section9-models.js"], ["labs.js", "section9-labs.js"], ["classroom.js", "section9-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section9-${source}`), "utf8"));
-if (!section9Only) for (const [source, target] of [["labs.css", "section10-labs.css"], ["classroom.css", "section10.css"], ["models.js", "section10-models.js"], ["labs.js", "section10-labs.js"], ["classroom.js", "section10-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section10-${source}`), "utf8"));
-if (section11Enabled) for (const [source, target] of [["labs.css", "section11-labs.css"], ["classroom.css", "section11.css"], ["models.js", "section11-models.js"], ["labs.js", "section11-labs.js"], ["classroom.js", "section11-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section11-${source}`), "utf8"));
-if (section12Enabled) for (const [source, target] of [["labs.css", "section12-labs.css"], ["classroom.css", "section12.css"], ["models.js", "section12-models.js"], ["labs.js", "section12-labs.js"], ["classroom.js", "section12-classroom.js"]]) write(join(outRoot, target), readFileSync(join(root, `scripts/course-v3-section12-${source}`), "utf8"));
-for (const [index, lesson] of courseV3Lessons.entries()) if (includesLesson(lesson)) {
+for (const [index, lesson] of courseV3Lessons.entries()) if (lesson.paper !== 2 && includesLesson(lesson)) {
   if (lesson.section === 7) {
     write(join(outRoot, 'section-7', 'lessons', lesson.route, 'index.html'), renderLesson(lesson, index));
     write(join(outRoot, lesson.route, 'index.html'), renderSection7LessonRedirect(lesson.sequenceIndex));
@@ -538,10 +421,7 @@ for (const [index, lesson] of courseV3Lessons.entries()) if (includesLesson(less
     write(join(outRoot, lesson.route, 'index.html'), renderLesson(lesson, index));
   }
 }
-// The approved presentations for Sections 1–8 live in their public directories.
-for (const section of Object.keys(sectionMeta).map(Number)) {
-  if (![1, 2, 3, 4, 5, 6, 7, 8].includes(section) && (!selectedSection || section === selectedSection)) write(join(outRoot, `section-${section}`, "index.html"), renderSectionIndex(section));
-}
+if (!selectedSection || selectedSection >= 9) await publishPaper2(root, outRoot, selectedSection);
 if (!selectedSection || section6Only) {
   write(join(outRoot, 'section-6', 'presentation.html'), renderSection6PresentationRedirect());
   write(join(outRoot, 'section-6', 'reading.html'), renderSection6Reading());
@@ -629,8 +509,8 @@ const lessonUnitAssets = lesson => lesson.units.flatMap(unit => unitMaterials(un
   if (material.type === "topology-gallery") return material.entries.map(entry => webAssetPath(entry[1], lesson.section));
   return material.asset ? [webAssetPath(material.asset, lesson.section)] : [];
 }));
-const unitAssets = courseV3Lessons.filter(lesson => ![1, 2, 3, 4, 5, 6, 7, 8].includes(lesson.section)).flatMap(lessonUnitAssets);
-const questionAssets = courseV3Lessons.filter(lesson => ![1, 2, 3, 4, 5, 6, 7, 8].includes(lesson.section)).flatMap((lesson) => [...lesson.practice, ...lesson.optionalPractice].flatMap((question) => [question.diagram, question.answerDiagram].filter(Boolean).map(asset=>webAssetPath(asset, lesson.section))));
+const unitAssets = courseV3Lessons.filter(lesson => lesson.sequenceIndex === 48).flatMap(lessonUnitAssets);
+const questionAssets = courseV3Lessons.filter(lesson => lesson.sequenceIndex === 48).flatMap((lesson) => [...lesson.practice, ...lesson.optionalPractice].flatMap((question) => [question.diagram, question.answerDiagram].filter(Boolean).map(asset=>webAssetPath(asset, lesson.section))));
 const officialAssets = courseV3Lessons.flatMap(l=>l.pastPaperQuestions.flatMap(q=>[...q.qp.extracts,...q.ms.extracts,...(q.inserts??[])].map(e=>e.asset)));
 const assessmentAssets = assessmentBank.sets.flatMap(set => set.questions.flatMap(question => [question.diagram, question.answerDiagram].filter(Boolean).map(asset => webAssetPath(asset, question.section ?? set.section))));
 const s2Assets = section2DeckAssets();
@@ -641,12 +521,7 @@ const s5Assets = section5DeckAssets();
 const s6Assets = section6DeckAssets();
 const s7Assets = section7DeckAssets();
 const s8Assets = section8DeckAssets();
-const s9Assets = ['/assets/course-v3/section-9/ticket-desk-scene.png', ...Object.values(section9Journey).flatMap(topic => topic.groups.flatMap(group =>
-  [group.image?.asset, group.worked.image?.asset, group.check.image?.asset, ...(group.check.solutions ?? []).map(answer => answer.image?.asset)].filter(Boolean)))];
-const s10Assets = Object.values(section10Journey).flatMap(topic => topic.groups.flatMap(group => [group.image?.asset].filter(Boolean)));
-const s11Assets = Object.values(section11Journey).flatMap(topic => topic.groups.flatMap(group => [group.image?.asset].filter(Boolean)));
-const s12Assets = Object.values(section12Journey).flatMap(topic => topic.groups.flatMap(group => [group.image?.asset, ...group.steps.map(step => step.image?.asset), ...group.worked.steps.map(step => step.image?.asset)].filter(Boolean)));
-const assets = [...new Set([...s2Assets, ...s1Assets, ...s12Assets, ...s11Assets, ...s10Assets, ...unitAssets, ...questionAssets, ...officialAssets, ...assessmentAssets, ...s3Assets, ...s4Assets, ...s5Assets, ...s6Assets, ...s7Assets, ...s8Assets, ...s9Assets])];
+const assets = [...new Set([...s2Assets, ...s1Assets, ...unitAssets, ...questionAssets, ...officialAssets, ...assessmentAssets, ...s3Assets, ...s4Assets, ...s5Assets, ...s6Assets, ...s7Assets, ...s8Assets, ...paper2Assets])];
 for (const asset of assets) if (!existsSync(join(reviewedAssetRoot, asset.replace(/^\//, "")))) throw new Error(`Missing V3 asset ${asset}`);
 
 const contract = {
@@ -664,48 +539,12 @@ const contract = {
     objectives: lesson.objectives.map(([id, description]) => ({
       id,
       description,
-      explanationUnits: lesson.section === 12 ? section12Journey[lesson.sequenceIndex].groups.filter(g => section12GroupObjectives(g, lesson).includes(id)).map(g => g.title) : lesson.section === 11 ? section11Journey[lesson.sequenceIndex].groups.filter(g => section11GroupObjectives(g, lesson).includes(id)).map(g => g.title) : lesson.section === 10 ? section10Journey[lesson.sequenceIndex].groups.filter(g => section10GroupObjectives(g, lesson).includes(id)).map(g => g.title) : lesson.section === 9 ? section9Journey[lesson.sequenceIndex].groups.filter(g => section9GroupObjectives(g, lesson).includes(id)).map(g => g.title) : lesson.units.filter((unit) => unit.objectiveIds.includes(id)).map((unit) => unit.heading),
-      materialTitles: lesson.section === 12 ? section12Journey[lesson.sequenceIndex].groups.filter(g => section12GroupObjectives(g, lesson).includes(id)).map(g => g.lab ? `Interactive experiment: ${g.lab}` : g.title) : lesson.section === 11 ? section11Journey[lesson.sequenceIndex].groups.filter(g => section11GroupObjectives(g, lesson).includes(id)).map(g => g.lab ? `Interactive experiment: ${g.lab}` : g.title) : lesson.section === 10 ? section10Journey[lesson.sequenceIndex].groups.filter(g => section10GroupObjectives(g, lesson).includes(id)).map(g => g.lab ? `Interactive experiment: ${g.lab}` : g.title) : lesson.section === 9 ? section9Journey[lesson.sequenceIndex].groups.filter(g => section9GroupObjectives(g, lesson).includes(id)).map(g => g.lab ? `Interactive experiment: ${g.lab}` : g.title) : lesson.units.flatMap((unit) => unitMaterials(unit).filter((material) => material.objectiveIds.includes(id)).map((material) => material.title)),
+      explanationUnits: lesson.units.filter((unit) => unit.objectiveIds.includes(id)).map((unit) => unit.heading),
+      materialTitles: lesson.units.flatMap((unit) => unitMaterials(unit).filter((material) => material.objectiveIds.includes(id)).map((material) => material.title)),
       questionIds: [...lesson.practice,...lesson.optionalPractice].filter((question) => question.objectiveIds.includes(id)).map((question) => question.id),
       pastPaperAnalysis: lesson.pastPaperQuestions.filter((question) => question.objectiveIds.includes(id)).map((question) => question.sourceRef),
     })),
-    ...(lesson.section === 12 ? {
-      classroomSessions: section12Sessions.filter(session => session.groups.some(id => section12Journey[lesson.sequenceIndex].groups.some(group => group.id === id))),
-      pastPaperCoverageNotes: Object.fromEntries(lesson.pastPaperQuestions.map(question => [question.id, section12PaperCoverageNotes[question.id]])),
-    } : {}),
-    ...(lesson.section === 11 ? {
-      classroomSessions: section11Sessions.filter(session => session.groups.some(id => section11Journey[lesson.sequenceIndex].groups.some(group => group.id === id))),
-      pastPaperCoverageNotes: Object.fromEntries(lesson.pastPaperQuestions.map(question => [question.id, section11PaperCoverageNotes[question.id]])),
-    } : {}),
-    ...(lesson.section === 10 ? {
-      classroomSessions: section10Sessions.filter(session => session.groups.some(id => section10Journey[lesson.sequenceIndex].groups.some(group => group.id === id))),
-      pastPaperCoverageNotes: Object.fromEntries(lesson.pastPaperQuestions.map(question => [question.id, section10PaperCoverageNotes[question.id]])),
-    } : {}),
-    ...(lesson.section === 9 ? {
-      classroomSessions: section9Sessions.filter(session => session.groups.some(id => section9Journey[lesson.sequenceIndex].groups.some(group => group.id === id))),
-      pastPaperCoverageNotes: Object.fromEntries(lesson.pastPaperQuestions.map(question => [question.id, section9PaperCoverageNotes[question.id]])),
-    } : {}),
-    knowledgeUnits: lesson.section === 12 ? section12Journey[lesson.sequenceIndex].groups.map(group => ({
-      id: group.id, syllabusId: group.objectiveIds[0].replace(/\.A\d+$/, ''), heading: group.title, objectiveIds: section12GroupObjectives(group, lesson),
-      leadVisual: {type: group.lab ? 'interactive-model' : 'guided-material', title: group.title}, coreExplanation: group.steps.map(step => step.body),
-      learningCycle: {observe: group.observe, stimulus: group.stimulus, question: group.question, prerequisite: group.prerequisite, prerequisites: group.prerequisites, steps: group.steps, worked: group.worked, lab: group.lab ?? null, labConfig: group.labConfig ?? {}, check: group.check, pastPapers: group.papers, takeaway: group.takeaway, bridge: group.bridge},
-      method: null, workedExample: group.worked,
-    })) : lesson.section === 11 ? section11Journey[lesson.sequenceIndex].groups.map(group => ({
-      id: group.id, syllabusId: group.objectiveIds[0].replace(/\.A\d+$/, ''), heading: group.title, objectiveIds: section11GroupObjectives(group, lesson),
-      leadVisual: {type: group.lab ? 'interactive-model' : 'guided-material', title: group.title}, coreExplanation: group.steps.map(step => step.body),
-      learningCycle: {observe: group.observe, stimulus: group.stimulus, question: group.question, prerequisite: group.prerequisite, prerequisites: group.prerequisites, steps: group.steps, worked: group.worked, lab: group.lab ?? null, labConfig: group.labConfig ?? {}, check: group.check, pastPapers: group.papers, takeaway: group.takeaway, bridge: group.bridge},
-      method: null, workedExample: group.worked,
-    })) : lesson.section === 10 ? section10Journey[lesson.sequenceIndex].groups.map(group => ({
-      id: group.id, syllabusId: group.objectiveIds[0].replace(/\.A\d+$/, ''), heading: group.title, objectiveIds: section10GroupObjectives(group, lesson),
-      leadVisual: {type: group.lab ? 'interactive-model' : 'guided-material', title: group.title}, coreExplanation: group.steps.map(step => step.body),
-      learningCycle: {observe: group.observe, stimulus: group.stimulus, question: group.question, prerequisite: group.prerequisite, prerequisites: group.prerequisites, steps: group.steps, worked: group.worked, lab: group.lab ?? null, labConfig: group.labConfig ?? {}, check: group.check, pastPapers: group.papers, takeaway: group.takeaway, bridge: group.bridge},
-      method: null, workedExample: group.worked,
-    })) : lesson.section === 9 ? section9Journey[lesson.sequenceIndex].groups.map(group => ({
-      id: group.id, syllabusId: group.objectiveIds[0].replace(/\.A\d+$/, ''), heading: group.title, objectiveIds: section9GroupObjectives(group, lesson),
-      leadVisual: {type: group.lab ? 'interactive-model' : 'guided-material', title: group.title}, coreExplanation: group.steps.map(step => step.body),
-      learningCycle: {observe: group.observe, stimulus: group.stimulus, question: group.question, prerequisite: group.prerequisite, steps: group.steps, worked: group.worked, lab: group.lab ?? null, labConfig: group.labConfig ?? {}, check: group.check, challenge: group.challenge, pastPapers: group.papers, takeaway: group.takeaway, bridge: group.bridge},
-      method: null, workedExample: group.worked,
-    })) : lesson.units.map((unit) => ({
+    knowledgeUnits: lesson.units.map((unit) => ({
       syllabusId: unit.syllabusId,
       heading: unit.heading,
       objectiveIds: unit.objectiveIds,
@@ -753,13 +592,14 @@ if (selectedSection) {
     .flatMap(paper => [...paper.qp.extracts, ...paper.ms.extracts])
     .map(extract => 'web/assets/past-paper-questions/' + extract.asset.split('/').pop())) : new Set();
   const belongsToSection = asset => asset.path.startsWith(`web/assets/course-v3/section-${scopedSection}/`) || asset.path.startsWith(`web/assets/past-paper-questions/s${scopedSection}-`)
+    || (scopedSection >= 9 && asset.path.startsWith(`web/course-v3/section-${scopedSection}/`))
+    || (section12Only && asset.path.startsWith('web/course-v3/lesson-093/'))
     || (section1Only && (asset.path.startsWith('web/course-v3/section-1/') || retiredSection1Extracts.has(asset.path)))
     || (section3Only && asset.path === 'web/assessments/figures/logic-sectionCheck.svg')
     || (section2Only && (asset.path.startsWith('web/course-v3/section-2/') || retiredSection2Assets.has(asset.path)))
     || ((section3Only || section4Only || section5Only || section6Only || section7Only || section8Only) && (asset.path.startsWith(`web/course-v3/section-${scopedSection}/`) || retiredDeckPaths.has(asset.path)));
   const ownAssets = contract.assets.filter(belongsToSection);
-  const retained = (section1Only || section2Only || section3Only || section4Only || section5Only || section6Only || section7Only || section8Only)
-    ? previous.assets.filter(asset => !belongsToSection(asset)) : previous.assets;
+  const retained = previous.assets.filter(asset => !belongsToSection(asset));
   const merged = new Map(retained.map(asset => [asset.path, asset]));
   ownAssets.forEach(asset => merged.set(asset.path, asset));
   previous.assets = [...merged.values()];
@@ -786,4 +626,4 @@ if (!selectedSection) {
     .trimEnd().split(/\r?\n/).slice(1).map(line=>line.split('\t'));
   write(join(root, 'docs/knowledge-coverage.tsv'), coverageTable(contract, assessmentBank, syllabus));
 }
-console.log(section8Only ? "Section 8: preserved the approved presentation and rebuilt the lesson redirects and course contract." : section7Only ? "Section 7: preserved the approved presentation and rebuilt lesson redirects, supplementary reading and the course contract." : section6Only ? "Section 6: preserved the approved presentation and rebuilt the lesson redirects and course contract." : section5Only ? "Section 5: preserved the approved presentation and rebuilt the lesson redirects and course contract." : section4Only ? "Section 4: preserved the approved presentation and rebuilt the lesson redirects and course contract." : section3Only ? "Section 3: preserved the approved presentation and rebuilt the lesson redirects and course contract." : section2Only ? "Section 2: preserved the approved presentation and rebuilt the lesson redirects and course contract." : section1Only ? "Section 1: preserved the approved presentation; rebuilt lesson redirects, model and course contract." : section12Only ? "Rendered Section 12: nine lesson pages, section overview and local browser assets." : section11Only ? "Rendered Section 11: twelve lesson pages, section overview and local browser assets." : section10Only ? "Rendered Section 10: fourteen lesson pages, section overview and local browser assets." : section9Only ? "Rendered Section 9: nine lesson pages, section overview and local browser assets." : section8Only ? "Rendered Section 8: eleven subsections, three checkpoints, six lesson pages and one shared Library DBMS." : `Rendered ${courseV3Meta.lessonCount} course pages, ${Object.keys(sectionMeta).length} sections, ${legacyMigration.sourceLessonCount} compatibility entries and ${assets.length} assets.`);
+console.log(selectedSection ? `Section ${selectedSection} rebuilt.` : `Generated ${contract.lessons.length} lessons and ${contract.assets.length} registered assets.`);

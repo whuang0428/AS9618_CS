@@ -82,7 +82,22 @@ const files={'inventory.js':'// From retirement.tsv via teacher/tools/index.mjs\
 files['reports.js']='// From the three Markdown reports via teacher/tools/index.mjs\nwindow.teacherReports = '+JSON.stringify(reports)+';\n';
 // Ship the lookup as local data so the teacher can search it under file://.
 const teaching={}, selected=new Set();
-for(const lesson of JSON.parse(readFileSync(path('../scripts/course-v3-contract.json'))).lessons){
+const course=JSON.parse(readFileSync(path('../scripts/course-v3-contract.json')));
+const paper2=JSON.parse(readFileSync(path('paper2/data.js'),'utf8').split('window.paper2Teacher=')[1].trim().slice(0,-1));
+assert.equal(paper2.courseRoot,'../../web/course-v3/');
+assert.equal(paper2.segments.length,68);
+assert.equal(Object.keys(paper2.objectives).length,103);
+assert.equal(Object.keys(paper2.lessons).length,45);
+for(const lesson of course.lessons){
+  if(lesson.sequenceIndex>48){
+    const plan=paper2.lessons[lesson.sequenceIndex],parts=paper2.segments.filter(s=>s.lesson===lesson.sequenceIndex);
+    const folder=paper2.sections.find(c=>c.n===plan.n).folder;
+    assert.equal(lesson.presentation,'web/course-v3/'+folder+'/index.html#'+parts[0].id);
+    assert.deepEqual(lesson.practice.map(q=>q.id),plan.practice);
+    assert.deepEqual(lesson.optionalPractice.map(q=>q.id),plan.optional);
+    assert.deepEqual(lesson.pastPaperQuestions.map(q=>q.id),parts.flatMap(s=>s.exams.map(q=>q.id)));
+    if(lesson.kind==='teaching')assert.deepEqual(lesson.knowledgeUnits.map(u=>u.id),parts.flatMap(s=>s.units.map(u=>u.id)));
+  }
   if(lesson.kind==='teaching'){
     const route=(lesson.presentation||lesson.route).split('#')[0];
     for(const {id,heading} of lesson.knowledgeUnits){
@@ -98,6 +113,10 @@ const marking=readFileSync(path('../scripts/curriculum/mark-scheme-review.tsv'),
     const [ref,marks,ms,ids,criteria]=line.split('\t');
     const anchors=ids.split(' ');
     for(const id of anchors) assert.ok(teaching[id]?.title,ref+' '+id);
+    if(ref.startsWith('9618/2')){
+      const evidence=paper2.evidence[ref];
+      assert.deepEqual([evidence.marks,evidence.ms,evidence.anchors,evidence.credits.join(' | ')],[marks,ms,anchors,criteria],ref);
+    }
     return {ref,marks,ms,anchors,criteria,selected:selected.has(ref)};
   });
 assert.equal(marking.filter(m=>m.selected).length,selected.size);
@@ -106,5 +125,6 @@ for(const [name,text] of Object.entries(files)){
   if(process.argv.includes('--check'))assert.ok(readFileSync(path(name),'utf8')===text,name+' is stale');
   else writeFileSync(path(name),text);
 }
-console.log('Validated 48 lessons, 129 segments, 823 pages, 328 objectives, '+findings.length+' findings and '+inventory.length+' file records.');
+console.log('Paper 1 verified 48 lessons, 129 segments, 823 pages, 328 objectives, '+findings.length+' findings and '+inventory.length+' file records.');
+console.log('Paper 2 verified 45 lessons, 68 segments, 103 objectives and '+Object.keys(paper2.evidence).length+' marking records.');
 

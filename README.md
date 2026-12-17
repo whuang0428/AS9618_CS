@@ -9,9 +9,9 @@ Official qualification page: <https://www.cambridgeinternational.org/programmes-
 ## Active course design
 
 - Target: AS Level only.
-- Structure: 93 numbered pages: 91 teaching lessons and two integrated reviews.
+- The 93 numbered routes cover 91 teaching lessons and two integrated reviews.
 - Sequence: Cambridge syllabus Sections 1-12.
-- Lesson flow: lesson title and objectives → concept-specific teaching units in pedagogical order → practice questions → Past-paper questions and exam technique → summary.
+- Follow the section contents for the teaching order. Open individual lessons and exercises by their stable links.
 - Materials: each teaching unit explains one coherent concept. Visuals, methods and worked examples are used where they clarify that concept; unrelated syllabus terms must not be bundled into the same core explanation.
 - Practice: select questions for distinct learning purposes and map each to its relevant objectives. There is no minimum question count per lesson and no requirement to turn every objective into a separate written question. Questions show command words and marks; answers start collapsed.
 - Assessment Bank: 12 cumulative section checks and two original 75-mark paper mocks.
@@ -19,7 +19,7 @@ Official qualification page: <https://www.cambridgeinternational.org/programmes-
 - Exam language: Cambridge pseudocode is the standard; Java is supporting material only.
 - Official content: public course pages display the complete selected Cambridge question parts and corresponding official mark schemes, including required context and diagrams. Verified source extracts remain unchanged; teacher answers and interpretations are separately labelled. Source links supplement the displayed content.
 
-`web/index.html` is the student gateway. It links to the 93-page course, Assessment Bank and Resources. The `web/lesson-*` compatibility entries preserve older incoming links without defining current lesson content. The older `web/course-v3/section-2/unit-*` entries open the corresponding topics in the approved Communication presentation.
+`web/index.html` is the student gateway. It links to the 93-lesson course, Assessment Bank and Resources. The `web/lesson-*` compatibility entries preserve older incoming links without defining current lesson content. The older `web/course-v3/section-2/unit-*` entries open the corresponding topics in the approved Communication presentation.
 
 The [classroom visual review](docs/classroom-visual-review.md) links to a worked example in each section, including hardware layouts, input and output traces, and comparisons on a common scale.
 
@@ -37,11 +37,11 @@ The Contents menu opens the [20-mark security checkpoint](web/course-v3/section-
 
 Build the chapter-only offline package with `python3 scripts/build-course-release.py --section6`. Extract `dist/AS9618-CS-2027-2029-section-6.zip` and open its `index.html`. The first link opens the approved presentation with topic summaries, experiments and 17 exam selections. The second opens the script-free reading and print edition of Lessons 033–037. The matching `.zip.sha256` verifies the download. The archive contains the reviewed QP/MS extracts, their source register and the earlier lesson bookmark routes.
 
-For the standard lesson pages, use **Teach one unit** to show one explanation at a time, then switch to its related practice or exam questions. **Show whole lesson** restores the complete page. Answers close when switching units or stages. Use the two print buttons to print Practice and past-paper questions either without answers or with the teacher explanations and official schemes; closing the print dialog restores the previous answer states. The full lesson remains available when JavaScript is disabled.
+For the Paper 1 integrated review, use **Teach one unit** to show one explanation at a time, then switch to its related practice or exam questions. **Show whole lesson** restores the complete page. Answers close when switching units or stages. Use the two print buttons to print Practice and past-paper questions either without answers or with the teacher explanations and official schemes; closing the print dialog restores the previous answer states. The full lesson remains available when JavaScript is disabled.
 
-Programming lessons provide **Before this lesson** links to prerequisite concepts. The optional dependency-based route in [Practical labs](web/resources/practical-labs/index.html#learning-route) introduces variables, conditions and loops before array algorithms while retaining official syllabus order in the main course. Five Java 17 labs provide downloadable, complete starter programs and separate solutions, prediction/run/amend tasks, expected outputs and deliberate fault investigations. Each lab states the difference between supporting Java syntax and Cambridge pseudocode.
+The optional dependency-based route in [Practical labs](web/resources/practical-labs/index.html#learning-route) introduces variables, conditions and loops before array algorithms while retaining official syllabus order in the main course. Five Java 17 labs provide downloadable, complete starter programs and separate solutions, prediction/run/amend tasks, expected outputs and deliberate fault investigations. Each lab states the difference between supporting Java syntax and Cambridge pseudocode.
 
-Start with the lesson objectives, then teach each knowledge unit in order. The lead visual is always shown before the core explanation. Comparisons use tables, processes use numbered steps, and programming topics use complete code and traces. Students then answer questions whose Cambridge command word and marks are explicit before checking separate marking points. S2 includes classroom checkpoints, model-selection and subnetting examples, and collapsed answers for both Practice and past-paper tasks. In S3, each press of Next advances one step of the Hardware presentation.
+Start with the lesson objectives, then teach each knowledge unit in order. Comparisons use tables, processes use numbered steps, and programming topics use complete code and traces. Students then answer questions whose Cambridge command word and marks are explicit before checking separate marking points. S2 includes classroom checkpoints, model-selection and subnetting examples, and collapsed answers for both Practice and past-paper tasks. In S3, each press of Next advances one step of the Hardware presentation.
 
 [Section 1 · Information representation](web/course-v3/section-1/index.html) opens the approved 110-slide classroom presentation. Use the arrow keys or Next to work through explanations and predictions. Contents → Summaries only opens the exam summaries. The bitmap and sound experiments show what changes when one setting changes. On a practice screen, the teacher can reveal marking points and then a sample answer.
 
@@ -59,26 +59,9 @@ Section 6 includes 17 past-paper groups (55 marks) and 11 teacher-written tasks.
 
 Copy the whole `web/course-v3/section-8/` directory and open `index.html` in Chrome. The six reading lessons, eight experiments, question extracts and [Library DBMS](web/course-v3/section-8/workbench/index.html) all run offline. The workbench executes SQL in PostgreSQL via the bundled PGlite engine. The published chapter uses a separate browser workspace from the preview and earlier lessons. Backups stay in that workspace. If storage is unavailable, the workbench reports temporary mode. User switching is a classroom demonstration. The reading lessons also support printing and reading without JavaScript.
 
-S9 follows a school ticket desk from concrete instructions to independent algorithm design. Twenty suggested 45-minute sessions cover all 15 objectives across the nine stable Lessons 049–057. The section overview and classroom navigation follow learning prerequisites across those routes. Variables, assignment, comparisons and loop execution are explained before use. Each session combines an explicit opening stimulus, complete explanation steps, a worked example, an experiment where useful, checks and nearby past-paper questions. Eight kinds of local activity support input changes, prediction, stepping and reset. Classroom and Full reading share the same content; original unit and question links remain available.
+Paper 2 covers [algorithm design](web/course-v3/section-9/index.html), [data structures](web/course-v3/section-10/index.html), [programming](web/course-v3/section-11/index.html), [software development](web/course-v3/section-12/index.html) and [integrated review 093](web/course-v3/lesson-093/index.html). Use **C** for Contents, the arrow keys to step through a worked solution and **Extras** for follow-up practice. Use **Full reading** for continuous study. A section follows prerequisite order, so a topic can appear before one with an earlier lesson number.
 
-The original eight S9 paper groups are retained. E086 adds a complete pseudocode-writing task after conditional accumulation; it is also used later in S11, so that later use is revision. Exact objective mappings distinguish direct assessment from partial support. Existing practice is retained for consolidation. Teaching, source limits, experiment assumptions and acceptance evidence are recorded in the [Section 9 classroom review](docs/section-9-classroom-review.md).
-
-The active teaching source is `scripts/course-v3-section9-journey.mjs`; the scoped classroom renderer, controller and stylesheet have the `course-v3-section9-classroom` prefix. `course-v3-section9-models.js` and the labs modules supply deterministic demonstrations. Base objectives, questions and static examples remain in `course-v3-section9-content.mjs`, `course-v3-section9-programs.mjs` and `course-v3-section9-diagrams.mjs`. The ImageGen scene has editable page labels; its prompt, review and checksum are recorded in `course-v3-section9-classroom-images.json`.
-
-S10 follows a booking system across the 14 stable Lessons 058–071. Its 42 beginner concept groups cover all 25 objectives; eight modules connect the ideas in prerequisite order, with 32 suggested 45-minute sessions that can be extended. Concrete material leads into prerequisite reminders, explanations, worked examples, experiments where useful, understanding checks and the next concept. Thirteen genuine past-paper groups follow their required teaching. Hints, teacher reasoning and official MS open separately. Classroom mode presents one step at a time; Full reading keeps the complete explanations together and supports resuming from the reading position.
-
-Eleven kinds of local experiment cover records, array access, traversal, two-dimensional totals, linear search, bubble sort, text files, stacks, circular queues, linked lists and booking changes with undo. They support prediction, editable examples, stepping or operation history, and reset. Exact data, pointers and state changes remain editable text and diagrams for projection. ADT operations and array representations are taught descriptively, without requiring students to write implementation pseudocode. Original practice and unit/question bookmarks remain available.
-
-The active S10 teaching source is `scripts/course-v3-section10-journey.mjs`; `course-v3-section10-classroom.mjs`, `.js` and `.css` render and control the learning route, reusing the shared guided controls from S5. `course-v3-section10-labs.mjs`, `.js` and `.css` provide the experiments backed by `course-v3-section10-models.js`. Base objectives, questions and retained examples remain in `course-v3-section10-content.mjs`, `course-v3-section10-teaching.mjs`, `course-v3-section10-programs.mjs` and `course-v3-section10-diagrams.mjs`. `course-v3-section10-extra-papers.mjs` records the additional verified QP/MS selections.
-
-S11 develops a booking program for learners who have studied Sections 9 and 10 but still need concrete recall and careful explanation. The prerequisite-based route starts with declarations and assignment, then expressions, selection and repetition before complete design translation, procedures and functions. Lessons 072–083 and their original unit and paper bookmarks remain available. Each concept begins with concrete material, provides full explanations and a worked example, then offers an independent check and original paper practice when its prerequisites are ready. Classroom and Full reading share the same content; code, tables and paper extracts can be enlarged.
-
-The active teaching source is `scripts/course-v3-section11-journey.mjs`; the Section 11 classroom renderer, controller and styles display it. The models and labs provide local, bounded execution traces with editable inputs, prediction, previous/next steps and reset. The ImageGen opening scene and its exact prompt are recorded in `course-v3-section11-classroom-images.json`. All twelve original paper groups E086–E097 are retained, with question, hint, teacher reasoning and official MS shown separately. The [Section 11 classroom review](docs/section-11-classroom-review.md) records source verification, coverage, the suggested 45-minute sessions and acceptance checks. The base content, programs and source diagrams remain available for consolidation.
-
-S12 follows the booking system from an agreed requirement through design, testing and maintenance across the stable Lessons 084–092 routes. Beginner concept groups provide concrete opening material, just-in-time programming recall, step-by-step explanation, complete worked examples, teacher-controlled experiments and short independent checks. The learning route teaches test data before complete test planning. Suggested 45-minute sessions can be extended or combined. Classroom mode shows one step at a time; Full reading preserves the complete explanations and supports resuming teaching from the current reading position. Precise structure/state diagrams, an ImageGen opening scene and local interactive models support projection and trackpad operation.
-
-The S12 teaching source is `scripts/course-v3-section12-journey.mjs`; its classroom renderer, controller and styles share the established course layout. The models and labs cover development models, module/data flow, state transitions, fault diagnosis, stubs and testing, boundary data, and coordinated maintenance. All ten original paper groups E098–E107 remain, with corrected direct-objective mappings, prerequisite-aware placement and preserved old question bookmarks. Questions, hints, teacher reasoning and official MS remain separate. The [Section 12 classroom review](docs/section-12-classroom-review.md) records official syllabus alignment, exact question scope, source identities and local acceptance. The existing base explanations, programs and cumulative assessments remain available for consolidation.
-
+For a first demonstration, open [Abstraction](web/course-v3/section-9/index.html#s9-u01). Apply the filter, justify the two retained fields, then use the next screen for E067. For a programming task, [Bubble sort](web/course-v3/section-10/index.html#booking-bubble-pass) connects adjacent comparisons to a paired swap and the independent exam task. Open the [Chinese teaching guide](teacher/paper2/index.html) separately for the board plan, marking criteria and printable notes. Keep the complete course directory together when working offline. E086 uses one set of images shared between Sections 9 and 11.
 [Section 2 · Communication](web/course-v3/section-2/index.html) is the approved 121-slide presentation. Its seven teaching units include 19 answer-writing summaries, seven experiments, 26 past-paper screens and 13 teacher-written tasks. Step through a switch learning a MAC address, compare dial-up and dedicated lines, or read a receiver’s buffer as the arrival rate changes. Teachers reveal marking points and sample answers separately.
 
 The formal chapter includes its scripts, styles, photographs and original QP/MS extracts for offline presentation. Lessons 007–014 and the earlier unit addresses open their topics in this chapter. The [classroom review](docs/section-2-classroom-review.md) maps the syllabus to teaching and practice, and records the question sources and browser checks.
@@ -87,15 +70,16 @@ The formal chapter includes its scripts, styles, photographs and original QP/MS 
 
 Lessons 015–020 and their earlier bookmarks open the corresponding topics in the chapter. The presentation, diagrams and question extracts are stored together for offline use. The [Section 3 classroom review](docs/section-3-classroom-review.md) maps syllabus objectives to teaching steps and records the sources of the selected questions.
 
-Paper 1 demonstrations, summary tables and teacher reveals live in the eight chapter directories. The original assessment groups and reviews retain their own material. Shared styles and guided classroom helpers live in `scripts/shared/`.
+Shared navigation and presentation resources are in `scripts/shared/`. Paper 2 uses the player in `paper2/player/`.
 
 See the [media register](teacher/media.md) for the sources, classroom use and limitations of the current images and sound clips.
 
 ## Repository structure
 
-- `course-v3-map.md`: official-order allocation and the complete 93-page sequence.
+- `course-v3-map.md`: official-order allocation and the complete 93-lesson sequence.
 - `web/course-v3/`: active visual course, section indexes and lesson navigation.
 - `scripts/active-course.mjs` reads the English presentations in `web/course-v3/section-1/` through `section-8/`. The independent objectives, sources, redirects, worksheet prompts and review inputs are in `scripts/curriculum/`.
+- `paper2/course.mjs` registers Lessons 049–093 and generates the decks, worksheets, compatibility routes and Chinese Paper 2 guide. See the [authoring notes](paper2/README.md).
 - `scripts/course-v3-section2-deck-contract.mjs` maps the formal Communication slides to course objectives. The Section 2 redirect module maintains the earlier lesson and unit links.
 - `scripts/course-v3-section4-deck-contract.mjs` maps the Processor Fundamentals slides to the course objectives. The Section 4 redirect and paper modules maintain the original bookmarks and verified extracts.
 - `scripts/course-v3-section3-deck-contract.mjs` maps the Hardware presentation, including gate-level evidence in E028.
@@ -128,13 +112,13 @@ After changing teaching or assessment material, run `node scripts/render-course-
 
 ## Practice and past-paper content sources
 
-The September 2026 allocation contained 396 core Practice tasks and 129 optional tasks across 93 lessons. Its exam section contained 109 source groups (151 selected-part placements, 476 marks); one 4-mark part was revisited in Lesson 093, giving 150 unique parts and 472 unique marks. These describe this allocation, not required counts for future lessons. Lessons 045, 052, 063, 064 and 066 provide explicit onward links rather than duplicate exam questions. The two reviews are teaching menus, not timed mock papers.
+Paper 2 draws on 45 question groups across 46 classroom uses, including the integrated review. The four sections share the same assessed objectives and source records with the teacher guide.
 
-- `scripts/curriculum/paper1.json` and `paper2.json`: lesson allocation, syllabus IDs and objectives. For Paper 1, the actual order and question mappings come from the live decks and their contract adapters.
+- Paper 1 uses `scripts/curriculum/paper1.json`, live decks and the separate Review 048 register. Paper 2 uses `paper2/data/s{9,10,11,12,93}.json` and the teaching order in `paper2/author/`.
 - `scripts/past-paper-extracts.json`: exact selected PDF crop bounds and necessary insert regions.
-- `tools/render_past_paper_extracts.py`: verifies original hashes and renders unchanged page regions; rejects cuts through printed text.
+- `tools/render_past_paper_extracts.py` checks historical crops and writes its images and review manifest under `dist/past-paper-extracts/`. It leaves the published crops and source register intact.
 - `scripts/past-paper-source-manifest.json`: source identities, page numbers, region bounds and image hashes.
-- `scripts/past-paper-teaching/` supplies teaching notes for Paper 2 and both integrated reviews.
+- `scripts/past-paper-teaching/review-1.mjs` supplies the Paper 1 review notes. `paper2/data/` and `paper2/author/` contain the Paper 2 evidence, questions and worked solutions.
 - `scripts/course-v3-release-sources.mjs` verifies active paper registrations against crop identities and hashes.
 - `scripts/course-v3-past-paper-render.mjs`, `past-paper-teaching-diagrams.mjs`, `course-v3-past-paper.css` and `course-v3-past-paper.js`: public display, teacher SVGs, local scrolling and printing.
 
@@ -176,7 +160,7 @@ node scripts/render-course-v3.mjs
 
 To refresh the frequency contract from teacher-owned PDFs outside the repository:
 
-This optional extraction step requires `pdfplumber` in the Python environment running the command. Install it in your virtual environment with `python -m pip install pdfplumber`. `--help` works without the PDF dependency. The extractor checks the 72 source hashes and matches question numbers and marks to the reviewed tags. Command words and question types are still inferred. The historical syllabus contract supplies the list of IDs only. Active lesson allocations come from the two curriculum files.
+This optional extraction step requires `pdfplumber` in the Python environment running the command. Install it in your virtual environment with `python -m pip install pdfplumber`. `--help` works without the PDF dependency. The extractor checks the 72 source hashes and matches question numbers and marks to the reviewed tags. Command words and question types are still inferred. The historical syllabus contract supplies the list of IDs only. Active lesson allocations come from the Paper 1 allocation and the four section files under `paper2/data/`.
 
 ```bash
 python3 tools/extract_past_paper_frequency.py \
@@ -196,9 +180,9 @@ node scripts/render-course-v3.mjs
 python3 scripts/build-course-release.py
 ```
 
-For a scoped refresh use `node scripts/render-course-v3.mjs --section4`, substituting the chapter number. Edit the presentation files in their formal directories. Rebuild before testing or publishing. Keep the 048 review, Assessment Bank and Section 8 workbench with its licence.
+For scoped refreshes use `node scripts/render-course-v3.mjs --section4`, substituting the section number. Edit Paper 1 in its formal directories and Paper 2 in `paper2/`. Section 12 also refreshes Review 093. Run the full generator to update the teacher guide before packaging.
 
-### Paper 1 verification and retirement
+### Verification and retirement
 
 ```sh
 node --test scripts/active-pedagogy.test.mjs
@@ -206,7 +190,7 @@ python3 -B scripts/audit-teacher-retirement.py
 python3 -B scripts/test-course-cleanup.py
 ```
 
-The first test checks the active source, teaching order, worksheets and source images. The rehearsal excludes the paths registered in `scripts/retired-course-files.json` from both disposable copies. It compares full and scoped builds, checks both offline ZIPs and runs the active test suites. Use `--tests-only` for a faster isolated test or `--list` to inspect paths still present. The historical suites are preserved for archival review.
+The rehearsal excludes both registers (`scripts/retired-course-files.json` and `scripts/retired-paper2-files.tsv`) from two disposable copies. It reconstructs Paper 2 from source in one copy, exercises all twelve scoped builds in the other, checks the full, Section 6 and teacher archives byte for byte and runs the active tests. Use `--tests-only` for isolated tests or `--list` for registered paths still present.
 
 For browser tests set `AS9618_PLAYWRIGHT_MODULE` to the installed Playwright module and use local Chrome. `AS9618_PAST_PAPER_ROOT` selects the local PDF archive. `AS9618_PAST_PAPER_PUBLIC_ROOT` supplies the matching public 2022 Oct/Nov Paper 12 question paper and mark scheme. Inspect any skipped checks.
 
@@ -223,37 +207,19 @@ dist/AS9618-CS-2027-2029-course.zip.sha256
 
 No remote publication is performed by the generator or release builder.
 
-Section 9 can be regenerated independently with `node scripts/render-course-v3.mjs --section9`. This writes only its nine lesson pages, overview, local S9 assets and S9 entries in the course contract. It skips the resource-hub generator. Run `node --test scripts/course-v3-section9-classroom.test.mjs scripts/course-v3-section9-models.test.cjs`, then inspect both views, the full cross-page learning route, old bookmarks, all eight activity types, hidden answers and projection/narrow layouts in a real browser.
+### Paper 2 and the combined teacher edition
 
-Section 10 can be regenerated independently without rebuilding other sections or the resource hub. The scoped command writes its fourteen lesson pages, overview, local S10 assets and S10 entries in the course contract:
-
-```bash
-node scripts/render-course-v3.mjs --section10
-node --test scripts/course-v3-section10-classroom.test.mjs scripts/course-v3-section10-models.test.cjs
-python3 -m http.server 8769 --directory web
-```
-
-Preview the [Section 10 overview](http://127.0.0.1:8769/course-v3/section-10/) over HTTP. The tests cover teaching prerequisites, objective and paper mappings, source identities, complete example programs and experiment behaviour. Source-PDF checks use `AS9618_PAST_PAPER_ROOT` or the documented local archive and explicitly skip when that archive is unavailable. After changing S10, inspect both views, cross-page navigation, existing bookmarks, hidden answers, input changes, history, resets and projection/narrow layouts in a real browser; passing automated tests alone does not establish visual readability.
-
-### Section 11 classroom rebuild
+Run the full generator and build the student archive first. If the course register changes, refresh the teacher snapshot as described in [the guide](teacher/REVIEW.md).
 
 ```bash
-node scripts/render-course-v3.mjs --section11
-node --test scripts/course-v3-section11-classroom.test.mjs scripts/course-v3-section11-models.test.cjs
+node teacher/tools/index.mjs --check
+python3 -B teacher/tools/package.py
+node paper2/browser.mjs --formal
+node teacher/tools/verify.mjs
+python3 -B scripts/paper2-retirement.py --check
 ```
 
-The scoped rebuild updates the twelve Section 11 lesson pages, its overview and local assets, and only its course-contract entries. It does not regenerate the resource hub or other chapters. Preview `/course-v3/section-11/` using the local HTTP server above. Browser acceptance covers the full prerequisite route, both views, editable experiments, previous/reset behaviour, separate hidden answers, material enlargement and projection/narrow layouts. Original-PDF checks use `AS9618_PAST_PAPER_ROOT` when provided and explicitly report a skip if the archive is unavailable.
-
-### Section 12 classroom rebuild
-
-```bash
-node scripts/render-course-v3.mjs --section12
-node --test scripts/course-v3-section12-classroom.test.mjs scripts/course-v3-section12-models.test.cjs
-python3 -m http.server 8906 --bind 127.0.0.1 --directory web
-```
-
-The scoped rebuild updates only the nine Section 12 lesson pages, its overview, local assets and Section 12 course-contract entries. It skips the resource hub and preserves other chapters. Preview `/course-v3/section-12/`. Browser acceptance covers the complete concept route, both views, editable experiments, previous/reset, hidden answers, old question bookmarks, enlarged material, and laptop/projection/narrow layouts. Source-PDF tests use `AS9618_PAST_PAPER_ROOT` or the documented local archive, and explicitly skip missing archives. The generated scene's exact prompt and image identity are recorded in `scripts/course-v3-section12-classroom-images.json`.
-
+The retirement command checks the frozen source list, original files, backup and approval reports. Run it without `--check` to refresh the reports under `dist/retirement/paper2/`. Neither command deletes files. Distribute only the student ZIP to students.
 ### Section 1 classroom rebuild
 
 ```bash

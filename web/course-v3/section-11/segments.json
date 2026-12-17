@@ -1,0 +1,679 @@
+[
+  {
+    "id": "program-booking-data",
+    "lesson": 73,
+    "title": "Variables and constants",
+    "papers": [
+      "E087"
+    ],
+    "page": 1,
+    "endPage": 4,
+    "slides": [
+      {
+        "id": "program-booking-data",
+        "title": "Variables and constants",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-data--part2",
+        "title": "One price used in two calculations",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-constants--check",
+        "title": "Your turn",
+        "kind": "independent"
+      },
+      {
+        "id": "e087",
+        "title": "Cambridge 9618/22 · May/June 2023 · 1(a)(i), 1(a)(ii)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-data",
+      "program-booking-constants"
+    ]
+  },
+  {
+    "id": "program-booking-assignment",
+    "lesson": 73,
+    "title": "Input, assignment and output",
+    "papers": [],
+    "page": 5,
+    "endPage": 7,
+    "slides": [
+      {
+        "id": "program-booking-assignment",
+        "title": "Input, assignment and output",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-assignment--experiment",
+        "title": "Assignment and current values",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-booking-input-output--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "program-booking-assignment",
+      "program-booking-input-output"
+    ]
+  },
+  {
+    "id": "program-booking-arithmetic",
+    "lesson": 74,
+    "title": "Expressions, DIV and MOD",
+    "papers": [],
+    "page": 8,
+    "endPage": 9,
+    "slides": [
+      {
+        "id": "program-booking-arithmetic",
+        "title": "Expressions, DIV and MOD",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-arithmetic--part2",
+        "title": "Charge one fee or three?",
+        "kind": "focus"
+      }
+    ],
+    "groups": [
+      "program-booking-arithmetic",
+      "program-booking-div-mod"
+    ]
+  },
+  {
+    "id": "program-booking-comparisons",
+    "lesson": 74,
+    "title": "Boolean expressions",
+    "papers": [
+      "E088"
+    ],
+    "page": 10,
+    "endPage": 14,
+    "slides": [
+      {
+        "id": "program-booking-comparisons",
+        "title": "Boolean expressions",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-logic--experiment",
+        "title": "Boolean expressions and equivalence",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-booking-comparisons--part3",
+        "title": "Simplify for every possible input",
+        "kind": "focus"
+      },
+      {
+        "id": "program-logic-simplify",
+        "title": "Use the expression, then simplify it",
+        "kind": "independent"
+      },
+      {
+        "id": "e088",
+        "title": "Cambridge 9618/21 · May/June 2023 · 1(c)(i), 1(c)(ii)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-comparisons",
+      "program-booking-logic"
+    ]
+  },
+  {
+    "id": "program-booking-if",
+    "lesson": 76,
+    "title": "IF, nested IF and CASE",
+    "papers": [
+      "E090"
+    ],
+    "page": 15,
+    "endPage": 20,
+    "slides": [
+      {
+        "id": "program-booking-if",
+        "title": "IF, nested IF and CASE",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-nested-if--experiment",
+        "title": "Nested decisions",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-booking-if--part2",
+        "title": "Read CASE labels in order",
+        "kind": "focus"
+      },
+      {
+        "id": "program-case-overlap",
+        "title": "Can every branch run?",
+        "kind": "independent"
+      },
+      {
+        "id": "program-case-domain",
+        "title": "Can OTHERWISE ever run?",
+        "kind": "independent"
+      },
+      {
+        "id": "e090",
+        "title": "Cambridge 9618/21 · October/November 2023 · 1(b), 1(c)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-if",
+      "program-booking-nested-if",
+      "program-booking-case"
+    ]
+  },
+  {
+    "id": "program-booking-for-bounds",
+    "lesson": 77,
+    "title": "FOR bounds and STEP",
+    "papers": [],
+    "page": 21,
+    "endPage": 25,
+    "slides": [
+      {
+        "id": "program-booking-for-bounds",
+        "title": "FOR bounds and STEP",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-for-bounds--part2",
+        "title": "Count down without overshooting",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-for-step--experiment",
+        "title": "FOR with a positive or negative STEP",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-running-total",
+        "title": "Where does a running total start?",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-for-bounds--check",
+        "title": "Your turn",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "program-booking-for-bounds",
+      "program-booking-running-total",
+      "program-booking-for-step"
+    ]
+  },
+  {
+    "id": "program-booking-nested-for",
+    "lesson": 77,
+    "title": "Nested loops",
+    "papers": [
+      "E091"
+    ],
+    "page": 26,
+    "endPage": 30,
+    "slides": [
+      {
+        "id": "program-booking-nested-for",
+        "title": "Nested loops",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-nested-for--experiment",
+        "title": "Nested FOR loops and combinations",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-booking-nested-for--part3",
+        "title": "Set up a Boolean lookup table",
+        "kind": "focus"
+      },
+      {
+        "id": "program-pair-sums",
+        "title": "Which totals can the two loops make?",
+        "kind": "focus"
+      },
+      {
+        "id": "e091",
+        "title": "Cambridge 9618/22 · October/November 2025 · 4(a), 4(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-nested-for"
+    ]
+  },
+  {
+    "id": "program-booking-while",
+    "lesson": 78,
+    "title": "Writing condition-controlled loops",
+    "papers": [],
+    "page": 31,
+    "endPage": 35,
+    "slides": [
+      {
+        "id": "program-booking-while",
+        "title": "Writing condition-controlled loops",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-while--experiment",
+        "title": "WHILE and a pre-condition",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-booking-while--part2",
+        "title": "REPEAT tests for exit",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-repeat--experiment",
+        "title": "REPEAT … UNTIL validation",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-loop-equivalence",
+        "title": "Which loop runs more often?",
+        "kind": "focus"
+      }
+    ],
+    "groups": [
+      "program-booking-while",
+      "program-booking-repeat",
+      "program-booking-loop-polarity"
+    ]
+  },
+  {
+    "id": "program-booking-loop-choice",
+    "lesson": 79,
+    "title": "Justifying a loop choice",
+    "papers": [
+      "E093"
+    ],
+    "page": 36,
+    "endPage": 37,
+    "slides": [
+      {
+        "id": "program-booking-loop-choice",
+        "title": "Justifying a loop choice",
+        "kind": "focus"
+      },
+      {
+        "id": "e093",
+        "title": "Cambridge 9618/22 · October/November 2023 · 2(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-loop-choice"
+    ]
+  },
+  {
+    "id": "program-booking-attempt-limit",
+    "lesson": 79,
+    "title": "Stop at the sentinel or capacity",
+    "papers": [
+      "E092"
+    ],
+    "page": 38,
+    "endPage": 41,
+    "slides": [
+      {
+        "id": "program-booking-attempt-limit",
+        "title": "Stop at the sentinel or capacity",
+        "kind": "focus"
+      },
+      {
+        "id": "program-capacity-flow",
+        "title": "Turn two exits into a flowchart",
+        "kind": "focus"
+      },
+      {
+        "id": "program-next-free",
+        "title": "Count stored or track the next space?",
+        "kind": "focus"
+      },
+      {
+        "id": "e092",
+        "title": "Cambridge 9618/22 · October/November 2025 · 2",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-attempt-limit",
+      "program-booking-capacity-sentinel"
+    ]
+  },
+  {
+    "id": "program-booking-structured-english",
+    "lesson": 72,
+    "title": "Translate a design into code",
+    "papers": [
+      "E086"
+    ],
+    "page": 42,
+    "endPage": 45,
+    "slides": [
+      {
+        "id": "program-booking-structured-english",
+        "title": "Translate a design into code",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-structured-english--part2",
+        "title": "Preserve the input, branch and exit",
+        "kind": "focus"
+      },
+      {
+        "id": "program-flow-while",
+        "title": "Follow the return path explicitly",
+        "kind": "focus"
+      },
+      {
+        "id": "e086",
+        "title": "Cambridge 9618/23 · October/November 2024 · 2(a)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-structured-english",
+      "program-booking-flowchart"
+    ]
+  },
+  {
+    "id": "program-booking-numeric-routines",
+    "lesson": 75,
+    "title": "Numeric functions and ranges",
+    "papers": [],
+    "page": 46,
+    "endPage": 47,
+    "slides": [
+      {
+        "id": "program-booking-numeric-routines",
+        "title": "Numeric functions and ranges",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-numeric-routines--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "program-booking-numeric-routines"
+    ]
+  },
+  {
+    "id": "program-booking-string-positions",
+    "lesson": 75,
+    "title": "String routines",
+    "papers": [
+      "E089"
+    ],
+    "page": 48,
+    "endPage": 53,
+    "slides": [
+      {
+        "id": "program-booking-string-positions",
+        "title": "String routines",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-string-positions--experiment",
+        "title": "LENGTH, MID and character case",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-booking-string-positions--strings",
+        "title": "Extract and rebuild a code",
+        "kind": "construction"
+      },
+      {
+        "id": "program-booking-string-positions--part4",
+        "title": "Read a supplied interface",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-supplied-interface--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      },
+      {
+        "id": "e089",
+        "title": "Cambridge 9618/21 · May/June 2024 · 1(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-string-positions",
+      "program-booking-string-join",
+      "program-booking-supplied-interface"
+    ]
+  },
+  {
+    "id": "program-booking-procedure",
+    "lesson": 80,
+    "title": "Define and call a procedure",
+    "papers": [],
+    "page": 54,
+    "endPage": 57,
+    "slides": [
+      {
+        "id": "program-booking-procedure",
+        "title": "Define and call a procedure",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-procedure--part2",
+        "title": "Match the arguments to the header",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-by-value--experiment",
+        "title": "Passing a parameter by value",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-local-scope",
+        "title": "How long does a local value last?",
+        "kind": "focus"
+      }
+    ],
+    "groups": [
+      "program-booking-procedure",
+      "program-booking-procedure-interface"
+    ]
+  },
+  {
+    "id": "program-booking-by-value",
+    "lesson": 80,
+    "title": "BYVAL and BYREF",
+    "papers": [
+      "E094"
+    ],
+    "page": 58,
+    "endPage": 61,
+    "slides": [
+      {
+        "id": "program-booking-by-value",
+        "title": "BYVAL and BYREF",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-by-reference--experiment",
+        "title": "Passing a parameter by reference",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-caller-storage",
+        "title": "Keep earlier text across calls",
+        "kind": "focus"
+      },
+      {
+        "id": "e094",
+        "title": "Cambridge 9618/22 · May/June 2023 · 5(a), 5(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-by-value",
+      "program-booking-by-reference"
+    ]
+  },
+  {
+    "id": "program-booking-function-return",
+    "lesson": 81,
+    "title": "Functions and return values",
+    "papers": [
+      "E095"
+    ],
+    "page": 62,
+    "endPage": 66,
+    "slides": [
+      {
+        "id": "program-booking-function-return",
+        "title": "Functions and return values",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-function-return--experiment",
+        "title": "Functions, RETURN and OUTPUT",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-booking-function-return--func",
+        "title": "Return a complete string",
+        "kind": "construction"
+      },
+      {
+        "id": "program-count-kept",
+        "title": "Change a string builder to a counter",
+        "kind": "focus"
+      },
+      {
+        "id": "e095",
+        "title": "Cambridge 9618/22 · May/June 2023 · 4",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-function-return",
+      "program-booking-function-interface"
+    ]
+  },
+  {
+    "id": "program-booking-return-paths",
+    "lesson": 81,
+    "title": "Return at the right time",
+    "papers": [
+      "E096"
+    ],
+    "page": 67,
+    "endPage": 69,
+    "slides": [
+      {
+        "id": "program-booking-return-paths",
+        "title": "Return at the right time",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-return-paths--part2",
+        "title": "Update the selected record before returning",
+        "kind": "focus"
+      },
+      {
+        "id": "e096",
+        "title": "Cambridge 9618/22 · October/November 2025 · 8(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-return-paths"
+    ]
+  },
+  {
+    "id": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "title": "Efficient pseudocode",
+    "papers": [],
+    "page": 70,
+    "endPage": 73,
+    "slides": [
+      {
+        "id": "program-booking-repeated-decisions",
+        "title": "Efficient pseudocode",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-invariant--experiment",
+        "title": "Moving a fixed calculation outside a loop",
+        "kind": "experiment"
+      },
+      {
+        "id": "program-booking-repeated-decisions--part3",
+        "title": "Combine two array traversals",
+        "kind": "focus"
+      },
+      {
+        "id": "program-final-mean",
+        "title": "When a second pass matters",
+        "kind": "focus"
+      }
+    ],
+    "groups": [
+      "program-booking-repeated-decisions",
+      "program-booking-invariant",
+      "program-booking-shared-traversal"
+    ]
+  },
+  {
+    "id": "program-booking-complete-design",
+    "lesson": 83,
+    "title": "Building a complete program",
+    "papers": [
+      "E097"
+    ],
+    "page": 74,
+    "endPage": 77,
+    "slides": [
+      {
+        "id": "program-booking-complete-design",
+        "title": "Building a complete program",
+        "kind": "focus"
+      },
+      {
+        "id": "program-booking-complete-design--booking",
+        "title": "Separate attempts from accepted bookings",
+        "kind": "construction"
+      },
+      {
+        "id": "program-booking-complete-interfaces--experiment",
+        "title": "Combining functions and procedures",
+        "kind": "experiment"
+      },
+      {
+        "id": "e097",
+        "title": "Cambridge 9618/21 · May/June 2025 · 3",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "program-booking-complete-design",
+      "program-booking-complete-control",
+      "program-booking-complete-interfaces"
+    ]
+  }
+]

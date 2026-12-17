@@ -11,7 +11,7 @@ export function coverageTable(course, bank, syllabus) {
     const n = String(l.sequenceIndex).padStart(3,'0');
     const url = (l.presentation || l.route).split('#')[0];
     for(const u of l.knowledgeUnits) for(const id of u.objectiveIds)
-      goals.get(id).teaching.push([n,'../'+url+'#'+u.id,u.heading]);
+      goals.get(id).teaching.push([n,'../'+url+'#'+(u.entry||u.id),u.heading]);
     for(const q of [...l.practice,...l.optionalPractice]) for(const id of q.objectiveIds)
       goals.get(id).practice.push(n+' / '+q.id);
     for(const [i,c] of (l.independentChecks||[]).entries()) if(c.objective)

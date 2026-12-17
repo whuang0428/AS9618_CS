@@ -1,7 +1,7 @@
 // Accessible reading pages use the same worked examples, questions and marking as the projection.
 import {readSection7Deck} from './course-v3-section7-deck-contract.mjs';
 import {routesFor} from './course-v3-section7-redirects.mjs';
-import {escapeGuidedHtml as esc} from './shared/guided-render.mjs';
+import {escapeHtml as esc} from './shared/escape-html.mjs';
 import workbook from './curriculum/written-practice.json' with {type:'json'};
 const chapters = {
   38:['Professional conduct','职业规范','先核对原文和测试记录。区分技术人员的责任、专业组织的行为准则以及违规后果。'],

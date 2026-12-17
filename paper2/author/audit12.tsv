@@ -1,0 +1,40 @@
+原页	原书签	处理	审查依据与课堂检查
+1	develop-booking-requirement	保留	先选七张，再询问经理。学生能区分空座总数与每单数量上限。
+2	develop-booking-requirement--design	保留	由输入草图和数轴读出两个有效端点，能预测 0 和 6 各显示什么。
+3	develop-booking-requirement--coding	保留	让学生实际运行 5、6，并指出程序与设计不符的比较符。
+4	develop-booking-requirement--testing	保留	运行前预测失败行，修正后检查原先通过的三个输入仍通过。
+5	develop-booking-requirement--maintenance	保留	对照发布版和更新版，用 7 说明为什么需求改变前后的正确答案不同。
+6	develop-booking-requirement--match	保留	五项配对需全部作答后才判分，要求针对错项指出判断依据。
+7	develop-waterfall	保留	周计划显示首次试用时点，能说出后期改需求导致哪些工作要重做。
+8	develop-iterations	保留	对照两版错误提示，要求说明用户反馈与重复测试的区别。
+9	develop-rad-choice	保留	可替换原型控件，需指出用户已经能评估的内容和仍需验证的代码。
+10	develop-booking-requirement--compare	保留	三种模型已分别体验，汇总表只用于比较，再用诊所案例论证选择。
+11	e098	保留	E098 先独立作答，讲评区分两个理由与同一理由的改述。
+12	develop-module-responsibilities	展开	原图同时给出调用和传值。先识别父子模块，再读空心、实心符号，最后追踪 37.50。
+13	develop-module-code	精修	把三个调用逐行对应到图中，指出哪个结果被赋给 Total。
+14	develop-module-code--part2	展开	批量图的重复与选择容易混淆。用两笔不同订单和零订单分别数调用次数。
+15	develop-module-code--experiment	精修	同样的 3 张票改印两份回执，确认只重复显示。随后反向判断半径和面积的传值方向。
+16	e099	保留	E099 在无辅助标签的原题上补模块与参数，再依据图中条件判断哪些调用互斥。
+17	develop-state-events	展开	原图默认学生懂状态。用灯的开关和复位演示自循环，再拆开订票事件、条件、动作与新状态。
+18	develop-state-events--experiment	精修	同一事件流分别代入 3 和 7，另走一次未付款取消，逐步核对当前状态。
+19	e100	保留	E100 从已给图反推缺失转移，单独核对重试自循环和两个终点的标注。
+20	develop-error-types	展开	单看错误类别无法定位。增加越界数组与不可达分支，要求写出首个出错下标和矛盾条件。
+21	develop-error-location--experiment	精修	先测错误上界再换除数为零，能分别说出错误结果与运行失败的区别。
+22	e101	保留	E101 按本卷评分分类定位具体语句，改完还需指出哪段代码不可能执行。
+23	develop-manual-review	展开	干运行、走查、黑盒、白盒和桩曾挤在一屏。先查循环重置，再用 3、7、6 证明两条分支跑过仍可能漏错。
+24	develop-integration-stubs--experiment	精修	先切换恒真、恒假桩，再接入真实模块，判断每轮测到了哪些功能。
+25	e102	保留	E102 限定所答小问，须给出桩替代对象、响应和与所选错误类型相配的解释。
+26	develop-test-data	展开	原表只有孤立数值。补首项终止、条件从未满足和混合路径三组完整序列，要求说明终止值是否计入。
+27	e105	保留	E105 各组必须写到程序退出，检查三个序列是否真正覆盖不同情况。
+28	develop-test-strategy	展开	原来以一行定义带过策略。先给出风险、方法、责任人，再填写初测、失败和复测记录。
+29	develop-test-data--experiment	精修	把区间换为 2 至 5，让学生自行列出上下界及越界相邻值。
+30	e104	保留	E104 重新读取传感器输入范围，逐行配对类别、具体数值和预期结果。
+31	develop-alpha-beta	精修	保留简短对比表，三种测试均用同一款订票软件区分人员、地点和决定。
+32	e103	保留	E103 只需一个名称，要求从客户核对需求的行为识别验收。
+33	develop-maintenance-need	精修	同一台打印机分别出现错误、更换驱动和速度要求，按改动原因分类。
+34	develop-maintenance-need--experiment	精修	输入 7，分三次更新表单、代码和测试，判断哪些部分仍使用旧规则。
+35	e106	保留	E106 换到生产线，要求列举三个彼此不同的维护原因。
+36	develop-amend-baseline	保留	先手算旧总数，指出增加计数器后必须保持的原有输出。
+37	develop-amend-baseline--patch	保留	旧程序、纸笔补全、文件写入和复测已经分步，要求同时核对总数和笔数。
+38	develop-amend-interface	展开	改接口与改记录曾被压成一张表。新增不同调用参数对照与逐字段读回，可测试空串和内含逗号。
+39	e107	保留	E107 先独立提出存取方法，再用范例核对长度位数、字段分界及还原顺序。

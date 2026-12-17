@@ -1,0 +1,126 @@
+s9-u01--prepare	合并	s9-u01--explain	用乘法回顾按顺序执行三个动作，要求报出单价和总额。
+s9-u01--explain	精修	s9-u01--explain	分离目标、数据和操作。由同一张票改作海报和取消预订，核对需增补哪些动作。
+s9-u01--worked	合并	s9-u01--explain	三张票计价并改变海报颜色的例子已和抽象步骤合并。
+s9-u01--experiment	精修	s9-u01--experiment	改为计价后直接切换制海报，检验何时必须保留颜色。
+s9-u01--summary	保留	s9-u01--summary	用收费步骤复述算法，用无关的海报颜色说清抽象。
+s9-u01--check	保留	s9-u01--check	反向删去票价后能否求总价，检查遗漏必要资料的后果。
+s9-u01--transfer	保留	s9-u01--transfer	储物柜余量换成减法，要求解释舍弃颜色的理由。
+s9-u02--prepare	主线	s9-u02	将字段含义放回场次模型，读出一行代表哪场演出。
+s9-u02--explain	主线	s9-u02	分场记录与合并总数可并排试算。改为 B 后指出总数为何误收订单。
+s9-u02--worked	精修	s9-u02--worked	五个空位能否连坐，增加两行座位布局，验证简化模型的用途边界。
+s9-u02--experiment	精修	s9-u02--experiment	先少选场次，再加回编号，按系统反馈定位错误字段。
+s9-u02--summary	保留	s9-u02--summary	用 C 场 5 个余位检查答案是否包含数据、规则和限制。
+s9-u02--check	主线	s9-u02--check	讲完余票后独立为 D1 和 D2 写两行设备状态并列假设。
+s9-u02--transfer	保留	s9-u02--transfer	电梯载重改用加法，分别验证恰好满载和超载一千克。
+s9-u03--prepare	主线	s9-u03--values	用同一栏先后记录 3 和 2，区分变量名称与本次值。
+s9-u03--explain	主线	s9-u03--values	将常量、输入和计数初值放在同一订单表中，比对两单后的变化。
+s9-u03--worked	合并	s9-u03	Lee 的姓名、数量、应付金额重复类型选择，直接在 Mina 表中说明哪项尚未计算。
+s9-u03--summary	精修	s9-u03--summary	将付款金额 AmountPaid 和是否付清 Paid 分名，避免真假值与金额混用。
+s9-u03--check	精修	s9-u03--check	改成独立纠错题，区分样例 3、类型和初始值，无需先学声明语法。
+s9-u03--transfer	保留	s9-u03--transfer	计时器要求小数秒和完成标志，分别给出类型及初值。
+s9-u04--prepare	合并	s9-u03--values	数量会变、票价固定已能在两单对照直接指出。
+s9-u04--explain	主线	s9-u04--output	原分步中的引号差异容易漏学。补入文字、变量和直接计算输出的对照。
+s9-u04--worked	精修	s9-u04--worked	找零例加入逐行程序和反向减法，检查多付和恰好付清两种结果。
+s9-u04--summary	保留	s9-u04--summary	复查赋值方向，要求区分存储找零与显示找零。
+s9-u04--check	保留	s9-u04--check	练习写声明、常量和带提示的金额输出，不能只写乘法。
+s9-u04--transfer	保留	s9-u04--transfer	库存从 8 减为 5 时，解释为什么 Saved 仍为 8。
+s9-u05--prepare	合并	s9-u05	米转厘米的三行动词已经对应输入、计算、输出。
+s9-u05--explain	主线	s9-u04--output	把同一行兼有处理与输出放到首次学习 OUTPUT 处，让学生分辨两个作用。
+s9-u05--worked	保留	s9-u05--worked	人名和总价需要两个输入，检查姓名是否错误加引号。
+s9-u05--experiment	保留	s9-u05--experiment	三种表示并排单步，供看不出英文动作和语句对应关系的学生回看。
+s9-u05--summary	保留	s9-u05--summary	从要求圈出读入、计算、显示，核查字面量与变量的区别。
+s9-u05--check	保留	s9-u05--check	公里与时速要求除法并声明 REAL，练习从题干写完整代码。
+s9-u05--transfer	保留	s9-u05--transfer	里程表须做后值减前值并显示固定标签，检查差值方向。
+s9-u06--prepare	合并	s9-u06	保留原折扣示范，把 10% 折扣等于付 90% 写进首屏说明。
+s9-u06--explain	主线	s9-u06--equal	在学生身份分支后加入大于和大于等于的并排测试，问精确付款时走哪边。
+s9-u06--worked	合并	s9-u06--experiment	三张票只变数据，可直接在实验中切换身份，比较 67.50 和 75。
+s9-u06--summary	保留	s9-u06--summary	同一输出放在 ENDIF 之后，检查两条路径是否都给 Total 赋值。
+s9-u06--check	保留	s9-u06--check	年龄分界让学生用 17、18、19 检查相等的归属。
+s9-u06--transfer	保留	s9-u06--transfer	报警题的 exceeds 要排除等于 8 的情况，与成人题形成对照。
+s9-u07--prepare	合并	s9-u07--part2	在霜冻流程图上直接顺箭头读，检查零走向哪个输出。
+s9-u07--explain	精修	s9-u07--explain	补齐路径汇合、尝试次数与成功次数、最大值和总和的并列表格，检查不同分支更新哪些值。
+s9-u07--worked	合并	s9-u07--check	身高画图例和同题答案合在一起，保留 119、120、121 的边界核对。
+s9-u07--experiment	保留	s9-u07--experiment	同价先赋值，再有条件打折，检查跳过折扣的路径能否到达输出。
+s9-u07--summary	保留	s9-u07--summary	按符号用途和分支出口检查图是否闭合。
+s9-u07--check	精修	s9-u07--check	原题重复主线霜冻图，换成身高准入，收起答案中的完整双分支图及等价代码。
+s9-u07--transfer	保留	s9-u07--transfer	用余额恰好等于车费追踪错误图，只允许改判断条件。
+s9-u08--prepare	合并	s9-u08	两个子条件的结果在 0 至 9 的四个代表值上已分别列出。
+s9-u08--explain	精修	s9-u08--explain	将 OR 反例、恒真式与余数判断分别列表，先算 7 除以 2 的余数。
+s9-u08--worked	保留	s9-u08--worked	付款和取消是两个布尔量，令未付款且未取消来反驳 OR。
+s9-u08--summary	保留	s9-u08--summary	复习 NOT 的作用域，要求给整体取反加括号。
+s9-u08--check	保留	s9-u08--check	质量区间同时写接受和拒绝条件，检查 2 和 5 都能通过。
+s9-u08--transfer	保留	s9-u08--transfer	让水箱为空且只有一个传感器干燥，找出漏括号导致的误启动。
+s9-u09--prepare	合并	s9-u16--experiment	返回值和打印的差别由计费调用者的实际读数显示。
+s9-u09--explain	合并	s9-u08--gates	次序不当会让中档不可达，身高图可实际交换测试并追踪；付款路径另在交易段练习。
+s9-u09--worked	合并	s9-u09--experiment	付款 40 和 45 两次可在交易实验复现，检查剩余座位为 8 或 6。
+s9-u09--experiment	精修	s9-u09--experiment	本段专测无效数量会跳过哪些输入，与后续整笔交易的扣库存任务分开。
+s9-u09--summary	保留	s9-u09--summary	保留先决条件和有条件更新的概括，比较不足额、刚好付清。
+s9-u09--check	精修	s9-u09--check	题干补入 8 个余位、2 张票和少付 5 元，要求定位库存更新错误。
+s9-u09--transfer	保留	s9-u09--transfer	图书卡换为封禁优先，检查被拒时借阅数不变。
+s9-u10--prepare	合并	s9-u10	用累计表中的旧总和与新总和解释赋值符号，无需另读一屏。
+s9-u10--explain	合并	s9-u10--experiment	逐轮检查四个输入和清零位置，错误模式已能实际运行。
+s9-u10--worked	合并	s9-u10	四个数量的合计 8 已在主线标明，指出只输出最后一次总和。
+s9-u10--summary	保留	s9-u10--summary	FOR 含两个端点，回顾初始化、重复部分和最终输出的位置。
+s9-u10--check	保留	s9-u10--check	将票数换成三笔实数付款，要求书写声明并算到 120。
+s9-u10--transfer	保留	s9-u10--transfer	从第 2 圈开始且每圈输出累计距离，检查初始 400 如何保留。
+s9-u11--prepare	主线	s9-u11--experiment	分屏文字改为同时观察读入、命中与总和，负数仍占一次读取。
+s9-u11--explain	精修	s9-u11--explain	保留原来额外的语句分类能力，分表辨认函数调用、选择和循环尾部。
+s9-u11--worked	合并	s9-u10--accumulate	已有泳池题搭建带提示的筛选循环，避免用正数求和预演真题答案。
+s9-u11--experiment	主线	s9-u11--experiment	增加 Matches 的单步更新，与 Total 同屏。用 2、−1、3 检查三次读取、两次命中和总和 5。
+s9-u11--summary	保留	s9-u11--summary	循环、筛选和累加各答一句，要求说清加一与加当前量的区别。
+s9-u11--check	保留	s9-u11--check	四个输入覆盖区间内外，验证两个端点之和为 100。
+s9-u11--transfer	保留	s9-u11--transfer	将降温次数和下降幅度分别累加，负数输入如何得到正的累计损失。
+s9-u12--prepare	合并	s9-u12	首屏已定义哨兵及非负输入范围，直接试首项为 0。
+s9-u12--explain	合并	s9-u12--experiment	初读、续读和最后一次失败判断均可单步定位。
+s9-u12--worked	合并	s9-u12	对 2、1、0 的总和主屏已有完整程序和结果表。
+s9-u12--summary	保留	s9-u12--summary	复述先判后做，说明为什么结束标记被读取却不参与相加。
+s9-u12--check	精修	s9-u12--check	补上待追踪的 WHILE 程序，移除第二个 INPUT 后分别判断 0 和 4 的结果。
+s9-u12--transfer	保留	s9-u12--transfer	文本 END 取代数字，指出第一次就停时哪个编码未读取。
+s9-u13--prepare	合并	s9-u12--part3	首次讲 REPEAT 已给出正整数约束和首次读取位置。
+s9-u13--explain	合并	s9-u13--experiment	反转结束条件即可检验 TRUE 何时停止，无需重复三次尝试的文字说明。
+s9-u13--worked	合并	s9-u12--part3	0、−2、3 三次结果在原表可直接逐项核查。
+s9-u13--summary	保留	s9-u13--summary	回顾后测循环至少执行一次，检查 UNTIL 为假时的动作。
+s9-u13--check	主线	s9-u13--check	将正数验收改写为 WHILE，补齐任务限制，独立定位两处读取。
+s9-u13--transfer	保留	s9-u13--transfer	亮度下限允许 0，判断第四个值是否还会读取。
+s9-u14--prepare	合并	s9-u14--experiment	追踪下标初值、更新和第 4 次判断，补讲时直接对照代码与图。
+s9-u14--explain	精修	s9-u14--explain	收拢重复的表示转换，另用字符串拼接、最小值位置和空姓名计数表追踪不同的更新。
+s9-u14--worked	合并	s9-u14	主线已展示同一求和题的流程图，读出回边不能指向初始化。
+s9-u14--summary	保留	s9-u14--summary	分三种来源复述如何保留控制结构，尤其检查 FOR 的隐藏更新。
+s9-u14--transfer	保留	s9-u14--transfer	从逐次减 2 的图反写 WHILE，要求列出 5、3、1 的判定顺序。
+s9-u15--prepare	合并	s9-u15--part2	直接沿双循环图指出两个阶段，避免提前使用真题标记。
+s9-u15--explain	精修	s9-u15--explain	换用等待和收集示例，补出空间已满及第三个故障提前终止的追踪表。
+s9-u15--worked	合并	s9-u15--experiment	将第二个 27 是否参与求和留给讲评后实验，允许回退验证。
+s9-u15--experiment	精修	s9-u15--experiment	明确安排在真题讲评后，追踪两个 27 分别承担的作用。
+s9-u15--summary	精修	s9-u15--summary	用主线 −1 和 99 对照阶段，移除总结中的真题数值与结果。
+s9-u15--check	精修	s9-u15--check	写明开始标记、结束标记与求和要求，脱离原题页也能独立画图。
+s9-u15--transfer	保留	s9-u15--transfer	文字 ON 与 OFF 代替数值，判断收集开始后再次出现 ON 是否计数。
+s9-u16--prepare	主线	s9-u16--part2	同屏标明函数给返回值、过程完成动作，让学生说出谁还要使用金额。
+s9-u16--explain	精修	s9-u16--explain	将长篇模块说明收成三张表，检查价格和找零结果以定位故障。
+s9-u16--worked	合并	s9-u16--part2	主线已列明 2 张学生票返回 45、支付 50 找零 5 的责任分工。
+s9-u16--summary	保留	s9-u16--summary	回顾按任务拆分、传入数据和返回值，要求给出有意义的模块名。
+s9-u16--check	保留	s9-u16--check	租赁收费含一次性费用，要求区分可复用的返回值和收据输出。
+s9-u16--transfer	保留	s9-u16--transfer	雨量计要求说明总数、次数、均值和警报之间的数据传递。
+s9-u17--prepare	主线	s9-u17	增补分解与细化的区别。让学生选择一个模块再逐层写出内部动作。
+s9-u17--explain	合并	s9-u17--experiment	删除一次库存更新再判断方案是否足够精确，比重读付款文字更直观。
+s9-u17--worked	合并	s9-u17--words	四次捐款已用于五步细化，避免在真题前再做同构区间求和。
+s9-u17--summary	保留	s9-u17--summary	从笼统动作写到明确值域、更新位置和停止条件，保留文字答题要点。
+s9-u17--check	精修	s9-u17--check	先给中间层提纲，再以分行代码显示每条可执行语句。
+s9-u17--transfer	保留	s9-u17--transfer	最短时间没有已知上限，考查为何应使用第一个读数初始化。
+s9-u18--prepare	合并	s9-u18	一次一单及数量范围在首屏明确，要求设计首个无效输入。
+s9-u18--explain	主线	s9-u18--check	将四段交易描述还原为带完整条件的编程题，先独立构建，再展开代码检查。
+s9-u18--worked	合并	s9-u18--experiment	足额、少付与超量均能直接试算，核对哪些输入被跳过。
+s9-u18--summary	保留	s9-u18--summary	复查是否先问学生身份或付款，强调两种失败路径都要保留库存。
+s9-u18--check	主线	s9-u18--check	原题依赖前页，现列齐票价、折扣、库存、付款和失败行为，独立追踪最后一张票。
+s9-u18--transfer	保留	s9-u18--transfer	打印机将纸张额度和费用分离，验证两个失败请求都不应扣减。
+s9-u19--prepare	主线	s9-u19--units	区分去掉小数和四舍五入，要求解释 2.9 小时只计两小时。
+s9-u19--explain	主线	s9-u19--units	用 3.0 与 3.1 分步核对原值定档、整小时计费，避免提前照搬真题数字。
+s9-u19--worked	精修	s9-u19--worked	换成 6 小时分界的完整场馆规则，按原时长、费率、计时单位和结果逐列复核。
+s9-u19--experiment	精修	s9-u19--experiment	讲评后只改取整顺序，比较 100.50 的两个档次及结果。
+s9-u19--summary	精修	s9-u19--summary	总结改用停车时长解释顺序，保留积分真题独立性。
+s9-u19--check	精修	s9-u19--check	补全三档费率与计分单位，要求独立写出两处等号的归属。
+s9-u19--transfer	保留	s9-u19--transfer	用 4.0 和 4.1 两段工时，解释完整小时数相同但积分不同。
+s9-u20--prepare	合并	s9-u20	设备初始数、请求次数和计费规则已在综合题题干列出。
+s9-u20--explain	合并	s9-u20--part2	以实际循环骨架取代设计步骤复述，圈出必须跨请求保存的两项数据。
+s9-u20--worked	合并	s9-u20--part3	三笔请求已有追踪表，要求说明无货和少付两次库存均不变。
+s9-u20--summary	保留	s9-u20--summary	复查模型、程序和测试，提醒检查无合格项时能否安全处理。
+s9-u20--transfer	保留	s9-u20--transfer	试管题将成功数改为拒绝数，验证恰好用尽库存后输出 1、0。

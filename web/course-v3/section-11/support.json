@@ -1,0 +1,1904 @@
+[
+  {
+    "id": "program-booking-data--explain",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Explore",
+    "title": "Name and declare the data",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "program-booking-data--worked",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Worked example",
+    "title": "Translate a booking card into declarations",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-data--summary",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Summary",
+    "title": "Declaring variables",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-data--check",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-data--transfer",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-constants--prepare",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Recall",
+    "title": "Recall a literal",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-constants--worked",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Worked example",
+    "title": "Repair a rate that is repeated",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-constants--summary",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Summary",
+    "title": "Named constants and maintenance",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-constants--transfer",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-assignment--summary",
+    "group": "program-booking-assignment",
+    "lesson": 73,
+    "phase": "Summary",
+    "title": "Assignment and current values",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-assignment--transfer",
+    "group": "program-booking-assignment",
+    "lesson": 73,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-input-output--explain",
+    "group": "program-booking-assignment",
+    "lesson": 73,
+    "phase": "Explore",
+    "title": "Obtain inputs before producing a result",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "program-booking-input-output--worked",
+    "group": "program-booking-assignment",
+    "lesson": 73,
+    "phase": "Worked example",
+    "title": "Produce the first receipt",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-input-output--summary",
+    "group": "program-booking-assignment",
+    "lesson": 73,
+    "phase": "Summary",
+    "title": "Prompts, INPUT and OUTPUT",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-input-output--check",
+    "group": "program-booking-assignment",
+    "lesson": 73,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-arithmetic--explain",
+    "group": "program-booking-arithmetic",
+    "lesson": 74,
+    "phase": "Explore",
+    "title": "Group a calculation to match the rule",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "program-booking-arithmetic--summary",
+    "group": "program-booking-arithmetic",
+    "lesson": 74,
+    "phase": "Summary",
+    "title": "Arithmetic expressions and precedence",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-arithmetic--transfer",
+    "group": "program-booking-arithmetic",
+    "lesson": 74,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-div-mod--explain",
+    "group": "program-booking-arithmetic",
+    "lesson": 74,
+    "phase": "Explore",
+    "title": "Separate complete groups from a remainder",
+    "kind": "sequence",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "program-booking-div-mod--experiment",
+    "group": "program-booking-arithmetic",
+    "lesson": 74,
+    "phase": "Try it",
+    "title": "DIV and MOD",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-div-mod--summary",
+    "group": "program-booking-arithmetic",
+    "lesson": 74,
+    "phase": "Summary",
+    "title": "DIV and MOD",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-div-mod--check",
+    "group": "program-booking-arithmetic",
+    "lesson": 74,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-div-mod--transfer",
+    "group": "program-booking-arithmetic",
+    "lesson": 74,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-comparisons--summary",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "phase": "Summary",
+    "title": "Relational operators and equality",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-comparisons--check",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-comparisons--transfer",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-logic--explain",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "phase": "Explore",
+    "title": "Combine restrictions with AND, OR and NOT",
+    "kind": "sequence",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "program-booking-logic--worked",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "phase": "Worked example",
+    "title": "Evaluate and then simplify for every input",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-logic--summary",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "phase": "Summary",
+    "title": "Boolean expressions and equivalence",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-logic--check",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-logic--transfer",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-if--summary",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Summary",
+    "title": "IF, THEN, ELSE and ENDIF",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-if--check",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-if--transfer",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-nested-if--explain",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Explore",
+    "title": "Reach an inner decision only when needed",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      3
+    ]
+  },
+  {
+    "id": "program-booking-nested-if--worked",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Worked example",
+    "title": "Follow the outer decision before the inner one",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-nested-if--summary",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Summary",
+    "title": "Nested decisions",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-nested-if--check",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-nested-if--transfer",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-case--explain",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Explore",
+    "title": "Choose a menu action with CASE",
+    "kind": "sequence",
+    "steps": 5,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "program-booking-case--summary",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Summary",
+    "title": "CASE labels, ranges and OTHERWISE",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-case--transfer",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-for-bounds--explain",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Explore",
+    "title": "Count the executions of a FOR loop",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "program-booking-for-bounds--worked",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Worked example",
+    "title": "Count a non-one starting range",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-for-bounds--summary",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Summary",
+    "title": "Inclusive FOR boundaries",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-for-bounds--transfer",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-running-total--summary",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Summary",
+    "title": "Running totals and initialisation",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-running-total--check",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-running-total--transfer",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-for-step--explain",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Explore",
+    "title": "Control direction and step size",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "program-booking-for-step--summary",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Summary",
+    "title": "FOR with a positive or negative STEP",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-for-step--check",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-for-step--transfer",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-nested-for--worked",
+    "group": "program-booking-nested-for",
+    "lesson": 77,
+    "phase": "Worked example",
+    "title": "Enumerate seat combinations",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-nested-for--summary",
+    "group": "program-booking-nested-for",
+    "lesson": 77,
+    "phase": "Summary",
+    "title": "Nested FOR loops and combinations",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-nested-for--check",
+    "group": "program-booking-nested-for",
+    "lesson": 77,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-nested-for--transfer",
+    "group": "program-booking-nested-for",
+    "lesson": 77,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-while--prepare",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Recall",
+    "title": "Recall a sentinel",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-while--explain",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Explore",
+    "title": "Check before processing the next request",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "program-booking-while--summary",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Summary",
+    "title": "WHILE and a pre-condition",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-while--check",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-while--transfer",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-repeat--explain",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Explore",
+    "title": "Obtain an attempt before checking it",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "program-booking-repeat--summary",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Summary",
+    "title": "REPEAT … UNTIL validation",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-repeat--check",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-repeat--transfer",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-loop-polarity--explain",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Explore",
+    "title": "Match the test position and its meaning",
+    "kind": "sequence",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "program-booking-loop-polarity--summary",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Summary",
+    "title": "Continuation and stopping conditions",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-loop-polarity--transfer",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-loop-choice--worked",
+    "group": "program-booking-loop-choice",
+    "lesson": 79,
+    "phase": "Worked example",
+    "title": "Write a reason that belongs to the question",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-loop-choice--summary",
+    "group": "program-booking-loop-choice",
+    "lesson": 79,
+    "phase": "Summary",
+    "title": "Justifying the choice of loop",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-loop-choice--check",
+    "group": "program-booking-loop-choice",
+    "lesson": 79,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-attempt-limit--prepare",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Recall",
+    "title": "Recall AND and OR",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-attempt-limit--explain",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Explore",
+    "title": "Stop after success or the final attempt",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "program-booking-attempt-limit--worked",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Worked example",
+    "title": "Check success at the limit",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-attempt-limit--summary",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Summary",
+    "title": "Stopping at success or an attempt limit",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-attempt-limit--check",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-attempt-limit--transfer",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-capacity-sentinel--explain",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Explore",
+    "title": "Stop safely at a sentinel or full storage",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "program-booking-capacity-sentinel--summary",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Summary",
+    "title": "A sentinel and a storage limit",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-capacity-sentinel--check",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-capacity-sentinel--transfer",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-structured-english--explain",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "phase": "Explore",
+    "title": "Place each action at the right level",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "program-booking-structured-english--summary",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "phase": "Summary",
+    "title": "Translating a written design into code",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-structured-english--check",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-structured-english--transfer",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-flowchart--worked",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "phase": "Worked example",
+    "title": "Verify two representations of one design",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-flowchart--summary",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "phase": "Summary",
+    "title": "Translating a flowchart into code",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-flowchart--check",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-flowchart--transfer",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-numeric-routines--explain",
+    "group": "program-booking-numeric-routines",
+    "lesson": 75,
+    "phase": "Explore",
+    "title": "Follow a numeric function from input to result",
+    "kind": "sequence",
+    "steps": 7,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "program-booking-numeric-routines--summary",
+    "group": "program-booking-numeric-routines",
+    "lesson": 75,
+    "phase": "Summary",
+    "title": "Numeric routines, INT and RAND",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-numeric-routines--check",
+    "group": "program-booking-numeric-routines",
+    "lesson": 75,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-string-positions--prepare",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Recall",
+    "title": "Recall STRING and CHAR",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-string-positions--explain",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Explore",
+    "title": "Extract a part of a booking code",
+    "kind": "sequence",
+    "steps": 7,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "program-booking-string-positions--summary",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Summary",
+    "title": "LENGTH, MID and character case",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-string-positions--check",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-string-positions--transfer",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-string-join--explain",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Explore",
+    "title": "Build a stored label by concatenation",
+    "kind": "sequence",
+    "steps": 7,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "program-booking-string-join--worked",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Worked example",
+    "title": "Predict both contents and length",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-string-join--summary",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Summary",
+    "title": "String concatenation with &",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-string-join--check",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-string-join--transfer",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-supplied-interface--explain",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Explore",
+    "title": "Read an unfamiliar routine before calling it",
+    "kind": "sequence",
+    "steps": 7,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "program-booking-supplied-interface--worked",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Worked example",
+    "title": "Combine a string result with a Boolean comparison",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-supplied-interface--summary",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Summary",
+    "title": "Using a supplied routine or insert",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-supplied-interface--check",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-procedure--explain",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "phase": "Explore",
+    "title": "Define an action and call it when needed",
+    "kind": "sequence",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "program-booking-procedure--worked",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "phase": "Worked example",
+    "title": "Follow the return point after each call",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-procedure--summary",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "phase": "Summary",
+    "title": "Defining and calling a procedure",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-procedure--transfer",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-procedure-interface--explain",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "phase": "Explore",
+    "title": "Match arguments to ordered parameters",
+    "kind": "sequence",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "program-booking-procedure-interface--summary",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "phase": "Summary",
+    "title": "Procedure headers, parameters and arguments",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-procedure-interface--check",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-procedure-interface--transfer",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-by-value--explain",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "phase": "Explore",
+    "title": "Change a copy without changing the caller",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "program-booking-by-value--summary",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "phase": "Summary",
+    "title": "Passing a parameter by value",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-by-value--check",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-by-value--transfer",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-by-reference--explain",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "phase": "Explore",
+    "title": "Update caller storage through a reference",
+    "kind": "sequence",
+    "steps": 5,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "program-booking-by-reference--worked",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "phase": "Worked example",
+    "title": "Explain an unintended change to a loop counter",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-by-reference--summary",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "phase": "Summary",
+    "title": "Passing a parameter by reference",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-by-reference--transfer",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-function-return--explain",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Explore",
+    "title": "Supply a result to the calling expression",
+    "kind": "sequence",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "program-booking-function-return--summary",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Summary",
+    "title": "Functions, RETURN and OUTPUT",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-function-return--check",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-function-return--transfer",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-function-interface--prepare",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Recall",
+    "title": "Recall string traversal",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-function-interface--explain",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Explore",
+    "title": "Implement a function from a precise interface",
+    "kind": "sequence",
+    "steps": 8,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "program-booking-function-interface--summary",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Summary",
+    "title": "Implementing a function interface",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-function-interface--check",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-function-interface--transfer",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-return-paths--prepare",
+    "group": "program-booking-return-paths",
+    "lesson": 81,
+    "phase": "Recall",
+    "title": "Recall arrays of records from Section 10",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-return-paths--explain",
+    "group": "program-booking-return-paths",
+    "lesson": 81,
+    "phase": "Explore",
+    "title": "Return on success and stop unnecessary searching",
+    "kind": "sequence",
+    "steps": 8,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  {
+    "id": "program-booking-return-paths--worked",
+    "group": "program-booking-return-paths",
+    "lesson": 81,
+    "phase": "Worked example",
+    "title": "Build and trace a complete first-match function",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-return-paths--summary",
+    "group": "program-booking-return-paths",
+    "lesson": 81,
+    "phase": "Summary",
+    "title": "Early return and unsuccessful searches",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-return-paths--check",
+    "group": "program-booking-return-paths",
+    "lesson": 81,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-return-paths--transfer",
+    "group": "program-booking-return-paths",
+    "lesson": 81,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-repeated-decisions--explain",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Explore",
+    "title": "Combine a repeated unchanged decision",
+    "kind": "sequence",
+    "steps": 5,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "program-booking-repeated-decisions--worked",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Worked example",
+    "title": "Compare below, at and above the threshold",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-repeated-decisions--summary",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Summary",
+    "title": "Removing repeated decisions",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-repeated-decisions--check",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-repeated-decisions--transfer",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-invariant--prepare",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Recall",
+    "title": "Recall a loop-invariant value",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-invariant--explain",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Explore",
+    "title": "Calculate a fixed amount once",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "program-booking-invariant--summary",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Summary",
+    "title": "Moving a fixed calculation outside a loop",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-invariant--check",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-invariant--transfer",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-shared-traversal--explain",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Explore",
+    "title": "Collect independent results in one pass",
+    "kind": "sequence",
+    "steps": 8,
+    "originalSteps": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "program-booking-shared-traversal--worked",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Worked example",
+    "title": "Trace two accumulators without extra visits",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-shared-traversal--summary",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Summary",
+    "title": "Combining array traversals",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-shared-traversal--check",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-complete-design--explain",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Explore",
+    "title": "Divide the requirement into clear responsibilities",
+    "kind": "sequence",
+    "steps": 7,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "id": "program-booking-complete-design--summary",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Summary",
+    "title": "Designing a modular solution",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-complete-design--transfer",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-complete-control--explain",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Explore",
+    "title": "Place validation inside the accepted-slot loop",
+    "kind": "sequence",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "program-booking-complete-control--worked",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Worked example",
+    "title": "Challenge the structure with boundaries",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-complete-control--summary",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Summary",
+    "title": "Validation inside a counted loop",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-complete-control--check",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-complete-control--transfer",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-complete-interfaces--worked",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Worked example",
+    "title": "Explain one complete accepted booking through both calls",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      1
+    ]
+  },
+  {
+    "id": "program-booking-complete-interfaces--summary",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Summary",
+    "title": "Combining functions and procedures",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-complete-interfaces--transfer",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  }
+]

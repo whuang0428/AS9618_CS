@@ -1,0 +1,107 @@
+[
+  {
+    "id": "review-9",
+    "lesson": 93,
+    "title": "Design and trace an algorithm",
+    "papers": [],
+    "page": 1,
+    "endPage": 2,
+    "slides": [
+      {
+        "id": "review-9",
+        "title": "Design and trace an algorithm",
+        "kind": "focus"
+      },
+      {
+        "id": "review-9--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "review-9"
+    ]
+  },
+  {
+    "id": "review-10",
+    "lesson": 93,
+    "title": "Choose a data structure",
+    "papers": [],
+    "page": 3,
+    "endPage": 4,
+    "slides": [
+      {
+        "id": "review-10",
+        "title": "Choose a data structure",
+        "kind": "focus"
+      },
+      {
+        "id": "review-10--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "review-10"
+    ]
+  },
+  {
+    "id": "review-11",
+    "lesson": 93,
+    "title": "Combine subroutines",
+    "papers": [],
+    "page": 5,
+    "endPage": 6,
+    "slides": [
+      {
+        "id": "review-11",
+        "title": "Combine subroutines",
+        "kind": "focus"
+      },
+      {
+        "id": "review-11--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "review-11"
+    ]
+  },
+  {
+    "id": "review-12",
+    "lesson": 93,
+    "title": "Test and amend a program",
+    "papers": [
+      "E108",
+      "E109"
+    ],
+    "page": 7,
+    "endPage": 10,
+    "slides": [
+      {
+        "id": "review-12",
+        "title": "Test and amend a program",
+        "kind": "focus"
+      },
+      {
+        "id": "review-12--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      },
+      {
+        "id": "e108",
+        "title": "Cambridge 9618/21 · May/June 2025 · 6(a), 6(b)",
+        "kind": "exam"
+      },
+      {
+        "id": "e109",
+        "title": "Cambridge 9618/22 · May/June 2024 · 8(a), 8(c)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "review-12"
+    ]
+  }
+]

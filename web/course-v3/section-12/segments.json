@@ -1,0 +1,499 @@
+[
+  {
+    "id": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Program development life cycle",
+    "papers": [
+      "E098"
+    ],
+    "page": 1,
+    "endPage": 12,
+    "slides": [
+      {
+        "id": "develop-booking-requirement",
+        "title": "Program development life cycle",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-booking-requirement--design",
+        "title": "Design the booking rule",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-booking-requirement--coding",
+        "title": "Code the decision",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-booking-requirement--testing",
+        "title": "Test the boundaries",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-booking-requirement--maintenance",
+        "title": "Maintain the released program",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-booking-requirement--evidence",
+        "title": "What did the team produce?",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-booking-requirement--match",
+        "title": "Which stage is it?",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-waterfall",
+        "title": "Waterfall",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-iterations",
+        "title": "Iterative development",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-rad-choice",
+        "title": "Rapid application development (RAD)",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-booking-requirement--compare",
+        "title": "Choose a development model",
+        "kind": "focus"
+      },
+      {
+        "id": "e098",
+        "title": "Cambridge 9618/21 · May/June 2023 · 5(a)(i), 5(a)(ii)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "develop-booking-requirement",
+      "develop-waterfall",
+      "develop-iterations",
+      "develop-rad-choice"
+    ]
+  },
+  {
+    "id": "develop-module-responsibilities",
+    "lesson": 85,
+    "title": "Reading a structure chart",
+    "papers": [],
+    "page": 13,
+    "endPage": 14,
+    "slides": [
+      {
+        "id": "develop-module-responsibilities",
+        "title": "Reading a structure chart",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-module-responsibilities--headers",
+        "title": "Turn headers into a chart",
+        "kind": "focus"
+      }
+    ],
+    "groups": [
+      "develop-module-responsibilities",
+      "develop-module-data"
+    ]
+  },
+  {
+    "id": "develop-module-code",
+    "lesson": 85,
+    "title": "From a structure chart to pseudocode",
+    "papers": [
+      "E099"
+    ],
+    "page": 15,
+    "endPage": 21,
+    "slides": [
+      {
+        "id": "develop-module-code",
+        "title": "From a structure chart to pseudocode",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-module-code--part2",
+        "title": "Selection and iteration on a structure chart",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-module-code--orders",
+        "title": "Check which module repeats",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-module-code--experiment",
+        "title": "Structure chart to pseudocode",
+        "kind": "experiment"
+      },
+      {
+        "id": "develop-module-data--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      },
+      {
+        "id": "develop-module-code--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      },
+      {
+        "id": "e099",
+        "title": "Cambridge 9618/22 · October/November 2023 · 7(a), 7(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "develop-module-code",
+      "develop-module-control"
+    ]
+  },
+  {
+    "id": "develop-state-events",
+    "lesson": 86,
+    "title": "State-transition diagrams",
+    "papers": [
+      "E100"
+    ],
+    "page": 22,
+    "endPage": 26,
+    "slides": [
+      {
+        "id": "develop-state-events",
+        "title": "State-transition diagrams",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-state-events--experiment",
+        "title": "State-transition diagrams and events",
+        "kind": "experiment"
+      },
+      {
+        "id": "develop-state-events--arrows",
+        "title": "From a table to a state diagram",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-state-guards--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      },
+      {
+        "id": "e100",
+        "title": "Cambridge 9618/22 · May/June 2023 · 7(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "develop-state-events",
+      "develop-state-guards"
+    ]
+  },
+  {
+    "id": "develop-error-types",
+    "lesson": 87,
+    "title": "Locate and correct an error",
+    "papers": [
+      "E101"
+    ],
+    "page": 27,
+    "endPage": 31,
+    "slides": [
+      {
+        "id": "develop-error-types",
+        "title": "Locate and correct an error",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-error-types--watch",
+        "title": "Watch a loop at a breakpoint",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-error-location--experiment",
+        "title": "Locating the cause of an error",
+        "kind": "experiment"
+      },
+      {
+        "id": "develop-error-types--repair",
+        "title": "Check a proposed repair",
+        "kind": "focus"
+      },
+      {
+        "id": "e101",
+        "title": "Cambridge 9618/22 · May/June 2024 · 5(a)(i), 5(a)(ii), 5(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "develop-error-types",
+      "develop-error-location",
+      "develop-error-retest"
+    ]
+  },
+  {
+    "id": "develop-manual-review",
+    "lesson": 88,
+    "title": "Testing before all modules are ready",
+    "papers": [
+      "E102"
+    ],
+    "page": 32,
+    "endPage": 37,
+    "slides": [
+      {
+        "id": "develop-manual-review",
+        "title": "Dry runs and walkthroughs",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-manual-review--paths",
+        "title": "Black-box and white-box testing",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-manual-review--stub",
+        "title": "Test the caller with a stub",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-integration-stubs--experiment",
+        "title": "Integration testing and stubs",
+        "kind": "experiment"
+      },
+      {
+        "id": "develop-manual-review--connect",
+        "title": "When two working modules fail together",
+        "kind": "focus"
+      },
+      {
+        "id": "e102",
+        "title": "Cambridge 9618/22 · May/June 2025 · 2(b)(ii), 2(b)(iii)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "develop-manual-review",
+      "develop-box-testing",
+      "develop-integration-stubs"
+    ]
+  },
+  {
+    "id": "develop-test-data",
+    "lesson": 90,
+    "title": "Choosing test data",
+    "papers": [
+      "E105"
+    ],
+    "page": 38,
+    "endPage": 42,
+    "slides": [
+      {
+        "id": "develop-test-data",
+        "title": "Choosing test data",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-test-data--precision",
+        "title": "How close is the next possible input?",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-test-data--stream",
+        "title": "Design a complete test sequence",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-test-sequences--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      },
+      {
+        "id": "e105",
+        "title": "Cambridge 9618/22 · October/November 2023 · 4(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "develop-test-data",
+      "develop-test-sequences"
+    ]
+  },
+  {
+    "id": "develop-test-strategy",
+    "lesson": 89,
+    "title": "Complete a test plan",
+    "papers": [
+      "E104"
+    ],
+    "page": 43,
+    "endPage": 46,
+    "slides": [
+      {
+        "id": "develop-test-strategy",
+        "title": "Complete a test plan",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-test-data--experiment",
+        "title": "Normal, abnormal, extreme and boundary data",
+        "kind": "experiment"
+      },
+      {
+        "id": "develop-test-strategy--scale",
+        "title": "Which inputs can the device send?",
+        "kind": "focus"
+      },
+      {
+        "id": "e104",
+        "title": "Cambridge 9618/21 · May/June 2025 · 6(a)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "develop-test-strategy",
+      "develop-test-record"
+    ]
+  },
+  {
+    "id": "develop-alpha-beta",
+    "lesson": 88,
+    "title": "Alpha, beta and acceptance testing",
+    "papers": [
+      "E103"
+    ],
+    "page": 47,
+    "endPage": 49,
+    "slides": [
+      {
+        "id": "develop-alpha-beta",
+        "title": "Alpha, beta and acceptance testing",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-acceptance--check",
+        "title": "Your turn",
+        "kind": "independent"
+      },
+      {
+        "id": "e103",
+        "title": "Cambridge 9618/22 · October/November 2025 · 5(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "develop-alpha-beta",
+      "develop-acceptance"
+    ]
+  },
+  {
+    "id": "develop-maintenance-need",
+    "lesson": 91,
+    "title": "Types of maintenance",
+    "papers": [
+      "E106"
+    ],
+    "page": 50,
+    "endPage": 53,
+    "slides": [
+      {
+        "id": "develop-maintenance-need",
+        "title": "Types of maintenance",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-maintenance-need--experiment",
+        "title": "Why maintenance is needed",
+        "kind": "experiment"
+      },
+      {
+        "id": "develop-maintenance-need--cause",
+        "title": "What triggered the change?",
+        "kind": "focus"
+      },
+      {
+        "id": "e106",
+        "title": "Cambridge 9618/22 · May/June 2025 · 1(b)(i)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "develop-maintenance-need",
+      "develop-maintenance-types"
+    ]
+  },
+  {
+    "id": "develop-amend-baseline",
+    "lesson": 92,
+    "title": "Amend a working program",
+    "papers": [],
+    "page": 54,
+    "endPage": 57,
+    "slides": [
+      {
+        "id": "develop-amend-baseline",
+        "title": "Amend a working program",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-amend-baseline--worked",
+        "title": "Establish a baseline for the amendment",
+        "kind": "sequence"
+      },
+      {
+        "id": "develop-amend-baseline--patch",
+        "title": "Amend a report without losing its total",
+        "kind": "construction"
+      },
+      {
+        "id": "develop-amend-count--transfer",
+        "title": "Apply it independently",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "develop-amend-baseline",
+      "develop-amend-count"
+    ]
+  },
+  {
+    "id": "develop-amend-interface",
+    "lesson": 92,
+    "title": "Change a data format safely",
+    "papers": [
+      "E107"
+    ],
+    "page": 58,
+    "endPage": 61,
+    "slides": [
+      {
+        "id": "develop-amend-interface",
+        "title": "Change an interface and its callers",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-amend-interface--decode",
+        "title": "Read two fields from one record",
+        "kind": "focus"
+      },
+      {
+        "id": "develop-amend-interface--join",
+        "title": "Join the new fields to an existing record",
+        "kind": "focus"
+      },
+      {
+        "id": "e107",
+        "title": "Cambridge 9618/22 · October/November 2025 · 3(c)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "develop-amend-interface",
+      "develop-amend-record"
+    ]
+  }
+]

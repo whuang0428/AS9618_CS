@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Render registered, unaltered PDF regions; preserve source identity and crop bounds."""
+"""Render historical regions for visual review under dist, outside the active site."""
 from pathlib import Path
 import argparse,hashlib,json
 import pdfplumber
 
 ROOT=Path(__file__).resolve().parents[1]
 ARCHIVE=ROOT/'docs/practice-past-paper-review-20260915'
+OUTPUT=ROOT/'dist/past-paper-extracts'
 
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -15,7 +16,12 @@ def main():
  args=parser.parse_args()
  selections=json.loads((ARCHIVE/'selection-registry.json').read_text())
  extracts=json.loads((ROOT/'scripts/past-paper-extracts.json').read_text())
- out=ROOT/'web/assets/past-paper-questions';out.mkdir(parents=True,exist_ok=True)
+ out=OUTPUT/'web/assets/past-paper-questions'
+ manifest=OUTPUT/'scripts/past-paper-source-manifest.json'
+ if out.resolve()!=out or manifest.resolve()!=manifest:
+  raise ValueError('Historical extracts must not be written through symlinks')
+ out.mkdir(parents=True,exist_ok=True)
+ manifest.parent.mkdir(parents=True,exist_ok=True)
  sources={p.name:p for p in args.source_dir.rglob('*.pdf')}
  rendered=[]
  for e in selections:
@@ -60,8 +66,9 @@ def main():
     im=p.crop(bbox).to_image(resolution=144).original;im.save(out/name)
     item['inserts'].append({'filename':filename,'sourceSha256':digest(source),'sourceURL':reference['sourceURL'],'page':n,'bbox':list(bbox),'asset':'/assets/past-paper-questions/'+name,'width':im.width,'height':im.height,'sha256':digest(out/name)})
   rendered.append(item)
- (ROOT/'scripts/past-paper-source-manifest.json').write_text(json.dumps({'schemaVersion':1,'questions':rendered},ensure_ascii=False,indent=2)+'\n')
+ manifest.write_text(json.dumps({'schemaVersion':1,'questions':rendered},ensure_ascii=False,indent=2)+'\n')
  verified=sum(item['extractReview'].get('status')=='verified' for item in rendered)
- print(f'Rendered {len(rendered)} question groups; {verified} reviewed, {len(rendered)-verified} require visual review.')
+ print(f'Rendered {len(rendered)} question groups in {OUTPUT}; {verified} crop specifications reviewed.')
+ print('Review rerendered images separately. The active site and registered originals are unchanged.')
 
 if __name__=='__main__':main()

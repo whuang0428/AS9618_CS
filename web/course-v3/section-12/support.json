@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "develop-booking-requirement--prepare",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Recall",
+    "title": "Recall a specification and an algorithm",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--experiment",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Try it",
+    "title": "The program development life cycle",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--summary",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Summary",
+    "title": "The program development life cycle",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--check",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--transfer",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-waterfall--worked",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Worked example",
+    "title": "Assess one change discovered late",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-waterfall--summary",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Summary",
+    "title": "Waterfall and stable requirements",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-waterfall--check",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-waterfall--transfer",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-iterations--worked",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Worked example",
+    "title": "Choose the next useful change",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-iterations--summary",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Summary",
+    "title": "Iterative development and feedback",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-iterations--transfer",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-rad-choice--explain",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Explore",
+    "title": "Choose a model from the project evidence",
+    "kind": "sequence",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "develop-rad-choice--summary",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Summary",
+    "title": "Rapid application development (RAD)",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-rad-choice--transfer",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-responsibilities--prepare",
+    "group": "develop-module-responsibilities",
+    "lesson": 85,
+    "phase": "Recall",
+    "title": "Recall a subprogram call",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-responsibilities--explain",
+    "group": "develop-module-responsibilities",
+    "lesson": 85,
+    "phase": "Explore",
+    "title": "Divide the task before drawing the chart",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "develop-module-responsibilities--summary",
+    "group": "develop-module-responsibilities",
+    "lesson": 85,
+    "phase": "Summary",
+    "title": "Structure charts and decomposition",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-responsibilities--check",
+    "group": "develop-module-responsibilities",
+    "lesson": 85,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-responsibilities--transfer",
+    "group": "develop-module-responsibilities",
+    "lesson": 85,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-data--prepare",
+    "group": "develop-module-responsibilities",
+    "lesson": 85,
+    "phase": "Recall",
+    "title": "Recall argument, parameter and return",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-data--summary",
+    "group": "develop-module-responsibilities",
+    "lesson": 85,
+    "phase": "Summary",
+    "title": "Parameters and data direction on charts",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-data--check",
+    "group": "develop-module-responsibilities",
+    "lesson": 85,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-code--prepare",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Recall",
+    "title": "Recall definitions and execution order",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-code--explain",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Explore",
+    "title": "Translate the chart into a complete program",
+    "kind": "sequence",
+    "steps": 5,
+    "originalSteps": [
+      1,
+      2,
+      2,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-module-code--summary",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Summary",
+    "title": "Structure chart to pseudocode",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-code--check",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-control--explain",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Explore",
+    "title": "Read repeated calls and conditional calls",
+    "kind": "sequence",
+    "steps": 9,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "develop-module-control--worked",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Worked example",
+    "title": "Trace two orders through different branches",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-module-control--summary",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Summary",
+    "title": "Repetition and selection of module calls",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-control--transfer",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-state-events--prepare",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Recall",
+    "title": "Recall a stored value",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-state-events--summary",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Summary",
+    "title": "State-transition diagrams and events",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-state-events--check",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-state-guards--prepare",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Recall",
+    "title": "Recall an inclusive Boolean range",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-state-guards--explain",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Explore",
+    "title": "Check the condition and read the action",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-state-guards--worked",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Worked example",
+    "title": "Use a table to draw and trace transitions",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-state-guards--summary",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Summary",
+    "title": "Events, guard conditions and actions",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-state-guards--check",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-types--explain",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Explore",
+    "title": "Distinguish three different failures",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "develop-error-types--worked",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Worked example",
+    "title": "Investigate three reports",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-error-types--summary",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Summary",
+    "title": "Syntax, logic and runtime errors",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-types--check",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-types--transfer",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-location--explain",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Explore",
+    "title": "Trace from the symptom to its cause",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "develop-error-location--worked",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Worked example",
+    "title": "Can any parcel reach the last branch?",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-error-location--summary",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Summary",
+    "title": "Locating the cause of an error",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-location--transfer",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-retest--worked",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Worked example",
+    "title": "Verify the inclusive-range repair",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-error-retest--summary",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Summary",
+    "title": "Correcting and retesting an algorithm",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-retest--transfer",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-manual-review--explain",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Explore",
+    "title": "Dry-run the values and walk through the reasoning",
+    "kind": "sequence",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "develop-manual-review--summary",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Summary",
+    "title": "Dry runs and walkthroughs",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-manual-review--check",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-manual-review--transfer",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-box-testing--explain",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Explore",
+    "title": "Choose from the specification or the code",
+    "kind": "sequence",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "develop-box-testing--summary",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Summary",
+    "title": "Black-box and white-box testing",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-box-testing--transfer",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-integration-stubs--summary",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Summary",
+    "title": "Integration testing and stubs",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-integration-stubs--check",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-integration-stubs--transfer",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-data--worked",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "phase": "Worked example",
+    "title": "Distinguish an inclusive rule from an off-by-one fault",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-test-data--summary",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "phase": "Summary",
+    "title": "Normal, abnormal, extreme and boundary data",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-data--check",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-data--transfer",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-sequences--explain",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "phase": "Explore",
+    "title": "Test distinct behaviours with complete sequences",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-test-sequences--worked",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "phase": "Worked example",
+    "title": "Which entries are processed?",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-test-sequences--summary",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "phase": "Summary",
+    "title": "Testing complete input sequences",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-sequences--check",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-strategy--explain",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "phase": "Explore",
+    "title": "Plan the whole testing approach",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-test-strategy--worked",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "phase": "Worked example",
+    "title": "Write a small, usable strategy",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-test-strategy--summary",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "phase": "Summary",
+    "title": "A testing strategy",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-strategy--check",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-strategy--transfer",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-record--explain",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "phase": "Explore",
+    "title": "Keep expected, actual and retest results separate",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-test-record--summary",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "phase": "Summary",
+    "title": "Test plans, actual results and retests",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-record--transfer",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-alpha-beta--prepare",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Recall",
+    "title": "Recall evidence against a requirement",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-alpha-beta--worked",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Worked example",
+    "title": "Turn a beta comment into a useful test",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-alpha-beta--summary",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Summary",
+    "title": "Alpha and beta testing",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-alpha-beta--check",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-alpha-beta--transfer",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-acceptance--prepare",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Recall",
+    "title": "Recall the test plan",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-acceptance--explain",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Explore",
+    "title": "Decide whether the agreed requirements are met",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-acceptance--summary",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Summary",
+    "title": "Acceptance testing against agreed criteria",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-acceptance--transfer",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-maintenance-need--summary",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "phase": "Summary",
+    "title": "Why maintenance is needed",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-maintenance-need--check",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-maintenance-need--transfer",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-maintenance-types--summary",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "phase": "Summary",
+    "title": "Corrective, adaptive and perfective maintenance",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-maintenance-types--check",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-maintenance-types--transfer",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-baseline--prepare",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "phase": "Recall",
+    "title": "Recall count versus total",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-baseline--summary",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "phase": "Summary",
+    "title": "Analysing code before an amendment",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-baseline--check",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-baseline--transfer",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-count--explain",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "phase": "Explore",
+    "title": "Add the new result and test old and new behaviour",
+    "kind": "sequence",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "develop-amend-count--worked",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "phase": "Worked example",
+    "title": "One mark can count twice",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-amend-count--summary",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "phase": "Summary",
+    "title": "Adding a counter without losing existing results",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-count--check",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-interface--explain",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "phase": "Explore",
+    "title": "Change the interface and every affected caller",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-amend-interface--worked",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "phase": "Worked example",
+    "title": "Distinguish compatibility from new behaviour",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-amend-interface--summary",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "phase": "Summary",
+    "title": "Changing an interface and its callers",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-interface--transfer",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-record--prepare",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "phase": "Recall",
+    "title": "Recall text records and string length",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-record--explain",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "phase": "Explore",
+    "title": "Preserve field boundaries when data changes",
+    "kind": "sequence",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "develop-amend-record--summary",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "phase": "Summary",
+    "title": "Amending stored record formats",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-record--check",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-record--transfer",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  }
+]

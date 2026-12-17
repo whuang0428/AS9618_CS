@@ -1,0 +1,573 @@
+[
+  {
+    "id": "s9-u01",
+    "group": "s9-u01",
+    "lesson": 49,
+    "title": "Abstraction",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus abstraction",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e067",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Cambridge · E067",
+    "title": "Cambridge 9618/22 · May/June 2023 · 7(a)(i), 7(a)(ii)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u02",
+    "group": "s9-u01",
+    "lesson": 49,
+    "title": "Can one total answer both requests?",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u02--check",
+    "group": "s9-u01",
+    "lesson": 49,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u03",
+    "group": "s9-u03",
+    "lesson": 51,
+    "title": "Identifier tables",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u03--values",
+    "group": "s9-u03",
+    "lesson": 51,
+    "title": "Which values can change?",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e069",
+    "group": "s9-u03",
+    "lesson": 51,
+    "phase": "Cambridge · E069",
+    "title": "Cambridge 9618/22 · October/November 2023 · 1(a)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u04",
+    "group": "s9-u04",
+    "lesson": 52,
+    "title": "Sequence and assignment",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u04--experiment",
+    "group": "s9-u04",
+    "lesson": 52,
+    "phase": "Try it",
+    "title": "Input, assignment and output",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u04--output",
+    "group": "s9-u04",
+    "lesson": 52,
+    "title": "What will the customer actually see?",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u05",
+    "group": "s9-u05",
+    "lesson": 54,
+    "title": "From instructions to pseudocode",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u06",
+    "group": "s9-u06",
+    "lesson": 53,
+    "title": "Selection with IF",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u06--experiment",
+    "group": "s9-u06",
+    "lesson": 53,
+    "phase": "Try it",
+    "title": "Selection with IF and ELSE",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u06--equal",
+    "group": "s9-u06",
+    "lesson": 53,
+    "title": "Which branch includes equality?",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u07",
+    "group": "s9-u07",
+    "lesson": 54,
+    "title": "Drawing a decision",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u07--part2",
+    "group": "s9-u07",
+    "lesson": 54,
+    "title": "Trace both paths",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u08",
+    "group": "s9-u08",
+    "lesson": 56,
+    "title": "Compound conditions",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u08--experiment",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Try it",
+    "title": "AND, OR and NOT in compound conditions",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u08--gates",
+    "group": "s9-u08",
+    "lesson": 56,
+    "title": "Can a test make the middle range unreachable?",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e073",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Cambridge · E073",
+    "title": "Cambridge 9618/21 · May/June 2025 · 2(a)(i), 2(a)(ii)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u10",
+    "group": "s9-u10",
+    "lesson": 53,
+    "title": "Counting and totalling",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u10--experiment",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Try it",
+    "title": "FOR loops and running totals",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u11--experiment",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Try it",
+    "title": "Conditional accumulation",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u10--accumulate",
+    "group": "s9-u10",
+    "lesson": 53,
+    "title": "Add a value or count a visit?",
+    "phase": "From brief to code · Add a value or count a visit?",
+    "kind": "construction",
+    "steps": 5,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "e070",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Cambridge · E070",
+    "title": "Cambridge 9618/21 · October/November 2023 · 2(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e086",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Cambridge · E086",
+    "title": "Cambridge 9618/23 · October/November 2024 · 2(a)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u12",
+    "group": "s9-u12",
+    "lesson": 53,
+    "title": "WHILE and REPEAT",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u12--experiment",
+    "group": "s9-u12",
+    "lesson": 53,
+    "phase": "Try it",
+    "title": "WHILE and sentinel values",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u12--part3",
+    "group": "s9-u12",
+    "lesson": 53,
+    "title": "REPEAT tests after the input",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u13--experiment",
+    "group": "s9-u12",
+    "lesson": 53,
+    "phase": "Try it",
+    "title": "REPEAT and the stopping condition",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u13--check",
+    "group": "s9-u12",
+    "lesson": 53,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u14",
+    "group": "s9-u14",
+    "lesson": 54,
+    "title": "Convert between representations",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u14--experiment",
+    "group": "s9-u14",
+    "lesson": 54,
+    "phase": "Try it",
+    "title": "Translating between algorithm representations",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u14--check",
+    "group": "s9-u14",
+    "lesson": 54,
+    "phase": "Teacher-written · Independent check",
+    "title": "Four representations",
+    "kind": "independent",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": "s9-u15",
+    "group": "s9-u15",
+    "lesson": 54,
+    "title": "Two stopping conditions",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u15--part2",
+    "group": "s9-u15",
+    "lesson": 54,
+    "title": "Plan the two loops",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e071",
+    "group": "s9-u15",
+    "lesson": 54,
+    "phase": "Cambridge · E071",
+    "title": "Cambridge 9618/22 · October/November 2023 · 2(a)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u16",
+    "group": "s9-u16",
+    "lesson": 50,
+    "title": "Decomposition",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u16--part2",
+    "group": "s9-u16",
+    "lesson": 50,
+    "title": "Give each module one job",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u16--experiment",
+    "group": "s9-u16",
+    "lesson": 50,
+    "phase": "Try it",
+    "title": "Decomposition into program modules",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e068",
+    "group": "s9-u16",
+    "lesson": 50,
+    "phase": "Cambridge · E068",
+    "title": "Cambridge 9618/22 · May/June 2024 · 7(a)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u17",
+    "group": "s9-u17",
+    "lesson": 55,
+    "title": "Stepwise refinement",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u17--experiment",
+    "group": "s9-u17",
+    "lesson": 55,
+    "phase": "Try it",
+    "title": "Stepwise refinement",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u17--words",
+    "group": "s9-u17",
+    "lesson": 55,
+    "title": "Write a refinement in words",
+    "phase": "Teacher-written · Trace",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e072",
+    "group": "s9-u17",
+    "lesson": 55,
+    "phase": "Cambridge · E072",
+    "title": "Cambridge 9618/21 · October/November 2023 · 2(a)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u18",
+    "group": "s9-u18",
+    "lesson": 57,
+    "title": "Test a complete transaction",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u18--experiment",
+    "group": "s9-u18",
+    "lesson": 57,
+    "phase": "Try it",
+    "title": "Tracing a complete transaction",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u18--check",
+    "group": "s9-u18",
+    "lesson": 57,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u19",
+    "group": "s9-u19",
+    "lesson": 57,
+    "title": "Refine a rule with bands",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u19--units",
+    "group": "s9-u19",
+    "lesson": 57,
+    "title": "Why does 0.1 hour change the rate?",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e074",
+    "group": "s9-u19",
+    "lesson": 57,
+    "phase": "Cambridge · E074",
+    "title": "Cambridge 9618/21 · May/June 2023 · 3(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u20",
+    "group": "s9-u20",
+    "lesson": 57,
+    "title": "Design an algorithm from a brief",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u20--part2",
+    "group": "s9-u20",
+    "lesson": 57,
+    "title": "Place the loop and the stock check",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u20--part3",
+    "group": "s9-u20",
+    "lesson": 57,
+    "title": "Track what survives each request",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u20--mean",
+    "group": "s9-u20",
+    "lesson": 57,
+    "title": "What if no readings qualify?",
+    "phase": "Paper 2 · Section 9",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u20--check",
+    "group": "s9-u20",
+    "lesson": 57,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  }
+]

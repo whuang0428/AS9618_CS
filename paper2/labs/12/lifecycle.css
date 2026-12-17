@@ -1,0 +1,114 @@
+/* Lesson 084. The cinema, annotated plans and controls share the deck's type scale. */
+.slide:has(.life) .canvas{padding-block:15px}
+.slide:has(.life) h1{margin-bottom:.38em}
+.life{font-size:clamp(18px,1.59vw,29px);line-height:1.4}
+.life-tabs{display:flex;gap:1.5em;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:1.2em}
+.life-tabs a{display:flex;align-items:center;gap:.52em;text-decoration:none;border-bottom:4px solid transparent;min-height:42px;padding:0 .26em .42em;font-size:.9em}
+.life-tabs a[aria-current]{font-weight:700;border-color:var(--pine)}
+.life-tabs b{display:grid;place-items:center;width:1.65em;height:1.65em;background:#e5ecde;border-radius:50%;font-size:.84em}
+.life-tabs a[aria-current] b{background:var(--pine);color:white}
+.life-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center}
+.life-pair>*{min-width:0}
+.life-pair h2{font-size:1.28em;line-height:1.2;letter-spacing:-.02em;margin-bottom:.38em;margin-top:.78em}
+.life-note{margin:.88em 0;padding-left:.82em;border-left:4px solid #96b65d}
+.life-note b{display:block;color:var(--pine);font-size:.9em;margin-bottom:.16em}
+.life .feedback{margin-top:.7em;font-size:1em}
+.life .feedback details{padding:.45em 0}
+.life .feedback details>div{padding-bottom:0}
+.life .program,.life .grid{margin-top:.65em}
+.life-tools,.life-quantity,.mock-stepper{display:flex;align-items:center;gap:.55em;flex-wrap:wrap}
+.life-tools{margin:.8em 0}
+.life .primary{min-width:0}
+.life .cinema,.life-prototype,.life-plan{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 4px 10px #24492e07}
+.life header{display:flex;gap:.5em;align-items:center;font-weight:650;color:#fff;background:#153b35;padding:.58em .96em}
+.life header svg{width:1.36em;color:var(--lime)}
+.life header small,.life-plan figcaption span{margin:0 0 0 auto;font-weight:500;color:inherit;font-size:.8em}
+.auditorium{background:radial-gradient(ellipse at 50% -90%,#60a592 0,#144e47 45%,#0b302d 86%);padding:.85em 1.2em 1.2em;color:#e0f0d8;text-align:center}
+.auditorium>div:first-child{width:82%;margin:0 auto 1.2em;font:600 .64em/1.8 ui-monospace,monospace;letter-spacing:.32em;border-top:4px solid #e5f1cf;border-radius:50%;box-shadow:0 -6px 14px #baf7da25}
+.chairs{display:grid;grid-template-columns:repeat(6,1fr);row-gap:.45em;max-width:21em;margin:auto}
+.chairs i{display:grid;place-items:center}
+.chairs i:nth-child(6n+3){margin-right:.9em}
+.chairs svg{width:2em;fill:#37645f;stroke:#92b8aa;stroke-width:1.35}
+.chairs .picked svg{fill:var(--lime);stroke:#133e36;stroke-width:1.8}
+.life-quantity{padding:.6em .95em}
+.life-quantity label{margin-right:auto;font-weight:600;font-size:.93em}
+.life-quantity output{font-size:1.23em;font-weight:700;min-width:1.35em;text-align:center}
+.life-quantity button{min-height:40px;min-width:40px;padding:0;font-size:1.3em}
+.life-response{border-top:1px solid var(--line);padding:.58em 1em;font-size:.91em;background:#eef4e2;font-weight:630}
+.life-sketch{background:#fffef9 radial-gradient(#d4d7c9 1px,transparent 1px) 0 0/16px 16px;border:1px solid #b8bbaa;padding:1.4em;font-family:ui-monospace,monospace;font-size:.95em;line-height:1.5}
+.life-sketch small{margin:0 0 1.4em}
+.life-sketch div,.life-sketch span{display:flex;align-items:center;justify-content:space-between;padding:.65em .12em}
+.life-sketch b{border:2px solid var(--muted);padding:.2em 1.6em;background:white}
+.life-sketch span{justify-content:center;border:2px dashed #426a61;border-radius:6px;margin:.5em auto}
+.life-rule{display:block;width:100%;margin:.8em 0 0}
+.life-tests [role=status]{font-size:.92em;min-height:2.8em}
+.life-tests tr.life-fail>*{background:#ffe1d0!important;color:#873810;font-weight:650}
+.life-condition{background:#153b35;color:white;border-radius:8px;text-align:center;padding:.75em .1em;margin-bottom:1em;font-size:.92em}
+.life-condition b{color:var(--lime)}
+.life-versions>div{display:grid;grid-template-columns:1.1fr 1.6fr 1fr;align-items:center;gap:.5em;padding:.95em .7em;border-bottom:1px solid var(--line);font-size:.97em}
+.life-versions>div+div{background:#e4edcf}
+.life-versions output{text-align:right;font-weight:650}
+.life-match{margin-top:.7em}
+.life-match label{display:grid;grid-template-columns:minmax(0,1fr) 10em;gap:.18em 1.2em;align-items:center;border-top:1px solid var(--line);padding:.35em .5em}
+.life-match select,.life-quantity input{padding:.42em .6em;font-size:.9em;border:1px solid #8aa295;border-radius:5px;background:white;color:var(--ink)}
+.life-match [aria-invalid=true]{border:2px solid #b74c12}
+.life-match label span:last-of-type{font-size:.85em;color:#8b3517;font-weight:600}
+.life-match output{font-weight:600}
+.life-plan{padding:1em}
+.life-plan figcaption{font-weight:700;display:flex;padding-bottom:.6em;border-bottom:1px solid var(--line);align-items:center}
+.life-plan>div{display:grid;grid-template-columns:6.1em repeat(6,1fr);align-items:center;min-height:2.2em;border-bottom:1px solid #d7e1d7;font-size:.88em}
+.life-plan i{background:#197863;border-radius:.25em;margin:0 3px;height:1.25em}
+.life-plan>div:nth-child(2n) i{background:#69843e}
+.life-plan span,.reviews strong{text-align:center;font-weight:600;color:var(--muted)}
+.life-plan .reviews{border:0}
+.reviews strong{color:#b05726;font-size:1.1em}
+.life-builds{display:flex;gap:1em;justify-content:space-between;margin-top:.85em}
+.life-builds>div{padding:.6em;background:#f5e2cf;flex:1;font-weight:650;font-size:.9em}
+.life-builds>div+div{background:#e3efcd}
+.life-builds small{margin:0 0 .4em;font-weight:500}
+.life-prototype{margin-top:.65em;text-align:center;font-size:.9em}
+.life-prototype input{max-width:6em}
+.life-prototype p{font-size:.85em;margin:.45em 0}
+.life[data-life=rad] .life-plan{padding:.6em 1em}
+.life[data-life=rad] .life-plan>div{min-height:1.72em}
+@media(min-width:871px){
+  .slide:has([data-life=rad]) .canvas{padding-block:7px}
+  .life[data-life=rad] .life-tabs{margin-bottom:.6em}
+  .life-prototype .life-quantity{padding:.4em .95em}
+  .life-prototype header{padding:.38em .96em}
+  .life-prototype p{margin:.32em 0}
+}
+@media(max-width:870px){
+  .slide:has(.life) h1{text-wrap:pretty;font-size:26px}
+  .life[data-life=analysis] .auditorium{padding:.5em 1em .75em}
+  .life[data-life=analysis] .life-pair{gap:.7em}
+  .life[data-life=analysis] h2{font-size:1.13em;margin-top:.6em}
+  .life[data-life=analysis] .life-response{padding:.38em .9em}
+
+  .life-pair{grid-template-columns:minmax(0,1fr);gap:1.15em}
+  .life-tabs{gap:.2em .65em;margin-bottom:.9em}
+  .life-tabs a{font-size:15px;padding:.12em;min-height:36px;gap:.4em}
+  .life-tabs a b{display:none}
+  .life .grid{font-size:15px}
+  .life .grid th,.life .grid td{padding:.45em .32em}
+  .life-versions>div,.life[data-life=compare] .grid{font-size:15px}
+  .life-plan,.life-sketch{padding:.85em}
+  .life-match label{grid-template-columns:1fr;font-size:.94em;padding:.55em 0}
+  .life-quantity{padding:.55em .72em;gap:.35em}
+  .life-quantity label{font-size:.9em}
+  .life header small{font-size:.78em}
+  .life-condition{font-size:.82em}
+}
+@media(max-width:480px){
+  .life[data-life=compare] .grid thead{display:none}
+  .life[data-life=compare] .grid tr{display:grid;border:1px solid var(--line);margin:.7em 0;padding:.5em}
+  .life[data-life=compare] .grid tr>*{border:0}
+  .life[data-life=compare] .grid td:nth-child(3)::before{content:'Useful when · ';font-weight:600}
+  .life[data-life=compare] .grid td:last-child::before{content:'Risk · ';font-weight:600}
+  .chairs svg{width:1.65em}
+}
+@media print{
+  .life-tabs,.life-tools,.life button{display:none}
+  .life .auditorium,.life-plan i{print-color-adjust:exact}
+}
+

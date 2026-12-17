@@ -33,6 +33,7 @@ small,.dim{font-size:14px;color:var(--quiet);font-weight:400}
 nav{align-self:stretch;gap:clamp(18px,3vw,42px)}
 nav a{display:grid;align-items:center;color:var(--quiet);border-bottom:3px solid transparent;padding-top:3px;font-size:15px}
 nav a[aria-current]{color:var(--leaf);border-color:currentColor;font-weight:650}
+nav .paper-link{color:var(--leaf);font-weight:650;white-space:nowrap}
 .student{margin-left:auto;font-size:14px;font-weight:600}
 main{padding-block:32px 60px;min-height:80vh}
 .foot,.toolbar,.segment-top,.counts,.pager,.question-bar{justify-content:space-between}

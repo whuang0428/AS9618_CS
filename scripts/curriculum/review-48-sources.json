@@ -1,0 +1,330 @@
+[
+  {
+    "id": "E064",
+    "lesson": 48,
+    "syllabusCode": "9618",
+    "year": 2025,
+    "series": "May/June",
+    "component": 12,
+    "parts": [
+      {
+        "part": "6(a)",
+        "marks": 2
+      },
+      {
+        "part": "6(b)",
+        "marks": 4
+      },
+      {
+        "part": "6(c)",
+        "marks": 6
+      },
+      {
+        "part": "6(d)",
+        "marks": 4
+      },
+      {
+        "part": "6(e)",
+        "marks": 3
+      }
+    ],
+    "marks": 19,
+    "syllabusMapping": [
+      "S2.01",
+      "S2.04",
+      "S2.05",
+      "S2.09",
+      "S2.14",
+      "S2.15"
+    ],
+    "sourceType": "past-paper",
+    "originalReview": "2026-09-15; approved selection register",
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-09-15",
+      "reviewer": "Codex",
+      "cropSpecSha256": "a72e55737aebb9ac40398b20084bee1bb4e82d222c62118fd94cdb9e82513a05",
+      "method": "Approved original-page visual review and source register retained; QP/MS text and dependencies rechecked; every current QP/MS crop edge and all insert extracts visually checked; complex diagram and code extracts sampled at full size. PDF glyph-boundary checks passed."
+    },
+    "qp": {
+      "filename": "9618_s25_qp_12.pdf",
+      "sha256": "607722293452744ee7107b7365cac73664d51e0eb0f7487587d038e22467826e",
+      "extracts": [
+        {
+          "asset": "/assets/past-paper-questions/e064-qp-1.png",
+          "page": 11,
+          "bbox": [
+            45,
+            60,
+            560.27559,
+            784
+          ],
+          "width": 1030,
+          "height": 1448,
+          "sha256": "7b89bc83f1a4edeefbf53d0e9881c8c2453b99224705fdc4b811642d846cd165"
+        },
+        {
+          "asset": "/assets/past-paper-questions/e064-qp-2.png",
+          "page": 12,
+          "bbox": [
+            45,
+            60,
+            560.27559,
+            770
+          ],
+          "width": 1030,
+          "height": 1420,
+          "sha256": "5d093eaf802ffdc762d5200acb66b358e5669c0e9fc81343b4b8dc5b18d42d05"
+        }
+      ]
+    },
+    "ms": {
+      "filename": "9618_s25_ms_12.pdf",
+      "sha256": "0b0c41c4a7930853aaaaa00729d4ffd3a3e971948800220344c6ae6a31ec957a",
+      "extracts": [
+        {
+          "asset": "/assets/past-paper-questions/e064-ms-1.png",
+          "page": 10,
+          "bbox": [
+            45,
+            65,
+            560.32,
+            616
+          ],
+          "width": 1030,
+          "height": 1102,
+          "sha256": "65d7c5cedd1a8fb03a1a639f7b47630c5eead12a4fc5c8cc5e8286968cdd0767"
+        },
+        {
+          "asset": "/assets/past-paper-questions/e064-ms-2.png",
+          "page": 11,
+          "bbox": [
+            45,
+            65,
+            560.32,
+            570
+          ],
+          "width": 1030,
+          "height": 1010,
+          "sha256": "b4a4caf639fb990ba2e133c30b1a3b9c97837baac22a903b6b247bc824d40b0c"
+        }
+      ]
+    },
+    "inserts": [],
+    "title": "Connect wide-area transmission, addressing and a local network",
+    "commandWord": "State / Explain / Complete / Draw / Describe",
+    "objectiveIds": [
+      "S2.01.R",
+      "S2.04.R",
+      "S2.05.R",
+      "S2.09.R",
+      "S2.14.R",
+      "S2.15.R"
+    ],
+    "sourceRef": "Cambridge 9618/12 · May/June 2025 · 6(a), 6(b), 6(c), 6(d), 6(e)",
+    "accessUrl": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/"
+  },
+  {
+    "id": "E065",
+    "lesson": 48,
+    "syllabusCode": "9618",
+    "year": 2025,
+    "series": "Oct/Nov",
+    "component": 13,
+    "parts": [
+      {
+        "part": "5(a)",
+        "marks": 3
+      },
+      {
+        "part": "5(b)",
+        "marks": 4
+      },
+      {
+        "part": "5(c)",
+        "marks": 5
+      },
+      {
+        "part": "5(d)",
+        "marks": 4
+      }
+    ],
+    "marks": 16,
+    "syllabusMapping": [
+      "S8.03",
+      "S8.09",
+      "S8.10",
+      "S8.05"
+    ],
+    "sourceType": "past-paper",
+    "originalReview": "2026-09-15; approved selection register",
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-09-15",
+      "reviewer": "Codex",
+      "cropSpecSha256": "a1d58e2b3c7014d980ab6b9e46aae037fd7fa81aa21ae12da562aba6eb0e0ab1",
+      "method": "Approved original-page visual review and source register retained; QP/MS text and dependencies rechecked; every current QP/MS crop edge and all insert extracts visually checked; complex diagram and code extracts sampled at full size. PDF glyph-boundary checks passed."
+    },
+    "qp": {
+      "filename": "9618_w25_qp_13.pdf",
+      "sha256": "9b5d7e33de24afb406ddc00c253ebf37b4240e6b21f3c1a7f6f1eb82aba78cc6",
+      "extracts": [
+        {
+          "asset": "/assets/past-paper-questions/e065-qp-1.png",
+          "page": 6,
+          "bbox": [
+            45,
+            60,
+            560.27559,
+            460
+          ],
+          "width": 1030,
+          "height": 800,
+          "sha256": "cb1dba08299f36cd007eeec9d341ec403308773dec7c0f0def20d2cbc54a7552"
+        },
+        {
+          "asset": "/assets/past-paper-questions/e065-qp-2.png",
+          "page": 7,
+          "bbox": [
+            45,
+            60,
+            560.27559,
+            791
+          ],
+          "width": 1030,
+          "height": 1462,
+          "sha256": "037f439dcc0ec51527673a727e4ba7ac17b5fba72dcfcf69cb4b9c9f3cda2505"
+        },
+        {
+          "asset": "/assets/past-paper-questions/e065-qp-3.png",
+          "page": 8,
+          "bbox": [
+            45,
+            60,
+            560.27559,
+            342
+          ],
+          "width": 1030,
+          "height": 564,
+          "sha256": "48c45b7acc7d87041bc130a1a64028fed106c5e4e14b2aac816158d9e3729fdb"
+        }
+      ]
+    },
+    "ms": {
+      "filename": "9618_w25_ms_13.pdf",
+      "sha256": "d4bf99da2ca289430a18709d483892df85646dc5a90d5fb6697eb6d13c10481b",
+      "extracts": [
+        {
+          "asset": "/assets/past-paper-questions/e065-ms-1.png",
+          "page": 8,
+          "bbox": [
+            45,
+            65,
+            560.2,
+            675
+          ],
+          "width": 1030,
+          "height": 1220,
+          "sha256": "584bd53c52f61eca5e7ba99e25bcf2076fc6b4cece74513de6fe049c32062b71"
+        },
+        {
+          "asset": "/assets/past-paper-questions/e065-ms-2.png",
+          "page": 9,
+          "bbox": [
+            45,
+            65,
+            560.2,
+            669
+          ],
+          "width": 1030,
+          "height": 1208,
+          "sha256": "e5f6448844ac4d927e893db3b6a73001d2a9291c27192e060a51e5e59f926a5c"
+        }
+      ]
+    },
+    "inserts": [],
+    "title": "Review relationships, table definitions, queries and access control",
+    "commandWord": "Complete / Write / Describe",
+    "objectiveIds": [
+      "S8.03.R",
+      "S8.05.R",
+      "S8.09.R",
+      "S8.10.R"
+    ],
+    "sourceRef": "Cambridge 9618/13 · October/November 2025 · 5(a), 5(b), 5(c), 5(d)",
+    "accessUrl": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/"
+  },
+  {
+    "id": "E066",
+    "lesson": 48,
+    "syllabusCode": "9618",
+    "year": 2023,
+    "series": "Oct/Nov",
+    "component": 12,
+    "parts": [
+      {
+        "part": "6(a)",
+        "marks": 3
+      }
+    ],
+    "marks": 3,
+    "syllabusMapping": [
+      "S1.11"
+    ],
+    "sourceType": "past-paper",
+    "originalReview": "2026-09-15; approved selection register",
+    "extractReview": {
+      "status": "verified",
+      "date": "2026-09-15",
+      "reviewer": "Codex",
+      "cropSpecSha256": "dc582a9b3cb1d9bdc174815ec5d213fceb42318f1d62eb7a30d694db96bc0e31",
+      "method": "Approved original-page visual review and source register retained; QP/MS text and dependencies rechecked; every current QP/MS crop edge and all insert extracts visually checked; complex diagram and code extracts sampled at full size. PDF glyph-boundary checks passed."
+    },
+    "qp": {
+      "filename": "9618_w23_qp_12.pdf",
+      "sha256": "e1e0c98c7049d459406e35c040cb680b8cda7fa61a31ce2de1d8d34d6e5fc7b7",
+      "extracts": [
+        {
+          "asset": "/assets/past-paper-questions/e066-qp-1.png",
+          "page": 9,
+          "bbox": [
+            45,
+            60,
+            560.276,
+            322
+          ],
+          "width": 1030,
+          "height": 524,
+          "sha256": "0d5b87eb03f6d64a6bbbf7449a65160e59ae90dd396b1e18755a7706f4d4bf3e"
+        }
+      ]
+    },
+    "ms": {
+      "filename": "9618_w23_ms_12.pdf",
+      "sha256": "dbbe4dacd4a75ba1bf70440870c449e2c35cbc25c8708a429ed67cf6ee89cc78",
+      "extracts": [
+        {
+          "asset": "/assets/past-paper-questions/e066-ms-1.png",
+          "page": 6,
+          "bbox": [
+            45,
+            390,
+            560.32,
+            660
+          ],
+          "width": 1030,
+          "height": 540,
+          "sha256": "ec21d2a98cd409e98a179c79067462a0bf6086b9638a9968572de0c13983204b"
+        }
+      ]
+    },
+    "inserts": [],
+    "title": "Justify compression for a live concert",
+    "commandWord": "Identify / Justify",
+    "objectiveIds": [
+      "S1.11.R"
+    ],
+    "sourceRef": "Cambridge 9618/12 · October/November 2023 · 6(a)",
+    "accessUrl": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/"
+  }
+]

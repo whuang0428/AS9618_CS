@@ -36,7 +36,12 @@ function verifyExtractImage(extract) {
   const section6Extract = /^\/course-v3\/section-6\/papers\/(?:e0(?:4[5-9]|50)|s6-e6[si]\d{2}|p2-(?:date|check))-(?:qp|ms)-\d+\.png$/.test(extract.asset);
   const section7Extract = /^\/course-v3\/section-7\/papers\/(?:e05[1235]|s7-e(?:054[ab]|7d0(?:[12]|3[bc]))|nobody|free|comm|types|plate|voice|games)-(?:qp|ms)-\d+\.png$/.test(extract.asset);
   const section8Extract = /^\/course-v3\/section-8\/papers\/(?:e0(?:5[6-9]|6[023])|s8-e(?:061[bc]|065[a-d]|8d0[12]|8n0[1-5]))-(?:qp|ms)-\d+\.png$/.test(extract.asset);
-  if (!extract.asset.startsWith('/assets/') && !section1Extract && !section2Extract && !section3Extract && !section4Extract && !section5Extract && !section6Extract && !section7Extract && !section8Extract) throw new Error(`Unsafe extract path: ${extract.asset}`);
+  const review48Extract = /^\/assets\/past-paper-questions\/e06[456]-(?:qp|ms)-\d+\.png$/.test(extract.asset);
+  const paper2Extract = /^\/course-v3\/(?:section-(?:9|1[0-2])|lesson-093)\/papers\/(?:(?:s10-)?e\d{3}[bl]?-(?:qp|ms)-\d+|9618_[sw]\d{2}_in_2[123]-p\d+-\d+-\d+)\.png$/.test(extract.asset);
+  if (![section1Extract, section2Extract, section3Extract, section4Extract, section5Extract, section6Extract,
+    section7Extract, section8Extract, review48Extract, paper2Extract].some(Boolean)) {
+    throw new Error(`Unsafe extract path: ${extract.asset}`);
+  }
   const path = realpathSync(resolve(web, '.' + extract.asset));
   if (!path.startsWith(web + sep)) throw new Error(`Extract leaves web: ${extract.asset}`);
   const bytes = readFileSync(path);

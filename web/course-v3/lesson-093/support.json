@@ -1,0 +1,231 @@
+[
+  {
+    "id": "review-9--prepare",
+    "group": "review-9",
+    "lesson": 93,
+    "phase": "Recall",
+    "title": "Identify the output",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-9--explain",
+    "group": "review-9",
+    "lesson": 93,
+    "phase": "Explore",
+    "title": "Section 9: Algorithm design and problem-solving",
+    "kind": "sequence",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "review-9--worked",
+    "group": "review-9",
+    "lesson": 93,
+    "phase": "Worked example",
+    "title": "Count accepted parcels",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "review-9--summary",
+    "group": "review-9",
+    "lesson": 93,
+    "phase": "Summary",
+    "title": "Model a counting algorithm",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-9--check",
+    "group": "review-9",
+    "lesson": 93,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-10--prepare",
+    "group": "review-10",
+    "lesson": 93,
+    "phase": "Recall",
+    "title": "Distinguish position from content",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-10--explain",
+    "group": "review-10",
+    "lesson": 93,
+    "phase": "Explore",
+    "title": "Section 10: Data types and structures",
+    "kind": "sequence",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "review-10--worked",
+    "group": "review-10",
+    "lesson": 93,
+    "phase": "Worked example",
+    "title": "Trace data through a small booking system",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "review-10--summary",
+    "group": "review-10",
+    "lesson": 93,
+    "phase": "Summary",
+    "title": "Choose a structure and trace it",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-10--check",
+    "group": "review-10",
+    "lesson": 93,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-11--prepare",
+    "group": "review-11",
+    "lesson": 93,
+    "phase": "Recall",
+    "title": "Read the interface",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-11--explain",
+    "group": "review-11",
+    "lesson": 93,
+    "phase": "Explore",
+    "title": "Section 11: Programming",
+    "kind": "sequence",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "review-11--worked",
+    "group": "review-11",
+    "lesson": 93,
+    "phase": "Worked example",
+    "title": "Combine a charge function and accumulation procedure",
+    "kind": "sequence",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "review-11--summary",
+    "group": "review-11",
+    "lesson": 93,
+    "phase": "Summary",
+    "title": "Combine functions and procedures",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-11--check",
+    "group": "review-11",
+    "lesson": 93,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-12--prepare",
+    "group": "review-12",
+    "lesson": 93,
+    "phase": "Recall",
+    "title": "Start with the approved requirement",
+    "kind": "recall",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-12--explain",
+    "group": "review-12",
+    "lesson": 93,
+    "phase": "Explore",
+    "title": "Section 12: Software development",
+    "kind": "sequence",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "review-12--worked",
+    "group": "review-12",
+    "lesson": 93,
+    "phase": "Worked example",
+    "title": "Diagnose the booking change",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "review-12--summary",
+    "group": "review-12",
+    "lesson": 93,
+    "phase": "Summary",
+    "title": "Design tests for a change",
+    "kind": "summary",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "review-12--check",
+    "group": "review-12",
+    "lesson": 93,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  }
+]

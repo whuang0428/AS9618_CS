@@ -1,0 +1,805 @@
+[
+  {
+    "id": "program-booking-data",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "title": "Variables and constants",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-data--part2",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "title": "One price used in two calculations",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-constants--check",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e087",
+    "group": "program-booking-data",
+    "lesson": 73,
+    "phase": "Cambridge · E087",
+    "title": "Cambridge 9618/22 · May/June 2023 · 1(a)(i), 1(a)(ii)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-assignment",
+    "group": "program-booking-assignment",
+    "lesson": 73,
+    "title": "Input, assignment and output",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-assignment--experiment",
+    "group": "program-booking-assignment",
+    "lesson": 73,
+    "phase": "Try it",
+    "title": "Assignment and current values",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-input-output--transfer",
+    "group": "program-booking-assignment",
+    "lesson": 73,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-arithmetic",
+    "group": "program-booking-arithmetic",
+    "lesson": 74,
+    "title": "Expressions, DIV and MOD",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-arithmetic--part2",
+    "group": "program-booking-arithmetic",
+    "lesson": 74,
+    "title": "Charge one fee or three?",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-comparisons",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "title": "Boolean expressions",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "program-booking-logic--experiment",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "phase": "Try it",
+    "title": "Boolean expressions and equivalence",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-comparisons--part3",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "title": "Simplify for every possible input",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-logic-simplify",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "title": "Use the expression, then simplify it",
+    "phase": "Teacher-written · Trace",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e088",
+    "group": "program-booking-comparisons",
+    "lesson": 74,
+    "phase": "Cambridge · E088",
+    "title": "Cambridge 9618/21 · May/June 2023 · 1(c)(i), 1(c)(ii)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-if",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "title": "IF, nested IF and CASE",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "program-booking-nested-if--experiment",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Try it",
+    "title": "Nested decisions",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-if--part2",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "title": "Read CASE labels in order",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-case-overlap",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "title": "Can every branch run?",
+    "phase": "Teacher-written · Trace",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-case-domain",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "title": "Can OTHERWISE ever run?",
+    "phase": "Teacher-written · Trace",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e090",
+    "group": "program-booking-if",
+    "lesson": 76,
+    "phase": "Cambridge · E090",
+    "title": "Cambridge 9618/21 · October/November 2023 · 1(b), 1(c)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-for-bounds",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "title": "FOR bounds and STEP",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-for-bounds--part2",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "title": "Count down without overshooting",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-for-step--experiment",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Try it",
+    "title": "FOR with a positive or negative STEP",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-running-total",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "title": "Where does a running total start?",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-for-bounds--check",
+    "group": "program-booking-for-bounds",
+    "lesson": 77,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-nested-for",
+    "group": "program-booking-nested-for",
+    "lesson": 77,
+    "title": "Nested loops",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-nested-for--experiment",
+    "group": "program-booking-nested-for",
+    "lesson": 77,
+    "phase": "Try it",
+    "title": "Nested FOR loops and combinations",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-nested-for--part3",
+    "group": "program-booking-nested-for",
+    "lesson": 77,
+    "title": "Set up a Boolean lookup table",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-pair-sums",
+    "group": "program-booking-nested-for",
+    "lesson": 77,
+    "title": "Which totals can the two loops make?",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e091",
+    "group": "program-booking-nested-for",
+    "lesson": 77,
+    "phase": "Cambridge · E091",
+    "title": "Cambridge 9618/22 · October/November 2025 · 4(a), 4(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-while",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "title": "Writing condition-controlled loops",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-while--experiment",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Try it",
+    "title": "WHILE and a pre-condition",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-while--part2",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "title": "REPEAT tests for exit",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-repeat--experiment",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "phase": "Try it",
+    "title": "REPEAT … UNTIL validation",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-loop-equivalence",
+    "group": "program-booking-while",
+    "lesson": 78,
+    "title": "Which loop runs more often?",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-loop-choice",
+    "group": "program-booking-loop-choice",
+    "lesson": 79,
+    "title": "Justifying a loop choice",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e093",
+    "group": "program-booking-loop-choice",
+    "lesson": 79,
+    "phase": "Cambridge · E093",
+    "title": "Cambridge 9618/22 · October/November 2023 · 2(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-attempt-limit",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "title": "Stop at the sentinel or capacity",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-capacity-flow",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "title": "Turn two exits into a flowchart",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-next-free",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "title": "Count stored or track the next space?",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e092",
+    "group": "program-booking-attempt-limit",
+    "lesson": 79,
+    "phase": "Cambridge · E092",
+    "title": "Cambridge 9618/22 · October/November 2025 · 2",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-structured-english",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "title": "Translate a design into code",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-structured-english--part2",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "title": "Preserve the input, branch and exit",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-flow-while",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "title": "Follow the return path explicitly",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e086",
+    "group": "program-booking-structured-english",
+    "lesson": 72,
+    "phase": "Cambridge · E086",
+    "title": "Cambridge 9618/23 · October/November 2024 · 2(a)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-numeric-routines",
+    "group": "program-booking-numeric-routines",
+    "lesson": 75,
+    "title": "Numeric functions and ranges",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "program-booking-numeric-routines--transfer",
+    "group": "program-booking-numeric-routines",
+    "lesson": 75,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-string-positions",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "title": "String routines",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-string-positions--experiment",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Try it",
+    "title": "LENGTH, MID and character case",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-string-positions--strings",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "title": "Extract and rebuild a code",
+    "phase": "From brief to code · Extract and rebuild a code",
+    "kind": "construction",
+    "steps": 5,
+    "originalSteps": [
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "program-booking-string-positions--part4",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "title": "Read a supplied interface",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "program-booking-supplied-interface--transfer",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e089",
+    "group": "program-booking-string-positions",
+    "lesson": 75,
+    "phase": "Cambridge · E089",
+    "title": "Cambridge 9618/21 · May/June 2024 · 1(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-procedure",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "title": "Define and call a procedure",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-procedure--part2",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "title": "Match the arguments to the header",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-by-value--experiment",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "phase": "Try it",
+    "title": "Passing a parameter by value",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-local-scope",
+    "group": "program-booking-procedure",
+    "lesson": 80,
+    "title": "How long does a local value last?",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-by-value",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "title": "BYVAL and BYREF",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-by-reference--experiment",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "phase": "Try it",
+    "title": "Passing a parameter by reference",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-caller-storage",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "title": "Keep earlier text across calls",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e094",
+    "group": "program-booking-by-value",
+    "lesson": 80,
+    "phase": "Cambridge · E094",
+    "title": "Cambridge 9618/22 · May/June 2023 · 5(a), 5(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-function-return",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "title": "Functions and return values",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-function-return--experiment",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Try it",
+    "title": "Functions, RETURN and OUTPUT",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-function-return--func",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "title": "Return a complete string",
+    "phase": "From brief to code · Return a complete string",
+    "kind": "construction",
+    "steps": 5,
+    "originalSteps": [
+      1,
+      2,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "program-count-kept",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "title": "Change a string builder to a counter",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e095",
+    "group": "program-booking-function-return",
+    "lesson": 81,
+    "phase": "Cambridge · E095",
+    "title": "Cambridge 9618/22 · May/June 2023 · 4",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-return-paths",
+    "group": "program-booking-return-paths",
+    "lesson": 81,
+    "title": "Return at the right time",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-return-paths--part2",
+    "group": "program-booking-return-paths",
+    "lesson": 81,
+    "title": "Update the selected record before returning",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e096",
+    "group": "program-booking-return-paths",
+    "lesson": 81,
+    "phase": "Cambridge · E096",
+    "title": "Cambridge 9618/22 · October/November 2025 · 8(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-repeated-decisions",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "title": "Efficient pseudocode",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-invariant--experiment",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "phase": "Try it",
+    "title": "Moving a fixed calculation outside a loop",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-repeated-decisions--part3",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "title": "Combine two array traversals",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-final-mean",
+    "group": "program-booking-repeated-decisions",
+    "lesson": 82,
+    "title": "When a second pass matters",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-complete-design",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "title": "Building a complete program",
+    "phase": "Paper 2 · Section 11",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "program-booking-complete-design--booking",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "title": "Separate attempts from accepted bookings",
+    "phase": "From brief to code · Separate attempts from accepted bookings",
+    "kind": "construction",
+    "steps": 7,
+    "originalSteps": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "program-booking-complete-interfaces--experiment",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Try it",
+    "title": "Combining functions and procedures",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e097",
+    "group": "program-booking-complete-design",
+    "lesson": 83,
+    "phase": "Cambridge · E097",
+    "title": "Cambridge 9618/21 · May/June 2025 · 3",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  }
+]

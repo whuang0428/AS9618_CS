@@ -12,7 +12,9 @@ export function publishedPaperAsset(section, questionId, asset) {
   if (section === 7 && splitEthicsQuestions.has(questionId)) return null;
   // The database checkpoint publishes E061B and E061C separately. The full review E065 belongs to lesson 048.
   if (section === 8 && questionId === 'E061') return null;
-  if (section >= 1 && section <= 8) return '/course-v3/section-' + section + '/papers/' + posix.basename(asset);
+  if (section === 93) return '/course-v3/lesson-093/papers/' + posix.basename(asset);
+  if (section === 9 && questionId === 'E086') section = 11;
+  if (section >= 1 && section <= 12) return '/course-v3/section-' + section + '/papers/' + posix.basename(asset);
   return asset;
 }
 

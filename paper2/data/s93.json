@@ -1,0 +1,1244 @@
+{
+  "n": 93,
+  "title": "Paper 2 integrated review",
+  "groups": [
+    {
+      "id": "review-9",
+      "title": "Section 9: Algorithm design and problem-solving",
+      "lesson": 93,
+      "objectiveIds": [
+        "S9.01.R",
+        "S9.02.R",
+        "S9.03.R",
+        "S9.04.R",
+        "S9.05.R",
+        "S9.06.R",
+        "S9.07.R",
+        "S9.08.R",
+        "S9.09.R"
+      ],
+      "unitKeys": [
+        "S9-REVIEW"
+      ],
+      "papers": [],
+      "check": {
+        "prompt": "Why do masses 2 and 5 both qualify?",
+        "answer": "The stated interval includes both endpoints, so the two comparisons use >= and <=."
+      },
+      "trap": "A correct count for one input set does not establish that both inclusive boundaries are handled correctly.",
+      "takeaway": "Model the essential facts and actions, decompose the task and refine each step. Use an identifier table and trace the same boundaries, decisions and loops in structured English, flowcharts and pseudocode.",
+      "reviewTable": {
+        "type": "table",
+        "title": "S9 review route",
+        "headers": [
+          "Design stage",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "Abstraction and decomposition",
+            "A purpose-specific model and modules with interfaces"
+          ],
+          [
+            "Algorithms and identifiers",
+            "Defined steps and a name/type/purpose table"
+          ],
+          [
+            "IPO and constructs",
+            "Complete statements with correct branch and loop placement"
+          ],
+          [
+            "Representations and refinement",
+            "Equivalent flowchart/pseudocode and no unresolved processing"
+          ],
+          [
+            "Logic",
+            "Conditions verified at inclusive and exclusive boundaries"
+          ]
+        ],
+        "preserveText": true,
+        "objectiveIds": [
+          "S9.01.R",
+          "S9.02.R",
+          "S9.03.R",
+          "S9.04.R",
+          "S9.05.R",
+          "S9.06.R",
+          "S9.07.R",
+          "S9.08.R",
+          "S9.09.R"
+        ]
+      },
+      "example": {
+        "type": "worked-example",
+        "title": "Count accepted parcels",
+        "steps": [
+          [
+            "Requirements",
+            "Input four real-valued parcel masses and count those from 2 to 5 kg inclusive."
+          ],
+          [
+            "Pseudocode",
+            "DECLARE Index : INTEGER\nDECLARE Weight : REAL\nDECLARE Accepted : INTEGER\nAccepted <- 0\nFOR Index <- 1 TO 4\n    INPUT Weight\n    IF (Weight >= 2.0) AND (Weight <= 5.0) THEN\n        Accepted <- Accepted + 1\n    ENDIF\nNEXT Index\nOUTPUT Accepted"
+          ],
+          [
+            "Check",
+            "1.9, 2, 5 and 5.1 produce an accepted count of 2."
+          ]
+        ],
+        "programKey": "review",
+        "objectiveIds": [
+          "S9.01.R",
+          "S9.02.R",
+          "S9.03.R",
+          "S9.04.R",
+          "S9.05.R",
+          "S9.06.R",
+          "S9.07.R",
+          "S9.08.R",
+          "S9.09.R"
+        ]
+      }
+    },
+    {
+      "id": "review-10",
+      "title": "Section 10: Data types and structures",
+      "lesson": 93,
+      "objectiveIds": [
+        "S10.01.R",
+        "S10.02.R",
+        "S10.03.R",
+        "S10.04.R",
+        "S10.05.R",
+        "S10.06.R",
+        "S10.07.R",
+        "S10.08.R",
+        "S10.09.R",
+        "S10.10.R"
+      ],
+      "unitKeys": [
+        "S10-REVIEW"
+      ],
+      "papers": [],
+      "check": {
+        "prompt": "What must a text-file loop check before trying to read another line?",
+        "answer": "NOT EOF for the open input file; a blank line is not itself an end-of-file marker."
+      },
+      "trap": "The same values can support different access rules; justify the data structure from the required operation, not merely the scenario name.",
+      "takeaway": "Select field types and array dimensions; trace bounded searches and adjacent swaps; preserve text with the correct file mode; justify ADT access rules and maintain consistent array state.",
+      "reviewTable": {
+        "type": "table",
+        "title": "S10 review route",
+        "headers": [
+          "Official area",
+          "Evidence to produce"
+        ],
+        "rows": [
+          [
+            "10.1 Data types and records",
+            "Suitable types, TYPE/ENDTYPE, record declaration and field operations"
+          ],
+          [
+            "10.2 Arrays",
+            "Dimensions, bounds, complete loops, search and sort traces"
+          ],
+          [
+            "10.3 Files",
+            "Mode choice, EOF-guarded reads, writes and closing"
+          ],
+          [
+            "10.4 ADTs",
+            "Data plus operations; correct removal order and array state"
+          ]
+        ],
+        "preserveText": true,
+        "objectiveIds": [
+          "S10.01.R",
+          "S10.02.R",
+          "S10.03.R",
+          "S10.04.R",
+          "S10.05.R",
+          "S10.06.R",
+          "S10.07.R",
+          "S10.08.R",
+          "S10.09.R",
+          "S10.10.R"
+        ]
+      },
+      "example": {
+        "type": "worked-example",
+        "title": "Trace data through a small booking system",
+        "steps": [
+          [
+            "Input and store",
+            "A record holds a STRING name and INTEGER seat number. Five seat requests are retained in Request[1:5]."
+          ],
+          [
+            "Process",
+            "For Request values 8, 3, 5, 3, 1, a first-match search for 3 returns index 2; ascending sorting gives 1, 3, 3, 5, 8."
+          ],
+          [
+            "Retain and order",
+            "Append the processed booking to a log. A queue controls arrival order; an undo stack stores the latest completed change and its previous state."
+          ]
+        ],
+        "objectiveIds": [
+          "S10.01.R",
+          "S10.02.R",
+          "S10.03.R",
+          "S10.04.R",
+          "S10.05.R",
+          "S10.06.R",
+          "S10.07.R",
+          "S10.08.R",
+          "S10.09.R",
+          "S10.10.R"
+        ]
+      }
+    },
+    {
+      "id": "review-11",
+      "title": "Section 11: Programming",
+      "lesson": 93,
+      "objectiveIds": [
+        "S11.01.R",
+        "S11.02.R",
+        "S11.03.R",
+        "S11.04.R",
+        "S11.05.R",
+        "S11.06.R",
+        "S11.07.R",
+        "S11.08.R",
+        "S11.09.R"
+      ],
+      "unitKeys": [
+        "S11-REVIEW"
+      ],
+      "papers": [],
+      "check": {
+        "prompt": "Why does this program use WHILE rather than a fixed-count FOR?",
+        "answer": "The number of sessions is unknown and may be zero."
+      },
+      "trap": "A sentinel is a stopping signal and must not become an extra charged session.",
+      "takeaway": "Translate designs; control repetition and selection; use supplied routines, typed returns and deliberate reference updates; remove unnecessary work without changing results.",
+      "reviewTable": {
+        "type": "table",
+        "title": "Programming review checks",
+        "headers": [
+          "Part",
+          "Question to resolve"
+        ],
+        "rows": [
+          [
+            "Design and data",
+            "Are all inputs, initial values and calculations explicit?"
+          ],
+          [
+            "Control",
+            "Is zero input handled and is the sentinel excluded?"
+          ],
+          [
+            "Subprograms",
+            "Do types, argument order, RETURN and BYREF agree?"
+          ],
+          [
+            "Efficiency",
+            "Is each session's charge calculated and added once?"
+          ]
+        ],
+        "preserveText": true,
+        "objectiveIds": [
+          "S11.01.R",
+          "S11.02.R",
+          "S11.03.R",
+          "S11.04.R",
+          "S11.05.R",
+          "S11.06.R",
+          "S11.07.R",
+          "S11.08.R",
+          "S11.09.R"
+        ]
+      },
+      "example": {
+        "type": "worked-example",
+        "title": "Combine a charge function and accumulation procedure",
+        "programKey": "review",
+        "steps": [
+          [
+            "Pseudocode",
+            "FUNCTION Charge(Hours : INTEGER) RETURNS INTEGER\n    RETURN Hours * 3\nENDFUNCTION\nPROCEDURE AddCharge(BYVAL Amount : INTEGER, BYREF Total : INTEGER)\n    Total <- Total + Amount\nENDPROCEDURE\nDECLARE Hours, Total : INTEGER\nTotal <- 0\nINPUT Hours\nWHILE Hours <> 0\n    CALL AddCharge(Charge(Hours), Total)\n    INPUT Hours\nENDWHILE\nOUTPUT Total"
+          ],
+          [
+            "Trace and check",
+            "Inputs 2, 1, 0 produce 9; input 0 alone produces 0."
+          ]
+        ],
+        "objectiveIds": [
+          "S11.01.R",
+          "S11.02.R",
+          "S11.03.R",
+          "S11.04.R",
+          "S11.05.R",
+          "S11.06.R",
+          "S11.07.R",
+          "S11.08.R",
+          "S11.09.R"
+        ]
+      }
+    },
+    {
+      "id": "review-12",
+      "title": "Section 12: Software development",
+      "lesson": 93,
+      "objectiveIds": [
+        "S12.01.R",
+        "S12.02.R",
+        "S12.03.R",
+        "S12.04.R",
+        "S12.05.R",
+        "S12.06.R",
+        "S12.07.R",
+        "S12.08.R",
+        "S12.09.R"
+      ],
+      "unitKeys": [
+        "S12-REVIEW"
+      ],
+      "papers": [
+        "E108",
+        "E109"
+      ],
+      "check": {
+        "prompt": "Which evidence checks that an enhancement preserved the old calculation?",
+        "answer": "Run the old and amended programs on the same cases and compare their original outputs with independently expected results."
+      },
+      "trap": "Correct vocabulary is not enough when a task asks for a chart, a trace or an amended program.",
+      "takeaway": "Select a life cycle; interpret and construct charts; diagnose errors; plan tests and select data; classify maintenance and verify an amended program.",
+      "reviewTable": {
+        "type": "table",
+        "title": "S12 review route",
+        "headers": [
+          "Focus",
+          "Evidence to produce"
+        ],
+        "rows": [
+          [
+            "Life cycle",
+            "Model choice linked to requirement stability and user access"
+          ],
+          [
+            "Structure chart",
+            "Hierarchy, transferred values and matching pseudocode"
+          ],
+          [
+            "State transitions",
+            "States reached from an initial state by named events"
+          ],
+          [
+            "Errors",
+            "Located cause, correction and retest"
+          ],
+          [
+            "Testing methods",
+            "Method selected for the required evidence"
+          ],
+          [
+            "Strategy and plan",
+            "Overall approach plus recorded cases and outcomes"
+          ],
+          [
+            "Test data",
+            "Values tied to limits with expected results"
+          ],
+          [
+            "Maintenance",
+            "Category justified by the cause of the change"
+          ],
+          [
+            "Amendment",
+            "Working enhancement that preserves existing results"
+          ]
+        ],
+        "preserveText": true,
+        "preserve": true,
+        "objectiveIds": [
+          "S12.01.R",
+          "S12.02.R",
+          "S12.03.R",
+          "S12.04.R",
+          "S12.05.R",
+          "S12.06.R",
+          "S12.07.R",
+          "S12.08.R",
+          "S12.09.R"
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "sequenceIndex": 93,
+      "title": "Paper 2 integrated review and pseudocode clinic",
+      "objectives": [
+        [
+          "S9.01.R",
+          "Diagnose and connect S9.01 in an integrated response."
+        ],
+        [
+          "S9.02.R",
+          "Diagnose and connect S9.02 in an integrated response."
+        ],
+        [
+          "S9.03.R",
+          "Diagnose and connect S9.03 in an integrated response."
+        ],
+        [
+          "S9.04.R",
+          "Diagnose and connect S9.04 in an integrated response."
+        ],
+        [
+          "S9.05.R",
+          "Diagnose and connect S9.05 in an integrated response."
+        ],
+        [
+          "S9.06.R",
+          "Diagnose and connect S9.06 in an integrated response."
+        ],
+        [
+          "S9.07.R",
+          "Diagnose and connect S9.07 in an integrated response."
+        ],
+        [
+          "S9.08.R",
+          "Diagnose and connect S9.08 in an integrated response."
+        ],
+        [
+          "S9.09.R",
+          "Diagnose and connect S9.09 in an integrated response."
+        ],
+        [
+          "S10.01.R",
+          "Diagnose and connect S10.01 in an integrated response."
+        ],
+        [
+          "S10.02.R",
+          "Diagnose and connect S10.02 in an integrated response."
+        ],
+        [
+          "S10.03.R",
+          "Diagnose and connect S10.03 in an integrated response."
+        ],
+        [
+          "S10.04.R",
+          "Diagnose and connect S10.04 in an integrated response."
+        ],
+        [
+          "S10.05.R",
+          "Diagnose and connect S10.05 in an integrated response."
+        ],
+        [
+          "S10.06.R",
+          "Diagnose and connect S10.06 in an integrated response."
+        ],
+        [
+          "S10.07.R",
+          "Diagnose and connect S10.07 in an integrated response."
+        ],
+        [
+          "S10.08.R",
+          "Diagnose and connect S10.08 in an integrated response."
+        ],
+        [
+          "S10.09.R",
+          "Diagnose and connect S10.09 in an integrated response."
+        ],
+        [
+          "S10.10.R",
+          "Diagnose and connect S10.10 in an integrated response."
+        ],
+        [
+          "S11.01.R",
+          "Diagnose and connect S11.01 in an integrated response."
+        ],
+        [
+          "S11.02.R",
+          "Diagnose and connect S11.02 in an integrated response."
+        ],
+        [
+          "S11.03.R",
+          "Diagnose and connect S11.03 in an integrated response."
+        ],
+        [
+          "S11.04.R",
+          "Diagnose and connect S11.04 in an integrated response."
+        ],
+        [
+          "S11.05.R",
+          "Diagnose and connect S11.05 in an integrated response."
+        ],
+        [
+          "S11.06.R",
+          "Diagnose and connect S11.06 in an integrated response."
+        ],
+        [
+          "S11.07.R",
+          "Diagnose and connect S11.07 in an integrated response."
+        ],
+        [
+          "S11.08.R",
+          "Diagnose and connect S11.08 in an integrated response."
+        ],
+        [
+          "S11.09.R",
+          "Diagnose and connect S11.09 in an integrated response."
+        ],
+        [
+          "S12.01.R",
+          "Diagnose and connect S12.01 in an integrated response."
+        ],
+        [
+          "S12.02.R",
+          "Diagnose and connect S12.02 in an integrated response."
+        ],
+        [
+          "S12.03.R",
+          "Diagnose and connect S12.03 in an integrated response."
+        ],
+        [
+          "S12.04.R",
+          "Diagnose and connect S12.04 in an integrated response."
+        ],
+        [
+          "S12.05.R",
+          "Diagnose and connect S12.05 in an integrated response."
+        ],
+        [
+          "S12.06.R",
+          "Diagnose and connect S12.06 in an integrated response."
+        ],
+        [
+          "S12.07.R",
+          "Diagnose and connect S12.07 in an integrated response."
+        ],
+        [
+          "S12.08.R",
+          "Diagnose and connect S12.08 in an integrated response."
+        ],
+        [
+          "S12.09.R",
+          "Diagnose and connect S12.09 in an integrated response."
+        ]
+      ],
+      "practice": [
+        {
+          "id": "REV-P2-S9-Q1",
+          "prompt": "A parcel desk only decides whether a parcel mass is from 2 to 5 kg inclusive and counts accepted parcels. State which mass data its abstract model needs, give one irrelevant detail for this decision, and decompose the task into three responsibilities.",
+          "objectiveIds": [
+            "S9.01.R",
+            "S9.02.R"
+          ],
+          "answerPoints": [
+            "The model retains the mass of each parcel in kilograms.",
+            "A sender's preferred envelope colour does not affect the stated mass rule.",
+            "The task can be divided into obtaining a mass, deciding acceptance and accumulating/reporting the accepted count."
+          ],
+          "commonError": "Retain the mass rule and count rather than inventing a price calculation.",
+          "marks": 3,
+          "type": "Application",
+          "authored": true,
+          "commandWord": "State"
+        },
+        {
+          "id": "REV-P2-S9-Q4",
+          "prompt": "An intermediate parcel design says 'check the mass and update the count'. Refine this step into programmable detail and explain why setting the count to zero belongs outside the four-parcel loop.",
+          "objectiveIds": [
+            "S9.08.R"
+          ],
+          "answerPoints": [
+            "IF (Weight >= 2) AND (Weight <= 5) THEN Accepted <- Accepted + 1 ENDIF defines the check and update.",
+            "Accepted starts at zero before the loop so later qualifying parcels add to earlier ones rather than replacing their count."
+          ],
+          "commonError": "Initialisation inside the loop would lose earlier acceptances.",
+          "marks": 2,
+          "type": "Application",
+          "authored": true,
+          "commandWord": "Explain"
+        },
+        {
+          "prompt": "A booking record needs Name and SeatNumber. Define BookingRecord with suitable types, declare Booking, and write statements to input both fields and display Name.",
+          "objectiveIds": [
+            "S10.01.R",
+            "S10.02.R"
+          ],
+          "answerPoints": [
+            "TYPE BookingRecord and ENDTYPE enclose DECLARE Name : STRING and DECLARE SeatNumber : INTEGER.",
+            "DECLARE Booking : BookingRecord creates the variable.",
+            "INPUT Booking.Name and INPUT Booking.SeatNumber save the entered fields.",
+            "OUTPUT Booking.Name reads and displays the name."
+          ],
+          "commonError": "Record definition, declaration and field assignment have different roles.",
+          "marks": 4,
+          "type": "Application",
+          "authored": true,
+          "id": "REV-P2-S10-Q1",
+          "commandWord": "Define"
+        },
+        {
+          "prompt": "A theatre holds one occupied flag per seat in 3 rows of 8 seats. Declare an array and give valid nested traversal bounds. Separately, trace a first-match linear search for 5 in [9,5,2,5] and one ascending bubble-sort pass on [9,5,2,5].",
+          "objectiveIds": [
+            "S10.03.R",
+            "S10.04.R",
+            "S10.05.R",
+            "S10.06.R"
+          ],
+          "answerPoints": [
+            "DECLARE Occupied : ARRAY[1:3, 1:8] OF BOOLEAN gives 24 elements.",
+            "Use an outer row loop from 1 to 3 and an inner seat loop from 1 to 8, accessing Occupied[Row, Seat].",
+            "The search returns the first matching index, 2.",
+            "One bubble pass gives [5,2,5,9], fixing 9 at the end."
+          ],
+          "commonError": "Do not sort before tracing the stated search; the two operations start from the supplied array.",
+          "marks": 4,
+          "type": "Application",
+          "authored": true,
+          "id": "REV-P2-S10-Q2",
+          "commandWord": "Give"
+        },
+        {
+          "prompt": "A log must keep previous bookings and add one new STRING BookingLine. Write its file operations, then describe how a later program reads every line safely, including any blank lines.",
+          "objectiveIds": [
+            "S10.07.R"
+          ],
+          "answerPoints": [
+            "OPENFILE \"Bookings.txt\" FOR APPEND preserves the old bookings.",
+            "WRITEFILE \"Bookings.txt\", BookingLine followed by CLOSEFILE saves the new line.",
+            "The reader opens FOR READ and checks NOT EOF before each READFILE.",
+            "A blank line is processed as an empty string; CLOSEFILE follows the completed loop."
+          ],
+          "commonError": "Do not use WRITE when the task requires retaining previous entries.",
+          "marks": 4,
+          "type": "Application",
+          "authored": true,
+          "id": "REV-P2-S10-Q3",
+          "commandWord": "Write"
+        },
+        {
+          "prompt": "Booking requests arrive A, B, C and must be processed in that order; completed changes must be undoable latest first. Suggest ADTs and state their next removal after all three are stored. Explain how an array-backed linked list inserts a new node after a known node.",
+          "objectiveIds": [
+            "S10.08.R",
+            "S10.09.R",
+            "S10.10.R"
+          ],
+          "answerPoints": [
+            "An ADT combines data with its specified operations; the waiting-request queue uses FIFO and removes A next.",
+            "The undo stack uses LIFO and removes C next.",
+            "A linked-list node stores data and the next node's index in array storage.",
+            "Allocate a free node, point it to the known node's former successor, then point the known node to it."
+          ],
+          "commonError": "The queue and stack apply different removal rules to different collections.",
+          "marks": 4,
+          "type": "Application",
+          "authored": true,
+          "id": "REV-P2-S10-Q4",
+          "commandWord": "Suggest"
+        },
+        {
+          "id": "REV-P2-S11-Q2",
+          "prompt": "For the supplied parking program, identify each subprogram's parameters, argument types and result or effect. Explain how Charge(Hours) can be an argument to AddCharge.",
+          "objectiveIds": [
+            "S11.06.R",
+            "S11.07.R",
+            "S11.08.R"
+          ],
+          "answerPoints": [
+            "Charge receives INTEGER Hours by value and returns an INTEGER fee.",
+            "AddCharge receives INTEGER Amount by value and INTEGER Total by reference to update the caller.",
+            "Charge(Hours) is evaluated first; its returned integer supplies the Amount argument."
+          ],
+          "commonError": "A nested function call supplies a value, not a reference destination.",
+          "marks": 3,
+          "type": "Application",
+          "authored": true,
+          "code": "FUNCTION Charge(Hours : INTEGER) RETURNS INTEGER\n    RETURN Hours * 3\nENDFUNCTION\nPROCEDURE AddCharge(BYVAL Amount : INTEGER, BYREF Total : INTEGER)\n    Total <- Total + Amount\nENDPROCEDURE\nDECLARE Hours, Total : INTEGER\nTotal <- 0\nINPUT Hours\nWHILE Hours <> 0\n    CALL AddCharge(Charge(Hours), Total)\n    INPUT Hours\nENDWHILE\nOUTPUT Total",
+          "programKey": "review",
+          "codeLabel": "Supplied pseudocode",
+          "codeCaption": "Use this complete program for the stated task.",
+          "commandWord": "Identify"
+        },
+        {
+          "id": "REV-P2-S12-Q1",
+          "prompt": "A club has changing booking requirements and members who can review prototypes weekly. Explain a suitable life cycle. A diagram starts Idle and changes to Booking on begin, then to Idle on cancel. State the states reached after begin, cancel.",
+          "objectiveIds": [
+            "S12.01.R",
+            "S12.03.R"
+          ],
+          "answerPoints": [
+            "Iterative development or RAD can use the available reviews to refine working booking behaviour.",
+            "The choice needs control of changing requirements and successive versions.",
+            "The two events lead to Booking and then Idle."
+          ],
+          "commonError": "Do not confuse the event-state diagram with module decomposition.",
+          "marks": 3,
+          "type": "Application",
+          "authored": true,
+          "commandWord": "Explain"
+        },
+        {
+          "id": "REV-P2-S12-Q2",
+          "prompt": "A parent calls GetScore, DecideAward and ShowAward. GetScore returns a score to the parent; DecideAward receives it and returns an award label; ShowAward displays the label. Describe the interface directions and a suitable integration test, then identify why a display-library update for a new operating system is needed.",
+          "objectiveIds": [
+            "S12.02.R",
+            "S12.05.R",
+            "S12.08.R"
+          ],
+          "answerPoints": [
+            "Score flows from GetScore to the parent and from the parent to DecideAward.",
+            "The award label returns to the parent and is passed into ShowAward.",
+            "A known score with an independently expected award checks the connected modules' data and result.",
+            "The operating-system change requires adaptive maintenance because an external interface changed."
+          ],
+          "commonError": "Follow values through the caller rather than inventing direct child-to-child calls.",
+          "marks": 4,
+          "type": "Application",
+          "authored": true,
+          "commandWord": "Describe"
+        },
+        {
+          "id": "REV-P2-S12-Q3",
+          "prompt": "A field accepts integer ages 12–18 inclusive, but 18 is rejected. Give a likely boundary fault and three tests around that upper limit with expected outcomes. Explain how the test plan and test strategy contribute to checking the correction.",
+          "objectiveIds": [
+            "S12.04.R",
+            "S12.06.R",
+            "S12.07.R"
+          ],
+          "answerPoints": [
+            "A strict upper comparison such as Age < 18 could cause the observed defect and should be checked in the code.",
+            "17 and 18 should be accepted; 19 should be rejected.",
+            "The plan records those inputs, expectations, actual results and outcomes for the corrected build.",
+            "The strategy assigns the method, responsibility and sequence for the correction and related regression checks."
+          ],
+          "commonError": "The observed rejection suggests a cause; inspect the code before declaring the exact fault.",
+          "marks": 4,
+          "type": "Application",
+          "authored": true,
+          "commandWord": "Give"
+        },
+        {
+          "id": "REV-P2-S12-Q4",
+          "prompt": "Write a complete amendment to the supplied fixed-50 program. Read one INTEGER PassMark in 0–100 before four validated INTEGER marks in 0–100, then output the number at least PassMark. Describe an old-rule compatibility test and a changed-threshold boundary test with expected counts.",
+          "objectiveIds": [
+            "S12.09.R",
+            "S12.07.R"
+          ],
+          "answerPoints": [
+            "Add a typed PassMark parameter and compare Mark >= PassMark.",
+            "Declare and input PassMark once before the four-mark loop.",
+            "Supply Mark followed by PassMark at every function call, keeping the original traversal, counter and final output.",
+            "Threshold 50 with marks 49,50,69,70 gives 3, matching the original program.",
+            "Threshold 60 with marks 59,60,61,0 gives 2 and exercises the new boundary."
+          ],
+          "commonError": "Update the interface and input sequence together; a changed threshold may legitimately change the result.",
+          "marks": 5,
+          "type": "Application",
+          "authored": true,
+          "code": "FUNCTION IsPass(Mark : INTEGER) RETURNS BOOLEAN\n    RETURN Mark >= 50\nENDFUNCTION\n\nDECLARE Index : INTEGER\nDECLARE Mark : INTEGER\nDECLARE PassCount : INTEGER\nPassCount <- 0\nFOR Index <- 1 TO 4\n    INPUT Mark\n    IF IsPass(Mark) THEN\n        PassCount <- PassCount + 1\n    ENDIF\nNEXT Index\nOUTPUT PassCount",
+          "programKey": "thresholdOriginal",
+          "codeLabel": "Supplied pseudocode",
+          "codeCaption": "Use the stated input assumptions and this program.",
+          "answerCode": "FUNCTION IsPass(Mark : INTEGER, PassMark : INTEGER) RETURNS BOOLEAN\n    RETURN Mark >= PassMark\nENDFUNCTION\n\nDECLARE Index : INTEGER\nDECLARE Mark : INTEGER\nDECLARE PassCount : INTEGER\nDECLARE PassMark : INTEGER\nINPUT PassMark\nPassCount <- 0\nFOR Index <- 1 TO 4\n    INPUT Mark\n    IF IsPass(Mark, PassMark) THEN\n        PassCount <- PassCount + 1\n    ENDIF\nNEXT Index\nOUTPUT PassCount",
+          "answerProgramKey": "thresholdEnhanced",
+          "answerCodeLabel": "One valid pseudocode solution",
+          "answerLanguage": "text",
+          "commandWord": "Write"
+        }
+      ],
+      "optionalPractice": [
+        {
+          "id": "V3-Q-L090-02",
+          "type": "Application",
+          "marks": 3,
+          "prompt": "A student uses a procedure call where a value is required inside an expression. Explain the error and give the correct use of a function.",
+          "objectiveIds": [
+            "S11.06.R",
+            "S11.07.R"
+          ],
+          "answerPoints": [
+            "A procedure performs an action but does not supply a value, so its call cannot replace an operand inside an expression.",
+            "A function declares a return type and executes RETURN to send one value back to its caller.",
+            "The corrected expression uses the function call where the returned value is required."
+          ],
+          "commonError": "OUTPUT displays a value. Only a function result can replace a subprogram call inside an expression.",
+          "commandWord": "Explain"
+        },
+        {
+          "id": "REV-P2-S9-Q2",
+          "prompt": "Write an identifier table for the supplied parcel-counting algorithm and describe its input, processing and output. Explain why its steps are sufficiently defined to follow.",
+          "objectiveIds": [
+            "S9.03.R",
+            "S9.04.R",
+            "S9.05.R"
+          ],
+          "answerPoints": [
+            "Index, Weight and Accepted represent the loop position, current parcel mass and qualifying total, with types INTEGER, REAL and INTEGER.",
+            "It inputs four masses, applies the stated interval to each, and outputs the number accepted.",
+            "The code explicitly defines the iteration count, comparisons and increment, so no acceptance or counting rule remains unspecified."
+          ],
+          "commonError": "Weight must permit fractional kilograms.",
+          "marks": 3,
+          "type": "Application",
+          "authored": true,
+          "code": "DECLARE Index : INTEGER\nDECLARE Weight : REAL\nDECLARE Accepted : INTEGER\nAccepted <- 0\nFOR Index <- 1 TO 4\n    INPUT Weight\n    IF (Weight >= 2.0) AND (Weight <= 5.0) THEN\n        Accepted <- Accepted + 1\n    ENDIF\nNEXT Index\nOUTPUT Accepted",
+          "programKey": "review",
+          "codeLabel": "Supplied pseudocode",
+          "codeCaption": "Use this algorithm in the question.",
+          "commandWord": "Write"
+        },
+        {
+          "id": "REV-P2-S9-Q3",
+          "prompt": "Write pseudocode for this structured English: initialise a count to zero; read four parcel masses; for each mass from 2 to 5 kg inclusive increase the count; display the final count. Identify the three basic constructs and state the output for 1.9, 2, 5 and 5.1.",
+          "objectiveIds": [
+            "S9.06.R",
+            "S9.07.R",
+            "S9.09.R"
+          ],
+          "answerPoints": [
+            "Initialisation precedes a four-iteration loop with a fresh input each time.",
+            "The selection uses (Weight >= 2) AND (Weight <= 5) and increments only when true.",
+            "The final output follows repetition; initialisation/output illustrate sequence, IF illustrates selection and FOR illustrates iteration.",
+            "The supplied masses produce 2."
+          ],
+          "commonError": "The interval requires AND, with both endpoints included.",
+          "marks": 4,
+          "type": "Application",
+          "authored": true,
+          "answerCode": "DECLARE Index : INTEGER\nDECLARE Weight : REAL\nDECLARE Accepted : INTEGER\nAccepted <- 0\nFOR Index <- 1 TO 4\n    INPUT Weight\n    IF (Weight >= 2.0) AND (Weight <= 5.0) THEN\n        Accepted <- Accepted + 1\n    ENDIF\nNEXT Index\nOUTPUT Accepted",
+          "answerProgramKey": "review",
+          "answerLanguage": "text",
+          "answerCodeLabel": "One valid pseudocode solution",
+          "commandWord": "Write"
+        },
+        {
+          "id": "REV-P2-S11-Q1",
+          "prompt": "Write the parking algorithm described in this review. Include INTEGER declarations, zero initialisation, input until sentinel 0 and final output. Justify the loop and state the output for 2, 1, 0.",
+          "objectiveIds": [
+            "S11.01.R",
+            "S11.02.R",
+            "S11.04.R",
+            "S11.05.R"
+          ],
+          "answerPoints": [
+            "Define Hours and Total, initialise Total to zero and read Hours before the first test.",
+            "WHILE Hours <> 0 processes each positive session and obtains the next input; it permits zero sessions.",
+            "Add three times each session's hours and output Total after the loop; the given result is 9."
+          ],
+          "commonError": "Process each value before reading the next, and exclude zero as a session.",
+          "marks": 3,
+          "type": "Application",
+          "authored": true,
+          "answerCode": "FUNCTION Charge(Hours : INTEGER) RETURNS INTEGER\n    RETURN Hours * 3\nENDFUNCTION\nPROCEDURE AddCharge(BYVAL Amount : INTEGER, BYREF Total : INTEGER)\n    Total <- Total + Amount\nENDPROCEDURE\nDECLARE Hours, Total : INTEGER\nTotal <- 0\nINPUT Hours\nWHILE Hours <> 0\n    CALL AddCharge(Charge(Hours), Total)\n    INPUT Hours\nENDWHILE\nOUTPUT Total",
+          "answerProgramKey": "review",
+          "answerCodeLabel": "One valid pseudocode solution",
+          "answerLanguage": "text",
+          "commandWord": "Write"
+        },
+        {
+          "id": "REV-P2-S11-Q3",
+          "prompt": "A supplied function LEFT(Text : STRING, Count : INTEGER) returns the first Count characters. A session code is \"PARK204\". State LEFT(\"PARK204\", 4) & \"-A\". A proposed program calculates Hours * 3 twice for the same unchanged Hours, once to display the fee and once to add it. Describe an efficient correction that preserves both actions.",
+          "objectiveIds": [
+            "S11.03.R",
+            "S11.09.R"
+          ],
+          "answerPoints": [
+            "LEFT returns \"PARK\" and concatenation gives the STRING \"PARK-A\".",
+            "Calculate Fee <- Hours * 3 once, then display Fee and add that same Fee to Total."
+          ],
+          "commonError": "Eliminate the repeated calculation while retaining both required uses.",
+          "marks": 2,
+          "type": "Application",
+          "authored": true,
+          "commandWord": "State"
+        }
+      ],
+      "pastPaperQuestions": [
+        {
+          "id": "E108",
+          "lesson": 93,
+          "syllabusCode": "9618",
+          "year": 2025,
+          "series": "May/June",
+          "component": 21,
+          "parts": [
+            {
+              "part": "6(a)",
+              "marks": 4
+            },
+            {
+              "part": "6(b)",
+              "marks": 8
+            }
+          ],
+          "marks": 12,
+          "syllabusMapping": [
+            "S12.07",
+            "S10.06",
+            "S11.09"
+          ],
+          "sourceType": "past-paper",
+          "originalReview": "2026-09-15; approved selection register",
+          "extractReview": {
+            "status": "verified",
+            "date": "2026-09-15",
+            "reviewer": "Codex",
+            "cropSpecSha256": "801fe83e391ba1cfe34f03ec378a7f6da6931721f82af939f3e9a21a0a83c066",
+            "method": "Approved original-page visual review and source register retained; QP/MS text and dependencies rechecked; every current QP/MS crop edge and all insert extracts visually checked; complex diagram and code extracts sampled at full size. PDF glyph-boundary checks passed."
+          },
+          "qp": {
+            "filename": "9618_s25_qp_21.pdf",
+            "sha256": "bdc294eb8a519647f24d2fc53053504a0a03c164625c043397a6533ddb09e5b7",
+            "extracts": [
+              {
+                "asset": "/assets/past-paper-questions/e108-qp-1.png",
+                "page": 12,
+                "bbox": [
+                  45,
+                  60,
+                  560.27559,
+                  715
+                ],
+                "width": 1030,
+                "height": 1310,
+                "sha256": "0ce57a3539cbedfa31b2d4fc9777757348acaca9f5959e0b5b9f39c674a708cc"
+              },
+              {
+                "asset": "/assets/past-paper-questions/e108-qp-2.png",
+                "page": 13,
+                "bbox": [
+                  45,
+                  60,
+                  560.27559,
+                  759
+                ],
+                "width": 1030,
+                "height": 1398,
+                "sha256": "1f4f07b334f6209b3c278507eaa43f803eb46798e9f34f4c07dd05f44e592a14"
+              }
+            ]
+          },
+          "ms": {
+            "filename": "9618_s25_ms_21.pdf",
+            "sha256": "cc0ce7f995d039ebed35955a41a87d3d09f6e25470afcf0868f8af897ac9486b",
+            "extracts": [
+              {
+                "asset": "/assets/past-paper-questions/e108-ms-1.png",
+                "page": 10,
+                "bbox": [
+                  25,
+                  350,
+                  570,
+                  623
+                ],
+                "width": 1090,
+                "height": 546,
+                "sha256": "f2d15be89cc10017a597d7d56eb9900ad149cd35f37596df8d9b7f481172ba27"
+              },
+              {
+                "asset": "/assets/past-paper-questions/e108-ms-2.png",
+                "page": 11,
+                "bbox": [
+                  25,
+                  65,
+                  570,
+                  679
+                ],
+                "width": 1090,
+                "height": 1228,
+                "sha256": "99967923d3894ac416941b55c6e956feeb07add92555c6836010a434d9461154"
+              }
+            ]
+          },
+          "inserts": [],
+          "title": "Validate sensor readings and sort paired data",
+          "commandWord": "Complete / Write",
+          "objectiveIds": [
+            "S10.06.R",
+            "S11.09.R",
+            "S12.07.R"
+          ],
+          "sourceRef": "Cambridge 9618/21 · May/June 2025 · 6(a), 6(b)",
+          "accessUrl": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
+          "reading": [
+            "Part (a) revisits the test plan from Lesson 089. In part (b), speed determines order but the sensor ID must stay with its speed. Use the given 2000 rows and improve bubble sort with a no-swap test and a shrinking boundary."
+          ],
+          "solution": [
+            {
+              "type": "table",
+              "headers": [
+                "Type",
+                "Value",
+                "Expected outcome"
+              ],
+              "rows": [
+                [
+                  "Boundary/extreme",
+                  "0",
+                  "Data item is accepted"
+                ],
+                [
+                  "Boundary/extreme",
+                  "60",
+                  "Data item is accepted"
+                ],
+                [
+                  "Abnormal",
+                  "61",
+                  "Data item is rejected"
+                ],
+                [
+                  "Normal",
+                  "15",
+                  "Data item is accepted"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "text": "PROCEDURE Sort()\n    DECLARE Temp, J, Boundary : INTEGER\n    DECLARE NoSwaps : BOOLEAN\n    Boundary ← 1999\n    REPEAT\n        NoSwaps ← TRUE\n        FOR J ← 1 TO Boundary\n            IF Reading[J, 1] > Reading[J + 1, 1] THEN\n                Temp ← Reading[J, 1]\n                Reading[J, 1] ← Reading[J + 1, 1]\n                Reading[J + 1, 1] ← Temp\n                Temp ← Reading[J, 2]\n                Reading[J, 2] ← Reading[J + 1, 2]\n                Reading[J + 1, 2] ← Temp\n                NoSwaps ← FALSE\n            ENDIF\n        NEXT J\n        Boundary ← Boundary - 1\n    UNTIL NoSwaps OR Boundary = 0\nENDPROCEDURE"
+            },
+            "Each pass moves the largest remaining speed to the end of the unsorted region. Swapping both columns preserves every speed/ID pair. Reset NoSwaps at the start of each pass; leave it TRUE only when no exchange occurs. The extra Boundary = 0 condition ends after the final required pass. The official example uses the no-swap condition alone.",
+            {
+              "type": "table",
+              "headers": [
+                "Teacher three-row demonstration",
+                "Rows as (speed, ID)"
+              ],
+              "rows": [
+                [
+                  "Start",
+                  "(40, 7), (10, 3), (30, 9)"
+                ],
+                [
+                  "After first comparison",
+                  "(10, 3), (40, 7), (30, 9)"
+                ],
+                [
+                  "After second comparison / pass 1",
+                  "(10, 3), (30, 9), (40, 7)"
+                ],
+                [
+                  "Pass 2: no swap; stop",
+                  "(10, 3), (30, 9), (40, 7)"
+                ]
+              ]
+            }
+          ],
+          "marking": [
+            "Part (a) is four marks and repeats the earlier test-plan item. Part (b) lists nine possible points with an eight-mark cap. Both the paired swaps and the no-swap mechanism have explicit marking requirements; sorting only speeds is incomplete."
+          ],
+          "mistakes": [
+            "Comparing J = 2000 with J + 1 accesses a nonexistent row. Setting NoSwaps only once prevents the early-exit logic from reflecting the current pass. Equal speeds need no swap."
+          ]
+        },
+        {
+          "id": "E109",
+          "lesson": 93,
+          "syllabusCode": "9618",
+          "year": 2024,
+          "series": "May/June",
+          "component": 22,
+          "parts": [
+            {
+              "part": "8(a)",
+              "marks": 2
+            },
+            {
+              "part": "8(c)",
+              "marks": 8
+            }
+          ],
+          "marks": 10,
+          "syllabusMapping": [
+            "S9.02",
+            "S10.07"
+          ],
+          "sourceType": "past-paper",
+          "originalReview": "2026-09-15; approved selection register",
+          "extractReview": {
+            "status": "verified",
+            "date": "2026-09-15",
+            "reviewer": "Codex",
+            "cropSpecSha256": "27b18507ac7ad2453af5c9574b260301f067dc75c2260cef0cdfca7e81bda6a2",
+            "method": "Approved original-page visual review and source register retained; QP/MS text and dependencies rechecked; every current QP/MS crop edge and all insert extracts visually checked; complex diagram and code extracts sampled at full size. PDF glyph-boundary checks passed."
+          },
+          "qp": {
+            "filename": "9618_s24_qp_22.pdf",
+            "sha256": "2a454e3660ac7d44569a829e3039acdd32204216385d645a370f1c00a7714c46",
+            "extracts": [
+              {
+                "asset": "/assets/past-paper-questions/e109-qp-1.png",
+                "page": 18,
+                "bbox": [
+                  45,
+                  60,
+                  560.276,
+                  622
+                ],
+                "width": 1030,
+                "height": 1124,
+                "sha256": "eaa4d8cdc9407350a930b2e094b1578a3e29172589e738f407be93d800d2dd46"
+              },
+              {
+                "asset": "/assets/past-paper-questions/e109-qp-2.png",
+                "page": 20,
+                "bbox": [
+                  45,
+                  60,
+                  560.276,
+                  265
+                ],
+                "width": 1030,
+                "height": 410,
+                "sha256": "12f8bad60200d63c238888815b7ac108dc97b74e718db2c5005a533a1b51c44e"
+              },
+              {
+                "asset": "/assets/past-paper-questions/e109-qp-3.png",
+                "page": 21,
+                "bbox": [
+                  45,
+                  60,
+                  560.276,
+                  763
+                ],
+                "width": 1030,
+                "height": 1406,
+                "sha256": "dedc0ad96e189820110a0de14b92bb647a6725e7dc7a78b934f18390d06ffd73"
+              }
+            ]
+          },
+          "ms": {
+            "filename": "9618_s24_ms_22.pdf",
+            "sha256": "901cb6ebf4cafc157e39b55f5e764081d9d30384b0ae8f9d3ea5f795cf475d9d",
+            "extracts": [
+              {
+                "asset": "/assets/past-paper-questions/e109-ms-1.png",
+                "page": 10,
+                "bbox": [
+                  45,
+                  593,
+                  560.22,
+                  694
+                ],
+                "width": 1030,
+                "height": 202,
+                "sha256": "3ab21118f96cebbe22f940e5e19e5b4075b4bf7a6aec8e2a7c2475deb145aeb3"
+              },
+              {
+                "asset": "/assets/past-paper-questions/e109-ms-2.png",
+                "page": 12,
+                "bbox": [
+                  45,
+                  65,
+                  560.22,
+                  666
+                ],
+                "width": 1030,
+                "height": 1202,
+                "sha256": "ba32853006c3e7c496ff8acd119c2be12bb9578e09fa72879ee17114098fe407"
+              }
+            ]
+          },
+          "inserts": [
+            {
+              "filename": "9618_s24_in_22.pdf",
+              "sourceSha256": "6dc00819a760d2f178c5a8c0b8cd4cbf6bc644447fcbb002adb9fc8303e17ef3",
+              "sourceURL": "https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s24_in_22.pdf",
+              "page": 4,
+              "bbox": [
+                45,
+                56,
+                560.276,
+                150
+              ],
+              "asset": "/assets/past-paper-questions/9618_s24_in_22-p4-56-150.png",
+              "width": 1030,
+              "height": 188,
+              "sha256": "0bc6fd410ed513630ae7ae86e2a83d5d3aed8e8909c3a2d63a0e215d3598e9a2"
+            }
+          ],
+          "title": "Combine modules with safe file processing",
+          "commandWord": "Suggest / Give / Write",
+          "objectiveIds": [
+            "S9.02.R",
+            "S10.07.R"
+          ],
+          "sourceRef": "Cambridge 9618/22 · May/June 2024 · 8(a), 8(c)",
+          "accessUrl": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/past-papers/",
+          "reading": [
+            "Part (b)’s DeleteSpaces interface is provided as context only. For part (c), call both supplied functions, preserve existing output-file content and count lines that become empty after processing."
+          ],
+          "solution": [
+            "8(a): Separating stages makes each task easier to design and debug. Keeping a different output file from each stage lets the teacher inspect intermediate results and check where an error first appears.",
+            {
+              "type": "code",
+              "text": "PROCEDURE Stage_2(F1 : STRING, F2 : STRING)\n    DECLARE Line : STRING\n    DECLARE Count : INTEGER\n    Count ← 0\n    OPENFILE F1 FOR READ\n    OPENFILE F2 FOR APPEND\n    WHILE NOT EOF(F1)\n        READFILE F1, Line\n        Line ← DeleteSpaces(Line)\n        Line ← DeleteComment(Line)\n        IF Line <> \"\" THEN\n            WRITEFILE F2, Line\n        ELSE\n            Count ← Count + 1\n        ENDIF\n    ENDWHILE\n    CLOSEFILE F1\n    CLOSEFILE F2\n    OUTPUT Count, \" blank lines were removed\"\nENDPROCEDURE"
+            },
+            "Store each returned string back into Line; merely calling a function does not replace the text. Test for an empty string after both transformations. An empty input file appends nothing and reports zero. A comment-only line can become empty and must be counted rather than written. OPENFILE/CLOSEFILE use the current guide’s notation; the official example below retains its historical OPEN/CLOSE notation."
+          ],
+          "marking": [
+            "Part (a) gives one mark for a reason and one for the benefit of separate files. Part (c) gives eight points, including opening/closing both files as one group and assigning both function returns as one group. Use APPEND because the output file already exists and is to receive the copied lines."
+          ],
+          "mistakes": [
+            "WRITE mode can erase existing output. Checking for blank lines before removing leading spaces and comments misses lines that become blank. Reimplementing the two supplied functions ignores the requirement to use them."
+          ]
+        }
+      ],
+      "unitKeys": [
+        "S9-REVIEW",
+        "S10-REVIEW",
+        "S11-REVIEW",
+        "S12-REVIEW"
+      ]
+    }
+  ],
+  "files": {
+    "/assets/past-paper-questions/e108-qp-1.png": {
+      "file": "papers/e108-qp-1.png",
+      "sha256": "0ce57a3539cbedfa31b2d4fc9777757348acaca9f5959e0b5b9f39c674a708cc"
+    },
+    "/assets/past-paper-questions/e108-qp-2.png": {
+      "file": "papers/e108-qp-2.png",
+      "sha256": "1f4f07b334f6209b3c278507eaa43f803eb46798e9f34f4c07dd05f44e592a14"
+    },
+    "/assets/past-paper-questions/e108-ms-1.png": {
+      "file": "papers/e108-ms-1.png",
+      "sha256": "f2d15be89cc10017a597d7d56eb9900ad149cd35f37596df8d9b7f481172ba27"
+    },
+    "/assets/past-paper-questions/e108-ms-2.png": {
+      "file": "papers/e108-ms-2.png",
+      "sha256": "99967923d3894ac416941b55c6e956feeb07add92555c6836010a434d9461154"
+    },
+    "/assets/past-paper-questions/e109-qp-1.png": {
+      "file": "papers/e109-qp-1.png",
+      "sha256": "eaa4d8cdc9407350a930b2e094b1578a3e29172589e738f407be93d800d2dd46"
+    },
+    "/assets/past-paper-questions/e109-qp-2.png": {
+      "file": "papers/e109-qp-2.png",
+      "sha256": "12f8bad60200d63c238888815b7ac108dc97b74e718db2c5005a533a1b51c44e"
+    },
+    "/assets/past-paper-questions/e109-qp-3.png": {
+      "file": "papers/e109-qp-3.png",
+      "sha256": "dedc0ad96e189820110a0de14b92bb647a6725e7dc7a78b934f18390d06ffd73"
+    },
+    "/assets/past-paper-questions/e109-ms-1.png": {
+      "file": "papers/e109-ms-1.png",
+      "sha256": "3ab21118f96cebbe22f940e5e19e5b4075b4bf7a6aec8e2a7c2475deb145aeb3"
+    },
+    "/assets/past-paper-questions/e109-ms-2.png": {
+      "file": "papers/e109-ms-2.png",
+      "sha256": "ba32853006c3e7c496ff8acd119c2be12bb9578e09fa72879ee17114098fe407"
+    },
+    "/assets/past-paper-questions/9618_s24_in_22-p4-56-150.png": {
+      "file": "papers/9618_s24_in_22-p4-56-150.png",
+      "sha256": "0bc6fd410ed513630ae7ae86e2a83d5d3aed8e8909c3a2d63a0e215d3598e9a2"
+    }
+  }
+}

@@ -16,7 +16,8 @@ import json
 import re
 from pathlib import Path
 
-CURRICULUM = Path(__file__).resolve().parents[1] / "scripts" / "curriculum"
+ROOT = Path(__file__).resolve().parents[1]
+CURRICULUM = ROOT / "scripts" / "curriculum"
 # Sorted filename + space + SHA-256 + LF for each reviewed QP and MS.
 REVIEWED_CORPUS = "ce48c49a9f2404980c5338295456f2830b1e2e1715600b571b7b57c4a16f7849"
 
@@ -25,6 +26,19 @@ COMMAND_WORDS = (
     "design", "draw", "evaluate", "explain", "give", "identify", "justify", "name",
     "outline", "show", "sketch", "state", "suggest", "trace", "write",
 )
+
+def paper2_lessons() -> list[dict]:
+    lessons = []
+    for section in range(9, 13):
+        chapter = json.loads((ROOT / "paper2" / "data" / f"s{section}.json").read_text())
+        if chapter["n"] != section:
+            raise ValueError(f"Unexpected chapter number in s{section}.json")
+        lessons.extend({"section": section, "sequenceIndex": lesson["sequenceIndex"]}
+                       for lesson in chapter["lessons"])
+    if [lesson["sequenceIndex"] for lesson in lessons] != list(range(49, 93)):
+        raise ValueError("Expected Paper 2 teaching lessons 049–092 in sequence")
+    return lessons
+
 
 def reviewed_parts(requirement_ids: set[str]) -> dict:
     parts = {}
@@ -196,7 +210,7 @@ def main() -> None:
     syllabus = json.loads(args.syllabus_contract.read_text())
     review = reviewed_parts({row["id"] for row in syllabus["requirements"]})
     paper1 = json.loads((CURRICULUM / "paper1.json").read_text())["lessons"]
-    paper2 = json.loads((CURRICULUM / "paper2.json").read_text())
+    paper2 = paper2_lessons()
     allocations = collections.Counter(lesson["section"] for lesson in paper1 + paper2)
 
     question_papers = sorted(args.source_dir.rglob("9618_*_qp_[12][123].pdf"))
@@ -303,7 +317,7 @@ def main() -> None:
             "paper1ReviewLesson": paper2[0]["sequenceIndex"] - 1,
             "paper2ReviewLesson": paper2[-1]["sequenceIndex"] + 1,
             "sections": {str(section): allocations[section] for section in range(1, 13)},
-            "formula": "Actual teaching sequence in curriculum/paper1.json and paper2.json, excluding reviews",
+            "formula": "Actual teaching sequence in scripts/curriculum/paper1.json and paper2/data/s9.json through s12.json, excluding reviews",
         },
         "paperTotals": paper_totals,
         "entries": entries,

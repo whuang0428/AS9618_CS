@@ -1,5 +1,6 @@
 // AS9618_PLAYWRIGHT_MODULE=/path/to/playwright node teacher/tools/verify.mjs [unpacked-root]
 import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
 import {existsSync,mkdtempSync,readFileSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve,join} from 'node:path';
@@ -98,6 +99,7 @@ try {
     await page.fill('#query','21/S/25 Q1(b)');
     assert.equal(await page.locator('.record').count(),1);
     assert.equal(await page.locator('.record a[href$="#s9-u11"]').count(),1);
+    assert.equal(await page.locator('.record a[href*="paper2/index.html#marking/"]').count(),1);
     await inspect();
     await go('#audit/8/combine-trace');
     assert.ok(await page.locator('#spot[open]').isVisible());
@@ -125,9 +127,9 @@ try {
     }
     const file=fileURLToPath(target);
     if(!existsSync(file))failures.push(url);
-    const s=file.match(/section-(\d)\/index.html$/);
+    const s=file.match(/section-([1-8])\/index.html$/);
     if(s&&target.hash)assert.ok(valid.includes(s[1]+'/'+target.hash.slice(1)),url);
-    if((/lesson-\d+\/index\.html$/.test(file)||file.endsWith('/checks.html'))&&target.hash)assert.ok(readFileSync(file,'utf8').includes('id="'+target.hash.slice(1)+'"'),url);
+    if((/(?:lesson-\d+|section-(?:9|1[012]))\/index\.html$/.test(file)||file.endsWith('/checks.html'))&&target.hash)assert.ok(readFileSync(file,'utf8').includes('id="'+target.hash.slice(1)+'"'),url);
   }
   console.log(links.size-external,'distinct local links checked,',external,'web citations not fetched');
   const slides=await page.evaluate(()=>guide.pages.map(p=>[p.s,p.href,p.title]));
@@ -185,4 +187,6 @@ try {
   }
   assert.deepEqual(failures,[]);
 }finally{await browser.close()}
+execFileSync(process.execPath,[fileURLToPath(new URL('../../paper2/teacher/verify.mjs',import.meta.url)),
+  '--formal',fileURLToPath(root),join(tmp,'paper2')],{stdio:'inherit'});
 

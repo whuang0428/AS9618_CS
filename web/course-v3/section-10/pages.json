@@ -1,0 +1,786 @@
+[
+  {
+    "id": "booking-number-types",
+    "group": "booking-number-types",
+    "lesson": 58,
+    "title": "Choosing a data type",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-number-types--literals",
+    "group": "booking-number-types",
+    "lesson": 58,
+    "title": "Choosing a data type",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-declare-and-update",
+    "group": "booking-declare-and-update",
+    "lesson": 58,
+    "title": "Declarations and storage",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-declare-and-update--results",
+    "group": "booking-declare-and-update",
+    "lesson": 58,
+    "title": "Which variables change?",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-declare-and-update--save",
+    "group": "booking-declare-and-update",
+    "lesson": 58,
+    "title": "What should still be available tomorrow?",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e075",
+    "group": "booking-declare-and-update",
+    "lesson": 58,
+    "phase": "Cambridge · E075",
+    "title": "Cambridge 9618/23 · October/November 2024 · 1(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-record-definition",
+    "group": "booking-record-definition",
+    "lesson": 59,
+    "title": "Records and fields",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "booking-record-fields--experiment",
+    "group": "booking-record-definition",
+    "lesson": 59,
+    "phase": "Try it",
+    "title": "Reading and changing record fields",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-record-definition--transfer",
+    "group": "booking-record-definition",
+    "lesson": 59,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-record-fields--transfer",
+    "group": "booking-record-definition",
+    "lesson": 59,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e076",
+    "group": "booking-record-definition",
+    "lesson": 59,
+    "phase": "Cambridge · E076",
+    "title": "Cambridge 9618/22 · May/June 2024 · 3(a)(i)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-array-elements",
+    "group": "booking-array-elements",
+    "lesson": 60,
+    "title": "Array bounds and indices",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "booking-array-elements--indirect",
+    "group": "booking-array-elements",
+    "lesson": 60,
+    "title": "Which element changes?",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "booking-array-bounds--experiment",
+    "group": "booking-array-elements",
+    "lesson": 60,
+    "phase": "Try it",
+    "title": "Inclusive array bounds",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-one-dimensional-choice",
+    "group": "booking-one-dimensional-choice",
+    "lesson": 61,
+    "title": "Traverse an array",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-one-dimensional-choice--flow",
+    "group": "booking-one-dimensional-choice",
+    "lesson": 61,
+    "title": "From FOR to a flowchart",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "booking-array-traversal--experiment",
+    "group": "booking-one-dimensional-choice",
+    "lesson": 61,
+    "phase": "Try it",
+    "title": "Forward and reverse traversal",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-one-dimensional-choice--lookup",
+    "group": "booking-one-dimensional-choice",
+    "lesson": 61,
+    "title": "Use a value as an index",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e078",
+    "group": "booking-one-dimensional-choice",
+    "lesson": 61,
+    "phase": "Cambridge · E078",
+    "title": "Cambridge 9618/22 · May/June 2025 · 4",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-count-matches",
+    "group": "booking-count-matches",
+    "lesson": 61,
+    "title": "Counting matches and finding a maximum",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "booking-count-matches--conditions",
+    "group": "booking-count-matches",
+    "lesson": 61,
+    "title": "Test the position and the value",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-count-matches--tie",
+    "group": "booking-count-matches",
+    "lesson": 61,
+    "title": "First or last minimum?",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-find-extremes--transfer",
+    "group": "booking-count-matches",
+    "lesson": 61,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-two-dimensional-choice",
+    "group": "booking-two-dimensional-choice",
+    "lesson": 62,
+    "title": "Two-dimensional arrays",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-nested-traversal--experiment",
+    "group": "booking-two-dimensional-choice",
+    "lesson": 62,
+    "phase": "Try it",
+    "title": "Nested loops through a grid",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-two-dimensional-choice--bounds",
+    "group": "booking-two-dimensional-choice",
+    "lesson": 62,
+    "title": "Count cells from the bounds",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-two-dimensional-choice--matrix",
+    "group": "booking-two-dimensional-choice",
+    "lesson": 62,
+    "title": "Two indices, two totals",
+    "phase": "From brief to code · Two indices, two totals",
+    "kind": "construction",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "booking-two-dimensional-choice--row",
+    "group": "booking-two-dimensional-choice",
+    "lesson": 62,
+    "title": "Count rows or count cells?",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "e077",
+    "group": "booking-two-dimensional-choice",
+    "lesson": 62,
+    "phase": "Cambridge · E077",
+    "title": "Cambridge 9618/22 · May/June 2025 · 1(d)(i), 1(d)(ii), 1(d)(iii)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e079",
+    "group": "booking-two-dimensional-choice",
+    "lesson": 62,
+    "phase": "Cambridge · E079",
+    "title": "Cambridge 9618/21 · October/November 2023 · 4(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-linear-search-method",
+    "group": "booking-linear-search-method",
+    "lesson": 63,
+    "title": "Linear search",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-linear-search-code--experiment",
+    "group": "booking-linear-search-method",
+    "lesson": 63,
+    "phase": "Try it",
+    "title": "Writing a bounded linear search",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-linear-search-method--search",
+    "group": "booking-linear-search-method",
+    "lesson": 63,
+    "title": "Find the first match",
+    "phase": "From brief to code · Find the first match",
+    "kind": "construction",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "booking-linear-search-method--first",
+    "group": "booking-linear-search-method",
+    "lesson": 63,
+    "title": "Remembering a match or stopping early?",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e079l",
+    "group": "booking-linear-search-method",
+    "lesson": 63,
+    "phase": "Cambridge · E079L",
+    "title": "Cambridge 9618/21 · October/November 2025 · 5(a)(i), 5(a)(ii), 5(a)(iii), 5(b)(i), 5(b)(ii)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-bubble-pass",
+    "group": "booking-bubble-pass",
+    "lesson": 64,
+    "title": "Bubble sort",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-bubble-pass--swap",
+    "group": "booking-bubble-pass",
+    "lesson": 64,
+    "title": "How does one swap work?",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-bubble-pass--flags",
+    "group": "booking-bubble-pass",
+    "lesson": 64,
+    "title": "What does the flag mean?",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-bubble-complete--experiment",
+    "group": "booking-bubble-pass",
+    "lesson": 64,
+    "phase": "Try it",
+    "title": "Bubble sort bounds and early exit",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-bubble-pass--bubble",
+    "group": "booking-bubble-pass",
+    "lesson": 64,
+    "title": "An efficient bubble sort of paired rows",
+    "phase": "From brief to code · An efficient bubble sort of paired rows",
+    "kind": "construction",
+    "steps": 8,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "e079b",
+    "group": "booking-bubble-pass",
+    "lesson": 64,
+    "phase": "Cambridge · E079B",
+    "title": "Cambridge 9618/21 · May/June 2025 · 6(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-file-persistence",
+    "group": "booking-file-persistence",
+    "lesson": 65,
+    "title": "Text files and persistence",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "booking-file-read-eof",
+    "group": "booking-file-read-eof",
+    "lesson": 65,
+    "title": "Read, transform and write",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "booking-file-round-trip--experiment",
+    "group": "booking-file-read-eof",
+    "lesson": 65,
+    "phase": "Try it",
+    "title": "Verifying saved data",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-file-read-eof--record",
+    "group": "booking-file-read-eof",
+    "lesson": 65,
+    "title": "One record, several lines",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-file-read-eof--files",
+    "group": "booking-file-read-eof",
+    "lesson": 65,
+    "title": "Read two lines, write one record",
+    "phase": "From brief to code · Read two lines, write one record",
+    "kind": "construction",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "e080",
+    "group": "booking-file-read-eof",
+    "lesson": 65,
+    "phase": "Cambridge · E080",
+    "title": "Cambridge 9618/22 · October/November 2025 · 3(a), 3(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-adt-contract",
+    "group": "booking-adt-contract",
+    "lesson": 66,
+    "title": "Abstract data types",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-adt-contract--active",
+    "group": "booking-adt-contract",
+    "lesson": 66,
+    "title": "Stored values and active items",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-adt-contract--check",
+    "group": "booking-adt-contract",
+    "lesson": 66,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-stack-behaviour",
+    "group": "booking-stack-behaviour",
+    "lesson": 67,
+    "title": "Stack operations",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "booking-stack-array--experiment",
+    "group": "booking-stack-behaviour",
+    "lesson": 67,
+    "phase": "Try it",
+    "title": "An array-backed stack and Top",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-stack-behaviour--convention",
+    "group": "booking-stack-behaviour",
+    "lesson": 67,
+    "title": "What does the stack pointer mark?",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e081",
+    "group": "booking-stack-behaviour",
+    "lesson": 67,
+    "phase": "Cambridge · E081",
+    "title": "Cambridge 9618/21 · October/November 2023 · 3(a), 3(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-queue-behaviour",
+    "group": "booking-queue-behaviour",
+    "lesson": 68,
+    "title": "Circular queues",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "booking-queue-circular-array--experiment",
+    "group": "booking-queue-behaviour",
+    "lesson": 68,
+    "phase": "Try it",
+    "title": "Circular queues and wrap-around",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-queue-lifecycle--check",
+    "group": "booking-queue-behaviour",
+    "lesson": 68,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e082",
+    "group": "booking-queue-behaviour",
+    "lesson": 68,
+    "phase": "Cambridge · E082",
+    "title": "Cambridge 9618/22 · May/June 2023 · 3(a)(i), 3(a)(ii)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-linked-nodes",
+    "group": "booking-linked-nodes",
+    "lesson": 69,
+    "title": "Linked lists",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "booking-linked-middle-operations--experiment",
+    "group": "booking-linked-nodes",
+    "lesson": 69,
+    "phase": "Try it",
+    "title": "Editing, inserting and deleting linked nodes",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-linked-nodes--ends",
+    "group": "booking-linked-nodes",
+    "lesson": 69,
+    "title": "First, last or only node?",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "booking-implementation-guards",
+    "group": "booking-implementation-guards",
+    "lesson": 70,
+    "title": "Free lists and pointer updates",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 4,
+    "originalSteps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "booking-implementation-guards--empty",
+    "group": "booking-implementation-guards",
+    "lesson": 70,
+    "title": "Build the first free list",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-linked-free-list--experiment",
+    "group": "booking-implementation-guards",
+    "lesson": 70,
+    "phase": "Try it",
+    "title": "Active and free lists in one array",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e083",
+    "group": "booking-implementation-guards",
+    "lesson": 70,
+    "phase": "Cambridge · E083",
+    "title": "Cambridge 9618/22 · October/November 2023 · 3(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e084",
+    "group": "booking-implementation-guards",
+    "lesson": 70,
+    "phase": "Cambridge · E084",
+    "title": "Cambridge 9618/22 · October/November 2023 · 3(a)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-combine-indexed",
+    "group": "booking-combine-indexed",
+    "lesson": 71,
+    "title": "Choose and combine structures",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-combine-indexed--part2",
+    "group": "booking-combine-indexed",
+    "lesson": 71,
+    "title": "Transfer items between two structures",
+    "phase": "Teacher-written · Trace",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-complete-outcome--experiment",
+    "group": "booking-combine-indexed",
+    "lesson": 71,
+    "phase": "Try it",
+    "title": "Consistent updates across structures",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-combine-indexed--rear",
+    "group": "booking-combine-indexed",
+    "lesson": 71,
+    "title": "Read the pointer convention",
+    "phase": "Paper 2 · Section 10",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e085",
+    "group": "booking-combine-indexed",
+    "lesson": 71,
+    "phase": "Cambridge · E085",
+    "title": "Cambridge 9618/21 · May/June 2025 · 5",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  }
+]

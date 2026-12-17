@@ -1,0 +1,511 @@
+[
+  {
+    "id": "s9-u01",
+    "lesson": 49,
+    "title": "Abstraction",
+    "papers": [
+      "E067"
+    ],
+    "page": 1,
+    "endPage": 4,
+    "slides": [
+      {
+        "id": "s9-u01",
+        "title": "Abstraction",
+        "kind": "focus abstraction"
+      },
+      {
+        "id": "e067",
+        "title": "Cambridge 9618/22 · May/June 2023 · 7(a)(i), 7(a)(ii)",
+        "kind": "exam"
+      },
+      {
+        "id": "s9-u02",
+        "title": "Can one total answer both requests?",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u02--check",
+        "title": "Your turn",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "s9-u01",
+      "s9-u02"
+    ]
+  },
+  {
+    "id": "s9-u03",
+    "lesson": 51,
+    "title": "Identifier tables",
+    "papers": [
+      "E069"
+    ],
+    "page": 5,
+    "endPage": 7,
+    "slides": [
+      {
+        "id": "s9-u03",
+        "title": "Identifier tables",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u03--values",
+        "title": "Which values can change?",
+        "kind": "focus"
+      },
+      {
+        "id": "e069",
+        "title": "Cambridge 9618/22 · October/November 2023 · 1(a)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "s9-u03"
+    ]
+  },
+  {
+    "id": "s9-u04",
+    "lesson": 52,
+    "title": "Sequence and assignment",
+    "papers": [],
+    "page": 8,
+    "endPage": 10,
+    "slides": [
+      {
+        "id": "s9-u04",
+        "title": "Sequence and assignment",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u04--experiment",
+        "title": "Input, assignment and output",
+        "kind": "experiment"
+      },
+      {
+        "id": "s9-u04--output",
+        "title": "What will the customer actually see?",
+        "kind": "focus"
+      }
+    ],
+    "groups": [
+      "s9-u04"
+    ]
+  },
+  {
+    "id": "s9-u05",
+    "lesson": 54,
+    "title": "From instructions to pseudocode",
+    "papers": [],
+    "page": 11,
+    "endPage": 11,
+    "slides": [
+      {
+        "id": "s9-u05",
+        "title": "From instructions to pseudocode",
+        "kind": "focus"
+      }
+    ],
+    "groups": [
+      "s9-u05"
+    ]
+  },
+  {
+    "id": "s9-u06",
+    "lesson": 53,
+    "title": "Selection with IF",
+    "papers": [],
+    "page": 12,
+    "endPage": 14,
+    "slides": [
+      {
+        "id": "s9-u06",
+        "title": "Selection with IF",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u06--experiment",
+        "title": "Selection with IF and ELSE",
+        "kind": "experiment"
+      },
+      {
+        "id": "s9-u06--equal",
+        "title": "Which branch includes equality?",
+        "kind": "focus"
+      }
+    ],
+    "groups": [
+      "s9-u06"
+    ]
+  },
+  {
+    "id": "s9-u07",
+    "lesson": 54,
+    "title": "Drawing a decision",
+    "papers": [],
+    "page": 15,
+    "endPage": 16,
+    "slides": [
+      {
+        "id": "s9-u07",
+        "title": "Drawing a decision",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u07--part2",
+        "title": "Trace both paths",
+        "kind": "focus"
+      }
+    ],
+    "groups": [
+      "s9-u07"
+    ]
+  },
+  {
+    "id": "s9-u08",
+    "lesson": 56,
+    "title": "Compound conditions",
+    "papers": [
+      "E073"
+    ],
+    "page": 17,
+    "endPage": 20,
+    "slides": [
+      {
+        "id": "s9-u08",
+        "title": "Compound conditions",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u08--experiment",
+        "title": "AND, OR and NOT in compound conditions",
+        "kind": "experiment"
+      },
+      {
+        "id": "s9-u08--gates",
+        "title": "Can a test make the middle range unreachable?",
+        "kind": "focus"
+      },
+      {
+        "id": "e073",
+        "title": "Cambridge 9618/21 · May/June 2025 · 2(a)(i), 2(a)(ii)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "s9-u08",
+      "s9-u09"
+    ]
+  },
+  {
+    "id": "s9-u10",
+    "lesson": 53,
+    "title": "Counting and totalling",
+    "papers": [
+      "E070",
+      "E086"
+    ],
+    "page": 21,
+    "endPage": 26,
+    "slides": [
+      {
+        "id": "s9-u10",
+        "title": "Counting and totalling",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u10--experiment",
+        "title": "FOR loops and running totals",
+        "kind": "experiment"
+      },
+      {
+        "id": "s9-u11--experiment",
+        "title": "Conditional accumulation",
+        "kind": "experiment"
+      },
+      {
+        "id": "s9-u10--accumulate",
+        "title": "Add a value or count a visit?",
+        "kind": "construction"
+      },
+      {
+        "id": "e070",
+        "title": "Cambridge 9618/21 · October/November 2023 · 2(b)",
+        "kind": "exam"
+      },
+      {
+        "id": "e086",
+        "title": "Cambridge 9618/23 · October/November 2024 · 2(a)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "s9-u10",
+      "s9-u11"
+    ]
+  },
+  {
+    "id": "s9-u12",
+    "lesson": 53,
+    "title": "WHILE and REPEAT",
+    "papers": [],
+    "page": 27,
+    "endPage": 31,
+    "slides": [
+      {
+        "id": "s9-u12",
+        "title": "WHILE and REPEAT",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u12--experiment",
+        "title": "WHILE and sentinel values",
+        "kind": "experiment"
+      },
+      {
+        "id": "s9-u12--part3",
+        "title": "REPEAT tests after the input",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u13--experiment",
+        "title": "REPEAT and the stopping condition",
+        "kind": "experiment"
+      },
+      {
+        "id": "s9-u13--check",
+        "title": "Your turn",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "s9-u12",
+      "s9-u13"
+    ]
+  },
+  {
+    "id": "s9-u14",
+    "lesson": 54,
+    "title": "Convert between representations",
+    "papers": [],
+    "page": 32,
+    "endPage": 34,
+    "slides": [
+      {
+        "id": "s9-u14",
+        "title": "Convert between representations",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u14--experiment",
+        "title": "Translating between algorithm representations",
+        "kind": "experiment"
+      },
+      {
+        "id": "s9-u14--check",
+        "title": "Four representations",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "s9-u14"
+    ]
+  },
+  {
+    "id": "s9-u15",
+    "lesson": 54,
+    "title": "Two stopping conditions",
+    "papers": [
+      "E071"
+    ],
+    "page": 35,
+    "endPage": 37,
+    "slides": [
+      {
+        "id": "s9-u15",
+        "title": "Two stopping conditions",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u15--part2",
+        "title": "Plan the two loops",
+        "kind": "focus"
+      },
+      {
+        "id": "e071",
+        "title": "Cambridge 9618/22 · October/November 2023 · 2(a)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "s9-u15"
+    ]
+  },
+  {
+    "id": "s9-u16",
+    "lesson": 50,
+    "title": "Decomposition",
+    "papers": [
+      "E068"
+    ],
+    "page": 38,
+    "endPage": 41,
+    "slides": [
+      {
+        "id": "s9-u16",
+        "title": "Decomposition",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u16--part2",
+        "title": "Give each module one job",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u16--experiment",
+        "title": "Decomposition into program modules",
+        "kind": "experiment"
+      },
+      {
+        "id": "e068",
+        "title": "Cambridge 9618/22 · May/June 2024 · 7(a)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "s9-u16"
+    ]
+  },
+  {
+    "id": "s9-u17",
+    "lesson": 55,
+    "title": "Stepwise refinement",
+    "papers": [
+      "E072"
+    ],
+    "page": 42,
+    "endPage": 45,
+    "slides": [
+      {
+        "id": "s9-u17",
+        "title": "Stepwise refinement",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u17--experiment",
+        "title": "Stepwise refinement",
+        "kind": "experiment"
+      },
+      {
+        "id": "s9-u17--words",
+        "title": "Write a refinement in words",
+        "kind": "independent"
+      },
+      {
+        "id": "e072",
+        "title": "Cambridge 9618/21 · October/November 2023 · 2(a)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "s9-u17"
+    ]
+  },
+  {
+    "id": "s9-u18",
+    "lesson": 57,
+    "title": "Test a complete transaction",
+    "papers": [],
+    "page": 46,
+    "endPage": 48,
+    "slides": [
+      {
+        "id": "s9-u18",
+        "title": "Test a complete transaction",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u18--experiment",
+        "title": "Tracing a complete transaction",
+        "kind": "experiment"
+      },
+      {
+        "id": "s9-u18--check",
+        "title": "Your turn",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "s9-u18"
+    ]
+  },
+  {
+    "id": "s9-u19",
+    "lesson": 57,
+    "title": "Refine a rule with bands",
+    "papers": [
+      "E074"
+    ],
+    "page": 49,
+    "endPage": 51,
+    "slides": [
+      {
+        "id": "s9-u19",
+        "title": "Refine a rule with bands",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u19--units",
+        "title": "Why does 0.1 hour change the rate?",
+        "kind": "focus"
+      },
+      {
+        "id": "e074",
+        "title": "Cambridge 9618/21 · May/June 2023 · 3(b)",
+        "kind": "exam"
+      }
+    ],
+    "groups": [
+      "s9-u19"
+    ]
+  },
+  {
+    "id": "s9-u20",
+    "lesson": 57,
+    "title": "Design an algorithm from a brief",
+    "papers": [],
+    "page": 52,
+    "endPage": 56,
+    "slides": [
+      {
+        "id": "s9-u20",
+        "title": "Design an algorithm from a brief",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u20--part2",
+        "title": "Place the loop and the stock check",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u20--part3",
+        "title": "Track what survives each request",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u20--mean",
+        "title": "What if no readings qualify?",
+        "kind": "focus"
+      },
+      {
+        "id": "s9-u20--check",
+        "title": "Your turn",
+        "kind": "independent"
+      }
+    ],
+    "groups": [
+      "s9-u20"
+    ]
+  }
+]

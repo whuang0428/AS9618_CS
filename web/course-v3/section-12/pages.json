@@ -1,0 +1,652 @@
+[
+  {
+    "id": "develop-booking-requirement",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Program development life cycle",
+    "phase": "Software development",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--design",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Design the booking rule",
+    "phase": "Software development",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--coding",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Code the decision",
+    "phase": "Software development",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--testing",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Test the boundaries",
+    "phase": "Software development",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--maintenance",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Maintain the released program",
+    "phase": "Software development",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--evidence",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "What did the team produce?",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--match",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Which stage is it?",
+    "phase": "Software development",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-waterfall",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Waterfall",
+    "phase": "Software development",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-iterations",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Iterative development",
+    "phase": "Software development",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-rad-choice",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Rapid application development (RAD)",
+    "phase": "Software development",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-booking-requirement--compare",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "title": "Choose a development model",
+    "phase": "Software development",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e098",
+    "group": "develop-booking-requirement",
+    "lesson": 84,
+    "phase": "Cambridge · E098",
+    "title": "Cambridge 9618/21 · May/June 2023 · 5(a)(i), 5(a)(ii)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-responsibilities",
+    "group": "develop-module-responsibilities",
+    "lesson": 85,
+    "title": "Reading a structure chart",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-module-responsibilities--headers",
+    "group": "develop-module-responsibilities",
+    "lesson": 85,
+    "title": "Turn headers into a chart",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "develop-module-code",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "title": "From a structure chart to pseudocode",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-code--part2",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "title": "Selection and iteration on a structure chart",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-code--orders",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "title": "Check which module repeats",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-code--experiment",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Try it",
+    "title": "Structure chart to pseudocode",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-data--transfer",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-code--transfer",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e099",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Cambridge · E099",
+    "title": "Cambridge 9618/22 · October/November 2023 · 7(a), 7(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-state-events",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "title": "State-transition diagrams",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-state-events--experiment",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Try it",
+    "title": "State-transition diagrams and events",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-state-events--arrows",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "title": "From a table to a state diagram",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-state-guards--transfer",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e100",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Cambridge · E100",
+    "title": "Cambridge 9618/22 · May/June 2023 · 7(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-types",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "title": "Locate and correct an error",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-error-types--watch",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "title": "Watch a loop at a breakpoint",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-location--experiment",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Try it",
+    "title": "Locating the cause of an error",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-types--repair",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "title": "Check a proposed repair",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "e101",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Cambridge · E101",
+    "title": "Cambridge 9618/22 · May/June 2024 · 5(a)(i), 5(a)(ii), 5(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-manual-review",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "title": "Dry runs and walkthroughs",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "develop-manual-review--paths",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "title": "Black-box and white-box testing",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-manual-review--stub",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "title": "Test the caller with a stub",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-integration-stubs--experiment",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Try it",
+    "title": "Integration testing and stubs",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-manual-review--connect",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "title": "When two working modules fail together",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e102",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Cambridge · E102",
+    "title": "Cambridge 9618/22 · May/June 2025 · 2(b)(ii), 2(b)(iii)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-data",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "title": "Choosing test data",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-data--precision",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "title": "How close is the next possible input?",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-data--stream",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "title": "Design a complete test sequence",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-sequences--transfer",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e105",
+    "group": "develop-test-data",
+    "lesson": 90,
+    "phase": "Cambridge · E105",
+    "title": "Cambridge 9618/22 · October/November 2023 · 4(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-strategy",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "title": "Complete a test plan",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "id": "develop-test-data--experiment",
+    "group": "develop-test-strategy",
+    "lesson": 90,
+    "phase": "Try it",
+    "title": "Normal, abnormal, extreme and boundary data",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-strategy--scale",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "title": "Which inputs can the device send?",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e104",
+    "group": "develop-test-strategy",
+    "lesson": 89,
+    "phase": "Cambridge · E104",
+    "title": "Cambridge 9618/21 · May/June 2025 · 6(a)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-alpha-beta",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "title": "Alpha, beta and acceptance testing",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-acceptance--check",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Teacher-written · Independent check",
+    "title": "Your turn",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e103",
+    "group": "develop-alpha-beta",
+    "lesson": 88,
+    "phase": "Cambridge · E103",
+    "title": "Cambridge 9618/22 · October/November 2025 · 5(b)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-maintenance-need",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "title": "Types of maintenance",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-maintenance-need--experiment",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "phase": "Try it",
+    "title": "Why maintenance is needed",
+    "kind": "experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-maintenance-need--cause",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "title": "What triggered the change?",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e106",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "phase": "Cambridge · E106",
+    "title": "Cambridge 9618/22 · May/June 2025 · 1(b)(i)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-baseline",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "title": "Amend a working program",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-baseline--worked",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "phase": "Worked example",
+    "title": "Establish a baseline for the amendment",
+    "kind": "sequence",
+    "steps": 3,
+    "originalSteps": [
+      1,
+      2,
+      1
+    ]
+  },
+  {
+    "id": "develop-amend-baseline--patch",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "title": "Amend a report without losing its total",
+    "phase": "From brief to code · Amend a report without losing its total",
+    "kind": "construction",
+    "steps": 6,
+    "originalSteps": [
+      1,
+      2,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "develop-amend-count--transfer",
+    "group": "develop-amend-baseline",
+    "lesson": 92,
+    "phase": "Teacher-written · New context",
+    "title": "Apply it independently",
+    "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-interface",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "title": "Change an interface and its callers",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 2,
+    "originalSteps": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "develop-amend-interface--decode",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "title": "Read two fields from one record",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-amend-interface--join",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "title": "Join the new fields to an existing record",
+    "phase": "Paper 2 · Section 12",
+    "kind": "focus",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "e107",
+    "group": "develop-amend-interface",
+    "lesson": 92,
+    "phase": "Cambridge · E107",
+    "title": "Cambridge 9618/22 · October/November 2025 · 3(c)",
+    "kind": "exam",
+    "steps": 1,
+    "originalSteps": []
+  }
+]

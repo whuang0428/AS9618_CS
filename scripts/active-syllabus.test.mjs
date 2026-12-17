@@ -85,30 +85,31 @@ test('Every reviewed scoring task has teaching pages before the first classroom 
     const deck=adapter[`readSection${section}Deck`]();
     decks.set(section,deck);
   }
+  for(let section=9;section<=12;section++)
+    decks.set(section,JSON.parse(read('web/course-v3/section-'+section+'/pages.json')));
   for(const lesson of course.lessons){
     const {sequenceIndex:n,section,knowledgeUnits:units}=lesson;
     const deck=lesson.kind==='teaching' && decks.get(section);
     const order=new Map((deck||units||[]).map((p,i)=>[p.id,i]));
-    // Paper 2 displays instruction and then questions within a group.
+    // Within a Paper 2 section the deck order takes precedence over historical lesson numbers.
     const position=(id,question=false)=>{
       assert.ok(order.has(id),n+' / '+id);
-      return [n,2*order.get(id)+Number(question)];
+      return [section>=9 ? 48+section : n,2*order.get(id)+Number(question)];
     };
     if(lesson.kind==='teaching') for(const unit of units){
       assert.ok(!taught.has(unit.id),unit.id);
-      taught.set(unit.id,position(unit.id));
+      if(section>=9) assert.equal(deck[unit.page-1]?.id,unit.entry,unit.id);
+      taught.set(unit.id,position(unit.entry||unit.id));
     }
     for(const q of lesson.pastPaperQuestions){
       let slots;
-      if(deck){
+      if(section>=9){
+        slots=[position(q.id.toLowerCase(),true)];
+      }else if(deck){
         const slides=lesson.pastPaperSlides?.filter(p=>p.sourceId===q.id) ?? deck.filter(p=>p.paper===q.id);
         // E020 tests addressing, subnetting and address types on separate slides.
         assert.ok(slides.length===1 || slides.length===q.parts.length,q.id);
         slots=slides.map(s=>position(s.id,true));
-      }else if(lesson.kind==='teaching'){
-        const group=units.find(u=>u.learningCycle.pastPapers.includes(q.id));
-        assert.ok(group,q.id);
-        slots=[position(group.id,true)];
       }else slots=[[n,0]];
       for(const [i,part] of q.parts.entries()){
         const ref=reference(q,part);
@@ -207,15 +208,13 @@ function presentationText() {
 }
 
 function lessonText(){
-  document.querySelector('[data-s5-mode="reading"]').click();
-  return Object.fromEntries([...document.querySelectorAll('[data-s5-group]')].map(group=>{
-    const parts=[];
-    for(const phase of group.querySelectorAll('[data-s5-phase]')) {
-      if(['check','papers','recap'].includes(phase.dataset.s5Phase)) break;
-      parts.push(phase.innerText);
-    }
-    return [group.id,parts.join(' ')];
-  }));
+  document.querySelector('#read').click();
+  const groups={};
+  for(const page of document.querySelectorAll('.slide:not(.support):not(.exam):not(.independent)')){
+    const group=page.dataset.group;
+    groups[group]=(groups[group]||'')+' '+page.innerText;
+  }
+  return groups;
 }
 
 const norm = text => text.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -250,14 +249,14 @@ test('The 121 reviewed term groups are visible in instruction before answers, ac
     let last, screens;
     for(const lesson of teaching){
       const deck=lesson.section<=8;
-      const path=deck ? lesson.presentation.split('#')[0] : lesson.route;
+      const path=lesson.presentation.split('#')[0];
       if(path!==last){
         await page.goto(file(path).href);
         screens=await page.evaluate(deck?presentationText:lessonText);
         last=path;
       }
       for(const unit of lesson.knowledgeUnits){
-        const text=screens[unit.id];
+        const text=screens[unit.segment||unit.id];
         if(!text?.trim()) errors.push('Missing teaching page '+lesson.sequenceIndex+'/'+unit.id);
         for(const term of required.get(unit.id)||[]){
           if(!norm(text||'').includes(norm(term))) errors.push(unit.id+' missing '+term);

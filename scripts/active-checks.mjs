@@ -1,4 +1,4 @@
-import {escapeGuidedHtml as esc} from './shared/guided-render.mjs';
+import {escapeHtml as esc} from './shared/escape-html.mjs';
 
 const code = n => String(n).padStart(3,'0');
 export function renderChecks(section,lessons) {

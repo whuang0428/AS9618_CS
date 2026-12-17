@@ -1,0 +1,239 @@
+program-booking-data--prepare	主线	program-booking-data	声明没有默认初值，移至首屏按第 5 行前的空格检查。
+program-booking-data--explain	保留	program-booking-data--explain	分区字母、日期和注释扩展了基础声明，要求区分 CHAR、DATE 并说明双斜线用途。
+program-booking-data--worked	保留	program-booking-data--worked	单字母区改为 AB 后，需解释原字符类型为何不适用。
+program-booking-data--summary	保留	program-booking-data--summary	保留类型与业务限制的区分，能举出 INTEGER 允许但订票不接受的负值。
+program-booking-data--check	保留	program-booking-data--check	003 作为房间编号要保留三位，用途决定类型。
+program-booking-data--transfer	保留	program-booking-data--transfer	赛道、成绩、官方标记分别声明，再单独初始化真假值。
+program-booking-constants--prepare	保留	program-booking-constants--prepare	让学生从引号识别 'B'、"0072" 与 FALSE，补救字面量混淆。
+program-booking-constants--explain	主线	program-booking-data	将常量的等号与字面量要求移到变量声明旁，问运行时能否再赋值。
+program-booking-constants--worked	保留	program-booking-constants--worked	只替换含义相同的四处 2.50，检验同值是否必然共用常量。
+program-booking-constants--summary	保留	program-booking-constants--summary	用同一 BookingFee 解释一处修改如何避免多处不一致。
+program-booking-constants--check	主线	program-booking-constants--check	纠正常量声明箭头，再判断同一次执行能否改成 7，放在邮资题前。
+program-booking-constants--transfer	保留	program-booking-constants--transfer	三条生命和三名玩家可能独立改变，检验学生能否主动拆分常量。
+program-booking-assignment--prepare	合并	program-booking-assignment	旧值加一的含义已由第 4 行和跟踪表直接体现。
+program-booking-assignment--explain	合并	program-booking-assignment--experiment	读 3、算 4、写回和复制在逐行实验可暂停检查。
+program-booking-assignment--worked	合并	program-booking-assignment--experiment	示例依赖上页程序，改用带代码的实验核对先输出 4 再输出 3。
+program-booking-assignment--summary	保留	program-booking-assignment--summary	保留复制时点规则，可据此解释改写 Seats 不影响副本。
+program-booking-assignment--check	合并	program-booking-assignment--experiment	改成减二仍只检查原副本是否保留，实验换初值即可复核。
+program-booking-assignment--transfer	保留	program-booking-assignment--transfer	双变量连续加减完成交换，要求列出三次操作后的值。
+program-booking-input-output--prepare	合并	program-booking-assignment	提示与读取已在相邻两行，要求说清哪一行修改存储。
+program-booking-input-output--explain	保留	program-booking-input-output--explain	总价程序同时展示带引号的文字与不带引号的金额，适合混淆显示和拼接时补讲。
+program-booking-input-output--worked	精修	program-booking-input-output--worked	37.5 与 37.50 数值相同，用于区分计算值和显示格式。
+program-booking-input-output--summary	保留	program-booking-input-output--summary	汇总各条 I/O 指令的作用，能指出哪些输出项必须加引号。
+program-booking-input-output--check	保留	program-booking-input-output--check	先算总价后读入是实际错误，要求修正语句次序。
+program-booking-input-output--transfer	主线	program-booking-input-output--transfer	把周数转天数放在主线独立写程序，检查提示、输入、运算和标签。
+program-booking-arithmetic--prepare	合并	program-booking-arithmetic--part2	乘除与实数结果放在收费对照中说明，回看两人分摊的金额。
+program-booking-arithmetic--explain	保留	program-booking-arithmetic--explain	百分比、近似实数与误差另作补讲，要求算出 80 的 6.25% 并解释相等测试的风险。
+program-booking-arithmetic--worked	主线	program-booking-arithmetic--part2	同一笔票款对齐单次和逐张收费，要求从题干选括号位置。
+program-booking-arithmetic--summary	保留	program-booking-arithmetic--summary	保留每单和每张两种计算顺序，要求解释相差的两笔费用。
+program-booking-arithmetic--check	合并	program-booking-arithmetic	14 和 20 与时间尺下方折叠练习完全相同。
+program-booking-arithmetic--transfer	保留	program-booking-arithmetic--transfer	团队分摊要求先加后除，用 50.40 反查错误分组。
+program-booking-div-mod--prepare	主线	program-booking-arithmetic--part2	在共享账单中补实数除法，解释 19.75 为何不能用 DIV。
+program-booking-div-mod--explain	精修	program-booking-div-mod--explain	用奖励余额与 507 拆位追踪表代替连续口述，核对中间的零。
+program-booking-div-mod--worked	合并	program-booking-arithmetic	时间尺可直接选 59、60、125，用乘加还原总分钟数。
+program-booking-div-mod--experiment	保留	program-booking-div-mod--experiment	原实验可同时修改单价和时长，适合要求区分总价和时分两组变量时使用。
+program-booking-div-mod--summary	保留	program-booking-div-mod--summary	保留整组和余数的英文释义，重建原数可发现运算符交换。
+program-booking-div-mod--check	精修	program-booking-div-mod--check	原 27 除以 8 商余同为 3，改为 29 以便检出写反。
+program-booking-div-mod--transfer	精修	program-booking-div-mod--transfer	座号从 1 开始，核对 8、9、16 三个座号减一后的行列边界。
+program-booking-comparisons--prepare	合并	program-booking-comparisons	比较产生布尔值与赋值保存结果已同屏呈现。
+program-booking-comparisons--explain	主线	program-booking-comparisons	主线先辨认等于、不等于、严格小于和包含端点的比较。
+program-booking-comparisons--worked	主线	program-booking-comparisons	让学生纵向比较订 5、6、7 张时两种测试的差异。
+program-booking-comparisons--summary	保留	program-booking-comparisons--summary	保留关系运算符速查，用六张刚好够说明等号作用。
+program-booking-comparisons--check	保留	program-booking-comparisons--check	年龄至少 18 不能写成只接受 18，用更高年龄验证。
+program-booking-comparisons--transfer	保留	program-booking-comparisons--transfer	90 分钟收费条件要给出唯一分歧点，检查边界敏感性。
+program-booking-logic--prepare	主线	program-booking-comparisons	在布尔首例强调两侧都写完整比较，避免链式简写。
+program-booking-logic--explain	精修	program-booking-logic--explain	保留逻辑化简和三边排列，补坐标差及平方对照，避免重复平方。
+program-booking-logic--worked	保留	program-booking-logic--worked	示范单次代入和普遍等价的差别，能给出 Paid 为假的反例。
+program-booking-logic--summary	保留	program-booking-logic--summary	汇总取反时连接词变化，要求说明反例如何推翻等价。
+program-booking-logic--check	保留	program-booking-logic--check	用 0 或 7 检出范围误用 OR 的问题。
+program-booking-logic--transfer	保留	program-booking-logic--transfer	从禁止条件反推许可条件，以失效账户检查 NOT 作用范围。
+program-booking-if--prepare	合并	program-booking-if	判断不改写输入，沿四张余票的单层示例检查所选路径。
+program-booking-if--explain	主线	program-booking-if	补单层 IF 起步和 ENDIF 后共同输出，再进入嵌套判断。
+program-booking-if--worked	主线	program-booking-if	将 3 与 5 两条路径放在同一表，检查删去 ELSE 后的结果。
+program-booking-if--summary	保留	program-booking-if--summary	保留无 ELSE 时直接跳过的规则和共享语句位置。
+program-booking-if--check	精修	program-booking-if--check	旧问题未提供程序，补余票为 4 的完整代码再问改动等号的结果。
+program-booking-if--transfer	保留	program-booking-if--transfer	扣款与充值分支共用最后余额输出，独立确定 ENDIF 的位置。
+program-booking-nested-if--prepare	合并	program-booking-if	ELSE 和 ENDIF 的配对已由两层缩进展示。
+program-booking-nested-if--explain	保留	program-booking-nested-if--explain	付款判定嵌入有余票分支，和主线嵌在 ELSE 中的示例形成对照。
+program-booking-nested-if--worked	精修	program-booking-nested-if--worked	补足三组输入对应的付款规则，以 5 张说明两个独立 IF 可能同时命中。
+program-booking-nested-if--summary	保留	program-booking-nested-if--summary	归纳内层测试何时可达，读出跳过付款的条件。
+program-booking-nested-if--check	精修	program-booking-nested-if--check	将两层选择代码贴回题目，学生可以指出控制 Payment needed 的 ELSE。
+program-booking-nested-if--transfer	保留	program-booking-nested-if--transfer	海外订单必须有表格，国内订单不查表，检查嵌套关系。
+program-booking-case--prepare	合并	program-booking-if--part2	菜单按单一选择值命中一个分支，首句已说明。
+program-booking-case--explain	保留	program-booking-case--explain	保留按模式增加不同数值的子句合并和 MOD 2 两值穷举。
+program-booking-case--worked	主线	program-case-domain	补齐许可输入已覆盖导致 OTHERWISE 不可达，与标签重叠分开演示。
+program-booking-case--summary	保留	program-booking-case--summary	用 1 至 8 包含 3 至 5 解释先匹配规则。
+program-booking-case--check	合并	program-booking-if--part2	5、7 和 8 检查含端点和默认值，主线人数范围示例已覆盖。
+program-booking-case--transfer	保留	program-booking-case--transfer	从尺寸要求独立写 CASE 并测试非法值、区间和单值标签。
+program-booking-for-bounds--prepare	合并	program-booking-for-bounds	FOR 首例展示默认步长、控制范围与重复语句。
+program-booking-for-bounds--explain	保留	program-booking-for-bounds--explain	保留禁止手动重复增加控制变量的反例，检查 1 至 0 的执行次数。
+program-booking-for-bounds--worked	保留	program-booking-for-bounds--worked	起点为 2 时要算终点减起点加一，同时数循环后的提示次数。
+program-booking-for-bounds--summary	保留	program-booking-for-bounds--summary	保留正步长零次执行与循环外输出的区分。
+program-booking-for-bounds--check	主线	program-booking-for-bounds--check	3 至 3 和 3 至 2 直接比较，让学生在写内层遍历前掌握零次执行。
+program-booking-for-bounds--transfer	保留	program-booking-for-bounds--transfer	由排除首尾的书架题推导上下界及结束提示位置。
+program-booking-running-total--prepare	合并	program-running-total	累加依赖上次保留的值，直接观察每次复位造成的数据损失。
+program-booking-running-total--explain	主线	program-running-total	输入、累加、最后报告按缩进区分，检查哪些语句每项执行。
+program-booking-running-total--worked	主线	program-running-total	补入同一输入两种初始化位置的逐行对照，解释最后为何只剩 4。
+program-booking-running-total--summary	保留	program-booking-running-total--summary	保留初值和总量术语，指出何时输出才只有一行。
+program-booking-running-total--check	精修	program-booking-running-total--check	零项求和能检查循环前初始化是否真正完成。
+program-booking-running-total--transfer	保留	program-booking-running-total--transfer	从已有 15 张开始，含负变化和零，不能机械套用初值 0。
+program-booking-for-step--prepare	合并	program-booking-for-bounds--part2	步长为负且无法恰到 1 的案例已展示停止条件。
+program-booking-for-step--explain	保留	program-booking-for-step--explain	对比正负步长并排除步长 0 和方向错误，要求给出不能前进的原因。
+program-booking-for-step--worked	合并	program-booking-for-step--experiment	在可调步长实验改起点、终点后比较到达与跨过下界。
+program-booking-for-step--summary	保留	program-booking-for-step--summary	8、5、2 的示例保留越界值的解释，复习时可直接检验。
+program-booking-for-step--check	保留	program-booking-for-step--check	正步长跳过终点 6 可纠正只会倒序追踪的情况。
+program-booking-for-step--transfer	保留	program-booking-for-step--transfer	每次减 4 的倒数要反推循环头、最后输出和总次数。
+program-booking-nested-for--prepare	合并	program-booking-nested-for	座位表已将行列下标与写入的布尔值分开。
+program-booking-nested-for--explain	合并	program-booking-nested-for--experiment	逐格访问可回退到第二行第一列，检查内层计数器是否重启。
+program-booking-nested-for--worked	保留	program-booking-nested-for--worked	九对桌型产生七种座位总数，保留完整双循环供第二次独立推演。
+program-booking-nested-for--summary	精修	program-booking-nested-for--summary	原总结未给出桌型范围，补出两组可选座位数后再说明去重。
+program-booking-nested-for--check	保留	program-booking-nested-for--check	3 行 4 列要求指出第二行结束后的确切坐标。
+program-booking-nested-for--transfer	保留	program-booking-nested-for--transfer	硬币数量要先乘面额再作下标，检验组合数与可达总数。
+program-booking-while--prepare	保留	program-booking-while--prepare	哨兵的意义由任务规定，比较首项为 0 和最后才遇到 0。
+program-booking-while--explain	保留	program-booking-while--explain	保留结束值不参与奇偶分类的变式，检查读下一项的共同位置。
+program-booking-while--worked	合并	program-booking-while--experiment	3、2、4、0 的过程已可逐次读入并回退。
+program-booking-while--summary	保留	program-booking-while--summary	用零项跳过和每轮推进概括前测循环的两项要求。
+program-booking-while--check	保留	program-booking-while--check	缺读入时持续显示 3，要求指出必须增加的指令。
+program-booking-while--transfer	保留	program-booking-while--transfer	以空名字作为停止信号，写出首项为空的完整处理。
+program-booking-repeat--prepare	合并	program-booking-while--part2	1 至 6 的闭区间已在 UNTIL 中同时检查两端。
+program-booking-repeat--explain	精修	program-booking-repeat--explain	两批金额按首个零分界，补每次读入归属，避免用销售笔数计算批均值。
+program-booking-repeat--worked	合并	program-booking-repeat--experiment	0、7、3 的输入实验可观察三次读入只产生一笔有效数据。
+program-booking-repeat--summary	保留	program-booking-repeat--summary	将重复提示和循环后才处理有效值的规则并列保留。
+program-booking-repeat--check	精修	program-booking-repeat--check	说明原始合法范围及正向条件，避免孤立提问时缺失规则。
+program-booking-repeat--transfer	保留	program-booking-repeat--transfer	接受 Y 或 N 需要 OR，区分大小写并记下提示次数。
+program-booking-loop-polarity--prepare	主线	program-loop-equivalence	两个比较符和连接词要同时取反，补同屏代码检查。
+program-booking-loop-polarity--explain	精修	program-booking-loop-polarity--explain	时间警告示例改用跳过阈值的时钟读数表，检查一次提醒标记。
+program-booking-loop-polarity--worked	主线	program-loop-equivalence	同一输入动态追踪两种循环的读取数和循环体次数。
+program-booking-loop-polarity--summary	保留	program-booking-loop-polarity--summary	保留两种条件的真值含义与首次读入位置。
+program-booking-loop-polarity--check	合并	program-loop-equivalence	TRUE 是继续还是结束可在两列测试结果中直接比较。
+program-booking-loop-polarity--transfer	保留	program-booking-loop-polarity--transfer	用 0 至 20 分的合法条件写前测版本，解释非法区间不能用 AND。
+program-booking-loop-choice--prepare	合并	program-booking-loop-choice	三种循环启用条件可直接从主线需求对照表复习。
+program-booking-loop-choice--explain	合并	program-booking-loop-choice	固定次数、可能为空和必须尝试一次与主线三个例子作用一致。
+program-booking-loop-choice--worked	保留	program-booking-loop-choice--worked	传感器可能首读 −999，保留从题意写出完整选择理由的范例。
+program-booking-loop-choice--summary	保留	program-booking-loop-choice--summary	将三种判断时机提炼成考试用语，要求说明为何无需猜测读数个数。
+program-booking-loop-choice--check	保留	program-booking-loop-choice--check	固定递减 5 的序列让学生同时写结构和选择依据。
+program-booking-loop-choice--transfer	合并	program-booking-loop-choice	空文件和至少一次有效输入的两问已在对照表出现。
+program-booking-attempt-limit--prepare	保留	program-booking-attempt-limit--prepare	用“同时允许继续”和“任一事件停止”预备多条件判断。
+program-booking-attempt-limit--explain	保留	program-booking-attempt-limit--explain	三次口令尝试需统计每次输入，与只统计入库数据的主例不同。
+program-booking-attempt-limit--worked	精修	program-booking-attempt-limit--worked	用最后一次成功和三次失败对照表，说明只看次数不足以判断结果。
+program-booking-attempt-limit--summary	保留	program-booking-attempt-limit--summary	保留尝试次数与成功标记的独立含义。
+program-booking-attempt-limit--check	精修	program-booking-attempt-limit--check	给定成功口令与上限，独立写后测条件时可确定变量及常量。
+program-booking-attempt-limit--transfer	保留	program-booking-attempt-limit--transfer	四次传感器读取要区分最后一次成功和全部失败。
+program-booking-capacity-sentinel--prepare	合并	program-booking-attempt-limit	下标 1 至 3 以及先排除结束值可从主线代码读出。
+program-booking-capacity-sentinel--explain	保留	program-booking-capacity-sentinel--explain	前测解法需在存满后保护下一次输入，保留为后测主例的等价变式。
+program-booking-capacity-sentinel--worked	主线	program-next-free	将下一空位指针和已存数量放回主线同表追踪，解释越界位置不能再访问。
+program-booking-capacity-sentinel--summary	保留	program-booking-capacity-sentinel--summary	两种指针含义保留复习，检查停止测试能否阻止多读取一项。
+program-booking-capacity-sentinel--check	精修	program-booking-capacity-sentinel--check	原 Count 含义不明确，限定为下一空位后再问为何漏写第三格。
+program-booking-capacity-sentinel--transfer	保留	program-booking-capacity-sentinel--transfer	零起点缓冲区要把 0 当普通值，独立标记留在流中的输入。
+program-booking-structured-english--prepare	合并	program-booking-structured-english--part2	计数器和总量区别已用 2、−1、3 检查，直接回到程序判断更新方式。
+program-booking-structured-english--explain	保留	program-booking-structured-english--explain	保留每次提示变式，检查提示与 INPUT 同在循环体、最终输出在外。
+program-booking-structured-english--worked	合并	program-booking-structured-english--part2	正数计数与求和区别已在流程图旁要求修改代码。
+program-booking-structured-english--summary	保留	program-booking-structured-english--summary	汇总“增加一”和“加上数值”两种动词，给出 −2、0、5 的对照。
+program-booking-structured-english--check	精修	program-booking-structured-english--check	补齐仅计正数的原算法，明确复位在输入前，避免题意不完整。
+program-booking-structured-english--transfer	保留	program-booking-structured-english--transfer	统计零并累加非零数要求双状态更新，最后只报告一次。
+program-booking-flowchart--prepare	合并	program-flow-while	读菱形、回边与汇合点可直接对照图和 WHILE。
+program-booking-flowchart--explain	主线	program-flow-while	将初始化、显式判断、公共递增连同原图放回主线。
+program-booking-flowchart--worked	精修	program-booking-flowchart--worked	双计数器同步追踪负数和零，验证 FOR 与 WHILE 的可观察行为。
+program-booking-flowchart--summary	保留	program-booking-flowchart--summary	保留控制流和进度两条检查，要求标出非正数的路径。
+program-booking-flowchart--check	精修	program-booking-flowchart--check	补全循环条件和原更新位置后，再让学生判断把递增移入 IF 的后果。
+program-booking-flowchart--transfer	保留	program-booking-flowchart--transfer	图示问题改用减 3 的回边和小于 6 才显示，能独立复原两条输出。
+program-booking-numeric-routines--prepare	主线	program-booking-numeric-routines	先解释参数、返回值和存储类型，再阅读嵌套调用。
+program-booking-numeric-routines--explain	精修	program-booking-numeric-routines--explain	将已教的随机区间缩成复习，额外用抽签表追踪重复号和空位重抽。
+program-booking-numeric-routines--worked	主线	program-booking-numeric-routines	随机数的上下端点并入六段区间图，学生能解释为何 6 不会生成 7。
+program-booking-numeric-routines--summary	保留	program-booking-numeric-routines--summary	整数区间选项总数包含两端，保留可直接使用的表达式。
+program-booking-numeric-routines--check	精修	program-booking-numeric-routines--check	反推 INT(RAND(4)) 加二的上下限，检查移位发生在取整之后。
+program-booking-string-positions--prepare	保留	program-booking-string-positions--prepare	单字符字符串和 CHAR 需要按接口区分，强调提取数字不自动转换类型。
+program-booking-string-positions--explain	精修	program-booking-string-positions--explain	增加分隔字段长度和三位定宽组的定位表，检查最后一组没有尾逗号时的处理。
+program-booking-string-positions--worked	合并	program-booking-string-positions--experiment	定位 4 取 4 的旧示范缺同屏程序，改由可改参数的 MID 实验呈现。
+program-booking-string-positions--summary	保留	program-booking-string-positions--summary	LENGTH 空串、RIGHT 与大小写转换供随时查阅。
+program-booking-string-positions--check	保留	program-booking-string-positions--check	CAMBRIDGE 第 2 位起取 3 位，检验最后参数是否误读为终点。
+program-booking-string-positions--transfer	保留	program-booking-string-positions--transfer	X-054-Q 要分开保留 0、后缀连字符和 CHAR 大小写。
+program-booking-string-join--prepare	合并	program-booking-string-positions	RIGHT 先返回文本再与前缀拼接已在表达式中给出。
+program-booking-string-join--explain	精修	program-booking-string-join--explain	用可见掩码、宽度为 1 的边框和整词截断表展示长度变化，删减长解释。
+program-booking-string-join--worked	精修	program-booking-string-join--worked	同一个 ART0072 添加连字符后长度变为 8，检查分隔符的位置。
+program-booking-string-join--summary	保留	program-booking-string-join--summary	区分拼接后保存新串和仅显示多项数据，保留长度校验方法。
+program-booking-string-join--check	保留	program-booking-string-join--check	明示空格占一位，比较 A B 与 AB 的长度。
+program-booking-string-join--transfer	保留	program-booking-string-join--transfer	按方括号和空格重组编号，要求写出长度 7 的分项计算。
+program-booking-supplied-interface--prepare	合并	program-booking-string-positions--part4	实参和返回值可直接从输入与结果列核对。
+program-booking-supplied-interface--explain	精修	program-booking-supplied-interface--explain	将数值转换、字符编码与文本表示并列对照，检查 53 和字符 5 的区别。
+program-booking-supplied-interface--worked	保留	program-booking-supplied-interface--worked	字符串、数值和布尔值混算，要求先算内层结果再执行外层判断。
+program-booking-supplied-interface--summary	保留	program-booking-supplied-interface--summary	以 MID 与 TO_LOWER 演示嵌套顺序，保留接口核对项。
+program-booking-supplied-interface--check	保留	program-booking-supplied-interface--check	SLICE 的实参顺序与位置由题给，不能照搬从零计数的 PICK。
+program-booking-procedure--prepare	合并	program-booking-procedure	定义和执行明确分开，回到首个 CALL 的行号核对。
+program-booking-procedure--explain	精修	program-booking-procedure--explain	作用域已补主线，选学例改用 23:59:59 的进位表解释各次调用时机。
+program-booking-procedure--worked	精修	program-booking-procedure--worked	原题要求运行上页程序，补回两次调用及各自返回行的代码与输出。
+program-booking-procedure--summary	保留	program-booking-procedure--summary	保留无参过程、复用和返回调用点的英文表达。
+program-booking-procedure--check	合并	program-booking-procedure	定义不执行已在第一句说明，要求能指出触发标题的那一行。
+program-booking-procedure--transfer	保留	program-booking-procedure--transfer	独立定义分隔线过程，再在 Results 前后分别调用一次。
+program-booking-procedure-interface--prepare	合并	program-booking-procedure--part2	形式参数与实际参数已在表中按位置一一对应。
+program-booking-procedure-interface--explain	精修	program-booking-procedure-interface--explain	将百分比阶段和文件名变化列成边界表，保留把重复计算封装成模块的练习。
+program-booking-procedure-interface--worked	合并	program-booking-procedure--part2	调用者变量和形参的配对已在双参数示例演示。
+program-booking-procedure-interface--summary	保留	program-booking-procedure-interface--summary	保留过程名、顺序、类型和模式的接口核对表。
+program-booking-procedure-interface--check	保留	program-booking-procedure-interface--check	同为整数时无法靠类型猜位置，要求指出哪一个实参对应 Amount。
+program-booking-procedure-interface--transfer	保留	program-booking-procedure-interface--transfer	纠正反序传入的编号和份数，检查被赋予 2 的形参名。
+program-booking-by-value--prepare	合并	program-booking-by-value	旧副本不会后续联动，主线两种传参方式直接对照。
+program-booking-by-value--explain	保留	program-booking-by-value--explain	对传入副本加 2 并在过程内外各输出一次，适合区分局部更改。
+program-booking-by-value--worked	合并	program-booking-by-reference--experiment	先看过程内值再看调用者的效果，改为同一输入并排演示。
+program-booking-by-value--summary	保留	program-booking-by-value--summary	保留字面量、表达式和变量都可供值的规则。
+program-booking-by-value--check	精修	program-booking-by-value--check	补明 Seats 的初值与形参类型，检查加 1 后复制的是哪个值。
+program-booking-by-value--transfer	保留	program-booking-by-value--transfer	传入 N 加三的表达式，过程内整除后调用者仍保持 8。
+program-booking-by-reference--prepare	合并	program-booking-by-value	累加器需要保留新值，直接回到 5 加 3 的两种模式。
+program-booking-by-reference--explain	精修	program-booking-by-reference--explain	主线已补可写实参，另用记录更新和先比较旧月份再写日期作补讲。
+program-booking-by-reference--worked	保留	program-booking-by-reference--worked	加倍行号会跳过 4 至 6，保留用合法语法解释逻辑错误的示例。
+program-booking-by-reference--summary	保留	program-booking-by-reference--summary	归纳引用实参要求和即时生效的更新时点。
+program-booking-by-reference--check	合并	program-booking-by-reference--experiment	将 RunningTotal 从引用改为值传递可直接观察 8 和 5 两列。
+program-booking-by-reference--transfer	保留	program-booking-by-reference--transfer	同一 X 同时按值和引用传入，检验副本保存的时点及字面量限制。
+program-booking-function-return--prepare	合并	program-booking-function-return	CALL 和函数表达式的区别可在 Charge 的赋值行观察。
+program-booking-function-return--explain	精修	program-booking-function-return--explain	保留比值计算，补状态和结果字段对照表，区分有效零与除数为零。
+program-booking-function-return--worked	合并	program-booking-function-return	返回 37.5 与显示结果的区别已由调用者计算及实验展示。
+program-booking-function-return--summary	保留	program-booking-function-return--summary	用 RETURNS、RETURN 和 OUTPUT 的职责区分返回类型及实际结果。
+program-booking-function-return--check	保留	program-booking-function-return--check	Double 的返回值仍要参与调用处加一，检验计算顺序。
+program-booking-function-return--transfer	保留	program-booking-function-return--transfer	独立编写实数减半函数并赋值，说明没有显示任何内容。
+program-booking-function-interface--prepare	保留	program-booking-function-interface--prepare	保留题目特许 CHAR 与单字符串比较的条件，不让学生默认所有接口相同。
+program-booking-function-interface--explain	精修	program-booking-function-interface--explain	已教完整遍历后，补逐字符替换结果表与长度不足时的安全检查。
+program-booking-function-interface--worked	主线	program-count-kept	字符串拼接转为计数需新初值、新更新和新返回类型，加入逐字符计数表。
+program-booking-function-interface--summary	精修	program-booking-function-interface--summary	与主线同用 STRING 形式的排除字符和大小写混排输入，避免两个相似接口混用。
+program-booking-function-interface--check	精修	program-booking-function-interface--check	指明空串调用的规则与变量类型，检验返回值为何必须预先初始化。
+program-booking-function-interface--transfer	保留	program-booking-function-interface--transfer	统计所有空格且包含开头空格，独立检查空串和首字符。
+program-booking-return-paths--prepare	保留	program-booking-return-paths--prepare	取消预约仍需保留记录，区分空姓名与活动标记。
+program-booking-return-paths--explain	精修	program-booking-return-paths--explain	将首次命中、达到阈值和精确计数放到同一笔记录表，检查何时能返回。
+program-booking-return-paths--worked	精修	program-booking-return-paths--worked	缩短全局数组的背景说明，保留返回位置与返回布尔值的两种接口。
+program-booking-return-paths--summary	保留	program-booking-return-paths--summary	为成功和失败两条路径分别说明何时已能确定结果。
+program-booking-return-paths--check	保留	program-booking-return-paths--check	历史记录 Active 为假却不可重用，要求选首个真正空 ID。
+program-booking-return-paths--transfer	保留	program-booking-return-paths--transfer	用负数在后的位置反驳提前返回 FALSE，并完成修正函数。
+program-booking-repeated-decisions--prepare	合并	program-booking-repeated-decisions	条件保持不变才可合并，首屏已明确要求判断。
+program-booking-repeated-decisions--explain	精修	program-booking-repeated-decisions--explain	补重叠评分规则的多条件命中表，检查较低分不能覆盖最高分。
+program-booking-repeated-decisions--worked	精修	program-booking-repeated-decisions--worked	用 2、3、4 三种输入对照消息顺序与比较次数，明确原先的程序行为。
+program-booking-repeated-decisions--summary	精修	program-booking-repeated-decisions--summary	改正示例将计数更新称为输出的问题，要求区分修改变量和显示文字。
+program-booking-repeated-decisions--check	精修	program-booking-repeated-decisions--check	明确原规则为至少三张，再问删等号是否保持行为。
+program-booking-repeated-decisions--transfer	保留	program-booking-repeated-decisions--transfer	库存从 1 减为 0 造成第二个判断改变，要求给出反例。
+program-booking-invariant--prepare	保留	program-booking-invariant--prepare	在移动代码前解释循环不变量，指出操作数在何时已知。
+program-booking-invariant--explain	保留	program-booking-invariant--explain	保留格式化函数调用不能任意移出循环的前提，说明副作用与参数变化。
+program-booking-invariant--worked	合并	program-booking-invariant--experiment	三份相同收据可在实验逐次核对乘法和显示次数。
+program-booking-invariant--summary	保留	program-booking-invariant--summary	汇总可移动的固定计算和必须保留的重复输出。
+program-booking-invariant--check	保留	program-booking-invariant--check	费率固定而重量每次改变，用来排除只看一个操作数的误解。
+program-booking-invariant--transfer	保留	program-booking-invariant--transfer	二十帧只提前算半径，要求精确说明节省十九次除法。
+program-booking-shared-traversal--prepare	合并	program-booking-repeated-decisions--part3	两个结果随同一个下标前进，主线遍历表已给出每轮状态。
+program-booking-shared-traversal--explain	精修	program-booking-shared-traversal--explain	平均数依赖已补主线，保留校验位两种写法，追加按下标奇偶分组的追踪表。
+program-booking-shared-traversal--worked	精修	program-booking-shared-traversal--worked	五次分析访问替代十次，区分先前输入写入和后续读取。
+program-booking-shared-traversal--summary	保留	program-booking-shared-traversal--summary	复习合并遍历前提及比较工作量的口径。
+program-booking-shared-traversal--check	保留	program-booking-shared-traversal--check	计算移除三十次访问，纠正直接推断整个程序耗时减半。
+program-booking-shared-traversal--transfer	主线	program-final-mean	让学生见到 3 曾高于当前平均数却低于最终平均数，再判断是否可合并。
+program-booking-complete-design--prepare	合并	program-booking-complete-design--booking	验证函数和修改两个累计量的过程已在题干拆解表中对齐。
+program-booking-complete-design--explain	精修	program-booking-complete-design--explain	将日期字符串拆分与跨年进位画成前后对照，检查改变月份前使用旧月天数。
+program-booking-complete-design--worked	合并	program-booking-complete-interfaces--experiment	同一组 0、3、7、2、4 可在实验读取总座位和团体订单数。
+program-booking-complete-design--summary	保留	program-booking-complete-design--summary	归纳单次判定、累计与最终输出的职责边界。
+program-booking-complete-design--check	合并	program-booking-complete-design--booking	题干写代码时已检查无效尝试不能增加有效笔数或总量。
+program-booking-complete-design--transfer	精修	program-booking-complete-design--transfer	题干补齐总分要求，使过程更新 Total 和满分次数均有明确依据。
+program-booking-complete-control--prepare	合并	program-booking-complete-design--booking	每个有效名额重新进入重试循环，直接定位外层 NEXT 的位置。
+program-booking-complete-control--explain	精修	program-booking-complete-control--explain	保留未模块化程序，补按位置检验三位数字和两个字母的示例。
+program-booking-complete-control--worked	精修	program-booking-complete-control--worked	以 1 和 6 两端点及团体阈值 3 检查拒绝输入不影响统计。
+program-booking-complete-control--summary	保留	program-booking-complete-control--summary	分开外层名额和内层尝试，复习更新放在何处。
+program-booking-complete-control--check	精修	program-booking-complete-control--check	给出确切名额、范围和团体门槛，让极值测试可独立完成。
+program-booking-complete-control--transfer	保留	program-booking-complete-control--transfer	仅接收两个范围内偶数，指出第六项 2 为什么没有读入。
+program-booking-complete-interfaces--prepare	合并	program-booking-complete-design--booking	ValidSeats 以表达式出现，RecordBooking 以 CALL 出现，主线已有对照。
+program-booking-complete-interfaces--explain	合并	program-booking-complete-design--booking	完整程序和子程序位置已由分段填空与整段清单覆盖。
+program-booking-complete-interfaces--worked	精修	program-booking-complete-interfaces--worked	将可变尝试与固定参数的追踪表放回示例，检查成功时不重复方向提示。
+program-booking-complete-interfaces--summary	保留	program-booking-complete-interfaces--summary	保留函数用于判定、过程写回两个变量的接口区别。
+program-booking-complete-interfaces--check	合并	program-booking-complete-interfaces--transfer	更新两个量却只保留一个的同类练习，合并到更完整的接口诊断题。
+program-booking-complete-interfaces--transfer	保留	program-booking-complete-interfaces--transfer	诊断 Save 的两个输出参数并独立重写过程头，检验引用传递。

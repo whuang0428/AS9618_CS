@@ -1,0 +1,166 @@
+develop-booking-requirement--prepare	保留	develop-booking-requirement--prepare	区分 specification 的行为要求和算法中的条件，要求学生先说范围再写比较。
+develop-booking-requirement--explain	主线	develop-booking-requirement--evidence	原末两步才出现访谈、字段和工具，主线改用提醒服务的五种产物辨认阶段。
+develop-booking-requirement--worked	合并	develop-booking-requirement--testing	检查 6 被拒的错误已在测试屏展示，先写预期再运行并复测。
+develop-booking-requirement--experiment	保留	develop-booking-requirement--experiment	五阶段对应模型时间次序可变，保留变更需求后回查受影响成果的实验。
+develop-booking-requirement--summary	保留	develop-booking-requirement--summary	复习时从需求追到测试证据，核对拒绝上限 6 的错误属于哪一层。
+develop-booking-requirement--check	保留	develop-booking-requirement--check	调大人数上限时分开追问谁同意规则、谁选择具体比较式。
+develop-booking-requirement--transfer	保留	develop-booking-requirement--transfer	咖啡收据按单收一次服务费，核对两件商品 3 加 3 加 1 得到 7。
+develop-waterfall--prepare	合并	develop-booking-requirement--evidence	阶段交付物在提醒服务表中已有实例，确认字段布局属于设计。
+develop-waterfall--explain	合并	develop-waterfall	已可在周计划读出何时试用，改成 8 张时沿规格、设计、代码和测试回查返工。
+develop-waterfall--worked	保留	develop-waterfall--worked	临时增加校团九折有独立价值，指出哪些顾客符合条件、哪些测试也需更新。
+develop-waterfall--summary	保留	develop-waterfall--summary	书面审批的优势和迟改价格的风险按同一规则复习。
+develop-waterfall--check	保留	develop-waterfall--check	用固定定价和未知界面分别论证 waterfall 的适用与风险。
+develop-waterfall--transfer	保留	develop-waterfall--transfer	换成已获审批的报表，解释新增必填字段如何影响输入和验收。
+develop-iterations--prepare	合并	develop-iterations	版本一和二的提示在主线同屏，确认改变的是引导文字。
+develop-iterations--explain	合并	develop-iterations	根据顾客无法重试的反馈修改界面后，还需复测已接受的数量。
+develop-iterations--worked	保留	develop-iterations--worked	一次仅能改一件事，要求学生按实际阻碍选提示文字并定义完成条件。
+develop-iterations--summary	保留	develop-iterations--summary	复习迭代时把试用和改版联系起来，补说多轮回归的成本。
+develop-iterations--check	合并	develop-iterations	重跑五次测试是否等于迭代已由主线的折叠提问覆盖。
+develop-iterations--transfer	保留	develop-iterations--transfer	地图路线正确但入口难找，检查学生能否同时提出可测改进和旧路线复测。
+develop-rad-choice--prepare	合并	develop-rad-choice	让学生换用现成选择器，说明复用为什么仍须验证请求上限。
+develop-rad-choice--explain	精修	develop-rad-choice--explain	保留限时原型与并行开发，改成两周内的取舍表，去掉重复的三个模型总表。
+develop-rad-choice--worked	合并	develop-rad-choice--summary	汇总页已覆盖反馈频率与组件条件，要求解释缺少员工试用带来的后果。
+develop-rad-choice--summary	保留	develop-rad-choice--summary	用原型、用户参与、复用三个条件判定 RAD，核对快速演示仍需哪些后续工作。
+develop-rad-choice--check	合并	develop-rad-choice--transfer	短工期但用户失联已由自助机迁移题追问，保留更完整的情境。
+develop-rad-choice--transfer	保留	develop-rad-choice--transfer	十天校园终端题同时考复用和反馈，追问学生无法试用时该理由是否仍成立。
+develop-module-responsibilities--prepare	保留	develop-module-responsibilities--prepare	先回顾调用动作与定义动作的区别，问定义一个过程会不会立即执行。
+develop-module-responsibilities--explain	保留	develop-module-responsibilities--explain	有多层细化和第二张订单结构图，要求把数量与单价映射到新模块。
+develop-module-responsibilities--worked	合并	develop-module-responsibilities	主线结构图已画三条调用线，确认显示模块不能从读取模块直接调用。
+develop-module-responsibilities--summary	保留	develop-module-responsibilities--summary	复习结构图能表述的关系，核对内部赋值不应再拆成子模块。
+develop-module-responsibilities--check	保留	develop-module-responsibilities--check	用学生自己的话区分模块层级和程序内部路径，复查何时改用流程图。
+develop-module-responsibilities--transfer	保留	develop-module-responsibilities--transfer	天气预报让学生独立画控制器与三个子模块，揭晓后逐线核查调用者。
+develop-module-data--prepare	保留	develop-module-data--prepare	参数名可与实参不同，利用三个存储状态判断何时已有总价。
+develop-module-data--explain	主线	develop-module-responsibilities--headers	原只在最后一步让学生由方向反推接口。主线新增从签名画双向参数和布尔返回，再对图纠错。
+develop-module-data--worked	合并	develop-module-responsibilities	3 与 12.50 的绑定、37.50 的返回和显示已可沿订票结构图追踪。
+develop-module-data--summary	保留	develop-module-data--summary	复习传入副本、引用写回、函数结果，问哪一步让父模块得到总价。
+develop-module-data--check	保留	develop-module-data--check	故意忽略函数返回值，要求学生补出 Total 接收结果的语句。
+develop-module-code--prepare	保留	develop-module-code--prepare	程序完整调用前需先分清声明、赋值和启动语句，供基础薄弱者回看。
+develop-module-code--explain	保留	develop-module-code--explain	全部模块定义便于独立复写，检查读取过程用引用、计算函数有返回、末尾启动控制器。
+develop-module-code--worked	合并	develop-module-code--experiment	一张回执的 37.50 已可单步运行，另改为两张检查未重复计费。
+develop-module-code--summary	保留	develop-module-code--summary	核对完整程序须含局部声明、传参顺序以及启动调用。
+develop-module-code--check	精修	develop-module-code--check	零票价也必须显示 0，独立检查是否误把零值当作取消调用。
+develop-module-code--transfer	主线	develop-module-code--transfer	由结构图写完整控制器原来只有补充题。移到主线，检查读取、Square 返回、显示和启动四处。
+develop-module-control--prepare	合并	develop-module-code--part2	循环与条件控制已有实际订单结构图，沿弧线和菱形说出对应模块。
+develop-module-control--explain	保留	develop-module-control--explain	长例保留为完整实现对照，检查会员分支属于 CalculateCost，重复调用属于 ProcessBatch。
+develop-module-control--worked	精修	develop-module-control--worked	逐单复算 7.50 与 9.00，记录每次只有一个计价函数执行。
+develop-module-control--summary	保留	develop-module-control--summary	从图识别重复范围和选择范围，检验未选中的计价函数是否跳过。
+develop-module-control--check	合并	develop-module-code--orders	订单数为零及会员订单二选一已有调用次数表，直接复核相应零次格。
+develop-module-control--transfer	保留	develop-module-control--transfer	四条记录中仅首尾有故障，要求写调用序列并单列空报告的 Summary。
+develop-state-events--prepare	保留	develop-state-events--prepare	用 Draft、Pending、Confirmed 三个状态的含义解释为何要保留上次状态。
+develop-state-events--explain	主线	develop-state-events--arrows	原只用短句描述表格转图，主线逐行画边并区分转移表与事件序列。
+develop-state-events--worked	合并	develop-state-events--experiment	订单提交、重复付款与取消已在可替换输入的实验中逐行显示。
+develop-state-events--summary	保留	develop-state-events--summary	保留初态、当前状态与自循环的复习表，提醒只遵循给定事件规则。
+develop-state-events--check	精修	develop-state-events--check	原题未说明 Draft 收到 Pay 的处理，补明本模型未列事件保持状态。
+develop-state-events--transfer	合并	develop-state-events	灯开关同一序列已在主屏可操作，最后再按一次 Press 检验复位后状态。
+develop-state-guards--prepare	保留	develop-state-guards--prepare	用同一次提交比较 3 与 7 的守卫真假，补足同时满足上下限的前置。
+develop-state-guards--explain	保留	develop-state-guards--explain	上传图能展示同一完成事件随 Valid 进入不同目标，核查重试路径。
+develop-state-guards--worked	精修	develop-state-guards--worked	补上传事件追踪表并列出之前、事件、之后三列，辨认两次完成的不同条件。
+develop-state-guards--summary	保留	develop-state-guards--summary	保留事件、条件和动作分工，使用上传重试说明动作与状态的差别。
+develop-state-guards--check	精修	develop-state-guards--check	避免提前演练 PIN 题答案，改用打印机重试事件及提示自环辨认标签。
+develop-error-types--prepare	合并	develop-error-types	翻译、执行和结果错误已按证据对齐三类，要求说明失败发生的时点。
+develop-error-types--explain	精修	develop-error-types--explain	过长的错误清单改为对照修复语句、工具提示和预防措施，保留越界与嵌套表达式。
+develop-error-types--worked	精修	develop-error-types--worked	原 A、B、C 只在另一页出现，改成自足的三份故障记录再选下一项检查。
+develop-error-types--summary	保留	develop-error-types--summary	以零笔订单求平均值复习运行时失败的触发条件。
+develop-error-types--check	保留	develop-error-types--check	三张单价 12.50 只收到 25.00，检查分类和正确总价 37.50 两项。
+develop-error-types--transfer	保留	develop-error-types--transfer	百分比计算器三种故障都须给一项具体修正，不能只写类别名。
+develop-error-location--prepare	主线	develop-error-types--watch	断点、单步、监视是定位错误的必要操作，主线展示执行前暂停及变量变化。
+develop-error-location--explain	精修	develop-error-location--explain	保留逻辑错误和非终止路径，改用真假表、费用计算和小段代码，比对第一次偏差。
+develop-error-location--worked	精修	develop-error-location--worked	原 MOD 2 例子直接给出 E101 理由，改用 MOD 3 与三条分支推导可达范围。
+develop-error-location--summary	精修	develop-error-location--summary	移除原题相同的余数结论，改用折扣范围覆盖说明为何某分支不可达。
+develop-error-location--check	合并	develop-error-location--explain	中间结果正确就检查下一处分支，已由 6 和 6 的逐项比较支持。
+develop-error-location--transfer	保留	develop-error-location--transfer	年龄 16 的费率不同，要求先找到误用的等号，再给出 15、16 两次复测。
+develop-error-retest--prepare	主线	develop-error-types--repair	主线直接用修复前后的除法说明回归，检查无数据和正常数据两条路径。
+develop-error-retest--explain	主线	develop-error-types--repair	原步骤提前指明下道原题的实际错误，换成独立字符串转数值和零值守卫练习。
+develop-error-retest--worked	保留	develop-error-retest--worked	保留 0、1、5、6、7 复测矩阵，要求说明原错误和未改路径各由哪行覆盖。
+develop-error-retest--summary	保留	develop-error-retest--summary	对照修复前置条件和复测范围，核对 6 修复后 7 仍拒绝。
+develop-error-retest--check	合并	develop-error-types--repair	零分母必须先检查再除已在主线代码展示，判断后置守卫为何无效。
+develop-error-retest--transfer	保留	develop-error-retest--transfer	全负数最大值暴露初值错误，复测负数后再验证递增正序列。
+develop-manual-review--prepare	合并	develop-manual-review	累加器的初始化和旧值复用已在两次干运行中同屏呈现。
+develop-manual-review--explain	精修	develop-manual-review--explain	把数组变更、移位、间接寻址的连篇文字换成逐次数据表，保留走查准备与防止漏记中间值。
+develop-manual-review--worked	合并	develop-manual-review	3、2、4 的清零故障与主线 2、3 同型，要求指出首次丢失的位置。
+develop-manual-review--summary	保留	develop-manual-review--summary	复习时区分独立手工执行与作者带领的集体走查。
+develop-manual-review--check	保留	develop-manual-review--check	一人填表再集体质疑假设，分别命名两种活动。
+develop-manual-review--transfer	保留	develop-manual-review--transfer	用 3、4 的错误计数累加得 7，检查能否向作者提出为什么加值而非加一。
+develop-box-testing--prepare	合并	develop-manual-review--paths	主线用同一份程序实际演示两个分支，确认一次通过无法证明另一条路径。
+develop-box-testing--explain	精修	develop-box-testing--explain	保留黑白盒选择依据，给两个独立条件添加四种组合表并核对收费结果。
+develop-box-testing--worked	合并	develop-manual-review--paths	3 和 7 已能在互动中覆盖两分支，改测 6 后直接观察失败。
+develop-box-testing--summary	保留	develop-box-testing--summary	复习时分清按规格选数据和按代码选路径，检查覆盖率不能保证无错。
+develop-box-testing--check	合并	develop-manual-review--paths	该问题已在课堂实验末尾折叠揭晓，保留可自己触发反例的入口。
+develop-box-testing--transfer	保留	develop-box-testing--transfer	换成消费 50 起享折扣，要求用 20、80 与 50 说明分支覆盖的局限。
+develop-integration-stubs--prepare	合并	develop-manual-review--stub	相同的布尔函数声明已紧邻调用方，能从返回类型判断选择依据。
+develop-integration-stubs--explain	主线	develop-manual-review--connect	单模块通过但接口仍可能出错，新增反向实参得负数的集成故障对照。
+develop-integration-stubs--worked	合并	develop-integration-stubs--experiment	四个请求已能分别用恒真、恒假及真实模块运行，记录不符合要求的两行。
+develop-integration-stubs--summary	保留	develop-integration-stubs--summary	借固定返回与真实边界的差异，复习桩能验证的范围。
+develop-integration-stubs--check	保留	develop-integration-stubs--check	让学生说出换回真实函数后还要验证的实参、返回及两个越界值。
+develop-integration-stubs--transfer	保留	develop-integration-stubs--transfer	订单 10 加外地运费 5 应得 15，固定运费 2 的桩无法证明真实地址判断。
+develop-test-data--prepare	合并	develop-test-data	范围含端点、刚越界和普通值在主线对照表已列出，确认 0、7 的预期。
+develop-test-data--explain	主线	develop-test-data--precision	原最后才提输入精度，主线并列整数、十分位、字符串长度的相邻输入。
+develop-test-data--worked	保留	develop-test-data--worked	给定六个相邻值，只找能暴露漏等号的输入并说明另五次通过的局限。
+develop-test-data--summary	保留	develop-test-data--summary	保留四种测试数据的速查，要求每类都附预期处理。
+develop-test-data--check	保留	develop-test-data--check	以文本长度 2 到 5 设计三类数据，检验是否按长度而非数字内容选值。
+develop-test-data--transfer	保留	develop-test-data--transfer	温度探头精度为十分位，核算 −2.1 与 3.1 两个刚越界值。
+develop-test-sequences--prepare	合并	develop-test-data--stream	主线循环已显示首个输入就是终止符时不执行循环体，检查输出零。
+develop-test-sequences--explain	精修	develop-test-sequences--explain	原给出奇偶计数真题多个可抄用的序列，改用不同的分类规则及最小值反例。
+develop-test-sequences--worked	精修	develop-test-sequences--worked	原算例直接点名真题，改为称重分类，需排除终止值并说明未读数据。
+develop-test-sequences--summary	精修	develop-test-sequences--summary	用称重阈值的混合输入复习重复路径，避免在总结中预告原题样例。
+develop-test-sequences--check	精修	develop-test-sequences--check	测试 3、2、4、99 只得 4 的原因，另用唯一终止值检验不应更新。
+develop-test-strategy--prepare	合并	develop-test-strategy	方法、数据与预期已在两步计划中分开，将单个测试与整体方案对照。
+develop-test-strategy--explain	保留	develop-test-strategy--explain	复查环境、责任人、完成条件等整体策略，避免按运行时间判定完成。
+develop-test-strategy--worked	保留	develop-test-strategy--worked	从收费、数量、库存响应三项风险安排模块、集成与验收的先后次序。
+develop-test-strategy--summary	保留	develop-test-strategy--summary	用订票系统复习范围、方法、责任和结束条件。
+develop-test-strategy--check	保留	develop-test-strategy--check	追问一个通过的上限用例为何不能代替整体策略。
+develop-test-strategy--transfer	保留	develop-test-strategy--transfer	以图书借阅丢记录衡量优先级，要求重开文件后仍有正确记录。
+develop-test-record--prepare	合并	develop-test-strategy	主线已有未运行的 7 和失败的 6，判断应先记录哪一列。
+develop-test-record--explain	精修	develop-test-record--explain	用紧凑的两版复测和校验位覆盖表，分清穷尽十种结果与穷尽所有输入。
+develop-test-record--worked	主线	develop-test-strategy--scale	原只列出电子秤得出的结果，主线改为可操作秤面，分别判断能否输入以及是否接受。
+develop-test-record--summary	保留	develop-test-record--summary	保留编号、条件、实测与复测字段速查，复核 26 克可发送但必须被拒绝。
+develop-test-record--check	合并	develop-test-strategy	未运行的实际值不得编造，主线表已有 Pending 一行可辨认。
+develop-test-record--transfer	保留	develop-test-record--transfer	七日通行证原先误拒，要求保留失败和复测两行，预期保持不变。
+develop-alpha-beta--prepare	保留	develop-alpha-beta--prepare	从两份试用记录识别谁在何地试用，补全版本、屏幕和复现条件。
+develop-alpha-beta--explain	合并	develop-alpha-beta	内部受控测试与外部真实设备的人员及目标已在三阶段表中对齐。
+develop-alpha-beta--worked	精修	develop-alpha-beta--worked	用户称提示被截断，增加同一行在窄屏和修复后换行的读数对照。
+develop-alpha-beta--summary	保留	develop-alpha-beta--summary	受控复现与真实设备反馈均可追溯到具体报告，要求说明谁负责修复。
+develop-alpha-beta--check	保留	develop-alpha-beta--check	从用户自己的设备与反馈报告推断 beta，并写出真实环境优势。
+develop-alpha-beta--transfer	保留	develop-alpha-beta--transfer	固定硬件计时与多校打印机试用需要两种环境，分别给出理由。
+develop-acceptance--prepare	保留	develop-acceptance--prepare	保留客户检查单，要求匹配每条约定和数量、价格方面的具体证据。
+develop-acceptance--explain	保留	develop-acceptance--explain	区分验收目的和黑盒选例方法，避免将客户新要求混入旧合同。
+develop-acceptance--worked	合并	develop-acceptance--summary	上限 6 被拒即未满足原协议，验收总结已有同一案例。
+develop-acceptance--summary	保留	develop-acceptance--summary	以谁作决定、依据什么、未通过后做什么三个要素复习验收。
+develop-acceptance--check	主线	develop-acceptance--check	最后一张票只能售出一次，主线引入连续请求检验库存，要求写两次预期及决策人。
+develop-acceptance--transfer	保留	develop-acceptance--transfer	收据缺订单号但无崩溃，要求按合同判断并设计纠正后的复测。
+develop-maintenance-need--prepare	合并	develop-maintenance-need--experiment	上限改为 8 时同步查看界面、条件和预期，辨认原限制何时仍正确。
+develop-maintenance-need--explain	合并	develop-maintenance-need--summary	变更原因与影响清单可在摘要查到，要求补查文档和旧测试。
+develop-maintenance-need--worked	合并	develop-maintenance-need--experiment	原上限和新邻值可在实验切换输入，核对 6 不变、7 和 8 改变、9 拒绝。
+develop-maintenance-need--summary	保留	develop-maintenance-need--summary	保留变更对规格、界面、逻辑及文档的影响检查，确认过期预期的来源。
+develop-maintenance-need--check	保留	develop-maintenance-need--check	区分需求正式变更后改预期与单纯迎合错误代码。
+develop-maintenance-need--transfer	保留	develop-maintenance-need--transfer	换成截止时间延后，分别列出一项变更、两项不变和须修改的说明。
+develop-maintenance-types--prepare	合并	develop-maintenance-need	变更单三个原因已由同一台打印机的三种修改对照承载。
+develop-maintenance-types--explain	主线	develop-maintenance-need--cause	过去只在最后举税率变化，现用相同代码改动对照原合同错误和外部规则变更。
+develop-maintenance-types--worked	合并	develop-maintenance-types--summary	更换打印库的情境已在摘要中，要求解释旧调用为何需要适配。
+develop-maintenance-types--summary	保留	develop-maintenance-types--summary	三种维护按触发原因速查，避免仅凭代码行数分类。
+develop-maintenance-types--check	保留	develop-maintenance-types--check	同样加快搜索，分别给已合规和原本不达标的场景定类。
+develop-maintenance-types--transfer	保留	develop-maintenance-types--transfer	旧费用、支付新格式和新增图表放在同一应用里，检验是否逐项解释。
+develop-amend-baseline--prepare	保留	develop-amend-baseline--prepare	先区分加一与加本次输入，确认两个结果均需独立初值。
+develop-amend-baseline--explain	合并	develop-amend-baseline--patch	改代码前在主线标出原循环、累计和输出，检查三处必须保留的操作。
+develop-amend-baseline--worked	主线	develop-amend-baseline--worked	将 2、3、6 的原累计追踪移到填代码之前，先写总和 11 和新增组数 2。
+develop-amend-baseline--summary	保留	develop-amend-baseline--summary	对比旧行为和新增输出，明确修改范围及需要保留的三次输入。
+develop-amend-baseline--check	精修	develop-amend-baseline--check	说明把累计改成加一为什么会破坏原结果，补上独立计数器。
+develop-amend-baseline--transfer	保留	develop-amend-baseline--transfer	反向迁移到保留销售笔数新增金额，三笔 5、5、8 得 3 和 18。
+develop-amend-count--prepare	合并	develop-amend-baseline--patch	全部、没有、部分达标的输出在主线代码末表核对，两项结果需共存。
+develop-amend-count--explain	精修	develop-amend-count--explain	去掉已在代码课重复的整段输入程序，用 200 行进度反馈表保留另一种修改任务。
+develop-amend-count--worked	精修	develop-amend-count--worked	保留及格与优秀重叠例子，压缩为两个独立 IF 和四个分数的逐行计数表。
+develop-amend-count--summary	保留	develop-amend-count--summary	复习放置位置和重叠条件，指出 70 为什么需要同时更新两项。
+develop-amend-count--check	精修	develop-amend-count--check	3、1、1 能暴露每轮清零错误，要求比较正确组数 1 和错误组数 0。
+develop-amend-count--transfer	主线	develop-amend-count--transfer	把达到 10 和 20 的重叠计数移到主线，检查两个独立条件和 3、2 两个结果。
+develop-amend-interface--prepare	合并	develop-amend-interface	新旧参数次序已在 Fits 的两组反向调用中并排核验。
+develop-amend-interface--explain	精修	develop-amend-interface--explain	将七步散文按契约、通信、文件读取归类，用文件行号和 EOF 表追踪成功及失败路径。
+develop-amend-interface--worked	精修	develop-amend-interface--worked	原输入顺序和调用顺序相反且易混，改为一表逐项写输入、调用、结果。
+develop-amend-interface--summary	保留	develop-amend-interface--summary	复查函数头、函数体及每处调用，要求选择能暴露旧常量的输入。
+develop-amend-interface--check	合并	develop-amend-interface	使用 Limit 8 与 Qty 7 的组合在主线已直指旧常量错误。
+develop-amend-interface--transfer	保留	develop-amend-interface--transfer	单价从固定 4 变成参数，要求写完整函数和一个能识别硬编码的调用。
+develop-amend-record--prepare	保留	develop-amend-record--prepare	保留长度、截取及前导零的先备说明，检验 03 和数据字符 3 如何区分。
+develop-amend-record--explain	精修	develop-amend-record--explain	将状态字段、文件分段、截短标题和初建文件等延伸任务改为输入输出表，去掉原题字段提示。
+develop-amend-record--worked	主线	develop-amend-interface--join	用货架与两条备注演示新老格式的交界，避免直接泄露原题电邮字段。
+develop-amend-record--summary	保留	develop-amend-record--summary	复习长度前缀与读写兼容，确保字段中的分隔符按内容恢复。
+develop-amend-record--check	保留	develop-amend-record--check	空串和含竖线的文本共同检验 00、03，解释换分隔符仍有冲突的原因。
+develop-amend-record--transfer	保留	develop-amend-record--transfer	数据本身为 00，要求编码后判别长度前缀和真实字符。

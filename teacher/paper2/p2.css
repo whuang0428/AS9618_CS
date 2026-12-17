@@ -1,0 +1,49 @@
+.trace{width:32%}
+.cover>div{min-width:0}
+.chapters{align-items:start}
+.search{gap:15px}
+.search span{flex:none;white-space:nowrap;color:var(--leaf);font-size:14px;font-weight:600}
+.search input{flex:1}
+.index-row{display:grid;grid-template-columns:3em minmax(0,1fr) auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:15px;background:white}
+.index-row small{display:block}
+.index-row>b{font-family:ui-monospace,monospace;color:var(--quiet)}
+.index-row>div a{font-weight:600}
+.segment:first-child{margin-top:0}
+.pagelinks{line-height:1.9}
+.segment .eyebrow{margin-bottom:.3em}
+.board .sample{margin:.4em 0 0;font-size:15px}
+.board strong,.exam-guide b{color:var(--leaf)}
+.route{padding:12px 0;border-bottom:1px solid var(--line)}
+.route p{margin:10px 0 0;font-size:15px}
+.route .pagelinks,.exam-guide p{margin:0 0 5px}
+.exam-guide{margin-top:18px}
+.mini{font-size:14px;margin-top:8px}
+.rail-links{line-height:1.4}
+.pager{align-items:flex-start}
+.pager>div:last-child{text-align:right}
+.answer,dd{white-space:pre-wrap}
+.sample{font-family:ui-monospace,monospace}
+.marking table{width:100%;border-collapse:collapse;table-layout:fixed}
+.marking :is(th,td){padding:6px;border:1px solid #c8d3c9;text-align:left}
+.marking th{background:var(--tint)}
+.exam-diagram-scroll{overflow:auto}
+.exam-diagram-scroll svg{width:100%;min-width:610px;display:block}
+@media(max-width:760px){.trace{display:none}.index-row{padding:11px;font-size:15px;gap:5px}}
+@page{@bottom-left{content:'AS 9618   /   PAPER 2     ·     教师用'}}
+@media print{
+  .segment{font-size:10pt}
+  .board .sample{font-size:10pt;padding:2mm 3mm;margin:1mm 0 0}
+  .exam-guide,.mini{margin-top:2mm;font-size:10pt}
+  .pagelinks{margin:0 0 2mm;gap:1mm 3mm;font-size:9pt;line-height:1.4}
+  .marking,.test,.finish{break-inside:auto}
+  .test,.marking{padding:2mm 0}
+  td,th,li,tr,.exam-diagram-scroll{break-inside:avoid}
+  .exam-diagram-scroll{overflow:visible}
+  .exam-diagram-scroll svg{min-width:0;max-height:200mm}
+  .sample,pre.sample{font-size:9pt;line-height:1.35;break-inside:auto}
+  .eyebrow{font-size:9pt}
+  .answer{font-size:10pt;line-height:1.4}
+  .segment h2{font-size:15pt}
+  .appendix h3{font-size:13pt}
+  .route{display:none}
+}

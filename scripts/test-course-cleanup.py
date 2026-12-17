@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Rehearse retiring Sections 1–8 materials in disposable offline course copies.
+"""Rehearse retiring Sections 1–12 materials in disposable offline course copies.
 
     python3 scripts/test-course-cleanup.py --list    # paths present in this checkout
-    python3 scripts/test-course-cleanup.py           # two clean rebuilds, four ZIPs and formal tests
+    python3 scripts/test-course-cleanup.py           # two clean rebuilds, six ZIPs and formal tests
     python3 scripts/test-course-cleanup.py --tests-only
     AS9618_PLAYWRIGHT_MODULE=/path/to/playwright python3 scripts/test-course-cleanup.py
 
-Never reads the retired materials, imports the old teaching modules, or edits the checkout.
+Checks the retiring files by hash without importing them. Never edits the checkout.
 The optional browser checks run on the same isolated tree as the static tests.
 """
 import argparse
@@ -15,6 +15,7 @@ import json
 import os
 import posixpath
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -25,9 +26,10 @@ from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUTS = ("web", "scripts", "docs", "assessments", "resources", "tools", "README.md",
+INPUTS = ("web", "paper2", "teacher", "scripts", "docs", "assessments", "resources", "tools", "README.md",
           "course-v3-map.md", "CHAPTER_AUTHORING_GUIDE.md")
-ARCHIVES = ("AS9618-CS-2027-2029-course.zip", "AS9618-CS-2027-2029-section-6.zip")
+ARCHIVES = ("AS9618-CS-2027-2029-course.zip", "AS9618-CS-2027-2029-section-6.zip",
+            "AS9618-CS-2027-2029-teacher.zip")
 LITERAL_FILE = re.compile(r"""(?:['"]|url\(\s*)([^<>"'\\\s]{1,480}\.(?:html?|js|css|jpe?g|png|webp|svg)(?:[?#][^<>"'\\\s]*)?)(?=['"]|\s*\))""", re.I)
 
 # A frozen path register is independent of the code and picture trees it describes.
@@ -35,6 +37,9 @@ LITERAL_FILE = re.compile(r"""(?:['"]|url\(\s*)([^<>"'\\\s]{1,480}\.(?:html?|js|
 def read_register():
     data = json.loads((ROOT / "scripts/retired-course-files.json").read_text(encoding="utf-8"))
     names = list(data["initial"]) + list(data["additional"])
+    paper2 = runpy.run_path(str(ROOT / "scripts/paper2-retirement.py"))
+    paper2["retirement_paths"]()  # Fail on any changed or partially removed batch.
+    names.extend(paper2["retirement_register"]())
     if len(names) != len(set(names)) or any(
             Path(name).is_absolute() or ".." in Path(name).parts or
             Path(name).as_posix() != name for name in names):
@@ -46,12 +51,19 @@ def present(root, blocked):
     return sorted(name for name in blocked if (root / name).is_file())
 
 
-def copy_inputs(source, target, blocked):
+def paper2_output(path):
+    return (path.startswith(("teacher/paper2/", "web/course-v3/paper2-routes.json")) or
+            re.match(r"web/course-v3/(section-(9|1[012])|lesson-0(49|[5-8]\d|9[0-3]))/", path))
+
+
+def copy_inputs(source, target, blocked, cold=False):
     target.mkdir()
     for name in INPUTS:
         item = source / name
         for file in item.rglob("*") if item.is_dir() else [item]:
             rel = file.relative_to(source)
+            if cold and paper2_output(rel.as_posix()):
+                continue
             if rel.as_posix() in blocked or any(
                     part.startswith(".") or part in {"__pycache__", "node_modules"} for part in rel.parts):
                 continue
@@ -72,12 +84,17 @@ def check_absent(root, blocked):
 def rebuild(root, blocked, scoped):
     print(f"Building {root.name} fixture...", flush=True)
     if scoped:
-        for section in range(1, 9):
+        before = digest(root / "scripts/course-v3-contract.json")
+        for section in range(1, 13):
             subprocess.run(["node", "scripts/render-course-v3.mjs", f"--section{section}"], cwd=root, check=True)
             check_absent(root, blocked)
+            if digest(root / "scripts/course-v3-contract.json") != before:
+                raise ValueError(f"Scoped render changed the approved course contract: Section {section}")
     subprocess.run(["node", "scripts/render-course-v3.mjs"], cwd=root, check=True)
     for flags in ([], ["--section6"]):
         subprocess.run([sys.executable, "-B", "scripts/build-course-release.py", *flags], cwd=root, check=True)
+    subprocess.run(["node", "teacher/tools/index.mjs", "--check"], cwd=root, check=True)
+    subprocess.run([sys.executable, "-B", "teacher/tools/package.py"], cwd=root, check=True)
     check_absent(root, blocked)
 
 
@@ -93,10 +110,16 @@ def run_tests(root, blocked):
     files = sorted(p.relative_to(root).as_posix() for p in (root / "scripts").rglob("*")
                    if p.name.endswith((".test.mjs", ".test.cjs")) or
                    p.relative_to(root).as_posix() == "scripts/active-tests/section-8/papers.mjs")
+    env["AS9618_FORMAL_PAPER2"] = "1"
+    files.extend(sorted(p.relative_to(root).as_posix() for p in (root / "paper2").rglob("*.test.*")
+                        if p.suffix in {".mjs", ".cjs"}))
     if not files or blocked.intersection(files):
         raise ValueError("Unexpected formal test selection")
     print(f"Running {len(files)} formal suites in {root.name}...", flush=True)
     subprocess.run(["node", "--test", "--test-reporter=tap", "--test-concurrency=4", *files], cwd=root, env=env, check=True)
+    if env.get("AS9618_PLAYWRIGHT_MODULE"):
+        subprocess.run(["node", "paper2/browser.mjs", "--formal"], cwd=root, env=env, check=True)
+        subprocess.run(["node", "teacher/tools/verify.mjs"], cwd=root, env=env, check=True)
     check_absent(root, blocked)
 
 
@@ -188,12 +211,12 @@ def check_course_directory(archive):
             [label for label, href in page.lessons] != [f"{n:03}" for n in numbers]):
         raise ValueError("Expected each numbered lesson 001–093, in order, in both the ZIP contract and course directory")
     for (label, href), lesson in zip(page.lessons, lessons):
-        if lesson["sequenceIndex"] <= 47:
+        if lesson["kind"] == "teaching":
             section = lesson["section"]
             target = lesson["presentation"]
             path, _, fragment = target.partition("#")
-            if (section not in range(1, 9) or path != f"{base}/section-{section}/index.html" or
-                    fragment not in {unit["id"] for unit in lesson["knowledgeUnits"]}):
+            if (section not in range(1, 13) or path != f"{base}/section-{section}/index.html" or
+                    fragment not in {unit.get("entry", unit["id"]) for unit in lesson["knowledgeUnits"]}):
                 raise ValueError(f"Lesson {label} has no matching chapter presentation unit: {target!r}")
         else:
             target = lesson["route"]
@@ -235,9 +258,12 @@ def compare_archives(baseline, cleaned, blocked):
     lessons = {f"web/course-v3/lesson-{n:03}/index.html" for n in range(1, 94)}
     old_bookmarks = {f"web/lesson-{n:03}/index.html" for n in range(1, 152)}
     chapters = {f"web/course-v3/section-{n}/index.html" for n in range(1, 13)}
-    remaining = {"web/course-v3/shared/guided-classroom.css", "web/course-v3/shared/guided-classroom.js",
+    remaining = {"web/course-v3/paper2-routes.json",
                  "web/assessments/figures/logic-sectionCheck.svg", "web/course-v3/section-1/models.js"}
-    checks = {f"web/course-v3/section-{n}/checks.html" for n in range(1, 9)}
+    checks = {f"web/course-v3/section-{n}/checks.html" for n in range(1, 13)}
+    for directory in ("section-9", "section-10", "section-11", "section-12", "lesson-093"):
+        remaining.update(f"web/course-v3/{directory}/{name}" for name in (
+            "checks.html", "pages.json", "support.json", "segments.json", "deck.css", "deck.js", "labs.css", "labs.js"))
     full = lessons | old_bookmarks | chapters | remaining | checks | {
         f"web/course-v3/section-2/unit-{n:02}/index.html" for n in range(1, 9)}
     chapter7 = "web/course-v3/section-7"
@@ -258,7 +284,9 @@ def compare_archives(baseline, cleaned, blocked):
     single = {"index.html", "web/course-v3/section-6/checks.html", "web/course-v3/section-6/index.html", "web/course-v3/section-6/presentation.html",
               *(f"web/course-v3/lesson-{n:03}/index.html" for n in range(33, 38)),
               *(f"web/lesson-{n:03}/index.html" for n in range(31, 35))}
-    for name, required in zip(ARCHIVES, (full, single)):
+    staff = {"teacher/index.html", "teacher/course-data.js", "teacher/paper2/index.html",
+             "teacher/paper2/data.js", "teacher/paper2/app.js", "teacher/paper2/p2.css"}
+    for name, required in zip(ARCHIVES, (full, single, full | staff)):
         original, stripped = (folder / "dist" / name for folder in (baseline, cleaned))
         inspect_archive(stripped, blocked, required)
         expected, actual = digest(original), digest(stripped)
@@ -288,9 +316,8 @@ def main():
         copy_inputs(ROOT, cleaned, blocked)
         check_absent(cleaned, blocked)
         if not args.tests_only:
-            # Identical initial snapshots, both missing every retired source.
-            # This detects scoped renders that corrupt later chapters or ZIPs.
-            shutil.copytree(cleaned, baseline)
+            # Independently reconstruct Paper 2 without any existing decks or teacher output.
+            copy_inputs(ROOT, baseline, blocked, cold=True)
             rebuild(baseline, blocked, scoped=False)
             rebuild(cleaned, blocked, scoped=True)
             compare_archives(baseline, cleaned, blocked)
