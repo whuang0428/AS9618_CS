@@ -689,7 +689,7 @@
       "challenge": {
         "title": "Try a different case · Teacher-written",
         "prompt": "A survey stops after three Yes answers. Draw the flowchart to report the total replies, then trace No, Yes, Yes, No, Yes.",
-        "answer": "Start → initialise both counts → input reply → increase Replies → decision Yes? Increase YesCount only on Yes. Both branches lead to YesCount = 3? No returns to input. Yes outputs Replies and ends. Replies reaches 5."
+        "answer": "Both branches test YesCount after processing the reply. The running pairs (Replies, YesCount) are (1, 0), (2, 1), (3, 2), (4, 2), (5, 3). Output 5 on the third Yes."
       },
       "takeaway": "Use suitable symbols, arrowheads and labelled decision paths, then trace each possible outcome. Keep an attempt counter outside the conditional update of a success counter.",
       "bridge": "Some ticket rules require more than one condition to be true.",
@@ -1216,7 +1216,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "At most three requests can be stored. Stop on 0. For 2, 4, 5, 9 and for 2, 0, 9, how many values are read and stored?",
+        "prompt": "Stop on 0 or as soon as three requests are stored. Do not read ahead when full. For 2, 4, 5, 9 and for 2, 0, 9, how many values are read and stored?",
         "answer": "The first sequence fills all three places with three reads. The second takes two reads and stores just 2. In both cases the 9 remains unread."
       },
       "takeaway": "A pre-condition loop repeats while its condition is true; its body must allow the stopping condition to be reached. Separate reads, accepted items and the sentinel.",
@@ -1553,7 +1553,7 @@
       },
       "check": {
         "prompt": "Before seeing the official answer, draw the complete flowchart. Then trace 27, 0 and 0, 27, 27, 0. Give the totals and identify which 27 is added.",
-        "answer": "The two-loop flowchart waits for the first 27, initialises Total, reads a fresh value, then adds and reads again while Value <> 0. Inputs 27, 0 give total 0. Inputs 0, 27, 27, 0 give total 27: the first 0 is ignored, the first 27 starts collection and the second 27 is added."
+        "answer": "The first 27 ends the wait. In the lower loop, Yes at Value = 0 ends the sum. For 27, 0 the total stays 0. For 0, 27, 27, 0 ignore the first 0. The second 27 takes the No branch and adds 27 to Total."
       },
       "takeaway": "When input has phases, define each phase’s start, processing and stopping rules before joining their control flow.",
       "bridge": "Separating these responsibilities prepares us to name cooperating program modules.",
@@ -2042,7 +2042,7 @@
       "bridge": "Use the result of each check to revisit the relevant session: data, conditions, loops, representations, decomposition or refinement.",
       "experimentPrompt": "First predict all three outcomes on paper. Then change one payment to the exact amount and trace the downstream stock and successful-hire count again.",
       "challenge": {
-        "prompt": "Return to the equipment-hire brief. Write the complete three-request pseudocode and use a named deposit constant. Explain what changes if the deposit becomes 12.00 per order.",
+        "prompt": "Return to the equipment-hire brief. The 10.00 per order is a deposit. Write the complete three-request pseudocode and use a named deposit constant. Explain what changes if the deposit becomes 12.00 per order.",
         "answer": "CONSTANT DevicePrice = 4.00\nCONSTANT Deposit = 10.00\nDECLARE RequestNumber, Quantity, DevicesLeft, SuccessfulHires : INTEGER\nDECLARE Charge, Paid, Change : REAL\nDevicesLeft ← 5\nSuccessfulHires ← 0\nFOR RequestNumber ← 1 TO 3\n    INPUT Quantity\n    IF (Quantity >= 1) AND (Quantity <= DevicesLeft) THEN\n        Charge ← Quantity * DevicePrice + Deposit\n        OUTPUT Charge\n        INPUT Paid\n        IF Paid >= Charge THEN\n            Change ← Paid - Charge\n            DevicesLeft ← DevicesLeft - Quantity\n            SuccessfulHires ← SuccessfulHires + 1\n            OUTPUT \"Confirmed\", Change\n        ELSE\n            OUTPUT \"Insufficient payment\"\n        ENDIF\n    ELSE\n        OUTPUT \"Unavailable\"\n    ENDIF\nNEXT RequestNumber\nOUTPUT SuccessfulHires\n// New deposit: change its constant definition to 12.00 and retest.\n// For 2 paid 20; 4 unavailable; 3 paid 21: final count 1, stock 3."
       },
       "lesson": 57
@@ -3278,7 +3278,7 @@
         },
         {
           "id": "S9-L07-Q2",
-          "prompt": "A taxi charges 5.00 for up to and including 3 km, plus 2.00 for each kilometre beyond 3. Develop fare calculation into complete pseudocode for a non-negative distance, allowing fractional kilometres.",
+          "prompt": "A taxi charges 5.00 for up to and including 3 km, plus 2.00 for each kilometre beyond 3. Charge fractions of an extra kilometre in direct proportion to the distance. Develop fare calculation into complete pseudocode for a non-negative distance, allowing fractional kilometres.",
           "objectiveIds": [
             "S9.08.A01"
           ],

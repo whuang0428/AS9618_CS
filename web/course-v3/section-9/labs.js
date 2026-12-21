@@ -60,10 +60,11 @@ const section9Models = (() => {
     boolean(student, 'Student');
     choice(variant, ['ipo', 'assignment', 'selection'], 'trace');
     boolean(earlyOutput, 'Move output before assignment');
-    const code = [['input', 'INPUT Quantity'], ...(earlyOutput ? [['early', 'OUTPUT Total']] : []), ['cost', 'Total ← Quantity * 25.00']];
+    const output = variant === 'assignment' ? 'OUTPUT Quantity, Total' : 'OUTPUT Total';
+    const code = [['input', 'INPUT Quantity'], ...(earlyOutput ? [['early', output]] : []), ['cost', 'Total ← Quantity * 25.00']];
     if (variant === 'assignment') code.push(['change', 'Quantity ← Quantity + 1']);
     if (variant === 'selection') code.push(['student', 'INPUT Student'], ['test', 'IF Student THEN'], ['discount', '    Total ← Total * 0.90'], ['endif', 'ENDIF']);
-    code.push(['output', variant === 'assignment' ? 'OUTPUT Quantity, Total' : 'OUTPUT Total']);
+    if (!earlyOutput) code.push(['output', output]);
     const r = recorder(code, { Quantity: null, Total: null, ...(variant === 'selection' ? { Student: null } : {}) });
     r.record('input', `Read ${quantity} from the order. Quantity now stores this value.`, { Quantity: quantity });
     if (earlyOutput) {
@@ -317,7 +318,7 @@ const section9Models = (() => {
     if (enough) {
       r.record('change', 'Subtract the amount due from the payment.', { Change: (offered - due) / 100 });
       r.record('stock', 'Decrease available places only on the successful path.', { PlacesLeft: places - quantity });
-      r.record('yes', 'Confirm using the calculated change and updated availability.', {}, [`Confirmed; change ${money(offered - due)}; places left ${places - quantity}`]);
+      r.record('yes', 'Display Confirmed, the change and the remaining seat count.', {}, [`Confirmed ${money(offered - due)} ${places - quantity}`]);
     } else r.record('no', 'Report failure and leave PlacesLeft unchanged.', {}, ['Insufficient payment']);
     r.record('end', 'The payment responsibility is complete.');
     return r.finish({ moneyKeys: ['Total', 'Paid', 'Change'], outcome: enough ? 'confirmed' : 'unpaid' });
@@ -394,7 +395,7 @@ const section9Models = (() => {
     if (enough) {
       r.record('change', `${money(payment)} − ${money(total)} gives the change.`, { Change: (payment - total) / 100 });
       r.record('stock', `Payment succeeded. Only now reduce the stock: ${places} − ${quantity} = ${places - quantity}.`, { PlacesLeft: places - quantity });
-      r.record('confirmed', 'Confirm the purchase and display the change and remaining places.', {}, [`Confirmed; change ${money(payment - total)}; places left ${places - quantity}`]);
+      r.record('confirmed', 'After Confirmed, the first number is the change and the second is the remaining seat count.', {}, [`Confirmed ${money(payment - total)} ${places - quantity}`]);
     } else r.record('unpaid', 'Do not confirm or reduce the stock. The available places remain unchanged.', {}, ['Insufficient payment']);
     return r.finish({ outcome: enough ? 'confirmed' : 'unpaid', placesLeft: enough ? places - quantity : places, totalCents: total, changeCents: enough ? payment - total : null, moneyKeys: ['Subtotal', 'Total', 'Paid', 'Change'] });
   }
@@ -486,7 +487,12 @@ if (typeof window !== 'undefined') window.Section9Models = section9Models;
       find(lab, 'values').closest('label').hidden = !['loop', 'two-stage'].includes(variantName);
       if (first) find(lab, 'values').value = lab.dataset.values ?? (variantName === 'two-stage' ? '0, 5, 27, 4, 27, 0' : '2, 3, 1');
     }
-    if (kind === 'abstraction' && first && Object.hasOwn(M.purposes, lab.dataset.variant)) find(lab, 'purpose').value = lab.dataset.variant;
+    if (kind === 'abstraction') {
+      if (first && Object.hasOwn(M.purposes, lab.dataset.variant)) find(lab, 'purpose').value = lab.dataset.variant;
+      find(lab, 'purpose-note').textContent = value(lab, 'purpose') === 'poster'
+        ? 'The poster shows the event name and ticket price on a coloured background. Which facts must you keep?'
+        : 'Select the facts needed for the chosen purpose.';
+    }
     if (kind === 'modules' && first && ['return', 'display'].includes(lab.dataset.variant)) find(lab, 'mode').value = lab.dataset.variant;
     if (kind === 'refinement') {
       const task = value(lab, 'variant');
@@ -604,7 +610,7 @@ if (typeof window !== 'undefined') window.Section9Models = section9Models;
     let summary = '';
     if (step === run.frames.length - 1 && lab.dataset.s9Lab === 'conditions') summary = `<p class="s9-lab-note"><strong>${run.result === run.correct ? 'This input agrees with the availability rule.' : 'Counterexample: this expression disagrees with the availability rule.'}</strong> The actual request should be ${run.correct ? 'accepted' : 'rejected'}. ${value(lab, 'operator') === 'NOT' ? 'The negated expression answers “Is this request invalid?”; it is not an acceptance condition.' : 'One agreeing example does not establish that an expression works for every input.'}</p>`;
     if (step === run.frames.length - 1 && ['loops', 'representations'].includes(lab.dataset.s9Lab) && run.iterations !== undefined) summary += `<p class="s9-lab-note">${run.iterations} body ${run.iterations === 1 ? 'entry' : 'entries'}; ${run.inputsRead} ${run.inputsRead === 1 ? 'input' : 'inputs'} read. ${run.waiting ? 'Paused: another input is required.' : 'Execution finished.'}</p>`;
-    show(lab, `<p class="s9-step-reason">${esc(frame.explanation)}</p><div class="s9-lab-grid s9-combined">${display}<section class="lab-trace${transpose ? ' is-compact' : ''}">${trace}<p class="s9-output-console"><strong>Output</strong>  ${frame.output.length ? frame.output.map(esc).join(' · ') : 'No output yet'}</p>${summary}</section></div>`);
+    show(lab, `<p class="s9-step-reason">${esc(frame.explanation)}</p><div class="s9-lab-grid s9-combined">${display}<section class="lab-trace${transpose ? ' is-compact' : ''}">${trace}<p class="s9-output-console"><strong>Output</strong>  ${frame.output.length ? frame.output.map(esc).join('<br>') : 'No output yet'}</p>${summary}</section></div>`);
     status(lab, `Step ${step + 1} / ${run.frames.length} · ${frame.statement}`);
     if (lab.querySelector('.s9-lab-flow')) {
       const chart = document.createElement('button');

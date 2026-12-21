@@ -91,7 +91,7 @@
   demo('speakers',2,'Speakers and digital-to-analogue conversion',null,3,i=>{
     const s=[
       ['From stored numbers to current','A digital-to-analogue converter (DAC) converts stored samples into a varying analogue signal. An amplifier provides current strong enough to drive the speaker.','Locate 1 cone, 2 voice coil and 3 fixed magnet.'],
-      ['Current moves the coil','The varying current in the voice coil produces a changing magnetic field. Its interaction with the fixed magnet exerts a force on the coil.','As the current reverses, what happens to the force?'],
+      ['Current moves the coil','The coil’s magnetic field interacts with the fixed magnet. Reversing the current reverses the force on the coil.','The coil first pushes the cone forwards. Which way will it push when the current reverses?'],
       ['The cone moves the air','The coil moves backwards and forwards with the changing force. The attached cone moves too, making pressure waves in the surrounding air.','If the cone detaches, which link from electrical signal to sound is broken?']
     ][i];
     return layout(speakerPicture,copy(...s));
@@ -423,14 +423,15 @@
       let cell=txt(x+78,17,flashCells[col],'hw-strong')+
         rect(x+16,29,125,20,m.powered?'#d5e4db':'#e1e4df',green,3)+txt(x+78,44,'Control gate')+
         rect(x+10,52,137,39,'#f5e5c7','#b79c64',5)+
-        rect(x+18,59,121,24,charged?'#edbb6c':'#fff9ec',gold,3)+
-        txt(x+78,75,charged?'−  −  −':'No excess charge',charged?'hw-strong':'hw-small')+
+        rect(x+18,55,121,33,charged?'#edbb6c':'#fff9ec',gold,3)+
+        txt(x+78,68,'Floating gate','hw-small')+
+        txt(x+78,83,charged?'−  −  −':'No excess charge','hw-small')+
         rect(x+3,106,151,21,'#e2ebe3',ink,3)+
         rect(x+4,99,51,17,'#c1d6e0',ink,2)+txt(x+29,111,'Source','hw-small')+
         rect(x+109,99,44,17,'#c1d6e0',ink,2)+txt(x+131,111,'Drain','hw-small')+
         path(`M${x+56} 102H${x+108}`,'#91a396',1.5,'none','stroke-dasharray="3 4"');
       if(step===1 && charged)
-        cell+='<g data-fl-electrons="incoming">'+path(`M${x+78} 101V85 M${x+73} 91L${x+78} 85L${x+83} 91`,gold,3)+'</g>';
+        cell+='<g data-fl-electrons="incoming">'+path(`M${x+78} 101V89 M${x+73} 95L${x+78} 89L${x+83} 95`,gold,3)+'</g>';
       cell+=txt(x+78,148,caption,'hw-small');
       drawing+='<g data-fl-cutaway="'+col+'" data-fl-charge="'+(charged?'trapped':'erased')+'">'+cell+'</g>';
     });
@@ -486,14 +487,14 @@
     const pageName=flashPages[m.page], block='B'+s.eraseBlock;
     const remaining='B'+(1-s.eraseBlock);
     const texts=[
-      ['Find the USB controller (2) and NAND chip (3). The SSD model uses the same kind of flash. Each block has two pages. B0/P0 means block 0, page 0.',
+      ['Part 3 is a NAND flash chip. Our solid-state drive (SSD) model uses this kind of chip. Its controller selects one of two pages per block. B0/P0 means block 0, page 0.',
         'For data '+s.pattern+', which cell in '+pageName+' needs trapped charge to represent 0?'],
       ['To write '+s.pattern+', a pulse traps electrons for 0. A 1 stays erased.',
         'Which cell received electrons?'],
       ['Insulation traps charge even when unplugged. Without power the controller cannot select, test or read a page.',
         'Which cell still holds charge? What must be powered before its state can be read?'],
-      ['The controller selects a page electronically. The dotted outline marks the magnified cell.',
-        'Choose another page. Which row is selected now? Which stored patterns stayed fixed?'],
+      ['Each transistor is a switch. Enough gate voltage lets current flow between source and drain.',
+        'Switch pages. Which row is outlined? Did any stored bits change?'],
       ['Trapped charge raises the voltage needed to conduct. Only erased cells conduct at this test voltage.',
         'Inspect A and B. Predict the register bits.'],
       ['The sense circuit records current as 1 and no current as 0.',
@@ -738,10 +739,10 @@
   });
   add('control-summary','Monitoring and control systems compared',
     table(['Question','Monitoring','Closed-loop control'],[
-      ['What is sensed?','A sensor measures a physical condition.','A sensor measures the condition being regulated.'],
-      ['What happens to the reading?','The system can display it, log it or give a warning.','The controller compares it with a rule and commands an actuator.'],
-      ['What changes next?','A warning leaves correction to a person. No actuator regulates the measured condition.','The action can change the condition. A fresh measurement guides the next action.']])+
-    model('Justify the classification.','A camera monitors animal movement and controls recording automatically. Filming does not regulate movement. In the tank, heating changes the next temperature reading. Which is closed-loop control of the measured condition?'),
+      ['What is sensed?','A sensor measures a condition.','A sensor measures the condition under control.'],
+      ['What happens to the reading?','Display, log or trigger an alert.','Use a rule to control an actuator.'],
+      ['What changes next?','A person may act on the alert.','The action can change the condition. Measure again to decide what to do.']])+
+    model('Justify the classification.','A camera monitors animal movement and controls recording. Filming leaves movement unchanged. A motor moves a parcel clear of a beam. The restored beam stops the motor. Which action affects the next reading?'),
     4);
   task('sensor-check',4,'Transporting musical instruments',4,'A shipping case must record whether its contents got too hot, even inside a silent vehicle. It must also flag a loud bang that may damage the contents even if the air stays cool. Choose one sensor for each requirement and explain what the system would do with each reading.',
     ['Select a temperature sensor for the heat requirement.','Compare the measured internal air temperature with the allowed maximum and log a breach.','Select a sound sensor or microphone for the bang.','Compare the measured sound level with the noise threshold and flag the event.'],

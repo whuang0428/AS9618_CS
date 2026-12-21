@@ -78,7 +78,7 @@ Award one mark for each distinct marking point, up to the stated maximum for eac
 
 ### 2. compare - 5 marks
 
-The museum needs exclusive cloud infrastructure for its collection catalogue and a 400-metre wired link through an electrically noisy workshop. (a) Compare public and private cloud tenancy, then state one cost drawback of the option that meets the exclusivity requirement. [3] (b) Suggest copper or fibre-optic cable for the workshop and explain your choice using the stated conditions. [2]
+The museum needs exclusive cloud infrastructure for its collection catalogue and a 400-metre wired link through an electrically noisy workshop. (a) Compare who can use the underlying infrastructure in a public cloud and in a private cloud, then state one cost drawback of the option that meets the exclusivity requirement. [3] (b) Suggest copper or fibre-optic cable for the workshop and explain your choice using the stated conditions. [2]
 
 **Answer and guidance:**
 
@@ -199,9 +199,9 @@ Award one mark for each listed point, or an equivalent correct response. Do not 
 
 **Answer and guidance:**
 
-- (a) MAR receives 160 from PC and the address bus selects location 160.
+- (a) MAR receives 160 from PC. The address bus selects location 160 and PC advances to 161.
 - (a) A read signal on the control bus causes the instruction to return on the data bus into MDR.
-- (a) CIR receives the instruction, PC advances to 161 and the CU decodes LDD.
+- (a) CIR receives the instruction from MDR and the CU decodes LDD.
 - (b) The sequence is miss,miss,hit,hit.
 - (b) Only the first A and B require RAM reads, giving two; later reads use retained copies.
 
@@ -233,7 +233,7 @@ Original marking guidance: award one mark per numbered point within the stated a
 
 ### 3. complete - 5 marks
 
-Complete the supplied indexed-output trace. State the effective data address, loaded value and output, and show unchanged register state and termination (5 marks).
+Complete the supplied indexed-output trace. ASCII uppercase letters have consecutive codes from A (65) to Z (90). State the effective data address, loaded value and output, and show unchanged register state and termination (5 marks).
 
 Initial ACC=0, IX=0, PC=30; comparison result unset. Memory[202]=72. No input is needed. Addresses are denary; each listed instruction or data item occupies one location.
 
@@ -389,14 +389,14 @@ Award one mark for each point. A generic instruction to be careful does not iden
 
 ### 3. describe - 5 marks
 
-An online invoicing service backs up invoices regularly. An auditor may read invoices but cannot edit them. The service blocks unsolicited external administration connections. Visitors can request web pages only through an intermediary. Describe how a firewall blocks these administration requests and how a reverse proxy prevents direct contact with the internal web server. Explain how encryption protects a lost backup and permits recovery, and what an auditor with read-only access can do. [5]
+An online invoicing service loses an encrypted backup drive. It still has another encrypted copy and the key. An auditor may read invoices but cannot edit them. The service blocks unsolicited external administration connections. Visitors can request web pages only through an intermediary. Describe how a firewall blocks these administration requests and how a reverse proxy prevents direct contact with the internal web server. Explain how encryption protects the lost copy, how the service restores its invoices from the remaining copy and what the auditor can do. [5]
 
 **Answer and guidance:**
 
 - The firewall checks the destination port or service against its rules and blocks disallowed administration traffic.
 - The proxy accepts the visitor's request and forwards a permitted request itself, so the visitor connects only to the proxy.
 - Encryption turns backup plaintext into ciphertext that a finder without the required key cannot normally read.
-- The legitimate user uses the correct decryption key and method to recover plaintext.
+- The service decrypts the remaining copy with the correct key to restore the invoices.
 - The auditor may read invoices but may not modify or delete them.
 
 Award one mark per point. Credit a rule and its action for the firewall and a separate connection made by the proxy for the second mark.
@@ -630,7 +630,7 @@ Award one mark for each listed independent point, accepting equivalent correct s
 
 ### 3. write - 5 marks
 
-Write successive refinements of this structured English into complete pseudocode: obtain the page counts of exactly three documents, total them, and display the total once. Give one intermediate IPO outline before the final algorithm, and state the output for page counts 12, 5 and 8. Assume non-negative integer inputs.
+Write successive refinements of this structured English into complete pseudocode: obtain the page counts of exactly three documents, total them, and display the total once. Give an intermediate Input–Process–Output (IPO) outline before the final algorithm, and state the output for page counts 12, 5 and 8. Assume non-negative integer inputs.
 
 **Answer and guidance:**
 
@@ -1025,7 +1025,7 @@ Original marking guidance: award one mark per numbered point within the stated a
 
 ### 5. explain - 9 marks
 
-A programmer wants Total to become 15. The program sets Total <- 9 and Bonus <- 6, then executes Total <- Total - Bonus followed by OUTPUT Total. It has valid syntax. (a) Explain why dynamic syntax checking may accept it, and describe how context-sensitive prompts and pretty-printing help during editing. [3] (b) A breakpoint pauses before the subtraction. State Total at the pause and after one step. Describe how to inspect Total + Bonus after that step without changing Total, and how to observe the program's actual output. [4] (c) State the correction and the expected output when the corrected program is rerun from its initial state. [2]
+A programmer wants Total to become 15. The program sets Total ← 9 and Bonus ← 6, then executes Total ← Total - Bonus followed by OUTPUT Total. It has valid syntax. (a) Explain why dynamic syntax checking may accept it, and describe how context-sensitive prompts and pretty-printing help during editing. [3] (b) A breakpoint pauses before the subtraction. State Total at the pause and after one step. Describe how to inspect Total + Bonus after that step without changing Total, and how to observe the program's actual output. [4] (c) State the correction and the expected output when the corrected program is rerun from its initial state. [2]
 
 **Answer and guidance:**
 
@@ -1035,22 +1035,22 @@ A programmer wants Total to become 15. The program sets Total <- 9 and Bonus <- 
 - (b) At the pause before subtraction, Total is still 9.
 - (b) Single stepping the subtraction makes Total equal to 3.
 - (b) Inspect or watch Total + Bonus: it evaluates to 9 after the faulty step, while Total remains 3.
-- (b) Step the following OUTPUT statement and read 3 in the program-output/report window.
-- (c) Replace the subtraction with Total <- Total + Bonus.
+- (b) After the subtraction Total is 3. Step OUTPUT Total and read 3 in the console.
+- (c) Replace the subtraction with Total ← Total + Bonus.
 - (c) Rerunning from Total = 9 and Bonus = 6 should output 15.
 
 Award one mark for each point, with maxima (a) 3, (b) 4 and (c) 2. Distinguish the value before the breakpointed statement from the value after it. Accept equivalent IDE facilities and notation.
 
 ### 6. explain - 10 marks
 
-A laboratory receives an urgent email asking staff to enter credentials through a link. Its results archive is encrypted and reviewers have read-only access. Results must be whole numbers from 0 to 100 inclusive. A source result of 36 is entered as 63. A transfer of bytes 90,80,100 uses a sum-modulo-256 checksum. (a) Identify the email threat and suggest a suitable precaution. [2] (b) Explain how encryption protects a stolen archive, how an authorised user recovers it, and how read-only rights control reviewers. [4] (c) Name the check that rejects 63.5. Explain why 63 passes the range check but fails source verification, calculate the checksum for the given bytes, and explain why changing them to 91,79,100 evades this checksum. [4]
+An urgent email claims to come from laboratory IT staff. Its link asks for credentials on an imitation sign-in page. One encrypted results drive is stolen. The lab retains an encrypted copy and its key. Reviewers have read-only access. Results must be whole numbers from 0 to 100 inclusive. A source result of 36 is entered as 63. A transfer of bytes 90,80,100 uses a sum-modulo-256 checksum. (a) Identify the email threat and suggest a suitable precaution. [2] (b) Explain how encryption protects a stolen archive, how an authorised user restores the results from the retained copy, and how read-only rights control reviewers. [4] (c) Name the check that rejects 63.5. Explain why 63 passes the range check but fails source verification, calculate the checksum for the given bytes, and explain why changing them to 91,79,100 evades this checksum. [4]
 
 **Answer and guidance:**
 
 - (a) The deceptive credential request is phishing.
 - (a) Use the independently known laboratory service or a verified support contact instead of the supplied link.
 - (b) Encryption transforms the archive into ciphertext, concealing readable results from a finder without the key.
-- (b) Decryption with the correct key and method recovers the original plaintext.
+- (b) The authorised user decrypts the retained copy with the correct key to recover the results.
 - (b) Reviewers may read the results.
 - (b) The system rejects their requests to modify or delete results.
 - (c) A type check rejects 63.5 because it is not an integer.

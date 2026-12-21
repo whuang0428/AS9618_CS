@@ -129,7 +129,7 @@
   page(entry,'validation-boundaries','Validation at a boundary',
     prompt('List machines for inspection when the inspection year minus the first-use year is at least 5. In 2032, should a machine first used in 2028 be on the list?') +
     table(['First-use year','Service in 2032','At least 5 years?'],[['2026','2032 − 2026 = 6 years',verdict(true)],['2027','2032 − 2027 = 5 years',verdict(true)],['2028','2032 − 2028 = 4 years',verdict(false)]]) +
-    note('<b>Write the condition</b> · Accept year ≤ 2027.<br><b>Separate date check</b> · If a full date is entered, check 1 ≤ month ≤ 12, then test the day against that month and year. A day of 31 passes 1–31 but fails in June. Why does February need the year?'),true);
+    note('<b>Write the condition</b> · Accept year ≤ 2027.<br><b>Separate date check</b> · A date check has three parameters (named inputs) for day, month and year. Check 1 ≤ month ≤ 12, then test the day. June has no 31st. Why does February need the year?'),true);
   lab(entry,'entry-verification','Visual check and double entry',
     'The source card says QP18. An operator enters QP81. A second entry is made independently, without looking at the first.',
     [['copy','Second entry',['QP18','QP81']]],3,({copy},step) => {

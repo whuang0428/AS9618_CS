@@ -248,8 +248,8 @@
   });
   lesson(2, 'bus-path', 'Bus topology and the shared backbone', {
     frames: [
-      frame(draw('bus', [], '', 'A, B and C attach to one main cable.'), 'The main cable is the backbone. A terminator at each end absorbs signals to prevent reflections.'),
-      frame(draw('bus', ['Aa', 'la', 'ab', 'bc', 'cr', 'Bb', 'Cc'], '', 'A transmits one frame addressed to B.'), 'This is unicast, a frame addressed to one interface. B and C both see the signal on the shared bus. Each checks the destination address.'),
+      frame(draw('bus', [], '', 'A, B and C attach to one main cable.'), 'Each computer has a network interface connecting it to the main cable, the backbone. A terminator at each end absorbs signals to prevent reflections.'),
+      frame(draw('bus', ['Aa', 'la', 'ab', 'bc', 'cr', 'Bb', 'Cc'], '', 'A transmits one frame addressed to B.'), 'Each interface has a local address. Unicast sends a frame to one address. B and C both see the signal and check the destination.'),
       frame(draw('bus', ['Bb'], '', 'B accepts the frame. C ignores it.'), 'If C starts sending while A is transmitting, signals can overlap. All devices share this channel.')
     ], lines: ['A bus uses relatively little cable. A break in the backbone can disrupt the segment, so many devices can lose communication together.']
   });
@@ -301,7 +301,7 @@
       [routeIcon('Mesh', 'M12 24L55 4L98 24L55 44Z M55 4V44'), 'Use a direct or relayed path.', 'Extra links cost more but can provide a spare path.'],
       [routeIcon('Hybrid', 'M12 24H98 M32 4V44 M78 4V44 M32 24L55 43L78 24'), 'Follow each layout and its connecting links.', 'A spare link protects only the paths it can replace.']
     ]) + '</div>',
-    lines: ['Draw and label a star using only two tablets and a wireless router. Each tablet connects to the centre. Where do the links meet?']
+    lines: ['Draw and label a star using two tablets and a wireless router. Its access point is built in.']
   });
   paper(2, 'paper-e013', 'Knowledge recall · The design office', 'E013');
   paper(2, 'paper-e2d02', 'Knowledge recall · University computers', 'E2D02');
@@ -352,7 +352,7 @@
   paper(3, 'paper-ps2public', 'Paper practice · Selling online courses', 'PS2PUBLIC');
   paper(3, 'paper-ps2private', 'Paper practice · Employee storage', 'PS2PRIVATE');
   lesson(3, 'cloud-transfer', 'Transfer task · A publisher’s archive', {
-    task: task(4, 'A publisher buys a remotely hosted cloud environment reserved exclusively for its editors. Its password-protected photo shop uses a second provider that serves many companies. Classify each deployment and justify each classification. During an internet outage, will moving the archive to the second provider let the office recover its latest file? Explain.', ['The exclusive editors’ environment is private because it serves one organisation.', 'The photo shop uses a public cloud because the provider offers shared infrastructure to multiple customers.', 'File passwords govern access and do not determine the deployment.', 'Both options are off-site. The office still needs a working route to the remote copy.'], 'The editors use a private cloud dedicated to their organisation. The shop uses a public cloud offered to many customers, even though its photos require a password. Moving the archive between remote providers would still leave the disconnected office without a route to the latest file.')
+    task: task(4, 'A publisher stores its archive on cloud servers reserved for its editors. Its password-protected photo shop shares a second provider’s servers with other companies. The office has no local copy and reaches both sites only over the internet. Classify and justify each deployment. Would moving the archive to the second provider restore access during an office internet outage? Explain.', ['The exclusive editors’ environment is private because it serves one organisation.', 'The photo shop uses a public cloud because the provider offers shared infrastructure to multiple customers.', 'File passwords govern access and do not determine the deployment.', 'Both options are off-site. The office still needs a working route to the remote copy.'], 'The editors use a private cloud dedicated to their organisation. The shop uses a public cloud offered to many customers, even though its photos require a password. Moving the archive between remote providers would still leave the disconnected office without a route to the latest file.')
   });
 
   const additions = {

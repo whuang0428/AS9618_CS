@@ -58,7 +58,7 @@ export default {
     ['Repetition', 'Identify which calls belong inside the repeated block. A count of zero may skip them all.'],
     ['Selection', 'Identify the condition choosing a child. Execute only the required alternatives and continue with any shared steps.']
   ], 'For the member order, MemberCost returns 9.00. There is no call to StandardCost on that order.',
-  'A report controller reads each of four records, calls Flag for each fault and calls Summary once at the end. Faults occur on records 1 and 4. Give the complete call sequence and the sequence for no records.',
+  'A controller calls Read once per record, then calls Flag if that record is faulty. It always calls Summary once after the loop. List the calls for four records with faults on 1 and 4. Repeat for no records.',
   'Read, Flag, Read, Read, Read, Flag, Summary. For no records only Summary runs. Flag belongs inside the conditional within the loop.'),
 
   'develop-state-events': e('State-transition diagrams and events', [

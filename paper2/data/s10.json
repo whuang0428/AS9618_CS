@@ -1795,7 +1795,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Save the final 2 from [4, 7, 2], then shift larger values right, starting with 7. Give the array after each write.",
+        "prompt": "Save the final 2 from [4, 7, 2], then shift larger values right, starting with 7. Insert the saved value into the gap to finish sorting in ascending order. Give the array after each write.",
         "answer": "[4, 7, 7] then [4, 4, 7] then [2, 4, 7]. Keeping 2 separately prevents it being lost."
       },
       "takeaway": "Bubble sort compares neighbours and uses a complete temporary-variable swap when they are out of order. For supplied code record every intermediate write, even a temporary duplicate.",
@@ -2816,7 +2816,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "SP is the next free index in a 1-based stack containing P then Q. Give SP before and after popping Q. What is saved by draining the remaining stack?",
+        "prompt": "SP is the next free index in a 1-based stack containing P then Q. Give SP before and after popping Q. Drain the remaining stack by repeatedly popping an item and writing it to a file. What does the file contain?",
         "answer": "SP starts at 3 and becomes 2. The pop reads Q at 2. The only remaining active value is P. Saving it empties the stack, leaving SP at 1."
       },
       "takeaway": "Check full or empty first, then update the selected cell and Top in the required order. A next-free pointer advances after writing. A last-occupied pointer advances before writing.",
@@ -3268,7 +3268,7 @@
       ],
       "worked": {
         "title": "Preserve the successor during insertion",
-        "setup": "Before insertion, Next[0] = 2 and node 1 is available.",
+        "setup": "Start with Head = 3 and the chain 3 → 0 → 2 → −1. Insert Break in free slot 1 after slot 0.",
         "steps": [
           {
             "title": "Connect the new node forward",
@@ -5758,7 +5758,7 @@
           "commandWord": "State"
         },
         {
-          "prompt": "A stack uses Stack[1:4] and Top as the last occupied index. Top is 2 with values A, B. Describe pushing C, editing the top to D, then popping it.",
+          "prompt": "A stack uses Stack[1:4] and Top as the last occupied index. Top is 2 with values A, B. This stack allows EDIT to replace the top item in place. Describe pushing C, editing the top to D, then popping it.",
           "objectiveIds": [
             "S10.10.A01",
             "S10.10.A04"
@@ -5971,7 +5971,7 @@
       ],
       "practice": [
         {
-          "prompt": "A circular queue has capacity 3 with Front = 2, Rear = 3, Count = 2; indices 2 and 3 hold B and C. Describe enqueueing D.",
+          "prompt": "A circular queue uses slots 1 to 3, wrapping from 3 to 1. Rear marks the last occupied slot. Front = 2, Rear = 3, Count = 2; indices 2 and 3 hold B and C. Describe enqueueing D.",
           "objectiveIds": [
             "S10.10.A02",
             "S10.10.A04"
@@ -6008,7 +6008,7 @@
           "commandWord": "State"
         },
         {
-          "prompt": "A circular queue has capacity 4, F = 4, R = 1, C = 2, with A in slot 4 and B in slot 1. Dequeue twice, attempt another dequeue, then enqueue Z. State the final variables, removal results and Z's position.",
+          "prompt": "A circular queue uses slots 1 to 4, wrapping from 4 to 1. Front F = 4, Rear R = 1 (last occupied slot), Count C = 2. A is in slot 4 and B in slot 1. Dequeue twice, attempt another dequeue, then enqueue Z. State the final variables, removal results and Z's position.",
           "objectiveIds": [
             "S10.10.A02",
             "S10.10.A04"
@@ -6205,7 +6205,7 @@
       ],
       "practice": [
         {
-          "prompt": "Head = 3. Data[1] = B, Next[1] = 0; Data[2] = unused; Data[3] = A, Next[3] = 1. State the traversal order and explain why slot 2 is ignored.",
+          "prompt": "For all four questions, slots start at 1 and a link of 0 means no next node. Head = 3. Data[1] = B, Next[1] = 0; Data[2] = unused; Data[3] = A, Next[3] = 1. State the traversal order and explain why slot 2 is ignored.",
           "objectiveIds": [
             "S10.09.A03"
           ],
@@ -6306,7 +6306,7 @@
       ],
       "practice": [
         {
-          "prompt": "A capacity-5 circular queue has Front = 4, Rear = 1 and Count = 3. State its active positions, the position used by the next enqueue and the full condition.",
+          "prompt": "A circular queue uses slots 1 to 5. Rear marks the last occupied slot. Front = 4, Rear = 1 and Count = 3. State its active positions, the position used by the next enqueue and the full condition.",
           "objectiveIds": [
             "S10.10.A02",
             "S10.10.A04"
@@ -6342,7 +6342,7 @@
           "commandWord": "State"
         },
         {
-          "prompt": "After the lesson's four-slot free-list trace reaches active chain 2→1→4→3→0 and Free = 0, delete node 1, then reuse it as the new head. State both chains after each operation.",
+          "prompt": "Start a new four-slot list. Zero means null. The active chain is 2→1→4→3→0 and Free = 0. Delete node 1, then reuse it as the new head. State both chains after each operation.",
           "objectiveIds": [
             "S10.10.A03",
             "S10.10.A04"
@@ -6362,7 +6362,7 @@
       ],
       "optionalPractice": [
         {
-          "prompt": "Stack[1:5] has Top = 3 pointing at the last occupied cell. Describe one pop followed by an edit to the new top. Which positions remain active?",
+          "prompt": "Stack[1:5] has Top = 3 pointing at the last occupied cell. EDIT replaces the top item in place. Describe one pop followed by an edit to the new top. Which positions remain active?",
           "objectiveIds": [
             "S10.10.A01",
             "S10.10.A04"
@@ -6460,6 +6460,7 @@
           },
           "inserts": [],
           "title": "Insert a node while preserving both lists",
+          "context": "Use the original diagram to identify each node before the links change. Open each extract for a larger view.",
           "commandWord": "Complete",
           "objectiveIds": [
             "S10.10.A03",

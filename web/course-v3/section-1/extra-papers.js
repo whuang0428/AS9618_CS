@@ -52,7 +52,7 @@ window.s1ExtraPapers = {
     qp: ['papers/x07-qp-1.png', 'papers/x07-qp-2.png'], ms: ['papers/x07-ms-1.png'],
     prompt: 'The photographs are compressed before they are uploaded to a web server. Customers download the photographs from this web server.\nAn image can be compressed using run-length encoding (RLE). Explain the reasons why RLE may not reduce the file size of a bitmap image. Give one example in your answer.',
     points: ['Explanation: up to 2. RLE stores a colour with a run length; an image may have few runs of repeated adjacent colours; storing a count of 1 for each pixel adds data.', 'Example: 1 further mark. Show the colours of adjacent pixels and the resulting short runs in an image.'],
-    sample: 'RLE needs a colour and a count for each run. If neighbouring pixels keep changing colour, each count may be 1 and the counts add extra data. For example, a row of black, white, black pixels becomes (black, 1), (white, 1), (black, 1).'
+    sample: 'Here RLE stores the count first, then the colour. If neighbouring pixels keep changing colour, each count may be 1 and the counts add extra data. For example, a row of black, white, black pixels becomes (1, black), (1, white), (1, black).'
   },
   X08: {
     unit: 7, after: 'stream-on-a-budget', title: 'Transfer task · Live video conferences', label: '9618/11 · May/June 2025 · Q2(b)(i–ii)', marks: 7,

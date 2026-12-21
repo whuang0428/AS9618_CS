@@ -415,7 +415,7 @@
         ['Outside the PC','0 logs disclosed',i >= 3 ? fileToken('Key log','log') + countLine('1 log disclosed') : '0 logs disclosed']
       ],'sec-compare df-comparison') +
       ask(['Count the infected files and the disclosed logs before either program runs.',
-        'Both programs now run. Predict whether the next change is a second infected file or a record of typing.',
+        'When A runs, its virus can copy itself into another file. The recorder watches keystrokes. Which count will change on each PC?',
         'B acquired a virus copy. The recorder collected a local key log. Has that log reached anyone outside?',
         'The third party now has the log. A virus can damage files; spyware discloses information. Use current scanning software and trusted downloads.'][i]);
   });
@@ -484,7 +484,7 @@
     table(['Object','Check your choice'],[
       ['Master file','<details><summary>Limit edits</summary>Authenticate the account. Read-only rights prevent that account changing the record.</details>'],
       ['In transit','<details><summary>Protect a message</summary>Encrypt before sending. An intercepted copy needs the decryption key.</details>'],
-      ['Exported copy','<details><summary>Protect a saved file</summary>Encrypt the file. Keep the key separate so a finder cannot read it.</details>']
+      ['Exported copy','<details><summary>Keep a finder from reading it</summary>Encrypt the file. Keep the key separate so a finder cannot read it.</details>']
     ])+links(activity('stored-file','Test the file key'),activity('access-rights','Inspect access rights')),true);
   trace(choice,'security-selection','Selecting a security measure · explain the consequence',4,i => {
     const master = locked => i < 2 ? 'Shelf 4' + (i === 1 ? countLine('Write Shelf 9 requested') : '') : locked ? 'Shelf 4' + countLine('Write denied') : 'Shelf 9' + countLine('Write permitted');

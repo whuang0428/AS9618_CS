@@ -26,14 +26,14 @@ const wrap = (key, html, stepping = true) => {
 
 export const labMarkup = {
   abstraction: wrap('abstraction', `
-    <p>The same event can need different models. Select the facts needed for the chosen purpose.</p>
+    <p data-s9-role="purpose-note">Select the facts needed for the chosen purpose.</p>
     ${controls(select('purpose', 'Purpose', Object.entries(models.purposes).map(([key, value]) => [key, value.label])))}
     <fieldset><legend>Information to keep</legend><div class="s9-lab-controls">${Object.entries(models.facts).map(([key, value]) => `<label><input type="checkbox" data-s9-fact="${key}" > ${esc(value.label)}: <strong>${esc(value.value)}</strong></label>`).join('')}</div></fieldset>
     <p class="s9-lab-prediction"><strong>Predict:</strong> Can your model answer the chosen question? Is any selected detail unnecessary?</p>`, false),
   trace: wrap('trace', `
     <p>A ticket costs 25.00. Trace one statement at a time and watch which values change.</p>
-    ${controls(select('variant', 'Algorithm', [['ipo', 'Input → calculation → output'], ['assignment', 'Change a stored value'], ['selection', 'Choose a discount branch']]) + number('quantity', 'Requested quantity', 2) + `<span data-s9-option="student">${student()}</span>`)}
-    ${controls(checkbox('earlyOutput', 'Move OUTPUT before the calculation'))}
+    ${controls(select('variant', 'Algorithm', [['ipo', 'Input–Process–Output (IPO)'], ['assignment', 'Change a stored value'], ['selection', 'Choose a discount branch']]) + number('quantity', 'Requested quantity', 2) + `<span data-s9-option="student">${student()}</span>`)}
+    ${controls(checkbox('earlyOutput', 'Move the single OUTPUT before the calculation'))}
     <p class="s9-lab-prediction"><strong>Predict:</strong> What will the next statement read, change or display?</p>`),
   conditions: wrap('conditions', `
     <p>Accept a request only when its quantity is at least 1 and no more than the places left. Compare that requirement with an expression.</p>

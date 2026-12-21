@@ -16,7 +16,7 @@ const accumulate = {
         ['At least four','Include the boundary.'],
         ['Number of people','Add the group size for each qualifying group.']
       ]),
-    write('Write the loop first','Total must survive all four inputs. Place the initial value, the prompt and the final output before writing the missing decision.',
+    write('Write the loop first','Keep Total across all four inputs. Add the prompt and final output. // starts a comment for the reader. Skip it when tracing.',
 `DECLARE I, Size, Total : INTEGER
 Total ← 0
 FOR I ← 1 TO 4
@@ -69,7 +69,7 @@ const matrix = {
   title:'Two indices, two totals',
   brief:'Scores is a filled INTEGER array with rows 1 to 2 and columns 1 to 3. Output one total per row, then one total for the entire grid.',
   steps:[
-    read('Name the positions','Write the declaration for the given grid. Which index changes first when you read across row 1?',
+    read('Name the positions','A global array is declared outside routines so they can share it. Use DECLARE as usual for Scores. Which index changes first across row 1?',
       ['Scores','Col 1','Col 2','Col 3'],[['Row 1','2','4','1'],['Row 2','3','0','5']]),
     write('Match each loop to an index','Write RowSum ← 0 once per row. Where must you set Grand ← 0 so it still contains row 1 when row 2 begins?',
 `DECLARE Scores : ARRAY[1:2, 1:3] OF INTEGER

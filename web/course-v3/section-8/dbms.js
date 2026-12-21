@@ -125,10 +125,10 @@
   demo('grants','Access rights · grant and revoke',
     lead('GRANT adds a right. REVOKE removes a grant. Predict whether Student can UPDATE Loan after each change. An inherited right comes through the group.'),4,
     n=>({html:table(['Change','Direct','Group','Allowed?'],[
-      ['Start','No','No','No'],['Grant to Student','Yes','No','Yes'],['Grant to readers','Yes','Yes','Yes'],
-      ['Revoke from Student','No','Yes','Yes'],['Revoke from readers','No','No','No']
+      ['Start','No','No','No'],['Grant to Student','Yes','No','Yes'],['Grant to library_readers','Yes','Yes','Yes'],
+      ['Revoke from Student','No','Yes','Yes'],['Revoke from library_readers','No','No','No']
     ].map(([action,...v],i)=>[action,...v.map(value=>at(n,i,value))]),'compact'),
-      note:['The readers group begins with SELECT only.','A direct exception affects only Student.',
+      note:['The library_readers group begins with SELECT only.','A direct exception affects only Student.',
         'Every group member inherits the grant.','The group still grants UPDATE.','Neither source now grants UPDATE.'][n]}));
   page('grant-form','Access rights · one person or a group',
     lead('Only one helper may correct returns today. As Administrator, open Users &amp; groups.')+
@@ -137,17 +137,17 @@
     lab('users','Inspect the form'),
     'GRANT to student_user affects one helper. A group grant reaches all readers. Apply access right submits the change.');
   page('rights-lab','Access rights · compare the same request',
-    lead('<b>Paper first.</b> Use schoollibrary with 4 members, 5 loans and loan 203 showing Returned = FALSE, Fee = 6. Keep a fresh copy for recovery. Predict each result.')+
+    lead('<b>Predict on paper.</b> Use schoollibrary with 4 members, 5 loans and loan 203 showing FALSE and 6. Wait until you have practised backup and recovery before trying these actions.')+
     pairs(['User','Action to try'],[
       ['Student','In Users &amp; groups, run Read as Student, then Try UPDATE as Student. Use Run SQL each time.'],
       ['Librarian','Change User, press Select user and rerun the same update. Inspect Returned for loan 203.'],
       ['Administrator','Use the access-rights form. Set Right to UPDATE, Table to loan. Repeat the four grants and revocations with student_user and library_readers.']
-    ])+'<details class="practice-copy"><summary>Optional · use a separate practice copy</summary>'+
-    '<p>If there is saved work or the starting data differ, stay on paper. In a fresh practice copy, back up as Administrator before edits. Never replace an existing backup.</p>'+
+    ])+'<details class="practice-copy"><summary>After the recovery exercise · use a fresh practice copy</summary>'+
+    '<p>If the data differ or a backup exists, stay on paper. In the fresh copy, sign in as Administrator. In Backup &amp; recovery, choose Create backup and check the time before editing. Never replace an existing backup.</p>'+
     lab('backup','Back up the practice copy','security-write')+load('security-write','Load the update')+'</details>',
     'After each grant, check Student again. Use Administrator for the next change.');
   demo('backup','Backup and recovery · loan 203',
-    lead('A backup is a saved copy. With no later log of changes, which value survives recovery? Track Returned and Fee for loan 203.'),4,
+    lead('A backup is a saved copy. This time the librarian records the return <b>and</b> waives the fee on loan 203. With no later log, which Returned and Fee values survive recovery?'),4,
     (n,s)=>{
       const early=s.time==='before';
       const old='FALSE · 6', changed='TRUE · 0', saved=early?old:changed;

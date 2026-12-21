@@ -84,7 +84,7 @@
       ['Remove Chen’s only loan','Deleting 204 also loses Chen’s only contact details.','Delete the Loan row. Chen remains in Member.']
     ]));
   demo('format','Program–data dependency',
-    lead('A reminder program reads the third item in every line as an email address. A new file layout puts the tutor group before the address.'),2,
+    lead('Start again with the original email. The new layout inserts a tutor group. The reminder program still reads item 3 as the email address.'),2,
     n=>({html:table(['Layout','1','2','3','4'],[
       ['Old','1','Asha',hit('asha@<wbr>school.<wbr>example',n===1),'—'],
       ['New','1','Asha',hit('8A',n===1),hit('asha@<wbr>school.<wbr>example',n===2)]

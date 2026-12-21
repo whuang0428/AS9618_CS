@@ -60,10 +60,11 @@ const section9Models = (() => {
     boolean(student, 'Student');
     choice(variant, ['ipo', 'assignment', 'selection'], 'trace');
     boolean(earlyOutput, 'Move output before assignment');
-    const code = [['input', 'INPUT Quantity'], ...(earlyOutput ? [['early', 'OUTPUT Total']] : []), ['cost', 'Total ← Quantity * 25.00']];
+    const output = variant === 'assignment' ? 'OUTPUT Quantity, Total' : 'OUTPUT Total';
+    const code = [['input', 'INPUT Quantity'], ...(earlyOutput ? [['early', output]] : []), ['cost', 'Total ← Quantity * 25.00']];
     if (variant === 'assignment') code.push(['change', 'Quantity ← Quantity + 1']);
     if (variant === 'selection') code.push(['student', 'INPUT Student'], ['test', 'IF Student THEN'], ['discount', '    Total ← Total * 0.90'], ['endif', 'ENDIF']);
-    code.push(['output', variant === 'assignment' ? 'OUTPUT Quantity, Total' : 'OUTPUT Total']);
+    if (!earlyOutput) code.push(['output', output]);
     const r = recorder(code, { Quantity: null, Total: null, ...(variant === 'selection' ? { Student: null } : {}) });
     r.record('input', `Read ${quantity} from the order. Quantity now stores this value.`, { Quantity: quantity });
     if (earlyOutput) {
@@ -317,7 +318,7 @@ const section9Models = (() => {
     if (enough) {
       r.record('change', 'Subtract the amount due from the payment.', { Change: (offered - due) / 100 });
       r.record('stock', 'Decrease available places only on the successful path.', { PlacesLeft: places - quantity });
-      r.record('yes', 'Confirm using the calculated change and updated availability.', {}, [`Confirmed; change ${money(offered - due)}; places left ${places - quantity}`]);
+      r.record('yes', 'Display Confirmed, the change and the remaining seat count.', {}, [`Confirmed ${money(offered - due)} ${places - quantity}`]);
     } else r.record('no', 'Report failure and leave PlacesLeft unchanged.', {}, ['Insufficient payment']);
     r.record('end', 'The payment responsibility is complete.');
     return r.finish({ moneyKeys: ['Total', 'Paid', 'Change'], outcome: enough ? 'confirmed' : 'unpaid' });
@@ -394,7 +395,7 @@ const section9Models = (() => {
     if (enough) {
       r.record('change', `${money(payment)} − ${money(total)} gives the change.`, { Change: (payment - total) / 100 });
       r.record('stock', `Payment succeeded. Only now reduce the stock: ${places} − ${quantity} = ${places - quantity}.`, { PlacesLeft: places - quantity });
-      r.record('confirmed', 'Confirm the purchase and display the change and remaining places.', {}, [`Confirmed; change ${money(payment - total)}; places left ${places - quantity}`]);
+      r.record('confirmed', 'After Confirmed, the first number is the change and the second is the remaining seat count.', {}, [`Confirmed ${money(payment - total)} ${places - quantity}`]);
     } else r.record('unpaid', 'Do not confirm or reduce the stock. The available places remain unchanged.', {}, ['Insufficient payment']);
     return r.finish({ outcome: enough ? 'confirmed' : 'unpaid', placesLeft: enough ? places - quantity : places, totalCents: total, changeCents: enough ? payment - total : null, moneyKeys: ['Subtotal', 'Total', 'Paid', 'Change'] });
   }

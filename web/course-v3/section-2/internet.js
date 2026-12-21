@@ -324,7 +324,7 @@
     },
     {
       unit: 6, id: 'service-evidence', title: 'Transfer task · Two results at a museum',
-      task: { marks: 3, prompt: 'A museum’s ticket website fails to load on a laptop. The same laptop can send a photograph to a remote archive using a file-transfer app and a non-web protocol. A student concludes that the internet connection is down. Use both observations to evaluate the claim.',
+      task: { marks: 3, prompt: 'A museum’s ticket website fails to load on a laptop. The same laptop sends a photo via a non-web file-transfer service to an archive reachable only over the internet. A student concludes that the internet connection is down. Use both observations to evaluate the claim.',
         points: ['The successful remote transfer demonstrates working internet connectivity to the archive.', 'The website is a WWW service on the internet.', 'Failure to reach that page gives evidence about that service or its route. The observations do not identify the precise fault.'],
         sample: 'The remote transfer used the internet successfully. The ticket website is one WWW service on that infrastructure. The page or its route may be unavailable even while another internet service works.' }
     },
@@ -332,7 +332,7 @@
       unit: 6, id: 'modem-pstn', title: 'Modems on an analogue telephone line',
       frames: [
         { html: signal('010', true), note: 'A carrier wave carries data on the phone line. One rise and fall makes a cycle. The modem changes the frequency (modulation). Count the cycles in each equal time slot for 010.' },
-        { html: signal('101', false), note: 'At the receiving end the modem demodulates the signal to recover digital data. Use the model key to predict all three received bits.' },
+        { html: signal('101', false), note: 'A new message arrives with a different waveform. The receiving modem demodulates it to recover the bits. Use the key to predict all three bits.' },
         { html: signal('101', true), note: 'Four, two, four cycles give 101. Real modems use more complex signalling. The waveform illustrates one way to represent the bits.' }
       ]
     },
@@ -473,7 +473,7 @@
             ['Inside the studio LAN', '192.168.1.28 (private laptop address)'],
             ['On the provider link', '198.51.100.8 (stands in for the gateway’s public address)']
           ]),
-          note: 'Now a laptop in Studio A requests a web page. It uses the gateway’s private address. The gateway replaces the laptop’s source IP with its public IP (NAT) and maps the reply back.' },
+          note: 'The laptop sends a frame to the gateway. The web server is the packet’s destination. Network address translation (NAT) replaces the laptop’s private source IP with the gateway’s shared public address and maps the reply back.' },
         { html: pair('Public address', 'Globally routable. Incoming connection attempts can arrive if routing and rules permit.', 'Private address', 'No direct global route. Other internal devices or an explicitly forwarded service may still reach the device.'),
           note: 'A firewall can control allowed connections; authentication controls who may use a service. Address scope alone does not guarantee protection.' }
       ]
@@ -484,7 +484,7 @@
         ['Printer: fixed assignment', '10.1.5.7', '10.1.5.7'],
         ['Visitor: automatic lease', '10.1.5.28', '10.1.5.28 or another available address']
       ]),
-      lines: ['A static assignment keeps the chosen address stable. Computers can keep using the same configured printer address.', 'With dynamic allocation a service such as DHCP leases an address from a pool. Reusing addresses and automating setup helps with changing visitors.']
+      lines: ['A static assignment keeps the chosen address stable. Computers can keep using the same configured printer address.', 'With dynamic allocation, a home gateway can use DHCP to lease private addresses from a pool. An address can be reused when the lease expires.']
     },
     {
       unit: 7, id: 'address-types-summary', title: 'Public, private, static and dynamic IP addresses',

@@ -90,7 +90,7 @@
   });
 
   slide('dll-sharing', 'Dynamic Link Library (DLL) files', {
-    visual: '<p>A <strong>build</strong> prepares an application file that can run, called an executable. Two apps, Map and Guide, both need a routine called Label to print a room name.</p>' +
+    visual: '<p>A <strong>build</strong> creates a runnable file (executable). Here, compiled means translated into machine code. Map and Guide both use Label to print a room name.</p>' +
       table(['Installed file', 'Routine copied into each app', 'Routine in a separate DLL'], [
         ['Map app', 'Map code + Label code', 'Map code → calls Label'],
         ['Guide app', 'Guide code + Label code', 'Guide code → calls Label'],

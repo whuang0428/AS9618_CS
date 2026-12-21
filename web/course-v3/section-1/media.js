@@ -396,7 +396,7 @@
   const soundSlides = [
     {
       id: 'sample-a-voltage', unit: 6, title: 'Analogue-to-digital sound conversion',
-      lines: ['A microphone turns sound into a continuously varying voltage. An analogue-to-digital converter (ADC) samples its amplitude at regular intervals. Here it encodes the nearest of four levels.'],
+      lines: ['A microphone turns sound into a varying voltage, shown on a scale from 0 to 1. An analogue-to-digital converter (ADC) samples every millisecond (1 ms = 0.001 s) and encodes the nearest level.'],
       visual: grid(['Level', ...levels], [
         ['Code', ...levels.map((_, i) => models.binary(i, 2))]
       ]),
@@ -412,14 +412,14 @@
     },
     {
       id: 'sound-sampler', unit: 6, title: 'Sound sampling on a waveform',
-      lines: ['Read time from left to right and amplitude from bottom to top. Each horizontal line marks an available amplitude.', 'Sampling rate counts measurements per second. Sampling resolution sets the bits per sample. Predict which control changes the spacing in time and which adds more possible heights.'],
+      lines: ['Each horizontal line marks an available amplitude. At 4 Hz all four readings are 0.5. Halfway between levels, this recorder rounds up.', 'Rate sets samples per second. Resolution sets bits per sample. Which control changes the time gaps? Which adds more heights?'],
       visual: wavePanel, mount: mountWave
     },
     {
       id: 'sample-time-gaps', unit: 6, title: 'Sampling rate and waveform detail',
       lines: ['A test signal rises and falls twice per second. Both settings on our recorder use the same four amplitude levels.', 'Keep the bits per sample fixed. Predict the effect of taking readings twice as often.'],
       frames: [
-        {html: grid(['Sample time', '0 s', '¼ s', '½ s', '¾ s'], [['At 4 Hz', '10', '10', '10', '10']]), note: 'The recorded codes look constant. What could have happened between them?'},
+        {html: grid(['Sample time', '0 s', '¼ s', '½ s', '¾ s'], [['At 4 Hz', '10', '10', '10', '10']]), note: 'Each 0.5 rounds up to ⅔, code 10. The codes look constant. What could have happened between samples?'},
         {html: grid(['Time', '0 s', '⅛ s', '¼ s', '⅜ s'], [['At 8 Hz', '10', '11', '10', '00']]), note: 'The extra readings catch a peak and a trough. The waveform follows the original more closely in time. The two-bit amplitude steps stay the same.'}
       ]
     },
@@ -434,8 +434,8 @@
     },
     {
       id: 'sound-lab', unit: 6, kicker: 'Sound experiment', title: 'Sound sampling rate and resolution',
-      lines: ['At 8 kHz, switch from 8 to 16 bits. How does the rounding error change?',
-        'At 16 bits, compare the chime at 48 and 4 kHz. This demo filters out higher tones at the lower rate. Where is the high ringing clearer?'],
+      lines: ['Signed levels at 2 bits are −1, −0.5, 0 and 0.5. At 8 bits the spacing is 1/128. At 8 kHz compare 8-bit and 16-bit errors.',
+        'At 16 bits, listen at 48 then 4 kHz. At 4 kHz high tones are filtered out.'],
       visual: window.s1SoundLab.visual, mount: window.s1SoundLab.mount
     },
     {
@@ -619,7 +619,7 @@
     },
     {
       id: 'compression-methods-summary', unit: 7, title: 'Compression methods by file type',
-      lines: ['Short runs can cost more in counts than they save. Try RLE on BBBBAAB. Would you remove inaudible sounds from a bat research archive? Why?'],
+      lines: ['Short runs can cost more in counts than they save. Try RLE on BBBBAAB. Researchers measure calls above human hearing. Would you remove those frequencies from a bat research archive? Why?'],
       visual: grid(['Data', 'One way to compress it'], [
         ['Text', 'Use short dictionary references for repeated words. For consecutive identical characters, RLE stores one character and a count per run.'],
         ['Bitmap', 'For each run of consecutive pixels of the same colour, store the colour once and the number of pixels.'],

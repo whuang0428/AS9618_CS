@@ -51,7 +51,7 @@
     ask('Point to the command that translates the program. Which command makes the CPU execute the built program and display its result?'));
 
   screen(4,'translator-families','Assembler, compiler and interpreter',
-    lead('A translator is software. Start with the language in the source file, then follow the route to execution.')+
+    lead('A translator is software. In C, a high-level language, one statement can become several machine instructions. A native executable contains code for its target processor.')+
     table(['Source language','Translator','What reaches the machine?'],[
       ['Assembly language','Assembler','Translates mnemonics and operands into target machine code. A mnemonic is a short name for an instruction.'],
       ['High-level language','Compiler','Translates the whole program before a run. In the native example, the result is a separate executable.'],
@@ -189,7 +189,7 @@
   experiment(5,'java-console','Java console · bytecode on two hosts',10,i=>{
     const source=i>=6?9:7, build=i>=7?9:7, installed=i>=8?'v2':'v1';
     const outputA=i>=9?'9':i>=3?'7':'—',outputB=i>=9?'9':i>=5?'7':'—';
-    return lead('A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode.')+
+    return lead('A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM.')+
       '<div class="dv-console"><span>Developer · Score.java</span>'+code('System.out.println('+source+');')+
         '<span>Compiler output</span>'+code(i>=1?'Score.class · prints '+build:'—')+'</div>'+
       table(['Same class file','Host A · x86 CPU','Host B · ARM CPU'],[
@@ -322,7 +322,7 @@
       ['Report window','Displays variable values as execution proceeds so a developer can see what changes after a line. The console shows the program’s own output.']
     ])+ask('For an investigation, specify where to pause, which line to step and what to inspect. “Use the debugger” leaves the investigation unspecified.'));
   exercise(6,'transfer-debugging','A parcel counter',4,
-    'A counter should add Weight to Load. A debugger pauses before “Load ← Load + Count”. Load = 6, Count = 2 and Weight = 5. The next line is OUTPUT Load. State the watched value of Load + Weight before the assignment, the value of Load after one step and what the program has printed by then. Give the correction.',
+    'A counter should add Weight to Load. The console is empty when the debugger pauses before “Load ← Load + Count”. Load = 6, Count = 2 and Weight = 5. The next line is OUTPUT Load. State the watched value of Load + Weight before the assignment, the value of Load after one step and what the program has printed by then. Give the correction.',
     ['Before the assignment the watched expression is 11.','One step runs the faulty assignment, so Load becomes 8.','The output line has not run, so nothing has printed.','Use Weight in place of Count.'],
     'The watch reads 11 before the assignment. One step stores 8 in Load. Nothing has been printed because execution pauses before OUTPUT. Replace Count with Weight in the assignment.');
   window.DevelopmentSlides=slides;

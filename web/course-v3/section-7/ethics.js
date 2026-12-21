@@ -21,14 +21,14 @@
     }), [], ['Ethics guides right and wrong conduct. Leo’s teacher sees only Omar’s report. She trusts him to say if Leo can use the app alone.']);
 
   demo('professional-duties', 'Professional duties and legal compliance',
-    lead('Omar can check the words. He lacks the training to certify sound quality in noisy places. How should he reply?'),4,
+    lead('Omar checks words. He has no training in sound testing. Should he sign?'),4,
     n=>({html:n?pairs(['Pressure','A responsible response'],[
-      ['Manager: certify sound quality.','Competence. Explain the skills gap and request a qualified audio reviewer.'],
-      ['Supplier: send us Leo’s recordings.','Confidentiality. Give only the necessary evidence to authorised reviewers.'],
-      ['Bidder: take our gift before you choose.','Conflict of interest. Declare the offer. A reward could bias the decision.'],
-      ['Manager: I told you to sign.','Accountability. Omar must justify his report and correct false claims.']
+      ['Manager: certify sound quality.','Competence. Refer the test to an audio expert.'],
+      ['Leo made a private voice sample. A supplier wants it.','Confidentiality. Share only with authorised reviewers.'],
+      ['Omar helps his school pick a supplier. One offers a gift.','Conflict of interest. Report the gift. It could bias his choice.'],
+      ['Manager: I told you to sign.','Accountability. Justify the report and correct errors.']
     ].map(([request,reply],i)=>[request,at(n,i+1,reply)])):
-      '<section class="record"><header>Release review <span>Manager · today</span></header><blockquote>“Certify the sound quality so we can release tomorrow.”</blockquote></section>',
+      '<section class="record"><header>Release review <span>Manager · today</span></header><blockquote>“Certify the sound quality in noisy rooms so we can release tomorrow.”</blockquote></section>',
       note:n===4?'The law sets enforceable rules. How might a lawful choice still harm Leo?':'Write a response before revealing the evidence.'}));
   page('bcs', 'BCS · British Computer Society',
     lead('A professional body is an organisation that supports people in a profession and sets standards for their work. BCS serves computing professionals.') +

@@ -22,6 +22,10 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       await go('count-patterns');
       await advance(2);
       assert.match(await read(),/2ⁿ\s+0 to 2ⁿ − 1.*sensor sends 10 bits/s);
+      await go('bcd-money');
+      await advance();
+      assert.deepEqual(await page.locator('.frame tbody tr:last-child td').allTextContents(),['Bit','0','0','0','1','1']);
+      assert.match(await read(),/fraction 0.2 returns.*0011 repeats/s);
       await go('bcd-application');
       assert.match(await read(),/BIOS.*0010 0011.*23/s);
       await advance();
@@ -35,6 +39,8 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       await go('sample-level-accuracy');
       await advance(2);
       assert.match(await read(),/sampling accuracy.*maximum rounding error/s);
+      await go('sound-sampler');
+      assert.match(await read(),/Halfway between levels.*rounds up/s);
       await go('sample-time-gaps');
       await advance();
       assert.match(await read(),/more closely in time.*amplitude steps stay the same/s);

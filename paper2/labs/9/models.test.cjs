@@ -189,7 +189,7 @@ test('a successful purchase calculates the discount, change and stock in the req
   assert.equal(run.totalCents, 4500);
   assert.equal(run.changeCents, 500);
   assert.equal(run.placesLeft, 6);
-  assert.deepEqual(last(run).output, ['45.00', 'Confirmed; change 5.00; places left 6']);
+  assert.deepEqual(last(run).output, ['45.00', 'Confirmed 5.00 6']);
   const stockFrame = run.frames.findIndex(frame => frame.node === 'stock');
   assert.ok(stockFrame > run.frames.findIndex(frame => frame.node === 'payment'));
   assert.ok(run.frames.slice(2, stockFrame).every(frame => frame.variables.PlacesLeft === 8));
@@ -256,6 +256,11 @@ test('every executed frame names a declared statement and owns separate variable
 });
 
 test('moving OUTPUT before its input dependency exposes an unassigned value', () => {
+  for (const variant of ['ipo', 'assignment', 'selection']) {
+    const normal = M.trace({ variant }).code.map(line => line.text);
+    const moved = M.trace({ variant, earlyOutput: true }).code.map(line => line.text);
+    assert.deepEqual(moved, [normal[0], normal.at(-1), ...normal.slice(1, -1)]);
+  }
   const run = M.trace({ earlyOutput: true, quantity: 3 });
   assert.equal(run.error, 'unassigned-output');
   assert.equal(last(run).variables.Total, null);

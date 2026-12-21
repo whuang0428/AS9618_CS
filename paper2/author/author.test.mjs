@@ -2,6 +2,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {load,prepareChapter} from '../build.mjs';
+import {segments} from '../segments.mjs';
 import {parcelFlow,transferVisuals} from './illustrations.mjs';
 import s9 from './s9.mjs';
 import s10 from './s10.mjs';
@@ -113,4 +115,84 @@ test('Independently recomputed examples match the arithmetic and stopping rules 
   const heat=[15,26,25];
   const count=heat.filter(n=>n<15||n>25).length;
   assert.ok(transferVisuals['review-9'].note.includes('output is '+count));
+});
+
+test('Sections 9 and 10 keep one cell per heading in classroom examples',async()=>{
+  for(const n of [9,10]){
+    for(const {id,items} of segments(await load(n))){
+      for(const page of items.flatMap(item=>item.panels??[item])){
+        const grid=page.example;
+        if(!grid?.headers)continue;
+        for(const row of grid.rows){
+          assert.equal(row.length,grid.headers.length,page.id??id);
+          assert.equal(row.some(Array.isArray),false,page.id??id);
+        }
+      }
+    }
+  }
+});
+
+test('Both guided and worksheet flowcharts appear in the answer with two labelled decisions',async()=>{
+  const {html,checks}=prepareChapter(await load(9));
+  const guided=html.split('id="s9-u15--check"')[1].split('</section>')[0];
+  const survey=checks.split('A survey stops after three Yes answers.')[1].split('</article>')[0];
+  for(const [task,labels] of [[guided,['Value = 27?', 'Value = 0?']], [survey,['Reply = "Yes"', 'YesCount = 3']]]){
+    const [prompt,solution]=task.split('<details');
+    assert.doesNotMatch(prompt,/<svg/);
+    const flow=solution.split('</details>')[0];
+    assert.match(flow,/<svg/);
+    for(const label of labels)assert.ok(flow.includes('>'+label+'</text>'),label);
+    for(const branch of ['Yes','No'])assert.equal(flow.match(new RegExp('>'+branch+'</text>','gi')).length,2);
+  }
+  assert.equal(html.match(/id="paper-E071-svg"/g).length,1);
+});
+
+test('Counting active bookings distinguishes a second match from a complete scan',async()=>{
+  const {groups}=await load(11);
+  const {steps}=groups.find(g=>g.id==='program-booking-return-paths');
+  const [first,count]=steps.slice(3,5);
+  const rows=first.table.rows;
+  const matches=rows.filter(([,name,event,active])=>name==='Jo'&&event==='Art'&&active==='TRUE');
+  assert.equal(matches.length,2);
+  assert.match(count.body,/fifth row.*at least two/);
+  assert.equal(count.table.rows.length,rows.length+1);
+  assert.deepEqual(count.table.rows.map(r=>r[3]),[0,0,1,2,2]);
+  assert.equal(count.table.rows.at(-1)[1],'Li');
+});
+
+test('Module exercises supply the calls and signatures used in their solutions',async()=>{
+  const task=s12['develop-module-control'];
+  for(const name of ['Read','Flag','Summary'])assert.ok(task.transfer.includes(name));
+  const calls=[1,2,3,4].flatMap(i=>[1,4].includes(i)?['Read','Flag']:['Read']);
+  assert.ok(task.answer.startsWith([...calls,'Summary'].join(', ')));
+  const {lessons}=await load(12);
+  const order=lessons.flatMap(l=>[...l.practice,...l.optionalPractice]).find(q=>q.id==='S12-L02-Q4');
+  const childHeaders=order.answerCode.split('\n').filter(s=>/^(FUNCTION|PROCEDURE) (ReadOrder|CalculateCost|DisplayCost)\(/.test(s));
+  assert.equal(childHeaders.length,3);
+  assert.deepEqual(order.code.split('\n'),childHeaders);
+  assert.doesNotMatch(order.code,/Member/);
+});
+
+test('The upload diagram uses only the five traced transitions, including the Progress loop',async()=>{
+  const {groups}=await load(12);
+  const {steps,conclusionDiagram}=groups.find(g=>g.id==='develop-state-guards').worked;
+  const rows=steps[0].table.rows;
+  assert.deepEqual(steps[1].table.rows,rows);
+  assert.equal(rows.length,5);
+  let state='Ready';
+  for(const [from,event,to] of rows){
+    assert.equal(from,state);
+    if(event==='Progress')assert.equal(to,from);
+    assert.ok(conclusionDiagram.includes('>'+event+'</text>'));
+    state=to;
+  }
+  assert.equal(state,'Ready');
+  assert.doesNotMatch(conclusionDiagram,/cancel/i);
+});
+
+test('One-based indices wrap after moving two places from position 3',async()=>{
+  const {groups}=await load(12);
+  const wrap=groups.find(g=>g.id==='develop-manual-review').steps.at(-1).table;
+  const i=wrap.rows.at(-2)[1];
+  assert.equal(wrap.rows.at(-1)[1],((i-1)%3)+1);
 });

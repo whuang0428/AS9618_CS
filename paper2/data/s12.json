@@ -109,8 +109,8 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "A team interviews staff, specifies file fields, chooses a language with a reader library and later adapts released code to a new scanner. Match the stages.",
-        "answer": "Analysis, design, coding and maintenance. The language choice follows the need to control the reader."
+        "prompt": "A team interviews staff, specifies file fields, writes the scanner routine using a reader library and later adapts released code to a new scanner. Match the stages.",
+        "answer": "Analysis, design, coding and maintenance. Writing the scanner routine implements the design. Supporting a new scanner after release is maintenance."
       },
       "takeaway": "The life cycle connects a user need to an implemented, checked and supported solution. Analysis identifies requirements, design specifies the solution, coding implements it, testing checks it and maintenance follows delivery.",
       "bridge": "The activities are needed in every model. Their organisation determines when feedback can change the work.",
@@ -872,7 +872,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Idle goes to Ready on Open. Ready stays Ready on Wait and goes to Sent on Send with output OK. Give the shortest input sequence and the label of the loop.",
+        "prompt": "Idle goes to Ready on Open. Ready stays Ready on Wait and goes to Sent on Send with output OK. Starting in Idle, give the shortest input sequence that produces OK. Name the event on the self-loop.",
         "answer": "Open, Send is shortest. Wait is a self-loop on Ready with no output. The Send transition carries OK."
       },
       "takeaway": "The next state depends on the current state and the event, not on the event name alone. Keep direction, event, output and self-loops when converting a diagram. Find a shortest route one transition at a time.",
@@ -954,10 +954,10 @@
           },
           {
             "title": "Construct arrows from a supplied table",
-            "body": "Create nodes for distinct states. For each row draw an arrow from its current state to its next state, then copy the event and any condition or output onto the arrow. Equal current and next states require a self-loop. Mark the initial state separately."
+            "body": "Draw only the five transitions in this trace. Mark Ready as the start. For each row, draw an arrow from Before to After. Label it with the event and any guard. Which row needs a self-loop?"
           }
         ],
-        "conclusion": "The transition table and diagram should express the same cases, including loops and actions."
+        "conclusion": "Check the Progress self-loop at Uploading. The two Complete arrows have different guards and destinations. Cancel does not occur in this trace."
       },
       "check": {
         "prompt": "An arrow says Re-input PIN | Display error and returns to the same state. Which part is the event, which is the action, and does the state change?",
@@ -1671,7 +1671,7 @@
       ],
       "worked": {
         "title": "Distinguish an inclusive rule from an off-by-one fault",
-        "setup": "The required condition is Seats >= 1 AND Seats <= 6. A faulty version uses Seats < 6.",
+        "setup": "The rule is (Seats >= 1) AND (Seats <= 6). The faulty version uses (Seats >= 1) AND (Seats < 6).",
         "steps": [
           {
             "title": "Derive the expected decisions",
@@ -2636,8 +2636,8 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "The marker END is now legal data. Explain a solution for five lines including a blank line, and a test that would reveal early termination.",
-        "answer": "Send the count 5 first and accept five lines, with an agreed representation for the blank line. Put END on line 2. Confirm that lines 3–5 are still received."
+        "prompt": "A sender sends text one line at a time. The receiver stops when a line equals END. Now END and blank lines must both be valid data. Explain how to send five lines and design a test that would reveal early termination.",
+        "answer": "Send the count 5 first. Read exactly five lines, counting a blank line as one. Test with A, END, a blank line, B and C. Check that all five arrive in order, including END and the blank line."
       },
       "takeaway": "Interface amendments require coordinated changes at every definition, call and dependent test. When changing a message interface, distinguish data, end of input and temporary absence, then update both ends.",
       "bridge": "Stored record formats are also interfaces. Changing what data may contain can require a different way to find field boundaries.",
@@ -3025,7 +3025,9 @@
         },
         {
           "id": "S12-L02-Q4",
-          "prompt": "Write the parent ProcessOrder procedure for the supplied chart, including declarations, the reader call, the calculation and the display call. The three child definitions are those shown in the worked example.",
+          "prompt": "Write the parent ProcessOrder procedure for the supplied chart, including declarations, the reader call, the calculation and the display call. This single-order version has no Member parameter.",
+          "codeLabel": "Supplied child headers",
+          "code": "PROCEDURE ReadOrder(BYREF Quantity : INTEGER, BYREF UnitPrice : REAL)\nFUNCTION CalculateCost(BYVAL Quantity : INTEGER, BYVAL UnitPrice : REAL) RETURNS REAL\nPROCEDURE DisplayCost(BYVAL Cost : REAL)",
           "objectiveIds": [
             "S12.02.A04"
           ],
@@ -3112,7 +3114,7 @@
         },
         {
           "id": "S12-L02-Q2",
-          "prompt": "Draw a structure chart for ProcessOrder calling ReadOrder, CalculateCost and DisplayCost in sequence. Label the quantity, price and cost flows specified in this lesson.",
+          "prompt": "Use the single-order version from Q4 with no Member input. Draw a structure chart for ProcessOrder calling ReadOrder, CalculateCost and DisplayCost in sequence. Label the flows of Quantity, UnitPrice and Cost.",
           "objectiveIds": [
             "S12.02.A01",
             "S12.02.A03"
@@ -4475,7 +4477,7 @@
         },
         {
           "id": "S12-L07-Q2",
-          "prompt": "Give abnormal inputs that test the range and the type checks of an integer mark field from 0 to 100, and state the expected responses.",
+          "prompt": "A mark field accepts raw text before checking that it represents an integer from 0 to 100. Give abnormal inputs for the range and type checks and state the expected responses.",
           "objectiveIds": [
             "S12.07.A01",
             "S12.07.A02"
@@ -4484,7 +4486,7 @@
             "101 is outside the permitted range and should be rejected.",
             "The text \"fifty\" does not represent an integer and should be rejected at input validation."
           ],
-          "commonError": "Assume the field accepts raw input for validation; a typed INTEGER variable cannot itself store arbitrary text.",
+          "commonError": "Reject invalid text before storing the mark in an INTEGER variable.",
           "marks": 2,
           "type": "Application",
           "authored": true,
@@ -4509,7 +4511,7 @@
         },
         {
           "id": "S12-L07-Q5",
-          "prompt": "For the same inclusive 1–30 rule, a tester proposes only 10, 15 and 20. Explain the weakness, select data that expose erroneous > 1 and < 30 comparisons, and give a just-inside value that checks whether only endpoints are accepted.",
+          "prompt": "A booking accepts whole numbers from 1 to 30 inclusive. A tester proposes only 10, 15 and 20. Explain the weakness, select data that expose erroneous > 1 and < 30 comparisons, and give a just-inside value that checks whether only endpoints are accepted.",
           "objectiveIds": [
             "S12.07.A01",
             "S12.07.A02"
@@ -4750,7 +4752,7 @@
         },
         {
           "id": "S12-L08-Q4",
-          "prompt": "A booking program correctly enforces a 30-person limit. The building is modified and its approved capacity becomes 35. Describe the impact analysis and tests needed to implement the changed requirement. Explain why changing the expected result for Quantity 31 is justified here but was not justified when correcting the original <= 31 defect.",
+          "prompt": "A building allows up to 30 people. An early booking program used Quantity <= 31. The team corrected this to Quantity <= 30. After renovation the approved limit rises to 35. Describe the impact analysis and tests needed for the new limit. Why should the expected result for 31 change now but stay fixed during the earlier correction?",
           "objectiveIds": [
             "S12.08.A01",
             "S12.08.A03"

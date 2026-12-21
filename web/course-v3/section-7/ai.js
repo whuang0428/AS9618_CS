@@ -41,11 +41,11 @@
     }), [], ['Classroom model · the comparison uses fixed patterns. More flexible systems can learn from examples.']);
 
   demo('training','AI models · training, testing and use',
-    lead('A model can learn from errors. A checked 7 is a label. <a class="reading" href="reading/index.html">How models learn</a>'),2,
+    lead('The model guessed 1. A person checked the digit and labelled it 7. <a class="reading" href="reading/index.html">How models learn</a>'),2,
     n=>({html:'<div class="glyphs">'+pixels('7',false,'Training · 7')+
       pixels('test',false,n?'Test · 7':'Test · hidden label')+pixels('new',false,'New parcel · ?')+'</div>'+
       pairs(['Stage','How to use the evidence'],[
-        ['Training','Compare guesses with checked labels. Adjust the model.'],
+        ['Training','Use the error to adjust how much each pixel affects future guesses.'],
         ['Independent test',at(n,1,'Compare predictions with held-back labels. Count errors without changing the model.')],
         ['In use',at(n,2,'Predict a digit for an unseen parcel. Ask staff to check uncertain results.')]
       ]),note:['Predict the digit on the test image before revealing its label.','Why keep test images out of training?','A new parcel comes without a checked label. A confident prediction can still be wrong.'][n]}));

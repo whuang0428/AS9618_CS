@@ -1,4 +1,5 @@
 import {evidence} from './evidence.mjs';
+import {surveyFlow} from './illustrations.mjs';
 
 // These two flowcharts use real branch paths. Only the selected decisions change in the first one.
 const arrow=(id,d,route='')=>`<path d="M${d}" class="s9-arrow" marker-end="url(#${id})" ${route?`data-route="${route}"`:''}/>`;
@@ -75,21 +76,21 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
     S(2,'Abstraction',{special:'abstraction'},
       {afterPaper:true,id:'s9-u02',title:'Can one total answer both requests?',html:performances},
       {...task(2,'check'),afterPaper:true}),
-    S(3,'Identifier tables',compare('Mina requests 3 tickets. The price is 25.00 each. She has not paid. An identifier names a variable. Choose its type to fit every possible value.',
+    S(3,'Identifier tables',compare('An algorithm is a sequence of precise steps to solve a problem. To bill Mina, read the quantity, multiply by 25.00 and display the price. She wants 3 tickets and has not paid. Give each variable a name (identifier) and a type.',
       ['Example','Purpose','Identifier','Data type'],['"Mina"','Buyer’s name (text)','Buyer','STRING'],['3','Number of tickets (whole)','Quantity','INTEGER'],['25.00','Price per ticket (may include cents)','TicketPrice','REAL'],['FALSE','Is the bill paid in full?','HasPaid','BOOLEAN']),
-      {...compare('A variable keeps its name when its value changes. A constant stays fixed during the run. A declaration gives a type. An initial value must still be supplied.',
+      {...compare('A variable can change value. Declaring its type alone gives it no initial value. A constant stays fixed during a run. Write CONSTANT TicketPrice = 25.00 to name this fixed price.',
         ['Identifier','Before sales','Mina buys 3','Arun buys 2'],['TicketPrice · constant','25.00','25.00','25.00'],['Quantity · input','No value yet','3','2'],['TicketsSold · running count','Set to 0','0 + 3 = 3','3 + 2 = 5']),
         id:'s9-u03--values',title:'Which values can change?'}),
-    S(4,'Sequence and assignment',trace('An algorithm solves a problem in steps. Here is the ticket desk in pseudocode. DECLARE sets a name and type. On line 3 the buyer enters 2. The * multiplies by 25.00 per ticket. ← stores the result. OUTPUT displays it.',
+    S(4,'Sequence and assignment',trace('Pseudocode describes an algorithm for a person to follow. Read in order. DECLARE gives a name and type. The buyer enters 2. The * multiplies by 25.00 per ticket. ← stores the result. OUTPUT displays it.',
       'DECLARE Quantity : INTEGER\nDECLARE Total : REAL\nINPUT Quantity\nTotal ← Quantity * 25.00\nOUTPUT Total',
       table(['Line','Quantity','Total','Output'],['3','2','—','—'],['4','2','50.00','—'],['5','2','50.00','50.00'])),
-      lab(4,'Enter 3. On which line is 75.00 stored? When is it displayed? Move OUTPUT before the calculation and explain what is missing.'),
+      lab(4,'Enter 3. We omit the declarations. Which statement stores 75.00? Which displays it? Move OUTPUT before the calculation. What goes wrong?'),
       {...compare('A quoted string is literal text. An unquoted identifier stands for its stored value. One statement can process data and also display the result.',
         ['Statement','What it does','Screen'],['INPUT Quantity','Read 3','—'],['Total ← Quantity * 25.00','Store the product','—'],['OUTPUT "Total"','Display the literal text','Total'],['OUTPUT "Total", Total','Display the label and the stored value','Total 75'],['OUTPUT Quantity * 25.00','Multiply and display','75']),
         id:'s9-u04--output',title:'What will the customer actually see?'}),
     S(5,'From instructions to pseudocode',trace('Pseudocode expresses the steps of an algorithm in a standard form. Read a length in metres. Convert it to centimetres. Display the result once. Match each verb to a statement.',
       'DECLARE Metres, Cm : REAL\nINPUT Metres\nCm ← Metres * 100\nOUTPUT Cm',table(['Action','Test data'],['Read','1.25 m'],['Multiply','1.25 × 100'],['Display','125']))),
-    S(6,'Selection with IF',trace('Selection chooses a path. A 10% student discount leaves 90% to pay. When Student is TRUE, follow THEN. Otherwise follow ELSE. Both paths continue after ENDIF.',
+    S(6,'Selection with IF',trace('Back at the ticket desk, Subtotal already holds 50.00 for two tickets. Student tells us whether the buyer qualifies for 10% off. IF selects THEN for TRUE, ELSE for FALSE. Both paths reach OUTPUT.',
       'IF Student THEN\n    Total ← Subtotal * 0.90\nELSE\n    Total ← Subtotal\nENDIF\nOUTPUT Total',table(['Subtotal','Student','Output'],['50.00','TRUE','45.00'],['50.00','FALSE','50.00'])),
       lab(6,'Try the same two tickets twice, changing only Student. This version sets Total to the full price first. Why does it work without ELSE?'),
       {...trace('Paid is the amount received (REAL). HasPaid records whether it covers Total (BOOLEAN). Here >= means greater than or equal to. Which test accepts exact payment?',
@@ -152,8 +153,8 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       trace('Insert this inside the valid branch. Start with 5 devices. The first hire costs 18.00, leaving 2.00 change. Which test prevents the second request from reaching this code?',
         'Charge ← Quantity * 4.00 + 10.00\nOUTPUT Charge\nINPUT Paid\nIF Paid >= Charge THEN\n    DevicesLeft ← DevicesLeft - Quantity\n    Successes ← Successes + 1\n    OUTPUT "Confirmed", Paid - Charge\nELSE\n    OUTPUT "Insufficient payment"\nENDIF',
         table(['Quantity','Payment','Left','Hires'],['2','20.00',3,1],['4','Unavailable',3,1],['3','21.00',3,1]),'Track what survives each request'),
-      {...trace('New task. Average only positive readings. For 4, 0, 5, only 4 and 5 qualify. What is the divisor for 0, −1? Check it before dividing.',
-        'IF Count > 0 THEN\n    OUTPUT Total / Count\nELSE\n    OUTPUT "No readings"\nENDIF',table(['Readings','Total','Count','Result'],[['4, 0, 5',9,2,'4.5'],['0, −1',0,0,'No readings']])),
+      {...trace('Average only positive readings. Count is the number of positive readings. You cannot divide by zero. Which two values contribute to 9? Why is there no mean for 0, −1?',
+        'IF Count > 0 THEN\n    OUTPUT Total / Count\nELSE\n    OUTPUT "No readings"\nENDIF',table(['Readings','Total','Count','Result'],['4, 0, 5',9,2,'4.5'],['0, −1',0,0,'No readings'])),
         id:'s9-u20--mean',title:'What if no readings qualify?'},
       task(20,'check'))
   ];
@@ -193,7 +194,7 @@ export function refine(c){
   // A change of purpose must change either the rule or the retained facts.
   steps(1,[
     {title:'Give a method another person could follow',body:'An algorithm specifies operations in order. “Sell tickets” leaves the method open. What can a volunteer actually do?',table:grid(['Action','Trial'],['Read the number','3'],['Multiply by the unit price','3 × 25.00'],['Display the bill','75.00'])},
-    {title:'Keep facts that can change the result',body:'For a receipt, changing blue to red leaves the bill unchanged. For a poster, the same colour matters. Justify each choice by naming its use.',table:grid(['Task','Keep','Why'],['Calculate a bill','Quantity and price','Find the product'],['Print a poster','Colour and title','Match the design'])},
+    {title:'Keep facts that can change the result',body:'For a receipt, changing blue to red leaves the bill unchanged. For a poster, the same colour matters. Justify each choice by naming its use.',table:grid(['Task','Keep','Why'],['Calculate a bill','Quantity and price','Find the product'],['Print a poster','Colour, title and price','Match the advertised design'])},
     {title:'Separate data from actions',body:'A customer cancels two seats. Which facts identify the booking? Which operations change the data?',table:grid(['Retained fact','Action'],['Booking ID','Find the booking'],['Seats booked','Add 2 back to the free seats'],['Contact number','Send a confirmation'])}
   ],[1,1,2,2,3,3,3]);
   unit(1).experimentPrompt='Choose basic cost. Which two facts are essential? Keep your selection, switch to the poster task and predict what is missing.';
@@ -209,6 +210,7 @@ export function refine(c){
     {title:'Check the sign using the meaning of change',body:'Change is the money returned to the buyer. Exact payment returns zero. A negative result for overpayment exposes the reversed subtraction.',table:grid(['Paid','Paid − Cost','Cost − Paid'],['100.00','25.00','−25.00'],['75.00','0.00','0.00'])}
   ],'Subtract the amount due from the payment. Display the stored result.',[1,2,2]);
   // Students see a new diagram when checking their own drawing.
+  unit(7).challenge.answerFlow=surveyFlow;
   unit(7).check={
     prompt:'Draw a flowchart to read Height in cm. Display “Enter” for 120 or more, otherwise “Wait”. End after one message. Write the same rule in pseudocode.',
     answer:'119 must give Wait. Both 120 and 121 give Enter.',
@@ -245,6 +247,9 @@ export function refine(c){
     {title:'Stop as soon as a limit is exceeded',body:'Now scan a production line. Replace the storage limit with a fault limit. Move on after a good item or an allowed fault. Stop on the third fault.',table:grid(['Result','Faults','Action'],['Bad',1,'Continue'],['Good',1,'Continue'],['Bad',2,'Continue'],['Bad',3,'Stop'])}
   ],[1,1,1,1,2,3,3]);
   unit(15).check.prompt='Wait for the first 27. Sum all later values up to but excluding the first 0 after that 27. Draw a flowchart and trace 27, 0 and then 0, 27, 27, 0. Which 27 is added?';
+  // Reuse the worked diagram with separate SVG ids for this second copy.
+  const sentinel=c.lessons.flatMap(l=>l.pastPaperQuestions).find(p=>p.id==='E071').solution.find(a=>a.name==='sentinel-flow');
+  unit(15).check.solutions=[{type:'diagram',html:sentinel.html.replaceAll('paper-E071-','sum-check-')}];
   unit(15).experimentPrompt='After the paper, trace 0, 5, 27, 4, 27, 0. Point to the input that starts the sum and the later input that adds 27.';
   steps(16,[
     {title:'Give a module a test of its own',body:'CheckPlaces receives the request and the free seats. You can test it before payment is written. Which single module should change when a discount changes?',table:grid(['Module','Input','Result'],['CheckPlaces','2 requested, 0 free','FALSE'],['CalculateCharge','2 at 25, student','45.00'],['CompletePayment','50 paid, 45 due','5.00 change'])},

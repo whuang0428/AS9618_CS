@@ -99,8 +99,8 @@
       ['ACC',step>2?24:null,step>2?31:null]
     ],step-1);
     const labels=['Select a location','Copy the address into MAR','Copy the contents into MDR','Load the working register'];
-    const notes=['A register is a small, fast store inside the CPU. Both runs will load the word at address 5. Which register value must be identical in the two runs?',
-      'The Memory Address Register (MAR) selects location 5 in each run. Which two words will return from memory?',
+    const notes=['A register is a small, fast store inside the CPU. Both runs read location 5. What stays the same, the address or the word read?',
+      'Find the Memory Address Register (MAR). It selects location 5 in both runs. Which two words will return?',
       'The Memory Data Register (MDR) holds the word returned by memory. Check that both original words are still there.',
       'The accumulator (ACC) receives a copy from MDR. The data differ, but MAR still holds the same address in both runs.'];
     return '<div class="ar-program-pair">'+memory+registers+'</div><h2>'+labels[step]+'</h2>'+callout(notes[step]);
@@ -288,7 +288,7 @@
       ['Describe stored program','Instructions and data occupy the same main memory. The CPU reads and executes the stored instructions. Loading new instructions changes its task.'],
       ['Describe cooperation','Clock pulses time each step. The CU coordinates transfers with control signals. The ALU performs arithmetic and logic. The IAS holds current instructions and data in fast, volatile RAM.'],
       ['Explain a transfer','Give the source, the bus and the destination. Name the control signal and the value or address on each bus.']
-    ],'For a write: “MAR selects location 6 on the address bus. The CU issues WRITE on the control bus. MDR supplies 42 to memory on the data bus.”');
+    ],'For a write: “MAR selects location 6 on the address bus. The CU issues WRITE on the control bus. MDR holds 42. The data bus carries it to memory.”');
   exercise(1,'lab-scores','A score recorder',3,'A processor stores the score 73 at location 28. State what MAR and MDR must hold before the write. Name the bus that carries 73 and give its direction.',
     ['MAR holds address 28.','MDR holds the value 73.','The data bus carries 73 from the CPU to main memory.'],
     'MAR holds 28 and MDR holds 73. The score travels from the CPU to memory on the data bus.');
@@ -467,7 +467,7 @@
       ['Parallel costs','Communication and shared memory can delay cores. Excess heat can damage components.'],
       ['Clock / data bus','More cycles per second shorten a fixed calculation. A wider bus needs fewer transfers.'],
       ['Cache / RAM','A larger cache can save slower RAM reads on reuse. More address lines select more locations. More RAM keeps more applications resident, reducing disk access.']
-    ],'One core waits while another prepares the key. In deadlock, A holds the printer and needs the scanner. B holds the scanner and needs the printer. Neither releases its device. Which wait could a faster clock shorten? Compare a GPU for graphics.');
+    ],'A waits for B’s calculation. In deadlock, each keeps a device the other needs. Which wait could a faster clock shorten? A graphics processing unit (GPU) brightens many pixels at once. Compare a scalar core.');
   exercise(2,'lab-perf','Two proposed upgrades',4,'A job reads each 192-bit record once. All records arrive at the same transfer rate. Upgrade A changes the data bus from 32 to 64 bits. Upgrade B adds a second core. Each calculation needs the previous result. Calculate both transfer counts and explain which upgrade has a clear benefit here.',
     ['192 ÷ 32 = 6 transfers.','192 ÷ 64 = 3 transfers.','Upgrade A cuts the transfers for each record at the given rate.','The calculations are dependent, so the second core cannot run them in parallel.'],
     'At 32 bits a record needs six transfers. At 64 bits it needs three. A reduces transfer time. The calculations must run in sequence, so B cannot split this part across two cores.');
@@ -479,8 +479,8 @@
     const titles=['Match the plug to the socket','The host detects attachment','The device identifies itself','The operating system loads a driver'];
     const paragraphs=[
       'USB can power a peripheral such as a keyboard. Serial data travel one bit at a time per lane. USB 2.0 is half-duplex. SuperSpeed USB uses separate paths for simultaneous transmission and reception (full-duplex).',
-      'Plug in the keyboard. The host detects a voltage change on the USB connection.',
-      'The keyboard sends its vendor ID, product ID and functions when asked. A headset identifies itself too. For audio it can use synchronous or asynchronous timing.',
+      'The host computer detects a voltage change when you plug in the keyboard. A driver is software that lets the host communicate with a device.',
+      'The host asks the device for its vendor ID, product ID and functions. A keyboard and a headset can have the same plug but report different IDs.',
       'The OS matches the IDs against its device list and loads a suitable driver. The computer can now receive key reports from the keyboard.'
     ];
     return art(usbPhoto,titles[step],paragraphs[step],['Which socket will take a reversible plug? Shape alone does not tell you the data rate.',
@@ -494,7 +494,7 @@
       'An old projector accepts only VGA. A laptop offers only HDMI. The picture needs a compatible digital-to-analogue converter. Where will you send the sound?'));
   summary(2,'ports-summary','Choosing USB, HDMI or VGA',
     ['Connection','What it carries','Use the device requirement'],[
-      [socketLabel('USB','usb-standard-a-type-c-receptacles.jpg','Standard-A and Type-C sockets'),'Serial digital data and power.','USB 2.0 takes turns. SuperSpeed can send and receive together. The host detects attachment, reads device IDs and selects a driver.'],
+      [socketLabel('USB','usb-standard-a-type-c-receptacles.jpg','Standard-A and Type-C sockets'),'Serial digital data and power.','USB 2.0 takes turns. SuperSpeed can send and receive together. IDs help select a driver. A USB headset can then use synchronous or asynchronous timing for audio.'],
       [socketLabel('HDMI','hdmi-type-a-socket-front-d-kuru.jpg','HDMI Type A socket'),'Digital picture and sound on one cable.','A compatible display can receive the picture and its soundtrack together. Digital transmission avoids an analogue conversion.'],
       [socketLabel('VGA','vga-socket-duncan-lithgow.jpg','VGA socket with three rows of five holes'),'Analogue picture with timing signals.','Use a compatible analogue display. Connect speakers separately for sound.']
     ],'DisplayPort also carries digital video and audio. Use USB for reading and writing an optical drive. A disc player can send a film to a TV over HDMI.');
@@ -596,7 +596,7 @@
       if (step===4) {
         return table(['Event','Who responds?','What can run next?'],[
           ['Disk read finishes','The disk handler records that the photo is ready.','The average calculation can resume. The photo viewer can run when scheduled.'],
-          ['Time slice ends','The timer handler invokes the scheduler to choose a task.','The OS can give task B a turn and keep task A’s state for later.'],
+          ['Time slice ends','A time slice is one task’s allotted CPU time. The timer signals its end.','The OS scheduler can run ready task B and keep A’s state for later.'],
           ['Keyboard connects','The USB handler records the change. The OS arranges the device driver.','After setup, applications can receive key reports from the new device.']
         ])+callout('Which example changes the running task? Which two involve input devices or storage?');
       }
@@ -664,7 +664,7 @@
       'The CPU has fetched ADD 5. PC points to address 2. The disk has yet to request service.',
       'The disk raises a request during ADD 5. Which instruction must finish before the CPU can accept it?',
       'The operand is 24. Predict ACC after adding it to 18. The device request remains pending.',
-      'At this boundary the CPU checks the request, its source, priority and enable state. Predict the return state that must be saved.',
+      'The disk interrupt is enabled and has priority over the main program. No other request is pending. Which values must the CPU save to resume?',
       'The CPU saves PC, ACC and the flag on the stack, a last-in, first-out store. Lower-priority requests can be masked.',
       'PC holds the start address of the disk interrupt service routine (ISR). Find the saved return address on the stack.',
       'The handler acknowledges the disk event. Compare live ACC and the zero flag with the saved values. Which copy must be restored?',

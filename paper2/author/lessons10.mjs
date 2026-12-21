@@ -122,7 +122,7 @@ function linkedPanels(withFree){
       `<p>First give Dara the link from Asha to Ben. Then make Asha point to Dara. The existing names stay in their slots.</p>
         ${work('Data[1] ← "Dara"\nNext[1] ← Next[2]\nNext[2] ← 1')}<p>Why would reversing the last two lines create a loop?</p>`,nodes(inserted,[1,2]))),
     panel('Remove a node and reuse its slot',pair(
-      `<p>Remove Dara. Bypass slot 1 before restoring it to the free list. Follow both chains to check that Ben is still reachable.</p>
+      `<p>Bypass Dara in slot 1, then return it to the free list. A diagram preserves the original arrows. In code, save any link you still need before overwriting it.</p>
         ${work('Next[2] ← Next[1]\nNext[1] ← FreeHead\nFreeHead ← 1')}<p>If the first node leaves, update Head instead of a previous node’s link.</p>`,nodes(deleted,[1,2])))
   ];
 }
@@ -287,7 +287,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
         `<p>Writing each name to a file on secondary storage lets a later run recover it.</p>
          ${figure('Register.txt · saved lines','<div class="editor"><span>1</span>Mina<br><span>2</span>Jo<br><span>3</span>Sam</div>','OUTPUT displays a name. WRITEFILE saves it in the open file.')}`)}),
     S(8,'Records and fields',{panels:[
-      trace('One booking needs three related facts. A record groups them under one name. Each named field has its own type. TYPE defines the layout.',
+      trace('A record groups related fields under one name. TYPE defines their layout. A flag records whether a condition holds. Here Paid is TRUE if payment has arrived.',
         'TYPE BookingType\n    DECLARE Code : STRING\n    DECLARE Seats : INTEGER\n    DECLARE Paid : BOOLEAN\nENDTYPE',
         table(['Field','Example','Type'],['Code','"0072"','STRING'],['Seats','3','INTEGER'],['Paid','FALSE','BOOLEAN']),'Define a record type'),
       trace('DECLARE creates a record variable of this type. Use a dot to select one field. When payment arrives, which line changes Paid without touching the code or quantity?',
@@ -307,7 +307,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
       ]},
       {id:'booking-array-elements--indirect',title:'Which element changes?',panels:[
         panel('Read an index from the array',pair(
-          `I starts at 1. Read A[I] before changing I. Which value replaces I?${work('I ← 1\nI ← A[I]\nA[I] ← 9')}`,
+          `Use a new array A[1:3] containing 3, 1, 2. I starts at 1. Read A[I] before changing I. Which value replaces I?${work('I ← 1\nI ← A[I]\nA[I] ← 9')}`,
           figure('Before reading A[I]',strip([3,1,2],1,[0,1,2],{0:'I = 1'}),'Predict which cell will receive 9.'))),
         panel('Recalculate the index before writing',pair(
           `A[1] gave 3. I now holds 3, so the final statement replaces A[3].${work('I ← 3\nA[3] ← 9')}`,
@@ -334,7 +334,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
         'Best ← 1\nFOR I ← 2 TO 3\n    IF A[I] < A[Best] THEN\n        Best ← I\n    ENDIF\nNEXT I',
         table(['I','A[I]','Best with <','Best with <='],[1,8,1,1],[2,3,2,2],[3,3,2,3]),'First or last minimum?')},task(14)),
     S(17,'Two-dimensional arrays',{html:seatMap()},
-      lab(16,'New task. Scores stores an integer score for each of two teams in three rounds. A row is a team. A column is a round. Which index restarts for team 2?'),
+      lab(16,'Scores holds two teams’ scores over three rounds. The outer loop picks a row (team). The inner loop visits each column (round) in that row. Which index restarts for team 2?'),
       {id:'booking-two-dimensional-choice--bounds',...compare('Write one pair of bounds for each index. Count both endpoints of each range separately, then multiply the two counts.',
         ['Grid','Rows','Columns','Cells'],['Seats[1:3, 1:4]','3 − 1 + 1 = 3','4 − 1 + 1 = 4','12'],['Grid[0:1, 0:2]','1 − 0 + 1 = 2','2 − 0 + 1 = 3','6']),title:'Count cells from the bounds'},
       write('matrix'),
@@ -348,10 +348,10 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
       ]}),
     S(19,'Linear search',note('Compare elements from index 1 until a match or the end. Return −1 for a miss. In unsorted data, a larger value cannot rule out a match later. Binary search needs sorted data so a middle value can rule out half the list.',
       show(18)),lab(19,'Predict the index for target 3. Try 9, then trace the final test. Why is Values[6] never read?'),write('search'),
-      {id:'booking-linear-search-method--first',...trace('A function sends its result back with RETURN. Compare this FOR loop with the earlier WHILE loop. Trace a second 3. Which IF protects the first match? How many values are still read?',
+      {id:'booking-linear-search-method--first',...trace('This FOR loop scans four cells. Found now stores the index, as Position did in WHILE. RETURN sends that index back. Which IF protects the first match? How many cells are read?',
         'Found ← -1\nFOR I ← 1 TO 4\n    IF A[I] = 3 THEN\n        IF Found = -1 THEN\n            Found ← I\n        ENDIF\n    ENDIF\nNEXT I\nRETURN Found',
         table(['I','A[I]','Found'],[1,8,'−1'],[2,3,2],[3,5,2],[4,3,2]),'Remembering a match or stopping early?')}),
-    S(22,'Bubble sort',note('Compare adjacent times, moving the larger one to the right. A runner’s ID must stay attached to the time. Which two rows should swap first?',
+    S(22,'Bubble sort',note('Start at the top and compare adjacent rows in order. Move the larger time down with its runner’s ID. Which two rows should swap first?',
       table(['Position','Time','Runner ID'],['1','6','A'],['2','2','B'],['3','6','C'],['4','1','D'])),
       {id:'booking-bubble-pass--swap',...trace('Save the original left value before copying the right one. Trace the temporary duplicate in the middle row. What would be lost without Temp?',
         'Temp ← A[1]\nA[1] ← A[2]\nA[2] ← Temp',
@@ -375,7 +375,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
       trace('Test EOF before reading. READFILE replaces Name with the next line and advances the read position. An empty file skips the entire loop.',
         'DECLARE Name : STRING\nOPENFILE "Names.txt" FOR READ\nWHILE NOT EOF("Names.txt")\n    READFILE "Names.txt", Name\n    OUTPUT Name\nENDWHILE\nCLOSEFILE "Names.txt"',
         table(['Next line','EOF','Read into Name'],[1,'FALSE','"Asha"'],[2,'FALSE','""'],[3,'FALSE','"Ben"'],['None','TRUE','No read']),'Follow the file position'),
-      {...compare('Only the sender can check the file for EOF. It sends each line, then <END>. A blocking receive waits for a message. A delay can occur between any two messages.',
+      {...compare('A sends each line of Names.txt to B, then the reserved message <END> at EOF. B writes a new copy. B cannot open A’s file to check EOF. A blocking receive waits for a message.',
         ['Received','Receiver action'],['Asha','Write the line.'],['Empty string','Write a blank line.'],['Ben','Write the line.'],['<END>','Close the file. Omit the marker.'],['Delay at any stage','Wait or retry after a timeout.']),title:'How does a receiver know when to stop?'}
       ]},lab(26,'Open for READ. Check EOF before each read, including the blank line and the check after Ben. Close the file. Compare APPEND and WRITE using Reset between trials.'),
       {id:'booking-file-read-eof--record',title:'One record, several lines',html:pair(
@@ -418,7 +418,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
       {paperTask:{prompt:'A stack contains A, B, C from bottom to top. A queue is empty. Both can hold three items. Trace the two loops. Give the queue order after loop 1 and the new stack top after loop 2.',
         code:'WHILE NOT StackEmpty()\n    Item ← Pop()\n    CALL Enqueue(Item)\nENDWHILE\nWHILE NOT QueueEmpty()\n    Item ← Dequeue()\n    CALL Push(Item)\nENDWHILE',
         answer:'Loop 1 removes C first. The queue from front to rear is C, B, A. Loop 2 pushes C, then B, then A. The stack from bottom to top is C, B, A. Its new top is A.'},title:'Transfer items between two structures'},
-      lab(42,'Book seat 2 for Chen. Request it for Jo, then repeat Jo. Predict how many undo entries exist. Cancel seat 2, then undo that cancellation. Who is waiting?'),
+      lab(42,'If a seat is taken, add the new applicant to the queue. Reject repeat requests. Each change, including joining the queue, adds one undo entry. Cancellation seats the first in line. Request seat 2 for Chen, Jo, then Jo again. How many undo entries? Cancel seat 2, then undo. Who waits?'),
       {id:'booking-combine-indexed--rear',title:'Read the pointer convention',html:pair(
         `<p>A and B occupy slots 0 and 1. There is space for C. Two programs use the name Rear differently. Which line writes C?</p>
         ${figure('Same contents in both queues',strip(['A','B',null,null],0,[0,1]),'In both examples C belongs in slot 2.')}`,

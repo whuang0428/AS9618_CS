@@ -383,8 +383,8 @@
         },
         {
           "title": "Keep real division separate from whole-group counting",
-          "body": "The / operator gives real division: 7 / 2 is 3.5. Dividing a booking total by its positive seat count gives a per-seat amount. A divisor must not be zero.",
-          "code": "DECLARE Seats : INTEGER\nDECLARE Price, Fee, Total : REAL\nSeats <- 3\nPrice <- 12.50\nFee <- 2.00\nTotal <- Seats * (Price + Fee)\nOUTPUT Total"
+          "body": "The / operator gives real division. For three seats, the total is 43.50. Dividing 43.50 by 3 gives 14.50 per seat. Never divide by zero.",
+          "code": "DECLARE Seats : INTEGER\nDECLARE Price, Fee, Total : REAL\nSeats <- 3\nPrice <- 12.50\nFee <- 2.00\nTotal <- Seats * (Price + Fee)\nOUTPUT Total\nOUTPUT Total / Seats"
         },
         {
           "title": "Check percentages and approximate results",
@@ -735,7 +735,7 @@
       ],
       "worked": {
         "title": "Evaluate and then simplify for every input",
-        "setup": "Seats is 3, Available is 4 and Paid is TRUE. Consider the general rule (Free OR NOT Free) AND Paid.",
+        "setup": "First test Seats = 3, Available = 4 and Paid = TRUE. Separate task. Free is any Boolean flag. Simplify (Free OR NOT Free) AND Paid for all inputs.",
         "steps": [
           {
             "title": "Substitute one booking",
@@ -1055,14 +1055,18 @@
       ],
       "worked": {
         "title": "Count a non-one starting range",
-        "setup": "Change the header to FOR Index <- 2 TO 5.",
+        "setup": "Change only line 1 to FOR Index <- 2 TO 5. How often does each OUTPUT run?",
         "steps": [
           {
             "title": "List the body values",
+            "codeLabel": "Original program",
+            "code": "FOR Index <- 1 TO 3\n    OUTPUT Index\nNEXT Index\nOUTPUT \"All slots complete\"",
             "body": "The body uses 2, 3, 4 and 5, giving four executions. For a step of 1 and an increasing valid range, the count is End - Start + 1."
           },
           {
             "title": "Keep the final output outside",
+            "codeLabel": "After the change",
+            "code": "FOR Index <- 2 TO 5\n    OUTPUT Index\nNEXT Index\nOUTPUT \"All slots complete\"",
             "body": "All slots complete appears once after all four body executions. Moving it inside would print it four times."
           }
         ],
@@ -2325,7 +2329,7 @@
         },
         {
           "title": "Let the supplied definition settle differences",
-          "body": "The original paper insert for the following task defines its own functions and permits a CHAR and a one-character STRING to be used interchangeably where stated. That permission belongs to the supplied contract; do not assume every language or every routine makes the same allowance."
+          "body": "The E089 insert allows a CHAR and a one-character STRING to be used interchangeably where stated. The next examples use separate routines defined here."
         },
         {
           "title": "Check before converting",
@@ -2341,7 +2345,7 @@
         },
         {
           "title": "Match the inner result to the next parameter",
-          "body": "For the supplied conversions, NUM_TO_STR(INT(68.7)) gives \"68\". CHR(INT(68.7)) gives a character that can stand for a one-character string only when allowed. A case conversion on numeric text leaves the digits unchanged. For an integer result, LENGTH(LEFT(\"ID72\", 2)) gives 2 while STR_TO_NUM(RIGHT(\"ID72\", 2)) gives 72."
+          "body": "LEFT returns the requested number of characters from the start. NUM_TO_STR(INT(68.7)) gives \"68\". CHR(INT(68.7)) gives a character that can stand for a one-character string only when allowed. A case conversion on numeric text leaves the digits unchanged. For an integer result, LENGTH(LEFT(\"ID72\", 2)) gives 2 while STR_TO_NUM(RIGHT(\"ID72\", 2)) gives 72."
         }
       ],
       "worked": {
@@ -3218,7 +3222,7 @@
         },
         {
           "title": "Avoid repeated calls with fixed arguments",
-          "body": "A loop chooses a short or long display label on every pass. If both formatting functions depend only on the unchanged name and have no side effects, calculate both labels once before the loop and store them in local variables. Use those values in the branches. If the name changes, a saved label becomes stale."
+          "body": "A loop chooses a short or long label. Compute both once if they depend only on an unchanged name and have no side effects. A side effect is a change beyond the return value, such as updating a record or printing a message. Would fewer calls change the output?"
         }
       ],
       "worked": {
@@ -3308,7 +3312,7 @@
         },
         {
           "title": "Verify the digit using a string traversal",
-          "body": "The last character is the supplied check digit. Keep it out of the sum. In the numeric version separate it with MOD 10 and work on the remaining value DIV 10. A swap from 5072 to 7052 preserves the sum. Passing validation cannot prove accuracy.",
+          "body": "NUM_TO_STR(5072) gives the text \"5072\". STR_TO_NUM converts each digit back to a number for addition. Compare the sum MOD 10 with the last digit, which is excluded from the sum. Why does 7052 also pass?",
           "code": "FUNCTION DigitOK(Value : INTEGER) RETURNS BOOLEAN\n    DECLARE Digits : STRING\n    DECLARE I, Total, Given : INTEGER\n    Digits <- NUM_TO_STR(Value)\n    Given <- STR_TO_NUM(RIGHT(Digits, 1))\n    Total <- 0\n    FOR I <- 1 TO LENGTH(Digits) - 1\n        Total <- Total + STR_TO_NUM(MID(Digits, I, 1))\n    NEXT I\n    RETURN (Total MOD 10) = Given\nENDFUNCTION"
         },
         {
@@ -3512,7 +3516,7 @@
         },
         {
           "title": "Use a complete inline version to verify the structure",
-          "body": "Before extracting subprograms, check the full inline logic. This makes each loop’s responsibility visible and gives a reference behaviour for the modular version.",
+          "body": "Check the loops before extracting subprograms. This trace uses prepared inputs and omits prompts. Compare the accepted bookings and totals with the modular version.",
           "code": "DECLARE Index, Seats, Total, Groups : INTEGER\nTotal <- 0\nGroups <- 0\nFOR Index <- 1 TO 3\n    REPEAT\n        INPUT Seats\n    UNTIL (Seats >= 1) AND (Seats <= 6)\n    Total <- Total + Seats\n    IF Seats >= 3 THEN\n        Groups <- Groups + 1\n    ENDIF\nNEXT Index\nOUTPUT Total, Groups"
         },
         {
@@ -4081,7 +4085,7 @@
         },
         {
           "id": "S11-L03-Q4",
-          "prompt": "Explain why (Value >= 10) OR (Value <= 20) is unsuitable for accepting only integers from 10 to 20 inclusive. Give an input below and above the interval, then correct the condition.",
+          "prompt": "Value is declared as INTEGER. Only 10 to 20 inclusive are allowed. Explain why (Value >= 10) OR (Value <= 20) fails this range check. Give an input below and above the interval, then correct the condition.",
           "objectiveIds": [
             "S11.02.A04"
           ],

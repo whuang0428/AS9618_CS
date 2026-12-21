@@ -68,7 +68,12 @@
       find(lab, 'values').closest('label').hidden = !['loop', 'two-stage'].includes(variantName);
       if (first) find(lab, 'values').value = lab.dataset.values ?? (variantName === 'two-stage' ? '0, 5, 27, 4, 27, 0' : '2, 3, 1');
     }
-    if (kind === 'abstraction' && first && Object.hasOwn(M.purposes, lab.dataset.variant)) find(lab, 'purpose').value = lab.dataset.variant;
+    if (kind === 'abstraction') {
+      if (first && Object.hasOwn(M.purposes, lab.dataset.variant)) find(lab, 'purpose').value = lab.dataset.variant;
+      find(lab, 'purpose-note').textContent = value(lab, 'purpose') === 'poster'
+        ? 'The poster shows the event name and ticket price on a coloured background. Which facts must you keep?'
+        : 'Select the facts needed for the chosen purpose.';
+    }
     if (kind === 'modules' && first && ['return', 'display'].includes(lab.dataset.variant)) find(lab, 'mode').value = lab.dataset.variant;
     if (kind === 'refinement') {
       const task = value(lab, 'variant');
@@ -186,7 +191,7 @@
     let summary = '';
     if (step === run.frames.length - 1 && lab.dataset.s9Lab === 'conditions') summary = `<p class="s9-lab-note"><strong>${run.result === run.correct ? 'This input agrees with the availability rule.' : 'Counterexample: this expression disagrees with the availability rule.'}</strong> The actual request should be ${run.correct ? 'accepted' : 'rejected'}. ${value(lab, 'operator') === 'NOT' ? 'The negated expression answers “Is this request invalid?”; it is not an acceptance condition.' : 'One agreeing example does not establish that an expression works for every input.'}</p>`;
     if (step === run.frames.length - 1 && ['loops', 'representations'].includes(lab.dataset.s9Lab) && run.iterations !== undefined) summary += `<p class="s9-lab-note">${run.iterations} body ${run.iterations === 1 ? 'entry' : 'entries'}; ${run.inputsRead} ${run.inputsRead === 1 ? 'input' : 'inputs'} read. ${run.waiting ? 'Paused: another input is required.' : 'Execution finished.'}</p>`;
-    show(lab, `<p class="s9-step-reason">${esc(frame.explanation)}</p><div class="s9-lab-grid s9-combined">${display}<section class="lab-trace${transpose ? ' is-compact' : ''}">${trace}<p class="s9-output-console"><strong>Output</strong>  ${frame.output.length ? frame.output.map(esc).join(' · ') : 'No output yet'}</p>${summary}</section></div>`);
+    show(lab, `<p class="s9-step-reason">${esc(frame.explanation)}</p><div class="s9-lab-grid s9-combined">${display}<section class="lab-trace${transpose ? ' is-compact' : ''}">${trace}<p class="s9-output-console"><strong>Output</strong>  ${frame.output.length ? frame.output.map(esc).join('<br>') : 'No output yet'}</p>${summary}</section></div>`);
     status(lab, `Step ${step + 1} / ${run.frames.length} · ${frame.statement}`);
     if (lab.querySelector('.s9-lab-flow')) {
       const chart = document.createElement('button');

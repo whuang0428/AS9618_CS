@@ -78,3 +78,23 @@ test('Every Paper 1 objective is taught before its first check in the live deck 
   assert.equal(evidence.size,328);
   assert.deepEqual({slides,questions,checks,extra},{slides:823,questions:255,checks:68,extra:43});
 });
+
+test('Paper 1 review supplies the logic task before the folded check and keeps the RLE row separate',()=>{
+  const review=courseV3Lessons[47];
+  const unit=review.units.find(u=>u.syllabusId==='REVIEW-1-3');
+  const prompt=unit.teachingBlocks.find(b=>b.text?.includes('Z = (NOT P OR Q) XOR (R NOR Q)'));
+  assert.ok(prompt);
+  const html=read('web/course-v3/lesson-048/index.html').toString();
+  const question=html.indexOf(prompt.text);
+  const reveal=html.indexOf('<details class="unit-extension">',question);
+  assert.ok(question>=0 && reveal>question);
+  const table=unit.extensions[0].materials[0];
+  const rows=Array.from({length:8},(_,i)=>{
+    const [p,q,r]=i.toString(2).padStart(3,'0').split('').map(Number);
+    const left=Number(!p||q),right=Number(!(r||q));
+    return [p,q,r,left,right,left^right].map(String);
+  });
+  assert.deepEqual(table.rows,rows);
+  assert.match(review.practice[1].prompt,/separate monochrome row of 18 pixels, one bit per pixel/);
+  assert.match(review.practice[1].answerPoints.at(-1),/27 bits.*9 bits/);
+});

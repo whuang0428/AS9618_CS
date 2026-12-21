@@ -118,7 +118,7 @@
         });
       }
       const notes=[
-        'Start each row from the same byte. Predict the highlighted incoming bit for each first move.',
+        'Logical shifts and arithmetic left insert 0. Cyclic shifts wrap. Predict each marked bit.',
         'Compare the first six results. Shift each result one more place in the same direction.',
         'Compare the three right shifts. Zero enters, the sign is copied, or the outgoing bit wraps around.'
       ];
@@ -137,10 +137,10 @@
       const rows=actions.map(([goal,op,mask])=>{
         const maskBits=[...byte(mask)].map((bit,i)=>step>=2 || (step===1 && i===7-s.bit) ? bit : '?').join('');
         const output=step===3?bitResult(s.word,op,1,mask).bits:'????????';
-        return [goal+(step?' · '+op:''),markedBits(maskBits,s.bit),markedBits(output,s.bit)];
+        return [goal+' · '+op,markedBits(maskBits,s.bit),markedBits(output,s.bit)];
       });
       const notes=[
-        'Pair each ACC bit with the mask bit in its column. Each row starts with the same ACC. Which mask bit selects the highlighted column?',
+        'Use the same ACC each time. Choose 0 or 1 for each highlighted mask bit. For Clear, which AND input gives 0 for either ACC bit?',
         'OR with 1 sets the bit. AND with 0 clears it. XOR with 1 flips it. AND with 1 copies it for a test.',
         'To preserve the other bits, use 0 for OR and XOR, or 1 for AND. For a test, clear every other bit in the copy. Predict the four results.',
         'The test gives '+(s.word & selected)+'. A nonzero result means bit '+s.bit+' was set. Try 10101011 with target 3. OR 1 keeps that 1 while XOR 1 flips it to 0.'
@@ -174,6 +174,7 @@
   }
   function lightCircuit(f) {
     const transfer=f.phase==='read'?'READ':f.written?'WRITE':'Idle';
+    const data=transfer==='Idle'?'—':byte(f.device);
     const row=(name,value,y)=>{
       const digits=value==null?'————————':byte(value);
       return '<g data-byte="'+name+'" transform="translate(6 '+y+')">'+[...digits].map((bit,i)=>
@@ -190,12 +191,12 @@
       '<g transform="translate(330 '+(desk?165:63)+')">'+lampGraphic(on,desk)+
       '<text y="23">'+(desk?'Desk · b1':'Bedside · b0')+'</text><text class="lamp-state" y="42">'+(on?'ON':'OFF')+'</text></g></g>';
     return '<svg class="lamp-scenes" viewBox="0 0 400 213" role="img" aria-label="ACC '+(f.acc==null?'unset':byte(f.acc))+
-      '. Data bus '+transfer+'. Interface at 900 holds '+byte(f.device)+'. Desk light '+(f.deskOn?'on':'off')+'. Bedside light '+(f.bedsideOn?'on':'off')+'.">'+
+      '. Control signal '+transfer+'. Data bus '+data+'. Interface at 900 holds '+byte(f.device)+'. Desk light '+(f.deskOn?'on':'off')+'. Bedside light '+(f.bedsideOn?'on':'off')+'.">'+
       '<text x="118" y="15">CPU · ACC</text><g data-bus="'+transfer+'">'+lines+'</g>'+
       row('acc',f.acc,39)+row('port',f.device,127)+'<text x="87" y="180">Interface 900</text>'+
       lamp(true,f.deskOn)+lamp(false,f.bedsideOn)+'</svg>'+
       '<div class="lamp-note"><p class="bit-instruction"><code>'+(f.phase==='start'?'Initial state':f.instruction)+'</code> '+(f.phase==='start'?'Which lamp is on?':f.title)+'</p>'+
-      '<p>Data bus <b>'+transfer+'</b></p><p class="bit-reading">'+(f.phase==='start'?
+      '<p>Control signal <b>'+transfer+'</b> · Data bus <b>'+data+'</b></p><p class="bit-reading">'+(f.phase==='start'?
         'Trace b1 and b0 from the interface to the lamps. Will reading a copy into ACC change either light?':f.message.replaceAll(';','.'))+'</p></div>';
   }
   const lightFrames = s => modelFrames({type:'deviceControl',config:{control:s.control,desk:s.desk,repeats:s.control==='toggle'?2:1}});

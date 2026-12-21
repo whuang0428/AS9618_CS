@@ -65,7 +65,7 @@
         ['Follow the data out','The consumer reads at its own rate. An interrupt is a device signal requesting processor attention. A full buffer can signal the processor to pause sending.'],
       ])+model('An empty printer buffer can trigger an interrupt requesting another burst from the processor. A camera can buffer recent frames for rewind and overwrite the oldest frames as new ones arrive.')+
       prompt('A headset plays frames faster than they arrive. Which device should request more data, and when?')},
-    {id:'buffer-transfer-task',unit:3,title:'A display receives a burst',task:{marks:3,prompt:'Six blocks arrive together at an empty display buffer. It holds six blocks. The display takes two blocks per second. How many remain after two seconds? Wait until the buffer is empty. Eight blocks arrive together. Explain how a larger buffer would help.',
+    {id:'buffer-transfer-task',unit:3,title:'A display receives a burst',task:{marks:3,prompt:'Six blocks fill a display buffer. This display removes two blocks together at the end of each second. How many remain in the buffer after two seconds? Wait until the buffer is empty. Eight blocks arrive together. Explain how a larger buffer would help.',
       points:['Two seconds remove 2 × 2 = 4 blocks, leaving 6 − 4 = 2.','An eight-block buffer could accept all eight blocks immediately.','The display would still take two blocks per second.'],
       sample:'Two blocks remain after two seconds. With capacity for eight, the sender could pass the whole next burst into an empty buffer without waiting. The display would still remove two blocks per second.'}},
     window.DeviceScenes.camera,

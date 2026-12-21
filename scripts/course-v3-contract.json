@@ -1352,7 +1352,7 @@
           "coreExplanation": [
             "A till stores prices in decimal digits with two places for cents. A discount is $0.10.",
             "The till knows where the decimal point goes. If it applies the discount three times, what decimal digits should appear?",
-            "Binary places after the point mean ½, ¼, ⅛ and so on. One tenth is 0.000110011…₂. The 0011 repeats, so a fixed number of bits rounds the amount. BCD stores the digits exactly. Storing 10 as a whole number of cents is exact too."
+            "The fraction 0.2 returns, so 0011 repeats. One tenth is 0.000110011…₂. Fixed binary places require rounding. BCD digits or whole cents store $0.10 exactly."
           ]
         },
         {
@@ -1421,7 +1421,7 @@
             "title": "Two’s complement and fixed-width addition"
           },
           "coreExplanation": [
-            "Can an ordinary adder give 3 + (−3) = 0? Find a code that leaves 0000 when added to 0011. First try 15 + 1. Carry each pair to the left. The register stores only the last four bits.",
+            "Can an ordinary adder give 3 + (−3) = 0? Find a code that leaves 0000 when added to 0011. Try 15 + 1. Two ones in one column make one unit in the column to its left. Carry that unit and write what remains. Keep four bits.",
             "Start in the units column on the right. Predict its result bit.",
             "1s column: 1 + 1 + carry 0 = 2. Write 0 and carry 1.",
             "2s column: 1 + 0 + carry 1 = 2. Write 0 and carry 1.",
@@ -2030,7 +2030,7 @@
           },
           "coreExplanation": [
             "Overflow occurs when the exact result falls outside the range of the available bits.",
-            "Four-bit 1111 + 0001 gives a carry. Unsigned 15 + 1 overflows, but −1 + 1 fits in two’s complement."
+            "Four-bit 1111 + 0001 gives a carry. Unsigned 15 + 1 overflows, but −1 + 1 fits in two’s complement. For the next question use unsigned eight-bit addition. Show the carries and check the range."
           ]
         }
       ],
@@ -3641,7 +3641,7 @@
             "title": "Analogue-to-digital sound conversion"
           },
           "coreExplanation": [
-            "A microphone turns sound into a continuously varying voltage. An analogue-to-digital converter (ADC) samples its amplitude at regular intervals. Here it encodes the nearest of four levels.",
+            "A microphone turns sound into a varying voltage, shown on a scale from 0 to 1. An analogue-to-digital converter (ADC) samples every millisecond (1 ms = 0.001 s) and encodes the nearest level.",
             "Start at 0 ms. Which available level is closest to 0.62?",
             "Rounding to an available level is quantisation. Which code represents ⅔?",
             "The first two bits are 10. Encode the next two readings on paper.",
@@ -3663,8 +3663,8 @@
             "title": "Sound sampling on a waveform"
           },
           "coreExplanation": [
-            "Read time from left to right and amplitude from bottom to top. Each horizontal line marks an available amplitude.",
-            "Sampling rate counts measurements per second. Sampling resolution sets the bits per sample. Predict which control changes the spacing in time and which adds more possible heights."
+            "Each horizontal line marks an available amplitude. At 4 Hz all four readings are 0.5. Halfway between levels, this recorder rounds up.",
+            "Rate sets samples per second. Resolution sets bits per sample. Which control changes the time gaps? Which adds more heights?"
           ]
         },
         {
@@ -3681,7 +3681,7 @@
           "coreExplanation": [
             "A test signal rises and falls twice per second. Both settings on our recorder use the same four amplitude levels.",
             "Keep the bits per sample fixed. Predict the effect of taking readings twice as often.",
-            "The recorded codes look constant. What could have happened between them?",
+            "Each 0.5 rounds up to ⅔, code 10. The codes look constant. What could have happened between samples?",
             "The extra readings catch a peak and a trough. The waveform follows the original more closely in time. The two-bit amplitude steps stay the same."
           ]
         },
@@ -3718,8 +3718,8 @@
             "title": "Sound sampling rate and resolution"
           },
           "coreExplanation": [
-            "At 8 kHz, switch from 8 to 16 bits. How does the rounding error change?",
-            "At 16 bits, compare the chime at 48 and 4 kHz. This demo filters out higher tones at the lower rate. Where is the high ringing clearer?"
+            "Signed levels at 2 bits are −1, −0.5, 0 and 0.5. At 8 bits the spacing is 1/128. At 8 kHz compare 8-bit and 16-bit errors.",
+            "At 16 bits, listen at 48 then 4 kHz. At 4 kHz high tones are filtered out."
           ]
         },
         {
@@ -4063,7 +4063,7 @@
             "title": "Compression methods by file type"
           },
           "coreExplanation": [
-            "Short runs can cost more in counts than they save. Try RLE on BBBBAAB. Would you remove inaudible sounds from a bat research archive? Why?"
+            "Short runs can cost more in counts than they save. Try RLE on BBBBAAB. Researchers measure calls above human hearing. Would you remove those frequencies from a bat research archive? Why?"
           ]
         }
       ],
@@ -5374,8 +5374,8 @@
           },
           "coreExplanation": [
             "A bus uses relatively little cable. A break in the backbone can disrupt the segment, so many devices can lose communication together.",
-            "The main cable is the backbone. A terminator at each end absorbs signals to prevent reflections.",
-            "This is unicast, a frame addressed to one interface. B and C both see the signal on the shared bus. Each checks the destination address.",
+            "Each computer has a network interface connecting it to the main cable, the backbone. A terminator at each end absorbs signals to prevent reflections.",
+            "Each interface has a local address. Unicast sends a frame to one address. B and C both see the signal and check the destination.",
             "If C starts sending while A is transmitting, signals can overlap. All devices share this channel."
           ]
         },
@@ -5489,7 +5489,7 @@
             "title": "Bus, star, mesh and hybrid paths compared"
           },
           "coreExplanation": [
-            "Draw and label a star using only two tablets and a wireless router. Each tablet connects to the centre. Where do the links meet?"
+            "Draw and label a star using two tablets and a wireless router. Its access point is built in."
           ]
         }
       ],
@@ -6467,7 +6467,7 @@
             "title": "Wired and wireless access in one LAN"
           },
           "coreExplanation": [
-            "At the workbench the scanner sends large files over its own cable to the switch. Among the shelves the handheld can move within the access point’s radio coverage. Both clients use the same stock server."
+            "Ethernet sets rules for sending frames on a wired LAN over copper or fibre. The fixed scanner has its own cable to the switch. The handheld can move within radio coverage. Both use the stock server."
           ]
         },
         {
@@ -7024,8 +7024,7 @@
             "title": "Router network interfaces"
           },
           "coreExplanation": [
-            "The LAN ports share a local network. The WAN port faces the provider.",
-            "A router uses the destination IP (Internet Protocol) address to choose the exit. A home gateway may also lease private addresses to local devices for a time and use one shared public address online (NAT)."
+            "A frame uses the MAC address of the next local interface. Inside it, the packet carries the IP (Internet Protocol) address of the final destination. The router uses that IP address to choose the exit."
           ]
         },
         {
@@ -7512,7 +7511,7 @@
         {
           "after": "lan-hardware-summary",
           "objective": "S2.10.A02",
-          "prompt": "A laptop sends one frame within its LAN and a packet to another network. Which device forwards each?"
+          "prompt": "A laptop and a printer use separate ports on a switch linked to a router. Which device uses a MAC address to forward a frame to the printer? Which uses IP to choose the next hop to another network?"
         }
       ]
     },
@@ -8173,7 +8172,7 @@
           },
           "coreExplanation": [
             "A carrier wave carries data on the phone line. One rise and fall makes a cycle. The modem changes the frequency (modulation). Count the cycles in each equal time slot for 010.",
-            "At the receiving end the modem demodulates the signal to recover digital data. Use the model key to predict all three received bits.",
+            "A new message arrives with a different waveform. The receiving modem demodulates it to recover the bits. Use the key to predict all three bits.",
             "Four, two, four cycles give 101. Real modems use more complex signalling. The waveform illustrates one way to represent the bits."
           ]
         },
@@ -8912,7 +8911,7 @@
           },
           "coreExplanation": [
             "Two separate organisations can reuse a private IPv4 address. It identifies an interface inside its own network. Internet routers do not forward traffic globally to this private address.",
-            "Now a laptop in Studio A requests a web page. It uses the gateway’s private address. The gateway replaces the laptop’s source IP with its public IP (NAT) and maps the reply back.",
+            "The laptop sends a frame to the gateway. The web server is the packet’s destination. Network address translation (NAT) replaces the laptop’s private source IP with the gateway’s shared public address and maps the reply back.",
             "A firewall can control allowed connections; authentication controls who may use a service. Address scope alone does not guarantee protection."
           ]
         },
@@ -8929,7 +8928,7 @@
           },
           "coreExplanation": [
             "A static assignment keeps the chosen address stable. Computers can keep using the same configured printer address.",
-            "With dynamic allocation a service such as DHCP leases an address from a pool. Reusing addresses and automating setup helps with changing visitors."
+            "With dynamic allocation, a home gateway can use DHCP to lease private addresses from a pool. An address can be reused when the lease expires."
           ]
         },
         {
@@ -9379,7 +9378,7 @@
         {
           "after": "ip-interface",
           "objective": "S2.15.A03",
-          "prompt": "Can one laptop have different addresses on Wi-Fi and Ethernet at the same time? Explain."
+          "prompt": "Can one laptop have different IP addresses on Wi-Fi and Ethernet at the same time? Explain."
         }
       ]
     },
@@ -9755,12 +9754,12 @@
         {
           "after": "hardware-roles-summary",
           "objective": "S3.01.A01",
-          "prompt": "Why does an automatic light need a sensor even if it has a stored program?"
+          "prompt": "A lamp must come on whenever the room gets dark, even at midday. A sensor measures the light level. Why does the stored program need this input?"
         },
         {
           "after": "hardware-roles-summary",
           "objective": "S3.01.A02",
-          "prompt": "A timer reaches zero but has no display or buzzer. What is missing?"
+          "prompt": "A timer reaches zero, but the user sees, hears and feels no change. What kind of device could alert the user? Give an example."
         }
       ]
     },
@@ -9973,7 +9972,7 @@
           },
           "coreExplanation": [
             "Moving-coil speaker · illustrative cutaway From stored numbers to current A digital-to-analogue converter (DAC) converts stored samples into a varying analogue signal. An amplifier provides current strong enough to drive the speaker. Locate 1 cone, 2 voice coil and 3 fixed magnet.",
-            "Moving-coil speaker · illustrative cutaway Current moves the coil The varying current in the voice coil produces a changing magnetic field. Its interaction with the fixed magnet exerts a force on the coil. As the current reverses, what happens to the force?",
+            "Moving-coil speaker · illustrative cutaway Current moves the coil The coil’s magnetic field interacts with the fixed magnet. Reversing the current reverses the force on the coil. The coil first pushes the cone forwards. Which way will it push when the current reverses?",
             "Moving-coil speaker · illustrative cutaway The cone moves the air The coil moves backwards and forwards with the changing force. The attached cone moves too, making pressure waves in the surrounding air. If the cone detaches, which link from electrical signal to sound is broken?"
           ]
         },
@@ -11784,7 +11783,7 @@
             "title": "Monitoring and control systems compared"
           },
           "coreExplanation": [
-            "Question Monitoring Closed-loop control What is sensed? A sensor measures a physical condition. A sensor measures the condition being regulated. What happens to the reading? The system can display it, log it or give a warning. The controller compares it with a rule and commands an actuator. What changes next? A warning leaves correction to a person. No actuator regulates the measured condition. The action can change the condition. A fresh measurement guides the next action. Justify the classification. A camera monitors animal movement and controls recording automatically. Filming does not regulate movement. In the tank, heating changes the next temperature reading. Which is closed-loop control of the measured condition?"
+            "Question Monitoring Closed-loop control What is sensed? A sensor measures a condition. A sensor measures the condition under control. What happens to the reading? Display, log or trigger an alert. Use a rule to control an actuator. What changes next? A person may act on the alert. The action can change the condition. Measure again to decide what to do. Justify the classification. A camera monitors animal movement and controls recording. Filming leaves movement unchanged. A motor moves a parcel clear of a beam. The restored beam stops the motor. Which action affects the next reading?"
           ]
         }
       ],
@@ -13223,7 +13222,7 @@
       "independentChecks": [
         {
           "after": "table-expression",
-          "prompt": "Only ABC = 001 and 110 should give Q = 1. Write a Boolean expression using NOT and two-input AND and OR gates. Check 111."
+          "prompt": "Only ABC = 001 and 110 should give Q = 1. Write a logic expression using NOT and two-input AND and OR gates. Check 111."
         }
       ]
     },
@@ -13602,7 +13601,7 @@
             "title": "Registers, components and buses in an answer"
           },
           "coreExplanation": [
-            "Question Details to write Describe stored program Instructions and data occupy the same main memory. The CPU reads and executes the stored instructions. Loading new instructions changes its task. Describe cooperation Clock pulses time each step. The CU coordinates transfers with control signals. The ALU performs arithmetic and logic. The IAS holds current instructions and data in fast, volatile RAM. Explain a transfer Give the source, the bus and the destination. Name the control signal and the value or address on each bus. For a write: “MAR selects location 6 on the address bus. The CU issues WRITE on the control bus. MDR supplies 42 to memory on the data bus.”"
+            "Question Details to write Describe stored program Instructions and data occupy the same main memory. The CPU reads and executes the stored instructions. Loading new instructions changes its task. Describe cooperation Clock pulses time each step. The CU coordinates transfers with control signals. The ALU performs arithmetic and logic. The IAS holds current instructions and data in fast, volatile RAM. Explain a transfer Give the source, the bus and the destination. Name the control signal and the value or address on each bus. For a write: “MAR selects location 6 on the address bus. The CU issues WRITE on the control bus. MDR holds 42. The data bus carries it to memory.”"
           ]
         }
       ],
@@ -14546,7 +14545,7 @@
             "title": "Explaining processor performance"
           },
           "coreExplanation": [
-            "Factor How to link the property to the workload Processor type / cores One vector add can replace four scalar adds. Independent tasks can share work across cores. Sequential software leaves extra cores idle. Parallel costs Communication and shared memory can delay cores. Excess heat can damage components. Clock / data bus More cycles per second shorten a fixed calculation. A wider bus needs fewer transfers. Cache / RAM A larger cache can save slower RAM reads on reuse. More address lines select more locations. More RAM keeps more applications resident, reducing disk access. One core waits while another prepares the key. In deadlock, A holds the printer and needs the scanner. B holds the scanner and needs the printer. Neither releases its device. Which wait could a faster clock shorten? Compare a GPU for graphics."
+            "Factor How to link the property to the workload Processor type / cores One vector add can replace four scalar adds. Independent tasks can share work across cores. Sequential software leaves extra cores idle. Parallel costs Communication and shared memory can delay cores. Excess heat can damage components. Clock / data bus More cycles per second shorten a fixed calculation. A wider bus needs fewer transfers. Cache / RAM A larger cache can save slower RAM reads on reuse. More address lines select more locations. More RAM keeps more applications resident, reducing disk access. A waits for B’s calculation. In deadlock, each keeps a device the other needs. Which wait could a faster clock shorten? A graphics processing unit (GPU) brightens many pixels at once. Compare a scalar core."
           ]
         },
         {
@@ -14612,7 +14611,7 @@
             "title": "Choosing USB, HDMI or VGA"
           },
           "coreExplanation": [
-            "Connection What it carries Use the device requirement USB Serial digital data and power. USB 2.0 takes turns. SuperSpeed can send and receive together. The host detects attachment, reads device IDs and selects a driver. HDMI Digital picture and sound on one cable. A compatible display can receive the picture and its soundtrack together. Digital transmission avoids an analogue conversion. VGA Analogue picture with timing signals. Use a compatible analogue display. Connect speakers separately for sound. DisplayPort also carries digital video and audio. Use USB for reading and writing an optical drive. A disc player can send a film to a TV over HDMI."
+            "Connection What it carries Use the device requirement USB Serial digital data and power. USB 2.0 takes turns. SuperSpeed can send and receive together. IDs help select a driver. A USB headset can then use synchronous or asynchronous timing for audio. HDMI Digital picture and sound on one cable. A compatible display can receive the picture and its soundtrack together. Digital transmission avoids an analogue conversion. VGA Analogue picture with timing signals. Use a compatible analogue display. Connect speakers separately for sound. DisplayPort also carries digital video and audio. Use USB for reading and writing an optical drive. A disc player can send a film to a TV over HDMI."
           ]
         }
       ],
@@ -19338,7 +19337,7 @@
             "title": "Dynamic Link Library (DLL) files"
           },
           "coreExplanation": [
-            "A build prepares an application file that can run, called an executable. Two apps, Map and Guide, both need a routine called Label to print a room name. Installed file Routine copied into each app Routine in a separate DLL Map app Map code + Label code Map code → calls Label Guide app Guide code + Label code Guide code → calls Label Room.dll — One compiled copy of Label On disk, one DLL replaces two copies of Label. At run time, Map and Guide can share its read-only code in RAM. Loading it only on demand also saves RAM when neither app needs it."
+            "A build creates a runnable file (executable). Here, compiled means translated into machine code. Map and Guide both use Label to print a room name. Installed file Routine copied into each app Routine in a separate DLL Map app Map code + Label code Map code → calls Label Guide app Guide code + Label code Guide code → calls Label Room.dll — One compiled copy of Label On disk, one DLL replaces two copies of Label. At run time, Map and Guide can share its read-only code in RAM. Loading it only on demand also saves RAM when neither app needs it."
           ]
         },
         {
@@ -20041,7 +20040,7 @@
             "title": "Assembler, compiler and interpreter"
           },
           "coreExplanation": [
-            "A translator is software. Start with the language in the source file, then follow the route to execution. Source language Translator What reaches the machine? Assembly language Assembler Translates mnemonics and operands into target machine code. A mnemonic is a short name for an instruction. High-level language Compiler Translates the whole program before a run. In the native example, the result is a separate executable. High-level language Interpreter Translates and executes the next statement reached, then follows the program to its next statement. Two tools can take the same high-level source. Which one lets the user keep a translated executable?"
+            "A translator is software. In C, a high-level language, one statement can become several machine instructions. A native executable contains code for its target processor. Source language Translator What reaches the machine? Assembly language Assembler Translates mnemonics and operands into target machine code. A mnemonic is a short name for an instruction. High-level language Compiler Translates the whole program before a run. In the native example, the result is a separate executable. High-level language Interpreter Translates and executes the next statement reached, then follows the program to its next statement. Two tools can take the same high-level source. Which one lets the user keep a translated executable?"
           ]
         },
         {
@@ -20356,16 +20355,16 @@
             "title": "Java console · bytecode on two hosts"
           },
           "coreExplanation": [
-            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output — Same class file Host A · x86 CPU Host B · ARM CPU Installed copy — — Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — What will the Java compiler produce when it translates Score.java?",
-            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy — — Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — The class file contains portable bytecode. Copy the identical file to both computers.",
-            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — Predict each result when both hosts try to launch their copy.",
-            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM No JVM Last launch Ran v1 Could not start Console output 7 — Host A’s JVM interpreted the bytecode for its CPU. What software does Host B need?",
-            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Could not start Console output 7 — The copy on B still has the same bytes. Predict what happens when B retries.",
-            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 Which file will change when the author edits the print statement?",
-            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 The source now says 9. What will the compiler produce if you rebuild it?",
-            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 The developer has built v2. Both kiosks still have v1. Which files must be replaced?",
-            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v2 Score.class · v2 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 Both hosts have version 2. Predict their outputs on the next launch.",
-            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v2 Score.class · v2 Host software Compatible JVM Compatible JVM Last launch Ran v2 Ran v2 Console output 9 9 Both consoles now show 9. Identify the compile, copy and run actions that carried the edit to the users."
+            "A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM. Developer · Score.java System.out.println(7); Compiler output — Same class file Host A · x86 CPU Host B · ARM CPU Installed copy — — Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — What will the Java compiler produce when it translates Score.java?",
+            "A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy — — Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — The class file contains portable bytecode. Copy the identical file to both computers.",
+            "A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — Predict each result when both hosts try to launch their copy.",
+            "A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM No JVM Last launch Ran v1 Could not start Console output 7 — Host A’s JVM interpreted the bytecode for its CPU. What software does Host B need?",
+            "A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Could not start Console output 7 — The copy on B still has the same bytes. Predict what happens when B retries.",
+            "A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 Which file will change when the author edits the print statement?",
+            "A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 The source now says 9. What will the compiler produce if you rebuild it?",
+            "A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 The developer has built v2. Both kiosks still have v1. Which files must be replaced?",
+            "A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v2 Score.class · v2 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 Both hosts have version 2. Predict their outputs on the next launch.",
+            "A developer sends one Java program to kiosks A and B. The compiler targets the Java Virtual Machine (JVM). Bytecode is a set of instructions for the JVM. Each kiosk needs a compatible JVM. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v2 Score.class · v2 Host software Compatible JVM Compatible JVM Last launch Ran v2 Ran v2 Console output 9 9 Both consoles now show 9. Identify the compile, copy and run actions that carried the edit to the users."
           ]
         },
         {
@@ -22313,7 +22312,7 @@
           },
           "coreExplanation": [
             "PC 1 has program files A and B. Only A starts infected (striped V). PC 2 has spyware that records typing without permission. Compare what changes. Evidence Virus on PC 1 Spyware on PC 2 Program Infected program A closed Recorder idle Local contents A B 1 infected / 2 files 0 local logs Outside the PC 0 logs disclosed 0 logs disclosed Count the infected files and the disclosed logs before either program runs.",
-            "PC 1 has program files A and B. Only A starts infected (striped V). PC 2 has spyware that records typing without permission. Compare what changes. Evidence Virus on PC 1 Spyware on PC 2 Program Infected program A running Secret recorder running Local contents A B 1 infected / 2 files 0 local logs Outside the PC 0 logs disclosed 0 logs disclosed Both programs now run. Predict whether the next change is a second infected file or a record of typing.",
+            "PC 1 has program files A and B. Only A starts infected (striped V). PC 2 has spyware that records typing without permission. Compare what changes. Evidence Virus on PC 1 Spyware on PC 2 Program Infected program A running Secret recorder running Local contents A B 1 infected / 2 files 0 local logs Outside the PC 0 logs disclosed 0 logs disclosed When A runs, its virus can copy itself into another file. The recorder watches keystrokes. Which count will change on each PC?",
             "PC 1 has program files A and B. Only A starts infected (striped V). PC 2 has spyware that records typing without permission. Compare what changes. Evidence Virus on PC 1 Spyware on PC 2 Program Infected program A running Secret recorder running Local contents A B 2 infected / 2 files Key log 1 local log Outside the PC 0 logs disclosed 0 logs disclosed B acquired a virus copy. The recorder collected a local key log. Has that log reached anyone outside?",
             "PC 1 has program files A and B. Only A starts infected (striped V). PC 2 has spyware that records typing without permission. Compare what changes. Evidence Virus on PC 1 Spyware on PC 2 Program Infected program A running Secret recorder running Local contents A B 2 infected / 2 files Key log 1 local log Outside the PC 0 logs disclosed Key log 1 log disclosed The third party now has the log. A virus can damage files; spyware discloses information. Use current scanning software and trusted downloads."
           ]
@@ -22743,7 +22742,7 @@
             "title": "Encryption and access rights for stored or transmitted data"
           },
           "coreExplanation": [
-            "Which control protects each object? Give a reason before checking. Object Check your choice Master file Limit edits Authenticate the account. Read-only rights prevent that account changing the record. In transit Protect a message Encrypt before sending. An intercepted copy needs the decryption key. Exported copy Protect a saved file Encrypt the file. Keep the key separate so a finder cannot read it. Test the file key Inspect access rights"
+            "Which control protects each object? Give a reason before checking. Object Check your choice Master file Limit edits Authenticate the account. Read-only rights prevent that account changing the record. In transit Protect a message Encrypt before sending. An intercepted copy needs the decryption key. Exported copy Keep a finder from reading it Encrypt the file. Keep the key separate so a finder cannot read it. Test the file key Inspect access rights"
           ]
         },
         {
@@ -23445,7 +23444,7 @@
             "title": "Validation at a boundary"
           },
           "coreExplanation": [
-            "List machines for inspection when the inspection year minus the first-use year is at least 5. In 2032, should a machine first used in 2028 be on the list? First-use year Service in 2032 At least 5 years? 2026 2032 − 2026 = 6 years Pass 2027 2032 − 2027 = 5 years Pass 2028 2032 − 2028 = 4 years Fail Write the condition · Accept year ≤ 2027. Separate date check · If a full date is entered, check 1 ≤ month ≤ 12, then test the day against that month and year. A day of 31 passes 1–31 but fails in June. Why does February need the year?"
+            "List machines for inspection when the inspection year minus the first-use year is at least 5. In 2032, should a machine first used in 2028 be on the list? First-use year Service in 2032 At least 5 years? 2026 2032 − 2026 = 6 years Pass 2027 2032 − 2027 = 5 years Pass 2028 2032 − 2028 = 4 years Fail Write the condition · Accept year ≤ 2027. Separate date check · A date check has three parameters (named inputs) for day, month and year. Check 1 ≤ month ≤ 12, then test the day. June has no 31st. Why does February need the year?"
           ]
         },
         {
@@ -24514,16 +24513,16 @@
             "title": "Professional duties and legal compliance"
           },
           "coreExplanation": [
-            "Omar can check the words. He lacks the training to certify sound quality in noisy places. How should he reply?",
-            "Release review Manager · today “Certify the sound quality so we can release tomorrow.”",
+            "Omar checks words. He has no training in sound testing. Should he sign?",
+            "Release review Manager · today “Certify the sound quality in noisy rooms so we can release tomorrow.”",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Manager: certify sound quality. Competence. Explain the skills gap and request a qualified audio reviewer. Supplier: send us Leo’s recordings. — Bidder: take our gift before you choose. — Manager: I told you to sign. —",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. — Omar helps his school pick a supplier. One offers a gift. — Manager: I told you to sign. —",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Manager: certify sound quality. Competence. Explain the skills gap and request a qualified audio reviewer. Supplier: send us Leo’s recordings. Confidentiality. Give only the necessary evidence to authorised reviewers. Bidder: take our gift before you choose. — Manager: I told you to sign. —",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. Confidentiality. Share only with authorised reviewers. Omar helps his school pick a supplier. One offers a gift. — Manager: I told you to sign. —",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Manager: certify sound quality. Competence. Explain the skills gap and request a qualified audio reviewer. Supplier: send us Leo’s recordings. Confidentiality. Give only the necessary evidence to authorised reviewers. Bidder: take our gift before you choose. Conflict of interest. Declare the offer. A reward could bias the decision. Manager: I told you to sign. —",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. Confidentiality. Share only with authorised reviewers. Omar helps his school pick a supplier. One offers a gift. Conflict of interest. Report the gift. It could bias his choice. Manager: I told you to sign. —",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Manager: certify sound quality. Competence. Explain the skills gap and request a qualified audio reviewer. Supplier: send us Leo’s recordings. Confidentiality. Give only the necessary evidence to authorised reviewers. Bidder: take our gift before you choose. Conflict of interest. Declare the offer. A reward could bias the decision. Manager: I told you to sign. Accountability. Omar must justify his report and correct false claims.",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. Confidentiality. Share only with authorised reviewers. Omar helps his school pick a supplier. One offers a gift. Conflict of interest. Report the gift. It could bias his choice. Manager: I told you to sign. Accountability. Justify the report and correct errors.",
             "The law sets enforceable rules. How might a lawful choice still harm Leo?"
           ]
         },
@@ -26442,12 +26441,12 @@
             "title": "AI models · training, testing and use"
           },
           "coreExplanation": [
-            "A model can learn from errors. A checked 7 is a label. How models learn",
-            "Training · 7 Test · hidden label New parcel · ? Stage How to use the evidence Training Compare guesses with checked labels. Adjust the model. Independent test — In use —",
+            "The model guessed 1. A person checked the digit and labelled it 7. How models learn",
+            "Training · 7 Test · hidden label New parcel · ? Stage How to use the evidence Training Use the error to adjust how much each pixel affects future guesses. Independent test — In use —",
             "Predict the digit on the test image before revealing its label.",
-            "Training · 7 Test · 7 New parcel · ? Stage How to use the evidence Training Compare guesses with checked labels. Adjust the model. Independent test Compare predictions with held-back labels. Count errors without changing the model. In use —",
+            "Training · 7 Test · 7 New parcel · ? Stage How to use the evidence Training Use the error to adjust how much each pixel affects future guesses. Independent test Compare predictions with held-back labels. Count errors without changing the model. In use —",
             "Why keep test images out of training?",
-            "Training · 7 Test · 7 New parcel · ? Stage How to use the evidence Training Compare guesses with checked labels. Adjust the model. Independent test Compare predictions with held-back labels. Count errors without changing the model. In use Predict a digit for an unseen parcel. Ask staff to check uncertain results.",
+            "Training · 7 Test · 7 New parcel · ? Stage How to use the evidence Training Use the error to adjust how much each pixel affects future guesses. Independent test Compare predictions with held-back labels. Count errors without changing the model. In use Predict a digit for an unseen parcel. Ask staff to check uncertain results.",
             "A new parcel comes without a checked label. A confident prediction can still be wrong."
           ]
         },
@@ -27651,7 +27650,7 @@
             "title": "Program–data dependency"
           },
           "coreExplanation": [
-            "A reminder program reads the third item in every line as an email address. A new file layout puts the tutor group before the address.",
+            "Start again with the original email. The new layout inserts a tutor group. The reminder program still reads item 3 as the email address.",
             "Layout 1 2 3 4 Old 1 Asha asha@ school. example — New 1 Asha 8A asha@ school. example Predict the value the old program will read from the new layout.",
             "Layout 1 2 3 4 Old 1 Asha asha@ school. example — New 1 Asha 8A asha@ school. example It reads 8A. Each program tied to that position needs checking.",
             "Layout 1 2 3 4 Old 1 Asha asha@ school. example — New 1 Asha 8A asha@ school. example Ask for SchoolEmail by name. Moving the stored value need not change this request.",
@@ -29570,15 +29569,15 @@
           },
           "coreExplanation": [
             "GRANT adds a right. REVOKE removes a grant. Predict whether Student can UPDATE Loan after each change. An inherited right comes through the group.",
-            "Change Direct Group Allowed? Start No No No Grant to Student — — — Grant to readers — — — Revoke from Student — — — Revoke from readers — — —",
-            "The readers group begins with SELECT only.",
-            "Change Direct Group Allowed? Start No No No Grant to Student Yes No Yes Grant to readers — — — Revoke from Student — — — Revoke from readers — — —",
+            "Change Direct Group Allowed? Start No No No Grant to Student — — — Grant to library_readers — — — Revoke from Student — — — Revoke from library_readers — — —",
+            "The library_readers group begins with SELECT only.",
+            "Change Direct Group Allowed? Start No No No Grant to Student Yes No Yes Grant to library_readers — — — Revoke from Student — — — Revoke from library_readers — — —",
             "A direct exception affects only Student.",
-            "Change Direct Group Allowed? Start No No No Grant to Student Yes No Yes Grant to readers Yes Yes Yes Revoke from Student — — — Revoke from readers — — —",
+            "Change Direct Group Allowed? Start No No No Grant to Student Yes No Yes Grant to library_readers Yes Yes Yes Revoke from Student — — — Revoke from library_readers — — —",
             "Every group member inherits the grant.",
-            "Change Direct Group Allowed? Start No No No Grant to Student Yes No Yes Grant to readers Yes Yes Yes Revoke from Student No Yes Yes Revoke from readers — — —",
+            "Change Direct Group Allowed? Start No No No Grant to Student Yes No Yes Grant to library_readers Yes Yes Yes Revoke from Student No Yes Yes Revoke from library_readers — — —",
             "The group still grants UPDATE.",
-            "Change Direct Group Allowed? Start No No No Grant to Student Yes No Yes Grant to readers Yes Yes Yes Revoke from Student No Yes Yes Revoke from readers No No No",
+            "Change Direct Group Allowed? Start No No No Grant to Student Yes No Yes Grant to library_readers Yes Yes Yes Revoke from Student No Yes Yes Revoke from library_readers No No No",
             "Neither source now grants UPDATE."
           ]
         },
@@ -29610,7 +29609,7 @@
             "title": "Access rights · compare the same request"
           },
           "coreExplanation": [
-            "Paper first. Use schoollibrary with 4 members, 5 loans and loan 203 showing Returned = FALSE, Fee = 6. Keep a fresh copy for recovery. Predict each result. User Action to try Student In Users & groups, run Read as Student, then Try UPDATE as Student. Use Run SQL each time. Librarian Change User, press Select user and rerun the same update. Inspect Returned for loan 203. Administrator Use the access-rights form. Set Right to UPDATE, Table to loan. Repeat the four grants and revocations with student_user and library_readers. Optional · use a separate practice copy If there is saved work or the starting data differ, stay on paper. In a fresh practice copy, back up as Administrator before edits. Never replace an existing backup. Back up the practice copy ↗ Load the update ↗",
+            "Predict on paper. Use schoollibrary with 4 members, 5 loans and loan 203 showing FALSE and 6. Wait until you have practised backup and recovery before trying these actions. User Action to try Student In Users & groups, run Read as Student, then Try UPDATE as Student. Use Run SQL each time. Librarian Change User, press Select user and rerun the same update. Inspect Returned for loan 203. Administrator Use the access-rights form. Set Right to UPDATE, Table to loan. Repeat the four grants and revocations with student_user and library_readers. After the recovery exercise · use a fresh practice copy If the data differ or a backup exists, stay on paper. In the fresh copy, sign in as Administrator. In Backup & recovery, choose Create backup and check the time before editing. Never replace an existing backup. Back up the practice copy ↗ Load the update ↗",
             "After each grant, check Student again. Use Administrator for the next change."
           ]
         },
@@ -29626,7 +29625,7 @@
             "title": "Backup and recovery · loan 203"
           },
           "coreExplanation": [
-            "A backup is a saved copy. With no later log of changes, which value survives recovery? Track Returned and Fee for loan 203. Backup Before return After return",
+            "A backup is a saved copy. This time the librarian records the return and waives the fee on loan 203. With no later log, which Returned and Fee values survive recovery? Backup Before return After return",
             "Action Live record Backup Start FALSE · 6 None Create backup — — Record return — — Outage — — Restore — —",
             "Read the current row before the next action.",
             "Action Live record Backup Start FALSE · 6 None Create backup FALSE · 6 FALSE · 6 Record return — — Outage — — Restore — —",
@@ -31448,7 +31447,7 @@
             "title": "Two-table queries · read comma notation"
           },
           "coreExplanation": [
-            "A paper can list the tables with a comma and put the matching condition in WHERE. Compare the same request in both forms. SELECT Loan.LoanID FROM Member INNER JOIN Loan ON Member.MemberID = Loan.MemberID WHERE Member.TutorGroup = '8A'; SELECT Loan.LoanID FROM Member, Loan WHERE Member.MemberID = Loan.MemberID AND Member.TutorGroup = '8A'; Point to the equality that links the tables and the test that selects the tutor group. Why must both hold?",
+            "Both queries start with the same SELECT line. Compare where each puts the link between tables. The comma version puts it in WHERE. SELECT Loan.LoanID FROM Member INNER JOIN Loan ON Member.MemberID = Loan.MemberID WHERE Member.TutorGroup = '8A'; SELECT Loan.LoanID FROM Member, Loan WHERE Member.MemberID = Loan.MemberID AND Member.TutorGroup = '8A'; Point to the equality that links the tables and the test that selects the tutor group. Why must both hold?",
             "The matching IDs prevent unrelated pairs. The second condition limits the result to 8A. The qualifying IDs are 201, 202, 203 and 205."
           ]
         },
@@ -33903,7 +33902,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Use the four Section 2 diagnosis questions below to test design, forwarding and collision behaviour, rate calculations, and address-to-resource flow. For revision, return to Lessons 007–014 when a step depends on a label you cannot yet explain.",
+              "text": "Start with core task 3 on streaming and buffering. Then open Optional consolidation. Use task 3 for network design, task 4 for forwarding and collisions, and task 5 for web retrieval. Revisit Lessons 007–014 if a step is unclear.",
               "title": "Apply the complete chain"
             }
           ],
@@ -33967,7 +33966,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Use the three hardware diagnosis tasks and the retained logic task below. Return to Lessons 015–020 to reconstruct any missing physical stage or Boolean relationship. The logic task’s complete eight-row answer is a check on the supplied expression, not a substitute for independently deriving the table.",
+              "text": "Try core tasks 4 and 5 and optional task 6 for hardware. For logic, revisit Section 3, page 93, Q6(b). Draw all eight rows for Z = (NOT P OR Q) XOR (R NOR Q). List P, Q and R from 000 to 111. Work out both brackets before you open the table below.",
               "title": "Demonstrate the chain independently"
             }
           ],
@@ -47420,7 +47419,7 @@
     },
     {
       "path": "web/course-v3/section-2/internet.js",
-      "sha256": "6b285ae801b4c2530e10572093c71423fd41753bfa64f04f5915330569dc8961"
+      "sha256": "0367d596fb9adb357e4391ae2efdcf1062541b325443b8db4af8f433d2ce1078"
     },
     {
       "path": "web/course-v3/section-2/media/bridge-hardware.webp",
@@ -47484,7 +47483,7 @@
     },
     {
       "path": "web/course-v3/section-2/networks.js",
-      "sha256": "b69348c845544d7de3f6bca7a1bab7f91a796bfa5f5ae0f12c812025b1a081ec"
+      "sha256": "9eb640a3c86cc786a83825aa73d1db1cbd3489c9ea0c690fc70e42ae84e8bca9"
     },
     {
       "path": "web/course-v3/section-2/papers.js",
@@ -47768,7 +47767,7 @@
     },
     {
       "path": "web/course-v3/section-2/transport.js",
-      "sha256": "a19568bca47713bd4495c0e95f9677d5842ba79ab4070bca27073b49c9b4fd46"
+      "sha256": "3f8127defddc465ed6c3cf3c5b6086ff42f831bdac340bf319ac4f07b91b8085"
     },
     {
       "path": "web/course-v3/section-3/buffers.css",
@@ -47800,7 +47799,7 @@
     },
     {
       "path": "web/course-v3/section-3/hardware.js",
-      "sha256": "f735a8369e7bd3490a64633cafef3644eed9f68619ebed5783604f063ed5a9c9"
+      "sha256": "10c88e37ab3eb8580824a6517a0fd2a4e9d7cf2a699f368f69880fd9f993da26"
     },
     {
       "path": "web/course-v3/section-3/logic.css",
@@ -48060,7 +48059,7 @@
     },
     {
       "path": "web/course-v3/section-3/systems.js",
-      "sha256": "192ee761611a63f6f0c8297cd7abf01a1d47ffd349b0099c405c269fa0a44f9a"
+      "sha256": "d23d648298164d57f6b32fd43407c8cf2c377b12e9908adf247b19cd0d2ba36a"
     },
     {
       "path": "web/course-v3/section-4/architecture.css",
@@ -48068,7 +48067,7 @@
     },
     {
       "path": "web/course-v3/section-4/architecture.js",
-      "sha256": "a9d0abddbffe6d8da2176bdfbd9524ed9a3e8a6f3bac5562bd8de75fe6a3ee39"
+      "sha256": "069cbb5e60cf37536ddbf311d9ccf2920461fef3c93196a84c217bf0b5dd0157"
     },
     {
       "path": "web/course-v3/section-4/assembly.css",
@@ -48076,7 +48075,7 @@
     },
     {
       "path": "web/course-v3/section-4/assembly.js",
-      "sha256": "7cfb528af0ec003db0aa61a997685b8408273618dc94c300ce634beb209b1f4b"
+      "sha256": "941ace6ed4a2765a7df894296f9c83b46d03ce6ed499bac028dce92ee6ccf6ce"
     },
     {
       "path": "web/course-v3/section-4/bits.css",
@@ -48084,7 +48083,7 @@
     },
     {
       "path": "web/course-v3/section-4/bits.js",
-      "sha256": "20a548f608b4d96938613ac54ec94ddc0988c77e8da953c5022aac54872179a4"
+      "sha256": "6e0cd553dbcc2e50139da400fa32aaf10b27ad335da4b39606e6d2b4cb78696b"
     },
     {
       "path": "web/course-v3/section-4/deck.css",
@@ -48124,7 +48123,7 @@
     },
     {
       "path": "web/course-v3/section-4/papers.js",
-      "sha256": "bb54c2b2886a819414748d64fe355742a526207daf4215bfe0e73388fca9bf44"
+      "sha256": "54b49448adad14e1dd4a601e7daa0b940b320ce88c42771ba52963c94fd5d437"
     },
     {
       "path": "web/course-v3/section-4/papers/e029-ms-1.png",
@@ -48436,7 +48435,7 @@
     },
     {
       "path": "web/course-v3/section-5/development.js",
-      "sha256": "eaafb508fd8b70b2e82677030eb7a61a70d17a07f0fbc09607eb9d81dc03944e"
+      "sha256": "139b293dd74fac69154ae80a64a2cf4090af4b2afe94b4edc28943a98a67a069"
     },
     {
       "path": "web/course-v3/section-5/libraries.css",
@@ -48444,7 +48443,7 @@
     },
     {
       "path": "web/course-v3/section-5/libraries.js",
-      "sha256": "1606dac29b15c86efe25407103881c35c9030613c860c2562a27a3cf68ffc040"
+      "sha256": "b54d9b0f27f2f3df64a9511500861855a0c7b2f0d54116c7bf7a25f61a52b653"
     },
     {
       "path": "web/course-v3/section-5/media/backup-devices.png",
@@ -48676,7 +48675,7 @@
     },
     {
       "path": "web/course-v3/section-6/integrity.js",
-      "sha256": "90a25701863de5bb41e76e72625759da695c4497c4c1bae3c5e1b81613345fee"
+      "sha256": "d46c6c640f057269755f8c5702c577f5d20a6bb43f6844fc3452ed2800cb7f0c"
     },
     {
       "path": "web/course-v3/section-6/media/clamtk-eicar.webp",
@@ -48728,7 +48727,7 @@
     },
     {
       "path": "web/course-v3/section-6/papers.js",
-      "sha256": "d695797fcb047f5af79a123bd34d2c2f0a15935f960058bb03bc0544acefa80a"
+      "sha256": "66a6bd41eab3ee28c0a1873ab2074dbc0b731cd44a5c38a02655ffefa7cf018e"
     },
     {
       "path": "web/course-v3/section-6/papers/e045-ms-1.png",
@@ -48948,11 +48947,11 @@
     },
     {
       "path": "web/course-v3/section-6/security.js",
-      "sha256": "409e11ccabdda94739ce279b83413ee721284cbba16491f1473bc1a4ef052003"
+      "sha256": "9a2466dd6c317f0d342f5808fe7833471e6d4494af4a194bf61488be69072eff"
     },
     {
       "path": "web/course-v3/section-7/ai.js",
-      "sha256": "070072ca6c05027cb82b89f2823bd93c608527a2cfd1c9f06965378388c6583d"
+      "sha256": "2513ccef1d7b2ecc4a099131d578c3844b7620ff9b27a40c8f10bb9a13befc0f"
     },
     {
       "path": "web/course-v3/section-7/chapter.css",
@@ -48968,7 +48967,7 @@
     },
     {
       "path": "web/course-v3/section-7/ethics.js",
-      "sha256": "2104e9b4041463e1305b37b4f4014cf5169878412bcfef73ce18d6513d2c7709"
+      "sha256": "12a6443c9f770541f56bb1050eebb93d55c63d840bfa33b314f2e2b92e470b67"
     },
     {
       "path": "web/course-v3/section-7/media/command.wav",
@@ -49196,7 +49195,7 @@
     },
     {
       "path": "web/course-v3/section-8/concepts.js",
-      "sha256": "c25029d70d9281132d91cf1a59f6f2787ed11b82e40564b222fa46904b60eddb"
+      "sha256": "dbd3aa533e9bce139805f263dd8baf86ec7004c153f1063ee79d60f54153bfbd"
     },
     {
       "path": "web/course-v3/section-8/dbms-lesson.css",
@@ -49204,7 +49203,7 @@
     },
     {
       "path": "web/course-v3/section-8/dbms.js",
-      "sha256": "b78e8c533817252d54da5984b64af95e79b43edc369cd44fd20bd414f8418486"
+      "sha256": "65bd00bded53e456dfcef9266f413ed15297b9951ed3d7e29905555e5c1b4d23"
     },
     {
       "path": "web/course-v3/section-8/deck.css",
@@ -49572,7 +49571,7 @@
     },
     {
       "path": "web/course-v3/section-8/queries.js",
-      "sha256": "8cc7af4bf8b3569c3f296df49382aba0d6c022c18554c040e5ec90238f8104f3"
+      "sha256": "12b6046bbbb49abb7d5234c17ca1fe2c0d5a205f3364497bc3683c21bdb256cd"
     },
     {
       "path": "web/course-v3/section-8/reading/course.css",

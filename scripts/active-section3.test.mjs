@@ -39,6 +39,7 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       assert.equal(await page.locator('.fl-selected').getAttribute('data-fl-page'),'B0/P0');
       await advance();
       assert.equal(await page.locator('[data-fl-cutaway="0"] [data-fl-electrons]').count(),1);
+      assert.equal(await page.locator('[data-fl-cutaway] text').filter({hasText:'Floating gate'}).count(),2);
       await advance();
       assert.equal(await read('[data-fl-power]'),'OFF');
       assert.equal(await page.locator('[data-fl-charge="trapped"]').count(),1);
@@ -52,6 +53,8 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       await go('storage-mechanisms-summary');
       await advance();
       assert.match(await read(),/NAND and NOR.*Floating gate.*Control gate.*Two-transistor.*camera card/s);
+      await go('buffer-transfer-task');
+      assert.match(await read(),/two blocks together at the end of each second/);
       await go('buffer-summary');
       assert.match(await read(),/empty printer buffer.*interrupt.*recent frames for rewind/s);
       await go('embedded-choices');

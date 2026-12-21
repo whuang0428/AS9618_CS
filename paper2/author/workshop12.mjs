@@ -100,6 +100,28 @@ export const arrows=`<div class="s12-arrows split"><div>
   ${transitions.map(([,event,out,,path,x,y])=>`<g data-edge><path d="${path}" marker-end="url(#s12-row-tip)" fill="none" stroke="#154c3e" stroke-width="3"/><text x="${x}" y="${y}">${event} | ${out}</text></g>`).join('')}
   </g></svg><small>The table lists possible moves. To trace a sequence, start each event in the previous event’s destination.</small></div></div>`;
 
+// These five events form one trace through the larger upload model.
+const uploadEdges=[
+  ['Ready','Start','Uploading','M165 130 H382',270,115],
+  ['Uploading','Progress','Uploading','M434 81 C388 19 548 19 500 81',468,26],
+  ['Uploading','Complete [invalid]','Error','M515 196 V319',398,255],
+  ['Error','Retry','Uploading','M564 319 V196',603,247],
+  ['Uploading','Complete [valid]','Ready','M382 160 H165',270,191]
+];
+export const uploadRows=uploadEdges.map(([from,event,to])=>[from,event,to]);
+export const uploadDiagram=`<svg viewBox="0 0 650 405" role="img" aria-label="Start in Ready. Start enters Uploading, Progress keeps it there. Invalid completion enters Error. Retry returns to Uploading. Valid completion returns to Ready.">
+  <defs><marker id="s12-upload-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#154c3e"/></marker></defs>
+  <g text-anchor="middle" font-size="23" fill="#154c3e">
+  <circle cx="13" cy="145" r="8"/><path d="M21 145H48" marker-end="url(#s12-upload-tip)" stroke="#154c3e" stroke-width="3"/>
+  <g stroke="#154c3e" fill="#e4f0dd" stroke-width="3">
+  <rect x="50" y="109" width="115" height="72" rx="26"/>
+  <rect x="382" y="81" width="211" height="115" rx="35"/>
+  <rect x="455" y="319" width="154" height="72" rx="26"/>
+  </g>
+  <text x="108" y="153">Ready</text><text x="488" y="149">Uploading</text><text x="532" y="364">Error</text>
+  ${uploadEdges.map(([,event,,path,x,y])=>`<path d="${path}" marker-end="url(#s12-upload-tip)" fill="none" stroke="#154c3e" stroke-width="3"/><text x="${x}" y="${y}">${event}</text>`).join('')}
+  </g></svg>`;
+
 export const watch=`<div class="split s12-watch"><div>
   <p>The program should print 1, then 2 and stop. A breakpoint pauses it before line 2. Step through and watch <code>N</code>.</p>
   <div class="program"><pre>${['N ← 1','WHILE N &lt;= 2','    OUTPUT N','    N ← N + 0','ENDWHILE'].map((line,i)=>`<span class="line"><i>${i+1}</i><code>${line}</code></span>`).join('')}</pre></div>

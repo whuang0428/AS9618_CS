@@ -101,7 +101,7 @@ export function cycleView(page,{code,table}){
       <noscript>The first version rejects 6. Changing &lt; to &lt;= makes all four tests pass.</noscript>`),
     maintenance:()=>split(`<div class="life-versions">${[6,8].map((limit,i)=>`<div><b>${i?'Updated':'Released'}</b><code>1 ≤ Seats ≤ ${limit}</code><output>${i?'Accept':'Reject'}</output></div>`).join('')}</div>
       <div class="life-quantity"><label>Same request</label>${button('minus','−')}<output>7</output>${button('plus','+')}</div>`,
-      `<p>Maintenance changes software after release. The cinema now wants to accept up to eight seats.</p>
+      `<p>The team changed &lt; 6 to &lt;= 6, retested 6 and released the fix. Maintenance begins after release. The cinema now wants up to 8 seats.</p>
        ${note('Change request','Keep the minimum at 1. Change the limit in the form, code and test plan.')}
        <p>Try 6, 7, 8 and 9. Why was rejecting 7 correct in the released version?</p>`),
     match:matching,

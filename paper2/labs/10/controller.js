@@ -44,7 +44,7 @@
   const introductions = {
     records: ['TYPE BookingRecord', 'The declared field types describe a record structure. The displayed record contains the current field values.'],
     array: ['DECLARE Values : ARRAY[LowerBound:UpperBound] OF REAL', 'Read and write use the same bounds. A read returns the stored value; a write replaces it.'],
-    files: ['No file handle is open', 'The stored file exists. Open it in an appropriate mode before an operation.'],
+    files: ['No file handle is open', 'An open file handle tracks the access mode and the next position in the file.'],
     stack: ['Top ← −1', 'The stack starts empty. The first push increases Top to 0 before storing an item.'],
     queue: ['Front ← 0; Rear ← −1; Count ← 0', 'The queue starts empty. The first insertion increases Rear to 0.'],
     linked: ['Head and FreeHead are the two starting indices.', 'Logical order follows Next links. The active and free chains together cover every physical slot.'],

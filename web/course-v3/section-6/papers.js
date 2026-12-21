@@ -107,7 +107,7 @@
     5, 'Knowledge recall', 's6-e6i02', [11, 11], [6],
     '<p>A bank wants to protect data integrity during transfers to other banks. Complete the five gaps in the description for Computer A sending data to Computer B. [5]</p><p>A and B agree on whether to use <b>[1]</b> parity. A divides the data into groups of <b>[2]</b> and counts the 1s in each group. If the agreed parity is <b>[3]</b> and the group has an even number of 1s, a parity bit of 1 is appended, otherwise a parity bit of 0 is appended.</p><p>In a parity <b>[4]</b> check the bytes are grouped in a grid. The 1s in each column are counted. A bit is assigned to each column to match the parity. Those bits are transmitted with the data as a parity <b>[5]</b>.</p>',
     ['One mark per correct gap: (1) odd or even; (2) 7 bits; (3) odd; (4) block; (5) byte.',
-     'The column check bits together form the parity byte. Each individual data byte contains seven data bits plus its parity bit.'],
+     'For gap 3, keep odd parity fixed. “Otherwise” means the seven bits already contain an odd number of 1s, so append 0. Even parity reverses that choice. The column check bits form the parity byte.'],
     '(1) odd or even　(2) 7 bits　(3) odd　(4) block　(5) byte');
 
   paper('E6I03', 'A received block of bytes', '9618/12 · Oct/Nov 2025 · Q6(c)(i–ii) · QP p11 · MS p9',

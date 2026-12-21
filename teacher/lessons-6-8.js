@@ -15,7 +15,7 @@ window.teacherSegments.push(
 
   [34,'encryption-keys','密文交给谁，密钥留在哪',
     '为同一条保密消息选出正确的加密和解密密钥。','复习 XOR 和十六进制，纸上分发送方、接收方两栏。','两人收到了相同字节，为什么读到的字母不同？',
-    '#encryption-keys 选 M，先看 4D 与 0D 的位，再核对密文 40。停在两位接收者解密前，比较 0D 还原 M、0C 得 L。到 #public-key-pair 先说明 C7 代指密文。教师从学校核实过的目录取得 O1.pub，O1.priv 留在接收方。',
+    '#encryption-keys 选 M，先看 4D 与 0D 的位，再核对密文 40。停在两位接收者解密前，比较 0D 还原 M、0C 得 L。到 #public-key-pair 先说明 C7 代指密文。教师从学校核实过的目录取得 O1.pub，O1.priv 留在接收方。章测第 3 题分清两份密文。拾到者没有密钥，服务方用保留的另一份和正确密钥恢复发票。',
     'Whose public key protects the mark for the office?','The teacher uses a trusted copy of the office public key.','What must both parties protect if they use a shared key instead?',
     '把单字节 XOR 当成现实保密方案。限定为位运算模型，另用密钥归属解释保密。','A studio sends a private draft to an editor using public-key encryption. State the two keys used and who keeps the secret one.',
     'The studio encrypts with the editor’s trusted public key. The editor keeps the matching private key secret and uses it to decrypt the draft.','换一对角色后仍能把公钥、私钥都归给收件人。','必做密钥归属。选做更换字符 P，接着比较一则允许公开阅读的通知。'],
@@ -36,7 +36,7 @@ window.teacherSegments.push(
 
   [35,'virus-and-spyware','从记录判断文件或信息受到什么影响',
     '识别感染文件增加、记录外传与未经授权访问的不同证据。','准备两行计数器，分别记文件数和对外披露数。','电脑出现一份本地日志，能断言别人已经收到它吗？',
-    '#virus-and-spyware 的 PC 1 有程序 A 和 B，起初仅 A 感染。PC 2 上另有间谍软件。出现第 2 个受影响文件和 1 份本地记录时暂停，确认对外披露仍为 0。再看最后的 1。点开 Simulated scan report，对比 09:00 与 09:05，问这份模拟记录能否证明外传。到 #hackers-access 只核对会话和读取记录。',
+    '#virus-and-spyware 的 PC 1 有程序 A 和 B，起初仅 A 感染。PC 2 上另有间谍软件。运行 A 时病毒可把自身复制到 B。分别预测两台电脑的感染文件数与键盘记录数。出现第 2 个受影响文件和 1 份本地记录时暂停，确认对外披露仍为 0。再看最后的 1。点开 Simulated scan report，对比 09:00 与 09:05，问这份模拟记录能否证明外传。到 #hackers-access 只核对会话和读取记录。',
     'What evidence shows that information left the second computer?','The final record shows one log disclosed to a third party.','Why is an extra infected file a different kind of evidence?',
     '仅凭程序名称推断全部后果。要求指出记录的时间、对象和变化。','A school report shows three damaged files on one device. On another device, a private activity report reached an unauthorised recipient. Which report directly shows disclosure?',
     'The second report identifies a recipient outside the permitted audience. Damage alone does not establish disclosure.','能把观察到的事实与尚不能证明的后果分别写出。','必做双计数。选做模拟记录辨读，下一段比较访问起点。'],
@@ -50,14 +50,14 @@ window.teacherSegments.push(
 
   [36,'data-methods-summary','主记录和导出副本分别怎样保护',
     '针对未授权修改和副本泄露提出两项不同措施并说明作用。','画原目录和早先导出副本，起始均写 Shelf 4。','给志愿者只读权限，已经离线的副本也会变得不可读吗？',
-    '#data-methods-summary 先让学生针对主文件、传输中消息、导出副本各写一项措施，再依次展开右侧解释。到 #security-selection，写请求 Shelf 9 出现时暂停，分别预测三行主目录结果 4、9、4。最后检查导出副本，指出只有第一行仍能读到原值。到 #data-safeguards，给考勤员看 Jo 的记录。问为什么看不到电话，能否直接读原表。独立题 036.1 分开考虑前台只读与快递途中副本遗失。',
+    '#data-methods-summary 先补足目标，捡到导出文件的外人不能读内容。让学生针对主文件、传输中消息、导出副本各写一项措施，再依次展开右侧解释。到 #security-selection，写请求 Shelf 9 出现时暂停，分别预测三行主目录结果 4、9、4。最后检查导出副本，指出只有第一行仍能读到原值。到 #data-safeguards，给考勤员看 Jo 的记录。问为什么看不到电话，能否直接读原表。独立题 036.1 分开考虑前台只读与快递途中副本遗失。',
     'Why does the archive need both controls?','Read-only rights prevent edits to the master. Encryption protects the exported copy without its key.','When only the export is encrypted, what happens to the master after the write request?',
     '把加密当成权限管理。请学生标出每项控制覆盖哪个副本。','A receptionist may read a timetable but must not alter it. A courier carries the private timetable on a USB drive. If it is lost, a finder must be unable to read it. Give two controls and explain what each protects.',
     'Give the receptionist read-only access to the live timetable. Encrypt the saved copy so a finder cannot read it without the key.','答案包含两个不同对象、两种控制及各自可观察的结果。','必做双措施解释。选做权限矩阵，下一课问允许写入的数据是否一定正确。'],
 
   [37,'validation-verification','能通过规则的错误值',
     '判定合法性检查、核对原稿和事实准确性三个结果。','画真实分数、纸面分数、录入值三列，满分 75。','64 在范围内，就能确信抄对了吗？',
-    '#validation-verification 在 Copied digits reversed 中先看 46、46、64，停下分别判两项检查。换 Error on the source sheet，比较 46、64、64。到 #range-limit 用 1 °C 比较双边与单边规则，再用 2 °C 验证边界。到 #id-rules 用 ZZ9999 检查格式和存在性，完成六位规则后再换只收 4 位或 7 位的新系统。再到 #type-check，比较 A10123 与 AB#123，切换 Whole-number mark，解释为什么 42.5 和 76 被不同的规则拒绝。到 #validation-boundaries 先按年份差判断是否列入检查名单，再换完整日期判断 6 月 31 日。第 61 页让学生先读出字母须在首位的规定，再判断 3A2。',
+    '#validation-verification 在 Copied digits reversed 中先看 46、46、64，停下分别判两项检查。换 Error on the source sheet，比较 46、64、64。到 #range-limit 用 1 °C 比较双边与单边规则，再用 2 °C 验证边界。到 #id-rules 用 ZZ9999 检查格式和存在性，完成六位规则后再换只收 4 位或 7 位的新系统。再到 #type-check，比较 A10123 与 AB#123，切换 Whole-number mark，解释为什么 42.5 和 76 被不同的规则拒绝。到 #validation-boundaries 先按年份差判断是否列入检查名单，再把日、月、年写成日期检查函数的三个具名输入，即参数。先查月份范围，再判断 6 月 31 日。第 59 页让学生找出不依赖第三个参数的检查。第 61 页让学生先读出字母须在首位的规定，再判断 3A2。',
     'Why can both checks accept 64 when the actual mark is 46?','The entry is in range and matches an incorrect source.','Which check rejects a well-formed ID missing from the register?',
     '把 verification 解释成确认事实为真。先明确比较对象是哪一份原稿。','A scale reads 28 kg. The slip and the entry both show 82 kg. The allowed range is 0 to 100 kg. Give both check results and locate the error.',
     'The value passes the range check and matches the slip. The first mistake occurred when the scale reading was recorded.','学生能自造一个合法但抄错的值，也能为 #type-transfer 的编码和人数分别写出类型规则。','必做两组分数和类型检查。考纲列出七项，另两份真题允许 Type check。补充例子不得覆盖原有七项。'],
@@ -81,7 +81,7 @@ window.teacherSegments.push(
     '#block-parity-build 选 Even parity，先纸面补三行 P，点 Rows 核对。算第一列，余列分工后点 Columns。#block-parity-check 重新从偶校验和校验字节 00010001 开始。选 One changed data bit，点 Columns 停问失败行列。再按一步看 R3/C2，确认仅一位改变后推进，检查 0 改回 1。换 Four corners changed 看漏检。',
     'What assumption allows us to correct R3/C2?','Exactly one bit changed. The failed row and column locate it.','Why can four corners change without any failed row or column?',
     '一见交点就改位。先写错误数量假设，无法唯一定位时请求重传。','An even-parity block has only row 2 and column 5 failing. Exactly one bit changed. Give the correction and a check afterwards.',
-    'Invert the bit at row 2, column 5. Recount the rows and columns to check that every total is even.','学生能标对交点，并说明矩形四角变化为何能漏检。','必做单错定位。选做同一行两个错误，暂停后再换求和模型。'],
+    'Invert the bit at row 2, column 5. Recount the rows and columns to check that every total is even.','学生能标对交点，并说明矩形四角变化为何能漏检。','第 75 页第 3 空先固定奇校验。otherwise 指数据已有奇数个 1，此时补 0。换偶校验要反过来。必做单错定位。选做同一行两个错误，暂停后再换求和模型。'],
 
   [37,'checksum','相同校验和能说明什么',
     '用题定算法重算校验和，举出数据改变却相等的例子。','复习除法余数，给发送和接收两列各留一个总和。','两个字节一增一减，校验值会怎样？',
@@ -94,7 +94,7 @@ window.teacherSegments.push(
 window.teacherSegments.push(
   [38,'professional-ethics','一条漏读的警告应当怎样上报',
     '用受影响的人和可核实的后果解释一项职业责任。','先读开场。学生 Leo 看不清校内标牌，平时由老师读给他听，明天想自己用平板听标牌内容。Omar 是应用开发公司的测试员。','老师明天能放心让 Leo 自己用这款应用吗？她能看到哪些测试证据？',
-    '#professional-ethics 经理要赶明天发布，请 Omar 今天写通过。老师只能看报告。让一人背对屏幕听 Do enter，说出会怎么做，再亮出标牌 Do not enter。问谁能逐字核对两者。停在 Test report 空白处，学生先写实测结果和风险。揭示 Failed 后问明天怎么办，确认老师仍帮 Leo 读标牌。#professional-duties 比较核对一句话与认证嘈杂环境下的音质。再问如何回应供应商索要录音、投标人送礼及经理催签。',
+    '#professional-ethics 经理要赶明天发布，请 Omar 今天写通过。老师只能看报告。让一人背对屏幕听 Do enter，说出会怎么做，再亮出标牌 Do not enter。问谁能逐字核对两者。停在 Test report 空白处，学生先写实测结果和风险。揭示 Failed 后问明天怎么办，确认老师仍帮 Leo 读标牌。#professional-duties 比较核对一句话与认证嘈杂环境下的音质。再切到两个假设。Leo 为内部测试录了一段声音，供应商来索取。Omar 帮学校选供应商，有投标人送礼。分别问哪些人获准听录音、礼物怎样影响选择，最后回到经理催签。',
     'Why should Omar report this failure now?','Only Omar checked both versions. Without “not”, the app tells Leo to enter a forbidden area. His teacher needs the report to decide how to help him tomorrow.','What could the school do while the developer retests the app?',
     '只写 be honest。让学生引用漏掉的词并说明谁会据此采取什么行动。','A school calendar app omits the word cancelled from a class notice. The team promises a fix next week. What should the tester report today and why?',
     'Report the missing word and flag the current notice as unreliable. Pupils may otherwise travel to a cancelled class.','报告中能找到证据、受影响者及可行的临时措施。','必做英文测试记录。选做投标人赠礼情境，下一段用职业准则支持决定。'],
@@ -143,7 +143,7 @@ window.teacherSegments.push(
 
   [41,'ai','像素怎样变成预测',
     '区分保存图像、固定模板匹配和用独立样本评估学习模型。','准备 5 列 7 行方格纸，注明每幅图共有 35 个像素。','相机已经拍到包裹，分拣机还缺什么结果？',
-    '#ai 先看新图第四行，逐格比对 1 和 7。第一次推进数橙框，7 有两格不同，停下预测，再揭示结果。到 #training，指出前面的模板固定不变，现在换成能从错误中学习的模型。左图人工确认是 7，这个 7 就是标签。猜错时可据此调整模型。中图先猜再揭示标签，测试时只计错。新包裹还没有核准答案。',
+    '#ai 先看新图第四行，逐格比对 1 和 7。第一次推进数橙框，7 有两格不同，停下预测，再揭示结果。到 #training，指出前面的模板固定不变，现在换成能从错误中学习的模型。左图模型猜 1，人工确认的标签是 7。训练时调整像素对以后判断的影响，问与只改这一次的答案有何区别。中图先猜再揭示标签，测试时只计错。新包裹还没有核准答案。',
     'Why does this rule choose 7?','The stored 7 has fewer mismatched pixels than the stored 1.','Why should the test images be different from the training images?',
     '把固定模板演示说成当场训练。说明当前规则不随每次预测更新。','A sorter stores photos of leaves. A model labels each leaf healthy or damaged. Explain one difference between storage and prediction and suggest a test.',
     'Storage keeps the pixels. The model infers a category. Compare its predictions with checked labels on unseen leaves.','学生能解释本例的判定依据，并设计不重复训练资料的测试。','必做模板比对。选读水泵例子，依次标温度、振动、转速，从第二个输入追到正常得分。机器人换布局后比较绕墙两步得 −1 + 10 = 9 与撞墙两次得 −10。'],
@@ -180,7 +180,7 @@ window.teacherSegments.push(
 window.teacherSegments.push(
   [42,'flat-file','八次借阅要保存几个邮箱',
     '数出重复事实及修改次数，用一处矛盾说明关联表的价值。','准备两张借阅单和一张会员卡，星号标记的三条记录仅用于纸面演示。','两笔借阅用的是不同的书，为什么 Asha 的邮箱却要写两次？',
-    '#flat-file 库里有 201–205，先看其中 201、202。纸上另加带星号的 198–200。8 行中 Asha 占 4 行，3 位借阅者合计多存 5 份邮箱。#repeat 改一处后比较 198、200。再改一处，借阅 201 的副本 101 还没还，催还信会发到哪里？#lookup 回到原来 5 笔，让学生沿 201、202 找到会员 1 同一行中省略的 SchoolEmail，再从 203 找 Ben。#format 看旧程序误读第三列 8A。#isolation 用会员编号匹配两份文件里的 Asha K 和 Asha。合并后谁能看、谁能改？先用视图隐藏联系方式，再让两人各从 5 加 1，对比加锁前后得到 6 和 7 的原因。',
+    '#flat-file 库里有 201–205，先看其中 201、202。纸上另加带星号的 198–200。8 行中 Asha 占 4 行，3 位借阅者合计多存 5 份邮箱。#repeat 改一处后比较 198、200。再改一处，借阅 201 的副本 101 还没还，催还信会发到哪里？#lookup 回到原来 5 笔，让学生沿 201、202 找到会员 1 同一行中省略的 SchoolEmail，再从 203 找 Ben。#format 回到最初的邮箱记录，旧、新仅指列顺序。让学生指出程序为何把第三列 8A 读作邮箱。#isolation 用会员编号匹配两份文件里的 Asha K 和 Asha。合并后谁能看、谁能改？先用视图隐藏联系方式，再让两人各从 5 加 1，对比加锁前后得到 6 和 7 的原因。',
     'Which fact should be stored once for Asha?','Her current email belongs in one Member row. Each loan keeps her ID.','Why should we keep all four loan IDs?',
     '把重复的外键也全部删掉。区分必须保留的借阅事件与只需维护一次的联系方式。','A club records the current phone number on each of six visits by one member. Only five rows are updated. Explain the problem and suggest a design.',
     'The six rows give conflicting numbers. Store the phone number once in Member and keep MemberID with each visit.','能解释一次漏改造成什么后果，并正确追踪借阅 203。','必做修改一次与跨表查找。选做无借阅新会员和删除最后一条记录，接着命名这些字段。'],
@@ -243,14 +243,14 @@ window.teacherSegments.push(
 
   [44,'rights','个人与组的权限如何共同生效',
     '预测直接授权和组授权改变后同一操作的结果。','使用第 70 页截图和纸面授权表，保留现有账号及数据库状态。','撤回个人的修改权，为什么仍可能改记录？',
-    '先区分两种身份因素、操作权限与受限视图，到 #rights-results 按 UPDATE、SET、WHERE 依次圈出 Loan 表、把 Returned 改为 TRUE、只改 203。语句不变，比较 Student 与 Librarian 的结果。#grants 每次推进前写直接、继承两列。在 Revoke from Student 处停，圈出组仍为 Yes，最后撤组授权后才为 No。#rights-lab 默认纸笔。实操用全新练习副本，先由管理员备份。每次变更 student_user 或所属组 library_readers 的授权后，换回同一名 Student 复测。',
+    '先区分两种身份因素、操作权限与受限视图，到 #rights-results 按 UPDATE、SET、WHERE 依次圈出 Loan 表、把 Returned 改为 TRUE、只改 203。语句不变，比较 Student 与 Librarian 的结果。#grants 沿用组名 library_readers。每次推进前写直接、继承两列。在 Revoke from Student 处停，圈出组仍为 Yes，最后撤组授权后才为 No。#rights-lab 先只在纸上预测。学完第 75 页后再回到全新练习副本，管理员创建教学备份并核对时间。浏览器自动保存不能代替备份。每次变更 student_user 或所属组 library_readers 的授权后，换回同一名 Student 复测。',
     'Why can Student still update the record after the direct grant is revoked?','The readers group still grants UPDATE and Student inherits that right.','What changes when the group grant is removed as well?',
     '把移除一项授权当成明确禁止。要求列出题面给出的所有授权来源。','A clerk has SELECT through Team and UPDATE directly. Only the direct grant is removed. No other rights apply. What can the clerk still do?',
     'The clerk can read rows through Team but cannot update them because the only UPDATE grant was removed.','能独立列出五行状态中的有效权限，区分读取与修改。','必做纸面授权追踪。选做阅读版独立实验，先确认无 206，已有则重置该实验。让 Student 试加，核对仍无 206，只换成 Librarian 再试。'],
 
   [44,'backup','备份时间决定能恢复到哪一步',
     '用备份时间预测恢复后的记录并说明哪些修改丢失。','准备借阅 203 原值 FALSE、6 和归还后 TRUE、0，只用课件模型。','同样完成归还，为什么恢复后可能又显示未还？',
-    '#backup 选 Before return，在 Outage 行停，先让学生抄备份列再恢复。改为 After return，比较 FALSE、6 与 TRUE、0。#restore 先以管理员身份查 Data 中 203 的 FALSE、6。前面的权限练习若已改值，换一份初始练习库或留在纸上，不覆盖唯一备份。核对还原后记录、结构、授权一起回到备份时点。',
+    '#backup 这次归还时馆员还免除了费用，Returned 和 Fee 各改一列。先问归还本身会不会清零费用。选 Before return，在 Outage 行停，先让学生抄备份列再恢复。改为 After return，比较 FALSE、6 与 TRUE、0。#restore 先以管理员身份查 Data 中 203 的 FALSE、6。前面的权限练习若已改值，换一份初始练习库或留在纸上，不覆盖唯一备份。核对还原后记录、结构、授权一起回到备份时点。',
     'Which backup preserves the return of loan 203?','The backup taken after the return contains TRUE and a fee of zero.','Can an earlier copy reconstruct a later change without a log?',
     '把自动保存与独立备份混用。还原前检查时间与范围，不覆盖已有工作。','An art studio saves a backup at 09:00 with 12 orders. Two new orders arrive at 10:00. There is no later copy or log. What does recovery at noon restore?',
     'It restores 12 orders. The two later orders are missing because they were never included in the backup.','能写出恢复后两个字段的值，并用时间顺序说明依据。','必做前后两次预测。选做比较数据恢复与权限恢复，下一段观察查询。'],
@@ -316,7 +316,7 @@ window.teacherSegments.push(
     '把中间分组行当最终答案。合计降序，同额才按编号升序。纸面同额练习只改变演示费用，工作台仍用自身数据。',
     'Team(TeamID, Name) has (2, Red) and (1, Blue). Score(TeamID, Points) has (2, 3), (2, 4) and (1, 7). Join on TeamID. Give ID, name, count and total per team, highest total first, then ID ascending.',
     'The rows are (1, Blue, 1, 7) and (2, Red, 2, 7). Both totals are 7, so the smaller ID comes first.',
-    '两种条件都按四列写对，另能解释同额时 ID 为什么决定先后。','必做四列和并列排序。选做初始库核对。第 125 页点 Load the query，再点 Run SQL。点 Write SQL，将 FALSE 改为 TRUE 再运行。'],
+    '两种条件都按四列写对，另能解释同额时 ID 为什么决定先后。','第 127 页先圈出两条查询相同的 SELECT Loan.LoanID，分别在 ON 与 WHERE 找连接条件，再核对 201、202、203、205。必做四列和并列排序。选做初始库核对。第 125 页点 Load the query，再点 Run SQL。点 Write SQL，将 FALSE 改为 TRUE 再运行。'],
 
   [47,'sequence','连续三次修改后还剩哪些行',
     '逐条预测 INSERT、UPDATE、DELETE 的影响范围，核对记录数与仍保留的父记录。','默认用纸面初始库。实操仅用独立练习副本。状态不符时沿用纸表，不覆盖原库。','借阅 204 被移除，Chen 本人和这本书还在吗？',

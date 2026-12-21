@@ -209,7 +209,7 @@
   }
   lab(6,'immediate-arithmetic','Immediate loads and arithmetic',
     [setting('n','Number to add',[[2,'2'],[5,'5']])],
-    c=>runProgram({source:['LDM #18','ADD #'+c.n,'END'],predict:'ACC starts at 0. The # prefix marks a denary number. Predict ACC after each line.'}),traceView);
+    c=>runProgram({source:['LDM #18','ADD #'+c.n,'END'],predict:'ACC starts at 0. Here #n gives the denary value itself. LDM loads it into ACC. ADD adds it to ACC. Predict each value.'}),traceView);
   // A finished run stays on its last snapshot while the longer path continues.
   function pairedTraces(id,title,labels,runs,notes,context=''){
     const steps=Math.max(...runs.map(run=>run.length));
@@ -251,16 +251,16 @@
     ]);
   pairedTraces('compare-branch','Compare instructions and conditional jumps',['Start 18','Start 19'],
     [18,19].map(n=>runProgram({source:['LDM #'+n,'CMP #18','JPE 4','ADD #1','END'],showCompare:true})),[
-      'Both programs compare their value with 18. Which run will skip the addition?',
+      'Which starting value equals 18? Find the instruction that adds one.',
       'CMP tests equality and keeps ACC unchanged. Predict the two comparison results.',
-      'JPE jumps on equality. Predict the next PC in each run before executing JPE 4.',
+      'JPE jumps on equality. Which run will skip the addition? Predict each next PC after JPE 4.',
       'One run jumps to 4. The other continues at 3. Point to the instruction each will execute next.',
       'The first run has ended. The second has just added 1 and still needs to execute END.',
       'Trace the two paths. Only the unequal case executed ADD #1, so it finishes with ACC = 20.'
     ]);
   function countdownView(f,i){
     return traceView({...f,compare:f.comparison,ix:undefined,output:undefined,rows:f.rows.map(r=>r.address),
-      predict:'JPN jumps on a false comparison. How many times will the machine visit address 21?',
+      predict:'DEC ACC subtracts one from ACC. JPN jumps on a false comparison. How often will the CPU visit address 21?',
       reason:f.message},i);
   }
   lab(6,'assembly-loop','Conditional jumps in a countdown',
@@ -273,7 +273,7 @@
       'OUT displays the character with the code held in ACC. Predict both characters.',
       'The screen changes only when OUT runs. Check that ACC keeps its number.',
       'END returns control to the operating system. The screen shows a character in each run.'
-    ],caption('ASCII codes · A = 65, B = 66, C = 67'));
+    ],caption('Uppercase ASCII letters have consecutive codes from A = 65 to Z = 90. B = 66, C = 67.'));
   function ramRows(memory,selected,pointer){
     return '<table class="asm-grid asm-memory"><thead><tr><th>Address</th><th>Stored word</th><th>Read</th></tr></thead><tbody>'+
       Object.entries(memory).map(([a,v])=>'<tr'+(Number(a)===selected?' class="asm-active"':'')+'><td>'+a+'</td><td>'+v+'</td><td>'+

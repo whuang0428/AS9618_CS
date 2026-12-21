@@ -630,7 +630,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Use the four Section 2 diagnosis questions below to test design, forwarding and collision behaviour, rate calculations, and address-to-resource flow. For revision, return to Lessons 007–014 when a step depends on a label you cannot yet explain.",
+          "text": "Start with core task 3 on streaming and buffering. Then open Optional consolidation. Use task 3 for network design, task 4 for forwarding and collisions, and task 5 for web retrieval. Revisit Lessons 007–014 if a step is unclear.",
           "title": "Apply the complete chain"
         }
       ],
@@ -754,8 +754,97 @@
         },
         {
           "type": "paragraph",
-          "text": "Use the three hardware diagnosis tasks and the retained logic task below. Return to Lessons 015–020 to reconstruct any missing physical stage or Boolean relationship. The logic task’s complete eight-row answer is a check on the supplied expression, not a substitute for independently deriving the table.",
+          "text": "Try core tasks 4 and 5 and optional task 6 for hardware. For logic, revisit Section 3, page 93, Q6(b). Draw all eight rows for Z = (NOT P OR Q) XOR (R NOR Q). List P, Q and R from 000 to 111. Work out both brackets before you open the table below.",
           "title": "Demonstrate the chain independently"
+        }
+      ],
+      "extensions": [
+        {
+          "title": "Check your eight truth-table rows",
+          "explanation": "NOT applies only to P. NOR gives 1 when both R and Q are 0. XOR gives 1 when the two bracket results differ.",
+          "materials": [
+            {
+              "type": "table",
+              "title": "Truth table for Z",
+              "headers": [
+                "P",
+                "Q",
+                "R",
+                "NOT P OR Q",
+                "R NOR Q",
+                "Z"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1",
+                  "0"
+                ],
+                [
+                  "0",
+                  "0",
+                  "1",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                [
+                  "0",
+                  "1",
+                  "1",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ],
+                [
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "0",
+                  "0"
+                ],
+                [
+                  "1",
+                  "1",
+                  "0",
+                  "1",
+                  "0",
+                  "1"
+                ],
+                [
+                  "1",
+                  "1",
+                  "1",
+                  "1",
+                  "0",
+                  "1"
+                ]
+              ],
+              "objectiveIds": [
+                "S3.10.R"
+              ]
+            }
+          ]
         }
       ],
       "checkpoint": {
@@ -1411,14 +1500,14 @@
         "S1.10.R",
         "S1.11.R"
       ],
-      "prompt": "Calculate raw data bytes for a 48 × 20 bitmap at 4 bits per pixel, and a 3-second mono recording at 6000 Hz and 8 bits per sample. Exclude headers. A vector line joins (2,3) to (6,3), thickness 1: state its properties after scaling everything by 3. Explain whether RLE helps the bitmap row 000000111111000000 when each run uses an 8-bit count and 1-bit value.",
+      "prompt": "Calculate raw data bytes for a 48 × 20 bitmap at 4 bits per pixel, and a 3-second mono recording at 6000 Hz and 8 bits per sample. Exclude headers. A vector line joins (2,3) to (6,3), thickness 1: state its properties after scaling everything by 3. Now consider a separate monochrome row of 18 pixels, one bit per pixel. Its bits are 000000111111000000. Explain whether RLE saves space if each run uses an 8-bit count and a 1-bit value.",
       "answerPoints": [
         "Bitmap: 48 × 20 × 4 / 8 = 480 bytes.",
         "Sound: 3 × 6000 × 8 × 1 / 8 = 18,000 bytes.",
         "The line joins (6,9) to (18,9).",
         "Its thickness becomes 3 under the stated scaling rule.",
         "The row has three runs: (6,0), (6,1), (6,0).",
-        "The original 18 bits becomes 3 × (8 + 1) = 27 bits; RLE increases its size by 9 bits."
+        "The 18 original bits become 3 × (8 + 1) = 27 bits. RLE increases the size by 9 bits."
       ],
       "commonError": "State the field costs before claiming that a repeated pattern compresses well.",
       "marks": 6,

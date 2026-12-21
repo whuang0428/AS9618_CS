@@ -60,7 +60,7 @@
   paper(4,'paper-e015','Knowledge recall · Alternative transmission media','E015');
   teach(4,'wired-wireless-choice','Wired and wireless access in one LAN',
     drawing.shopLan(),
-    'At the workbench the scanner sends large files over its own cable to the switch. Among the shelves the handheld can move within the access point’s radio coverage. Both clients use the same stock server.');
+    'Ethernet sets rules for sending frames on a wired LAN over copper or fibre. The fixed scanner has its own cable to the switch. The handheld can move within radio coverage. Both use the stock server.');
   summary(4,'wired-wireless','Wired and wireless networks compared',
     table(['Condition','How to connect a property to the user'],[
       ['Mobility or connector','Radio reaches a moving device within coverage. A device with only Wi-Fi can still join.'],
@@ -101,8 +101,7 @@
     drawing.repeater(), 'Read from left to right. Pulses representing the same bit pattern have weakened along the cable. If the pattern is still readable, the repeater regenerates and retransmits it.',
     'A bridge selects frames for the other segment. A repeater extends signal reach, including on a link carrying a frame intended for a different device.');
   hardware('router-hardware','Router network interfaces','router',
-    'The LAN ports share a local network. The WAN port faces the provider.',
-    'A router uses the destination IP (Internet Protocol) address to choose the exit. A home gateway may also lease private addresses to local devices for a time and use one shared public address online (NAT).');
+    'A frame uses the MAC address of the next local interface. Inside it, the packet carries the IP (Internet Protocol) address of the final destination. The router uses that IP address to choose the exit.');
   steps(4,'router-next-hop','Router and next-hop forwarding',
     '<p>Two directly connected LANs. In this table <b>x</b> stands for any last number. W and E are the router’s two interfaces.</p>',[
       frame(drawing.routerPanel('west',false),'A packet from the west has destination 10.2.0.7. Match that address to a network in the table. Which interface should carry it out?'),

@@ -36,7 +36,10 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
     assert.match(await read(),/Wait for a fix.*teacher will read the signs/s);
     await go('professional-duties');
     assert.doesNotMatch(await read(),/Confidentiality/);
-    await step(4);
+    await step();
+    assert.match(await read(),/Leo made a private voice sample.*Omar helps his school pick a supplier/s);
+    assert.doesNotMatch(await read(),/Confidentiality|Conflict of interest/);
+    await step(3);
     assert.match(await read(),/Accountability/);
     await go('record-error');
     assert.deepEqual(await stage.locator('.visit-test strong').allTextContents(),['42 · Dev','24 · Lee']);
@@ -48,7 +51,7 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
     assert.match(await read(),/All four freedoms/);
     await go('training');
     assert.equal(await stage.locator('.bitmap').count(),3);
-    assert.match(await read(),/Test · hidden label/);
+    assert.match(await read(),/model guessed 1.*labelled it 7.*Test · hidden label.*pixel affects future guesses/s);
     await step();
     assert.match(await read(),/Test · 7/);
     await go('translation');

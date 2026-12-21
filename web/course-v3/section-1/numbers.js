@@ -357,7 +357,13 @@
       lines: ['A till stores prices in decimal digits with two places for cents. A discount is $0.10.'],
       frames: [
         { html: table(['Dollars', 'Tenths of a dollar', 'Hundredths of a dollar'], [['0 → 0000', '1 → 0001', '0 → 0000']]), note: 'The till knows where the decimal point goes. If it applies the discount three times, what decimal digits should appear?' },
-        { html: formula('3 × $0.10 = $0.30 → 0000 &nbsp; 0011 &nbsp; 0000'), note: 'Binary places after the point mean ½, ¼, ⅛ and so on. One tenth is 0.000110011…₂. The 0011 repeats, so a fixed number of bits rounds the amount. BCD stores the digits exactly. Storing 10 as a whole number of cents is exact too.' },
+        { html: formula('3 × $0.10 = $0.30 → 0000 &nbsp; 0011 &nbsp; 0000') +
+            '<p>Binary places after the point mean ½, ¼, ⅛ and so on. Double the fraction. Write the whole part as a bit. Double only the remaining fraction next.</p>' +
+            table(['Fraction', '0.1', '0.2', '0.4', '0.8', '0.6'], [
+              ['× 2', '0.2', '0.4', '0.8', '1.6', '1.2'],
+              ['Bit', '0', '0', '0', '1', '1']
+            ]),
+          note: 'The fraction 0.2 returns, so 0011 repeats. One tenth is 0.000110011…₂. Fixed binary places require rounding. BCD digits or whole cents store $0.10 exactly.' },
       ],
     },
     {
@@ -405,7 +411,7 @@
     },
     {
       id: 'twos-wrap', unit: 2, title: 'Two’s complement and fixed-width addition',
-      lines: ['Can an ordinary adder give 3 + (−3) = 0? Find a code that leaves 0000 when added to 0011. First try 15 + 1. Carry each pair to the left. The register stores only the last four bits.'],
+      lines: ['Can an ordinary adder give 3 + (−3) = 0? Find a code that leaves 0000 when added to 0011. Try 15 + 1. Two ones in one column make one unit in the column to its left. Carry that unit and write what remains. Keep four bits.'],
       frames: [
         ...columnFrames(15, 1, '+').slice(0, -1),
         { html: '<div class="register-boundary"><span>Carry out<b>1</b></span><span>Four stored bits<b>0 0 0 0</b></span></div>',
@@ -541,7 +547,7 @@
     },
     {
       id: 'binary-arithmetic-summary', unit: 3, title: 'Binary arithmetic and overflow compared',
-      lines: ['Overflow occurs when the exact result falls outside the range of the available bits.', 'Four-bit 1111 + 0001 gives a carry. Unsigned 15 + 1 overflows, but −1 + 1 fits in two’s complement.'],
+      lines: ['Overflow occurs when the exact result falls outside the range of the available bits.', 'Four-bit 1111 + 0001 gives a carry. Unsigned 15 + 1 overflows, but −1 + 1 fits in two’s complement. For the next question use unsigned eight-bit addition. Show the carries and check the range.'],
       visual: table(['Task', 'Method or test'], [
         ['Addition', 'Add right to left. Include the incoming carry, write the low bit and carry the rest.'],
         ['Subtraction', 'Borrow from the next column if needed. In two’s complement, subtract B by adding its negation.'],

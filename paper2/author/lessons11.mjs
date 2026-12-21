@@ -158,7 +158,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
         'Total ← 0\nFOR I ← 6 TO 1 STEP -2\n    Total ← Total + I\nNEXT I\nOUTPUT Total',
         table(['I','Total'],[6,6],[4,10],[2,12],[0,'Stop']),'Count down without overshooting'),
       lab(14,'Start at 6 with step −2. Compare end values 0 and 1. Record the body visits separately from the sum in the previous example.'),
-      {...trace('N = 3 bookings. Read 3, 2, 4 seats in that order. Compare resetting Total before FOR and inside FOR. Now try N = 0 with no inputs.',
+      {...trace('For N = 3, read 3, 2, 4. For the last column, move line 1 inside FOR before INPUT. With N = 0, which version assigns Total before OUTPUT?',
         'Total ← 0\nFOR I ← 1 TO N\n    INPUT Seats\n    Total ← Total + Seats\nNEXT I\nOUTPUT Total',
         table(['Read','Reset once','Reset each pass'],[3,3,3],[2,5,2],[4,9,4]),'Where does a running total start?'),id:'program-running-total'},task(12,'check')),
     S(15,'Nested loops',trace('A cinema has two rows of three seats. Clear every booking flag. Each new row starts at column 1. Which seat follows [1, 3]?',
@@ -216,7 +216,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
         'PROCEDURE Show(BYVAL Code : STRING, BYVAL N : INTEGER)\n    OUTPUT Code, " ", N\nENDPROCEDURE\nCALL Show("A4", 3)',
         table(['Parameter','Argument'],['Code : STRING','"A4"'],['N : INTEGER','3']),'Match the arguments to the header'),
       lab(30,'Trace the one-parameter procedure. Identify the value copied from Seats into Quantity, the output inside the procedure and the next output in the caller.'),
-      {...trace('Each call gets a fresh local Line. Line 3 also clears it. Even a global Line would lose A if cleared on every call. Where should a shared buffer start?',
+      {...trace('Each call creates a local Line. Line 3 clears it. To display AB on the second call, the caller can keep a shared string. When should it clear that string?',
         'PROCEDURE Append(BYVAL Part : STRING)\n    DECLARE Line : STRING\n    Line ← ""\n    Line ← Line & Part\n    OUTPUT Line\nENDPROCEDURE\nCALL Append("A")\nCALL Append("B")',
         table(['Call','Line at line 3','Displayed'],[1,'""','A'],[2,'""','B']),'How long does a local value last?'),id:'program-local-scope'}),
     S(31,'BYVAL and BYREF',compare('Add 3 to RunningTotal. BYVAL creates a local copy. BYREF makes RunningTotal another name for the caller’s Total. Which value will the caller display if it starts at 7?',
@@ -249,7 +249,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       {...compare('Which readings exceed the final mean? Try comparing immediately after each input. The second reading, 3, seems above average at first. What does the third value change?',
         ['Reading','Running mean','Above it?','Above final mean?'],['1st · 1',1,'No','No'],['2nd · 3',2,'Yes','No'],['3rd · 8',4,'Yes','Yes']),id:'program-final-mean',title:'When a second pass matters'}),
     S(40,'Building a complete program',note('Accept three orders of 1–6 seats. Invalid entries retry. Start Total and Groups at 0. Groups counts orders of at least three seats. Which values must survive a call?',show(40)),write('booking'),
-      lab(40,'Use 0, 3, 7, 2, 4. Which attempts pass ValidSeats and trigger RecordBooking? When does the outer loop advance? Predict both final outputs.'))
+      lab(40,'Return to a fixed limit of 6. Inputs 0, 3, 7, 2, 4 are ready, so prompts are omitted. Which attempts trigger RecordBooking and NEXT? Predict both totals.'))
   ];
 }
 
@@ -366,7 +366,7 @@ export function refine(c){
   heading.worked.steps[1].table=grid(['Call line','Output inside','Resume at'],[4,'School bookings','5 · First request'],[6,'School bookings','7 · Second request']);
   step('procedure-interface',5,'Display(FileName : STRING) shows a progress picture. Stage = Percent DIV 25 + 1 for 0–100. Join the stage number as text to form the filename. Write the call for 50%.',
     grid(['Percent','Stage','Filename'],[24,1,'Hall-1.bmp'],[25,2,'Hall-2.bmp'],[50,3,'Hall-3.bmp'],[100,5,'Hall-5.bmp']));
-  step('procedure-interface',6,'New task. A terminal receives first. Receive() returns plain text. Display it. On STOP, finish without replying. Otherwise enclose the reply in < > and call Send(Message : STRING, Port : INTEGER). Stop after sending <STOP>.',
+  step('procedure-interface',6,'Each row is a separate example. Display the text from Receive(). Unless it is STOP, put < > around the reply and call Send(Message : STRING, Port : INTEGER). Receiving STOP or sending <STOP> ends the exchange immediately.',
     grid(['Received','Reply','Call on port 2'],['Hi','OK','CALL Send("<OK>", 2)'],['Bye','STOP','CALL Send("<STOP>", 2)'],['STOP','None','No call']));
   ask('by-value','Seats holds 3. The header is PROCEDURE PreviewExtra(BYVAL Quantity : INTEGER). Can you use CALL PreviewExtra(Seats + 1)? Give the initial Quantity.');
   step('by-reference',5,'In this example a repeat visit within the same month and year earns 2 points. Other visits earn 1. Check the old date before overwriting it. What would reversing the order do?',
@@ -374,7 +374,7 @@ export function refine(c){
   step('function-return',3,'Charge(3) can supply a value to an assignment or another expression. A procedure uses CALL. A function supplies its result directly where it is used.',
     grid(['Statement','Stored','Displayed'],['Total ← Charge(3)',37.5,'—'],['OUTPUT Charge(3) + 2.00','—',39.5]));
   const ratio=group('function-return').steps[3];
-  ratio.body='One record holds both fields. Check OK before using Value. Compare zero divided by five with five divided by zero.';
+  ratio.body='Result holds OK (BOOLEAN) and Value (REAL). IS_NUM tests whether text is numeric. STR_TO_NUM converts it to a number. Check OK before using Value.';
   group('function-return').steps[4]={title:'Is this a valid zero?',body:'The function sets OK only after checking two numbers and a non-zero divisor. A caller must inspect OK before using Value.',
     table:grid(['A','B','OK','Value'],['"0"','"5"','TRUE','0.0'],['"5"','"0"','FALSE','0.0'],['"A"','"2"','FALSE','0.0'])};
   step('function-return',6,'In <ABCDhello>, two IDs precede the text. Select a field with CASE. For field 3, start at position 6 and exclude the last bracket by taking LENGTH(Message) − 6 characters.',
@@ -382,7 +382,7 @@ export function refine(c){
   group('function-interface').steps[0].body='This version takes Letter as CHAR. Here the question allows a comparison with the one-character STRING from MID. CountKept counts non-matches. GetNum asks for matches. Both return INTEGER.';
   step('function-interface',4,'Build a string from left to right. For each hyphen append a slash. Otherwise append the original character. Return the completed result only after the last position.',
     grid(['Read','A','-','B','-','C'],['So far','A','A/','A/B','A/B/','A/B/C']));
-  step('function-interface',5,'New function AddParity(Bits : STRING) returns a STRING. For even parity append 1 to an odd count of ones, otherwise append 0. For odd parity reverse that choice.',
+  step('function-interface',5,'Compare two versions of AddParity(Bits : STRING). Both return a STRING. The even version appends 1 if the count of ones is odd, otherwise 0. The odd version does the reverse.',
     grid(['Bits','Ones','Even result','Odd result'],['0100',1,'01001','01000'],['0110',2,'01100','01101']));
   step('function-interface',7,'New function Command(Label : STRING) returns text. Check for at least six characters and a ROOM or DESK prefix followed by a space, ignoring case. Keep the original suffix and use R or D for the command. Return empty text for invalid input.',
     grid(['Label','Prefix recognised?','Return'],['desk West','Yes','DWest'],['ROOM 2','Yes','R2'],['DESK','No suffix','""']));
@@ -391,7 +391,7 @@ export function refine(c){
   ask('function-interface',"CountKept(Text : STRING, Letter : CHAR) counts every character except Letter. What should CountKept(\"\", 'a') return? What happens if Count is never initialised?");
   step('return-paths',4,'Match both the name and the event. An empty row need not be the last row. Where can a search for the first active Jo booking for Art stop?',
     grid(['Row','Name','Event','Active'],[1,'Jo','Art','FALSE'],[2,'""','—','—'],[3,'Jo','Art','TRUE'],[4,'Jo','Art','TRUE']));
-  step('return-paths',5,'Compare the same records. How soon can you tell whether Jo has an active Art booking? When do you know whether there are two? When can you report the exact total?',
+  step('return-paths',5,'Li is now in a fifth row. For Jo’s active Art bookings, when can you confirm one match, at least two matches and finally the exact total?',
     grid(['Row','Name','Active for Art','Running count'],[1,'Jo','No',0],[2,'""','—',0],[3,'Jo','Yes',1],[4,'Jo','Yes',2],[5,'Li','Yes',2]));
   step('return-paths',7,'New room table. Convert the ticket key to an integer. Skip unused rows. Return the first room where Low ≤ Key ≤ High, or 0 if none. Try keys 20, 21 and 31.',
     grid(['Room','Low','High','In use?'],[1,10,20,'Yes'],[2,21,30,'No'],[3,21,30,'Yes']));
@@ -411,8 +411,8 @@ export function refine(c){
     grid(['Candidate','Last two digits','Keep?'],[5071,'7 + 1 = 8','No'],[5072,'7 + 2 = 9','Yes'],[5073,'7 + 3 = 10','No']));
   const calendar=group('complete-design').steps[3];
   calendar.title='New task: turn DDMMYYYY into a date';
-  calendar.body='Convert "28122027" to 28 December 2027. SETDATE(day, month, year) takes three integers and returns a DATE. Use the calendar month lengths below when adding days.';
-  step('complete-design',6,'Separate task: find the third Sunday of a month. FirstDate is day 1. DAYINDEX returns 1 for Sunday through 7 for Saturday. From day 1 skip (8 − DAYINDEX(FirstDate)) MOD 7 days to reach the first Sunday. Add another 14 days.',
+  calendar.body='LEFT takes the first characters, as TAKE did earlier. STR_TO_NUM converts "28" to 28. SETDATE(day, month, year) takes three integers and returns the DATE 28 December 2027 here.';
+  step('complete-design',6,'Find the third Sunday. DAYINDEX numbers Sunday 1 to Saturday 7, so the next Sunday is 8. From the first of the month, skip (8 − DAYINDEX(FirstDate)) MOD 7 days. MOD 7 turns 7 into 0 if today is Sunday. Then add 14 days.',
     grid(['Day 1','Skip','First Sunday','Third Sunday'],['Sunday',0,1,15],['Monday',6,7,21]));
   step('complete-design',7,'Return to adding six days. Read DAY, MONTH and YEAR. Look up the old month length before advancing the month. If the day exceeds the limit, carry into the next month. Return a DATE using SETDATE.',
     grid(['Start','Limit','After adding 6','Result'],['25 Dec 2027',31,31,'31 Dec 2027'],['28 Dec 2027',31,34,'3 Jan 2028']));

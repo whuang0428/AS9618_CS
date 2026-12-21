@@ -126,7 +126,7 @@
     "lesson": 11,
     "after": "lan-hardware-summary",
     "objective": "S2.10.A02",
-    "prompt": "A laptop sends one frame within its LAN and a packet to another network. Which device forwards each?"
+    "prompt": "A laptop and a printer use separate ports on a switch linked to a router. Which device uses a MAC address to forward a frame to the printer? Which uses IP to choose the next hop to another network?"
   },
   {
     "lesson": 12,
@@ -142,19 +142,19 @@
     "lesson": 14,
     "after": "ip-interface",
     "objective": "S2.15.A03",
-    "prompt": "Can one laptop have different addresses on Wi-Fi and Ethernet at the same time? Explain."
+    "prompt": "Can one laptop have different IP addresses on Wi-Fi and Ethernet at the same time? Explain."
   },
   {
     "lesson": 15,
     "after": "hardware-roles-summary",
     "objective": "S3.01.A01",
-    "prompt": "Why does an automatic light need a sensor even if it has a stored program?"
+    "prompt": "A lamp must come on whenever the room gets dark, even at midday. A sensor measures the light level. Why does the stored program need this input?"
   },
   {
     "lesson": 15,
     "after": "hardware-roles-summary",
     "objective": "S3.01.A02",
-    "prompt": "A timer reaches zero but has no display or buzzer. What is missing?"
+    "prompt": "A timer reaches zero, but the user sees, hears and feels no change. What kind of device could alert the user? Give an example."
   },
   {
     "lesson": 16,
@@ -187,7 +187,7 @@
   {
     "lesson": 20,
     "after": "table-expression",
-    "prompt": "Only ABC = 001 and 110 should give Q = 1. Write a Boolean expression using NOT and two-input AND and OR gates. Check 111."
+    "prompt": "Only ABC = 001 and 110 should give Q = 1. Write a logic expression using NOT and two-input AND and OR gates. Check 111."
   },
   {
     "lesson": 21,

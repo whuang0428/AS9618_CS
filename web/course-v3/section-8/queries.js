@@ -149,7 +149,7 @@
       ][n]};
     },[['returned','Returned =',{FALSE:'FALSE',TRUE:'TRUE'}],['data','Data',{original:'Starting loans',tie:'Equal totals · paper only'}]]);
   page('comma','Two-table queries · read comma notation',
-    lead('A paper can list the tables with a comma and put the matching condition in WHERE. Compare the same request in both forms.')+
+    lead('Both queries start with the same SELECT line. Compare where each puts the link between tables. The comma version puts it in WHERE.')+
     split(code("SELECT Loan.LoanID\nFROM Member INNER JOIN Loan\n ON Member.MemberID = Loan.MemberID\nWHERE Member.TutorGroup = '8A';"),
       code("SELECT Loan.LoanID\nFROM Member, Loan\nWHERE Member.MemberID = Loan.MemberID\n AND Member.TutorGroup = '8A';"))+
     prompt('Point to the equality that links the tables and the test that selects the tutor group. Why must both hold?'),

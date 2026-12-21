@@ -1,5 +1,5 @@
 import {cyclePages} from './lifecycle.mjs';
-import {hierarchy,lamp,boxes,record,headers,arrows,watch,scale} from './workshop12.mjs';
+import {hierarchy,lamp,boxes,record,headers,arrows,uploadRows,uploadDiagram,watch,scale} from './workshop12.mjs';
 
 export default function lessons({S,table,note,compare,trace,lab,write,task,graphic,show}){
   const chart=graphic('booking-structure.svg','Booking controller, its three direct calls and the values passed in each direction.');
@@ -152,8 +152,11 @@ export function refine(c){
       ['Condition','Consequence'],['Agreed interfaces','A second team can build the report separately.'],['Staff unavailable','No prompt feedback on the new screen.'],['Modules ready','Test them together before release.']));
   group('state-events').check.prompt='Start in Draft with a valid request. Pay has no effect in Draft. Submit enters Pending and Cancel returns a Pending request to Draft. Trace Pay, Submit, Cancel. Give the state after each event.';
   group('state-guards').check={prompt:'A printer in Busy receives Start | Show wait and follows an arrow back to Busy. Identify the event, action and resulting state.',answer:'Start is the event. Showing the wait message is the action. The printer remains in Busy because this transition is a self-loop.'};
-  group('state-guards').worked.steps[0]=grid('Record every event','Read before and after across each row. The guard on completion changes the path.',
-    ['Before','Event','After'],['Ready','Start','Uploading'],['Uploading','Progress','Uploading'],['Uploading','Complete [invalid]','Error'],['Error','Retry','Uploading'],['Uploading','Complete [valid]','Ready']);
+  const upload=group('state-guards').worked;
+  upload.steps[0]=grid('Record every event','Read across each row. The guard on completion changes the path. Keep this table for your diagram.',
+    ['Before','Event','After'],...uploadRows);
+  upload.steps[1].table=upload.steps[0].table;
+  upload.conclusionDiagram=uploadDiagram;
 
   explain('error-types',[1,1,1,2,2,3,4,4],
     grid('Match a failure to its cause','Use the earliest point where the program fails. Test a normal input after changing the failing case.',
@@ -172,7 +175,7 @@ export function refine(c){
     'Check the grammar, the failing decision or the operands according to the evidence.');
   explain('error-location',[1,1,1,2,2,2,3,4],
     grid('Which result first disagrees?','The specification includes 6. With Seats and Available both 6, trace the two tests separately.',
-      ['Test','Observed','Required'],['Seats >= 1','TRUE','TRUE'],['Seats < Available','FALSE','TRUE'],['Combined','FALSE','TRUE']),
+      ['Test','Observed','Required'],['Minimum','6 >= 1 → TRUE','6 >= 1 → TRUE'],['Maximum','6 < 6 → FALSE','6 <= 6 → TRUE'],['Combined','FALSE','TRUE']),
     grid('Pause before the suspect line','Set a breakpoint, step through one statement at a time and watch the values below. Fix the cause before repeating the test.',
       ['Symptom','Watch','Check'],['No progress','N on two visits','Is N updated?'],['Division fails','Denominator','Can it be 0?'],['Array failure','Index','Within bounds?']),
     {title:'Can the second test succeed?',body:'Any amount reaching the second test is at least 50. Try 12. It has already taken the first branch. Test the narrower range first if it needs its own rate.',
@@ -187,18 +190,18 @@ export function refine(c){
       code:'CASE OF Number MOD 3\n    0 : OUTPUT "A"\n    1 : OUTPUT "B"\n    2 : OUTPUT "C"\n    OTHERWISE : OUTPUT "Review"\nENDCASE'},
     'Establish the whole set of possible values before claiming a route is unreachable.');
   explain('manual-review',[1,1,1,1,2,3,4,5,6],
-    grid('Prepare for a walkthrough','The author explains the algorithm. Reviewers use the specification, source and a test plan to challenge the reasoning.',
-      ['Evidence','Question'],['Test inputs 3, 2, 4','What total should we expect?'],['Manual trace 3, 2, 4','Why did the earlier values disappear?'],['Expected 9, actual 4','Where is Total reset?']),
+    {title:'Prepare for a walkthrough',body:'The author explains the code. Reviewers trace inputs 3, 2, 4. Total after each addition is 3, 2, 4. We expect 9 but get 4. Which line erases the earlier additions?',
+      code:'FOR I ← 1 TO 3\n    Total ← 0\n    INPUT Seats\n    Total ← Total + Seats\nNEXT I\nOUTPUT Total'},
     grid('Record the old value before writing','Start with A = [2, 5, 4] and Total = 0. Add the current cell to Total. Store twice the new Total in that cell.',
       ['i','Old A[i]','Total','New A[i]'],[1,2,2,4],[2,5,7,14],[3,4,11,22]),
     grid('Keep the saved key during a shift','Insert B in order. D moves to the right before B fills the gap.',
       ['Step','Saved key','Array'],['Save','B','A D B'],['Shift','B','A D D'],['Insert','B','A B D']),
     grid('Leave unchanged values intact','A new loop visits 1, 3 and 5. Each CASE assignment updates the same variable, Colour. With no match at 3, Colour keeps its previous value.',
       ['Index','CASE action','Colour after this step'],[1,'Assign red','red'],[3,'No match','red'],[5,'Assign blue','blue']),
-    grid('Read the next index before the write','A starts as [2, 1]. Save A[i], add 3 to A[i], then use the saved value as the new index.',
+    grid('Read the next index before the write','A[1:2] starts as [2, 1]. Start at i = 1 and trace exactly two updates. Save A[i], add 3 to A[i], then use the saved value as the next index.',
       ['i','Saved','Updated array','Next i'],[1,2,'5, 1',2],[2,1,'5, 4',1]),
-    grid('An index changes twice','For i = 3, double A[i], add 2 to i, then wrap it back into the range 1 to 3. Read the array only after wrapping.',
-      ['Operation','i','A[3]'],['Start',3,4],['Double A[i]',3,8],['Add 2 to i',5,8],['i ← (i MOD 3) + 1',3,8]));
+    grid('An index changes twice','A[1:3] starts as [2, 5, 4]. Double A[3], then move two places from 3 via 1 to 2. Subtract 1 before MOD and add 1 afterwards to keep indices in 1 to 3. Now read A[i].',
+      ['Operation','i','A[2]','A[3]'],['Start',3,5,4],['Double A[i]',3,5,8],['Add 2 to i',5,5,8],['i ← ((i - 1) MOD 3) + 1',2,5,8]));
   explain('box-testing',[1,1,1,2],
     grid('Select tests using two sources','The two approaches can suggest the same input. Explain how you selected it and how you know the expected result.',
       ['Source','Approach','Case'],['Range 1 to 6','Black-box','6 must pass.'],['IF Paid','White-box','Try both Boolean values.'],['WHILE loop','White-box','Try zero, one and several passes.']),
@@ -220,8 +223,8 @@ export function refine(c){
     {title:'Choose a new behaviour',body:'Try 5, 5, 0. Both 5s belong in the second group. They test the inclusive threshold and repeated counting. The first group should stay at zero.'},
     'A complete test sequence has a purpose, the required terminator and a predicted result.');
   explain('test-record',[1,1,1,2,3],
-    grid('Retain both versions of B06','B06 is the test ID for the upper booking limit. Enter 6 seats, the maximum allowed. Predict the outcome before recording each run.',
-      ['Dry run','Expected','Actual','Result'],['V1','Accept','Reject','Fail'],['V2','Accept','Accept','Pass']),
+    grid('Retain both versions of B06','B06 tests the upper booking limit of 6 seats. V1 is the original build. V2 is the corrected build. Use the same input and expected result for both.',
+      ['Version','Expected','Actual','Result'],['V1','Accept','Reject','Fail'],['V2','Accept','Accept','Pass']),
     grid('Scale test · choose possible inputs','A separate plan tests a scale. It sends only whole grams from 5 to 50. The software accepts up to 25 g. Which readings can reach the software?',
       ['Candidate','Possible?','Expected'],['5.5 g','No','No reading'],['25 g','Yes','Accept'],['26 g','Yes','Reject']),
     grid('Code test · cover possible outputs','A third plan tests three-digit codes. Add the digits and take MOD 10 for the check digit. How do the ten inputs below cover all ten outputs while leaving many other codes untested?',
@@ -242,7 +245,7 @@ export function refine(c){
   const api=group('amend-interface');
   explain('amend-interface',[1,1,1,1,2,2,3],
     {...api.steps[2],body:'Read the agreed limit first. Supply the quantity first in the function call. Match each argument to its role in the header.'},
-    grid('Agree a message format','Both sender and receiver must distinguish data from instructions. Preserve a valid blank line.',
+    grid('Agree a message format','A sender transmits one line at a time. The receiver stops at END and treats a blank line as no reply. Both lines must now be valid data. What must each side change?',
       ['Risk','Change'],['An end marker occurs as data','Send a count or tag each line as data.'],['A blank could mean no reply','Use a separate status flag.'],['An endless wait','Return after a time limit so the caller can check for cancellation.']),
     grid('Read two lines starting at line 4','Skip three lines. Check EOF before every read, including skips. Return TRUE only after both requested lines are displayed.',
       ['File length','Skipped','Displayed','Result'],[2,'1–2','None','FALSE'],[4,'1–3','4','FALSE'],[5,'1–3','4, 5','TRUE']));
@@ -259,6 +262,6 @@ export function refine(c){
       ['Title','Displayed'],['Red sea','Red sea'],['Red sea sunset','Red sea...'],['International','...']),
     grid('Initialise a missing account file','New accounts begin at ID 100 with a zero balance. Preserve populated files and their allocation rules.',
       ['Before','Action'],['Missing','Create then write the first record.'],['Empty','Write the first record.'],['Has records','Allocate the next ID and append.']),
-    grid('Choose fields for a hire reminder','Select the fields by working backwards from the action required.',
+    grid('Choose fields for a hire reminder','Use only items still on loan. An item is overdue if its due date is before today. Which fields let the hire desk send a reminder?',
       ['Action','Data needed'],['Find overdue items','Due date or start date and hire duration'],['Send a reminder','Contact address'],['Identify the item','Equipment ID']));
 }

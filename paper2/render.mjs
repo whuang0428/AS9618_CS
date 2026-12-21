@@ -90,7 +90,7 @@ function paperTask(t,c){
 export function worksheet(c) {
   return head('Independent practice')+`<body class="printbook"><nav><a href="index.html">← Classroom</a><button onclick="window.print()">Print</button></nav><h1>${esc(c.title)}</h1><p>Teacher-written · Answer on paper. Check each solution after your attempt.</p>
   <div class="jump">${c.lessons.map(l=>`<a href="#lesson-${pad(l.sequenceIndex)}">${pad(l.sequenceIndex)}</a>`).join('')}</div>
-  ${c.lessons.map(l=>`<section id="lesson-${pad(l.sequenceIndex)}"><h2>${pad(l.sequenceIndex)} · ${esc(l.title)}</h2>${l.practice.map(q=>paperTask(q,c)).join('')}${l.optionalPractice.length?'<h2>Further practice</h2>'+l.optionalPractice.map(q=>paperTask(q,c)).join(''):''}${c.groups.filter(g=>g.lesson===l.sequenceIndex&&g.challenge).map(g=>`<article class="extension"><h3>${esc(g.challenge.title)}</h3>${text(g.challenge.prompt)}<details><summary>Check your work</summary>${pre(g.challenge.answer)}</details></article>`).join('')}</section>`).join('')}</body></html>`;
+  ${c.lessons.map(l=>`<section id="lesson-${pad(l.sequenceIndex)}"><h2>${pad(l.sequenceIndex)} · ${esc(l.title)}</h2>${l.practice.map(q=>paperTask(q,c)).join('')}${l.optionalPractice.length?'<h2>Further practice</h2>'+l.optionalPractice.map(q=>paperTask(q,c)).join(''):''}${c.groups.filter(g=>g.lesson===l.sequenceIndex&&g.challenge).map(g=>`<article class="extension"><h3>${esc(g.challenge.title)}</h3>${text(g.challenge.prompt)}<details><summary>Check your work</summary>${pre(g.challenge.answer)}${g.challenge.answerFlow?`<div style="max-width:28em">${g.challenge.answerFlow}</div>`:''}</details></article>`).join('')}</section>`).join('')}</body></html>`;
 }
 const row=(a,b)=>`<div class="split"><div>${a}</div><div>${b}</div></div>`;
 function library(c) {
@@ -116,7 +116,10 @@ function library(c) {
     const frames=(items,isWorked)=>items.flatMap((s,i)=>excerpts(s).map(part=>explain(part,i,isWorked)));
     add('explain','Explore',g.title,'','sequence',frames(g.steps,false));
     const worked=frames(g.worked.steps,true);
-    worked.push(`<div class="frame"><h1>${esc(g.worked.title)}</h1>${row(text(g.worked.setup),`<aside class="brief"><strong>What the result shows</strong>${text(g.worked.conclusion)}</aside>`)}</div>`);
+    const conclusion=g.worked.conclusionDiagram
+      ?row(text(g.worked.setup)+text(g.worked.conclusion),drawing(g.worked.conclusionDiagram))
+      :row(text(g.worked.setup),`<aside class="brief"><strong>What the result shows</strong>${text(g.worked.conclusion)}</aside>`);
+    worked.push(`<div class="frame"><h1>${esc(g.worked.title)}</h1>${conclusion}</div>`);
     add('worked','Worked example',g.worked.title,'','sequence',worked);
     if(g.lab)add('experiment','Try it',concept.title,`<div class="lab-prompt">${english(g.experimentPrompt)}</div>${labHTML(c.n,g)}`,'experiment');
     const tips=g.examTips??[...new Set(g.objectiveIds.map(o=>o.split('.').slice(0,2).join('.')))].flatMap(k=>criteria[k]||[]);
@@ -160,9 +163,10 @@ function booking(){
     <dl>${fields.map(([k,v,keep])=>`<div class="${keep?'retained':'irrelevant'}"><dt>${k}</dt><dd>${v==='Blue'?'<i></i>':''}${v}</dd></div>`).join('')}</dl>
     <button type="button" id="apply" aria-pressed="false" class="primary">Apply abstraction</button></section>
     <section class="model" aria-live="polite"><h2>Abstract model</h2>
+      <p>A module is one part of a program. This one only checks seat availability.</p>
       <p class="predict">Which fields can change this decision?</p>
       <div class="result">${fields.filter(f=>f[2]).map(([k,v])=>`<div class="quantity">${k}<strong>${v}</strong></div>`).join('')}
-      <p><b>3 ≤ 8</b> &nbsp; Accept</p></div>
+      <p><b>3 ≤ 8</b> &nbsp; Accept</p><p>Compare the quantity with free seats. Payment can wait.</p></div>
     </section><section class="definition"><h2>Abstraction</h2>${text(definition.en)}<small>9618/23 M/J 2023 Q7(a)(i) · 1 mark</small>
     <h2>Advantage</h2>${text(advantage.en)}<small>9618/21 M/J 2024 Q7(a)(i) · 1 mark</small></section></div>`;
 }

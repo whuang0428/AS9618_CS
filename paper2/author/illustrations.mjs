@@ -75,6 +75,23 @@ const outside = svg('outside',435,390,'Set Count and I to zero. While I is below
   line('69 365H8V102H137')
 ]);
 
+export const surveyFlow = svg('survey-replies',468,544,
+  'Count every reply. Increase YesCount only for Yes. Both paths check YesCount. After three Yes replies output Replies, otherwise read again.',line=>[
+    box(176,23,105,'Start','terminal'),line('176 40V59'),
+    box(176,86,178,'Replies ← 0\nYesCount ← 0'),line('176 113V144'),
+    box(176,161,169,'INPUT Reply','io'),line('176 178V197'),
+    box(176,214,211,'Replies ← Replies + 1'),line('176 231V252'),
+    test(176,286,202,'Reply = "Yes"'),
+    line('277 286H316'),label(296,269,'Yes'),
+    box(389,286,146,'YesCount ←\nYesCount + 1'),
+    line('389 313V343H176',false),label(149,336,'No'),
+    line('176 320V357'),test(176,391,225,'YesCount = 3'),
+    line('63.5 391H14V129H176'),label(39,375,'No'),
+    line('176 425V450'),label(204,435,'Yes'),
+    box(176,467,199,'OUTPUT Replies','io'),line('176 484V505'),
+    box(176,522,105,'End','terminal')
+  ]);
+
 // Keep the identifiers and inclusive limits identical to the five-mass pseudocode.
 export const parcelFlow = svg('five-masses',1024,475,
   'Read exactly five masses. Add one to AcceptedCount and add Mass to TotalMass only for a mass from 2 to 5 inclusive. Report the count. Calculate and display the mean only if the count is positive. Otherwise report no accepted parcels.',line=>[

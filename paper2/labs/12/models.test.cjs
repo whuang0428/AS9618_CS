@@ -31,8 +31,16 @@ test('lifecycle distinguishes prototype feedback, increments and post-release ch
     assert.equal(Boolean(titled(run, 'Build a prototype for user feedback')), model === 'RAD');
     assert.equal(Boolean(titled(run, 'A released version receives a change request')), model === 'Waterfall');
     assert.equal(Boolean(titled(run, 'Review an increment and choose the next improvement')), model === 'Iterative');
-    const firstCode = run.frames.find(frame => frame.title === 'Development implements the agreed rule');
+    assert.deepEqual(run.nodes, ['Analysis', 'Design', 'Coding', 'Testing', 'Maintenance']);
+    const firstCode = titled(run, 'Coding implements the agreed rule');
     assert.equal(firstCode.variables.ImplementedLimit, model === 'RAD' ? newLimit : 6);
+    assert.ok(firstCode.artifact.includes('Seats <= Limit'));
+    assert.ok(firstCode.artifact.includes('Limit = ' + firstCode.variables.ImplementedLimit));
+    const change = titled(run, 'Implement the change');
+    if (model !== 'RAD') {
+      assert.ok(change.artifact.includes('Seats <= Limit'));
+      assert.ok(change.artifact.includes('Limit = ' + newLimit));
+    }
     const finalTests = run.frames.filter(frame => frame.table).at(-1).table.rows;
     assert.ok(finalTests.some(row => row[0] === newLimit && row[1] === 'Accepted'));
     assert.ok(finalTests.some(row => row[0] === newLimit + 1 && row[1] === 'Rejected'));
