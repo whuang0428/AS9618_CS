@@ -130,14 +130,43 @@
 
   function face(reference, measured) {
     const eye=reference?26:19;
+    const skin=reference?'sam-tone':'camera-tone';
+    // Mirror the eyelids around each pupil. The later measurement uses the same centres.
+    const eyes=[-1,1].map(side=>
+      '<g transform="translate('+(80+side*eye)+' 75) scale('+side+' 1)">'+
+      '<path fill="#675e50" opacity=".2" d="M-14 -9Q-2 -17 15 -8L9 -4Q1 -7 -8 2L-14 7Q-11 -1 -14 -9Z"/>'+
+      '<path fill="#47453e" d="M-12 -8Q-14 -11 -10 -11C-2 -12 5 -16 14 -7C3 -13 -2 -8 -12 -8Z"/>'+
+      '<path fill="#fffdf7" stroke="#69645c" stroke-width=".7" d="M-9 1Q-2 -6 9 -1Q2 6 -9 1Z"/>'+
+      '<circle r="2.9" fill="#444740"/><circle r="1.6" fill="#1b2322"/>'+
+      '<circle cx="'+(-side)+'" cy="-1" r=".7" fill="white"/>'+
+      '<path fill="none" stroke="#393e3a" stroke-width="1.1" d="M-9 1Q-2 -6 10 -1"/>'+
+      '<path fill="none" stroke="#756e62" stroke-width=".6" d="M-9 -2Q-1 -9 9 -4M-5 4Q3 7 8 3M-12 -9L-9 -12M-10 -9L-5 -13"/>'+
+      '</g>').join('');
     return '<svg class="portrait" viewBox="0 0 160 160" role="img" aria-label="'+
       (reference?'Sam’s reference portrait':measured?'Detected face with eye and nose landmarks':'Fictional portrait with face detected')+'">'+
-      '<rect width="160" height="160" rx="8" fill="#d7e3df"/><path d="M13 160Q15 125 80 125T147 160" fill="#19443c"/>'+
-      '<path d="M66 106V136Q80 145 94 136V106" fill="#ad6953"/>'+
-      '<ellipse cx="80" cy="76" rx="43" ry="53" fill="#eeb992"/>'+
-      '<path d="M36 78Q20 12 82 16Q139 14 124 80L110 52Q85 66 70 43Q55 65 44 61Z" fill="#473637"/>'+
-      '<path d="M81 78L76 92L83 93M68 106Q80 111 92 106" stroke="#834a38" stroke-width="2" fill="none"/>'+
-      [80-eye,80+eye].map(x=>'<circle cx="'+x+'" cy="75" r="3.5" fill="#172430"/>').join('')+
+      '<defs><radialGradient id="'+skin+'" cx=".38" cy=".41" r=".64">'+
+      '<stop stop-color="#fffdf4"/><stop offset=".64" stop-color="#e6dfcf"/><stop offset="1" stop-color="#938c81"/></radialGradient></defs>'+
+      '<rect width="160" height="160" rx="6" fill="#e7ebe6"/>'+
+      '<path fill="#515c5a" d="M4 160C12 143 38 141 56 129H104C122 141 148 143 156 160Z"/>'+
+      '<path fill="#c5bcac" stroke="#655e54" d="M60 106L57 134Q80 163 103 134L100 106Z"/>'+
+      '<path fill="#817b6f" d="M60 109L59 124L84 143L101 126L100 109Z"/>'+
+      '<path fill="#faf9f2" stroke="#676960" d="M58 125L51 132L59 154L70 146L77 161H83L90 146L101 154L109 132L102 125Q101 136 80 151Q59 136 58 125Z"/>'+
+      '<path fill="none" stroke="#909892" d="M46 134L38 145L48 147L45 151L57 160M114 134L122 145L112 147L115 151L103 160"/>'+
+      '<g transform="translate(80 0) scale('+(reference?1.16:1)+' 1)" stroke-linejoin="round">'+
+      [-1,1].map(side=>'<g transform="scale('+side+' 1)">'+
+        '<path fill="#c7beaf" stroke="#645f53" d="M36 72Q48 62 45 78L40 92Q38 98 33 94Z"/>'+
+        '<path fill="none" stroke="#726b5d" d="M40 75Q44 70 42 78L38 88L37 83L40 81Z"/></g>').join('')+
+      '<path fill="url(#'+skin+')" stroke="#5d5a51" d="M-39 70C-43 38 -27 19 0 19S43 38 39 70L35 93Q33 108 27 113L11 126Q0 131 -11 126L-27 113Q-33 108 -35 93Z"/>'+
+      '<path fill="#665e53" opacity=".18" d="M12 29Q30 50 26 69L36 74L25 88L14 92Q33 102 10 126L27 112L35 92L39 62L33 38Z"/>'+
+      '<g transform="scale('+(reference?-1:1)+' 1)"><path fill="#3e4542" d="M-39 77C-41 60 -48 44 -35 34C-36 15 -9 7 8 12Q25 12 31 26Q47 31 39 77L34 62Q36 45 21 35C0 47 -17 30 -31 44L-35 58L-37 76Z"/>'+
+      '<path fill="none" stroke="#9e9f94" stroke-width=".7" d="M-37 60Q-39 41 -28 36M-37 48Q-32 24 18 32M-33 36Q-18 17 16 28M-30 30Q-12 11 20 26M-19 21Q1 8 23 24M-22 36Q-14 34 -2 37T18 35M24 29Q40 34 38 57M24 33Q35 39 35 48"/></g>'+
+      '<path fill="none" stroke="#817969" stroke-width=".55" d="M29 101L34 91M27 109L33 96M23 115L31 100M19 118L28 102M15 120L25 104M10 123L22 105M6 124L14 113M-32 92L-28 99M-32 96L-26 105M-31 100L-24 110"/>'+
+      '</g>'+eyes+
+      '<path fill="#746957" opacity=".27" d="M84 68L89 91L85 97L80 99L70 94L80 92L84 89Z"/>'+
+      '<path fill="none" stroke="#7a7060" stroke-width=".75" d="M75 71Q76 78 73 87Q68 92 72 94M84 81L86 87Q92 93 87 95M77 95Q80 97 83 95M78 98L77 101M83 98L84 101"/>'+
+      '<path fill="#585044" d="M72 93Q74 91 78 95L74 94ZM88 93Q86 91 82 95L86 94Z"/>'+
+      '<path fill="#aa998b" d="M66 106L77 103L80 104L83 103L94 106Q81 116 66 106Z"/>'+
+      '<path fill="none" stroke="#564f48" d="M66 106Q75 105 80 107Q85 105 94 106M75 113Q80 114 85 113"/>'+
       (measured?'<path d="M'+(80-eye)+' 75H'+(80+eye)+'L80 92Z" stroke="#075153" stroke-width="2" fill="none"/>'+
         [80-eye,80+eye,80].map(x=>'<circle cx="'+x+'" cy="'+(x===80?92:75)+'" r="4" fill="#f4ff95" stroke="#123c36"/>').join(''):
         '<rect x="35" y="20" width="90" height="111" stroke="#00604a" stroke-width="3" stroke-dasharray="6 4" fill="none"/>')+'</svg>';

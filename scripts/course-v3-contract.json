@@ -48949,7 +48949,7 @@
     },
     {
       "path": "web/course-v3/section-7/ai.js",
-      "sha256": "70013d81d29fa84925d55e1bdc0219419ab286a98a04d15f5f085b4af6d4c73f"
+      "sha256": "f38632e6eb076891a36bcd02597ebb1e51c50b9a4de7fc3b8fab77d20dbdf7d1"
     },
     {
       "path": "web/course-v3/section-7/chapter.css",
@@ -48961,7 +48961,7 @@
     },
     {
       "path": "web/course-v3/section-7/deck.js",
-      "sha256": "0344617c6588fea0c16b7bdefbf382696c539efbad92706b285ddb04cb5618e0"
+      "sha256": "fbf6824a7ae6b75376318bd377b88248e6dcf3940630b4cbd0d48fdaf1138289"
     },
     {
       "path": "web/course-v3/section-7/ethics.js",
@@ -48977,7 +48977,7 @@
     },
     {
       "path": "web/course-v3/section-7/media/reading-assistant-scene.png",
-      "sha256": "7b747bc52c270fcf3e645d0c53e09eeceb635d6d06e218115b59ad8c06e17413"
+      "sha256": "609c04eaf7cf272a0fc5220b3df9c9f92f07b75a4946f4b55e49790ac3f7edbb"
     },
     {
       "path": "web/course-v3/section-7/media/type.wav",

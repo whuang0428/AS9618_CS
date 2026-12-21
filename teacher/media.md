@@ -92,7 +92,7 @@
 
 ## 7　伦理和所有权 · 4 项
 
-- `reading-assistant-scene.png` 与插画登记 (归档 `scripts/course-v3-section7-classroom-images.json`)一致。耳机、平板和审阅者可辨，图中没有原警告词。另给原文与漏词结果，让学生判断影响。
+- [阅读助手](../web/course-v3/section-7/media/reading-assistant-scene.png)由 ImageGen 根据原课程插画重绘。学生戴耳机听平板朗读，教师在旁观察，开发者核对纸上的警告。图中不显示警告原文，留到后续步骤再对照原文和漏读结果。
 - `command.wav` 约 0.88 秒，读出“Show map”。`exit.wav` 约 0.73 秒，读出“Exit”。`type.wav` 约 0.54 秒，读出“Type”。三段均可辨，适合对照语音输入和文字转语音。保留文字替代，音量调大不能纠正 OCR 的漏字。
 - 教学记录 (归档 `previews/section-7/TEACHING_REVIEW.md`)称为本机英语合成样本，未见具体语音提供者和独立再分发许可。建议补齐语音库、版本及使用依据，或换成有明确许可的录音。
 - `waves.js` 仅存波峰数据。三个 WAV 均为 22050 Hz 单声道，按每 120 个样本取绝对峰值重算，与脚本的 162、135、100 个点分别吻合。[波形组件](../web/course-v3/section-7/ai.js#L8)共用 0–0.88 秒横轴，应标出各片段终点，避免把短音频后的留白误作实际录得的静音。

@@ -71,8 +71,8 @@
       '<div class="eyebrow"><i></i>Section 07 <span>/</span> Cambridge AS Level · 2027–2029</div>' +
       '<h1>Ethics and<br> ownership</h1>' +
       '<p>Leo’s tablet reads signs aloud. The developer has found a mistake that Leo cannot see. Should the school use the app tomorrow?</p></div>' +
-      '<figure class="workstation"><img src="media/reading-assistant-scene.png" alt="Leo listens on headphones while a developer inspects a warning in the school library.">' +
-      '<figcaption><strong>The reading assistant</strong><span>Classroom illustration</span></figcaption></figure></article>';
+      '<figure class="workstation"><img src="media/reading-assistant-scene.png" alt="Leo listens to his tablet through headphones as a teacher looks on and a developer checks a printed warning.">' +
+      '<figcaption><strong>The reading assistant</strong><span>ImageGen illustration</span></figcaption></figure></article>';
   }
   function updateFrame(slide, index) {
     const frames = slide.frames;
