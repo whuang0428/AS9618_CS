@@ -99,7 +99,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
           ['Version','Input','Expected','Actual','Outcome'],['1','3','Accept','Accept','Pass'],['1','6','Accept','Reject','Fail'],['2','6','Accept','Accept','Pass'],['2','7','Reject','Not run','Pending']),title:'Record a test and its retest'},
         {...compare('A new test plan checks two-digit collection codes. Add the digits and take MOD 3 to get the check digit. Try 12, 15 and 18 first. Could a program that always returns 0 pass? Compare the second set.',
           ['Codes','Digit sums','Expected check digits'],['12, 15, 18','3, 6, 9','0, 0, 0'],['12, 13, 14','3, 4, 5','0, 1, 2']),title:'Which set tests every possible remainder?'}),
-      lab(17,'The tester can enter 0 and 7 although both are invalid bookings. Test the faulty and corrected upper limits. Now change the permitted range to 2–5 and predict the new neighbours.'),
+      lab(17,'For the default range 1–6, test 0 and 7 as invalid inputs. Compare both versions at 6. Then try 2–5 and predict the new neighbours.'),
       {id:'develop-test-strategy--scale',title:'Which inputs can the device send?',html:scale}),
     S(22,'Alpha, beta and acceptance testing',
       compare('The same booking app reaches three groups. Identify who is testing it, where they test it and the decision they make.',

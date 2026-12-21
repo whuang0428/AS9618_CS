@@ -249,7 +249,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       {...compare('Which readings exceed the final mean? Try comparing immediately after each input. The second reading, 3, seems above average at first. What does the third value change?',
         ['Reading','Running mean','Above it?','Above final mean?'],['1st · 1',1,'No','No'],['2nd · 3',2,'Yes','No'],['3rd · 8',4,'Yes','Yes']),id:'program-final-mean',title:'When a second pass matters'}),
     S(40,'Building a complete program',note('Accept three orders of 1–6 seats. Invalid entries retry. Start Total and Groups at 0. Groups counts orders of at least three seats. Which values must survive a call?',show(40)),write('booking'),
-      lab(40,'Return to a fixed limit of 6. Inputs 0, 3, 7, 2, 4 are ready, so prompts are omitted. Which attempts trigger RecordBooking and NEXT? Predict both totals.'))
+      lab(40,'Return to a fixed limit of 6. Use the Seat inputs shown below. With inputs prepared, the program omits prompts. Which attempts trigger RecordBooking and NEXT? Predict both totals.'))
   ];
 }
 

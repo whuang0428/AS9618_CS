@@ -47,6 +47,15 @@ function checkRows(id, input, expected) {
   for (let i = 0; i < shown.length; i++) assert.deepEqual(rows(shown[i]).map(row => row.slice(1)), expected[i], id + ' step ' + i);
 }
 
+test('disclosure can harm both properties, and Bo’s missing delete right says nothing about editing', () => {
+  const rescue = byId.get('rescue-register').task;
+  assert.match(rescue.question, /Identify one property/);
+  assert.match(rescue.points.join(' '), /Privacy or data security.*club gained unauthorised access/);
+  const {sample} = byId.get('two-volunteers').task;
+  assert.match(sample, /can read.*lacks permission to delete.*keeps the entry/);
+  assert.doesNotMatch(sample, /read(?:ing)?[ -]only/);
+});
+
 test('clinic incident and the two independent protection targets stay visible in the correct order', () => {
   const clinic = frames('personal-record');
   assert.deepEqual(clinic.map(html => Array.from(html.matchAll(/data-record-time>([^<]*)</g), m => m[1])), [

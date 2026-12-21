@@ -175,4 +175,5 @@
 }
 
 [data-slide="training"] .visual .reading { margin-top:0; }
+[data-slide="professional-duties"] .visual .pairs tbody th { width:46%; }
 [data-slide="free-software"] .visual .pairs tbody th { width:58%; }

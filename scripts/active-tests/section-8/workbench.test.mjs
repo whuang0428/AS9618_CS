@@ -75,6 +75,58 @@ function app(page) {
   return { field, button, text, wait, check, open, panel, action, select, run, write, user, rows, data, form };
 }
 
+test('Recovery and rights exercises use the same tab and the same teaching backup', async () => {
+  const browser = await chromium.launch({channel:'chrome', headless:true});
+  try {
+    const context = await browser.newContext({viewport:sizes[0], offline:true});
+    const slides = await context.newPage();
+    await slides.goto(new URL('../index.html#rights-lab',base).href);
+    const stage = slides.locator('#stage');
+    assert.match(await stage.innerText(), /Predict on paper.*recovery on slide 75/s);
+    await slides.click('#next');
+    for(let i=0;i<5;i++) await slides.click('#next');
+    assert.equal(await stage.getAttribute('data-slide'),'restore');
+    assert.match(await stage.innerText(), /existing backup, stay on paper/);
+    const [page] = await Promise.all([context.waitForEvent('page'), stage.locator('a.run').click()]);
+    const {wait,text,panel,action,data,user,run,form} = app(page);
+    const confirmations = [];
+    page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
+    await wait();
+    assert.match(await text('backup-label'), /No teaching backup/);
+    const loan203 = async () => (await data('loan')).find(row=>row[0]==='203').slice(-2);
+    assert.deepEqual(await loan203(), ['6','FALSE']);
+    await panel('backup'); await action('backup');
+    const saved = await text('backup-label');
+    await page.locator('[data-dbms-example=backup-change]').click();
+    await action('run');
+    assert.deepEqual(await loan203(), ['0','TRUE']);
+    await panel('backup'); await action('outage'); await action('restore');
+    assert.deepEqual(await loan203(), ['6','FALSE']);
+    await stage.locator('a[href="#rights-lab"]').click();
+    await stage.locator('details.practice-copy summary').click();
+    assert.match(await stage.innerText(), /same tab.*restore that same backup/s);
+    assert.match(await stage.innerText(), /switch to Student. Click Try UPDATE as Student, then Run SQL/);
+    assert.equal(await stage.locator('a.run').count(),0);
+    await user('student_user'); await run('security-read'); await run('security-write',true);
+    await user('librarian_user'); await run('security-write');
+    assert.deepEqual(await loan203(), ['6','TRUE']);
+    for(const [operation,subject,denied] of [['GRANT','student_user',false],['GRANT','library_readers',false],
+      ['REVOKE','student_user',false],['REVOKE','library_readers',true]]) {
+      await user('postgres'); await panel('users');
+      await form('grant',{operation,subject,privilege:'UPDATE',table:'loan'});
+      await user('student_user'); await run('security-write',denied);
+    }
+    await user('postgres'); await panel('backup');
+    assert.equal(await text('backup-label'),saved);
+    await action('restore');
+    assert.deepEqual(await loan203(), ['6','FALSE']);
+    assert.equal(confirmations.length,2);
+    for(const message of confirmations) assert.match(message,/^Restore the teaching backup/);
+    await stage.locator('a[href="#security-summary"]').click();
+    await slides.locator('#stage[data-slide="security-summary"]').waitFor();
+  } finally { await browser.close(); }
+});
+
 for (const viewport of sizes) test('Offline Library DBMS · ' + viewport.width, async () => {
   const browser = await chromium.launch({channel:'chrome', headless:true});
   try {

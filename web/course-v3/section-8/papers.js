@@ -124,7 +124,7 @@
       p('(ii) The table BATCH is <strong>not</strong> normalised. Normalise the database table BATCH. Write the table definitions for your new tables. Identify any primary and foreign keys in your tables.') +
       p('Do <strong>not</strong> change or include the tables CUSTOMER and SALE. [4]')),
     ['Give the new ice cream table an appropriate name. [1]',
-     'Store Type, Flavour, Size and SellingPrice together in it. The two plain vanilla batches share these facts. [1]',
+     'Assume one current price for each combination of Type, Flavour and Size. Two matching prices alone cannot prove this. Store all four fields, including SellingPrice, together. [1]',
      'Choose a suitable primary key for the new table. [1]',
      'Identify the foreign key in BATCH that references this primary key. Keep EndDate with its batch. [1]'],
     schema('ICE_CREAM(*IceCreamID, Type, Flavour, Size, SellingPrice)', 'BATCH(*BatchID, IceCreamID, EndDate)') +

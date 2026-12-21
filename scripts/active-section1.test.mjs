@@ -36,6 +36,10 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       await go('twos-weight');
       await advance(2);
       assert.match(await read(),/invert all bits and add 1.*11111001/s);
+      await go('sample-a-voltage');
+      assert.match(await read(),/Input amplitude.*Level.*Code.*0\.62.*scale from 0 to 1.*1 ms = 0\.001 s/s);
+      await advance(6);
+      assert.match(await read(),/other input amplitudes/);
       await go('sample-level-accuracy');
       await advance(2);
       assert.match(await read(),/sampling accuracy.*maximum rounding error/s);

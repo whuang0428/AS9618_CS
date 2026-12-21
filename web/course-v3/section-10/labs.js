@@ -95,11 +95,15 @@ const S10Models = (() => {
     const rowTotals = matrix.map(() => 0), columnTotals = matrix[0].map(() => 0);
     let grand = 0;
     const trace = frames({ matrix, rowTotals, columnTotals, grand, focus: [], variables: { Row: null, Column: null }, done: false });
-    trace.add({}, 'Initialise each total to 0', 'Row totals, column totals and the grand total start at zero.', 'Which cell does the outer Row loop and inner Column loop visit first?');
+    const teams = matrix.length, rounds = matrix[0].length;
+    const size = `${teams} team${teams === 1 ? '' : 's'} × ${rounds} round${rounds === 1 ? '' : 's'}`;
+    const question = teams > 1 ? 'Which index restarts for team 2?' : 'Which cell comes first? Add a second row to see an index restart.';
+    trace.add({}, 'Initialise each total to 0', 'Row totals, column totals and the grand total start at zero.', `${size}. ${question}`);
     for (let r = 0; r < matrix.length; r++) for (let c = 0; c < matrix[r].length; c++) {
       trace.add({ focus: [r, c], variables: { Row: r + 1, Column: c + 1 } }, `Row ← ${r + 1}; Column ← ${c + 1}`, `Read Scores[${r + 1}, ${c + 1}] = ${matrix[r][c]}. The row index is written first.`, `Which row total and column total receive ${matrix[r][c]}?`);
       rowTotals[r] += matrix[r][c]; columnTotals[c] += matrix[r][c]; grand += matrix[r][c];
-      trace.add({ rowTotals, columnTotals, grand }, 'RowTotal[Row] ← RowTotal[Row] + Scores[Row, Column]\nColumnTotal[Column] ← ColumnTotal[Column] + Scores[Row, Column]\nGrandTotal ← GrandTotal + Scores[Row, Column]', `Add ${matrix[r][c]} once to each relevant total. ${c === matrix[r].length - 1 ? 'The inner loop has reached the last column in this row.' : 'The next visit stays in this row and advances the column.'}`, c === matrix[r].length - 1 ? 'When another row starts, where must Column restart?' : 'Which cell comes next?');
+      const next = c < rounds - 1 ? 'Which cell comes next?' : r < teams - 1 ? 'When another row starts, where must Column restart?' : 'All cells visited. What will the program output?';
+      trace.add({ rowTotals, columnTotals, grand }, 'RowTotal[Row] ← RowTotal[Row] + Scores[Row, Column]\nColumnTotal[Column] ← ColumnTotal[Column] + Scores[Row, Column]\nGrandTotal ← GrandTotal + Scores[Row, Column]', `Add ${matrix[r][c]} once to each relevant total. ${c === rounds - 1 ? 'The inner loop has reached the last column in this row.' : 'The next visit stays in this row and advances the column.'}`, next);
     }
     trace.add({ done: true, focus: [] }, 'OUTPUT GrandTotal', `GrandTotal = ${grand}. Adding the row totals or the column totals gives the same result.`, 'Try a rectangle rather than a square. Why do the two loops need different upper bounds?');
     return trace.list;

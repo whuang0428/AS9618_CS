@@ -11,6 +11,13 @@ const diamond=(x,y,w,label,id='')=>`<g transform="translate(${x} ${y})" ${id?`da
 const io=(x,y,text,route='')=>`<g transform="translate(${x} ${y})" ${route?`data-route="${route}"`:''}><path class="io" d="M-74 -18H86L74 18H-86Z"/>${sign(0,6,text)}</g>`;
 const terminal=(x,y,text)=>`<g transform="translate(${x} ${y})"><rect x="-55" y="-16" width="110" height="32" rx="16"/>${sign(0,6,text)}</g>`;
 
+const symbols=figure('s9-symbol-arrow',480,290,'A terminator starts or ends a path. INPUT Temperature uses a parallelogram. A calculation uses a rectangle. Temperature below zero is a decision with Yes and No exits.',`
+  ${terminal(113,22,'START')}${sign(351,28,'Terminator · start or end')}
+  <path class="io" d="M22 56H222L204 98H4Z"/>${sign(113,83,'INPUT Temperature')}${sign(351,83,'Parallelogram · input or output')}
+  <rect x="10" y="112" width="206" height="42"/>${sign(113,139,'Cm ← Metres * 100')}${sign(351,139,'Rectangle · processing')}
+  <path class="diamond" d="M113 163L223 209L113 255L3 209Z"/>${sign(113,215,'Temperature &lt; 0')}${sign(351,215,'Diamond · Yes or No decision')}
+  ${arrow('s9-symbol-arrow','65 272H161')}${sign(351,278,'Direction of flow')}`);
+
 function gatePaths(){
   const path=(d,route)=>arrow('s9-gate-arrow',d,route);
   return figure('s9-gate-arrow',545,370,'Flowchart extract. The first test can stop the rider. Only a Yes reaches the second height test.',`
@@ -96,8 +103,8 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       {...trace('Paid is the amount received (REAL). HasPaid records whether it covers Total (BOOLEAN). Here >= means greater than or equal to. Which test accepts exact payment?',
         'IF Paid >= Total THEN\n    OUTPUT "Paid"\nELSE\n    OUTPUT "Too little"\nENDIF',table(['Paid','Total','Paid > Total','Paid >= Total'],['44.99','45','FALSE','FALSE'],['45.00','45','FALSE','TRUE'],['45.01','45','TRUE','TRUE'])),
         id:'s9-u06--equal',title:'Which branch includes equality?'}),
-    S(7,'Drawing a decision',note('A temperature sensor reads a number, tests it and displays a message. Sketch the symbols for each action. Which one needs two exits?',
-      graphic('symbols.svg','Terminator, input or output, process and decision symbols with examples.')),
+    S(7,'Drawing a decision',{html:`<div class="split"><div><p>A sensor reads a temperature, tests whether it is below zero and displays a message. Sketch the symbols for these actions. Which one needs two exits?</p>
+      <p>The rectangle shows the earlier metres calculation. Does this temperature test need a calculation?</p></div>${symbols}</div>`},
       note('Use a diamond for the condition. Label both exits. Show exactly one output on each possible path. Trace 0 and −1 to check where zero goes.',
       graphic('cold.svg','Flowchart for a temperature test with Frost and Clear outputs.'),'Trace both paths')),
     S(9,'Compound conditions',trace('A quantity must be at least 1 and no more than 8. AND needs both tests to be true. OR needs at least one. NOT reverses the result.',
@@ -133,7 +140,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       lab(16,'The caller is the part asking for the calculation. RETURN gives it a value to use. Switch to Only display and check whether Charge receives 45.00.')),
     S(17,'Stepwise refinement',compare('Decomposition gives each module a job. Refinement expands one job into precise steps. Repeat until a programmer could implement each action without guessing a rule.',
       ['Level','Refine “complete payment”'],['Goal','Complete the sale.'],['Outline','Read the payment, check it and report the result.'],['Exact test','Compare Paid with Total. An exact payment is enough.'],['Success','Find Paid − Total. Reduce PlacesLeft by Quantity and confirm.'],['Failure','Report insufficient payment. Leave PlacesLeft unchanged.']),
-      lab(17,'Check the outline, then select Programmable operations. Remove a required update. Can the programmer still tell what happens to the stock?'),
+      lab(17,'Start with Complete the payment. Check the outline, then select Programmable operations. Remove a required update. Can the programmer still tell what happens to the stock?'),
       {id:'s9-u17--words',title:'Write a refinement in words',paperTask:{
         prompt:'A club takes four donations. Count those worth at least 5 dollars. Display the count after the last donation. Outline five steps in words. Check your steps with 3, 5, 7, 2.',
         answer:'1. Set the count to zero.\n2. Read the next donation.\n3. If the donation is at least 5 dollars, increase the count by one.\n4. Repeat steps 2 and 3 until four donations have been read.\n5. Display the count once. The example gives 2.'}}),
@@ -258,7 +265,7 @@ export function refine(c){
   ],[1,1,1,1,1,2,3]);
   unit(17).check.answer='Outline: read quantity and student status, calculate the normal price, apply the discount if it is due, then display the charge.\nINPUT Quantity\nINPUT Student\nTotal ← Quantity * 25.00\nIF Student THEN\n    Total ← Total * 0.90\nENDIF\nOUTPUT Total';
   unit(18).check.prompt='Read Quantity and PlacesLeft. Reject requests outside 1 to PlacesLeft. Otherwise read Student, apply 10% off the 25.00 ticket price for students and display the bill. Read Paid. If sufficient, confirm and show change and new stock. Otherwise report insufficient payment. Write pseudocode. Trace (1, 1, FALSE, 25.00) and (0, 8).';
-  unit(19).experimentPrompt='After the paper, compare 100.00 and 100.50. Select programmable operations and test what happens when you discard the fraction before choosing the rate.';
+  unit(19).experimentPrompt='After the paper, select Award shop reward points. Compare 100.00 and 100.50. Select programmable operations and test what happens when you discard the fraction before choosing the rate.';
   unit(19).check.prompt='For amounts below 10 award 5 points per whole dollar. From 10 to 100 inclusive award 7. Above 100 award 10. Use one rate for the entire purchase. Give a five-step refinement in words, then calculate the points for 10.00 and 100.00.';
   example(19,'What happens either side of a rate change?','A venue awards 2 points per complete hour up to 6 hours, then 4 per complete hour for the whole visit if it lasts longer.',[
     {title:'Choose the rate before taking whole hours',body:'Which two visits have the same number of whole hours? Compare the original duration with 6 before dropping the fraction.',table:grid(['Duration','Rate','Whole hours','Points'],[5.9,2,5,10],[6,2,6,12],[6.1,4,6,24])}

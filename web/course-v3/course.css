@@ -315,6 +315,17 @@ body:has(.lesson-hero [data-objective-id^="S10."]) .source-note{overflow-wrap:an
 @media(min-width:1100px){.classroom-mode .knowledge-unit{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}.classroom-mode .knowledge-unit>.unit-heading{grid-column:1/-1}.classroom-mode .lead-visual{grid-column:1;margin-top:0}.classroom-mode .core-explanation{grid-column:2;margin:0}.classroom-mode .knowledge-unit>:not(.unit-heading,.lead-visual,.core-explanation){grid-column:1/-1}.classroom-mode .reviewed-visual img{min-width:680px;max-height:none}.classroom-mode .core-block table{min-width:400px}}
 @media(max-width:520px){.classroom-toolbar{padding:12px}.unit-selector select{flex-basis:100%}.classroom-mode .lesson-hero h1{font-size:1.7rem}.classroom-mode .reviewed-visual img{min-width:680px;max-height:none}}
 @media print{.classroom-toolbar{display:none!important}.classroom-mode .lesson-stage,.classroom-mode .knowledge-unit,.classroom-mode .practice-question,.classroom-mode .exam-question{display:block!important}.classroom-mode .lesson-hero :is(.objective-ledger,.lead,.guiding-question,.diagnostic),.classroom-mode .lesson-toc{display:block}}
+
+/* Keep the warm-up and task numbers visible below the sticky course header. */
+.review-start{padding:28px 0;background:none}
+.review-start h1{max-width:none;font-size:clamp(1.85rem,3.4vw,2.8rem)}
+.review-start .lead{margin:12px 0 18px;max-width:none}
+.review-start .diagnostic,.review-start .objective-ledger{margin:14px 0;max-width:none}
+.review-start .objective-ledger{padding:0 0 6px}
+.review-start .objective-ledger ul{padding:0 16px 12px}
+.review-start .lesson-toc{margin-top:12px}
+.review-start .classroom-toolbar{margin:14px 0;padding:10px}
+.review-start ~ .lesson-stage :is(.practice-question,.knowledge-unit)[id]{scroll-margin-top:100px}
 /* Source extracts use their own scroll surface; classroom diagram sizing does not shrink them. */
 .exam-allocation,.practice-allocation,.exam-connection{padding:18px 22px;border-left:4px solid var(--teal);background:var(--teal-pale);margin-bottom:28px}
 .exam-allocation p:last-child,.exam-connection p:last-child{margin-bottom:0}

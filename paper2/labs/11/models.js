@@ -202,6 +202,7 @@ const Section11Models = (() => {
           q.add(2, `RETURN supplies ${shown(valid)} to the UNTIL expression. Nothing is output.`, 'Does this returned value end or repeat the input loop?', { returnValue: valid });
           delete q.state.variables['local.Quantity'];
           q.add(16, `UNTIL receives ${shown(valid)}. ${valid ? 'Finish validation for this slot.' : 'Repeat input in the same slot; Total and Groups stay unchanged.'}`, valid ? 'Which caller variables will RecordBooking update?' : 'Which input replaces this invalid attempt?');
+          q.state.returnValue = null; // UNTIL has consumed this call's result.
         } while (!valid);
         q.add(17, 'CALL RecordBooking with the accepted Seats, caller Total and caller Groups.', 'Which parameter is copied and which two refer to caller storage?');
         q.state.variables['local.Quantity'] = seats;

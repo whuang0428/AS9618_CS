@@ -29,9 +29,14 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       assert.match(await read(),/share an attached printer.*server configured as a gateway/s);
       await go('router-hardware');
       assert.match(await read(),/MAC address of the next local interface.*IP .*address of the final destination/s);
+      await go('collision-sequence');
+      await advance(3);
+      assert.match(await read(),/checks for collisions only while sending.*after A finishes/s);
+      await advance();
+      assert.match(await read(),/A would miss the collision.*both detect it in time.*jam signal/s);
       await go('public-private-ip');
       await advance();
-      assert.match(await read(),/web server is the packet’s destination.*private source IP.*shared public address/s);
+      assert.match(await read(),/laptop in Studio A requests a web page.*frame to the gateway.*web server is the packet’s destination.*private source IP.*shared public address/s);
       await go('static-dynamic-ip');
       assert.match(await read(),/DHCP.*lease private addresses/s);
       await go('router-next-hop');

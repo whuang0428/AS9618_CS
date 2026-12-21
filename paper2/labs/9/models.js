@@ -95,7 +95,9 @@ const section9Models = (() => {
     r.record('lower', `${quantity} >= 1 is ${formatValue(a)}. This excludes a zero or negative request.`, { Lower: a });
     r.record('upper', `${quantity} ${inclusive ? '<=' : '<'} ${places} is ${formatValue(b)}. ${inclusive ? 'The last available ticket is included.' : 'The strict comparison excludes a request equal to the available places.'}`, { Upper: b });
     r.record('combine', `${operator === 'AND' ? 'Both comparisons must be TRUE.' : operator === 'OR' ? 'At least one comparison must be TRUE.' : 'NOT reverses the result of the whole AND expression.'} The expression is ${formatValue(result)}.`, { Result: result }, [formatValue(result)]);
-    return r.finish({ result, correct: quantity >= 1 && quantity <= places, expression });
+    const fits = quantity >= 1 && quantity <= places;
+    const reject = operator === 'NOT';
+    return r.finish({ result, correct: reject ? !fits : fits, target: reject ? 'Reject' : 'Fits', fits, expression });
   }
 
   function selection({ quantity = 2, places = 8 } = {}) {
@@ -338,6 +340,22 @@ const section9Models = (() => {
     const correctRate = original < 1000 ? 5 : original <= 10000 ? 7 : 10;
     return r.finish({ moneyKeys: ['Amount'], correctPoints: whole * correctRate, calculatedPoints: whole * rate });
   }
+  // The refinement and the complete sale use the same two-branch calculation.
+  const priceCode = missing => [
+    ['student', 'INPUT Student'], ['subtotal', missing === 'price' ? 'Work out a suitable subtotal' : 'Subtotal ← Quantity * 25.00'],
+    ...(missing === 'discount' ? [['discountTest', 'Apply a suitable discount']] : [
+      ['discountTest', 'IF Student THEN'], ['discount', '    Total ← Subtotal * 0.90'],
+      ['priceElse', 'ELSE'], ['regular', '    Total ← Subtotal'], ['priceEnd', 'ENDIF']
+    ])
+  ];
+  function recordPrice(r, quantity, student) {
+    r.record('student', `Read Student as ${formatValue(student)}.`, { Student: student });
+    const subtotal = quantity * 2500, total = student ? subtotal * 9 / 10 : subtotal;
+    r.record('subtotal', `${quantity} × 25.00 gives ${money(subtotal)} before any discount.`, { Subtotal: subtotal / 100 });
+    r.record('discountTest', `Student is ${formatValue(student)}. Choose one pricing branch.`);
+    r.record(student ? 'discount' : 'regular', student ? `Pay 90% of ${money(subtotal)}: ${money(total)}.` : 'Keep the complete subtotal; no discount applies.', { Total: total / 100 });
+    return total;
+  }
   function refinement({ quantity = 2, student = true, detail = 'outline', missing = 'none', variant = 'charge', total = '45.00', paid = '50.00', places = 8, amount = '99.77', truncateFirst = false } = {}) {
     integer(quantity, 'Quantity', 1, 100); boolean(student, 'Student');
     choice(variant, ['charge', 'payment', 'points'], 'refinement task');
@@ -354,14 +372,16 @@ const section9Models = (() => {
       const unresolved = ready ? [] : [detail !== 'operations' ? 'The broad tasks still hide comparisons, calculations and output rules.' : missing === 'price' ? 'The condition and its boundaries have not been specified.' : missing === 'discount' ? 'The required calculation or state change is still unspecified.' : 'The required output is still unspecified.'];
       return { variant, leaves, ready, unresolved, run: ready ? isPayment ? payment({ quantity, places, total, paid }) : points({ amount, truncateFirst }) : null };
     }
-    const leaves = detail === 'goal' ? ['Process an order'] : detail === 'outline' ? ['Obtain the quantity and discount status', 'Calculate the amount due', 'Report the amount due'] : [
-      'INPUT Quantity', 'INPUT Student', missing === 'price' ? 'Work out a suitable subtotal' : 'Subtotal ← Quantity * 25.00',
-      missing === 'discount' ? 'Apply a suitable discount' : 'IF Student THEN Total ← Subtotal * 0.90 ELSE Total ← Subtotal',
-      missing === 'output' ? 'Report the result appropriately' : 'OUTPUT Total'
-    ];
+    const code = [['quantity', 'INPUT Quantity'], ...priceCode(missing), ['due', missing === 'output' ? 'Report the result appropriately' : 'OUTPUT Total']];
+    const leaves = detail === 'goal' ? ['Process an order'] : detail === 'outline' ? ['Obtain the quantity and discount status', 'Calculate the amount due', 'Report the amount due'] : code.map(([, line]) => line);
     const ready = detail === 'operations' && missing === 'none';
     const unresolved = detail === 'goal' ? ['The input, calculation, decision and output rules are unspecified.'] : detail === 'outline' ? ['The price and discount formula are still hidden inside “Calculate”. The final operations are not yet defined.'] : missing === 'none' ? [] : [missing === 'price' ? 'The subtotal has no stated unit price or multiplication rule.' : missing === 'discount' ? 'The discount condition and percentage are unspecified.' : 'The value to display is unspecified.'];
-    return { variant, leaves, ready, unresolved, run: ready ? trace({ quantity, student, variant: 'selection' }) : null };
+    if (!ready) return { variant, leaves, ready, unresolved, run: null };
+    const r = recorder(code, { Quantity: null, Student: null, Subtotal: null, Total: null });
+    r.record('quantity', `Read the requested ${quantity} tickets.`, { Quantity: quantity });
+    const due = recordPrice(r, quantity, student);
+    r.record('due', 'Display the amount due from the selected branch.', {}, [money(due)]);
+    return { variant, leaves, ready, unresolved, run: r.finish({ moneyKeys: ['Subtotal', 'Total'] }) };
   }
 
   function ticket({ quantity = 2, places = 8, student = true, paid = '50.00' } = {}) {
@@ -369,8 +389,7 @@ const section9Models = (() => {
     const payment = cents(paid);
     const r = recorder([
       ['quantity', 'INPUT Quantity'], ['places', 'INPUT PlacesLeft'], ['available', 'IF (Quantity >= 1) AND (Quantity <= PlacesLeft) THEN'],
-      ['student', '    INPUT Student'], ['subtotal', '    Subtotal ← Quantity * 25.00'], ['discountTest', '    IF Student THEN'],
-      ['discount', '        Total ← Subtotal * 0.90'], ['priceElse', '    ELSE'], ['regular', '        Total ← Subtotal'], ['priceEnd', '    ENDIF'], ['due', '    OUTPUT Total'],
+      ...priceCode().map(([id, line]) => [id, '    ' + line]), ['due', '    OUTPUT Total'],
       ['paid', '    INPUT Paid'], ['payment', '    IF Paid >= Total THEN'], ['change', '        Change ← Paid - Total'],
       ['stock', '        PlacesLeft ← PlacesLeft - Quantity'], ['confirmed', '        OUTPUT "Confirmed", Change, PlacesLeft'],
       ['paymentElse', '    ELSE'], ['unpaid', '        OUTPUT "Insufficient payment"'], ['paymentEnd', '    ENDIF'], ['quantityElse', 'ELSE'], ['unavailable', '    OUTPUT "Unavailable"'], ['quantityEnd', 'ENDIF']
@@ -383,11 +402,7 @@ const section9Models = (() => {
       r.record('unavailable', 'The quantity fails the availability rule. Do not calculate a charge, read payment or change the stock.', {}, ['Unavailable']);
       return r.finish({ outcome: 'unavailable', placesLeft: places, moneyKeys: ['Subtotal', 'Total', 'Paid', 'Change'] });
     }
-    r.record('student', `Read Student as ${formatValue(student)}.`, { Student: student });
-    const subtotal = quantity * 2500, total = student ? subtotal * 9 / 10 : subtotal;
-    r.record('subtotal', `${quantity} × 25.00 gives ${money(subtotal)} before any discount.`, { Subtotal: subtotal / 100 });
-    r.record('discountTest', `Student is ${formatValue(student)}. Choose one pricing branch.`);
-    r.record(student ? 'discount' : 'regular', student ? `Pay 90% of ${money(subtotal)}: ${money(total)}.` : 'Keep the complete subtotal; no discount applies.', { Total: total / 100 });
+    const total = recordPrice(r, quantity, student);
     r.record('due', 'Display the amount due before asking for payment.', {}, [money(total)]);
     r.record('paid', `Read payment of ${money(payment)}.`, { Paid: payment / 100 });
     const enough = payment >= total;

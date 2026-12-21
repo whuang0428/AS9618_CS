@@ -158,7 +158,7 @@
       ];
       if (state.collision) return [
         event('B starts too','Transmitting','Sensed idle','both-short',state.line+' B starts sending left along the same cable.'),
-        event('Signals overlap','Transmitting','Transmitting','overlap','The signals overlap. Collision information takes time to travel. On a longer cable, what if A finished transmitting before it arrived?')
+        event('Signals overlap','Transmitting','Transmitting','overlap','The signals overlap. A checks for collisions only while sending. On a longer cable, what if B’s signal reaches A after A finishes?')
       ];
       if (state.collision === false) {
         if (state.active[0]===2) return event('B gets a turn','A finished','Sending','b-full',state.line);

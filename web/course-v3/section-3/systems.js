@@ -83,7 +83,7 @@
           ['First work','Initialises host hardware and starts loading the operating system.','Initialises its own print mechanism.'],
           ['Printer still starting','The operating system can already be running.','Cannot accept the label until its mechanism is ready.']
         ])+
-        model('BIOS firmware initialises the computer and starts loading the operating system. The printer has its own startup code. Some embedded devices also keep operating-system components in ROM.')},
+        model('The host BIOS starts the computer. The printer has its own startup code. If the host also controls a museum display directly, its ROM can hold the display’s startup code too. Some systems keep operating-system components in ROM.')},
     ...window.MemoryCellSlides,
     {id:'choose-ram',unit:3,title:'SRAM and DRAM for a cache or a large workspace',
       visual:prompt('Compare two example chips. Access time is the wait for data. A nanosecond (ns) is one billionth of a second. Capacity is measured here in mebibytes (MiB).')+

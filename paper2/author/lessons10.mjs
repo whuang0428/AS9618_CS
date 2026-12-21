@@ -121,9 +121,9 @@ function linkedPanels(withFree){
     panel('Link the new node into the list',pair(
       `<p>First give Dara the link from Asha to Ben. Then make Asha point to Dara. The existing names stay in their slots.</p>
         ${work('Data[1] ← "Dara"\nNext[1] ← Next[2]\nNext[2] ← 1')}<p>Why would reversing the last two lines create a loop?</p>`,nodes(inserted,[1,2]))),
-    panel('Remove a node and reuse its slot',pair(
-      `<p>Bypass Dara in slot 1, then return it to the free list. A diagram preserves the original arrows. In code, save any link you still need before overwriting it.</p>
-        ${work('Next[2] ← Next[1]\nNext[1] ← FreeHead\nFreeHead ← 1')}<p>If the first node leaves, update Head instead of a previous node’s link.</p>`,nodes(deleted,[1,2])))
+    panel('Remove Dara · table after deletion',pair(
+      `<p>Before deletion, Next[1] was 0 (Ben). Copy it to Next[2] to link Asha to Ben. Only then reuse slot 1 for the free list.</p>
+        ${work('Next[2] ← Next[1]\nNext[1] ← FreeHead\nFreeHead ← 1')}<p>If the first node leaves, update Head instead. In exam question E083 you can look back at the original arrows. In code, save any link you still need before overwriting it.</p>`,nodes(deleted,[1,2])))
   ];
 }
 
@@ -292,7 +292,10 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
         table(['Field','Example','Type'],['Code','"0072"','STRING'],['Seats','3','INTEGER'],['Paid','FALSE','BOOLEAN']),'Define a record type'),
       trace('DECLARE creates a record variable of this type. Use a dot to select one field. When payment arrives, which line changes Paid without touching the code or quantity?',
         'DECLARE Order : BookingType\nOrder.Code ← "0072"\nOrder.Seats ← 3\nOrder.Paid ← FALSE\nOrder.Paid ← TRUE',
-        table(['Field','After line 4','After line 5'],['Order.Code','"0072"','"0072"'],['Order.Seats','3','3'],['Order.Paid','FALSE','TRUE']),'Store one booking')
+        table(['Field','After line 4','After line 5'],['Order.Code','"0072"','"0072"'],['Order.Seats','3','3'],['Order.Paid','FALSE','TRUE']),'Store one booking'),
+      trace('Continue with the paid order for 3 seats. Assigning a whole record copies each field’s current value. Changing Order later leaves the copy unchanged.',
+        'DECLARE Saved : BookingType\nSaved ← Order\nOrder.Seats ← 4',
+        table(['After','Order.Seats','Saved.Seats'],['Copy the order',3,3],['Change Order',4,3]),'Copy a record before editing it')
       ]},
       lab(8,'Use this larger booking record. Set Paid to TRUE. Now try setting Seats to 2.5. Which other fields changed?'),
       task(7),task(8)),
@@ -334,7 +337,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
         'Best ← 1\nFOR I ← 2 TO 3\n    IF A[I] < A[Best] THEN\n        Best ← I\n    ENDIF\nNEXT I',
         table(['I','A[I]','Best with <','Best with <='],[1,8,1,1],[2,3,2,2],[3,3,2,3]),'First or last minimum?')},task(14)),
     S(17,'Two-dimensional arrays',{html:seatMap()},
-      lab(16,'Scores holds two teams’ scores over three rounds. The outer loop picks a row (team). The inner loop visits each column (round) in that row. Which index restarts for team 2?'),
+      lab(16,'Scores holds one score per team per round. The outer loop picks a row (team). The inner loop visits each column (round) in that row.'),
       {id:'booking-two-dimensional-choice--bounds',...compare('Write one pair of bounds for each index. Count both endpoints of each range separately, then multiply the two counts.',
         ['Grid','Rows','Columns','Cells'],['Seats[1:3, 1:4]','3 − 1 + 1 = 3','4 − 1 + 1 = 4','12'],['Grid[0:1, 0:2]','1 − 0 + 1 = 2','2 − 0 + 1 = 3','6']),title:'Count cells from the bounds'},
       write('matrix'),

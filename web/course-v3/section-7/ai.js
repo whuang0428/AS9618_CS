@@ -41,7 +41,7 @@
     }), [], ['Classroom model · the comparison uses fixed patterns. More flexible systems can learn from examples.']);
 
   demo('training','AI models · training, testing and use',
-    lead('The model guessed 1. A person checked the digit and labelled it 7. <a class="reading" href="reading/index.html">How models learn</a>'),2,
+    lead('A different model guessed 1 for the left image. A person checked it and labelled it 7. <a class="reading" href="reading/index.html">How models learn</a>'),2,
     n=>({html:'<div class="glyphs">'+pixels('7',false,'Training · 7')+
       pixels('test',false,n?'Test · 7':'Test · hidden label')+pixels('new',false,'New parcel · ?')+'</div>'+
       pairs(['Stage','How to use the evidence'],[

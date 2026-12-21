@@ -42,6 +42,7 @@
     const variant = find(lab, 'variant');
     if (first && variant && [...variant.options].some(option => option.value === lab.dataset.variant)) variant.value = lab.dataset.variant;
     if (kind === 'trace') lab.querySelector('[data-s9-option="student"]').hidden = value(lab, 'variant') !== 'selection';
+    if (kind === 'conditions') find(lab, 'target').textContent = value(lab, 'operator') === 'NOT' ? 'Reject' : 'Fits';
     if (kind === 'loops') {
       const current = value(lab, 'variant');
       if (first) {
@@ -189,7 +190,10 @@
       ? `<div class="s9-lab-grid s9-representation-grid" data-view="${view}">${['both', 'code'].includes(view) ? codeMarkup(run, frame.node) : ''}${['both', 'flow'].includes(view) ? graph(lab, run, frame.node) : ''}${view === 'english' ? english(lab, run, frame.node) : ''}</div>`
       : codeMarkup(run, frame.node);
     let summary = '';
-    if (step === run.frames.length - 1 && lab.dataset.s9Lab === 'conditions') summary = `<p class="s9-lab-note"><strong>${run.result === run.correct ? 'This input agrees with the availability rule.' : 'Counterexample: this expression disagrees with the availability rule.'}</strong> The actual request should be ${run.correct ? 'accepted' : 'rejected'}. ${value(lab, 'operator') === 'NOT' ? 'The negated expression answers “Is this request invalid?”; it is not an acceptance condition.' : 'One agreeing example does not establish that an expression works for every input.'}</p>`;
+    if (step === run.frames.length - 1 && lab.dataset.s9Lab === 'conditions') {
+      const feedback = run.result === run.correct ? 'Matches this input. Try another boundary.' : 'Counterexample. The expression gives the wrong value.';
+      summary = `<p class="s9-lab-note">The request should be ${run.fits ? 'accepted' : 'rejected'}, so <strong>${run.target} should be ${M.formatValue(run.correct)}</strong>. ${feedback}</p>`;
+    }
     if (step === run.frames.length - 1 && ['loops', 'representations'].includes(lab.dataset.s9Lab) && run.iterations !== undefined) summary += `<p class="s9-lab-note">${run.iterations} body ${run.iterations === 1 ? 'entry' : 'entries'}; ${run.inputsRead} ${run.inputsRead === 1 ? 'input' : 'inputs'} read. ${run.waiting ? 'Paused: another input is required.' : 'Execution finished.'}</p>`;
     show(lab, `<p class="s9-step-reason">${esc(frame.explanation)}</p><div class="s9-lab-grid s9-combined">${display}<section class="lab-trace${transpose ? ' is-compact' : ''}">${trace}<p class="s9-output-console"><strong>Output</strong>  ${frame.output.length ? frame.output.map(esc).join('<br>') : 'No output yet'}</p>${summary}</section></div>`);
     status(lab, `Step ${step + 1} / ${run.frames.length} · ${frame.statement}`);
@@ -248,6 +252,15 @@
       }
     });
   }
+  function calculation({ variant, run }) {
+    const charge = variant === 'charge';
+    const note = charge ? '<p>Follow the line numbers above. Only the selected branch runs.</p>' : '';
+    const lines = run.frames.map(frame => {
+      const number = charge ? ` value="${run.code.findIndex(line => line.id === frame.node) + 1}"` : '';
+      return `<li${number}><code>${esc(frame.statement)}</code><p>${esc(frame.explanation)}</p></li>`;
+    });
+    return `${note}<ol>${lines.join('')}</ol>`;
+  }
   function reveal(lab) {
     if (lab.dataset.s9Lab === 'abstraction') {
       const result = M.abstraction({ purpose: value(lab, 'purpose'), selected: [...lab.querySelectorAll('[data-s9-fact]:checked')].map(input => input.dataset.s9Fact) });
@@ -257,7 +270,11 @@
       const variant = value(lab, 'variant');
       const result = M.refinement({ variant, quantity: variant === 'points' ? 2 : numeric(lab, 'quantity'), student: checked(lab, 'student'), detail: value(lab, 'detail'), missing: value(lab, 'missing'), places: variant === 'payment' ? numeric(lab, 'places') : 8, total: value(lab, 'total'), paid: value(lab, 'paid'), amount: value(lab, 'amount'), truncateFirst: checked(lab, 'truncateFirst') });
       const comparison = result.ready && variant === 'points' && checked(lab, 'truncateFirst') ? `<p>The stated rules give <strong>${result.run.correctPoints}</strong> points. ${result.run.correctPoints === result.run.calculatedPoints ? 'This example does not expose the changed order; try 100.50.' : 'The changed order selects the wrong band for this amount.'}</p>` : '';
-      show(lab, `<h4>Current steps of the solution</h4><ol>${result.leaves.map(leaf => `<li><code>${esc(leaf)}</code></li>`).join('')}</ol><p><strong>${result.ready ? 'Each operation is now defined.' : 'More refinement is needed.'}</strong></p>${result.unresolved.map(text => `<p>${esc(text)}</p>`).join('')}${result.ready ? `<p>Result for these inputs: <strong>${esc(result.run.frames.at(-1).output.at(-1))}</strong>.</p>${comparison}<details><summary>Follow the calculation</summary><ol>${result.run.frames.map(frame => `<li><code>${esc(frame.statement)}</code><p>${esc(frame.explanation)}</p></li>`).join('')}</ol></details>` : '<p>A result is not computed while a rule remains unspecified.</p>'}`);
+      show(lab, `<h4>Current steps of the solution</h4><ol>${result.leaves.map(leaf => `<li><code>${esc(leaf)}</code></li>`).join('')}</ol><p><strong>${result.ready ? 'Each operation is now defined.' : 'More refinement is needed.'}</strong></p>${result.unresolved.map(text => `<p>${esc(text)}</p>`).join('')}${result.ready ? `<p>Result for these inputs: <strong>${esc(result.run.frames.at(-1).output.at(-1))}</strong>.</p>${comparison}<details><summary>Follow the calculation</summary>${calculation(result)}</details>` : '<p>A result is not computed while a rule remains unspecified.</p>'}`);
+      if (variant === 'charge' && result.ready) {
+        const trace = find(lab, 'output').querySelector('details');
+        trace.ontoggle = () => { if (trace.open) trace.scrollIntoView({block: 'nearest'}); };
+      }
       status(lab, result.ready ? 'This refinement can be implemented using the stated rules.' : 'Inspect the unresolved operation before adding detail.');
     }
   }

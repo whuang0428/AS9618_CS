@@ -391,7 +391,7 @@
     'At 1 ms, 0.91 is closer to 1 than to ⅔. Look up its code.',
     'The next two bits are 11. Which level is closest to 0.08?',
     'At 2 ms, 0.08 is closer to 0 than to ⅓. What are the last two bits?',
-    'Read the codes in time order. Which other amplitudes would also give the first code?',
+    'Read the codes in time order. Which other input amplitudes would also give the first code?',
   ];
   const soundSlides = [
     {
@@ -401,7 +401,7 @@
         ['Code', ...levels.map((_, i) => models.binary(i, 2))]
       ]),
       frames: samplingSteps.map((note, step) => ({
-        html: grid(['Time', 'Reading', 'Level', 'Code'], readings.map((reading, i) => {
+        html: grid(['Time', 'Input amplitude', 'Level', 'Code'], readings.map((reading, i) => {
           const level = Math.round(reading * (levels.length - 1));
           const reveal = 2 * i + 1;
           const cell = (value, at) => step < at ? '·' : step === at ? `<strong>${value}</strong>` : value;

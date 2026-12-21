@@ -91,8 +91,8 @@
     "S8.11"
   ],
   "title": "Paper 1 integrated review and error clinic",
-  "subtitle": "Integrated retrieval, error diagnosis, transfer and answer construction across the completed paper.",
-  "guidingQuestion": "Can you move from a representation or system description to the exact mechanism and consequence that earns the mark?",
+  "subtitle": "Try the warm-up first. Then choose a unit, answer its questions on paper and check your reasoning against the answers.",
+  "guidingQuestion": "What can the stored bits and a checksum tell you about a calculation?",
   "diagnostic": {
     "prompt": "An 8-bit unsigned calculation gives 1 00000000. The register stores 00000000. A student says, “The exact sum is zero. A matching checksum proves my calculation is correct.” Identify both mistakes.",
     "answer": "The true result 256 exceeds the unsigned byte range, so the stored byte has overflowed. A matching checksum means no error was detected by that check; it cannot prove the calculation or source data correct."
@@ -630,7 +630,13 @@
         },
         {
           "type": "paragraph",
-          "text": "Start with core task 3 on streaming and buffering. Then open Optional consolidation. Use task 3 for network design, task 4 for forwarding and collisions, and task 5 for web retrieval. Revisit Lessons 007–014 if a step is unclear.",
+          "text": "Start with the buffer calculation. Then choose a network question to practise the part you found hardest. Revisit Lessons 007–014 if needed.",
+          "practiceLinks": [
+            ["REV-P1-S2-BUFFER", "Streaming and buffering"],
+            ["REV-P1-S2-DESIGN", "Network design"],
+            ["REV-P1-S2-HARDWARE", "Forwarding and collisions"],
+            ["REV-P1-S2-RESOURCE", "Web retrieval"]
+          ],
           "title": "Apply the complete chain"
         }
       ],
@@ -754,7 +760,12 @@
         },
         {
           "type": "paragraph",
-          "text": "Try core tasks 4 and 5 and optional task 6 for hardware. For logic, revisit Section 3, page 93, Q6(b). Draw all eight rows for Z = (NOT P OR Q) XOR (R NOR Q). List P, Q and R from 000 to 111. Work out both brackets before you open the table below.",
+          "text": "For logic, revisit Section 3, page 93, Q6(b). Draw all eight rows for Z = (NOT P OR Q) XOR (R NOR Q). List P, Q and R from 000 to 111. Work out both brackets before you open the table below.",
+          "practiceLinks": [
+            ["REV-P1-S3-DEVICES", "Microphone and printer"],
+            ["REV-P1-S3-CONTROL", "Pump feedback"],
+            ["REV-P1-S3-MEMORY", "Recorder storage"]
+          ],
           "title": "Demonstrate the chain independently"
         }
       ],

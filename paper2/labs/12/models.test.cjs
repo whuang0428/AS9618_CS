@@ -90,6 +90,20 @@ test('booking transitions apply guards only to submit from Draft and preserve ev
   assert.throws(() => M.prepare('states', { events: '' }), /Event/);
 });
 
+test('debugging starts with an open prediction before any actual output', () => {
+  for (const kind of ['Syntax', 'Logic', 'Runtime']) {
+    const [start] = M.prepare('debug', { kind }).frames;
+    assert.match(start.explanation, /Open the pseudocode/);
+    assert.match(start.predict, /run to the end.*what does it output.*where does it fail/i);
+    assert.doesNotMatch(start.predict, /Accepted|Rejected|No data/);
+    assert.equal(start.variables.Actual, undefined);
+    assert.deepEqual(start.output, []);
+  }
+  const [start, observed] = M.prepare('debug', {kind: 'Logic', seats: 6, available: 6}).frames;
+  assert.equal(start.variables.Expected, 'Accepted');
+  assert.deepEqual(observed.output, ['Rejected']);
+});
+
 test('syntax failure executes no statements and the repair changes grammar without changing the rule', () => {
   for (const seats of [0, 1, 6, 7]) {
     const run = M.prepare('debug', { kind: 'Syntax', seats, available: 6 });
@@ -154,6 +168,9 @@ test('boundary generator tests both sides, deduplicates adjacent endpoints and r
   for (let lower = 0; lower < 20; lower++) for (let upper = lower + 1; upper <= 20; upper++) {
     for (const implementation of ['Faulty upper boundary', 'Correct inclusive rule']) {
       const run = M.prepare('boundary', { lower, upper, probe: 3, implementation });
+      const faulty = implementation === 'Faulty upper boundary';
+      assert.match(run.frames.at(-2).predict, faulty ? /fix the boundary fault/ : /replaced <= with </);
+      if (!faulty) assert.doesNotMatch(run.frames[0].predict, /disagreement/);
       const rows = last(run).table.rows;
       const values = rows.map(row => row[0]);
       assert.equal(values.length, new Set(values).size);

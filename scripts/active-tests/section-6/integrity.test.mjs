@@ -65,6 +65,8 @@ test('Entry checks operate on the same values and expose independent verificatio
   for(const [copy,result] of ['Mismatch','Match'].entries()) {
     const f=await frames('entry-verification',{copy});
     assert.deepEqual(f[1].rows.map(r=>r[2]),['Mismatch',result]);
+    assert.match(f[1].note, copy ? /agree on QP81.*neither matches QP18/ : /cannot tell which.*second entry, QP18/);
+    assert.match(f[2].note, /Correct the record to QP18.*card itself could still be wrong/);
     assert.deepEqual(f[2].rows,f[1].rows);
   }
 });

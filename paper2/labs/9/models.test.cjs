@@ -41,7 +41,11 @@ test('availability preserves both inclusive boundaries and exposes OR and strict
     const result = M.condition({ quantity, places: 8 });
     assert.equal(result.result, expected);
     assert.equal(result.correct, expected);
-    assert.equal(M.condition({ quantity, places: 8, operator: 'NOT' }).result, !expected);
+    const reject = M.condition({ quantity, places: 8, operator: 'NOT' });
+    assert.equal(reject.target, 'Reject');
+    assert.equal(reject.fits, expected);
+    assert.equal(reject.result, !expected);
+    assert.equal(reject.correct, reject.result);
   }
   for (const quantity of [0, 9]) {
     const wrong = M.condition({ quantity, places: 8, operator: 'OR' });
@@ -49,6 +53,9 @@ test('availability preserves both inclusive boundaries and exposes OR and strict
     assert.equal(wrong.correct, false);
   }
   assert.equal(M.condition({ quantity: 8, inclusive: false }).result, false);
+  const strict = M.condition({ quantity: 8, places: 8, operator: 'NOT', inclusive: false });
+  assert.equal(strict.result, true);
+  assert.equal(strict.correct, false);
   assert.equal(M.condition({ quantity: 1, places: 0 }).result, false);
   assert.throws(() => M.condition({ places: -1 }), RangeError);
   assert.throws(() => M.condition({ operator: 'XOR' }), RangeError);
@@ -181,6 +188,20 @@ test('refinement refuses to invent a rule and executes only complete operations'
   const complete = M.refinement({ detail: 'operations', quantity: 3, student: true });
   assert.equal(complete.ready, true);
   assert.deepEqual(last(complete.run).output, ['67.50']);
+});
+
+test('charge refinement traces the displayed inputs, subtotal and chosen branch in order', () => {
+  for (const student of [true, false]) {
+    const { leaves, run } = M.refinement({ detail: 'operations', quantity: 2, student });
+    assert.deepEqual(leaves, run.code.map(line => line.text));
+    assert.ok(leaves.includes('ELSE'));
+    assert.deepEqual(run.frames.map(frame => frame.statement.trim()), [
+      'INPUT Quantity', 'INPUT Student', 'Subtotal ← Quantity * 25.00', 'IF Student THEN',
+      student ? 'Total ← Subtotal * 0.90' : 'Total ← Subtotal', 'OUTPUT Total'
+    ]);
+    assert.equal(last(run).variables.Subtotal, 50);
+    assert.deepEqual(last(run).output, [student ? '45.00' : '50.00']);
+  }
 });
 
 test('a successful purchase calculates the discount, change and stock in the required order', () => {

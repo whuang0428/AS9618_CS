@@ -125,7 +125,7 @@
 
     E3P01: question('E3P01', 'Memory in a central computer', '9618/11 · May/June 2023 · 4(a)(i–ii)', 4,
       cctv + '\nThis computer has both Read Only Memory (ROM) and Random Access Memory (RAM).\n(i) Describe the contents of the ROM in the central computer. [2]\n(ii) The central computer has Dynamic RAM (DRAM). Identify two advantages of using DRAM instead of Static RAM (SRAM). [2]',
-      ['(i) Give two distinct accepted contents. The central computer’s bootstrap program and the CCTV system’s own firmware are separate points.', '(ii) One mark each for two advantages. Accepted reasons include lower unit cost, higher bit density and a simpler cell using fewer transistors.'],
+      ['(i) Give any two. ROM may hold the central computer’s bootstrap program, CCTV firmware if the computer also controls the system, or parts of the operating system.', '(ii) One mark each for two advantages. Accepted reasons include lower unit cost, higher bit density and a simpler cell using fewer transistors.'],
       '(i) ROM stores the bootstrap instructions that start the central computer. If this computer also controls CCTV, its ROM can hold the firmware that starts the CCTV system.\n(ii) DRAM costs less per unit of capacity. It can fit more bits into the same chip area.'),
 
     E3P02: question('E3P02', 'Storing the CCTV recordings', '9618/11 · May/June 2023 · 4(b)', 4,

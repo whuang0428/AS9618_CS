@@ -473,7 +473,7 @@
             ['Inside the studio LAN', '192.168.1.28 (private laptop address)'],
             ['On the provider link', '198.51.100.8 (stands in for the gateway’s public address)']
           ]),
-          note: 'The laptop sends a frame to the gateway. The web server is the packet’s destination. Network address translation (NAT) replaces the laptop’s private source IP with the gateway’s shared public address and maps the reply back.' },
+          note: 'Now a laptop in Studio A requests a web page. It sends a frame to the gateway. The web server is the packet’s destination. Network address translation (NAT) replaces the laptop’s private source IP with the gateway’s shared public address and maps the reply back.' },
         { html: pair('Public address', 'Globally routable. Incoming connection attempts can arrive if routing and rules permit.', 'Private address', 'No direct global route. Other internal devices or an explicitly forwarded service may still reach the device.'),
           note: 'A firewall can control allowed connections; authentication controls who may use a service. Address scope alone does not guarantee protection.' }
       ]

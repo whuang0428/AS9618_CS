@@ -35,6 +35,10 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       assert.match(await teaching(),/Arithmetic or logic.*clear.*conditional jump.*next instruction/s);
       await go('control-signals');
       assert.match(await teaching(),/interrupt register.*Clock pulses on the control bus.*CU can issue READ/s);
+      await go('paper-e4p11');
+      assert.doesNotMatch(await teaching(),/printer example/);
+      await page.locator('[data-phase="1"]').click();
+      assert.match(await teaching(),/RAM address.*printer example.*40 selected the data.*later did 80 select the printer interface/s);
       await go('performance-summary');
       assert.match(await teaching(),/deadlock.*faster clock/s);
       assert.match(await teaching(),/heat can damage.*graphics processing unit \(GPU\).*pixels.*scalar core/s);
@@ -50,7 +54,7 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       assert.match(await teaching(),/high bandwidth.*uncompressed video.*TMDS/s);
       assert.match(await teaching(),/high-resolution.*interference/s);
       await go('ports-summary');
-      assert.match(await teaching(),/synchronous or asynchronous timing/);
+      assert.match(await teaching(),/send and receive together.*playback timing.*USB clock \(synchronous\).*independent clock \(asynchronous\)/s);
       assert.match(await teaching(),/DisplayPort.*digital video and audio/s);
       await go('interrupt-sources');
       assert.match(await teaching(),/requests input.*division by zero.*bounds violation.*buffer overflow/s);
@@ -65,6 +69,11 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       assert.match(await teaching(),/repeat the same state forever.*LDM #20/s);
       await go('shift-summary');
       assert.match(await teaching(),/LSR #n.*discards low bits.*zeros on the left.*LSL #n.*discards high bits.*zeros on the right/s);
+      await go('acc-ix');
+      await advance(3);
+      assert.match(await teaching(),/both hold 7.*INC adds one to its named register.*Predict which register reaches 8/s);
+      await advance(1);
+      assert.match(await teaching(),/stayed at 7.*INC ACC in both runs/s);
       await go('compare-branch');
       assert.doesNotMatch(await teaching(),/skip the addition/);
       await advance(2);

@@ -5004,7 +5004,7 @@
         },
         {
           "id": "S12-L09-Q4",
-          "prompt": "Explain why placing MeritCount <- 0 immediately after INPUT Mark would be a defect in the enhancement, using four marks of 70.",
+          "prompt": "Return to the merit count in Q2. Each mark of 70 or more earns a merit. For four marks of 70, explain what goes wrong if MeritCount <- 0 runs immediately after each INPUT Mark.",
           "objectiveIds": [
             "S12.09.A01"
           ],

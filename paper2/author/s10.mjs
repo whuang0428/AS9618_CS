@@ -26,7 +26,7 @@ export default {
     ['Represent', 'Use dd/mm/yyyy for a DATE literal. The quoted version is a STRING. Verify that the calendar day exists.'],
     ['Inspect', 'DAY, MONTH and YEAR extract numeric parts. DAYINDEX gives a weekday index according to the specified convention.']
   ], '06/11/2027 means 6 November 2027. The same pattern cannot make 31 November a valid date.',
-  'A pass applies only to the same calendar month as Issued. Write a condition for Visit. Explain why comparing month numbers alone fails.',
+  'Issued and Visit are dates. MONTH(d) returns the month number of date d. YEAR(d) returns its year. A pass applies only to the same calendar month as Issued. Write a condition for Visit. Explain why comparing month numbers alone fails.',
   '(MONTH(Visit) = MONTH(Issued)) AND (YEAR(Visit) = YEAR(Issued))\nMarch 2027 and March 2028 both have month number 3.'),
 
   'booking-declare-and-update': e('Declaration, initialisation and update', [
@@ -258,7 +258,7 @@ export default {
     ['First node', 'For a new first item, link it to the old head and update Head. To remove the first item, move Head to its successor.'],
     ['Last node', 'The final link is null. Removing the only item leaves Head null. Update a separate tail pointer if used.']
   ], 'Removing the sole item at 2 sets Head to −1. A further removal must stop before reading an invalid index.',
-  'Null is 0. A list has Head = Tail = 3. Append node 6, then remove the first node. Give Head, Tail and the last link after each operation.',
+  'Null is 0. Head stores the index of the first active node. Tail stores the index of the last active node. A list has Head = Tail = 3. Append node 6, then remove the first node. Give Head, Tail and the last link after each operation.',
   'Append sets Next[3] to 6 and Next[6] to 0. Head = 3, Tail = 6. Removal advances Head to 6. Both pointers are now 6 and Next[6] remains 0.'),
 
   'booking-implementation-guards': e('Overflow, underflow and safe updates', [

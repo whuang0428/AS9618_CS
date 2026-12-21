@@ -83,7 +83,7 @@
     {questionHtml:table(['No.','Statement'],[[1,'PC stores the next instruction to be fetched from memory.'],[2,'The ALU performs mathematical and logical operations.'],[3,'The CU sends signals to other components on the data bus.'],[4,'MDR transfers data to the memory address stored in MAR.'],[5,'MAR stores an address from memory.'],[6,'ACC stores the result of calculations.']])});
   question('E4P11','architecture-summary','Writing to an optical disc',3,
     'An optical disc reader/writer is connected to the computer. Describe the roles of the address bus, the data bus and a buffer when data is written to the drive.',
-    ['Address bus: carries the RAM address of the data that will be written to the device.', 'Data bus: carries the actual data on its way to the buffer or device.', 'Buffer: holds the data temporarily until the device is ready to receive it. One mark per component.'],
+    ['Address bus: before writing to the drive, the CPU reads the data from RAM. The bus carries the RAM address of that data. In the printer example, 40 selected the data in RAM. Only later did 80 select the printer interface.', 'Data bus: carries the actual data on its way to the buffer or device.', 'Buffer: holds the data temporarily until the device is ready to receive it. One mark per component.'],
     'The address bus carries the address in RAM of the data to be copied. The data bus transfers the bytes themselves to the buffer. The buffer holds the bytes temporarily until the drive is ready to take them.');
   question('E031','performance-summary','A student buys a new computer',4,
     'Explain how the changes in clock speed and cache memory improve performance.',

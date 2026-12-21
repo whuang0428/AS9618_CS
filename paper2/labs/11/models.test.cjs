@@ -150,6 +150,15 @@ test('integrated booking validates through a function and updates caller totals 
   const returned = at(run, 'RETURN (Quantity >= 1) AND (Quantity <= 6)');
   assert.deepEqual(returned.map(frame => frame.returnValue), [false, true, false, true, true]);
   assert.ok(returned.every(frame => frame.output.length === 0));
+  for (const input of inputs) {
+    const start = run.frames.indexOf(input);
+    const attempt = run.frames.slice(start, start + 5);
+    assert.deepEqual(attempt.map(f => f.line), [15, 16, 1, 2, 16]);
+    const valid = input.variables.Seats >= 1 && input.variables.Seats <= 6;
+    assert.deepEqual(attempt.map(f => f.returnValue), [null, null, null, valid, valid]);
+    assert.equal(run.frames[start + 5].returnValue, null);
+  }
+  assert.deepEqual(last(M.prepare('booking', { count: 1, attempts: '6' })).output, ['6, 1']);
   const totalUpdates = at(run, 'RunningTotal ← RunningTotal + Quantity');
   assert.deepEqual(totalUpdates.map(frame => frame.variables.Total), [3, 5, 9]);
   assert.ok(totalUpdates.every(frame => frame.variables.Total === frame.variables['local.RunningTotal']));

@@ -11,6 +11,7 @@
   const units = [...document.querySelectorAll('.knowledge-unit')];
   const stages = [...document.querySelectorAll('.lesson-stage')];
   const questions = [...document.querySelectorAll('.practice-question, .exam-question')];
+  const counts = document.querySelectorAll('[data-unit-count]');
   let active = false;
   let stage = 'visual-and-core';
 
@@ -26,6 +27,12 @@
     questions.forEach(question => {
       question.hidden = active && !(question.dataset.objectives ?? '').split(' ').some(id => objectives.has(id));
     });
+    counts.forEach(label => {
+      const optional = label.dataset.unitCount === 'optional';
+      const selector = optional ? '.optional-practice' : '.practice-stack';
+      const count = document.querySelectorAll(selector + ' .practice-question:not([hidden])').length;
+      label.textContent = active ? `This unit · ${count} ${label.dataset.unitCount} · ` : '';
+    });
     toolbar.querySelectorAll('[data-unit-stage]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.unitStage === stage));
     });
@@ -40,7 +47,13 @@
   function closeAnswers() {
     document.querySelectorAll('.lesson-stage details[open]').forEach(detail => { detail.open = false; });
   }
-  toggle.addEventListener('click', () => { active = !active; closeAnswers(); render(); });
+  toggle.addEventListener('click', () => {
+    active = !active;
+    closeAnswers();
+    const target = document.getElementById(location.hash.slice(1));
+    if (active && target?.matches('.knowledge-unit, .practice-question')) followAnchor();
+    else render();
+  });
   select.addEventListener('change', () => { closeAnswers(); render(); });
   previous.addEventListener('click', () => { select.value = Number(select.value) - 1; closeAnswers(); render(); });
   next.addEventListener('click', () => { select.value = Number(select.value) + 1; closeAnswers(); render(); });
@@ -49,9 +62,26 @@
   });
   function followAnchor() {
     const target = document.getElementById(location.hash.slice(1));
-    if (!active || !target) return;
+    if (!target) return;
+    const task = target.matches('.practice-question');
+    if (!active && !task) return;
     const unit = target.closest('.knowledge-unit');
-    if (unit) {
+    if (task) {
+      if (active) {
+        closeAnswers();
+        const goals = new Set(target.dataset.objectives.split(' '));
+        const coversTask = item => item.dataset.objectives.split(' ').some(id => goals.has(id));
+        if (!coversTask(units[Number(select.value)])) {
+          const index = units.findIndex(coversTask);
+          if (index < 0) active = false;
+          else select.value = index;
+        }
+        stage = 'practice';
+      }
+      const optional = target.closest('.optional-practice');
+      if (optional) optional.open = true;
+    }
+    else if (unit) {
       if (Number(select.value) !== units.indexOf(unit)) closeAnswers();
       select.value = units.indexOf(unit);
       stage = 'visual-and-core';
@@ -63,9 +93,9 @@
   }
   window.addEventListener('hashchange', followAnchor);
   document.addEventListener('click', event => {
-    if (!active || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href^="#"]');
-    if (link && link.hash === location.hash) {
+    if (link && link.hash === location.hash && (active || document.getElementById(link.hash.slice(1))?.matches('.practice-question'))) {
       // An unchanged fragment does not fire hashchange, but its target may
       // have been hidden since the previous visit by classroom controls.
       event.preventDefault();
@@ -74,4 +104,5 @@
   });
   toolbar.hidden = false;
   render();
+  followAnchor();
 })();

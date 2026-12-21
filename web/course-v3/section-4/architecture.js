@@ -494,7 +494,7 @@
       'An old projector accepts only VGA. A laptop offers only HDMI. The picture needs a compatible digital-to-analogue converter. Where will you send the sound?'));
   summary(2,'ports-summary','Choosing USB, HDMI or VGA',
     ['Connection','What it carries','Use the device requirement'],[
-      [socketLabel('USB','usb-standard-a-type-c-receptacles.jpg','Standard-A and Type-C sockets'),'Serial digital data and power.','USB 2.0 takes turns. SuperSpeed can send and receive together. IDs help select a driver. A USB headset can then use synchronous or asynchronous timing for audio.'],
+      [socketLabel('USB','usb-standard-a-type-c-receptacles.jpg','Standard-A and Type-C sockets'),'Serial digital data and power. USB 2.0 takes turns. SuperSpeed can send and receive together.','Device IDs help select a driver. For playback timing, a headset can follow the USB clock (synchronous) or an independent clock (asynchronous).'],
       [socketLabel('HDMI','hdmi-type-a-socket-front-d-kuru.jpg','HDMI Type A socket'),'Digital picture and sound on one cable.','A compatible display can receive the picture and its soundtrack together. Digital transmission avoids an analogue conversion.'],
       [socketLabel('VGA','vga-socket-duncan-lithgow.jpg','VGA socket with three rows of five holes'),'Analogue picture with timing signals.','Use a compatible analogue display. Connect speakers separately for sound.']
     ],'DisplayPort also carries digital video and audio. Use USB for reading and writing an optical drive. A disc player can send a film to a TV over HDMI.');

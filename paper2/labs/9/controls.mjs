@@ -39,7 +39,7 @@ export const labMarkup = {
     <p>Accept a request only when its quantity is at least 1 and no more than the places left. Compare that requirement with an expression.</p>
     ${controls(quantity() + number('places', 'Places left', 8) + select('operator', 'Combine comparisons', [['AND', 'AND'], ['OR', 'OR'], ['NOT', 'NOT (the whole AND condition)']]) + select('boundary', 'Upper comparison', [['inclusive', 'Quantity <= PlacesLeft'], ['strict', 'Quantity < PlacesLeft']]))}
     ${controls(button('case-zero', 'Try quantity 0') + button('case-last', 'Try the exact capacity') + button('case-over', 'Try one too many'))}
-    <p class="s9-lab-prediction"><strong>Predict:</strong> Will this expression match the rule? Try each boundary.</p>`),
+    <p class="s9-lab-prediction"><strong>Predict:</strong> Does this expression give the right value for <span data-s9-role="target">Fits</span>? Try each boundary.</p>`),
   loops: wrap('loops', `
     <p data-s9-role="loop-intro">Supply a short input sequence. Follow the loop control, the current input and the running total.</p>
     ${controls(select('variant', 'Loop', [['for', 'FOR: add a fixed number of values'], ['conditional', 'FOR: add only positive values'], ['while', 'WHILE: stop at sentinel 0'], ['repeat', 'REPEAT: test after the body']]))}

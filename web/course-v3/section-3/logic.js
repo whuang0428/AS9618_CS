@@ -160,7 +160,7 @@
     frames: [
       step('', 'Choose a gate and toggle one input. The shaded row has those inputs. Write its missing Q before advancing.'),
       step('', 'Read Q on the output wire and in your chosen row. Fill the remaining rows on paper.'),
-      step('', 'Compare all rows. Choose another gate, return to step 1 and build its truth table.')
+      step('', 'Check all rows. Press Reset to return to step 1, then choose another gate. Write its Q column before advancing.')
     ],
     lines: ['One binary input gives two rows. Two independent inputs give four pairs in order: 00, 01, 10, 11. Include a row even when its output is 0.']
   });

@@ -3648,7 +3648,7 @@
             "At 1 ms, 0.91 is closer to 1 than to ⅔. Look up its code.",
             "The next two bits are 11. Which level is closest to 0.08?",
             "At 2 ms, 0.08 is closer to 0 than to ⅓. What are the last two bits?",
-            "Read the codes in time order. Which other amplitudes would also give the first code?"
+            "Read the codes in time order. Which other input amplitudes would also give the first code?"
           ]
         },
         {
@@ -7114,8 +7114,8 @@
             "A and B share one half-duplex medium. A listens before sending.",
             "A’s signal is travelling right. Its leading edge has not reached B.",
             "Both devices had observed idle at their own end. B starts sending left along the same cable.",
-            "The signals overlap. Collision information takes time to travel. On a longer cable, what if A finished transmitting before it arrived?",
-            "Send a jam signal; stop the damaged transmissions. Both transmitters detect a collision while transmitting. The jam makes the collision detectable; neither damaged frame is accepted as successful.",
+            "The signals overlap. A checks for collisions only while sending. On a longer cable, what if B’s signal reaches A after A finishes?",
+            "A would miss the collision. Here both detect it in time. They send a jam signal so all stations notice the collision, then stop. Neither damaged frame is accepted.",
             "After the first collision, each independently chooses 0 or 1 slot. After further collisions the range grows up to a limit; random choices need not be different. A slot is a unit of waiting time. Predict the next attempt.",
             "A senses again. After the required gap it can transmit. B’s longer delay has not yet ended.",
             "A retries first; B senses A and waits.",
@@ -8911,7 +8911,7 @@
           },
           "coreExplanation": [
             "Two separate organisations can reuse a private IPv4 address. It identifies an interface inside its own network. Internet routers do not forward traffic globally to this private address.",
-            "The laptop sends a frame to the gateway. The web server is the packet’s destination. Network address translation (NAT) replaces the laptop’s private source IP with the gateway’s shared public address and maps the reply back.",
+            "Now a laptop in Studio A requests a web page. It sends a frame to the gateway. The web server is the packet’s destination. Network address translation (NAT) replaces the laptop’s private source IP with the gateway’s shared public address and maps the reply back.",
             "A firewall can control allowed connections; authentication controls who may use a service. Address scope alone does not guarantee protection."
           ]
         },
@@ -9972,7 +9972,7 @@
           },
           "coreExplanation": [
             "Moving-coil speaker · illustrative cutaway From stored numbers to current A digital-to-analogue converter (DAC) converts stored samples into a varying analogue signal. An amplifier provides current strong enough to drive the speaker. Locate 1 cone, 2 voice coil and 3 fixed magnet.",
-            "Moving-coil speaker · illustrative cutaway Current moves the coil The coil’s magnetic field interacts with the fixed magnet. Reversing the current reverses the force on the coil. The coil first pushes the cone forwards. Which way will it push when the current reverses?",
+            "Moving-coil speaker · illustrative cutaway Current moves the coil Current in the coil creates a magnetic field that interacts with the fixed magnet’s field. Reversing the current reverses the force on the coil. The coil first pushes the cone forwards. Which way will it push when the current reverses?",
             "Moving-coil speaker · illustrative cutaway The cone moves the air The coil moves backwards and forwards with the changing force. The attached cone moves too, making pressure waves in the surrounding air. If the cone detaches, which link from electrical signal to sound is broken?"
           ]
         },
@@ -10220,7 +10220,7 @@
           "coreExplanation": [
             "Operation Read Write Schematic · darker marks reflect less light here Position the optical head The disc spins rapidly. The optical head follows the spiral outwards from near the centre. A lens focuses the laser onto the spot between the brackets. Find the dark area between the brackets. Which part of the head will receive the reflected light?",
             "Operation Read Write Schematic · darker marks reflect less light here Sense reflected light A low-power laser illuminates the track. The detector senses changes in reflected light as different regions pass under the head. On a pressed disc, pits and lands produce the pattern. The dark regions here reflect less light. Where will the detector signal be lowest?",
-            "Operation Read Write Schematic · darker marks reflect less light here Recover the data The detector converts reflected light into an electrical signal. Drive electronics decode the changes in the signal to recover the stored bits. Pits on a pressed disc are fixed. Select Write for a recordable disc. Compare the spot before and after the strong pulse, then read it."
+            "Operation Read Write Schematic · darker marks reflect less light here Recover the data The detector converts reflected light into an electrical signal. Drive electronics decode the changes in the signal to recover the stored bits. Pits on a pressed disc are fixed. Press Reset, then select Write at step 1 for a recordable disc. Watch the spot change in step 2 and read it in step 3."
           ]
         },
         {
@@ -10982,7 +10982,7 @@
             "title": "ROM in a computer and its peripherals"
           },
           "coreExplanation": [
-            "A museum workstation starts up before its label printer is ready. Power-on event Host computer Label printer Firmware location ROM on the host board ROM on the printer controller First work Initialises host hardware and starts loading the operating system. Initialises its own print mechanism. Printer still starting The operating system can already be running. Cannot accept the label until its mechanism is ready. Worked answer BIOS firmware initialises the computer and starts loading the operating system. The printer has its own startup code. Some embedded devices also keep operating-system components in ROM."
+            "A museum workstation starts up before its label printer is ready. Power-on event Host computer Label printer Firmware location ROM on the host board ROM on the printer controller First work Initialises host hardware and starts loading the operating system. Initialises its own print mechanism. Printer still starting The operating system can already be running. Cannot accept the label until its mechanism is ready. Worked answer The host BIOS starts the computer. The printer has its own startup code. If the host also controls a museum display directly, its ROM can hold the display’s startup code too. Some systems keep operating-system components in ROM."
           ]
         },
         {
@@ -11765,7 +11765,7 @@
             "Start OFF. Below 18 °C switch on. At 20 °C or above switch off. Otherwise hold the previous state. Water Before Rule applied After 17 °C OFF Switch on ON 19 °C ON ? ? 20 °C — ? ? 19 °C — ? ? Reading 2. Predict the output at 19 °C. Which state will the next reading inherit?",
             "Start OFF. Below 18 °C switch on. At 20 °C or above switch off. Otherwise hold the previous state. Water Before Rule applied After 17 °C OFF Switch on ON 19 °C ON Hold ON 20 °C ON ? ? 19 °C — ? ? Reading 3. Predict the output at 20 °C. Which state will the next reading inherit?",
             "Start OFF. Below 18 °C switch on. At 20 °C or above switch off. Otherwise hold the previous state. Water Before Rule applied After 17 °C OFF Switch on ON 19 °C ON Hold ON 20 °C ON Switch off OFF 19 °C OFF ? ? Reading 4. Predict the output at 19 °C. Which state will the next reading inherit?",
-            "Start OFF. Below 18 °C switch on. At 20 °C or above switch off. Otherwise hold the previous state. Water Before Rule applied After 17 °C OFF Switch on ON 19 °C ON Hold ON 20 °C ON Switch off OFF 19 °C OFF Hold OFF Why do the 19 °C readings differ? Both hold the last output. The first follows ON and the second follows OFF."
+            "Start OFF. Below 18 °C switch on. At 20 °C or above switch off. Otherwise hold the previous state. Water Before Rule applied After 17 °C OFF Switch on ON 19 °C ON Hold ON 20 °C ON Switch off OFF 19 °C OFF Hold OFF Why does the heater stay on at the first 19 °C reading but stay off at the second? At 19 °C the controller keeps the previous state. It was ON after 17 °C and OFF after 20 °C."
           ]
         },
         {
@@ -12200,7 +12200,7 @@
           "coreExplanation": [
             "Choose a gate and toggle one input. The shaded row has those inputs. Write its missing Q before advancing.",
             "Read Q on the output wire and in your chosen row. Fill the remaining rows on paper.",
-            "Compare all rows. Choose another gate, return to step 1 and build its truth table."
+            "Check all rows. Press Reset to return to step 1, then choose another gate. Write its Q column before advancing."
           ]
         },
         {
@@ -14611,7 +14611,7 @@
             "title": "Choosing USB, HDMI or VGA"
           },
           "coreExplanation": [
-            "Connection What it carries Use the device requirement USB Serial digital data and power. USB 2.0 takes turns. SuperSpeed can send and receive together. IDs help select a driver. A USB headset can then use synchronous or asynchronous timing for audio. HDMI Digital picture and sound on one cable. A compatible display can receive the picture and its soundtrack together. Digital transmission avoids an analogue conversion. VGA Analogue picture with timing signals. Use a compatible analogue display. Connect speakers separately for sound. DisplayPort also carries digital video and audio. Use USB for reading and writing an optical drive. A disc player can send a film to a TV over HDMI."
+            "Connection What it carries Use the device requirement USB Serial digital data and power. USB 2.0 takes turns. SuperSpeed can send and receive together. Device IDs help select a driver. For playback timing, a headset can follow the USB clock (synchronous) or an independent clock (asynchronous). HDMI Digital picture and sound on one cable. A compatible display can receive the picture and its soundtrack together. Digital transmission avoids an analogue conversion. VGA Analogue picture with timing signals. Use a compatible analogue display. Connect speakers separately for sound. DisplayPort also carries digital video and audio. Use USB for reading and writing an optical drive. A disc player can send a film to a TV over HDMI."
           ]
         }
       ],
@@ -24516,13 +24516,13 @@
             "Omar checks words. He has no training in sound testing. Should he sign?",
             "Release review Manager · today “Certify the sound quality in noisy rooms so we can release tomorrow.”",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. — Omar helps his school pick a supplier. One offers a gift. — Manager: I told you to sign. —",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. — Separate case: Omar helps a school choose a supplier. One offers him a gift. — Back at the app company, the manager insists that Omar sign. —",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. Confidentiality. Share only with authorised reviewers. Omar helps his school pick a supplier. One offers a gift. — Manager: I told you to sign. —",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. Confidentiality. Share only with authorised reviewers. Separate case: Omar helps a school choose a supplier. One offers him a gift. — Back at the app company, the manager insists that Omar sign. —",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. Confidentiality. Share only with authorised reviewers. Omar helps his school pick a supplier. One offers a gift. Conflict of interest. Report the gift. It could bias his choice. Manager: I told you to sign. —",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. Confidentiality. Share only with authorised reviewers. Separate case: Omar helps a school choose a supplier. One offers him a gift. Conflict of interest. Report the gift. It could bias his choice. Back at the app company, the manager insists that Omar sign. —",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. Confidentiality. Share only with authorised reviewers. Omar helps his school pick a supplier. One offers a gift. Conflict of interest. Report the gift. It could bias his choice. Manager: I told you to sign. Accountability. Justify the report and correct errors.",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Refer the test to an audio expert. Leo made a private voice sample. A supplier wants it. Confidentiality. Share only with authorised reviewers. Separate case: Omar helps a school choose a supplier. One offers him a gift. Conflict of interest. Report the gift. It could bias his choice. Back at the app company, the manager insists that Omar sign. Accountability. Justify the report and correct errors.",
             "The law sets enforceable rules. How might a lawful choice still harm Leo?"
           ]
         },
@@ -26441,7 +26441,7 @@
             "title": "AI models · training, testing and use"
           },
           "coreExplanation": [
-            "The model guessed 1. A person checked the digit and labelled it 7. How models learn",
+            "A different model guessed 1 for the left image. A person checked it and labelled it 7. How models learn",
             "Training · 7 Test · hidden label New parcel · ? Stage How to use the evidence Training Use the error to adjust how much each pixel affects future guesses. Independent test — In use —",
             "Predict the digit on the test image before revealing its label.",
             "Training · 7 Test · 7 New parcel · ? Stage How to use the evidence Training Use the error to adjust how much each pixel affects future guesses. Independent test Compare predictions with held-back labels. Count errors without changing the model. In use —",
@@ -29552,7 +29552,7 @@
             "title": "Access rights · one UPDATE, two users"
           },
           "coreExplanation": [
-            "UPDATE targets Loan. SET marks a return. WHERE selects only loan 203. UPDATE Loan SET Returned = TRUE WHERE LoanID = 203; Student · library_readers Librarian · library_writers Change only the user. Who can record the return? Load the same request ↗",
+            "UPDATE targets Loan. SET marks a return. WHERE selects only loan 203. UPDATE Loan SET Returned = TRUE WHERE LoanID = 203; Student · library_readers Librarian · library_writers Compare the screenshots. Who can record the return? Wait for recovery practice before running this request. Preview the same request ↗",
             "Student lacks UPDATE, so Returned stays FALSE. Librarian can set it to TRUE. Data rules still apply."
           ]
         },
@@ -29609,8 +29609,8 @@
             "title": "Access rights · compare the same request"
           },
           "coreExplanation": [
-            "Predict on paper. Use schoollibrary with 4 members, 5 loans and loan 203 showing FALSE and 6. Wait until you have practised backup and recovery before trying these actions. User Action to try Student In Users & groups, run Read as Student, then Try UPDATE as Student. Use Run SQL each time. Librarian Change User, press Select user and rerun the same update. Inspect Returned for loan 203. Administrator Use the access-rights form. Set Right to UPDATE, Table to loan. Repeat the four grants and revocations with student_user and library_readers. After the recovery exercise · use a fresh practice copy If the data differ or a backup exists, stay on paper. In the fresh copy, sign in as Administrator. In Backup & recovery, choose Create backup and check the time before editing. Never replace an existing backup. Back up the practice copy ↗ Load the update ↗",
-            "After each grant, check Student again. Use Administrator for the next change."
+            "Predict on paper. Loan 203 starts at FALSE and 6. Wait for recovery on slide 75 before editing. User Start in Users & groups Student Read as Student, then Try UPDATE as Student. Press Run SQL for each. Librarian Rerun the UPDATE. Check loan 203. Administrator Grant UPDATE on loan to student_user, then library_readers. Revoke in the same order. After recovery · use the same tab Check slide 75’s data and backup time. If unsure, stay on paper. After each GRANT or REVOKE, switch to Student. Click Try UPDATE as Student, then Run SQL. Check for refusal even if Returned is TRUE. As Administrator, restore that same backup. Verify FALSE and 6. Slide 76 →",
+            "Press Select user for each role change."
           ]
         },
         {
@@ -29650,8 +29650,8 @@
             "title": "Backup and recovery · run the procedure"
           },
           "coreExplanation": [
-            "As Administrator, check Loan 203 in Data for FALSE and 6. If changed, use a fresh practice copy or work on paper. Never overwrite your only backup. Panel What to do and check Backup & recovery Create backup. Check its time. Load Change Loan 203 after backup. Developer & SQL Run SQL. In Data check that 203 now reads TRUE and 0. Backup & recovery Simulate data unavailable. Try Data. Return and choose Restore teaching backup. Data Read 203 again. Verify FALSE and 6. The earlier schema, records and grants return together. Open recovery ↗",
-            "Automatic browser saving lets you continue. The teaching backup is a separate snapshot on this device. Neither protects against losing the device."
+            "Use a practice schoollibrary as Administrator. With other work or an existing backup, stay on paper. Panel What to do and check Data Check 4 members, 5 loans and loan 203 at FALSE and 6. Stop if different. Backup & recovery No backup? Create backup. Note its time. Load Change Loan 203 after backup. Developer & SQL Run SQL. In Data check that 203 now reads TRUE and 0. Backup & recovery Simulate data unavailable. Try Data. Return and choose Restore teaching backup. Data Verify FALSE and 6. Schema, records and grants return. Open recovery ↗ Keep the workbench tab and backup. Return to slide 73 .",
+            "Browser saves and backups are separate. Both can be lost with this device."
           ]
         },
         {
@@ -33902,7 +33902,25 @@
             },
             {
               "type": "paragraph",
-              "text": "Start with core task 3 on streaming and buffering. Then open Optional consolidation. Use task 3 for network design, task 4 for forwarding and collisions, and task 5 for web retrieval. Revisit Lessons 007–014 if a step is unclear.",
+              "text": "Start with the buffer calculation. Then choose a network question to practise the part you found hardest. Revisit Lessons 007–014 if needed.",
+              "practiceLinks": [
+                [
+                  "REV-P1-S2-BUFFER",
+                  "Streaming and buffering"
+                ],
+                [
+                  "REV-P1-S2-DESIGN",
+                  "Network design"
+                ],
+                [
+                  "REV-P1-S2-HARDWARE",
+                  "Forwarding and collisions"
+                ],
+                [
+                  "REV-P1-S2-RESOURCE",
+                  "Web retrieval"
+                ]
+              ],
               "title": "Apply the complete chain"
             }
           ],
@@ -33966,7 +33984,21 @@
             },
             {
               "type": "paragraph",
-              "text": "Try core tasks 4 and 5 and optional task 6 for hardware. For logic, revisit Section 3, page 93, Q6(b). Draw all eight rows for Z = (NOT P OR Q) XOR (R NOR Q). List P, Q and R from 000 to 111. Work out both brackets before you open the table below.",
+              "text": "For logic, revisit Section 3, page 93, Q6(b). Draw all eight rows for Z = (NOT P OR Q) XOR (R NOR Q). List P, Q and R from 000 to 111. Work out both brackets before you open the table below.",
+              "practiceLinks": [
+                [
+                  "REV-P1-S3-DEVICES",
+                  "Microphone and printer"
+                ],
+                [
+                  "REV-P1-S3-CONTROL",
+                  "Pump feedback"
+                ],
+                [
+                  "REV-P1-S3-MEMORY",
+                  "Recorder storage"
+                ]
+              ],
               "title": "Demonstrate the chain independently"
             }
           ],
@@ -47419,7 +47451,7 @@
     },
     {
       "path": "web/course-v3/section-2/internet.js",
-      "sha256": "0367d596fb9adb357e4391ae2efdcf1062541b325443b8db4af8f433d2ce1078"
+      "sha256": "7fe65156e8d03348d11078581ad712f20ad414396876e51493476598cdc2d41d"
     },
     {
       "path": "web/course-v3/section-2/media/bridge-hardware.webp",
@@ -47471,7 +47503,7 @@
     },
     {
       "path": "web/course-v3/section-2/models.js",
-      "sha256": "9e37a81fbaa78c544ece496766b450f7dd446ab7fe0af1b6adce71f0b5ec96c6"
+      "sha256": "85fd7d51d4a66422bd5ec647b5926cb8565d505cfb3a3f557b53ebad5f6d775b"
     },
     {
       "path": "web/course-v3/section-2/networks-diagrams.js",
@@ -47759,7 +47791,7 @@
     },
     {
       "path": "web/course-v3/section-2/transport-diagrams.js",
-      "sha256": "073a67ae063c5bae279ea8b3b04eac49f804e928a2d2392cf3f34424d7c2613e"
+      "sha256": "3c34d4ba9f95be08fef8d8770f917ce711ed51bd7c79cb4e8bae4c1273212273"
     },
     {
       "path": "web/course-v3/section-2/transport.css",
@@ -47799,7 +47831,7 @@
     },
     {
       "path": "web/course-v3/section-3/hardware.js",
-      "sha256": "10c88e37ab3eb8580824a6517a0fd2a4e9d7cf2a699f368f69880fd9f993da26"
+      "sha256": "6ea46f609f6385971b4a901720cc741c3fae4218c0734774135de919b4de3f03"
     },
     {
       "path": "web/course-v3/section-3/logic.css",
@@ -47807,7 +47839,7 @@
     },
     {
       "path": "web/course-v3/section-3/logic.js",
-      "sha256": "365ccf01e7b2b09c766636efdf02c6d35b5c2395d4092bb7e5e135dd677cf66b"
+      "sha256": "3b08062d7bb87df1bb8cb9691e95eb2f4f92eef44f37d0f919a3e73297123196"
     },
     {
       "path": "web/course-v3/section-3/media/eprom.webp",
@@ -47827,7 +47859,7 @@
     },
     {
       "path": "web/course-v3/section-3/papers.js",
-      "sha256": "b94664888fd85324f8a539a4cfa2d867119912d7ba6dc89f3deaca734d766b5e"
+      "sha256": "0cb4aca57dfb908447bef18c0719a41979e64346ea640e29b62f8845a838e4f0"
     },
     {
       "path": "web/course-v3/section-3/papers/e021-ms-1.png",
@@ -48059,7 +48091,7 @@
     },
     {
       "path": "web/course-v3/section-3/systems.js",
-      "sha256": "d23d648298164d57f6b32fd43407c8cf2c377b12e9908adf247b19cd0d2ba36a"
+      "sha256": "98a590c0499a7557f0438986de968174b07f30464cd81d27647ca3732b3acd4b"
     },
     {
       "path": "web/course-v3/section-4/architecture.css",
@@ -48067,7 +48099,7 @@
     },
     {
       "path": "web/course-v3/section-4/architecture.js",
-      "sha256": "069cbb5e60cf37536ddbf311d9ccf2920461fef3c93196a84c217bf0b5dd0157"
+      "sha256": "f0fc5ba15102910378b7c39d478bc06b6f5870e2762ca095963da070895f9857"
     },
     {
       "path": "web/course-v3/section-4/assembly.css",
@@ -48075,7 +48107,7 @@
     },
     {
       "path": "web/course-v3/section-4/assembly.js",
-      "sha256": "941ace6ed4a2765a7df894296f9c83b46d03ce6ed499bac028dce92ee6ccf6ce"
+      "sha256": "bbf96d24083233d1d6d1593ebe6f27898d1c5e7bc6b7135da5a05a899ccd4cb4"
     },
     {
       "path": "web/course-v3/section-4/bits.css",
@@ -48123,7 +48155,7 @@
     },
     {
       "path": "web/course-v3/section-4/papers.js",
-      "sha256": "54b49448adad14e1dd4a601e7daa0b940b320ce88c42771ba52963c94fd5d437"
+      "sha256": "2cb1e67a69bf68dd2a1d2b54ee9c600de9dffbb3a8d71b4c224820554231d9eb"
     },
     {
       "path": "web/course-v3/section-4/papers/e029-ms-1.png",
@@ -48675,7 +48707,7 @@
     },
     {
       "path": "web/course-v3/section-6/integrity.js",
-      "sha256": "d46c6c640f057269755f8c5702c577f5d20a6bb43f6844fc3452ed2800cb7f0c"
+      "sha256": "252fc8bf997ec9ab9fb3fe8994a640dd41018ea5bd9440ac923f854fc2dc3d3d"
     },
     {
       "path": "web/course-v3/section-6/media/clamtk-eicar.webp",
@@ -48947,15 +48979,15 @@
     },
     {
       "path": "web/course-v3/section-6/security.js",
-      "sha256": "9a2466dd6c317f0d342f5808fe7833471e6d4494af4a194bf61488be69072eff"
+      "sha256": "431e5b413c123c640e7969b3c092f18298868b07b34cc29a7cc11a7d1527e713"
     },
     {
       "path": "web/course-v3/section-7/ai.js",
-      "sha256": "2513ccef1d7b2ecc4a099131d578c3844b7620ff9b27a40c8f10bb9a13befc0f"
+      "sha256": "d9670bda993d373b8a601730ee392e6973374be8b57933e219b22a0a64f1c227"
     },
     {
       "path": "web/course-v3/section-7/chapter.css",
-      "sha256": "bbd0d4d0736288df660a22725eb17a9bd6d3728bd9c3e463d3ba1a5e11625ab4"
+      "sha256": "02cf039143b33bb6b580286e32f74b03328ed511e3dafff9a68314123819c6fe"
     },
     {
       "path": "web/course-v3/section-7/deck.css",
@@ -48967,7 +48999,7 @@
     },
     {
       "path": "web/course-v3/section-7/ethics.js",
-      "sha256": "12a6443c9f770541f56bb1050eebb93d55c63d840bfa33b314f2e2b92e470b67"
+      "sha256": "9c7f41ee65e74dd6d826385125fde6426f62ac0d8788bcea7ffff9bddc345996"
     },
     {
       "path": "web/course-v3/section-7/media/command.wav",
@@ -49203,7 +49235,7 @@
     },
     {
       "path": "web/course-v3/section-8/dbms.js",
-      "sha256": "65bd00bded53e456dfcef9266f413ed15297b9951ed3d7e29905555e5c1b4d23"
+      "sha256": "c3c4b76e23b092e3837500f84d3a0797c96ae2183405e778be5a37494162eaf9"
     },
     {
       "path": "web/course-v3/section-8/deck.css",
@@ -49331,7 +49363,7 @@
     },
     {
       "path": "web/course-v3/section-8/papers.js",
-      "sha256": "bcedd1c7fcc2e54e789359b5d8733d8010e985c5f78f3e51951a69705fe55caa"
+      "sha256": "3434619c78448b090daae75e5ec66a06a606fcdcf94188990ff80d829acf3825"
     },
     {
       "path": "web/course-v3/section-8/papers/e056-ms-1.png",
@@ -49591,11 +49623,11 @@
     },
     {
       "path": "web/course-v3/section-8/reading/lesson-043/index.html",
-      "sha256": "363b60fd16080416570a8b80983e5a48f8335b8bbaf78aacbc94798873420ba5"
+      "sha256": "c2fb427429e6434992bdd1f090f4a0001cd57b8948b2b4bc11830e58d2bbdb9c"
     },
     {
       "path": "web/course-v3/section-8/reading/lesson-044/index.html",
-      "sha256": "58f4cbcd4963c920f3471a437a3981ccec37f606a6d7eb50b257c55db12b6d54"
+      "sha256": "fd600616b0ad04bed7643cbca49463dbd0da0842956eca9364a6508831ec3f57"
     },
     {
       "path": "web/course-v3/section-8/reading/lesson-045/index.html",
@@ -49680,10 +49712,6 @@
     {
       "path": "web/course-v3/section-9/media/sumTwo.svg",
       "sha256": "4626155c8edd6bfd55627c332d2b1cdb92f70d72ba55dbc4b68458d8dd9355ea"
-    },
-    {
-      "path": "web/course-v3/section-9/media/symbols.svg",
-      "sha256": "0a3c6a4883ef6433e0f39cee073c5ca5e79f2ab3652b63de65a71b5209c4d354"
     },
     {
       "path": "web/course-v3/section-9/media/ticketTotal.svg",

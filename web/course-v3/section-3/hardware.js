@@ -91,7 +91,7 @@
   demo('speakers',2,'Speakers and digital-to-analogue conversion',null,3,i=>{
     const s=[
       ['From stored numbers to current','A digital-to-analogue converter (DAC) converts stored samples into a varying analogue signal. An amplifier provides current strong enough to drive the speaker.','Locate 1 cone, 2 voice coil and 3 fixed magnet.'],
-      ['Current moves the coil','The coil’s magnetic field interacts with the fixed magnet. Reversing the current reverses the force on the coil.','The coil first pushes the cone forwards. Which way will it push when the current reverses?'],
+      ['Current moves the coil','Current in the coil creates a magnetic field that interacts with the fixed magnet’s field. Reversing the current reverses the force on the coil.','The coil first pushes the cone forwards. Which way will it push when the current reverses?'],
       ['The cone moves the air','The coil moves backwards and forwards with the changing force. The attached cone moves too, making pressure waves in the surrounding air.','If the cone detaches, which link from electrical signal to sound is broken?']
     ][i];
     return layout(speakerPicture,copy(...s));
@@ -615,7 +615,7 @@
     const s=[
       ['Position the optical head','The disc spins rapidly. The optical head follows the spiral outwards from near the centre. A lens focuses the laser onto the spot between the brackets.',v?'Find the pale area between the brackets. What will a write pulse change?':'Find the dark area between the brackets. Which part of the head will receive the reflected light?'],
       [v?'Change the recording layer':'Sense reflected light',v?'A higher-power pulse changes the recording layer on this recordable disc. The new mark reflects less light in this example.':'A low-power laser illuminates the track. The detector senses changes in reflected light as different regions pass under the head. On a pressed disc, pits and lands produce the pattern.','The dark regions here reflect less light. Where will the detector signal be lowest?'],
-      [v?'Read the mark later':'Recover the data',v?'The mark remains without power. A later low-power read detects it. Rewritable discs use material whose optical state can be changed back.':'The detector converts reflected light into an electrical signal. Drive electronics decode the changes in the signal to recover the stored bits.',v?'Match the trace to the dark marks. Compare the write pulse with the weaker read beam.':'Pits on a pressed disc are fixed. Select Write for a recordable disc. Compare the spot before and after the strong pulse, then read it.']
+      [v?'Read the mark later':'Recover the data',v?'The mark remains without power. A later low-power read detects it. Rewritable discs use material whose optical state can be changed back.':'The detector converts reflected light into an electrical signal. Drive electronics decode the changes in the signal to recover the stored bits.',v?'Match the trace to the dark marks. Compare the write pulse with the weaker read beam.':'Pits on a pressed disc are fixed. Press Reset, then select Write at step 1 for a recordable disc. Watch the spot change in step 2 and read it in step 3.']
     ][i];
     return layout(fig(opticalDiagram(i,v),'Schematic · darker marks reflect less light here'),copy(...s));
   });
@@ -735,7 +735,7 @@
     return '<p>Start OFF. Below 18 °C switch on. At 20 °C or above switch off. Otherwise hold the previous state.</p>'+
       table(['Water','Before','Rule applied','After'],rows,false)+
       (step<4 ? model('Reading '+(step+1)+'.','Predict the output at '+rows[step][0]+'. Which state will the next reading inherit?') :
-        model('Why do the 19 °C readings differ?','Both hold the last output. The first follows ON and the second follows OFF.'));
+        model('Why does the heater stay on at the first 19 °C reading but stay off at the second?','At 19 °C the controller keeps the previous state. It was ON after 17 °C and OFF after 20 °C.'));
   });
   add('control-summary','Monitoring and control systems compared',
     table(['Question','Monitoring','Closed-loop control'],[

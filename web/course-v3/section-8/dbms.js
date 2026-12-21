@@ -119,8 +119,8 @@
     code(sql['security-write'])+
     compare(caption('Student · library_readers',photo('denied','PostgreSQL denies UPDATE on Loan. The value remains FALSE.')),
       caption('Librarian · library_writers',photo('allowed','One row affected. Loan 203 changes from FALSE to TRUE.')))+
-    prompt('Change only the user. Who can record the return?')+
-    load('security-write','Load the same request'),
+    prompt('Compare the screenshots. Who can record the return? Wait for recovery practice before running this request.')+
+    load('security-write','Preview the same request'),
     'Student lacks UPDATE, so Returned stays FALSE. Librarian can set it to TRUE. Data rules still apply.');
   demo('grants','Access rights · grant and revoke',
     lead('GRANT adds a right. REVOKE removes a grant. Predict whether Student can UPDATE Loan after each change. An inherited right comes through the group.'),4,
@@ -137,15 +137,16 @@
     lab('users','Inspect the form'),
     'GRANT to student_user affects one helper. A group grant reaches all readers. Apply access right submits the change.');
   page('rights-lab','Access rights · compare the same request',
-    lead('<b>Predict on paper.</b> Use schoollibrary with 4 members, 5 loans and loan 203 showing FALSE and 6. Wait until you have practised backup and recovery before trying these actions.')+
-    pairs(['User','Action to try'],[
-      ['Student','In Users &amp; groups, run Read as Student, then Try UPDATE as Student. Use Run SQL each time.'],
-      ['Librarian','Change User, press Select user and rerun the same update. Inspect Returned for loan 203.'],
-      ['Administrator','Use the access-rights form. Set Right to UPDATE, Table to loan. Repeat the four grants and revocations with student_user and library_readers.']
-    ])+'<details class="practice-copy"><summary>After the recovery exercise · use a fresh practice copy</summary>'+
-    '<p>If the data differ or a backup exists, stay on paper. In the fresh copy, sign in as Administrator. In Backup &amp; recovery, choose Create backup and check the time before editing. Never replace an existing backup.</p>'+
-    lab('backup','Back up the practice copy','security-write')+load('security-write','Load the update')+'</details>',
-    'After each grant, check Student again. Use Administrator for the next change.');
+    lead('<b>Predict on paper.</b> Loan 203 starts at FALSE and 6. Wait for recovery on slide 75 before editing.')+
+    pairs(['User','Start in Users &amp; groups'],[
+      ['Student','Read as Student, then Try UPDATE as Student. Press Run SQL for each.'],
+      ['Librarian','Rerun the UPDATE. Check loan 203.'],
+      ['Administrator','Grant UPDATE on loan to student_user, then library_readers. Revoke in the same order.']
+    ])+'<details class="practice-copy"><summary>After recovery · use the same tab</summary>'+
+    '<p>Check slide 75’s data and backup time. If unsure, stay on paper.</p>'+
+    '<p>After each GRANT or REVOKE, switch to Student. Click Try UPDATE as Student, then Run SQL. Check for refusal even if Returned is TRUE.</p>'+
+    '<p>As Administrator, restore that same backup. Verify FALSE and 6. <a href="#security-summary">Slide 76 →</a></p></details>',
+    'Press Select user for each role change.');
   demo('backup','Backup and recovery · loan 203',
     lead('A backup is a saved copy. This time the librarian records the return <b>and</b> waives the fee on loan 203. With no later log, which Returned and Fee values survive recovery?'),4,
     (n,s)=>{
@@ -157,14 +158,16 @@
         note:n===4?(early?'The return was after the copy. It has been lost from the restored state.':'This copy already contains the return. It survives recovery.'):'Read the current row before the next action.'};
     },[['time','Backup',{before:'Before return',after:'After return'}]]);
   page('restore','Backup and recovery · run the procedure',
-    lead('As Administrator, check Loan 203 in Data for FALSE and 6. If changed, use a fresh practice copy or work on paper. Never overwrite your only backup.')+
+    lead('Use a practice schoollibrary as Administrator. With other work or an existing backup, stay on paper.')+
     pairs(['Panel','What to do and check'],[
-      ['Backup &amp; recovery','Create backup. Check its time. Load Change Loan 203 after backup.'],
+      ['Data','Check 4 members, 5 loans and loan 203 at FALSE and 6. Stop if different.'],
+      ['Backup &amp; recovery','No backup? Create backup. Note its time. Load Change Loan 203 after backup.'],
       ['Developer &amp; SQL','Run SQL. In Data check that 203 now reads TRUE and 0.'],
       ['Backup &amp; recovery','Simulate data unavailable. Try Data. Return and choose Restore teaching backup.'],
-      ['Data','Read 203 again. Verify FALSE and 6. The earlier schema, records and grants return together.']
-    ])+lab('backup','Open recovery','backup-change'),
-    'Automatic browser saving lets you continue. The teaching backup is a separate snapshot on this device. Neither protects against losing the device.');
+      ['Data','Verify FALSE and 6. Schema, records and grants return.']
+    ])+lab('backup','Open recovery','backup-change')+
+    '<p>Keep the workbench tab and backup. <a href="#rights-lab">Return to slide 73</a>.</p>',
+    'Browser saves and backups are separate. Both can be lost with this device.');
   summary('security-summary','Database security and access rights',
     pairs(['Risk','Control and effect'],[
       ['Unknown person','Check a password or fingerprint. Two-factor authentication can require both a password and approval on a registered device.'],

@@ -25,8 +25,8 @@
     n=>({html:n?pairs(['Pressure','A responsible response'],[
       ['Manager: certify sound quality.','Competence. Refer the test to an audio expert.'],
       ['Leo made a private voice sample. A supplier wants it.','Confidentiality. Share only with authorised reviewers.'],
-      ['Omar helps his school pick a supplier. One offers a gift.','Conflict of interest. Report the gift. It could bias his choice.'],
-      ['Manager: I told you to sign.','Accountability. Justify the report and correct errors.']
+      ['Separate case: Omar helps a school choose a supplier. One offers him a gift.','Conflict of interest. Report the gift. It could bias his choice.'],
+      ['Back at the app company, the manager insists that Omar sign.','Accountability. Justify the report and correct errors.']
     ].map(([request,reply],i)=>[request,at(n,i+1,reply)])):
       '<section class="record"><header>Release review <span>Manager · today</span></header><blockquote>“Certify the sound quality in noisy rooms so we can release tomorrow.”</blockquote></section>',
       note:n===4?'The law sets enforceable rules. How might a lawful choice still harm Leo?':'Write a response before revealing the evidence.'}));

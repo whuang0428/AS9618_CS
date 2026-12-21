@@ -69,6 +69,18 @@ test('rectangular matrix visits each coordinate once and keeps independent total
   assert.throws(() => M.matrixTrace([[1, 2], [3]]));
 });
 
+test('matrix questions describe the prepared scores and ask about a restart only before another row', () => {
+  const one = M.matrixTrace(['8, 5']);
+  assert.match(one[0].predict, /1 team × 2 rounds.*Add a second row/);
+  assert.ok(one.every(frame => !/team 2|another row/.test(frame.predict)));
+  assert.equal(one.at(-1).grand, 13);
+  const two = M.matrixTrace(['8', '5']);
+  assert.match(two[0].predict, /2 teams × 1 round\. Which index restarts for team 2/);
+  assert.match(two[2].predict, /Column restart/);
+  assert.deepEqual(two[3].variables, {Row: 2, Column: 1});
+  assert.match(two.at(-2).predict, /All cells visited/);
+});
+
 test('linear search stops at the first duplicate and never reads outside the array', () => {
   for (const [values, target, position] of [[[7, 3, 7], 7, 1], [[7, 3, 9], 9, 3], [[7, 3, 9], 8, -1], [[4], 4, 1], [[4], 9, -1]]) {
     const trace = M.searchTrace(values, target), final = trace.at(-1);

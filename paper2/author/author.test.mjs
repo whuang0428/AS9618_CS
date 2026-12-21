@@ -132,6 +132,28 @@ test('Sections 9 and 10 keep one cell per heading in classroom examples',async()
   }
 });
 
+test('The flowchart key shows examples inside the symbols before the temperature trace', async()=>{
+  const {html}=prepareChapter(await load(9));
+  const key=html.split('id="s9-u07"')[1].split('</section>')[0];
+  const graphic=key.split('<svg')[1].split('</svg>')[0];
+  for(const text of ['START','INPUT Temperature','Cm ← Metres * 100','Temperature &lt; 0']){
+    assert.ok(graphic.includes('>'+text+'</text>'),text);
+  }
+  assert.doesNotMatch(graphic,/font-size="[0-9]"/);
+});
+
+test('Record copies, list updates and stand-alone transfer tasks state the assumptions students need', async()=>{
+  const {html}=prepareChapter(await load(10));
+  const page=id=>html.split('id="'+id+'"')[1].split('</section>')[0];
+  const copy=page('booking-record-definition');
+  assert.match(copy,/copies each field.*current value/);
+  assert.match(copy,/Saved ← Order[\s\S]+Order.Seats ← 4/);
+  assert.match(page('booking-implementation-guards'),/table after deletion[\s\S]+Before deletion, Next\[1\] was 0/);
+  const calendar=s10['booking-calendar-date'].transfer;
+  assert.match(calendar,/MONTH\(d\).*YEAR\(d\).*Write a condition/);
+  assert.match(s10['booking-linked-ends'].transfer,/Tail stores the index of the last active node.*Append node 6/);
+});
+
 test('Both guided and worksheet flowcharts appear in the answer with two labelled decisions',async()=>{
   const {html,checks}=prepareChapter(await load(9));
   const guided=html.split('id="s9-u15--check"')[1].split('</section>')[0];

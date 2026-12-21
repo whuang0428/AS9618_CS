@@ -27,6 +27,9 @@ test('Section 8 · explain additional relationships, field constraints and SQL a
   assert.match(text('design-summary'), /RatingID.*CriterionID.*pair identifies/);
   assert.match(text('structure-summary'), /Normalise.*unmatched FKs.*cascade/);
   assert.match(text('types-summary'), /NOT NULL.*DECIMAL\(8,2\)/);
+  const batch = slides.find(s => s.id === 'paper-e058').material;
+  assert.doesNotMatch(batch.question, /Assume one current price/);
+  assert.match(batch.points.join(' '), /Assume one current price.*Type, Flavour and Size.*matching prices alone cannot prove/);
   assert.match(slides.find(s => s.id === 'insert').draw(0).note, /Without a column list.*declared order/);
 });
 

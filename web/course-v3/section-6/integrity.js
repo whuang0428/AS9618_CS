@@ -138,8 +138,8 @@
         ['Visual check',`Person: ${bits('QP18')} on card ↔ ${bits('QP81')} on screen`,step ? status('Mismatch',false):'Predict'],
         ['Double entry',`Computer: first ${bits('QP81')} ↔ second ${bits(second)}`,step ? status(copy?'Match':'Mismatch',Boolean(copy)):'Predict']
       ]) + note(['Can the two tests reach different decisions? Identify who performs each comparison.',
-        'A mismatch tells you to look again. It cannot tell you which value to keep.',
-        copy?'The same mistake was made twice. Matching entries still disagree with the source.':'Consult the source and correct or re-enter the value before saving.'][step]);
+        copy?'Both entries agree on QP81. The visual check shows that neither matches QP18 on the card.':'Double entry detects a difference but cannot tell which entry is right. The card shows that the second entry, QP18, matches the source.',
+        'Correct the record to QP18 before saving. This verifies the copy. The card itself could still be wrong.'][step]);
     });
   page(entry,'entry-methods-summary','Visual check and double entry compared',
     table(['Method','Action','Consequence'],[

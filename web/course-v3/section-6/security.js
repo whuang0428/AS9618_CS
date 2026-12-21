@@ -152,8 +152,8 @@
     ]) + example('The dispatcher needs both the correct route file and a working route service. A backup can restore a lost file, but the service must also be made usable.'), true);
   paper(property, 'E045', 'Two properties of data');
   task(property, 'rescue-register', 'The rescue register', 3,
-    '<p>A rescue centre can still open its register. An assistant sends a complete, accurate list of volunteers’ home addresses to a sports club without permission. Later, a fault stops the centre’s dispatch program. An intact copy of the list remains on another disk.</p><p>(a) Identify the property harmed by the disclosure and explain why. [2]<br>(b) Explain why keeping the copy alone cannot continue dispatch. [1]</p>',
-    ['Privacy.','The club had no permission to receive the personal addresses.','Dispatch also needs working software and a functioning system to use the surviving data.'],
+    '<p>A rescue centre can still open its register. An assistant sends a complete, accurate list of volunteers’ home addresses to a sports club without permission. Later, a fault stops the centre’s dispatch program. An intact copy of the list remains on another disk.</p><p>(a) Identify one property harmed by the disclosure and explain why. [2]<br>(b) Explain why keeping the copy alone cannot continue dispatch. [1]</p>',
+    ['Privacy or data security. Explain one.','Privacy concerns who may receive personal addresses. Data security also failed because the club gained unauthorised access to the list.','Dispatch also needs working software and a functioning system to use the surviving data.'],
     'The volunteers lost privacy because their home addresses went to an unauthorised club. The copy preserves the data, but dispatch also needs a working program to use it.');
 
   trace(identity, 'account-rights', 'User accounts, passwords and access rights', 4, (i, operation) => {
@@ -220,7 +220,7 @@
   task(identity,'two-volunteers','Two volunteers at a shelter',3,
     '<p>Neha and Bo use the same stand-alone computer. Both may view the animal register. Only Neha may delete an entry. Bo signs in correctly, then requests deletion.</p><p>Describe the two decisions the system makes and state the final effect on the register. [3]</p>',
     ['Authentication succeeds when Bo supplies valid evidence for his own account.','The system checks Bo’s delete permission and denies the operation.','The entry stays in the register.'],
-    'The system confirms Bo’s identity using his account evidence. His access rights allow reading only, so the delete request is denied and the entry remains.');
+    'The system confirms Bo’s identity using his account evidence. Bo can read the register but lacks permission to delete an entry. The system denies deletion and keeps the entry.');
 
   trace(keys,'encryption-keys','Encryption · plaintext, ciphertext and a key',4,(i, message) => {
     const original = message.charCodeAt(0);

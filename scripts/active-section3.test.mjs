@@ -32,6 +32,9 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
         assert.ok(svg[0].includes('column '+x+', row '+y));
         assert.ok(svg[1].includes('('+x+', '+y+')'));
       }
+      await go('speakers');
+      await advance();
+      assert.match(await read(),/Current in the coil creates a magnetic field.*Reversing the current reverses the force/s);
       await go('flash-operation');
       assert.equal(await page.locator('.fl-intro image').getAttribute('href'),'photos/flash.webp');
       assert.equal(await page.locator('.fl-cell').count(),0);
@@ -50,6 +53,16 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       await go('printers-summary');
       await advance();
       assert.match(await read(),/FDM.*SLA.*DLP.*SLS.*powder bed/s);
+      await go('optical-disc');
+      await advance(2);
+      assert.match(await read(),/Press Reset, then select Write at step 1/);
+      await click('[data-action="reset"]');
+      await click('[data-hw-choice="1"]');
+      assert.match(await read(),/Find the pale area/);
+      await advance();
+      assert.match(await read(),/Mark formed/);
+      await advance();
+      assert.match(await read(),/Read the mark later/);
       await go('storage-mechanisms-summary');
       await advance();
       assert.match(await read(),/NAND and NOR.*Floating gate.*Control gate.*Two-transistor.*camera card/s);
@@ -60,9 +73,22 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       await go('embedded-choices');
       assert.match(await read(),/firmware directly without an operating system/);
       await go('startup-instructions');
-      assert.match(await read(),/operating-system components in ROM/);
+      assert.match(await read(),/host also controls a museum display.*display’s startup code.*operating-system components in ROM/s);
+      await go('paper-e3p01');
+      assert.doesNotMatch(await read(),/bootstrap program/);
+      await click('[data-phase="1"]');
+      assert.match(await read(),/bootstrap program.*CCTV firmware if.*parts of the operating system/s);
       await go('control-summary');
       assert.match(await read(),/monitors animal movement.*controls recording/s);
+      await go('gate-truth-tables');
+      await advance(2);
+      assert.match(await read(),/Press Reset to return to step 1, then choose another gate/);
+      await click('[data-action="reset"]');
+      await page.locator('[data-lg-gate]').selectOption('XOR');
+      const outputs=()=>page.locator('tbody td:last-child').allTextContents();
+      assert.deepEqual(await outputs(),['?','?','?','?']);
+      await advance(2);
+      assert.deepEqual(await outputs(),['0','1','1','0']);
       await go('table-expression');
       assert.match(await read(),/every output is opposite to C.*NOT C/s);
       await go('sensors');
@@ -79,6 +105,7 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       assert.deepEqual(await after(),['ON','ON','?','?']);
       await advance(2);
       assert.deepEqual(await after(),['ON','ON','OFF','OFF']);
+      assert.match(await read(),/heater stay on at the first 19 °C reading but stay off at the second.*ON after 17 °C and OFF after 20 °C/s);
       await click('#prev');
       assert.deepEqual(await after(),['ON','ON','OFF','?']);
       await click('[data-action="reset"]');

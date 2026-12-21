@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
 import {courseV3Lessons} from './active-course.mjs';
 import {courseReleaseSources} from './course-v3-release-sources.mjs';
 import {renderChecks} from './active-checks.mjs';
@@ -98,3 +99,67 @@ test('Paper 1 review supplies the logic task before the folded check and keeps t
   assert.match(review.practice[1].prompt,/separate monochrome row of 18 pixels, one bit per pixel/);
   assert.match(review.practice[1].answerPoints.at(-1),/27 bits.*9 bits/);
 });
+
+test('The review opens on a task and every practice shortcut keeps its whole-lesson number',()=>{
+  const review=courseV3Lessons[47];
+  const html=read(contract.lessons[47].route).toString();
+  const entry=read('web/course-v3/index.html').toString().split('href="lesson-048/index.html"')[1].split('</a>')[0];
+  assert.match(entry,/REV-P1 · Sections 1–8/);
+  assert.ok(entry.includes(review.guidingQuestion));
+  assert.match(html,/<details class="diagnostic" open>.*<details><summary>Check your answer/);
+  assert.ok(html.indexOf('id="lesson-contents"')<html.indexOf('<details class="objective-ledger">'));
+  for(const [index,unit] of review.units.entries()){
+    assert.ok(html.includes(`href="#unit-${index+1}"`) && html.includes(`id="unit-${index+1}"`));
+    const links=(unit.teachingBlocks??[]).flatMap(b=>b.practiceLinks??[]);
+    if(index===1 || index===2)assert.equal(links.length,index===1?4:3);
+    for(const [id,topic] of links){
+      const core=review.practice.some(q=>q.id===id);
+      const tasks=core?review.practice:review.optionalPractice;
+      const n=tasks.findIndex(q=>q.id===id);
+      assert.ok(tasks[n].objectiveIds.some(o=>unit.objectiveIds.includes(o)),id);
+      const label=(core?'Core ':'Optional ')+(n+1);
+      assert.ok(html.includes(`href="#${id}">${label} · ${topic}</a>`));
+      assert.ok(html.includes(`<article class="practice-question" id="${id}"`));
+      const card=html.split(`<article class="practice-question" id="${id}"`)[1].split('</article>')[0];
+      assert.ok(card.includes(`<span>${label} · Command word:`));
+    }
+  }
+});
+
+test('The file lab models writing digits before students save the two totals',()=>{
+  const html=read('web/resources/practical-labs/index.html').toString();
+  const example=html.indexOf('writer.write(Integer.toString(count));\nwriter.newLine();');
+  assert.ok(example>html.indexOf('id="files"') && example<html.indexOf('Delayed transfer check'));
+});
+
+const runtime=process.env.AS9618_PLAYWRIGHT_MODULE;
+test('Review bookmarks and filtered practice lead to the same unanswered task',
+  {skip:!runtime && 'Set AS9618_PLAYWRIGHT_MODULE to check lesson 048 offline.'},async t=>{
+    const {chromium}=createRequire(import.meta.url)(runtime);
+    const browser=await chromium.launch({channel:'chrome'});
+    t.after(()=>browser.close());
+    const url=new URL('../'+contract.lessons[47].route,import.meta.url).href;
+    for(const viewport of [{width:1280,height:720},{width:390,height:844}]){
+      const page=await browser.newPage({offline:true,viewport,reducedMotion:'reduce'});
+      page.setDefaultTimeout(5000);
+      await page.goto(url+'#unit-2');
+      await page.click('[data-classroom-toggle]');
+      assert.equal(await page.inputValue('#classroom-unit'),'1');
+      for(const [unit,core,optional,target] of [[2,1,3,'REV-P1-S2-HARDWARE'],[3,2,1,'REV-P1-S3-MEMORY']]){
+        await page.selectOption('#classroom-unit',String(unit-1));
+        await page.click('[data-unit-stage="visual-and-core"]');
+        await page.click(`#unit-${unit} a[href="#${target}"]`);
+        await page.locator('#'+target).waitFor();
+        assert.equal(await page.locator('.practice-stack .practice-question:visible').count(),core);
+        assert.equal(await page.locator('.optional-practice .practice-question:visible').count(),optional);
+        assert.equal(await page.locator('.practice-question details[open]').count(),0);
+        const top=await page.locator('#'+target+' header').evaluate(h=>h.getBoundingClientRect().top);
+        assert.ok(top>=await page.locator('.site-header').evaluate(h=>h.getBoundingClientRect().bottom));
+      }
+      await page.reload();
+      await page.click('[data-classroom-toggle]');
+      assert.equal(await page.inputValue('#classroom-unit'),'2');
+      assert.ok(await page.locator('#REV-P1-S3-MEMORY').isVisible());
+      await page.close();
+    }
+  });

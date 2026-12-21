@@ -37,7 +37,7 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
     await go('professional-duties');
     assert.doesNotMatch(await read(),/Confidentiality/);
     await step();
-    assert.match(await read(),/Leo made a private voice sample.*Omar helps his school pick a supplier/s);
+    assert.match(await read(),/Leo made a private voice sample.*Separate case.*Omar helps a school choose a supplier.*Back at the app company/s);
     assert.doesNotMatch(await read(),/Confidentiality|Conflict of interest/);
     await step(3);
     assert.match(await read(),/Accountability/);
@@ -49,9 +49,13 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
     assert.doesNotMatch(await read(),/All four freedoms/);
     await step();
     assert.match(await read(),/All four freedoms/);
-    await go('training');
+    await go('ai');
+    await step(2);
+    assert.match(await read(),/program predicts 7/);
+    await page.locator('#next').click();
+    assert.equal(await stage.getAttribute('data-slide'),'training');
     assert.equal(await stage.locator('.bitmap').count(),3);
-    assert.match(await read(),/model guessed 1.*labelled it 7.*Test · hidden label.*pixel affects future guesses/s);
+    assert.match(await read(),/different model guessed 1 for the left image.*labelled it 7.*Test · hidden label.*pixel affects future guesses/s);
     await step();
     assert.match(await read(),/Test · 7/);
     await go('translation');

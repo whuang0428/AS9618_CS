@@ -244,8 +244,8 @@
       'LDR #n loads n into IX. LDM #n loads n into ACC. Predict both values before MOV IX.',
       'LDR loads 2 into IX. What will LDM #7 change?',
       'ACC holds 7. MOV IX copies ACC into IX. Will ACC change?',
-      'ACC and IX both hold 7. Predict which register reaches 8 in each run.',
-      'INC adds one to its named register. Read each changed value, then predict the next INC ACC.',
+      'ACC and IX both hold 7. INC adds one to its named register. Predict which register reaches 8 in each run.',
+      'Which register stayed at 7 in each run? Now predict the effect of INC ACC in both runs.',
       'Both runs incremented ACC at line 4. What is the final difference between their registers?',
       'END returns control to the operating system. In one run each register increased once. In the other ACC increased twice.'
     ]);
