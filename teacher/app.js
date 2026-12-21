@@ -291,9 +291,9 @@
     const count=name=>rows.filter(r=>r[0]===name).length;
     const label=group=>group.endsWith('删除')?'已退役 · 原分类「'+group+'」':group;
     main.innerHTML=intro('Retirement　/　2026-12-14','第 1–8 章文件退役记录',
-      `已按批准清单和 SHA-256 删除 ${(count('可直接删除')+count('迁移后删除')).toLocaleString('en-US')} 个旧文件。保留 ${count('正式保留').toLocaleString('en-US')} 个正式文件、${count('兼容入口')} 个兼容入口及本地备份。`)+
+      `已按批准清单和 SHA-256 删除 ${(count('可直接删除')+count('迁移后删除')).toLocaleString('en-US')} 个旧文件。当时保留 ${count('正式保留').toLocaleString('en-US')} 个正式文件和 ${count('兼容入口')} 个兼容入口。`)+
       `<div class="actions"><a href="deletion-review.tsv" download>下载已执行清单及 SHA-256 ↓</a><a href="retirement.tsv" download>原始分类与依据 ↓</a><a href="release-check.tsv" download>未跟踪文件与整课包对照 ↓</a><a href="#report/retirement">查看删除后验证</a></div>
-      <div class="notice"><b>此处仅展示第 1–8 章退役时的历史清单</b><p>第 9–12 章和第 093 课的替换需另行核对清单。此前两个退役组均已归档并移除。备份单独保管，不随课件分发。</p></div>
+      <div class="notice"><b>此处仅展示第 1–8 章退役时的历史清单</b><p>第 9–12 章和第 093 课另有登记。下表保留当时的分类和依据。现行课程无需旧版完整备份，历史审查文档也不随学生课件分发。</p></div>
       <div class="filters">${filter('group','文件分类',options([['','全部分类'],...groups.map(v=>[v,label(v)+' · '+count(v)])]))}${search('查找文件','路径或保留依据')}</div>`+resultBox;
     listing(rows,([group,path,why])=>`<div class="file">${badge(group.endsWith('删除')?'已退役':group)}<div><code>${esc(path)}</code><p>${group.endsWith('删除')?'原分类「'+group+'」 · 原审核依据　':''}${esc(why)}</p></div></div>`,
       (row,k)=>(!$('#group').value||row[0]===$('#group').value)&&match(row,k));

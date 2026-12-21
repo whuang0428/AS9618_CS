@@ -84,7 +84,7 @@ test('the assessment owns its circuit',async()=>{
   const html=await readFile(join(web,'assessments/index.html'),'utf8');
   assert.match(html,/<img src="figures\/logic-sectionCheck\.svg"/);
   assert.match(html,/<a class="diagram-full-size" href="figures\/logic-sectionCheck\.svg"/);
-  assert.ok((await readFile(join(repo,'assessments/assessment-bank.md'),'utf8')).includes('../web/'+circuit));
+  assert.ok((await readFile(join(repo,'docs/章节测验与模拟卷-含答案.md'),'utf8')).includes('../web/'+circuit));
 });
 
 // Copy the documents and only their referenced scripts, styles and pictures.

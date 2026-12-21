@@ -6,6 +6,20 @@ The active curriculum contains 91 teaching lessons and two integrated reviews in
 
 Official qualification page: <https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-international-as-and-a-level-computer-science-9618/>
 
+## 项目导航
+
+| 要做什么 | 从这里进入 |
+| --- | --- |
+| 上课或自学 | [学生首页](web/index.html) · [十二章课件](web/course-v3/index.html) · [按课号查找](docs/课程导航-第001至093课.md) |
+| 备课和查评分点 | [Paper 1 中文教案](teacher/index.html) · [Paper 2 中文教案](teacher/paper2/index.html) · [逐题评分检索](teacher/index.html#marking) |
+| 出题和讲评 | [在线题库](web/assessments/index.html) · [12 套章测和 2 套模拟卷，含答案](docs/章节测验与模拟卷-含答案.md) |
+| 查术语、易错点和考纲 | [学习参考](docs/学习参考/) · [知识点与课号对照](docs/knowledge-coverage.tsv) · [真题来源与插页](docs/真题来源/) |
+| 编写章节 | [编写指南](CHAPTER_AUTHORING_GUIDE.md) · [第 1 章示例](docs/section-1-classroom-review.md) · [Paper 2 制作说明](paper2/README.md) |
+
+**本机备课资料**放在 `教学资料/`，依次为参考教材、专项练习与答案、Paper 2 历年真题、分章真题裁图和补充教学资料。个人资料不纳入 Git，也不随网站发布。
+
+**项目维护**时，`web/` 是学生站，`teacher/` 是教师站，`docs/` 存放课程文档与教学资源。第 1–8 章的课件源文件在 `web/course-v3/`，第 9–12 章与第 093 课在 `paper2/`。课程生成与测试见 `scripts/`，真题提取工具见 `tools/`。离线包和预览输出到 `dist/`。
+
 ## Active course design
 
 - Target: AS Level only.
@@ -20,8 +34,6 @@ Official qualification page: <https://www.cambridgeinternational.org/programmes-
 - Official content: public course pages display the complete selected Cambridge question parts and corresponding official mark schemes, including required context and diagrams. Verified source extracts remain unchanged; teacher answers and interpretations are separately labelled. Source links supplement the displayed content.
 
 `web/index.html` is the student gateway. It links to the 93-lesson course, Assessment Bank and Resources. The `web/lesson-*` compatibility entries preserve older incoming links without defining current lesson content. The older `web/course-v3/section-2/unit-*` entries open the corresponding topics in the approved Communication presentation.
-
-The [classroom visual review](docs/classroom-visual-review.md) links to a worked example in each section, including hardware layouts, input and output traces, and comparisons on a common scale.
 
 ## Teaching a lesson
 
@@ -47,13 +59,13 @@ Start with the lesson objectives, then teach each knowledge unit in order. Compa
 
 The presentation lives in `web/course-v3/section-1/`. Its six lesson entry points (001–006) and bookmarks lead into the relevant teaching or paper screen. The [teacher review](docs/section-1-classroom-review.md) maps the syllabus to the slides and identifies the sources for the 18 paper groups. The [authoring guide](CHAPTER_AUTHORING_GUIDE.md) describes how to prepare further chapters for review.
 
-[Section 4 · Processor Fundamentals](web/course-v3/section-4/index.html) opens the approved 109-slide presentation. Lessons 021–027 and earlier bookmarks open the corresponding topics. Use Next or the arrow keys to follow each instruction, bus transfer or clock cycle. Scalar and vector operations share one display. Contents → Summaries only lists the 13 answer-writing summaries. Teachers reveal marking points and sample answers separately for 32 past-paper groups (85 marks) and 10 classroom tasks. See the [teacher review](docs/section-4-classroom-review.md) and [question sources](docs/section-4-source-review.md).
+[Section 4 · Processor Fundamentals](web/course-v3/section-4/index.html) opens the approved 109-slide presentation. Lessons 021–027 and earlier bookmarks open the corresponding topics. Use Next or the arrow keys to follow each instruction, bus transfer or clock cycle. Scalar and vector operations share one display. Contents → Summaries only lists the 13 answer-writing summaries. Teachers reveal marking points and sample answers separately for 32 past-paper groups (85 marks) and 10 classroom tasks.
 
-[Section 5 · System Software](web/course-v3/section-5/index.html) opens the approved 74-slide presentation for Lessons 028–032. The step-by-step demonstrations include a side-by-side disk read, a shared DLL update and a debugger with variable, watch and console views. Contents → Summaries only opens 12 summaries, including the five operating system management tasks. Teachers reveal marking points and then a sample answer for 14 past-paper groups (47 marks) and 11 original tasks. See the [classroom review](docs/section-5-classroom-review.md) and [question sources](docs/section-5-source-review.md).
+[Section 5 · System Software](web/course-v3/section-5/index.html) opens the approved 74-slide presentation for Lessons 028–032. The step-by-step demonstrations include a side-by-side disk read, a shared DLL update and a debugger with variable, watch and console views. Contents → Summaries only opens 12 summaries, including the five operating system management tasks. Teachers reveal marking points and then a sample answer for 14 past-paper groups (47 marks) and 11 original tasks.
 
-Section 6 includes 17 past-paper groups (55 marks) and 11 teacher-written tasks. Use [Type check](web/course-v3/section-6/index.html#type-check) to contrast type, format and range, then ask the [transfer question](web/course-v3/section-6/index.html#type-transfer). The signed-message, firewall, parity and checksum demonstrations keep comparable inputs and results visible. Lessons 033–037 open at their chapter topics. [Reading and print](web/course-v3/section-6/reading.html) includes the worked steps, original questions and additional written practice. See the [classroom review](docs/section-6-classroom-review.md) and [source review](docs/section-6-source-review.md).
+Section 6 includes 17 past-paper groups (55 marks) and 11 teacher-written tasks. Use [Type check](web/course-v3/section-6/index.html#type-check) to contrast type, format and range, then ask the [transfer question](web/course-v3/section-6/index.html#type-transfer). The signed-message, firewall, parity and checksum demonstrations keep comparable inputs and results visible. Lessons 033–037 open at their chapter topics. [Reading and print](web/course-v3/section-6/reading.html) includes the worked steps, original questions and additional written practice.
 
-[Section 7 · Ethics and ownership](web/course-v3/section-7/index.html) opens the 78-slide presentation. Lessons 038–041 start with professional ethics, a patient-record error, copyright and AI. Use **Contents → Summaries only** for 15 summaries. In the 17 past-paper groups (55 marks) and nine teacher-written tasks (33 marks), reveal the marking points before showing the sample answer. The nine [optional readings](web/course-v3/section-7/reading/index.html) open separately. The [supplementary lessons](web/course-v3/section-7/lessons/lesson-038/index.html?view=reading) retain the first topic’s Chinese reading help, the original classroom exercises and printing. See the [classroom review](docs/section-7-classroom-review.md) and [source audit](docs/section-7-source-review.md).
+[Section 7 · Ethics and ownership](web/course-v3/section-7/index.html) opens the 78-slide presentation. Lessons 038–041 start with professional ethics, a patient-record error, copyright and AI. Use **Contents → Summaries only** for 15 summaries. In the 17 past-paper groups (55 marks) and nine teacher-written tasks (33 marks), reveal the marking points before showing the sample answer. The nine [optional readings](web/course-v3/section-7/reading/index.html) open separately. The [supplementary lessons](web/course-v3/section-7/lessons/lesson-038/index.html?view=reading) retain the first topic’s Chinese reading help, the original classroom exercises and printing.
 
 [Section 8 · Databases](web/course-v3/section-8/index.html) opens the approved 149-slide course. Lessons 042–047 start at their respective slides. Follow the library’s five related tables from flat-file repetition through keys, relationships, the DBMS and SQL. Compare the same shop order before and after each normalisation step. **Contents → Summaries only** opens 18 summaries. Three checkpoints cover 16 past-paper parts worth 51 marks, followed by four optional parts worth 17 marks. The deck also includes 13 teacher-written tasks. Reveal the marking points before the sample answer.
 
@@ -64,11 +76,11 @@ Paper 2 covers [algorithm design](web/course-v3/section-9/index.html), [data str
 For a first demonstration, open [Abstraction](web/course-v3/section-9/index.html#s9-u01). Apply the filter, justify the two retained fields, then use the next screen for E067. For a programming task, [Bubble sort](web/course-v3/section-10/index.html#booking-bubble-pass) connects adjacent comparisons to a paired swap and the independent exam task. Open the [Chinese teaching guide](teacher/paper2/index.html) separately for the board plan, marking criteria and printable notes. Keep the complete course directory together when working offline. E086 uses one set of images shared between Sections 9 and 11.
 [Section 2 · Communication](web/course-v3/section-2/index.html) is the approved 121-slide presentation. Its seven teaching units include 19 answer-writing summaries, seven experiments, 26 past-paper screens and 13 teacher-written tasks. Step through a switch learning a MAC address, compare dial-up and dedicated lines, or read a receiver’s buffer as the arrival rate changes. Teachers reveal marking points and sample answers separately.
 
-The formal chapter includes its scripts, styles, photographs and original QP/MS extracts for offline presentation. Lessons 007–014 and the earlier unit addresses open their topics in this chapter. The [classroom review](docs/section-2-classroom-review.md) maps the syllabus to teaching and practice, and records the question sources and browser checks.
+The formal chapter includes its scripts, styles, photographs and original QP/MS extracts for offline presentation. Lessons 007–014 and the earlier unit addresses open their topics in this chapter.
 
 [Section 3 · Hardware](web/course-v3/section-3/index.html) opens the approved 101-slide presentation. Its six teaching units include 17 answer-writing summaries, 21 past-paper groups (72 marks) and 15 teacher-written tasks. Students can trace a flash write and readback, compare two buffer capacities, follow the feedback that holds an SRAM bit, and trace logic gates into a truth table. Questions open with their answers hidden. Teachers reveal marking points and sample answers separately.
 
-Lessons 015–020 and their earlier bookmarks open the corresponding topics in the chapter. The presentation, diagrams and question extracts are stored together for offline use. The [Section 3 classroom review](docs/section-3-classroom-review.md) maps syllabus objectives to teaching steps and records the sources of the selected questions.
+Lessons 015–020 and their earlier bookmarks open the corresponding topics in the chapter. The presentation, diagrams and question extracts are stored together for offline use.
 
 Shared navigation and presentation resources are in `scripts/shared/`. Paper 2 uses the player in `paper2/player/`.
 
@@ -76,7 +88,7 @@ See the [media register](teacher/media.md) for the sources, classroom use and li
 
 ## Repository structure
 
-- `course-v3-map.md`: official-order allocation and the complete 93-lesson sequence.
+- [Course map](docs/课程导航-第001至093课.md) lists all 93 lessons in syllabus order.
 - `web/course-v3/`: active visual course, section indexes and lesson navigation.
 - `scripts/active-course.mjs` reads the English presentations in `web/course-v3/section-1/` through `section-8/`. The independent objectives, sources, redirects, worksheet prompts and review inputs are in `scripts/curriculum/`.
 - `paper2/course.mjs` registers Lessons 049–093 and generates the decks, worksheets, compatibility routes and Chinese Paper 2 guide. See the [authoring notes](paper2/README.md).
@@ -89,12 +101,13 @@ See the [media register](teacher/media.md) for the sources, classroom use and li
 - `scripts/course-v3-section8-deck-contract.mjs` maps the approved database slides, workbook tasks and question extracts. `scripts/course-v3-section8-redirects.mjs` resolves bookmarks. The separate Paper 1 review in Lesson 048 uses `scripts/curriculum/review-48.json`.
 - `scripts/course-v3-contract.json`: generated objective/material/practice ownership contract.
 - `scripts/course-v3-section-anchor-assets.json`: section-anchor asset and SHA-256 manifest.
-- `scripts/assessment-bank-contract.json`: Assessment Bank source for sets without a dedicated authoring module; Section 4 uses `active-assessment4.mjs`. The renderer also refreshes the authored S1–S7 sections and their selected Paper 1 questions in `assessments/assessment-bank.md` from this source.
+- `scripts/assessment-bank-contract.json`: Assessment Bank source for sets without a dedicated authoring module; Section 4 uses `active-assessment4.mjs`. The renderer also refreshes the authored S1–S7 sections and their selected Paper 1 questions in [the assessment bank](docs/章节测验与模拟卷-含答案.md) from this source.
 - `scripts/question-bank-contract.json`: original question metadata and semantic fingerprints.
 - `scripts/past-paper-frequency-contract.json`: frequency metadata for 36 papers and 36 mark schemes.
-- `docs/practice-past-paper-review-20260915/selection-registry.json` and the ten insert PDFs in that directory: verified selection identities and original insert inputs required for past-paper generation.
+- `docs/真题来源/选题登记.json` and the ten PDFs in `docs/真题来源/原卷插页/`: verified selection identities and original insert inputs required for past-paper generation.
 - `scripts/course-v2-migration.json`: compatibility-route mapping.
-- `dist/`: reproducible ZIP and SHA-256 outputs; ignored by Git.
+- `教学资料/` holds local worksheets, answers, past papers, saved extracts and supplementary teaching materials. Git ignores this directory. Keep it outside `dist/` and `web/`.
+- `dist/` holds generated packages, previews and test outputs. Git ignores this directory.
 
 ## Syllabus and marking evidence
 
@@ -106,7 +119,7 @@ The review uses the [2027–2029 syllabus, Version 3, pp. 14–31](https://www.c
 - [Mark scheme review](scripts/curriculum/mark-scheme-review.tsv) maps each of those 915 parts plus the 2022 classroom extract to the scoring criteria and teaching anchors. The [offline teacher lookup](teacher/index.html#marking) lets you search by question or skill and open each explanation. Each row groups related cells, steps and alternatives. The number of groups is independent of the mark cap. Run `node --test scripts/active-syllabus.test.mjs` to check the register and the order of instruction for the 260 selected parts. After editing this table, refresh the lookup with `node teacher/tools/index.mjs`.
 - Six groups have no separate tag in this sample. The course checks internet vs WWW (S2.13), assembly vs machine code (S4.09), protecting both systems and data (S6.02), the roles of SQL, DDL and DML (S8.07), algorithms as defined steps (S9.03) and the definition of an ADT (S10.08) independently.
 
-For example, syllabus 6.2 lists seven validation methods. The mark schemes for 9618/13 May/June 2023 Q4(d)(i) and 9618/12 May/June 2023 Q2(c)(i) also accept a field-specific type check. The [Section 6 review](docs/section-6-classroom-review.md) links the examples to teaching and practice. Each chapter has a corresponding review in `docs/section-N-classroom-review.md`.
+For example, syllabus 6.2 lists seven validation methods. The mark schemes for 9618/13 May/June 2023 Q4(d)(i) and 9618/12 May/June 2023 Q2(c)(i) also accept a field-specific type check. See the [worked example](web/course-v3/section-6/index.html#type-check) and [independent check](web/course-v3/section-6/index.html#type-transfer).
 
 After changing teaching or assessment material, run `node scripts/render-course-v3.mjs` and `node --test scripts/active-syllabus.test.mjs scripts/active-pedagogy.test.mjs`. Set `AS9618_PLAYWRIGHT_MODULE` for the offline check of visible explanations before questions. Term checks can flag gaps but cannot judge whether an explanation would earn a mark. Check changes against the original question, marking guidance and chapter examples.
 
@@ -216,10 +229,11 @@ node teacher/tools/index.mjs --check
 python3 -B teacher/tools/package.py
 node paper2/browser.mjs --formal
 node teacher/tools/verify.mjs
-python3 -B scripts/paper2-retirement.py --check
+python3 -B scripts/paper2-retirement.py --list
 ```
 
-The retirement command checks the frozen source list, original files, backup and approval reports. Run it without `--check` to refresh the reports under `dist/retirement/paper2/`. Neither command deletes files. Distribute only the student ZIP to students.
+The last command lists any remaining files from the Paper 2 retirement register. An empty list is expected. Distribute only the student ZIP to students.
+
 ### Section 1 classroom rebuild
 
 ```bash

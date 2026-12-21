@@ -155,9 +155,7 @@ def protected_paths(excluded):
         ('teacher', '独立中文教案、打印入口及审查档案'),
         ('scripts', '正式生成器、课纲、证据登记、公共模块或验证工具'),
         ('tools', '题源再生与维护工具'),
-        ('docs', '历史审查与出处记录，保留原始依据'),
-        ('assessments', '独立 Assessment Bank'),
-        ('resources', '独立课程资源'),
+        ('docs', '课程导航、题库、学习参考、考纲与真题来源'),
     ):
         for file in (ROOT / folder).rglob('*'):
             path = file.relative_to(ROOT)

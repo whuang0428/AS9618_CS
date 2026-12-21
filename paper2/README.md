@@ -46,4 +46,4 @@
 
 ## 正式站验证
 
-运行 `node paper2/browser.mjs --formal` 直接检查正式课件。全课程构建、教师包和退役演练见[根目录说明](../README.md#verification-and-retirement)。核验清单时保留切换前备份。删除须另行确认。
+运行 `node paper2/browser.mjs --formal` 直接检查正式课件。全课程构建、教师包和退役演练见[根目录说明](../README.md#verification-and-retirement)。运行 `python3 -B scripts/paper2-retirement.py --list` 查看仍在工作区的旧文件。替换完成后应无输出。

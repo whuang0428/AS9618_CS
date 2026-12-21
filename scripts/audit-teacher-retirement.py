@@ -22,11 +22,36 @@ TABLE = ROOT / 'teacher/retirement.tsv'
 TABLE_HASH = '0cd7691cb3fc15fa1e81f77ab8817fb060af24d774ad3a4b8d50bc6124db08bd'
 CURRENT = ROOT / 'dist/retirement/paper1-current.tsv'
 REVIEW = ROOT / 'teacher/deletion-review.tsv'
-FOLDERS = ('web', 'scripts', 'previews', 'docs', 'assessments', 'resources', 'tools')
-OTHER = ('README.md', 'CHAPTER_AUTHORING_GUIDE.md', 'course-v3-map.md',
-         'section-5-teaching-review.md', '.github/workflows/deploy-pages.yml')
+FOLDERS = ('web', 'scripts', 'previews', 'docs', 'tools')
+OTHER = ('README.md', 'CHAPTER_AUTHORING_GUIDE.md', '.github/workflows/deploy-pages.yml')
+# Resolve names from the signed inventory without changing its hashes or history.
+PAPER_ARCHIVE = 'docs/practice-past-paper-review-20260915/'
+MOVED_DOCUMENTS = {
+    'course-v3-map.md': 'docs/课程导航-第001至093课.md',
+    'assessments/assessment-bank.md': 'docs/章节测验与模拟卷-含答案.md',
+    'resources/glossary.md': 'docs/学习参考/中英术语表.md',
+    'resources/common-misconceptions.md': 'docs/学习参考/常见误区与纠正.md',
+    'resources/cambridge-ms-conventions.md': 'docs/学习参考/剑桥评分标准解读.md',
+    'resources/pseudocode-java-guide.md': 'docs/学习参考/伪代码与Java对照.md',
+    PAPER_ARCHIVE + 'selection-registry.json': 'docs/真题来源/选题登记.json',
+}
+# The frozen inventory predates removal of these standalone review notes.
+# Section 1 remains the authoring example. Keep all source and coverage records.
+RETIRED_REVIEWS = {
+    'docs/academic-figure-review.md',
+    'docs/classroom-visual-review.md',
+    'docs/section-10-classroom-preview.png',
+    *(f'docs/section-{n}-classroom-review.md' for n in range(2, 13)),
+    *(f'docs/section-{n}-source-review.md' for n in (2, 4, 5, 6, 7)),
+}
 DIRECT, MOVE, KEEP, ROUTE, OTHER_REVIEW = ORDER = ('可直接删除', '迁移后删除', '正式保留', '兼容入口', 'Paper 2 单列')
 HEADER = '分类\t路径\t依据/后续动作\n'
+
+
+def current_path(name):
+    if name.startswith(PAPER_ARCHIVE) and name.endswith('.pdf'):
+        return 'docs/真题来源/原卷插页/' + name.removeprefix(PAPER_ARCHIVE)
+    return MOVED_DOCUMENTS.get(name, name)
 
 
 def paths():
@@ -101,9 +126,9 @@ def active(path, assets):
         return KEEP, '正式章内文件。保留主课件、实验、题图、阅读、授权及离线资源。'
     if path in assets:
         return KEEP, '现行课程契约中的资源，保留正式路径与内容哈希。'
-    if path.startswith(('web/assessments/', 'assessments/')):
+    if path.startswith('web/assessments/') or path == MOVED_DOCUMENTS['assessments/assessment-bank.md']:
         return KEEP, '独立题库、题图和题源。保留 12 个章测及两套模拟卷。'
-    if path.startswith(('web/resources/', 'resources/')):
+    if path.startswith(('web/resources/', 'docs/学习参考/')):
         return KEEP, '课程资源与实践材料，保持独立入口及离线访问。'
     if path.startswith('web/'):
         return KEEP, '现行站点共用文件、复习课或后续课时，保护跨章使用及离线入口。'
@@ -141,8 +166,7 @@ def inventory():
     if remaining:
         sys.exit(f'发现 {len(remaining)} 个已退役路径重新出现，请核对 {remaining[:5]}')
     # The P1 inventory was signed off before the new P2 chapters were installed.
-    # Verify it as an archive and protect all old keep/routes except separately
-    # registered P2 candidates. Never overwrite this snapshot with a current scan.
+    # Keep the historic table intact. Apply later retirements only to the path check.
     if not TABLE.is_file() or sha256(TABLE) != TABLE_HASH:
         sys.exit('Paper 1 历史分类表指纹不符，请对照原始归档。')
     paper2 = set(runpy.run_path(str(ROOT / 'scripts/paper2-retirement.py'))['retirement_register']())
@@ -152,7 +176,8 @@ def inventory():
         old_keep = {row['路径'] for row in csv.DictReader(source, delimiter='\t')
                     if row['分类'] in (KEEP, ROUTE)}
     current = set(paths())
-    missing = old_keep - paper2 - current
+    required = {current_path(name) for name in old_keep - paper2 - RETIRED_REVIEWS}
+    missing = required - current
     if missing:
         raise ValueError(f'Paper 1 历史保留项或兼容入口缺失 {sorted(missing)}')
     rows = {}

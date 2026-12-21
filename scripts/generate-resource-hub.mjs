@@ -3,10 +3,10 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const resources = [
-  ["Glossary", "glossary.md", "English definitions with Chinese support."],
-  ["Pseudocode and Java", "pseudocode-java-guide.md", "Cambridge exam notation beside supporting Java examples."],
-  ["Common misconceptions", "common-misconceptions.md", "Frequent errors and the precise correction."],
-  ["Understanding mark schemes", "cambridge-ms-conventions.md", "How to read and use point-based Cambridge-style practice schemes."],
+  ["Glossary", "中英术语表.md", "English definitions with Chinese support."],
+  ["Pseudocode and Java", "伪代码与Java对照.md", "Cambridge exam notation beside supporting Java examples."],
+  ["Common misconceptions", "常见误区与纠正.md", "Frequent errors and the precise correction."],
+  ["Understanding mark schemes", "剑桥评分标准解读.md", "How to read and use point-based Cambridge-style practice schemes."],
 ];
 
 function escapeHtml(value) {
@@ -91,7 +91,7 @@ function renderMarkdown(markdown) {
 }
 
 const cards = resources.map(([title, filename, description], index) => {
-  const markdown = fs.readFileSync(path.join(root, "resources", filename), "utf8");
+  const markdown = fs.readFileSync(path.join(root, "docs/学习参考", filename), "utf8");
   return `<article class="resource-card" id="resource-${index + 1}"><details${index === 0 ? " open" : ""}><summary><span>${escapeHtml(title)}</span><small>${escapeHtml(description)}</small></summary><div class="resource-content">${renderMarkdown(markdown)}</div></details></article>`;
 }).join("\n");
 

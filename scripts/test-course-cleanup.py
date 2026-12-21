@@ -26,8 +26,7 @@ from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUTS = ("web", "paper2", "teacher", "scripts", "docs", "assessments", "resources", "tools", "README.md",
-          "course-v3-map.md", "CHAPTER_AUTHORING_GUIDE.md")
+INPUTS = ("web", "paper2", "teacher", "scripts", "docs", "tools", "README.md", "CHAPTER_AUTHORING_GUIDE.md")
 ARCHIVES = ("AS9618-CS-2027-2029-course.zip", "AS9618-CS-2027-2029-section-6.zip",
             "AS9618-CS-2027-2029-teacher.zip")
 LITERAL_FILE = re.compile(r"""(?:['"]|url\(\s*)([^<>"'\\\s]{1,480}\.(?:html?|js|css|jpe?g|png|webp|svg)(?:[?#][^<>"'\\\s]*)?)(?=['"]|\s*\))""", re.I)

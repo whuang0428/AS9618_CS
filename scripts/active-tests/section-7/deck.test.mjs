@@ -28,7 +28,7 @@ const hash = file => createHash('sha256').update(readFileSync(file)).digest('hex
 const archive = process.env.AS9618_PAST_PAPER_ROOT || join(homedir(),'Documents/Teaching/AS CS 9618/past-papers');
 const sources = JSON.parse(read('papers/sources.json'));
 
-test('one route for every paper, summary and audit link', () => {
+test('one route for every lesson, paper, summary and practice task', () => {
   assert.equal(slides.length,78);
   assert.equal(ids.length,new Set(ids).size);
   assert.equal(summaries.length,15);
@@ -42,10 +42,9 @@ test('one route for every paper, summary and audit link', () => {
   const paperIds = new Map(lessons.flatMap(l => l.pastPaperSlides.map(p => [p.id, p.sourceId])));
   const lessonIds = new Set(lessons.flatMap(l => l.knowledgeUnits.map(unit => unit.id)));
   assert.equal(paperIds.size,17);
-  for (const name of ['classroom','source']) {
-    const md=readFileSync(new URL('../../../docs/section-7-'+name+'-review.md',import.meta.url),'utf8');
-    for (const [, id] of md.matchAll(/section-7\/index\.html#([a-z0-9-]+)/g)) assert.ok(ids.includes(id), id);
-  }
+  const practiceIds = lessons.flatMap(l => l.practice.map(task => task.id));
+  assert.deepEqual(new Set(ids), new Set(['opening', ...lessonIds, ...paperIds.keys(), ...practiceIds]));
+  for (const lesson of lessons) assert.ok(ids.includes(lesson.presentation.split('#')[1]), lesson.presentation);
   for (const s of exams) {
     const t = S7Papers[s.paper] || s.task;
     assert.ok(t.question && t.points.length && t.sample && t.marks);

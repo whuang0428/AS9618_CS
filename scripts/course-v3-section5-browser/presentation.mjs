@@ -8,7 +8,7 @@ import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {runInNewContext} from 'node:vm';
 
-export function presentationChecks(entryFile, reviewFiles) {
+export function presentationChecks(entryFile) {
   const local = fileURLToPath(new URL('.', entryFile));
   const runtime = process.env.AS9618_PLAYWRIGHT_MODULE;
   const browserTest = {skip:runtime ? false : 'Set AS9618_PLAYWRIGHT_MODULE to an installed Playwright module.'};
@@ -105,14 +105,11 @@ export function presentationChecks(entryFile, reviewFiles) {
       const before = ids.indexOf(paper.afterTopic);
       assert.ok(before >= 0 && ids.indexOf('paper-'+id.toLowerCase()) > before, id);
     }
-    for (const file of reviewFiles) {
-      const reviewUrl = new URL(file, entryFile);
-      const review = await readFile(reviewUrl, 'utf8');
-      for (const [,target] of review.matchAll(/\]\(([^ )]+index\.html#[\w-]+|index\.html#[\w-]+)\)/g)) {
-        const link = new URL(target, reviewUrl);
-        if (link.pathname === entryFile.pathname) assert.ok(ids.includes(link.hash.slice(1)), file + ' ' + target);
-      }
-    }
+    const contract = JSON.parse(await readFile(new URL('../course-v3-contract.json', import.meta.url)));
+    const lessons = contract.lessons.filter(lesson => lesson.section === 5);
+    const bookmarks = lessons.flatMap(lesson => [...lesson.knowledgeUnits, ...lesson.pastPaperSlides, ...lesson.practice]);
+    assert.deepEqual(new Set(ids), new Set(['opening', ...bookmarks.map(item => item.id)]));
+    for (const lesson of lessons) assert.ok(ids.includes(lesson.presentation.split('#')[1]), lesson.presentation);
   });
 
   async function offline(width, exercise) {

@@ -66,11 +66,7 @@ test('each assessment, summary, original extract and offline chapter reference r
   const lessons = contract.lessons.filter(lesson => lesson.section === 6);
   for (const lesson of lessons) {
     assert.ok(ids.includes(lesson.presentation.split('#')[1]));
-    for (const {id} of [...lesson.knowledgeUnits, ...lesson.pastPaperSlides]) assert.ok(ids.includes(id),id);
-  }
-  for (const name of ['classroom','source']) {
-    const md=readFileSync(new URL('../../../docs/section-6-'+name+'-review.md',import.meta.url),'utf8');
-    for (const [, id] of md.matchAll(/section-6\/index\.html#([a-z0-9-]+)/g)) assert.ok(ids.includes(id),id);
+    for (const {id} of [...lesson.knowledgeUnits, ...lesson.pastPaperSlides, ...lesson.practice]) assert.ok(ids.includes(id),id);
   }
   for (const file of readdirSync(copy, { recursive:true }).filter(name => name.endsWith('.html'))) {
     const html = readFileSync(join(copy,file),'utf8');

@@ -150,7 +150,7 @@ def verify_evidence():
     reviewed={row[0]:row[1:] for row in records('past-paper') if row[0].startswith('9618/2')}
     criteria={row[0]:row[1:] for row in records('mark-scheme') if row[0].startswith('9618/2')}
     assert len(required)==103 and len(criteria)==384 and reviewed.keys()==criteria.keys()
-    docs={p.name:p for directory in [EXTERNAL,ROOT/'docs/practice-past-paper-review-20260915']
+    docs={p.name:p for directory in [EXTERNAL,ROOT/'docs/真题来源/原卷插页']
           for p in directory.rglob('*.pdf')}
     sources=set()
     taught,practised=set(),set()

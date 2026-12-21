@@ -5,7 +5,7 @@ import argparse,hashlib,json
 import pdfplumber
 
 ROOT=Path(__file__).resolve().parents[1]
-ARCHIVE=ROOT/'docs/practice-past-paper-review-20260915'
+ARCHIVE=ROOT/'docs/真题来源'
 OUTPUT=ROOT/'dist/past-paper-extracts'
 
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -14,7 +14,7 @@ def main():
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('--source-dir',type=Path,default=Path('/Users/kw/Documents/Teaching/AS CS 9618/past-papers'))
  args=parser.parse_args()
- selections=json.loads((ARCHIVE/'selection-registry.json').read_text())
+ selections=json.loads((ARCHIVE/'选题登记.json').read_text())
  extracts=json.loads((ROOT/'scripts/past-paper-extracts.json').read_text())
  out=OUTPUT/'web/assets/past-paper-questions'
  manifest=OUTPUT/'scripts/past-paper-source-manifest.json'
@@ -55,7 +55,7 @@ def main():
   item['inserts']=[]
   for filename, n, top, bottom in extracts[e['id']].get('insert',[]):
    reference=next(r for r in e['inserts'] if r['path']==filename)
-   source=ARCHIVE/filename
+   source=ARCHIVE/'原卷插页'/filename
    if digest(source)!=reference['sha256']:raise ValueError(f'Changed insert: {source}')
    with pdfplumber.open(source) as pdf:
     p=pdf.pages[n-1];bbox=(45,top,p.width-35,bottom)

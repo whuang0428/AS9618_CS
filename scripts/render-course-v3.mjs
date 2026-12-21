@@ -450,7 +450,7 @@ if (!selectedSection || section6Only) {
 }
 write(join(root, "web", "index.html"), renderGateway());
 write(join(root, "web", "assessments", "index.html"), renderAssessmentBank());
-const assessmentMarkdownPath = join(root, "assessments", "assessment-bank.md");
+const assessmentMarkdownPath = join(root, "docs/章节测验与模拟卷-含答案.md");
 let assessmentMarkdown = readFileSync(assessmentMarkdownPath, "utf8");
 const assessmentTableMarkdown = (t) => `${t.title}\n\n| ${t.headers.join(" | ")} |\n| ${t.headers.map(() => "---").join(" | ")} |\n${t.rows.map((row) => `| ${row.join(" | ")} |`).join("\n")}\n\n`;
 const renderAssessmentQuestionMarkdown = (question, index) => `### ${index + 1}. ${question.commandWord} - ${question.marks} marks\n\n${question.prompt}\n\n${question.code ? `${question.codeCaption}\n\n\`\`\`text\n${question.code}\n\`\`\`\n\n` : ""}${[...(question.table ? [question.table] : []), ...(question.tables ?? [])].map(assessmentTableMarkdown).join("")}**Answer and guidance:**\n\n${question.answerCode ? `\`\`\`${question.answerLanguage ?? "sql"}\n${question.answerCode}\n\`\`\`\n\n` : ""}${question.answerTable ? assessmentTableMarkdown(question.answerTable) : ""}${question.answerDiagram ? `![${question.answerDiagramAlt}](../web${question.answerDiagram})\n\n` : ""}${question.answerPoints.map((point) => `- ${point}`).join("\n")}\n\n${question.guidance}\n`;

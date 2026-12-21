@@ -282,8 +282,7 @@ def main() -> None:
     }
     files: set[Path] = {
         ROOT / "README.md",
-        ROOT / "course-v3-map.md",
-        ROOT / "docs/classroom-visual-review.md",
+        ROOT / "docs/课程导航-第001至093课.md",
         ROOT / "web/index.html",
         ROOT / "web/course-v3/index.html",
         ROOT / "web/course-v3/course.css",

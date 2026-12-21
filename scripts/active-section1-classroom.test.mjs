@@ -42,7 +42,7 @@ test('the formal deck loads locally and its 18 original questions use the regist
 
 test('all 25 published QP and MS extracts retain approved identities, hashes, dimensions and marks', () => {
   const manifest = json('scripts/past-paper-source-manifest.json').questions;
-  const approved = json('docs/practice-past-paper-review-20260915/selection-registry.json');
+  const approved = json('docs/真题来源/选题登记.json');
   assert.equal(pool.length, 10);
   assert.equal(pool.reduce((total, question) => total + question.qp.extracts.length + question.ms.extracts.length, 0), 25);
   for (const question of pool) {
