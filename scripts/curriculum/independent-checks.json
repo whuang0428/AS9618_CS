@@ -41,7 +41,7 @@
   },
   {
     "lesson": 4,
-    "after": "characters-in-order",
+    "after": "character-field",
     "prompt": "A UTF-8 price label stores 5, a space and €. The digit and the space use one byte each and € uses three. Is a four-byte field enough?"
   },
   {
@@ -64,7 +64,7 @@
   },
   {
     "lesson": 6,
-    "after": "sound-lab",
+    "after": "sample-a-voltage",
     "objective": "S1.10.A02",
     "prompt": "A sample of 5.6 has available levels 0, 2, 4, 6 coded 00 to 11 in order. Store the nearest level."
   },
@@ -76,7 +76,7 @@
   },
   {
     "lesson": 6,
-    "after": "compression-methods-summary",
+    "after": "lossy-lossless-summary",
     "objective": "S1.11.A05",
     "prompt": "Choose compression for a scanned signed form requiring exact pixels and for a small disposable preview."
   },
@@ -130,17 +130,17 @@
   },
   {
     "lesson": 12,
-    "after": "video-bit-rate",
+    "after": "buffer-balance",
     "prompt": "A film has a 15 Mbit reserve. It plays at 5 Mbit/s and receives 375 kB/s in decimal units. Estimate how long the reserve lasts under continuous flow."
   },
   {
     "lesson": 13,
-    "after": "modem-pstn",
+    "after": "cell-phone-network",
     "prompt": "A bus uploads readings while moving between cells. Explain how the connection can continue when it leaves cell A."
   },
   {
     "lesson": 14,
-    "after": "ip-format-summary",
+    "after": "ip-interface",
     "objective": "S2.15.A03",
     "prompt": "Can one laptop have different addresses on Wi-Fi and Ethernet at the same time? Explain."
   },
@@ -158,7 +158,7 @@
   },
   {
     "lesson": 16,
-    "after": "flash-hardware",
+    "after": "flash-operation",
     "prompt": "A flash block contains a draft on page 0 and a final copy on page 1. The whole block must be erased. How can the final copy survive?"
   },
   {
@@ -175,7 +175,7 @@
   },
   {
     "lesson": 18,
-    "after": "monitoring-control",
+    "after": "feedback-rule",
     "prompt": "A tank controller opens an inlet below 20 cm, closes it at or above 30 cm and holds its state in between. The latest reading is 25 cm and the valve was open. Give the next state and explain why the level is sampled again."
   },
   {
@@ -199,7 +199,7 @@
     "lesson": 21,
     "after": "register-summary",
     "objective": "S4.02.A05",
-    "prompt": "ACC contains 6 and ADD #4 runs. What does ACC now hold?"
+    "prompt": "ACC contains 6. In ADD #4, #4 means the number 4 itself, not a memory address. What does ACC hold after the addition?"
   },
   {
     "lesson": 21,
@@ -283,7 +283,7 @@
   {
     "lesson": 31,
     "after": "java-console",
-    "prompt": "Both kiosks have version 1. Only kiosk A receives the rebuilt class that prints 12 instead of 5. Predict the next run."
+    "prompt": "Both kiosks have compatible JVMs and run version 1, which prints 5. Only kiosk A replaces its installed class with version 2, which prints 12. Predict the next output at each kiosk."
   },
   {
     "lesson": 32,
@@ -316,12 +316,12 @@
   {
     "lesson": 36,
     "after": "data-methods-summary",
-    "prompt": "A receptionist may read a timetable but must not alter it. A courier carries a saved copy. Give two controls and explain what each protects."
+    "prompt": "A receptionist may read a timetable but must not alter it. A courier carries the private timetable on a USB drive. If it is lost, a finder must be unable to read it. Give two controls and explain what each protects."
   },
   {
     "lesson": 37,
     "after": "checksum",
-    "prompt": "A sensor sends bytes 210 and 60 with their sum modulo 256. The receiver gets 211 and 59. Calculate both checks and state the limit."
+    "prompt": "A sensor sends bytes 210 and 60 with their sum modulo 256. The receiver gets 211 and 59. Calculate both checksums. Will the receiver request retransmission? Use the received values to explain whether matching checksums prove all bytes are unchanged."
   },
   {
     "lesson": 38,
@@ -331,7 +331,7 @@
   {
     "lesson": 39,
     "after": "access",
-    "prompt": "A class folder contains a private staff rota and a public rehearsal plan. A pupil needs rehearsal times. Recommend a response and explain a cost."
+    "prompt": "You teach the class. Your link shares a whole folder containing a private staff rota and a public rehearsal plan. Pupils need the times now. Preparing a separate file takes time. Recommend a response and explain a cost."
   },
   {
     "lesson": 40,
@@ -370,12 +370,12 @@
   {
     "lesson": 45,
     "after": "languages",
-    "prompt": "A club adds a DateJoined field, stores a date for one member and lists all dates. Classify each operation in order and give a reason."
+    "prompt": "A club adds a DateJoined field, stores a date for one member and lists all dates. Classify each operation as DDL or DML in order. Explain what each does to the structure or the data."
   },
   {
     "lesson": 46,
     "after": "references",
-    "prompt": "Team has primary key TeamID. Player.TeamID is required, has the same type and contains only existing team IDs. Add the reference and then add a text field Nickname of up to 25 characters."
+    "prompt": "Team has primary key TeamID. Player.TeamID is required, has the same type and contains only existing team IDs. Add the reference. The club also wants to record each player’s nickname. Add a text field Nickname of up to 25 characters."
   },
   {
     "lesson": 47,

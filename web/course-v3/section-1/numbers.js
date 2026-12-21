@@ -152,7 +152,9 @@
         } else {
           const incoming = trace[index - 1].borrow || 0;
           const available = first + 2 * state.borrow;
-          note = labels[focus] + 's column: ' + (state.borrow ? 'borrow from the next column. ' : '') +
+          const borrowing = state.borrow ? 'Borrow from the ' + labels[focus - 1] + 's column. This gives ' + first + ' + 2 = ' + available + '. ' : '';
+          const repayment = incoming ? 'The column on the right borrowed 1 here. ' : '';
+          note = labels[focus] + 's column: ' + borrowing + repayment +
             available + ' − ' + second + ' − previous borrow ' + incoming + ' = ' + result + '.';
         }
       }
@@ -163,7 +165,7 @@
   const slides = [
     {
       id: 'two-lamps', unit: 1, title: 'Bits and binary states',
-      lines: ['One bit records one of two states: 0 or 1. A shared code gives each pair of states a meaning.',
+      lines: ['A building alarm uses two lamps to send four agreed messages to the caretaker. Each lamp gives one bit, 0 for off or 1 for on.',
         'Tap either lamp. Which pair tells the caretaker to check the door?'],
       visual: bitPanel(2),
       mount(root) { wireBits(root, 2, 0, ['All clear', 'Door open', 'Leak detected', 'Power fault']); },
@@ -174,7 +176,7 @@
         'If counting starts at zero, the largest unsigned value is one less than the number of patterns.'],
       frames: [
         { html: formula('0 &nbsp; 1'), note: 'One bit gives two possible patterns.' },
-        { html: flow(card('Start with 0', '00 · 01'), card('Start with 1', '10 · 11')), note: 'Two bits give four patterns, enough for four messages.' },
+        { html: flow(card('Start with 0', '00 · 01'), card('Start with 1', '10 · 11')), note: 'Now use the patterns for unsigned numbers (zero and positive integers). 00 → 0, 01 → 1, 10 → 2, 11 → 3. Four patterns, largest value 3.' },
         { html: table(['Width', 'Patterns', 'Unsigned range'], [
           ['4 bits · one nibble', '2⁴ = 16', '0 to 15'],
           ['8 bits · one byte', '2⁸ = 256', '0 to 255'],
@@ -255,7 +257,7 @@
       frames: [
         { html: table(['128', '64', '32', '16', '8', '4', '2', '1'], [['0', '1', '·', '·', '·', '·', '·', '·']]), note: '74 − 64 = 10. Which weights can make 10?' },
         { html: table(['128', '64', '32', '16', '8', '4', '2', '1'], [['0', '1', '0', '0', '1', '0', '1', '0']]), note: '10 = 8 + 2. Use zero for every unused weight.' },
-        { html: formula('01001010₂ = 64 + 8 + 2 = 74₁₀'), note: 'Check by reading the pattern back in denary.' },
+        { html: formula('01001010₂ = 64 + 8 + 2 = 74₁₀'), note: 'The small subscripts label the base. Read the same value in binary (base 2) and denary (base 10).' },
       ],
     },
     {
@@ -290,7 +292,7 @@
       frames: [
         { html: table(['256s', '16s', '1s'], [['2', 'D', '3']]), note: 'Read 2D3₁₆. What does the D contribute in this position?' },
         { html: formula('2 × 256 + 13 × 16 + 3 = 723'), note: 'D contributes 208. The same value is 723 in denary.' },
-        { html: table(['Divide by 16', 'Quotient', 'Remainder'], [['723 ÷ 16', '45', '3'], ['45 ÷ 16', '2', '13 = D'], ['2 ÷ 16', '0', '2']]), note: 'To convert back, divide each quotient by 16. Read the remainders from bottom to top: 2D3.' },
+        { html: table(['Divide by 16', 'Quotient', 'Remainder'], [['723 ÷ 16', '45', '3'], ['45 ÷ 16', '2', '13 = D'], ['2 ÷ 16', '0', '2']]), note: '723 = 45 × 16 + 3, so 3 goes in the units place. Now 45 = 2 × 16 + 13, so D goes in the sixteens place. Read the remainders from bottom to top to get 2D3.' },
       ],
     },
     {
@@ -355,7 +357,7 @@
       lines: ['A till stores prices in decimal digits with two places for cents. A discount is $0.10.'],
       frames: [
         { html: table(['Dollars', 'Tenths of a dollar', 'Hundredths of a dollar'], [['0 → 0000', '1 → 0001', '0 → 0000']]), note: 'The till knows where the decimal point goes. If it applies the discount three times, what decimal digits should appear?' },
-        { html: formula('3 × $0.10 = $0.30 → 0000 &nbsp; 0011 &nbsp; 0000'), note: 'One tenth has a repeating binary fraction. BCD stores the decimal digits exactly, so this cent-precision calculation can avoid rounding the discount to a nearby binary fraction.' },
+        { html: formula('3 × $0.10 = $0.30 → 0000 &nbsp; 0011 &nbsp; 0000'), note: 'Binary places after the point mean ½, ¼, ⅛ and so on. One tenth is 0.000110011…₂. The 0011 repeats, so a fixed number of bits rounds the amount. BCD stores the digits exactly. Storing 10 as a whole number of cents is exact too.' },
       ],
     },
     {
@@ -403,7 +405,7 @@
     },
     {
       id: 'twos-wrap', unit: 2, title: 'Two’s complement and fixed-width addition',
-      lines: ['The counter keeps four bits. For each pair of units in one column, carry 1 to the next column on the left.'],
+      lines: ['Can an ordinary adder give 3 + (−3) = 0? Find a code that leaves 0000 when added to 0011. First try 15 + 1. Carry each pair to the left. The register stores only the last four bits.'],
       frames: [
         ...columnFrames(15, 1, '+').slice(0, -1),
         { html: '<div class="register-boundary"><span>Carry out<b>1</b></span><span>Four stored bits<b>0 0 0 0</b></span></div>',
@@ -516,9 +518,9 @@
       lines: ['Overflow occurs when the exact result is outside the range of the available bits.',
         'Interpret the same four bits using two different rules. Does a carry out always tell the whole story?'],
       frames: [
-        { html: flow(card('Four unsigned bits', '0 to 15'), card('Four signed bits', '−8 to +7')), note: 'Try 0111 + 0001. Predict whether the exact sum fits each interpretation.' },
-        { html: formula('0111 + 0001 = 1000'), note: 'Unsigned: 7 + 1 = 8 fits in 0 to 15. Signed: +8 is outside −8 to +7; 1000 would be read as −8.' },
-        { html: formula('1111 + 0001 = 1 0000'), note: 'Unsigned: 15 + 1 overflows. Signed: −1 + 1 = 0 fits, even though the same carry leaves the leftmost column.' },
+        { html: flow(card('Four unsigned bits', '0 to 15'), card('Four-bit two’s complement', '−8 to +7')), note: 'Try 0111 + 0001. Predict whether the exact sum fits each interpretation.' },
+        { html: formula('0111 + 0001 = 1000'), note: 'Unsigned: 7 + 1 = 8 fits in 0 to 15. In two’s complement, +8 is outside −8 to +7. The bits 1000 mean −8.' },
+        { html: formula('1111 + 0001 = 1 0000'), note: 'Unsigned: 15 + 1 overflows. In two’s complement, −1 + 1 = 0 fits despite the carry out.' },
       ],
     },
     {
@@ -539,7 +541,7 @@
     },
     {
       id: 'binary-arithmetic-summary', unit: 3, title: 'Binary arithmetic and overflow compared',
-      lines: ['Overflow occurs when the exact result falls outside the range of the available bits.', 'Four-bit 1111 + 0001 gives a carry. Unsigned 15 + 1 overflows, but signed −1 + 1 fits.'],
+      lines: ['Overflow occurs when the exact result falls outside the range of the available bits.', 'Four-bit 1111 + 0001 gives a carry. Unsigned 15 + 1 overflows, but −1 + 1 fits in two’s complement.'],
       visual: table(['Task', 'Method or test'], [
         ['Addition', 'Add right to left. Include the incoming carry, write the low bit and carry the rest.'],
         ['Subtraction', 'Borrow from the next column if needed. In two’s complement, subtract B by adding its negation.'],

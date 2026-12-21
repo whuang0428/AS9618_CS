@@ -3,6 +3,8 @@
 const table=(headers,rows)=>({headers,rows});
 const read=(title,body,headers,rows)=>({title,body,table:table(headers,rows)});
 const write=(title,body,code)=>({title,body,code});
+// A separate task must also replace the brief and the enlarged source.
+const variant=(brief,title,body,code)=>({brief,title,body,code,listing:code});
 
 const accumulate = {
   title:'Add a value or count a visit?',
@@ -27,7 +29,7 @@ OUTPUT Total`),
 `IF Size >= 4 THEN
     Total ← Total + Size
 ENDIF`),
-    read('Check an exact fit and a rejected group','On paper replay four groups of size 2. The program must still display a single value.',
+    read('Check an exact fit and a rejected group','A programming construct controls the order of steps. Trace sequence (in order), selection (IF) and iteration (FOR). Now try four groups of size 2. How many outputs are there?',
       ['I','Size','Size >= 4','Total after IF'],[
         ['1','3','FALSE','0'],['2','4','TRUE','4'],['3','6','TRUE','10'],['4','1','FALSE','10']
       ])
@@ -44,6 +46,24 @@ FOR I ← 1 TO 4
 NEXT I
 OUTPUT Total`
 };
+
+const rowCheck=`IF (R MOD 2 = 1) AND
+   ((Scores[R, 1] < 2) OR (Scores[R, 3] < 2)) THEN
+    OUTPUT "Check row ", R
+ENDIF`;
+const matrixListing=(check='')=>`DECLARE Scores : ARRAY[1:2, 1:3] OF INTEGER
+// Scores already filled
+DECLARE R, C, RowSum, Grand : INTEGER
+Grand ← 0
+FOR R ← 1 TO 2
+    RowSum ← 0
+    FOR C ← 1 TO 3
+        RowSum ← RowSum + Scores[R, C]
+        Grand ← Grand + Scores[R, C]
+    NEXT C
+    OUTPUT RowSum
+${check}NEXT R
+OUTPUT Grand`;
 
 const matrix = {
   title:'Two indices, two totals',
@@ -77,26 +97,10 @@ OUTPUT Grand`),
       ['Point','RowSum','Grand','Displayed'],[
         ['End of row 1','7','7','7'],['After [2, 1]','3','10','—'],['End of row 2','8','15','8'],['After both rows','8','15','15']
       ]),
-    write('Change the rule for a single row','MOD gives the remainder. R MOD 2 is 1 for odd rows. Flag an odd row if either end score is below 2. If Scores[2, 3] becomes 1, should row 2 be flagged?',
-`IF (R MOD 2 = 1) AND
-   ((Scores[R, 1] < 2) OR (Scores[R, 3] < 2)) THEN
-    OUTPUT "Check row ", R
-ENDIF`)
+    {...write('Check each row once','Extra rule. After NEXT C and before NEXT R, flag an odd row if either end score is below 2. MOD gives the remainder. If Scores[2, 3] becomes 1, is row 2 flagged?',rowCheck),
+      listing:matrixListing(rowCheck.split('\n').map(line=>'    '+line+'\n').join(''))}
   ],
-  listing:
-`DECLARE Scores : ARRAY[1:2, 1:3] OF INTEGER
-// Scores already filled
-DECLARE R, C, RowSum, Grand : INTEGER
-Grand ← 0
-FOR R ← 1 TO 2
-    RowSum ← 0
-    FOR C ← 1 TO 3
-        RowSum ← RowSum + Scores[R, C]
-        Grand ← Grand + Scores[R, C]
-    NEXT C
-    OUTPUT RowSum
-NEXT R
-OUTPUT Grand`
+  listing:matrixListing()
 };
 
 const search = {
@@ -146,9 +150,9 @@ OUTPUT Position`
 
 const bubble = {
   title:'An efficient bubble sort of paired rows',
-  brief:'Write procedure Rank() to sort the global INTEGER array Race[1:4, 1:2] by increasing time. Keep each time with its bib number. Skip settled rows and stop after a pass with no swaps.',
+  brief:'The main program filled the global INTEGER array Race[1:4, 1:2]. Rank() updates that same array. Sort by increasing time with bibs attached. Skip settled rows. Stop after a pass with no swaps.',
   steps:[
-    read('Which column decides? Which cells move?','Replace runner IDs A to D with bib numbers so both columns store integers. Circle each pair. Try the first comparison on paper. What happens to bib 31?',
+    read('Which column decides? Which cells move?','Use bib numbers for A to D so both columns hold integers. After Rank() returns, where will the main program find bib 31? Try the first comparison.',
       ['Start row · runner','Time · column 1','Bib · column 2'],[
         ['1 · A','6','31'],['2 · B','2','48'],['3 · C','6','20'],['4 · D','1','75']
       ]),
@@ -309,7 +313,7 @@ RETURN Result`),
       ['I','Character','Append?','Result'],[
         ['1','a','Yes','"a"'],['2','Space','No','"a"'],['3','B','Yes','"aB"'],['4','Space','No','"aB"']
       ]),
-    write('Change the contract to first match','A full conversion needs every position. A search can finish as soon as it finds a space. Only return −1 once every position has failed.',
+    variant('New function: FirstSpace returns the first space position, counting from 1, or −1 if none.','Change the contract to first match','Compact("a B ") returns "aB". FirstSpace("a B ") returns 2. Where can the search stop?',
 `FUNCTION FirstSpace(Text : STRING) RETURNS INTEGER
     DECLARE I : INTEGER
     FOR I ← 1 TO LENGTH(Text)
@@ -371,7 +375,7 @@ ENDPROCEDURE`),
         ['1','0','FALSE','0','0'],['1','3','TRUE','3','1'],['2','7','FALSE','3','1'],
         ['2','2','TRUE','5','1'],['3','4','TRUE','9','2']
       ]),
-    write('What belongs outside a retry loop?','A new rule sets a random maximum of 2 to 6 for one booking. RAND(5) returns a real in [0, 5). Keep the maximum fixed through all retries.',
+    variant('New rule for one booking: draw a limit of 2 to 6 and keep it for all retries. RAND(5) returns a real in [0, 5).','What belongs outside a retry loop?','For three orders, put the draw inside FOR but before REPEAT. Why must a retry keep its limit?',
 `FUNCTION Fits(Q : INTEGER, Max : INTEGER) RETURNS BOOLEAN
     RETURN (Q >= 1) AND (Q <= Max)
 ENDFUNCTION
@@ -410,9 +414,10 @@ OUTPUT Total, Groups`
 
 const patch = {
   title:'Amend a report without losing its total',
-  brief:'Keep the seat total for three bookings. Also count groups of three or more. Adapt ID|Note when writing a fresh log. Only notes can include |. Each note has 0–9 visible characters.',
+  brief:'Keep the seat total for three bookings. Also count groups of three or more.',
+  listingFrom:4, // The combined program includes the writer introduced after the counting task.
   steps:[
-    write('Mark the lines that must survive','Keep the original loop, addition and final total. Mark where a second counter starts, changes and appears in the output. Save each booking inside the loop.',
+    write('Mark the lines that must survive','Keep the original loop, addition and final total. Mark where a second counter starts, changes and appears in the output.',
 `DECLARE I, Seats, Total : INTEGER
 Total ← 0
 FOR I ← 1 TO 3
@@ -428,11 +433,11 @@ IF Seats >= 3 THEN
 ENDIF
 // After the loop, following OUTPUT Total:
 OUTPUT Groups`),
-    read('Revise the record layout','The old reader splits on every |. Change the format to ID|lengthNote. Read to the first |, then read a single length digit followed by exactly that many characters.',
+    read('New requirement: a log for each booking','The cinema also needs a booking ID and a note of 0–9 characters. Only notes can contain |. Splitting A2|R|B gives three fields. Instead, after the first | read one length digit, then that many characters.',
       ['ID','Note','Old line','New line'],[
         ['A2','R|B','A2|R|B','A2|3R|B'],['B1','Empty','B1|','B1|0'],['C4','7','C4|7','C4|17']
       ]),
-    write('Change the writer and plan the reader','The string "0123456789" has positions 1 to 10. Position N + 1 gives the digit for a length N. Why must a reader also change?',
+    write('Change the writer and plan the reader','In the new log, ID|lengthNote stores one booking per line. "0123456789" has positions 1 to 10. Position N + 1 gives the digit for a length N. Why must a reader also change?',
 `OPENFILE "Log.txt" FOR WRITE
 FOR I ← 1 TO 3
     // Keep the original input and both updates

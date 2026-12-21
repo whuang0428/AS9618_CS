@@ -156,7 +156,7 @@
   function paper(unit, id, title, key) { lesson(unit, id, title, { paper: key }); }
 
   lesson(1, 'why-network', 'Why connect devices to a network?', {
-    visual: '<p>Eight desks need one cutting pattern. The supervisor corrects one copy.</p>',
+    visual: '<p>Eight workshop computers store copies of a pattern for cutting fabric. The supervisor updates just one file.</p>',
     frames: [
       frame(diagrams.workshop(0), 'Each desk stores a separate pattern. How many more files must change before every desk holds version 2?'),
       frame(diagrams.workshop(1), 'A network links devices so they can exchange data. All desks can read the same master file while its server is reachable.'),
@@ -181,7 +181,7 @@
     visual: '<ul class="ns-benefits"><li>Shared printer → fewer printers to buy.</li><li>One shared file → staff update it once and authorised users can read the current version.</li></ul>'+table(['Feature', 'LAN', 'WAN'], [
       ['Area', 'A limited area, such as one campus.', 'A large area, often connecting LANs in different towns or countries.'],
       ['Ownership', 'Usually dedicated to and owned by one organisation.', 'Links may be privately owned or supplied by a carrier.']
-    ]), lines: ['One administrator can manage backups for all the computers. A WAN may use a virtual link over shared carrier equipment. A busy shared link can be slower than the local LAN. Which service would a carrier outage interrupt?']
+    ]), lines: ['One administrator can manage backups for all computers. A carrier sells connections. Its virtual link joins the campuses even though other customers share its equipment. Heavy traffic may slow it down. What stops if that link fails?']
   });
   paper(1, 'paper-e2d01', 'Knowledge recall · A delivery company', 'E2D01');
   lesson(1, 'server-requests', 'Client–server requests and responses', {
@@ -193,20 +193,20 @@
     ]
   });
   lesson(1, 'peer-roles', 'Peer-to-peer roles', {
-    visual: '<p>Two nature photographers share work on a local link. Bea has the owl photo. Arun has the fox photo.</p>',
+    visual: '<p>Bea shares only her owl photo. Arun shares only his fox. Viewing a photo does not share it.</p>',
     frames: [
-      frame(diagrams.peerRoles(0), 'Each laptop runs file-sharing software. Trace the request to the peer holding the photo, then trace the reply. The switch carries the data between the peers.'),
+      frame(diagrams.peerRoles(0), 'Both laptops run file-sharing software. Trace the request and reply through the switch. Which peer holds the photo?'),
       frame(diagrams.peerRoles(1), 'The same computers exchange another resource. Who is the requester now? There is no dedicated file server.'),
       frame(diagrams.peerRoles(2), 'Bea is the only provider of the owl photo. Name one file a third peer can still obtain from an online device.')
     ]
   });
   lesson(1, 'service-outage', 'Service models and file availability', {
-    visual: '<div class="net-settings"><label>Sharing model<select data-sharing><option value="server">Client–server</option><option value="peers">Peer-to-peer</option></select></label><label>Offline device<select data-offline><option value="none">None</option><option value="server">Library server</option><option value="peer-b">Peer B</option></select></label><button data-send>Send request</button><button data-provider-reset>Reset</button></div><div data-provider-result aria-live="polite"></div>',
-    mount: serviceLab, lines: ['Each case has one copy. Disconnect Peer B, try both models, then disconnect the server instead. Which change matters to this request?']
+    visual: '<p>Laptop A needs a library map. Its only copy is on the server or on Peer B, depending on the model.</p><div class="net-settings"><label>Sharing model<select data-sharing><option value="server">Client–server</option><option value="peers">Peer-to-peer</option></select></label><label>Offline device<select data-offline><option value="none">None</option><option value="server">Library server</option><option value="peer-b">Peer B</option></select></label><button data-send>Send request</button><button data-provider-reset>Reset</button></div><div data-provider-result aria-live="polite"></div>',
+    mount: serviceLab, lines: ['Take Peer B offline. Try both models. Now take only the server offline. When does the request fail?']
   });
   lesson(1, 'model-selection', 'Choosing a network service model', {
     visual: table(['Requirement', 'Choice', 'Reason in this setting'],[
-      ['Every staff change must reach 60 library desks.', 'Client–server', 'One account service can change permissions for all desks. Separate peer accounts would require many edits.'],
+      ['A worker leaves. Revoke their login at all 60 library desks.', 'Client–server', 'One account service can change permissions for all desks. Separate peer accounts would require many edits.'],
       ['Three photographers exchange files occasionally. No central accounts are needed.', 'Peer-to-peer', 'They can share directly from their laptops and avoid buying and running a dedicated file server.']
     ]), lines: ['If the single library server fails, all desks depending on it lose access. In the photographers’ group, availability depends on the individual peer holding each file.']
   });
@@ -225,7 +225,7 @@
   lesson(1, 'client-processing', 'Thin and thick clients: where the work happens', {
     visual: '<p>Two surveyors use the same map tool. Each presses “measure distance”. Follow the calculation.</p>',
     frames: [
-      frame(diagrams.survey(0), 'The thin client sends the points and displays the answer. Find the processor and map that supply the distance.'),
+      frame(diagrams.survey(0), 'The thin client sends two points and displays the answer. Where is the map stored? Which processor (CPU) calculates the distance?'),
       frame(diagrams.survey(1), 'Both links fail. Find the map and processor for each tool. Which surveyor can still measure a new distance?'),
       frame(diagrams.survey(2), 'The thick client uses its local map and processor. It can share the result later. The thin client needs a reply from the server.')
     ]
@@ -249,7 +249,7 @@
   lesson(2, 'bus-path', 'Bus topology and the shared backbone', {
     frames: [
       frame(draw('bus', [], '', 'A, B and C attach to one main cable.'), 'The main cable is the backbone. A terminator at each end absorbs signals to prevent reflections.'),
-      frame(draw('bus', ['Aa', 'la', 'ab', 'bc', 'cr', 'Bb', 'Cc'], '', 'A transmits one frame addressed to B.'), 'The signal travels along the shared bus. Both B and C see the transmission. Each checks the destination address.'),
+      frame(draw('bus', ['Aa', 'la', 'ab', 'bc', 'cr', 'Bb', 'Cc'], '', 'A transmits one frame addressed to B.'), 'This is unicast, a frame addressed to one interface. B and C both see the signal on the shared bus. Each checks the destination address.'),
       frame(draw('bus', ['Bb'], '', 'B accepts the frame. C ignores it.'), 'If C starts sending while A is transmitting, signals can overlap. All devices share this channel.')
     ], lines: ['A bus uses relatively little cable. A break in the backbone can disrupt the segment, so many devices can lose communication together.']
   });
@@ -263,8 +263,8 @@
   });
   lesson(2, 'mesh-path', 'Full and partial mesh topologies', {
     frames: [
-      frame(draw('full', ['AB'], '', 'Four nodes. Six links. A reaches B directly.'), 'A full mesh gives each pair a dedicated link. Unlike a bus, other stations need not see the transmission. Which devices could still see relayed traffic?'),
-      frame(draw('mesh', ['AR', 'RU', 'UB'], '', 'A → R → U → B'), 'This partial mesh connects some pairs directly. The labelled intermediate nodes can relay data over successive links.'),
+      frame(draw('full', ['AB'], '', 'Four nodes. Six links. A reaches B directly.'), 'A full mesh gives each pair a dedicated link. Unlike a bus, other stations need not see the transmission. Does this direct link pass through C or D?'),
+      frame(draw('mesh', ['AR', 'RU', 'UB'], '', 'A → R → U → B'), 'A partial mesh connects only some pairs directly. Which two nodes receive and relay the message from A to B?'),
       frame(draw('mesh', ['AT', 'TU', 'UB'], 'AR', 'A → T → U → B'), 'If A–R fails, the network can select an alternative path. A node with spare ports can add a neighbour without disconnecting existing links.'),
       frame(draw('mesh', [], 'UB', 'U–B fails. Which node is isolated?'), 'B has only one link in this partial mesh. Extra paths elsewhere cannot repair B’s missing connection.')
     ], lines: ['Adding a fifth node to a full mesh needs four new links. Separate links let independent pairs transmit at the same time, avoiding the shared backbone’s contention.']

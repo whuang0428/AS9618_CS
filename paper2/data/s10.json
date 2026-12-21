@@ -308,7 +308,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "A pass is issued on 05/01/2027, a Tuesday. Write the constructor call and give the values for DAY, DAYINDEX and the number of months after January in that year.",
+        "prompt": "Use SETDATE(day, month, year). DAY and MONTH return the day of the month and month number. DAYINDEX numbers Sunday as 1. A pass is issued on Tuesday 5 January 2027. Write the SETDATE call and give DAY, DAYINDEX and the number of months remaining after January.",
         "answer": "SETDATE(5, 1, 2027) gives the date. DAY is 5, DAYINDEX is 3, and 12 - MONTH(PassDate) is 11."
       },
       "takeaway": "Use DATE for calendar values; read the format and literal notation carefully. SETDATE builds a date. DAY returns the day number. DAYINDEX selects a weekday using the supplied numbering.",
@@ -1496,7 +1496,7 @@
       ],
       "worked": {
         "title": "Evaluate one complete row condition",
-        "setup": "Search = \"Art\". Row 3 contains \"Music\", \"Art\". Row 4 contains \"Art\", \"Art\".",
+        "setup": "Count each odd-numbered row once if either column contains Art. Row 3 holds Music, Art. Row 4 holds Art, Art.",
         "steps": [
           {
             "title": "Evaluate row 3",
@@ -1515,7 +1515,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Columns A and B contain [5, 8, 12] and [3, 6, 1]. Only values above 6 contribute. Give both column results and the scope of each reset.",
+        "prompt": "Columns A and B contain [5, 8, 12] and [3, 6, 1]. Find the mean of values above 6 in each column. Report no result if none qualify. Give both results and say where to reset Total and Count.",
         "answer": "Reset Total and Count at the start of each column. A gives (8 + 12) / 2 = 10. B has no qualifying values and must skip the division."
       },
       "takeaway": "Reset and loop at the level of the requested result; bracket combined conditions to match the requirement. For a filtered mean, reset and update the total and count together. Guard the division when the count is zero.",
@@ -1719,7 +1719,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Compare a linear search and a binary search for 7 in [2, 6, 8, 10, 14]. For binary search use the lower middle of each interval. Would that method work unchanged after shuffling?",
+        "prompt": "Compare linear and binary searches for 7 in [2, 6, 8, 10, 14]. For binary search start with Low = 1, High = 5 and test the lower middle. For a smaller target move High just left of the middle. For a larger target move Low just right. Stop on a match or when Low > High. Would it still work after shuffling?",
         "answer": "An ascending linear search may stop after 2, 6, 8. Binary search sees 8, then 2, then 6 and finishes with Low = 3 and High = 2. Shuffling removes the ordering needed to discard half safely."
       },
       "takeaway": "Initialise a clear not-found result and guard every search access with the bounds and stopping rule. Use the stated search method. Optional binary search halves a sorted interval and stops on equality or when Low exceeds High.",
@@ -2233,7 +2233,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Read A, B, C, D, E with a three-line window. Can the program report a complete group starting at line 4?",
+        "prompt": "Read lines A, B, C, D, E. Each window covers three lines. Move one line at a time, from A B C to B C D. What is the final complete window? Can one start at line 4?",
         "answer": "The final window is C, D, E. Only D and E are available from line 4. Report failure for a three-line request."
       },
       "takeaway": "Use NOT EOF before reading; a blank line is not the end of the file. For a moving group of lines, copy older values first and check that the whole group exists.",
@@ -2371,8 +2371,8 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Insert key 07 into files containing [03, 09], [03] and no records. What happens if every key larger than 07 triggers insertion?",
-        "answer": "The outputs are [03, 07, 09], [03, 07] and [07]. Without a flag, several larger keys would duplicate the new record. The final check covers both the last-position and empty-file cases."
+        "prompt": "Copy each ascending file into a new file, inserting 07 once in order. Try [03, 09], [03] and an empty file. Now try [03, 09, 11]. What happens if every key larger than 07 triggers insertion?",
+        "answer": "The outputs are [03, 07, 09], [03, 07] and [07]. For the fourth file the correct copy is [03, 07, 09, 11]. Without an inserted flag it becomes [03, 07, 09, 07, 11]. At EOF insert only if the flag is still FALSE."
       },
       "takeaway": "Trace file contents, mode and read position separately from the program’s current variables. An ordered insertion writes the new line just once. A bounded key array is an alternative when keys are unique.",
       "bridge": "Files can also be read and rewritten in a different format.",
@@ -2723,8 +2723,8 @@
         "conclusion": "Always decide the next removal from the current stack, after all earlier operations have taken effect."
       },
       "check": {
-        "prompt": "Why is a stack suitable for nested return order as well as undo?",
-        "answer": "The most recently started unfinished activity must finish or return first. A stack makes its most recently added remaining entry available first, matching that order."
+        "prompt": "The main program calls A. Before returning, A calls B. When B ends, where must execution resume? Explain why a stack suits nested calls and undo.",
+        "answer": "B returns to A. A then returns to the main program. The last return address saved is needed first, just as Undo needs the most recent change first."
       },
       "takeaway": "A stack adds and removes at the top, giving last-in-first-out behaviour.",
       "bridge": "The array implementation records the top position and checks its bounds.",
@@ -4335,7 +4335,7 @@
           "commandWord": "Calculate"
         },
         {
-          "prompt": "Grid is ARRAY[1:3, 0:4] OF CHAR. State its number of dimensions, total capacity and the two upper bounds.",
+          "prompt": "A two-dimensional grid uses one range for rows and another for columns. The table shows Example[1:2, 0:2]. Now consider Grid : ARRAY[1:3, 0:4] OF CHAR. State its number of dimensions, total capacity and two upper bounds.",
           "objectiveIds": [
             "S10.03.A01",
             "S10.03.A02"
@@ -4348,6 +4348,13 @@
           "marks": 2,
           "type": "Application",
           "authored": true,
+          "table": {
+            "headers": ["Example", "Column 0", "Column 1", "Column 2"],
+            "rows": [
+              ["Row 1", "A", "B", "C"],
+              ["Row 2", "D", "E", "F"]
+            ]
+          },
           "id": "S10-L03-Q3",
           "commandWord": "State"
         }
@@ -4432,13 +4439,13 @@
           "commandWord": "State"
         },
         {
-          "prompt": "State both candidates after each comparison in the supplied extremes program for [−8,−3,−3,−10]. Explain why starting Largest at 0 would fail.",
+          "prompt": "Trace [−8, −3, −3, −10]. Record Largest and Smallest after initialisation, then after both tests for each remaining reading. Explain why starting Largest at 0 would fail.",
           "objectiveIds": [
             "S10.05.A01"
           ],
           "answerPoints": [
-            "Largest progresses −8, −3, −3, −3.",
-            "Smallest progresses −8, −8, −8, −10.",
+            "Both candidates start at the first reading.",
+            "The second reading changes only Largest. The fourth changes only Smallest.",
             "Zero would never be replaced by a negative value even though it is not an input."
           ],
           "commonError": "Initialise both candidates from an actual element.",
@@ -4449,6 +4456,15 @@
           "programKey": "arrayExtremes",
           "codeLabel": "Supplied pseudocode",
           "codeCaption": "Use this complete algorithm in the question.",
+          "answerTable": {
+            "headers": ["After", "Largest", "Smallest"],
+            "rows": [
+              ["Initialisation", "−8", "−8"],
+              ["Reading 2", "−3", "−8"],
+              ["Reading 3", "−3", "−8"],
+              ["Reading 4", "−3", "−10"]
+            ]
+          },
           "id": "S10-L04-Q5",
           "commandWord": "State"
         }
@@ -4787,6 +4803,7 @@
         },
         {
           "id": "E079",
+          "context": "The original function counts matches. For part (b), use Row and Search to check the current row. You do not need the code from part (a).",
           "lesson": 62,
           "syllabusCode": "9618",
           "year": 2023,
@@ -5759,7 +5776,7 @@
           "commandWord": "Describe"
         },
         {
-          "prompt": "Explain why a stack suits nested subroutine return information, and state the empty condition for the Top convention used in this lesson.",
+          "prompt": "The main program calls A, which calls B. Explain why a stack can hold their return addresses. For Stack[1:4], Top points to the last occupied position. State the empty condition.",
           "objectiveIds": [
             "S10.09.A01",
             "S10.10.A04"
@@ -5768,7 +5785,7 @@
             "The latest unfinished subroutine must return before its caller continues, matching LIFO.",
             "Top = 0 identifies an empty 1-based stack in this model."
           ],
-          "commonError": "State the chosen Top convention rather than assuming every implementation uses the same one.",
+          "commonError": "With a last-occupied pointer, empty is one below the first index. For Stack[0:4] this would be −1.",
           "marks": 2,
           "type": "Application",
           "authored": true,
@@ -6204,7 +6221,7 @@
           "commandWord": "State"
         },
         {
-          "prompt": "In the lesson's starting diagram, insert X at free slot 3 after A. State the data assignment and both link changes, in a safe order.",
+          "prompt": "Start a new list. Head = 2. The chain is 2(A) → 4(B) → 1(C) → 0, where 0 means null. Insert X at free slot 3 after A. State the data assignment and both link changes, in a safe order.",
           "objectiveIds": [
             "S10.10.A03",
             "S10.10.A04"
@@ -6222,7 +6239,7 @@
           "commandWord": "State"
         },
         {
-          "prompt": "Using the starting diagram, describe editing C to Z and then deleting head A. State the final head and data order.",
+          "prompt": "Reset to the list before insertion. Head = 2 and 2(A) → 4(B) → 1(C) → 0, with 0 for null. Describe editing C to Z and then deleting head A. State the final head and data order.",
           "objectiveIds": [
             "S10.10.A03",
             "S10.10.A04"
@@ -6345,7 +6362,7 @@
       ],
       "optionalPractice": [
         {
-          "prompt": "A capacity-5 stack has Top = 3. Describe one pop followed by editing the new top; state which positions remain active.",
+          "prompt": "Stack[1:5] has Top = 3 pointing at the last occupied cell. Describe one pop followed by an edit to the new top. Which positions remain active?",
           "objectiveIds": [
             "S10.10.A01",
             "S10.10.A04"
@@ -6470,6 +6487,7 @@
         },
         {
           "id": "E084",
+          "context": "Return to the original diagram for part (a). Start before the insertion of D6 in part (b).",
           "lesson": 70,
           "syllabusCode": "9618",
           "year": 2023,
@@ -6661,7 +6679,7 @@
           "commandWord": "Suggest"
         },
         {
-          "prompt": "Start a fresh 2×2 performance with every seat FALSE, an empty undo stack and a queue holding A(1,2), B(1,2), C(2,1). Apply the lesson's rules to all requests, then Undo twice. State the outcomes, undo order, final occupancy and all log events. Both ADTs have capacity 3.",
+          "prompt": "Start a fresh 2×2 performance with every seat FALSE, an empty undo stack and a queue holding A(1,2), B(1,2), C(2,1). Process requests in queue order. Reject a clash immediately with no waiting list. Push only successful bookings onto the undo stack. Undo twice. Log every action as event, customer, row and seat, for example ACCEPT D 2 2. State the outcomes, undo order, final occupancy and all log events. Both ADTs have capacity 3.",
           "objectiveIds": [
             "S10.05.A01",
             "S10.07.A02",

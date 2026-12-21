@@ -135,7 +135,7 @@ export default {
     ['Record results', 'Different pairs can give the same outcome. Initialise a Boolean array to FALSE and mark reachable outcomes TRUE.']
   ], 'Small tables supply 0, 2 or 4 seats and large ones supply 0, 4 or 8. Nine pairs give seven totals. Both 4 + 0 and 0 + 4 give four seats.',
   'Choose 0, 1 or 2 one-unit coins and 0 or 1 two-unit coins. How many combinations are examined? Which totals can occur? Give the update to a Boolean array CanMake.',
-  '3 × 2 = 6 combinations. Totals 0, 1, 2, 3, 4 can occur. Two singles and one double used separately both make 2.\nCanMake[Singles + 2 * Doubles] ← TRUE'),
+  'Singles and Doubles count coins worth 1 and 2 respectively. Set CanMake[0:4] to FALSE. The 3 × 2 = 6 pairs give totals 0–4. Two singles or one double make 2.\nCanMake[Singles + 2 * Doubles] ← TRUE'),
 
   'program-booking-while': e('WHILE and a pre-condition', [
     ['Prepare', 'Obtain a first value before testing a data-dependent loop. A false first test skips the body.'],
@@ -176,7 +176,7 @@ export default {
   'program-booking-capacity-sentinel': e('A sentinel and a storage limit', [
     ['Capacity', 'Track the number stored or the next free index. Make the last legal position usable.'],
     ['Order', 'Check for room before reading again if surplus input must remain unread. Test for the marker before storing any value.']
-  ], 'When cell 6 is filled, the next free index becomes 7. Exit before another input or array access.',
+  ], 'For A[1:3], Count is the number stored. Filling cell 3 makes Count = 3. Stop before another read. A next-free index would instead be 4.',
   'A buffer uses indices 0 to 2. Stop on −1 or a full buffer without reading ahead. Trace the stored data, next free index and unread values for 8, 0, 5, −1, 7 and for 8, −1, 7.',
   'First run stores 8, 0, 5. The next index is 3 and −1, 7 are unread. Second run stores only 8. The next index is 1 and 7 is unread.'),
 
@@ -232,7 +232,7 @@ export default {
   'program-booking-function-interface': e('Implementing a function interface', [
     ['Contract', 'Match the specified name, parameter order, argument types and returned type. Declare working variables inside the function.'],
     ['Result', 'Initialise a result for empty input. For a whole-input calculation, return only after all positions have been examined.']
-  ], 'CountKept("abAab", "a") returns 3. The uppercase A is kept. The first match alone cannot determine the final count.',
+  ], 'CountKept("abAab", \'a\') skips two lowercase a characters, keeping b, A, b. It returns 3. A question counting matches instead would give 2.',
   'Write a function CountSpaces(Text : STRING) returning an INTEGER. Count every space, including leading spaces. Give the results for "" and " A B".',
   'FUNCTION CountSpaces(Text : STRING) RETURNS INTEGER\n    DECLARE I, N : INTEGER\n    N ← 0\n    FOR I ← 1 TO LENGTH(Text)\n        IF MID(Text, I, 1) = " " THEN\n            N ← N + 1\n        ENDIF\n    NEXT I\n    RETURN N\nENDFUNCTION\nThe results are 0 and 2.'),
 

@@ -41,7 +41,7 @@
     }), [], ['Classroom model · the comparison uses fixed patterns. More flexible systems can learn from examples.']);
 
   demo('training','AI models · training, testing and use',
-    lead('Which images can change a model? <a class="reading" href="reading/index.html">How models learn</a>'),2,
+    lead('A model can learn from errors. A checked 7 is a label. <a class="reading" href="reading/index.html">How models learn</a>'),2,
     n=>({html:'<div class="glyphs">'+pixels('7',false,'Training · 7')+
       pixels('test',false,n?'Test · 7':'Test · hidden label')+pixels('new',false,'New parcel · ?')+'</div>'+
       pairs(['Stage','How to use the evidence'],[
@@ -240,7 +240,7 @@
     pairs(['Decision','Possible effect'], [
       ['Check first', 'Imani may be sharing a device. Asking her can help the tutor choose a better time for support.'],
       ['Share the log', 'Passing activity records to another company can expose private behaviour. Knowing every pause is logged may cause anxiety.'],
-      ['Check authorship', 'If a tool writes the response, the tutor may need an oral check of Imani’s own reasoning and a review of the rights in reused material.']
+      ['Check authorship', 'Separate case: Imani submits text written by a tool. Ask her to explain her reasoning and check reuse rights. Pauses alone cannot show who wrote it.']
     ]), 'The system measured pauses. The tutor must check the cause before drawing a conclusion.');
 
   summary('social-summary', 'Social and ethical impacts of AI',
@@ -300,7 +300,7 @@
         note: ['Add the recurring items. Keep the one-off set-up charge separate.',
           'Multiply both monthly amounts by ' + c.months + '.',
           'Now include set-up just once. Predict the cheaper method.',
-          saving(c.saving,'£') + (c.breakEvenMonths ? ' The first month with no extra cost overall is month ' + c.breakEvenMonths + '.' : ' Monthly costs are higher even before set-up.')][n]
+          saving(c.saving,'£') + (c.breakEvenMonths ? ' Monthly saving: £' + num(c.manual) + ' − £' + num(c.recurring) + ' = £' + num(c.monthlySaving) + '. Set-up: £' + c.setup + ' ÷ £' + c.monthlySaving + ' = ' + c.breakEvenMonths + ' months to break even.' : ' Monthly costs are higher even before set-up.')][n]
       };
     }, [['plan','Cost case',{planned:'Planned',highReview:'More checks and fixes',lowerFee:'Lower service fee'}],
       ['months','Months',{1:'1',6:'6',12:'12'}]]);

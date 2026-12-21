@@ -11,7 +11,7 @@ Cambridge pseudocode is the exam answer format. Java examples in this course are
 | Selection | `IF mark >= 50 THEN ... ENDIF` | `if (mark >= 50) { ... }` |
 | Count loop | `FOR i <- 1 TO 10 ... NEXT i` | `for (int i = 1; i <= 10; i++) { ... }` |
 | Condition loop | `WHILE found = FALSE ... ENDWHILE` | `while (!found) { ... }` |
-| Array access | `names[1]` or syllabus-approved indexing as taught | `names[0]` in standard Java zero-based arrays |
+| Array access | For `DECLARE Names : ARRAY[1:3] OF STRING`, the first entry is `Names[1]`. With bounds `[0:2]` it is `Names[0]`. | The first entry is `names[0]`. Check the declared pseudocode lower bound before converting an index. |
 
 ## Exam Rule
 

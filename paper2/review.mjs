@@ -19,7 +19,7 @@ const data = [
       step('Use both comparisons','A parcel must pass both tests. Try 1.9 against OR. Although too light, it satisfies the upper test. AND rules it out.',{code:'(Weight >= 2.0) AND (Weight <= 5.0)'})],
     solution:[step('Put the counter outside the loop','Start at zero once. Only the increment belongs inside the decision.'),step('Trace the endpoints','At 5.0 the count becomes 2. Reading the final parcel leaves that count unchanged.',{table:counts})],
     summary:summary('Model a counting algorithm',[['State','Declare a counter and initialise it once before the loop.'],['Decision','Translate both boundaries and test the values on each side.'],['Output','Display the completed count after the last input.']],
-      'Both 2.0 and 5.0 count because the brief includes each endpoint.',
+      'Test (Weight >= 2) AND (Weight <= 5). From count 0, skip 1.9, count 2.0 and 5.0, then skip 5.1. Final count: 2.',
       'Draw a flowchart to read three temperatures and count those strictly outside 15 to 25 inclusive. Check it on 15, 26, 25.',
       'Start with Count and I at 0. While I < 3, read T. If T < 15 OR T > 25, increment Count. Rejoin both paths, increment I and return to the loop test. Output Count and stop after three readings. Output 1.')
   },
@@ -33,20 +33,21 @@ const data = [
     solution:[step('Trace one full pass','Compare adjacent values from left to right. The largest travels to the last position.',{table:table(['Swap','1','2','3','4','5'],[['Start',...sequence],['1, 2',3,8,5,3,1],['2, 3',3,5,8,3,1],['3, 4',3,5,3,8,1],['4, 5',3,5,3,1,8]])}),
       step('Match the access rule','Append a record to preserve earlier log entries. Use a queue to serve requests in arrival order and a stack to undo the most recent change first.')],
     summary:summary('Choose a structure and trace it',[['Search','Stop at the required match or after the last valid index.'],['Sort','Swap related fields together and shrink the unsorted region.'],['Storage','Check EOF before reading. APPEND preserves previous records.']],
-      'The first 3 is at index 2. Sorting the only array would destroy information about arrival order.',
+      'Original: 8, 3, 5, 3, 1. Sorted copy: 1, 3, 3, 5, 8. The first 3 was at index 2 and the other at 4. Overwriting the original loses arrival order.',
       'A queue receives Jo, Pia and Ken. Serve one person, then add Li. Give the logical order. Explain how an undo history for the two latest actions differs.',
       'Pia, Ken, Li. A stack undoes adding Li before it reverses serving Jo. Store the previous state needed by each undo.')
   },
   {
     question:'Where does the returned value go?',
-    observe:'A parking session costs 3 per hour. Zero ends the input. Sketch the calls and predict which variable survives each call.',
+    examTips:[{en:'Parking: Hours can change on each pass. Calculate Charge(Hours) inside the loop. Move a call outside only if its result stays fixed and repeated calls have no required effects.'}],
+    observe:'Charge(Hours) returns an INTEGER fee of 3 per hour. AddCharge(Amount, BYREF Total) adds it to Total, initially 0. Stop at 0 hours. Sketch the calls. Which variable keeps its value?',
     stimulus:{title:'Session lengths',items:['2 hours','1 hour','0 ends the stream']},
     prerequisite:step('Read the interface','Charge returns a value. AddCharge changes the caller’s Total through a reference parameter.'),
     steps:[step('Evaluate the function first','For two hours, Charge returns 6. This replaces the function call in the argument list.',{code:'CALL AddCharge(Charge(Hours), Total)'}),
       step('Follow the reference','Amount receives a copy. The formal parameter Total names the caller’s location, so an assignment there persists.',{table:trace})],
     solution:[step('Check the first read','If the first input is 0, neither subroutine runs. The final output is still defined.'),step('Account for each value','Each non-zero input contributes once. The two charges are 6 and 3. The only displayed value is 9.',{table:trace})],
     summary:summary('Combine functions and procedures',[['Return','Use a function value in an expression or argument.'],['Update','Use a reference parameter when an assignment must affect the caller.'],['Stop','A pre-condition loop can execute its body zero times.']],
-      'WHILE is suitable because the first input may already be the sentinel.',
+      'CALL AddCharge(Charge(Hours), Total). Two hours return 6 and Total becomes 6. One hour returns 3 and Total becomes 9. Amount is local. BYREF keeps the change in the caller. At 0 the WHILE loop stops without another call.',
       'Write a function that returns twice its INTEGER argument. Use it inside a loop to total 3, 4, −1, stopping at −1. Include the initial read.',
       'FUNCTION Double(N : INTEGER) RETURNS INTEGER\n    RETURN 2 * N\nENDFUNCTION\nDECLARE X, Sum : INTEGER\nSum ← 0\nINPUT X\nWHILE X <> -1\n    Sum ← Sum + Double(X)\n    INPUT X\nENDWHILE\nOUTPUT Sum\nOutput for this stream = 14.')
   },

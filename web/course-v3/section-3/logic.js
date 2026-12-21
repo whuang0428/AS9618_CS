@@ -225,7 +225,7 @@
       step(panel('Group the track buttons',formula('T = A OR B')),'A single pressed track button is enough; pressing both also counts. Which condition must hold for every choice of track?'),
       step(panel('Keep the shared condition outside the group',formula('P = H AND (A OR B)')),'Try H = 0, A = 0, B = 1. A recording must stay off because the headphones are disconnected.'),
       step(split(panel('Grouped',formula('0 AND (0 OR 1) = 0')),panel('Wrong grouping',formula('(0 AND 0) OR 1 = 1'))),
-        'A third track button C would extend the group to ((A OR B) OR C). To require all three track buttons instead, use ((A AND B) AND C).')
+        'Add a third button C. For any button, T = (A OR B) OR C. To require all three, T = (A AND B) AND C. Both rules still need headphones, so P = H AND T.')
     ]
   });
   summary(6,'statement','Problem statements: expressing a device rule',
@@ -234,7 +234,7 @@
       ['Draw a circuit','Route L into NOT. Draw a two-input AND receiving R and the NOT output. Label its output P.'],
       ['Construct a truth table','In RL order 00, 01, 10, 11 the outputs are 0, 0, 1, 0. Only a request with the lock off feeds a sheet.']
     ]),
-    'Define the 1 state of each input first. “Both” requires AND, “at least one” requires OR and “exactly one of two” requires XOR. Test an allowed case and a refused case against the words.');
+    'Define each 1 state. Use AND for both, OR for at least one, XOR for exactly one of two. For three inputs ABC start 000, 001, 010, 011. Switch C every row, B every two and A every four. Finish the eight rows.');
 
   add(6,'tray-rule','A tray indicator', {task:{
     marks: 4,
@@ -353,7 +353,7 @@
       ['Draw','Take each inner operation to a gate and wire its output into the next operation. Label all specified inputs and outputs.'],
       ['Write the expression','Name intermediate signals, then substitute them into the final gate. Keep brackets. For “do not simplify”, preserve each gate in the given circuit.'],
       ['Complete or check the table','Keep the supplied input order. Make a working column per gate and copy the final bit into the output column. For an error check, report the row numbers requested.']
-    ]),'Example: “X = A XOR B. Y = NOT C. Q = (A XOR B) AND (NOT C).” At ABC = 101, X = 1 and Y = 0, so write Q = 0.');
+    ]),'At ABC = 101, (A XOR B) AND (NOT C) gives 1 AND 0 = 0. Watch the brackets. For A = 0, B = 1, NOT A OR B means (NOT A) OR B = 1. Reversing the whole result, NOT (A OR B), gives 0.');
 
   // Build exactly one term per accepted row. Repeating the named input
   // terminals keeps each signal unambiguous without crossing long wires.

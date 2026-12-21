@@ -78,7 +78,7 @@
       ['Accumulator',step===3?a[4]+a[5]:a[4],step===3?b[4]-b[5]:b[4]]
     ],step-1);
     const details=[
-      ['One memory for instructions and data','An address names a location. Its word is the content. LDD 4 has loaded 18 from location 4 in both runs. Which stored instruction differs?'],
+      ['One memory for instructions and data','Both runs use data at addresses 4 and 5 and store the result at 6. Instructions are at 0–3. LDD 4 → read the word at 4 (18). Which instruction makes A add and B subtract?'],
       ['Fetch the instruction at address 1','In the CPU, the opcode ADD or SUB names the operation. Its operand 5 names a location in the same memory. Which number will the CPU read?'],
       ['Read the data at address 5','Both runs read 24. The accumulator holds the working value, 18. Predict its new value in each run.'],
       ['Execute the stored instruction','Run A adds 24 to 18. Run B subtracts 24 from 18. Changing one stored instruction changes the task while the CPU and the two data words stay the same.']
@@ -108,9 +108,9 @@
   plain(1,'register-roles','General-purpose and special-purpose registers',
     table(['Register','What the CPU keeps there','How its use can change'],[
       ['General-purpose R1','A temporary value chosen by a program.','Real CPUs may have several. Many instructions can use R1 for a total or count.'],
-      ['Special-purpose PC','The address of the next instruction to fetch.','It tracks execution state. A jump changes the address, but the role stays fixed.'],
-      ['Special-purpose CIR','The instruction being decoded and executed.','It retains the instruction even when MDR is reused to fetch its data.']
-    ])+callout('In the basic model (4.1), ACC is special-purpose because it receives ALU results. The example instruction set (4.2–4.3) assumes one general-purpose register, ACC. During LDD 5, which register holds the current instruction?'));
+      ['Special-purpose PC','Program Counter: address of the next instruction to fetch.','It tracks execution state. A jump changes the address, but the role stays fixed.'],
+      ['Special-purpose CIR','Current Instruction Register: instruction being decoded and executed.','It retains the instruction even when MDR is reused to fetch its data.']
+    ])+callout('In the basic model (4.1), ACC is special-purpose. It receives results from the Arithmetic and Logic Unit (ALU). The example instruction set (4.2–4.3) gives programs one general-purpose register, ACC, for working values. Which model does the question use?'));
   experiment(1,'index-status','Index register and status register',4,[],step=>{
     const list={40:11,41:17,42:25};
     const read=ix=>[ix,step>=1?40+ix:null,step>=2?list[40+ix]:null,step>=3?Number(list[40+ix]===17):null];
@@ -352,13 +352,13 @@
       'A core runs an instruction sequence. Every page needs the key. What can the second core do while the first prepares it?',
       'The key is ready. Separate pages can run in parallel. If B needs the result of A, which page must run first?',
       'The independent pair has completed A and C. Which pages can the two cores start next?',
-      'The independent pages are complete. Combining their results takes four more time units. When will this job finish?',
+      'Both cores have marked their pages. In this model, combining their scores takes four extra time units. When will the job finish?',
       'The orange segments show the cost of combining results. The independent job is done. The other jobs are still on C.',
       'Each serial track has finished C. Which core must wait if D needs the result of C?',
       'Independent pages take 20 + 40 + 4 = 64 units on two cores. Dependencies keep the other job at 100. Shared memory can also make cores wait.'
     ];
     return '<div class="pf-demo pf-cores"><h2>One key, four pages · time ' + time + ' / 100</h2>' +
-      '<p>Preparing the key takes 20 time units. Each page takes another 20.</p>' +
+      '<p>Mark a four-page test. Preparing the answer key takes 20 time units. Marking each page takes 20.</p>' +
       '<div class="pf-axis"><span>Time</span><div>' + [0,20,40,60,80,100].map(n=>'<span>'+n+'</span>').join('') + '</div></div>' +
       timeline('One core',serial,time) +
       '<strong>Two cores · independent pages'+(time>=64?' · done at 64':'')+'</strong>' +
@@ -464,10 +464,10 @@
   summary(2,'performance-summary','Explaining processor performance',
     ['Factor','How to link the property to the workload'],[
       ['Processor type / cores','One vector add can replace four scalar adds. Independent tasks can share work across cores. Sequential software leaves extra cores idle.'],
-      ['Parallel costs','Communication and slow shared memory delay cores. Excess heat can damage components. Tasks waiting indefinitely for each other cause deadlock.'],
-      ['Clock / data bus','More cycles per second shorten a fixed workload. A wider bus can move the same block in fewer transfers.'],
+      ['Parallel costs','Communication and shared memory can delay cores. Excess heat can damage components.'],
+      ['Clock / data bus','More cycles per second shorten a fixed calculation. A wider bus needs fewer transfers.'],
       ['Cache / RAM','A larger cache can save slower RAM reads on reuse. More address lines select more locations. More RAM keeps more applications resident, reducing disk access.']
-    ],'Can a faster clock solve deadlock? When comparing processors, check other differences too, such as a GPU handling graphics.');
+    ],'One core waits while another prepares the key. In deadlock, A holds the printer and needs the scanner. B holds the scanner and needs the printer. Neither releases its device. Which wait could a faster clock shorten? Compare a GPU for graphics.');
   exercise(2,'lab-perf','Two proposed upgrades',4,'A job reads each 192-bit record once. All records arrive at the same transfer rate. Upgrade A changes the data bus from 32 to 64 bits. Upgrade B adds a second core. Each calculation needs the previous result. Calculate both transfer counts and explain which upgrade has a clear benefit here.',
     ['192 ÷ 32 = 6 transfers.','192 ÷ 64 = 3 transfers.','Upgrade A cuts the transfers for each record at the given rate.','The calculations are dependent, so the second core cannot run them in parallel.'],
     'At 32 bits a record needs six transfers. At 64 bits it needs three. A reduces transfer time. The calculations must run in sequence, so B cannot split this part across two cores.');
@@ -479,16 +479,16 @@
     const titles=['Match the plug to the socket','The host detects attachment','The device identifies itself','The operating system loads a driver'];
     const paragraphs=[
       'USB can power a peripheral such as a keyboard. Serial data travel one bit at a time per lane. USB 2.0 is half-duplex. SuperSpeed USB uses separate paths for simultaneous transmission and reception (full-duplex).',
-      'The host detects a voltage change when a device is plugged in. USB is widely supported. A fast USB link can carry data to a headset.',
-      'The host requests device details. The device sends its vendor ID, product ID and supported functions. USB audio devices can use synchronous or asynchronous timing.',
-      'The OS matches the IDs against its device list and loads a suitable driver. This software lets it communicate with the device, for example to receive key reports.'
+      'Plug in the keyboard. The host detects a voltage change on the USB connection.',
+      'The keyboard sends its vendor ID, product ID and functions when asked. A headset identifies itself too. For audio it can use synchronous or asynchronous timing.',
+      'The OS matches the IDs against its device list and loads a suitable driver. The computer can now receive key reports from the keyboard.'
     ];
     return art(usbPhoto,titles[step],paragraphs[step],['Which socket will take a reversible plug? Shape alone does not tell you the data rate.',
       'Can the host already tell which driver is needed just from the shape of the plug?','Predict what the operating system can choose using that information.',
       'Use one sentence each for detection, identification and setup.'][step]);
   });
   plain(2,'hdmi-connection','High-Definition Multimedia Interface (HDMI)',
-    '<div class="ar-photos">'+hdmiPhoto+plugPhoto+'</div><p>HDMI has high bandwidth for high-resolution screens. A single cable streams digital audio and uncompressed video. Conventional links use Transition-Minimized Differential Signalling (TMDS), which helps reject interference. Check the supported resolution and refresh rate at both ends.</p>');
+    '<div class="ar-photos">'+hdmiPhoto+plugPhoto+'</div><p>HDMI has high bandwidth for high-resolution screens. A single cable streams digital audio and uncompressed video. Check resolution and refresh rate at both ends.</p><p>With Transition-Minimized Differential Signalling (TMDS), the receiver compares two wires. Equal interference raises both voltages, e.g. 3.0 and 2.6 V become 3.1 and 2.7 V. The difference stays 0.4 V.</p>');
   plain(2,'vga-connection','Video Graphics Array (VGA)',
     art(vgaPhoto,'Follow picture and sound separately','The source sends analogue red, green and blue signals and timing signals to the display. The metal posts (1) can hold the cable screws. Sound needs a separate path.',
       'An old projector accepts only VGA. A laptop offers only HDMI. The picture needs a compatible digital-to-analogue converter. Where will you send the sound?'));
@@ -603,9 +603,9 @@
       const stage=eventDetails[event][step];
       const eventNames={disk:'Disk controller',timer:'Hardware timer',keyboard:'USB controller'};
       const descriptions={
-        disk:['The viewer has asked for a photo. Instead of checking the disk again and again (polling), the CPU runs the average calculation.',
+        disk:['Two programs share one CPU. A viewer waits for a photo. Instead of repeatedly checking the disk (polling), the CPU calculates a class average for a grade book.',
           'The disk signals that the requested data is in a buffer, a temporary store. The main instruction is still running.',
-          'At an eligible instruction boundary the CPU enters the service routine. It records completion and makes the viewer ready.',
+          'At an instruction boundary the CPU accepts the request. The handler marks the viewer ready. The OS decides when it runs.',
           'The interrupted calculation can resume. The viewer can use its photo buffer when it next receives CPU time.'],
         timer:['Task A is running for its allocated time slice. The timer measures the interval.',
           'The timer raises a request when the slice expires. The current instruction finishes.',
@@ -636,10 +636,10 @@
     });
     return '<div class="ar-priorities"><p>A request sets a pending flag in the interrupt register. Here the disk is always pending and the alarm always enabled.</p>'+
       formula('Priority    Alarm 3  >  Disk 2  >  Main 1')+
-      '<table><thead><tr><th>Disk</th><th>Alarm</th><th>Eligible</th><th>CPU next</th></tr></thead><tbody>'+
+      '<table><thead><tr><th>Disk enabled?</th><th>Alarm pending?</th><th>Eligible</th><th>CPU next</th></tr></thead><tbody>'+
       rows.map(row=>'<tr>'+row.map((value,i)=>'<td'+(step && i===step+1?' class="ar-on"':'')+'>'+value+'</td>').join('')+'</tr>').join('')+
       '</tbody></table></div>'+callout([
-        'Each row is a separate case. Which requests are pending and enabled? Masked means temporarily disabled.',
+        'Each row is independent. Row 1 has two pending, enabled requests. Check both conditions before comparing priorities. Masked means disabled.',
         'Compare the two middle rows. Which change prevents the disk from being served? Predict the highest-priority eligible request in each row.',
         'If both qualify, serve the alarm first. The disk stays pending. If neither qualifies, continue the main task.'
       ][step]);

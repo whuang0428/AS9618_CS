@@ -75,9 +75,9 @@
       return `<div class="int-token-row int-id-slots" aria-label="Expected character above each entered value">${fields}</div>` + table(['Check','Evidence','Result'],[
         ['Presence','Required field',step ? verdict(Boolean(code)) : 'Predict'],['Length',`${code.length} of 6 characters`,step ? verdict(code.length===6) : 'Predict'],
         ['Format','Letter · letter · digit × 4',step ? verdict(/^[A-Z]{2}\d{4}$/.test(code)) : 'Predict'],['Existence','AB0123 or CD0345',step===2 ? verdict(['AB0123','CD0345'].includes(code)) : 'Predict']
-      ]) + note(['Count leading zeros. A length check can allow several lengths, e.g. exactly 4 or 7 characters. Would 5 pass?',
+      ]) + note(['Count leading zeros. Does the entry have six characters in the required order?',
         'These three checks use the entry alone. Could an ID pass all three and still have no record?',
-        'An existence check (look-up check) tests membership of a list. A non-empty, correctly shaped ID may be absent.'][step]);
+        'An existence check tests list membership. A different system allows only 4 or 7 characters. Would 5 pass its length check?'][step]);
     });
 
   lab(entry,'type-check','Type check · data type and format',
@@ -102,13 +102,13 @@
     });
 
   lab(entry,'check-digit','Check digit calculation and validation',
-    'Find the check digit. Add it to the weighted sum to make a multiple of 10.',
+    'A label printer adds a fifth digit to make the weighted sum a multiple of 10. On entry, recalculate that digit and compare it with the one supplied.',
     [['code','Data digits',['4726 · A','4726 · B','2462','4276']]],7,({code},step) => {
       const s = ['47269','47268','24620','42769'][code], data = [...s.slice(0,4)].map(Number), given = Number(s[4]);
       const weights=[3,1,3,1], products=data.map((d,i) => d*weights[i]), done=Math.min(step,4);
       const sum=products.slice(0,done).reduce((a,b)=>a+b,0), digit=(10-sum%10)%10;
       return table(['Position', '1','2','3','4'],[['Data digit',...data],['Weight',...weights],['Product',...products.map((n,i) => i<done?n:'·')]],'int-numbers') +
-        cards([['Running sum',sum],['Expected digit',step>=5?digit:'?'],['Supplied digit',step>=5?given:'?']]) + note(step===0 ? 'Calculate first. A and B use the same data digits. Their supplied check digits will appear later.' :
+        cards([['Running sum',sum],['Expected digit',step>=5?digit:'?'],['Supplied digit',step>=5?given:'?']]) + note(step===0 ? 'A and B are separate entries with the same data digits. Calculate first, then reveal the supplied digit.' :
           step<=4 ? `Position ${step}: ${data[step-1]} × ${weights[step-1]} = ${products[step-1]}. Add it to the previous total.` : step===5 ?
           `${sum} + ${digit} = ${sum+digit}, a multiple of 10. If the sum already ends in zero, append 0.` :
           `${verdict(given===digit)} · ${given===digit ? 'The digits agree. A different label can also satisfy this rule.' : 'The digits differ. Reject this entry and check the source.'}`);
@@ -117,7 +117,7 @@
     prompt('Use each rule on the same digits. Which label changes?') + table(['Rule','Data digits 4726','Data digits 2462'],[
       ['Weights 3, 1, 3, 1. Add a digit to reach a multiple of 10.','12 + 7 + 6 + 6 = 31. Add 9. Label '+bits('47269')+'.','6 + 4 + 18 + 2 = 30. Add 0. Label '+bits('24620')+'.'],
       ['Sum the data digits. Append the remainder after dividing by 10.','4 + 7 + 2 + 6 = 19. Remainder 9. Label '+bits('47269')+'.','2 + 4 + 6 + 2 = 14. Remainder 4. Label '+bits('24624')+'.'],
-    ]) + note('<b>Missed error</b> · Swapping two digits preserves a plain sum. Raising one digit by 3 and another by 7 changes the sum by 10 but preserves the remainder. Both errors can pass.'), true);
+    ]) + note('<b>Missed error</b> · Plain sums for 4726, 7426 and 7796 are 19, 19 and 29. All leave remainder 9, so both errors can pass. With weights, swapping 47 to 74 changes 31 to 37. Does the original 9 still work?'), true);
   page(entry,'validation-methods-summary','Data validation · choosing a check',
     table(['Check','How to test a field'],[
       ['Range','Compare with both bounds, e.g. 0 ≤ score ≤ 75.'],['Limit','Compare with one bound, e.g. temperature ≤ 40°C.'],
@@ -127,9 +127,9 @@
       ['Type check','Require the stated type, e.g. an integer mark or an alphanumeric code.']
     ],'int-compact') + note('The syllabus names the first seven. Past papers also credit a type check. Describe the actual rule for the field.'),true);
   page(entry,'validation-boundaries','Validation at a boundary',
-    prompt('A machine may be used after 5 full years of service. Records use whole calendar years. In the inspection year 2032, can a machine first used in 2028 qualify?') +
+    prompt('List machines for inspection when the inspection year minus the first-use year is at least 5. In 2032, should a machine first used in 2028 be on the list?') +
     table(['First-use year','Service in 2032','At least 5 years?'],[['2026','2032 − 2026 = 6 years',verdict(true)],['2027','2032 − 2027 = 5 years',verdict(true)],['2028','2032 − 2028 = 4 years',verdict(false)]]) +
-    note('<b>Write the condition</b> · Accept year ≤ 2027. For a full date, check 1 ≤ month ≤ 12, then test the day against that month and year. A day of 31 passes 1–31 but fails in June. Why does February need the year?'),true);
+    note('<b>Write the condition</b> · Accept year ≤ 2027.<br><b>Separate date check</b> · If a full date is entered, check 1 ≤ month ≤ 12, then test the day against that month and year. A day of 31 passes 1–31 but fails in June. Why does February need the year?'),true);
   lab(entry,'entry-verification','Visual check and double entry',
     'The source card says QP18. An operator enters QP81. A second entry is made independently, without looking at the first.',
     [['copy','Second entry',['QP18','QP81']]],3,({copy},step) => {
@@ -150,7 +150,7 @@
   paper(entry,'P2DATE','A date of birth');
   paper(entry,'P2CHECK','An identifier with two incorrect digits');
   task(entry,'type-transfer','A theatre admission desk',4,
-    'A row code must contain one uppercase letter and two digits. Only letters and digits are allowed. A booking must be for 1 to 8 whole seats. Explain why 3A2 passes one character check but fails another. Name the check that rejects 2.5 seats and the different check that rejects 9 seats.',
+    'A row code must start with one uppercase letter followed by exactly two digits. Only letters and digits are allowed. A booking must be for 1 to 8 whole seats. Explain why 3A2 passes one character check but fails another. Name the check that rejects 2.5 seats and the different check that rejects 9 seats.',
     ['3A2 passes the alphanumeric type check because it contains only letters and digits.','It fails the format check because the letter must come first.','2.5 fails the integer type check.','9 is an integer but fails the range check of 1 to 8 inclusive.'],
     '3A2 passes a type check because every character is a letter or digit. It fails the format check because the first character is a digit. An integer type check rejects 2.5. A range check rejects 9 because it exceeds 8.');
   task(entry,'validation-algorithms','Three rejection rules',3,
@@ -180,10 +180,10 @@
         })) + note(!built ? (done===7?`There are ${n} ones. Predict the last bit for each convention.`:'Advance once to inspect one data bit. A zero leaves the count of ones unchanged.') : 'Include the appended bit in the total. To meet the agreed parity, append 1 only when the data alone has the other parity.');
     });
   lab(transfer,'byte-parity-transfer','Byte parity at the receiver',
-    'Both lanes send the same seven data bits, 1011001. Apply the same changes to their data bits. The original checking bit travels with each byte.',
-    [['change','Delivery',['Flip bit 2','Flip bits 2 and 3','Unchanged']]],4,({change},step) => {
+    'Count transmission positions from the left. Both lanes send 1011001 in positions 1–7, followed by the original parity bit P.',
+    [['change','Delivery',['Flip 2nd bit from left','Flip 2nd and 3rd from left','Unchanged']]],4,({change},step) => {
       const data='1011001', cols=[[1],[1,2],[]][change];
-      return table(['Agreed parity','Sent byte','Received byte','Check'],['Even','Odd'].map((label,i) => {
+      return table(['Agreed parity','Sent byte<br>'+bits('1234567P'),'Received byte','Check'],['Even','Odd'].map((label,i) => {
         const sent=data+parityBit(data,i===1), received=flipPositions(sent,cols), n=countOnes(received), match=(n%2===i);
         const copy=[...received].map((v,c)=>cols.includes(c)?`<mark class="int-flip" aria-label="changed bit ${c+1}: ${v}">${v}</mark>`:v).join('');
         return [label,bits(sent),step ? bits(copy) : 'In transit',step<2?'Predict': step===2?n+' ones':status(match?'Pass':'Fail',match)];
@@ -227,7 +227,7 @@
     return original.map((word,r)=>flipPositions(word,changes.filter(([index])=>index===r).map(([,c])=>c)));
   }
   lab(transfer,'block-parity-check','Byte and block parity on the same delivery',
-    'Even parity. Compare single bytes with the complete block.',
+    'Restart with even parity and parity byte 00010001. Use the same received data for both the byte and block checks.',
     [['change','Delivery',['One changed data bit','Two changes in one row','Four corners changed','Unchanged']]],15,({change},step)=>{
       const rows=buildBlock(false), received=alteredRows(rows,alterations[change]);
       const repaired=step===14 && change===0, display=repaired?rows:received;
@@ -277,11 +277,11 @@
       ['Decide','Resolve a mismatch.','Different values indicate an error. Request retransmission. Equal values mean no error was detected.']
     ]) + note('<b>Show working</b> · “For bytes 140 and 130, the sum is 270. Using sum modulo 256 gives 270 − 256 = 14. A received checksum of 13 differs, so reject the block.” Always use the rule in the question. <button type="button" class="sec-link activity-entry" data-s6-activity="checksum">Edit the sender and receiver bytes</button>'),true);
   page(transfer,'check-digit-checksum-summary','Check digit and checksum compared',
-    prompt('Enter 47269. Send it as text.') +
+    prompt('A museum clerk enters specimen number 47269 and sends it as text to another branch.') +
     cards([['Check digit · part of label','9'],['Checksum · sent with file','12']]) + table(['When and why?','Reference value','How to check'],[
       ['Check digit · validate an entered identifier','Calculate from four data digits.','Compare the result for 4726 with 9. Recheck a mismatch.'],
       ['Checksum · verify a transferred block','Send the checksum of all five characters with the file.','Recalculate from the received bytes. Request retransmission if the result differs from 12.']
-    ]) + note('<b>One label, two values</b> · The ASCII values 52, 55, 50, 54 and 57 total 268. The checksum is 268 mod 256 = 12. Neither check identifies the specimen.'),true);
+    ]) + note('<b>One label, two values</b> · The ASCII values 52, 55, 50, 54 and 57 total 268. The checksum is 268 mod 256 = 12. A valid label on the wrong specimen can pass both checks.'),true);
   page(transfer,'verification-methods-summary','Verification methods for entry and transfer',
     table(['Where?','Method','What is compared or tested?'],[
       ['Data entry','Visual check','A person compares the entered value with its original source.'],['Data entry','Double entry','A computer compares two independently entered copies.'],

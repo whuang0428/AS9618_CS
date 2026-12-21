@@ -40,7 +40,7 @@
     window.DeviceScenes.timer,
     {id:'embedded-choices',unit:1,title:'Benefits and drawbacks of embedded systems',
       visual:heading('A timer fixed to a sink')+table(['Design choice','Consequence for this timer'],[
-        ['A simple timing task needs little processing. The controller can run firmware directly without an operating system.','It fits in the case. Low power demand can lengthen battery life.'],
+        ['The built-in timing program is firmware. The controller can run firmware directly without an operating system to manage multiple applications.','One simple task needs little processing. A small, low-power chip fits the case and can extend battery life.'],
         ['Build many units with the same small set of parts.','Each unit can cost less to make.'],
         ['Provide only enough memory and pins for the timing program.','Adding a camera may require a different controller.'],
         ['Seal the controller with no user update facility.','Repairing a fault or updating its built-in software (firmware) may need a specialist. Discarding the timer creates electronic waste.'],
@@ -62,17 +62,17 @@
       visual:table(['Step','Technical statement'],[
         ['Identify the mismatch','Name the faster producer and slower consumer. Use the direction of transfer in the question.'],
         ['Place data in temporary storage','The producer can do other work after sending a burst. Sensor samples can wait here for processing.'],
-        ['Follow the data out','The consumer takes data at its own rate. A full buffer can signal an interrupt to pause the sender.'],
+        ['Follow the data out','The consumer reads at its own rate. An interrupt is a device signal requesting processor attention. A full buffer can signal the processor to pause sending.'],
       ])+model('An empty printer buffer can trigger an interrupt requesting another burst from the processor. A camera can buffer recent frames for rewind and overwrite the oldest frames as new ones arrive.')+
       prompt('A headset plays frames faster than they arrive. Which device should request more data, and when?')},
-    {id:'buffer-transfer-task',unit:3,title:'A display receives a burst',task:{marks:3,prompt:'Six blocks arrive together at an empty display buffer. It holds six blocks. The display takes two blocks every second, and no more arrive. How many blocks remain after two seconds? Explain what a larger buffer would change if the next burst contained eight blocks.',
+    {id:'buffer-transfer-task',unit:3,title:'A display receives a burst',task:{marks:3,prompt:'Six blocks arrive together at an empty display buffer. It holds six blocks. The display takes two blocks per second. How many remain after two seconds? Wait until the buffer is empty. Eight blocks arrive together. Explain how a larger buffer would help.',
       points:['Two seconds remove 2 × 2 = 4 blocks, leaving 6 − 4 = 2.','An eight-block buffer could accept all eight blocks immediately.','The display would still take two blocks per second.'],
       sample:'Two blocks remain after two seconds. With capacity for eight, the sender could pass the whole next burst into an empty buffer without waiting. The display would still remove two blocks per second.'}},
     window.DeviceScenes.camera,
     {id:'ram-rom-summary',unit:3,title:'RAM and ROM compared',kicker:'Answer workshop · Paired differences',
       visual:table(['Compare','RAM','ROM family'],[
         ['Normal operation','Read and write current programs, readings or results.','Read persistent instructions or data. Some types allow special updates.'],
-        ['Power removed','Ordinary SRAM and DRAM lose their contents.','Programmed contents remain available.'],
+        ['Power removed','Ordinary RAM loses its contents. Two common types are static RAM (SRAM) and dynamic RAM (DRAM).','Programmed contents remain available.'],
         ['Digital camera','Holds current image data while editing.','Supplies firmware when the camera starts.'],
         ['Network router','Holds current packets and working tables.','Supplies persistent startup instructions.'],
       ])+model('A router changes its packet buffer repeatedly, so it uses writable RAM. Startup instructions must survive a power cut, so non-volatile firmware memory is suitable.')},
@@ -102,10 +102,10 @@
         ['As time passes','Powered feedback holds the bit without refresh.','Charge leaks. Refresh restores the charge before the bit is lost.'],
         ['Access and cost','Typically faster access and more expensive per bit.','Typically slower access and cheaper per bit.'],
         ['Capacity in the same area','More circuitry per bit; lower density.','Fewer transistors per bit, higher density.'],
-      ])+model('Fast SRAM reduces cache delays. More RAM keeps active programs and data resident, reducing virtual memory paging to slower storage. How does this help a busy photo editor?')},
+      ])+model('Fast SRAM cuts cache delays. When open photos fill RAM, the system may move parts to slower storage and read them back later. This is paging. How could more RAM reduce the wait when switching photos?')},
     {id:'eprom-window',unit:3,title:'PROM, EPROM and EEPROM: change a stored setting',visual:
       '<div class="sys-photo-layout"><figure class="sys-photo"><div class="sys-pins"><img src="media/eprom.webp" alt="Close-up of an EPROM chip with the silicon die visible through its round erase window."><b class="window-pin" style="left:52%;top:30%">↓</b></div><figcaption>EPROM · the round window admits ultraviolet light</figcaption></figure>' +
-      '<div>'+heading('A calibration value must survive power loss.')+
+      '<div>'+heading('An empty scale reads 2 g. Store a correction that survives shutdown and can change after sealing.')+
       '<p><b>PROM</b> (programmable ROM) can be programmed once. Permanent links in a fuse-based chip encode the bits.</p>'+
       '<p><b>EPROM</b> (erasable programmable ROM) is normally removed, erased as a whole with ultraviolet light through the window, then programmed again.</p>'+
       '<p><b>EEPROM</b> (electrically erasable programmable ROM) can be erased and rewritten electrically, including while installed in a suitable circuit.</p></div></div>'},

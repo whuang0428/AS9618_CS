@@ -154,8 +154,8 @@ const section9Models = (() => {
         r.record('test', `Iteration ${index} of ${entries.length}. The FOR control permits this iteration.`, { Index: index });
         if (resetInside) { total = 0; r.record('init', 'Resetting the accumulator inside the body discards the sum from all earlier iterations.', { Total: 0 }); }
         const quantity = entries[index - 1]; read += 1; iterations += 1;
-        r.record('input', `Read the next value, ${quantity}. Replace the previous Quantity.`, { Quantity: quantity });
-        if (variant === 'conditional') r.record('positive', `${quantity} > 0 is ${formatValue(quantity > 0)}. ${quantity > 0 ? 'Add this value.' : 'Skip the addition.'}`);
+        r.record('input', variant === 'conditional' ? `Input ${read} is ${quantity}. Check whether Matches and Total should change.` : `Read the next value, ${quantity}. Replace the previous Quantity.`, { Quantity: quantity });
+        if (variant === 'conditional') r.record('positive', `${quantity} > 0 is ${formatValue(quantity > 0)}. ${quantity > 0 ? 'Add this value.' : 'Keep both Matches and Total unchanged.'}`);
         if (variant !== 'conditional' || quantity > 0) {
           if (variant === 'conditional') r.record('match', 'Count this entry once, regardless of its size.', { Matches: ++matches });
           const before = total; total += quantity;

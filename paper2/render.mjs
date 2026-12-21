@@ -76,7 +76,7 @@ function evidence(p,c) {
   const marks=text(p.commandWord)+(grid&&!paired?table(grid):list(p.marking))+sheets(p.ms.extracts,'Official MS');
   const solution=p.solution.map(a=>paired&&a.type==='code'
     ?`<div class="annotated">${answer(a,c)}${table(grid)}</div>`:answer(a,c)).join('')+list(p.mistakes);
-  return `<div class="examBody"><div>${sheets(p.qp.extracts,'Question paper')}${p.inserts.length?sheets(p.inserts,'Insert'):''}</div><aside><strong>${p.marks} marks</strong>${text(notice)}
+  return `<div class="examBody"><div>${sheets(p.qp.extracts,'Question paper')}${p.inserts.length?sheets(p.inserts,'Insert'):''}</div><aside><strong>${p.marks} marks</strong>${text(p.context||notice)}
     ${reveal(marks,solution,paired?'Sample answer & marks by line':'Sample answer')}
     </aside></div>`;
 }
@@ -109,8 +109,9 @@ function library(c) {
     add('prepare','Recall',recall.title,row(text(recall.body)+material(recall,c),reference(g,c)),'recall');
     const explain=(s,i,worked=false)=>{
       const proof=material(s,c)|| (worked?image(g.worked.image,c):'');
-      const context=worked?`<aside class="brief"><strong>Given</strong>${text(g.worked.setup)}</aside>`:evidencePanel;
-      return `<div class="frame" data-step="${i+1}"><h1>${esc(s.title)}</h1>${row(text(s.body)+(worked&&proof?`<small>${english(g.worked.setup)}</small>`:''),proof||context)}</div>`;
+      const setup=s.setup??g.worked.setup;
+      const context=worked?`<aside class="brief"><strong>Given</strong>${text(setup)}</aside>`:evidencePanel;
+      return `<div class="frame" data-step="${i+1}"><h1>${esc(s.title)}</h1>${row(text(s.body)+(worked&&proof?`<small>${english(setup)}</small>`:''),proof||context)}</div>`;
     };
     const frames=(items,isWorked)=>items.flatMap((s,i)=>excerpts(s).map(part=>explain(part,i,isWorked)));
     add('explain','Explore',g.title,'','sequence',frames(g.steps,false));
@@ -118,7 +119,7 @@ function library(c) {
     worked.push(`<div class="frame"><h1>${esc(g.worked.title)}</h1>${row(text(g.worked.setup),`<aside class="brief"><strong>What the result shows</strong>${text(g.worked.conclusion)}</aside>`)}</div>`);
     add('worked','Worked example',g.worked.title,'','sequence',worked);
     if(g.lab)add('experiment','Try it',concept.title,`<div class="lab-prompt">${english(g.experimentPrompt)}</div>${labHTML(c.n,g)}`,'experiment');
-    const tips=[...new Set(g.objectiveIds.map(o=>o.split('.').slice(0,2).join('.')))].flatMap(k=>criteria[k]||[]);
+    const tips=g.examTips??[...new Set(g.objectiveIds.map(o=>o.split('.').slice(0,2).join('.')))].flatMap(k=>criteria[k]||[]);
     const points=tips.length?'<details class="examTips"><summary>Exam technique</summary>'+tips.map(t=>text(t.en)+'<small>'+esc(t.ref||'Syllabus application')+'</small>').join('')+'</details>':'';
     add('summary','Summary',concept.title,`<div class="summaryBody">${table({headers:['Key idea','What to write'],rows:concept.rows})}<aside><strong>Model response</strong>${pre(concept.model)}${points}</aside></div>`,'summary');
     if(g.id==='s9-u14'){
@@ -153,7 +154,7 @@ function library(c) {
 function booking(){
   const fields=[['Customer name','Mina'],['Email','mina@example.com'],['Tickets requested','3',true],['Ticket price','$25'],['Seats available','8',true],['Payment method','Card'],['Poster colour','Blue']];
   const [definition,advantage]=criteria['S9.01'];
-  return `<p class="decision">Determine whether a ticket request can be accepted.</p>
+  return `<p class="decision">One show. Can this group fit? They can sit apart and pay later.</p>
   <div class="booking">
     <section class="reservation"><header><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M1 1H45V10A5 5 0 0 0 45 20V29H1V20A5 5 0 0 0 1 10Z" fill="currentColor"/><path stroke="#154c3e" stroke-width="2" stroke-dasharray="3 3" d="M31 0V30"/></svg>Ticket desk <span>Booking 014</span></header>
     <dl>${fields.map(([k,v,keep])=>`<div class="${keep?'retained':'irrelevant'}"><dt>${k}</dt><dd>${v==='Blue'?'<i></i>':''}${v}</dd></div>`).join('')}</dl>
@@ -174,12 +175,13 @@ function exampleView(c,e){
 }
 function buildSteps(key){
   const w=constructions[key];
-  const brief=`<div class="spec">${english(w.brief)}</div>`;
   const frames=w.steps.flatMap((s,i)=>{
-    const gap=draft(key,i+1),complete=i+1>=writing[key].at(-1).step;
+    const brief=`<div class="spec">${english(s.brief??w.brief)}</div>`;
+    const program=s.listing??w.listing;
+    const gap=draft(key,i+1),complete=i+1>=Math.max(w.listingFrom??1,writing[key].at(-1).step);
     const prompt=brief+text(s.body);
-    const listing=code(s.code,'Pseudocode',0,complete?w.listing:'');
-    const full=complete?`<figure class="listing"><button class="enlarge">Full listing ⤢</button><template>${code(w.listing)}</template></figure>`:'';
+    const listing=code(s.code,'Pseudocode',0,complete?program:'');
+    const full=complete?`<figure class="listing"><button class="enlarge">Full listing ⤢</button><template>${code(program)}</template></figure>`:'';
     const result=`<div class="frame" data-step="${i+1}"><h1>${esc(s.title)}</h1>${s.code?row(prompt+table(s.table),listing):row(prompt+full,table(s.table))}</div>`;
     if(!gap)return [result];
     const pause=`<div class="frame draft" data-step="${i+1}"><h1>Complete the code on paper</h1>${row(brief+text(gap.prompt),code(gap.code,'Your turn'))}</div>`;
@@ -204,7 +206,7 @@ function lessonPage(c,s,item,i){
   if(item.special==='abstraction')return {...page,kind:'focus abstraction',body:booking()};
   if(item.review){
     const g=s.groups[0];
-    return {...page,body:row(text(g.observe)+text(g.question),reference(g,c))+reveal('',table(g.reviewTable)+pre(g.summary.model))};
+    return {...page,body:row(text(g.observe)+text(g.question),reference(g,c))+reveal('',pre(g.summary.model)+table(g.reviewTable))};
   }
   const demo=exampleView(c,item.example);
   const prompt=text(item.body);

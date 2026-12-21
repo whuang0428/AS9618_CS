@@ -61,7 +61,7 @@
   const cleared=evaluateGate(qFalls,{},'a');
   const trace=[
     { ...zero, title:'Start with a stored 0',
-      note:'Press a switch for a high input (1). Release it for a low input (0). Q is the stored bit and drives the lamp. What will Set = 1 do to A?' },
+      note:'Can the lamp remember a press? Read gate A first. Set (S) and the returning lamp bit Q are both 0, so X = 1. Press Set (1). What will X become?' },
     { ...aFalls, focus:'a', pending:'b', title:'Press Set and follow gate A',
       note:'Set rises to 1, so A changes X to 0. Pause before B responds. Trace X to B. With Reset also at 0, what will B output?' },
     { ...set, focus:'b', title:'Follow gate B and the return wire',
@@ -94,7 +94,7 @@
     const state=manual?root.mcExperiment.latch:frame;
     const out=root.querySelector('.frame');
     out.innerHTML=`<div class="mc-bar"><h2>${frame.title}</h2>${manual?experimentControls(state):''}${power(true)}</div>`+
-      `<div class="mc-latch-layout"><figure>${latchDiagram(state)}<figcaption>This two-NOR latch models the flip-flop principle in SRAM. It has two stable states. When settled, X is the opposite of Q.</figcaption></figure>`+
+      `<div class="mc-latch-layout"><figure>${latchDiagram(state)}<figcaption>Gates A and B feed each other. This latch holds one bit, Q, and models the flip-flop principle in SRAM. Release a switch to send 0.</figcaption></figure>`+
       '<div class="mc-inspect"><p><b>NOR rule</b> &nbsp;Only two 0 inputs give a 1 output.</p>'+
       gateReading('A',`S ${state.s} &nbsp;·&nbsp; Q ${state.q}`,'X',state.x,frame.pending==='a')+
       gateReading('B',`X ${state.x} &nbsp;·&nbsp; R ${state.r}`,'Q',state.q,frame.pending==='b')+
@@ -156,7 +156,7 @@
     return svg('0 0 280 165',off?'Unpowered DRAM cell, charge unreadable.':`Capacitor at ${charge}% of the model charge. Read threshold 50%.`,drawing);
   }
   const refreshSteps=[
-    ['Just after writing 1','A typical SRAM cell uses two inverters. Each produces the opposite of its input. Access transistors connect the bit lines during a write. The isolated loop then holds the bit. DRAM stores 1 here by charging a capacitor.'],
+    ['Just after writing 1','With Set and Reset at 0, each NOR in the latch inverted its other input. Here two inverters do the same job. After a write, X and Q feed back to hold the bit. DRAM stores 1 by charging a capacitor.'],
     ['Wait with the power on','Follow Q around the powered SRAM loop. Its two outputs still reinforce each other. The isolated DRAM capacitor is leaking charge. Will it stay above the marked line?'],
     ['A DRAM refresh is due',''],
     ['Let another interval pass','Compare the SRAM output with the DRAM charge. Switch refresh off and repeat. Only a charge above the threshold can still be trusted to represent the original 1.'],

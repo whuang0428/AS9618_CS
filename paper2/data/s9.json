@@ -90,7 +90,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "When a hired tablet is returned, which two changes are needed for the next hire?",
+        "prompt": "A desk keeps an availability list and a separate record of each hire. Tablet D2 comes back. What must change in each record before the next hire?",
         "answer": "Close the current hire for that tablet and mark it available. Its model name alone cannot identify which device was returned."
       },
       "takeaway": "An algorithm solves a problem using defined steps. Abstraction retains the details essential to the stated purpose. For an event, say what the program reads and what it changes.",
@@ -202,7 +202,7 @@
       },
       "experimentPrompt": "Remove the performance identifier or availability value in turn. Predict a pair of requests the reduced model can no longer distinguish.",
       "challenge": {
-        "prompt": "The purpose changes to emailing buyers about a cancelled performance. Which information must be added, and why?",
+        "prompt": "Return to the model with show ID and free seats. The theatre must email buyers when a show is cancelled. What extra information will link each buyer to the right show and let you contact them?",
         "answer": "Add a way to associate each booking with its performance and a contact email address. Availability alone cannot identify affected recipients or deliver the message. Explain each additional field through the new purpose."
       },
       "lesson": 49
@@ -1138,7 +1138,7 @@
       },
       "experimentPrompt": "For 2, -1, 3, predict the loop index, current value and total separately. Try zero and an all-negative set, then explain how a counter would differ from the sum.",
       "challenge": {
-        "prompt": "Modify the four-value task so it outputs both the qualifying sum and the number of qualifying values. State both results for 29, 30, 70, 71.",
+        "prompt": "Read four integers. Accept values from 30 to 70 inclusive. Modify the loop to output the sum and count of accepted values. Give both results for 29, 30, 70, 71.",
         "answer": "Initialise Total and AcceptedCount to zero before the loop. Inside the qualifying IF, add Value to Total and add 1 to AcceptedCount. After the loop output Total and AcceptedCount. The results are 100 and 2."
       },
       "lesson": 53
@@ -1331,7 +1331,7 @@
       },
       "experimentPrompt": "Predict the number of attempts for 3 alone and for 0, -2, 3. Compare the UNTIL condition with the WHILE version’s continuing condition.",
       "challenge": {
-        "prompt": "The quantity must also fit PlacesLeft. State an UNTIL condition and explain what the program should do before the loop when PlacesLeft is 0.",
+        "prompt": "One buyer must request at least one ticket and at most PlacesLeft. Keep asking until the quantity fits. Give the UNTIL condition. What should happen before the loop if PlacesLeft is 0?",
         "answer": "For positive PlacesLeft, use UNTIL (Quantity >= 1) AND (Quantity <= PlacesLeft). When PlacesLeft is 0, no quantity can satisfy that rule. Report that no places are available and skip the request loop; do not trap the buyer in endless attempts."
       },
       "lesson": 53
@@ -1564,7 +1564,7 @@
       },
       "experimentPrompt": "Predict whether each input is ignored, starts collection, is added or stops collection. Move a zero before and after the first 27 and explain the changed role.",
       "challenge": {
-        "prompt": "Write equivalent pseudocode using a waiting loop followed by a collecting loop.",
+        "prompt": "Ignore all inputs up to and including the first 27. Then add all later inputs until the first 0 and output the sum. Write pseudocode with a waiting loop and a collecting loop.",
         "answer": "DECLARE Value, Total : INTEGER\nREPEAT\n    INPUT Value\nUNTIL Value = 27\nTotal ← 0\nINPUT Value\nWHILE Value <> 0\n    Total ← Total + Value\n    INPUT Value\nENDWHILE\nOUTPUT Total"
       },
       "lesson": 54
@@ -1704,7 +1704,7 @@
       "question": "When has “complete the payment” become detailed enough for a programmer?",
       "observe": "A plan says “check request; calculate charge; complete payment”. Those are useful responsibilities, but the last step does not yet say when to confirm, calculate change or change the available places.",
       "stimulus": {
-        "title": "One unfinished leaf",
+        "title": "One unfinished step",
         "items": [
           "High-level step: complete payment",
           "Known values: Quantity, PlacesLeft, Total",
@@ -1731,7 +1731,7 @@
         },
         {
           "title": "Check the endpoint against examples",
-          "body": "A leaf such as “process payment correctly” is still unresolved. A comparison, assignment or output with defined operands can be programmed. Trace exact payment and underpayment to check that the refined version preserves the parent task."
+          "body": "A step such as “process payment correctly” is still unresolved. A comparison, assignment or output with defined operands can be programmed. Trace exact payment and underpayment to check that the refined version preserves the parent task."
         },
         {
           "title": "Refine a lookup into four steps",
@@ -1944,8 +1944,8 @@
       "experimentPrompt": "Before each refinement is revealed, name the original value and derived value it needs. Test just below, at and just above each band boundary.",
       "trap": "A familiar multiplication is not enough: choosing the rate and removing the fraction in the wrong order changes the result.",
       "challenge": {
-        "prompt": "A learner proposes “award 5 points for each of the first 10 dollars, then 7 for the next dollars”. Explain why that is a different algorithm.",
-        "answer": "That proposal uses progressive slices. The stated rule selects one rate from the whole original amount and applies it to all whole dollars. For 99.77 the correct calculation is 99 × 7, not a sum of portions at different rates."
+        "prompt": "For purchases below 10 dollars, award 5 points per whole dollar. From 10 to 100 inclusive, award 7 on every whole dollar. For 99.77, compare this rule with awarding 5 on each of the first 10 dollars and 7 on each whole dollar after that. Why do they differ?",
+        "answer": "That proposal uses progressive slices. The stated rule selects one rate from the whole original amount and applies it to all whole dollars. For 99.77 the single rate gives 99 × 7 = 693. The proposed slices give 10 × 5 + 89 × 7 = 673."
       },
       "lesson": 57
     },
@@ -3507,6 +3507,7 @@
       "pastPaperQuestions": [
         {
           "id": "E073",
+          "context": "The payroll program calls CalculateBonus(). RETURN sends the calculated amount back to payroll. Trace the paths on paper.",
           "lesson": 56,
           "syllabusCode": "9618",
           "year": 2025,

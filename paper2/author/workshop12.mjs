@@ -59,13 +59,13 @@ export const record=`<div class="s12-record"><p>Two text fields may both contain
 export function headers(answer){
   const id=answer?'s12-result':'s12-blank';
   return `<div class="split s12-headers"><div>
-    <p>The controller calls both modules. Add a labelled transfer for each parameter and function result.</p>
+    <p>A ticket machine uses Ticket for the serial number and Seat for the chosen seat number. Free tells it whether it can print.</p>
     <pre>PROCEDURE Advance(
     BYREF Ticket : INTEGER)
 
 FUNCTION IsFree(
     Seat : INTEGER) RETURNS BOOLEAN</pre>
-    <p>${answer?'Advance reads and changes Ticket. IsFree receives a number and returns the flag that controls whether the controller prints a ticket.':'Advance reads Ticket and adds 1 to it. IsFree tells the caller whether it can print. Which transfer needs two directions?'}</p></div>
+    <p>${answer?'Advance reads and updates its Ticket parameter. IsFree receives Seat and returns the Boolean flag Free.':'Advance adds 1 to Ticket. IsFree checks Seat. Draw an arrow for each parameter and the result. Which transfer goes both ways?'}</p></div>
     <figure class="drawing"><svg viewBox="0 0 560 310" role="img" aria-label="${answer?'Advance receives and updates Ticket. IsFree receives Seat and returns a Boolean control value.':'PrintController calls Advance and IsFree. Add the missing transfers.'}">
     <g text-anchor="middle" font-size="22" fill="#154c3e">
     <path d="M280 66V100H136V240M280 100H425V240" stroke="#718176" stroke-width="3" fill="none"/>
@@ -109,7 +109,7 @@ export const watch=`<div class="split s12-watch"><div>
   <p role="status">Paused at the loop test. Predict the next output.</p>
   <noscript>Adding zero leaves N at 1, so the condition never becomes false. Add 1 instead and check that N reaches 3.</noscript></div></div>`;
 
-export const scale=`<div class="split s12-scale"><div><p>A scale sends <b>whole grams from 5 to 50</b>. The program accepts 5 to 25 g inclusive. Can the scale send an invalid reading?</p>
+export const scale=`<div class="split s12-scale"><div><p>An attainable input is one the scale can send. It sends <b>whole grams from 5 to 50</b>. The program accepts 5 to 25 g inclusive. Which attainable readings will it reject?</p>
   <div class="s12-tools">${[4,5,5.5,12,25,26,50].map(v=>`<button data-grams="${v}" aria-pressed="false">${v} g</button>`).join('')}<button data-tare>Reset</button></div>
   <p role="status">Pick a candidate. Predict the reading first, then the program decision.</p></div>
   <div><svg viewBox="0 0 480 260" role="img" aria-label="Parcel scale. Only whole readings between 5 and 50 grams can reach the program.">

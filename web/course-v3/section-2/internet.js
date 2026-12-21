@@ -187,7 +187,7 @@
       (stage === 2 ? '<path class="arrow-tip" d="M356 62l-12 7 12 7z"/>' :
         stage === 0 ? '<path class="arrow-tip" d="M249 62l12 7-12 7z"/>' : '<path class="arrow-tip" d="M451 62l12 7-12 7z"/>') +
       computer(80,68) + router(299,69) + server(518,69) +
-      word(80,111,'Tablet') + word(299,111,'Router') + word(518,111,'Server')) +
+      word(110,111,'Tablet 192.0.2.20','small') + word(299,111,'Router') + word(478,111,'Server 198.51.100.34','small')) +
       '<dl class="internet-packet">' + [
         ['Frame on this link', stage === 0 ? 'Tablet to router' : reply ? 'Server to router' : 'Router to server'],
         ['Source IP', reply ? '198.51.100.34' : '192.0.2.20'],
@@ -221,7 +221,7 @@
     const prefix = root.querySelector('[data-prefix]');
     const result = root.querySelector('.internet-result');
     function predict() {
-      result.textContent = 'Source 192.168.8.70. Predict the first hop before checking.';
+      result.textContent = 'Source 192.168.8.70. If both prefixes match, send directly to the destination. Otherwise send to the gateway first. Predict the first hop.';
     }
     function check() {
       const { client, target, sameNetwork, delivery } = models.subnetComparison('192.168.8.70', destination.value, Number(prefix.value));
@@ -331,7 +331,7 @@
     {
       unit: 6, id: 'modem-pstn', title: 'Modems on an analogue telephone line',
       frames: [
-        { html: signal('010', true), note: 'A traditional telephone access line carries a voice-band signal. A modem can modulate a carrier by changing its frequency to represent digital bits. Count the cycles for 010.' },
+        { html: signal('010', true), note: 'A carrier wave carries data on the phone line. One rise and fall makes a cycle. The modem changes the frequency (modulation). Count the cycles in each equal time slot for 010.' },
         { html: signal('101', false), note: 'At the receiving end the modem demodulates the signal to recover digital data. Use the model key to predict all three received bits.' },
         { html: signal('101', true), note: 'Four, two, four cycles give 101. Real modems use more complex signalling. The waveform illustrates one way to represent the bits.' }
       ]
@@ -395,7 +395,7 @@
     {
       unit: 7, id: 'ip-interface', title: 'IP addresses and packet delivery',
       frames: [
-        { html: packetHop(0), note: 'An IP address identifies a network interface. Here the tablet sends a frame to its local router. Read the destination IP in the packet: which machine is the final recipient?' },
+        { html: packetHop(0), note: 'An IP address identifies a network interface. The arrow shows who receives this frame. Match the destination IP to the labels. Which machine should receive the packet at the end of its journey?' },
         { html: packetHop(1), note: 'The router uses the destination IP and its routing table, then forwards the packet in a new frame. Compare both IP fields with the previous step. This route uses no address translation.' },
         { html: packetHop(2), note: 'The server creates a new packet for its reply. Its source and destination IP fields switch roles. Each interface can obtain an IP automatically or have one configured; a device can use separate addresses for Wi-Fi and Ethernet.' }
       ]
@@ -436,8 +436,8 @@
       unit: 7, id: 'subnet-prefix', title: 'Subnetting and the network prefix',
       frames: [
         { html: example('192.168.8.70/24'), note: 'A subnet is a logical part of a network. Here the first 24 bits form the network ID shared by its devices. The last eight bits form the host ID. This interface has host ID 70.' },
-        { html: example('192.168.8.<mark>01</mark>000110'), note: 'With /26, two more bits belong to the network prefix. Here 70 = 01000110. The first two bits of the last octet are 01; the remaining six bits identify an address within this block.' },
-        { html: pair('First address in the block', '01 000000 = 64', 'Last address in the block', '01 111111 = 127'), note: 'Set the six host bits first to all zeros, then all ones. This /26 subnet spans 192.168.8.64 to 192.168.8.127. In this IPv4 subnet, .64 names the network and .127 is its broadcast address.' },
+        { html: example('192.168.8.<mark>01</mark>000110'), note: 'The administrator splits this LAN into smaller subnets. Keep .70, but use /26. In 70 = 01000110, the first two bits (01) now join the network prefix. Six host bits remain.' },
+        { html: pair('First address in the block', '01 000000 = 64', 'Last address in the block', '01 111111 = 127'), note: 'Try all zeros and all ones for the host bits. In 192.168.8.64/26, .64 names the network. The broadcast address .127 reaches all hosts on this subnet. Neither can name one host.' },
         { html: example('Network mask  255.255.255.192'), note: 'A mask marks prefix bits with ones. Its last octet here is 11000000 (= 192). Would .90 and .140 have the same prefix as .70?' }
       ]
     },
@@ -473,7 +473,7 @@
             ['Inside the studio LAN', '192.168.1.28 (private laptop address)'],
             ['On the provider link', '198.51.100.8 (stands in for the gateway’s public address)']
           ]),
-          note: 'LAN hosts reach the gateway at its private address. The gateway translates the laptop’s outgoing source address to its public address (NAT) and maps the reply back.' },
+          note: 'Now a laptop in Studio A requests a web page. It uses the gateway’s private address. The gateway replaces the laptop’s source IP with its public IP (NAT) and maps the reply back.' },
         { html: pair('Public address', 'Globally routable. Incoming connection attempts can arrive if routing and rules permit.', 'Private address', 'No direct global route. Other internal devices or an explicitly forwarded service may still reach the device.'),
           note: 'A firewall can control allowed connections; authentication controls who may use a service. Address scope alone does not guarantee protection.' }
       ]
@@ -517,7 +517,7 @@
     {
       unit: 7, id: 'dns-resolution', title: 'Domain Name Service (DNS) and web requests',
       frames: [
-        { html: messageChart(teachingMessages.slice(0, 2)), note: 'Read the rows from top to bottom. With no usable cached address, the client asks its DNS resolver for the host name atlas.example. The path /maps/coast stays with the browser.' },
+        { html: messageChart(teachingMessages.slice(0, 2)), note: 'The browser has no saved address. It sends the host name atlas.example to the DNS resolver and asks for its IP address. The path /maps/coast stays with the browser.' },
         { html: messageChart(teachingMessages.slice(0, 3)), note: 'The resolver uses its cache or other DNS servers. The browser can cache the returned address 192.0.2.40 until it expires. Where should it send the map request?' },
         { html: messageChart(teachingMessages.slice(0, 4)), note: 'Routers carry the packets to the resolved address. The browser establishes an HTTPS connection and requests /maps/coast from the named web service.' },
         { html: messageChart(teachingMessages), note: 'The web server returns the map data. The browser interprets and displays it. Locate the two replies and identify what each one supplies.' }

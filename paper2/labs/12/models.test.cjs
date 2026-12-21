@@ -160,6 +160,9 @@ test('boundary generator tests both sides, deduplicates adjacent endpoints and r
 });
 
 test('maintenance detects stale green tests and incomplete changes, including passing integration examples', () => {
+  const initial = last(M.prepare('maintenance'));
+  assert.equal(initial.variables.Request, 7, 'the guided request is 7 when the limit rises to 8');
+  assert.equal(initial.variables.RequiredLimit, 8);
   for (const newLimit of [7, 8, 12]) for (const seats of [0, 1, 6, 7, newLimit, newLimit + 1]) {
     for (const patch of ['Form only', 'Form and code', 'Form, code and tests']) {
       const run = M.prepare('maintenance', { newLimit, seats, patch }), end = last(run);

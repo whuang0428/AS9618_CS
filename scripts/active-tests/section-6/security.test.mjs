@@ -174,7 +174,8 @@ test('a detected file moves into isolation or leaves the PC, while prior spyware
   assert.ok(spy.every(html=>html.includes('Copies retained here: 1')));
   assert.ok(spy.slice(0,3).every(html=>html.includes('1 · running')));
   assert.ok(spy.slice(3).every(html=>html.includes('0 · removed')));
-  assert.ok(spy[4].includes('New key after removal</dt><dd>K typed'));
+  assert.match(spy[0],/recorded keystrokes.*Keystroke recorder/s);
+  assert.ok(spy[4].includes('Key pressed after removal</dt><dd>K typed'));
 });
 
 test('threat examples distinguish host replication, external disclosure and DNS redirection', () => {
@@ -187,7 +188,8 @@ test('threat examples distinguish host replication, external disclosure and DNS 
   assert.deepEqual(visits.map(pair=>pair.length),[2,2,2,2]);
   assert.ok(visits[0].every(v=>v.includes('Waiting')));
   assert.match(visits[1][0],/Renewal message/);
-  assert.match(visits[1][1],/Member types real name/);
+  assert.match(routes[0],/G is the real gym server’s address.*F is the imitation server’s address/);
+  assert.match(visits[1][1],/Member types correct domain name/);
   assert.match(visits[2][0],/renew.example.*F for linked name/);
   assert.match(visits[2][1],/gym.example.*F instead of G/);
   assert.deepEqual(routes.map(html=>Number(html.match(/Visits at F: (\d)/)[1])),[0,0,0,2]);

@@ -593,7 +593,7 @@
             "title": "Bits and binary states"
           },
           "coreExplanation": [
-            "One bit records one of two states: 0 or 1. A shared code gives each pair of states a meaning.",
+            "A building alarm uses two lamps to send four agreed messages to the caretaker. Each lamp gives one bit, 0 for off or 1 for on.",
             "Tap either lamp. Which pair tells the caretaker to check the door?"
           ]
         },
@@ -612,7 +612,7 @@
             "Put 0 or 1 in front of each old pattern. Every old pattern now has two versions.",
             "If counting starts at zero, the largest unsigned value is one less than the number of patterns.",
             "One bit gives two possible patterns.",
-            "Two bits give four patterns, enough for four messages.",
+            "Now use the patterns for unsigned numbers (zero and positive integers). 00 → 0, 01 → 1, 10 → 2, 11 → 3. Four patterns, largest value 3.",
             "A byte holds one of 256 patterns at a time. A sensor sends 10 bits. How many patterns can it send? What is its largest unsigned reading?"
           ]
         },
@@ -1153,7 +1153,7 @@
             "Start with the largest weight that fits. Subtract it and repeat with the remainder.",
             "74 − 64 = 10. Which weights can make 10?",
             "10 = 8 + 2. Use zero for every unused weight.",
-            "Check by reading the pattern back in denary."
+            "The small subscripts label the base. Read the same value in binary (base 2) and denary (base 10)."
           ]
         },
         {
@@ -1229,7 +1229,7 @@
             "In denary, place weights grow by ten. In hexadecimal they grow by sixteen: 1, 16, 256, … from right to left.",
             "Read 2D3₁₆. What does the D contribute in this position?",
             "D contributes 208. The same value is 723 in denary.",
-            "To convert back, divide each quotient by 16. Read the remainders from bottom to top: 2D3."
+            "723 = 45 × 16 + 3, so 3 goes in the units place. Now 45 = 2 × 16 + 13, so D goes in the sixteens place. Read the remainders from bottom to top to get 2D3."
           ]
         },
         {
@@ -1352,7 +1352,7 @@
           "coreExplanation": [
             "A till stores prices in decimal digits with two places for cents. A discount is $0.10.",
             "The till knows where the decimal point goes. If it applies the discount three times, what decimal digits should appear?",
-            "One tenth has a repeating binary fraction. BCD stores the decimal digits exactly, so this cent-precision calculation can avoid rounding the discount to a nearby binary fraction."
+            "Binary places after the point mean ½, ¼, ⅛ and so on. One tenth is 0.000110011…₂. The 0011 repeats, so a fixed number of bits rounds the amount. BCD stores the digits exactly. Storing 10 as a whole number of cents is exact too."
           ]
         },
         {
@@ -1421,7 +1421,7 @@
             "title": "Two’s complement and fixed-width addition"
           },
           "coreExplanation": [
-            "The counter keeps four bits. For each pair of units in one column, carry 1 to the next column on the left.",
+            "Can an ordinary adder give 3 + (−3) = 0? Find a code that leaves 0000 when added to 0011. First try 15 + 1. Carry each pair to the left. The register stores only the last four bits.",
             "Start in the units column on the right. Predict its result bit.",
             "1s column: 1 + 1 + carry 0 = 2. Write 0 and carry 1.",
             "2s column: 1 + 0 + carry 1 = 2. Write 0 and carry 1.",
@@ -1924,10 +1924,10 @@
             "Subtract right to left. A unit borrowed from the next column is worth two here.",
             "Track the borrow into the next column, even when that column starts at zero.",
             "Start in the units column on the right. Predict its result bit.",
-            "1s column: borrow from the next column. 2 − 1 − previous borrow 0 = 1.",
-            "2s column: borrow from the next column. 2 − 0 − previous borrow 1 = 1.",
-            "4s column: borrow from the next column. 3 − 1 − previous borrow 1 = 1.",
-            "8s column: 1 − 0 − previous borrow 1 = 0.",
+            "1s column: Borrow from the 2s column. This gives 0 + 2 = 2. 2 − 1 − previous borrow 0 = 1.",
+            "2s column: Borrow from the 4s column. This gives 0 + 2 = 2. The column on the right borrowed 1 here. 2 − 0 − previous borrow 1 = 1.",
+            "4s column: Borrow from the 8s column. This gives 1 + 2 = 3. The column on the right borrowed 1 here. 3 − 1 − previous borrow 1 = 1.",
+            "8s column: The column on the right borrowed 1 here. 1 − 0 − previous borrow 1 = 0.",
             "12 − 5 = 7. Read the completed result from left to right."
           ]
         },
@@ -1969,8 +1969,8 @@
             "Overflow occurs when the exact result is outside the range of the available bits.",
             "Interpret the same four bits using two different rules. Does a carry out always tell the whole story?",
             "Try 0111 + 0001. Predict whether the exact sum fits each interpretation.",
-            "Unsigned: 7 + 1 = 8 fits in 0 to 15. Signed: +8 is outside −8 to +7; 1000 would be read as −8.",
-            "Unsigned: 15 + 1 overflows. Signed: −1 + 1 = 0 fits, even though the same carry leaves the leftmost column."
+            "Unsigned: 7 + 1 = 8 fits in 0 to 15. In two’s complement, +8 is outside −8 to +7. The bits 1000 mean −8.",
+            "Unsigned: 15 + 1 overflows. In two’s complement, −1 + 1 = 0 fits despite the carry out."
           ]
         },
         {
@@ -2030,7 +2030,7 @@
           },
           "coreExplanation": [
             "Overflow occurs when the exact result falls outside the range of the available bits.",
-            "Four-bit 1111 + 0001 gives a carry. Unsigned 15 + 1 overflows, but signed −1 + 1 fits."
+            "Four-bit 1111 + 0001 gives a carry. Unsigned 15 + 1 overflows, but −1 + 1 fits in two’s complement."
           ]
         }
       ],
@@ -2418,7 +2418,7 @@
           "coreExplanation": [
             "A museum label needs Latin and Chinese text together. Its old 8-bit table contains A but has no entry for 水 (water).",
             "Unicode assigns code points to characters across writing systems and to symbols such as emoji.",
-            "The museum chooses Unicode so both characters have an agreed code. In UTF-8, each pair of hex digits is one byte. Count the bytes for A水.",
+            "U+ introduces a character number in hex. UTF-8 gives the bytes to store. For 水 the number is 6C34 and the bytes are E6 B0 B4. Count the bytes for A水.",
             "A uses one byte and 水 uses three. The encoding determines how a code point is written into a file.",
             "A UTF-16 unit has 2¹⁶ possible bit patterns. One displayed symbol can use several code points. Its size depends on the encoding and the symbol."
           ]
@@ -2672,7 +2672,7 @@
       ],
       "independentChecks": [
         {
-          "after": "characters-in-order",
+          "after": "character-field",
           "prompt": "A UTF-8 price label stores 5, a space and €. The digit and the space use one byte each and € uses three. Is a four-byte field enough?"
         }
       ]
@@ -2963,7 +2963,7 @@
             "Screen resolution describes the display grid. Pixel density tells you how many pixels fit along one inch of the screen.",
             "How many display pixels must reuse each stored colour?",
             "The image still contains 36 pixels. Each stored colour is copied to four display pixels, so the file size stays the same.",
-            "A display specification may give resolution as a density, often labelled dpi. The same file can be shown on screens of different densities."
+            "Now measure the whole screen. It is 10 inches wide with 1,200 columns of pixels. The enlarged icon occupies just 12 of those columns. The file size is unchanged."
           ]
         },
         {
@@ -3056,7 +3056,7 @@
           },
           "coreExplanation": [
             "A drawing object is a mathematically defined shape. A drawing list stores commands for every object and its properties, such as fill and position. A circle needs a centre and radius.",
-            "Sketch the drawing. What would change if the order were reversed?",
+            "Mark (0, 0) at the top left. In (x, y), count x to the right and y down. Mark the rectangle corner and circle centre. Sketch the shapes. What if you reversed the order?",
             "The circle is drawn last. Reversing the order hides it behind the rectangle."
           ]
         },
@@ -3557,11 +3557,13 @@
           "description": "Explain lossless and lossy compression choices for bitmap images.",
           "explanationUnits": [
             "Compression choices for photographs",
+            "Lossy and lossless compression compared",
             "Run-length encoding of bitmap pixels",
             "Compression methods by file type"
           ],
           "materialTitles": [
             "Compression choices for photographs",
+            "Lossy and lossless compression compared",
             "Run-length encoding of bitmap pixels",
             "Compression methods by file type"
           ],
@@ -3717,7 +3719,7 @@
           },
           "coreExplanation": [
             "At 8 kHz, switch from 8 to 16 bits. How does the rounding error change?",
-            "At 16 bits, play the chime at 48 kHz and 4 kHz. Which sounds brighter?"
+            "At 16 bits, compare the chime at 48 and 4 kHz. This demo filters out higher tones at the lower rate. Where is the high ringing clearer?"
           ]
         },
         {
@@ -3753,9 +3755,9 @@
           },
           "coreExplanation": [
             "A field recorder has 96 kB free. Each three-second mono clip uses 8 bits per sample.",
-            "The link sends 12 kB/s and opens for three seconds. Would lowering the sampling rate let a whole clip through?",
-            "Calculate the second row. Check the free space and the link window separately.",
-            "The lower rate halves the readings per clip. Four clips now fit, and one can be sent before the link closes. At the higher rate, why would a looping recorder overwrite older clips sooner?"
+            "A whole clip must upload in one 3-second connection at 12 kB/s. When the recorder fills up, each new clip replaces the oldest.",
+            "Calculate the second row. At which rate can a whole clip upload before the connection closes?",
+            "The lower rate halves the readings per clip. Four clips now fit, and one can be sent before the link closes. At each rate, which clip first overwrites an older clip?"
           ]
         },
         {
@@ -3910,8 +3912,8 @@
             "title": "Compression choices for photographs"
           },
           "coreExplanation": [
-            "Leaf illustration · 16 levels per RGB channel. Insets show the same 24 × 16 pixels. Brighter means more change.",
-            "Could a decoder tell which end was darker? Would this copy suit a colour archive?",
+            "The preview uses 16 levels per RGB channel. All insets show the same 24 × 16 pixels. The right image multiplies each colour difference by 30 to make it visible.",
+            "Each grey value rounds to the nearest allowed level. The nearby choices are 85, 102 and 119. Could a decoder tell which end was darker? Would this suit an archive?",
             "These sizes are illustrative. The leaf shows measured pixel changes, not file sizes."
           ]
         },
@@ -3930,7 +3932,7 @@
             "The master must keep all four readings. Compare two ways of reducing the data for a listening copy.",
             "This halves the sampling rate. Can the decoder work out the two missing readings from the remaining pair?",
             "Both clips produce the same pair. Fewer samples per second take fewer bits, but the missing values cannot be reconstructed exactly.",
-            "Fewer bits per sample make distinct amplitudes share a code. Both trials are lossy. A sound encoder can also omit frequencies outside human hearing and save bits by leaving those components out of the file."
+            "Fewer bits make different amplitudes share a code. Both trials lose data. A third method selects frequencies. A speech recording may also contain an inaudible high tone. Removing that tone saves bits but changes the recording."
           ]
         },
         {
@@ -3939,6 +3941,7 @@
           "syllabusId": "S1.11",
           "objectiveIds": [
             "S1.11.A02",
+            "S1.11.A05",
             "S1.11.A08"
           ],
           "leadVisual": {
@@ -4502,7 +4505,7 @@
           "prompt": "A microphone signal is sampled at 8000 Hz for 0.5 s. What is measured and how often?"
         },
         {
-          "after": "sound-lab",
+          "after": "sample-a-voltage",
           "objective": "S1.10.A02",
           "prompt": "A sample of 5.6 has available levels 0, 2, 4, 6 coded 00 to 11 in order. Store the nearest level."
         },
@@ -4512,7 +4515,7 @@
           "prompt": "How could a file repeatedly containing the word north be compressed without losing text?"
         },
         {
-          "after": "compression-methods-summary",
+          "after": "lossy-lossless-summary",
           "objective": "S1.11.A05",
           "prompt": "Choose compression for a scanned signed form requiring exact pixels and for a small disposable preview."
         },
@@ -4741,7 +4744,7 @@
             "title": "Network benefits and LAN/WAN differences"
           },
           "coreExplanation": [
-            "One administrator can manage backups for all the computers. A WAN may use a virtual link over shared carrier equipment. A busy shared link can be slower than the local LAN. Which service would a carrier outage interrupt?"
+            "One administrator can manage backups for all computers. A carrier sells connections. Its virtual link joins the campuses even though other customers share its equipment. Heavy traffic may slow it down. What stops if that link fails?"
           ]
         },
         {
@@ -4774,7 +4777,7 @@
             "title": "Peer-to-peer roles"
           },
           "coreExplanation": [
-            "Each laptop runs file-sharing software. Trace the request to the peer holding the photo, then trace the reply. The switch carries the data between the peers.",
+            "Both laptops run file-sharing software. Trace the request and reply through the switch. Which peer holds the photo?",
             "The same computers exchange another resource. Who is the requester now? There is no dedicated file server.",
             "Bea is the only provider of the owl photo. Name one file a third peer can still obtain from an online device."
           ]
@@ -4791,7 +4794,7 @@
             "title": "Service models and file availability"
           },
           "coreExplanation": [
-            "Each case has one copy. Disconnect Peer B, try both models, then disconnect the server instead. Which change matters to this request?"
+            "Take Peer B offline. Try both models. Now take only the server offline. When does the request fail?"
           ]
         },
         {
@@ -4841,7 +4844,7 @@
             "title": "Thin and thick clients: where the work happens"
           },
           "coreExplanation": [
-            "The thin client sends the points and displays the answer. Find the processor and map that supply the distance.",
+            "The thin client sends two points and displays the answer. Where is the map stored? Which processor (CPU) calculates the distance?",
             "Both links fail. Find the map and processor for each tool. Which surveyor can still measure a new distance?",
             "The thick client uses its local map and processor. It can share the result later. The thin client needs a reply from the server."
           ]
@@ -5372,7 +5375,7 @@
           "coreExplanation": [
             "A bus uses relatively little cable. A break in the backbone can disrupt the segment, so many devices can lose communication together.",
             "The main cable is the backbone. A terminator at each end absorbs signals to prevent reflections.",
-            "The signal travels along the shared bus. Both B and C see the transmission. Each checks the destination address.",
+            "This is unicast, a frame addressed to one interface. B and C both see the signal on the shared bus. Each checks the destination address.",
             "If C starts sending while A is transmitting, signals can overlap. All devices share this channel."
           ]
         },
@@ -5409,8 +5412,8 @@
           },
           "coreExplanation": [
             "Adding a fifth node to a full mesh needs four new links. Separate links let independent pairs transmit at the same time, avoiding the shared backbone’s contention.",
-            "A full mesh gives each pair a dedicated link. Unlike a bus, other stations need not see the transmission. Which devices could still see relayed traffic?",
-            "This partial mesh connects some pairs directly. The labelled intermediate nodes can relay data over successive links.",
+            "A full mesh gives each pair a dedicated link. Unlike a bus, other stations need not see the transmission. Does this direct link pass through C or D?",
+            "A partial mesh connects only some pairs directly. Which two nodes receive and relay the message from A to B?",
             "If A–R fails, the network can select an alternative path. A node with spare ports can add a neighbour without disconnecting existing links.",
             "B has only one link in this partial mesh. Extra paths elsewhere cannot repair B’s missing connection."
           ]
@@ -6428,7 +6431,7 @@
           },
           "coreExplanation": [
             "A wide coverage area can reach isolated users without a cable to shore. The terminal needs a suitable view of the satellite.",
-            "A longer signal path adds propagation delay. Orbit matters. A high data rate can move a large file quickly even when a reply takes time to return."
+            "Compare two links at 10 Mbit/s. A higher orbit usually means a longer path. The first bit and the reply take longer to travel, even at the same bit rate."
           ]
         },
         {
@@ -6920,7 +6923,7 @@
           },
           "coreExplanation": [
             "Draw one cable from each end device to a separate switch port. A network printer connects directly. A host computer or file server can also share an attached printer.",
-            "Connect the internet router to a switch port. A server configured as a gateway can also forward traffic to an upstream router."
+            "Here the switch connects directly to the internet router. In a different setup, a server configured as a gateway forwards traffic from the LAN to a router on the internet side."
           ]
         },
         {
@@ -6936,7 +6939,7 @@
             "title": "Switch forwarding and the MAC address table"
           },
           "coreExplanation": [
-            "A has one frame for B. Watch the two address fields. No device has sent anything through the switch yet.",
+            "A sends a unicast frame, addressed to B alone. Watch both address fields. The switch has not learned any addresses yet.",
             "The frame enters port 1. Read its source MAC. The switch learns A on port 1. Can it already locate B?",
             "B is unknown, so the switch floods this frame to ports 2 and 3. B accepts it. C sees a different destination MAC and discards it.",
             "B replies on port 3. The switch learns B from the new source field. Its table already places destination A on port 1.",
@@ -7021,8 +7024,8 @@
             "title": "Router network interfaces"
           },
           "coreExplanation": [
-            "The LAN sockets on this home router share one local network through an internal switch. The WAN socket connects to the upstream network.",
-            "The router uses the destination IP (Internet Protocol) address to choose an outgoing link. A home gateway may also lease private addresses and translate them to one shared public address (NAT)."
+            "The LAN ports share a local network. The WAN port faces the provider.",
+            "A router uses the destination IP (Internet Protocol) address to choose the exit. A home gateway may also lease private addresses to local devices for a time and use one shared public address online (NAT)."
           ]
         },
         {
@@ -7041,7 +7044,7 @@
             "A packet from the west has destination 10.2.0.7. Match that address to a network in the table. Which interface should carry it out?",
             "The destination matches 10.2.0.x. The router puts the packet in a new frame for link E and forwards it to the eastern LAN.",
             "A reply arrives for 10.1.0.9. Which interface should it leave by? A gateway can also run a firewall to filter incoming packets.",
-            "10.1.0.9 belongs to the western LAN, so this packet leaves through W. A distant network may need a next-hop router. Routing updates can change the preferred next hop when a link fails."
+            "10.1.0.9 is west, so use W. Now imagine a longer route, West → R1 → R2 → remote LAN. R1 sends to R2, its next hop. If R2 fails, R1 needs another route, perhaps via R3."
           ]
         },
         {
@@ -7112,7 +7115,7 @@
             "A and B share one half-duplex medium. A listens before sending.",
             "A’s signal is travelling right. Its leading edge has not reached B.",
             "Both devices had observed idle at their own end. B starts sending left along the same cable.",
-            "The signals overlap. Collision information takes time to reach each transmitter.",
+            "The signals overlap. Collision information takes time to travel. On a longer cable, what if A finished transmitting before it arrived?",
             "Send a jam signal; stop the damaged transmissions. Both transmitters detect a collision while transmitting. The jam makes the collision detectable; neither damaged frame is accepted as successful.",
             "After the first collision, each independently chooses 0 or 1 slot. After further collisions the range grows up to a limit; random choices need not be different. A slot is a unit of waiting time. Predict the next attempt.",
             "A senses again. After the required gap it can transmit. B’s longer delay has not yet ended.",
@@ -7715,7 +7718,7 @@
           },
           "coreExplanation": [
             "One byte (B) is eight bits. Here k means 1000 and M means 1 000 000. Multiply a rate by time to get an amount.",
-            "A broadband connection’s advertised speed is a limit. Other users and protocol overhead can reduce the usable media rate."
+            "Other users share the link. Frame addresses and error checks also use bits. This protocol overhead leaves fewer bits per second for the media itself."
           ]
         },
         {
@@ -7966,7 +7969,7 @@
       ],
       "independentChecks": [
         {
-          "after": "video-bit-rate",
+          "after": "buffer-balance",
           "prompt": "A film has a 15 Mbit reserve. It plays at 5 Mbit/s and receives 375 kB/s in decimal units. Estimate how long the reserve lasts under continuous flow."
         }
       ]
@@ -8169,7 +8172,7 @@
             "title": "Modems on an analogue telephone line"
           },
           "coreExplanation": [
-            "A traditional telephone access line carries a voice-band signal. A modem can modulate a carrier by changing its frequency to represent digital bits. Count the cycles for 010.",
+            "A carrier wave carries data on the phone line. One rise and fall makes a cycle. The modem changes the frequency (modulation). Count the cycles in each equal time slot for 010.",
             "At the receiving end the modem demodulates the signal to recover digital data. Use the model key to predict all three received bits.",
             "Four, two, four cycles give 101. Real modems use more complex signalling. The waveform illustrates one way to represent the bits."
           ]
@@ -8577,7 +8580,7 @@
       ],
       "independentChecks": [
         {
-          "after": "modem-pstn",
+          "after": "cell-phone-network",
           "prompt": "A bus uploads readings while moving between cells. Explain how the connection can continue when it leaves cell A."
         }
       ]
@@ -8772,7 +8775,7 @@
             "title": "IP addresses and packet delivery"
           },
           "coreExplanation": [
-            "An IP address identifies a network interface. Here the tablet sends a frame to its local router. Read the destination IP in the packet: which machine is the final recipient?",
+            "An IP address identifies a network interface. The arrow shows who receives this frame. Match the destination IP to the labels. Which machine should receive the packet at the end of its journey?",
             "The router uses the destination IP and its routing table, then forwards the packet in a new frame. Compare both IP fields with the previous step. This route uses no address translation.",
             "The server creates a new packet for its reply. Its source and destination IP fields switch roles. Each interface can obtain an IP automatically or have one configured; a device can use separate addresses for Wi-Fi and Ethernet."
           ]
@@ -8843,8 +8846,8 @@
           },
           "coreExplanation": [
             "A subnet is a logical part of a network. Here the first 24 bits form the network ID shared by its devices. The last eight bits form the host ID. This interface has host ID 70.",
-            "With /26, two more bits belong to the network prefix. Here 70 = 01000110. The first two bits of the last octet are 01; the remaining six bits identify an address within this block.",
-            "Set the six host bits first to all zeros, then all ones. This /26 subnet spans 192.168.8.64 to 192.168.8.127. In this IPv4 subnet, .64 names the network and .127 is its broadcast address.",
+            "The administrator splits this LAN into smaller subnets. Keep .70, but use /26. In 70 = 01000110, the first two bits (01) now join the network prefix. Six host bits remain.",
+            "Try all zeros and all ones for the host bits. In 192.168.8.64/26, .64 names the network. The broadcast address .127 reaches all hosts on this subnet. Neither can name one host.",
             "A mask marks prefix bits with ones. Its last octet here is 11000000 (= 192). Would .90 and .140 have the same prefix as .70?"
           ]
         },
@@ -8909,7 +8912,7 @@
           },
           "coreExplanation": [
             "Two separate organisations can reuse a private IPv4 address. It identifies an interface inside its own network. Internet routers do not forward traffic globally to this private address.",
-            "LAN hosts reach the gateway at its private address. The gateway translates the laptop’s outgoing source address to its public address (NAT) and maps the reply back.",
+            "Now a laptop in Studio A requests a web page. It uses the gateway’s private address. The gateway replaces the laptop’s source IP with its public IP (NAT) and maps the reply back.",
             "A firewall can control allowed connections; authentication controls who may use a service. Address scope alone does not guarantee protection."
           ]
         },
@@ -8974,7 +8977,7 @@
             "title": "Domain Name Service (DNS) and web requests"
           },
           "coreExplanation": [
-            "Read the rows from top to bottom. With no usable cached address, the client asks its DNS resolver for the host name atlas.example. The path /maps/coast stays with the browser.",
+            "The browser has no saved address. It sends the host name atlas.example to the DNS resolver and asks for its IP address. The path /maps/coast stays with the browser.",
             "The resolver uses its cache or other DNS servers. The browser can cache the returned address 192.0.2.40 until it expires. Where should it send the map request?",
             "Routers carry the packets to the resolved address. The browser establishes an HTTPS connection and requests /maps/coast from the named web service.",
             "The web server returns the map data. The browser interprets and displays it. Locate the two replies and identify what each one supplies."
@@ -9374,7 +9377,7 @@
       ],
       "independentChecks": [
         {
-          "after": "ip-format-summary",
+          "after": "ip-interface",
           "objective": "S2.15.A03",
           "prompt": "Can one laptop have different addresses on Wi-Fi and Ethernet at the same time? Explain."
         }
@@ -9593,8 +9596,8 @@
             "title": "Embedded systems inside a device"
           },
           "coreExplanation": [
-            "The dashed enclosure is one handwashing timer. The controller inside it runs a dedicated program. Predict which device supplies the start signal.",
-            "Pressing the switch changes the input from 0 to 1. The controller reads it before starting the stored countdown. Predict the lamp signal.",
+            "The handwashing timer has one job. After a button press, keep the lamp on (output 1) for 20 seconds, then turn it off (0). Which device sends the start signal?",
+            "Pressing the button changes the input from 0 to 1. The controller reads it. Predict the input and output once you release the button and the countdown begins.",
             "The button is released. The program has loaded 20 seconds into the counter and set the output to 1, so the lamp stays on.",
             "The controller reduces the remaining time while the lamp stays on. What output should the program write when the count reaches zero?",
             "At zero the program sets the output to 0. The lamp goes dark. The controller performs this dedicated task inside the appliance."
@@ -9613,7 +9616,7 @@
             "title": "Benefits and drawbacks of embedded systems"
           },
           "coreExplanation": [
-            "A timer fixed to a sink Design choice Consequence for this timer A simple timing task needs little processing. The controller can run firmware directly without an operating system. It fits in the case. Low power demand can lengthen battery life. Build many units with the same small set of parts. Each unit can cost less to make. Provide only enough memory and pins for the timing program. Adding a camera may require a different controller. Seal the controller with no user update facility. Repairing a fault or updating its built-in software (firmware) may need a specialist. Discarding the timer creates electronic waste."
+            "A timer fixed to a sink Design choice Consequence for this timer The built-in timing program is firmware. The controller can run firmware directly without an operating system to manage multiple applications. One simple task needs little processing. A small, low-power chip fits the case and can extend battery life. Build many units with the same small set of parts. Each unit can cost less to make. Provide only enough memory and pins for the timing program. Adding a camera may require a different controller. Seal the controller with no user update facility. Repairing a fault or updating its built-in software (firmware) may need a specialist. Discarding the timer creates electronic waste."
           ]
         },
         {
@@ -9986,7 +9989,7 @@
             "title": "Speaker current, force and cone movement"
           },
           "coreExplanation": [
-            "Test pulse Forward Reverse Side section · one short pulse from rest Start at rest The coil is attached to the cone. In this side section the upper and lower wires are on opposite sides of one coil. The magnet stays fixed. For this winding, a forward pulse gives a force to the left, towards the front. Predict the effect of reversing only the current.",
+            "Test pulse Forward Reverse Side section · one short pulse from rest Start at rest The coil is attached to the cone. In this side section the upper and lower wires are on opposite sides of one coil. The magnet stays fixed. A forward pulse pushes left. Swapping the two leads at the coil reverses the current for that same pulse. Predict the new force.",
             "Test pulse Forward Reverse Wire cross-sections · ⊙ current out of the page · ⊗ current into the page Read the current direction The forward pulse sends current out of the page in the upper wire and into the page in the lower wire. The field arrows still point from N to S. From rest, will the coil first move left or right?",
             "Test pulse Forward Reverse Wire cross-sections · ⊙ current out of the page · ⊗ current into the page The force is towards the front With forward current, the field exerts a force to the left. The attached cone begins moving forwards and pushes the air. The dotted outline marks the rest position. Change the pulse. Which parts move, and which arrows stay fixed? A varying audio current drives repeated cone vibrations."
           ]
@@ -10019,7 +10022,7 @@
             "title": "Touchscreen coordinates and selection"
           },
           "coreExplanation": [
-            "Touch position Left pad Right pad Below both Capacitive · electrode grid Resistive · side view A finger changes capacitance on the electrode grid. Pressure on a resistive screen brings two conducting layers together. Predict the column and row at the cross.",
+            "Touch position Left pad Right pad Below both Capacitive · electrode grid Resistive · side view Capacitance measures the ability to store charge. A finger changes it at nearby grid electrodes. The controller senses where. On the resistive screen, pressure joins two conducting layers. Predict the column and row at the cross.",
             "Touch position Left pad Right pad Below both Capacitive · electrode grid Resistive · side view The grid locates the change in capacitance. A resistive controller measures voltages along both axes. Both report the same (x, y). LIGHT covers columns 0–1. FAN covers 4–5. Both use rows 0–1. Which pad is hit?",
             "Touch position Left pad Right pad Below both Capacitive · electrode grid Resistive · side view Software tests whether the coordinates lie inside a control. A touch in empty space runs neither action. Try another position and check both sensors."
           ]
@@ -10052,7 +10055,7 @@
             "title": "Virtual reality headset and viewpoint tracking"
           },
           "coreExplanation": [
-            "Head tracking Working Signal lost Displayed view · head faces forward · original viewpoint Give each eye its own view Screens inside a VR headset show the virtual scene through lenses. Slightly different left-eye and right-eye images provide depth cues. This diagram shows one view. Find the doorway. Predict where it will appear if you turn to face it.",
+            "Head tracking Working Signal lost Displayed view · head faces forward · original viewpoint Give each eye its own view Screens inside a VR headset show the virtual scene through lenses. Slightly different left-eye and right-eye images provide depth cues. This diagram shows one view. Someone speaks from the doorway on your right. Where should you see the door and hear the voice when you turn to face it?",
             "Head tracking Working Signal lost Displayed view · head turned right · original viewpoint Measure the movement A gyroscope senses rotation. An accelerometer measures acceleration. The processor uses tracking data to estimate the speed and direction of head movement. When tracking works, which way should the virtual camera turn?",
             "Head tracking Working Signal lost Displayed view · head turned right · updated viewpoint Render the updated scene The processor renders new views for the head’s orientation. The doorway is now near the centre and the stationary cube has moved left in the image. Switch the tracking condition. Find the cube and doorway again."
           ]
@@ -10069,7 +10072,7 @@
             "title": "Virtual reality input and output"
           },
           "coreExplanation": [
-            "Component Information or action Explain its use Gyroscope / accelerometer Rotation / acceleration of the headset The processor updates the estimated position or orientation and renders the appropriate view. Inward-facing camera, if fitted Images of the eye Software estimates gaze direction, for example to select an object while the head stays still. Displays and lenses A separate view for each eye The two views represent slightly different viewpoints and give a sense of depth. Explain a changed view. The gyroscope detects my turn. The processor updates the view and adjusts each speaker so voices seem to stay in place."
+            "Component Information or action Explain its use Gyroscope / accelerometer Rotation / acceleration of the headset The processor estimates movement and redraws the view. Inward-facing camera, if fitted Images of the eye Software tracks gaze to select an object without a head turn. Displays and lenses A separate view for each eye The two views represent slightly different viewpoints and give a sense of depth. Explain a changed view. I turn towards the voice on my right. The gyroscope detects my turn. The processor centres the doorway and adjusts both speakers so I hear the voice straight ahead."
           ]
         },
         {
@@ -10119,7 +10122,7 @@
           },
           "coreExplanation": [
             "Layer thickness 0.50 mm 0.25 mm Simplified cross-section · vertical scale enlarged Slice a digital model A designer supplies a 3D model from computer-aided design (CAD) software. Slicing software divides its height into horizontal cross-sections. Model height 1.50 mm. Divide by the chosen thickness to predict the layer count.",
-            "Layer thickness 0.50 mm 0.25 mm Simplified cross-section · vertical scale enlarged Trace one cross-section The nozzle extrudes heated plastic along x and y paths, starting at the base. A temperature sensor checks that the plastic is hot enough to flow without overheating. Identify the width and height of the first deposited layer.",
+            "Layer thickness 0.50 mm 0.25 mm Simplified cross-section · vertical scale enlarged Trace one cross-section The nozzle extrudes heated plastic along x and y paths, starting at the base. A temperature sensor checks that the plastic is hot enough to flow without overheating. Does the first layer follow the wide base or the narrow top? How thick is that layer?",
             "Layer thickness 0.50 mm 0.25 mm Simplified cross-section · vertical scale enlarged Raise the relative height After each layer, the nozzle and plate move apart by one layer height along the z axis. The next toolpath follows the shape of the next slice. Why would repeating the bottom outline on every pass give the wrong part?",
             "Layer thickness 0.50 mm 0.25 mm Simplified cross-section · vertical scale enlarged Complete the physical part The layers cool and bond. Here 3 layers × 0.50 mm = 1.50 mm. This is additive manufacturing because material is added in successive layers. Switch the layer thickness. What changes if the finished height stays fixed?"
           ]
@@ -10218,7 +10221,7 @@
           "coreExplanation": [
             "Operation Read Write Schematic · darker marks reflect less light here Position the optical head The disc spins rapidly. The optical head follows the spiral outwards from near the centre. A lens focuses the laser onto the spot between the brackets. Find the dark area between the brackets. Which part of the head will receive the reflected light?",
             "Operation Read Write Schematic · darker marks reflect less light here Sense reflected light A low-power laser illuminates the track. The detector senses changes in reflected light as different regions pass under the head. On a pressed disc, pits and lands produce the pattern. The dark regions here reflect less light. Where will the detector signal be lowest?",
-            "Operation Read Write Schematic · darker marks reflect less light here Recover the data The detector converts reflected light into an electrical signal. Drive electronics decode the changes in the signal to recover the stored bits. Match the low parts of the trace to the dark regions. A writer needs a recording layer. Pits on a pressed disc are fixed at manufacture."
+            "Operation Read Write Schematic · darker marks reflect less light here Recover the data The detector converts reflected light into an electrical signal. Drive electronics decode the changes in the signal to recover the stored bits. Pits on a pressed disc are fixed. Select Write for a recordable disc. Compare the spot before and after the strong pulse, then read it."
           ]
         },
         {
@@ -10236,7 +10239,7 @@
           },
           "coreExplanation": [
             "Operation Magnetic hard disk Solid-state flash Optical disc Select Seek to a circular track, then wait for the sector. Select electronic cell addresses. Spin the disc and position the head on the spiral track. Read Sense changes in magnetic field. Test whether the addressed cell conducts. Detect changes in reflected light. Write Change the surface magnetisation. Program charge states. Blocks can be erased electrically. Use laser energy to change a compatible recording layer. Describe a read. Give the positioning step, the change sensed and how the signal becomes data.",
-            "Flash memory How the parts work NAND and NOR Two flash array designs. NAND links cells in strings. NOR provides parallel paths to read individual locations. Floating gate Insulation traps electrons even when power is off. The stored charge changes the voltage needed for current to flow. Control gate An applied voltage controls conduction. At the test voltage, the circuit senses current to read a bit. Two-transistor design One transistor stores the bit and one selects the cell. Other designs can share selection circuitry. Try a camera card. Which gate keeps the charge while unplugged? Which gate receives the test voltage during a read?"
+            "Flash memory How the parts work Array · NAND and NOR Look across the block. NAND links cells in strings. NOR gives parallel paths to individual locations. Cell · Floating gate Zoom in on one cell. Insulation traps electrons even without power. Charge changes the voltage needed for current to flow. Cell · Control gate An applied voltage controls conduction. At the test voltage, the circuit senses current to read a bit. Cell · Two-transistor design In this design one transistor stores the bit and one selects the cell. Other designs can share selection circuitry. Try a camera card. Which gate keeps the charge while unplugged? Which gate receives the test voltage during a read?"
           ]
         },
         {
@@ -10696,7 +10699,7 @@
       ],
       "independentChecks": [
         {
-          "after": "flash-hardware",
+          "after": "flash-operation",
           "prompt": "A flash block contains a draft on page 0 and a final copy on page 1. The whole block must be erased. How can the final copy survive?"
         }
       ]
@@ -10933,7 +10936,7 @@
             "title": "Buffers: explain the speed mismatch"
           },
           "coreExplanation": [
-            "Step Technical statement Identify the mismatch Name the faster producer and slower consumer. Use the direction of transfer in the question. Place data in temporary storage The producer can do other work after sending a burst. Sensor samples can wait here for processing. Follow the data out The consumer takes data at its own rate. A full buffer can signal an interrupt to pause the sender. Worked answer An empty printer buffer can trigger an interrupt requesting another burst from the processor. A camera can buffer recent frames for rewind and overwrite the oldest frames as new ones arrive. A headset plays frames faster than they arrive. Which device should request more data, and when?"
+            "Step Technical statement Identify the mismatch Name the faster producer and slower consumer. Use the direction of transfer in the question. Place data in temporary storage The producer can do other work after sending a burst. Sensor samples can wait here for processing. Follow the data out The consumer reads at its own rate. An interrupt is a device signal requesting processor attention. A full buffer can signal the processor to pause sending. Worked answer An empty printer buffer can trigger an interrupt requesting another burst from the processor. A camera can buffer recent frames for rewind and overwrite the oldest frames as new ones arrive. A headset plays frames faster than they arrive. Which device should request more data, and when?"
           ]
         },
         {
@@ -10965,7 +10968,7 @@
             "title": "RAM and ROM compared"
           },
           "coreExplanation": [
-            "Compare RAM ROM family Normal operation Read and write current programs, readings or results. Read persistent instructions or data. Some types allow special updates. Power removed Ordinary SRAM and DRAM lose their contents. Programmed contents remain available. Digital camera Holds current image data while editing. Supplies firmware when the camera starts. Network router Holds current packets and working tables. Supplies persistent startup instructions. Worked answer A router changes its packet buffer repeatedly, so it uses writable RAM. Startup instructions must survive a power cut, so non-volatile firmware memory is suitable."
+            "Compare RAM ROM family Normal operation Read and write current programs, readings or results. Read persistent instructions or data. Some types allow special updates. Power removed Ordinary RAM loses its contents. Two common types are static RAM (SRAM) and dynamic RAM (DRAM). Programmed contents remain available. Digital camera Holds current image data while editing. Supplies firmware when the camera starts. Network router Holds current packets and working tables. Supplies persistent startup instructions. Worked answer A router changes its packet buffer repeatedly, so it uses writable RAM. Startup instructions must survive a power cut, so non-volatile firmware memory is suitable."
           ]
         },
         {
@@ -11048,7 +11051,7 @@
             "title": "SRAM and DRAM: choose for the device"
           },
           "coreExplanation": [
-            "Compare Static RAM Dynamic RAM After a write Linked inverters form a latch that holds one bit. A capacitor stores the bit as a charge level. As time passes Powered feedback holds the bit without refresh. Charge leaks. Refresh restores the charge before the bit is lost. Access and cost Typically faster access and more expensive per bit. Typically slower access and cheaper per bit. Capacity in the same area More circuitry per bit; lower density. Fewer transistors per bit, higher density. Worked answer Fast SRAM reduces cache delays. More RAM keeps active programs and data resident, reducing virtual memory paging to slower storage. How does this help a busy photo editor?"
+            "Compare Static RAM Dynamic RAM After a write Linked inverters form a latch that holds one bit. A capacitor stores the bit as a charge level. As time passes Powered feedback holds the bit without refresh. Charge leaks. Refresh restores the charge before the bit is lost. Access and cost Typically faster access and more expensive per bit. Typically slower access and cheaper per bit. Capacity in the same area More circuitry per bit; lower density. Fewer transistors per bit, higher density. Worked answer Fast SRAM cuts cache delays. When open photos fill RAM, the system may move parts to slower storage and read them back later. This is paging. How could more RAM reduce the wait when switching photos?"
           ]
         },
         {
@@ -11065,7 +11068,7 @@
             "title": "PROM, EPROM and EEPROM: change a stored setting"
           },
           "coreExplanation": [
-            "↓ EPROM · the round window admits ultraviolet light A calibration value must survive power loss. PROM (programmable ROM) can be programmed once. Permanent links in a fuse-based chip encode the bits. EPROM (erasable programmable ROM) is normally removed, erased as a whole with ultraviolet light through the window, then programmed again. EEPROM (electrically erasable programmable ROM) can be erased and rewritten electrically, including while installed in a suitable circuit."
+            "↓ EPROM · the round window admits ultraviolet light An empty scale reads 2 g. Store a correction that survives shutdown and can change after sealing. PROM (programmable ROM) can be programmed once. Permanent links in a fuse-based chip encode the bits. EPROM (erasable programmable ROM) is normally removed, erased as a whole with ultraviolet light through the window, then programmed again. EEPROM (electrically erasable programmable ROM) can be erased and rewritten electrically, including while installed in a suitable circuit."
           ]
         },
         {
@@ -11706,7 +11709,7 @@
           },
           "coreExplanation": [
             "Cold room · probe in air Seat · pad under load Conveyor · beam blocked Microphone · vibrating diaphragm Point to each sensor. Which could detect a load on a tray? An infrared proximity sensor can detect a nearby object by reflected light. Which scene uses a beam instead?",
-            "Sensor What changes? Possible decision Temperature Air temperature at the probe 9 °C exceeds the 6 °C limit. Pressure Pressure on the seat pad A pressed pad can indicate an occupied seat. Infra-red (IR) Light reaching the receiver Count a parcel as it interrupts a beam. Sound Air pressure at the diaphragm Speech software can recognise a stop command. Light sensor Visible light intensity Switch on lamps below a daylight threshold. Check. A gallery logs fading daylight and counts visitors entering. Choose a sensor for each. If a beam stays blocked, when should the count increase?"
+            "Sensor What changes? Possible decision Temperature Air temperature at the probe 9 °C exceeds the 6 °C limit. Pressure Pressure on the seat pad A pressed pad can indicate an occupied seat. Infra-red (IR) Light reaching the receiver Count a parcel as it interrupts a beam. Sound Air pressure at the diaphragm Speech software can recognise a stop command. Light sensor Visible light intensity Switch on lamps below a daylight threshold. Check. A gallery logs fading daylight and counts visitors. Choose two sensors. Sample the entrance beam repeatedly. Clear → blocked → blocked → clear → blocked. Count only each change from clear to blocked. How many visitors, assuming a gap between them?"
           ]
         },
         {
@@ -11721,7 +11724,7 @@
             "title": "Sensors, actuators and a controller"
           },
           "coreExplanation": [
-            "Water tank · just switched on Part Input Output Sensor Water at 19&nbsp;°C Signal for 19&nbsp;°C Controller 19&nbsp;°C, target 20&nbsp;°C Heater ON command Actuator Power on Heat enters the water. An ADC digitises the probe signal. A motor actuator turns electrical energy into movement, for example pushing an item off a conveyor. Predict. A motor opens a hot-water valve. If it jams, does the OPEN command prove that the water warmed?"
+            "Water tank · just switched on Part Input Output Sensor Water at 19&nbsp;°C Signal for 19&nbsp;°C Controller 19&nbsp;°C, target 20&nbsp;°C Heater ON command Actuator Power on Heat enters the water. An ADC digitises the probe signal. An actuator turns a control command into a physical change, here heating the water. Predict. Replace the heater with a motorised hot-water valve. If the valve jams, does OPEN prove the water warmed?"
           ]
         },
         {
@@ -11781,7 +11784,7 @@
             "title": "Monitoring and control systems compared"
           },
           "coreExplanation": [
-            "Question Monitoring Closed-loop control What is sensed? A sensor measures a physical condition. A sensor measures the condition being regulated. What happens to the reading? The system can display it, log it or give a warning. The controller compares it with a rule and commands an actuator. What changes next? A warning leaves correction to a person. No actuator regulates the measured condition. The action can change the condition. A fresh measurement guides the next action. Justify the classification. A wildlife sensor starts a camera. It monitors animal movement because filming leaves the movement unchanged. It also controls recording by switching the camera on automatically. Which variable is being controlled?"
+            "Question Monitoring Closed-loop control What is sensed? A sensor measures a physical condition. A sensor measures the condition being regulated. What happens to the reading? The system can display it, log it or give a warning. The controller compares it with a rule and commands an actuator. What changes next? A warning leaves correction to a person. No actuator regulates the measured condition. The action can change the condition. A fresh measurement guides the next action. Justify the classification. A camera monitors animal movement and controls recording automatically. Filming does not regulate movement. In the tank, heating changes the next temperature reading. Which is closed-loop control of the measured condition?"
           ]
         }
       ],
@@ -11961,7 +11964,7 @@
       ],
       "independentChecks": [
         {
-          "after": "monitoring-control",
+          "after": "feedback-rule",
           "prompt": "A tank controller opens an inlet below 20 cm, closes it at or above 30 cm and holds its state in between. The latest reading is 25 cm and the valve was open. Give the next state and explain why the level is sampled again."
         }
       ]
@@ -12487,7 +12490,7 @@
           "coreExplanation": [
             "A single pressed track button is enough; pressing both also counts. Which condition must hold for every choice of track?",
             "Try H = 0, A = 0, B = 1. A recording must stay off because the headphones are disconnected.",
-            "A third track button C would extend the group to ((A OR B) OR C). To require all three track buttons instead, use ((A AND B) AND C)."
+            "Add a third button C. For any button, T = (A OR B) OR C. To require all three, T = (A AND B) AND C. Both rules still need headphones, so P = H AND T."
           ]
         },
         {
@@ -13479,7 +13482,7 @@
             "title": "General-purpose and special-purpose registers"
           },
           "coreExplanation": [
-            "Register What the CPU keeps there How its use can change General-purpose R1 A temporary value chosen by a program. Real CPUs may have several. Many instructions can use R1 for a total or count. Special-purpose PC The address of the next instruction to fetch. It tracks execution state. A jump changes the address, but the role stays fixed. Special-purpose CIR The instruction being decoded and executed. It retains the instruction even when MDR is reused to fetch its data. In the basic model (4.1), ACC is special-purpose because it receives ALU results. The example instruction set (4.2–4.3) assumes one general-purpose register, ACC. During LDD 5, which register holds the current instruction?"
+            "Register What the CPU keeps there How its use can change General-purpose R1 A temporary value chosen by a program. Real CPUs may have several. Many instructions can use R1 for a total or count. Special-purpose PC Program Counter: address of the next instruction to fetch. It tracks execution state. A jump changes the address, but the role stays fixed. Special-purpose CIR Current Instruction Register: instruction being decoded and executed. It retains the instruction even when MDR is reused to fetch its data. In the basic model (4.1), ACC is special-purpose. It receives results from the Arithmetic and Logic Unit (ALU). The example instruction set (4.2–4.3) gives programs one general-purpose register, ACC, for working values. Which model does the question use?"
           ]
         },
         {
@@ -14225,7 +14228,7 @@
         {
           "after": "register-summary",
           "objective": "S4.02.A05",
-          "prompt": "ACC contains 6 and ADD #4 runs. What does ACC now hold?"
+          "prompt": "ACC contains 6. In ADD #4, #4 means the number 4 itself, not a memory address. What does ACC hold after the addition?"
         },
         {
           "after": "register-summary",
@@ -14543,7 +14546,7 @@
             "title": "Explaining processor performance"
           },
           "coreExplanation": [
-            "Factor How to link the property to the workload Processor type / cores One vector add can replace four scalar adds. Independent tasks can share work across cores. Sequential software leaves extra cores idle. Parallel costs Communication and slow shared memory delay cores. Excess heat can damage components. Tasks waiting indefinitely for each other cause deadlock. Clock / data bus More cycles per second shorten a fixed workload. A wider bus can move the same block in fewer transfers. Cache / RAM A larger cache can save slower RAM reads on reuse. More address lines select more locations. More RAM keeps more applications resident, reducing disk access. Can a faster clock solve deadlock? When comparing processors, check other differences too, such as a GPU handling graphics."
+            "Factor How to link the property to the workload Processor type / cores One vector add can replace four scalar adds. Independent tasks can share work across cores. Sequential software leaves extra cores idle. Parallel costs Communication and shared memory can delay cores. Excess heat can damage components. Clock / data bus More cycles per second shorten a fixed calculation. A wider bus needs fewer transfers. Cache / RAM A larger cache can save slower RAM reads on reuse. More address lines select more locations. More RAM keeps more applications resident, reducing disk access. One core waits while another prepares the key. In deadlock, A holds the printer and needs the scanner. B holds the scanner and needs the printer. Neither releases its device. Which wait could a faster clock shorten? Compare a GPU for graphics."
           ]
         },
         {
@@ -14575,7 +14578,7 @@
             "title": "High-Definition Multimedia Interface (HDMI)"
           },
           "coreExplanation": [
-            "1 Enlarge HDMI Type A socket · marked on the device Enlarge Matching plug · tapered shell and contact rows HDMI has high bandwidth for high-resolution screens. A single cable streams digital audio and uncompressed video. Conventional links use Transition-Minimized Differential Signalling (TMDS), which helps reject interference. Check the supported resolution and refresh rate at both ends."
+            "1 Enlarge HDMI Type A socket · marked on the device Enlarge Matching plug · tapered shell and contact rows HDMI has high bandwidth for high-resolution screens. A single cable streams digital audio and uncompressed video. Check resolution and refresh rate at both ends. With Transition-Minimized Differential Signalling (TMDS), the receiver compares two wires. Equal interference raises both voltages, e.g. 3.0 and 2.6 V become 3.1 and 2.7 V. The difference stays 0.4 V."
           ]
         },
         {
@@ -16116,7 +16119,7 @@
             "title": "How to explain a two-pass assembler"
           },
           "coreExplanation": [
-            "Stage What to write Pass 1 Scan each source line, remove unnecessary spaces and record each label with its address in a symbol table. Count each instruction or data word using the stated location rule. Pass 2 Read the source lines again. Look up each symbolic operand, encode the opcode and resolved operand, and produce machine code for the target processor. Explain a forward reference An instruction can use a label before its definition. The completed table supplies its address on the second pass. Worked answer “With origin 10, FIRST is at 14. On pass 2 the assembler replaces FIRST in LDD FIRST with 14 and encodes LDD 14.”"
+            "Stage What to write Pass 1 Scan each source line, remove unnecessary spaces and record each label with its address in a symbol table. Count each instruction or data word using the stated location rule. Pass 2 Read the source lines again. Look up each symbolic operand, encode the opcode and resolved operand, and produce machine code for the target processor. The emitted words form the object code. Explain a forward reference An instruction can use a label before its definition. The completed table supplies its address on the second pass. Worked answer “With origin 10, FIRST is at 14. On pass 2 the assembler replaces FIRST in LDD FIRST with 14 and encodes LDD 14.”"
           ]
         }
       ],
@@ -18572,8 +18575,8 @@
             "Process State Saved position Editor Waiting Line 2 Player Ready — Core now executing OS 2 events · The editor requests input. The OS saves where to resume while the editor waits.",
             "Process State Saved position Editor Waiting Line 2 Player Running — Core now executing Player 3 events · The scheduler runs the player. The core can do useful work while the editor waits.",
             "Process State Saved position Editor Ready Line 2 Player Running — Core now executing Player 4 events · A device interrupt signals that input has arrived. The editor is ready. Who still has the core?",
-            "Process State Saved position Editor Ready Line 2 Player Ready Line 5 Core now executing OS 5 events · The OS saves the player’s position. It can also let processes exchange data via a shared buffer while protecting their private memory.",
-            "Process State Saved position Editor Running Resumed at 2 Player Ready Line 5 Core now executing Editor 6 events · The scheduler selects the editor and restores its saved state. It resumes at line 2."
+            "Process State Saved position Editor Ready Line 2 Player Ready Line 5 Core now executing OS 5 events · The player’s time slice ends. The OS saves line 5 as the next line to run when the player resumes.",
+            "Process State Saved position Editor Running Resumed at 2 Player Ready Line 5 Core now executing Editor 6 events · The scheduler restores the editor at line 2. Separate example: to send a sound clip to the player, an editor can use a shared buffer. Other memory stays private."
           ]
         },
         {
@@ -19096,8 +19099,8 @@
             "title": "Disk formatter"
           },
           "coreExplanation": [
-            "Partitioning divides a disk into regions. Formatting sets up a file system on a volume. This volume has six data blocks and separate space for file records.",
-            "1 · 2 · 3 · 4 · 5 · 6 · Directory First part · A Next part · B None — — Allocation · None Application · — 0 operations · These six blocks already exist. There is no file system to organise named files yet.",
+            "Partitioning divides a disk into regions. Here one region forms a volume the OS can use separately. Formatting sets up its file system.",
+            "1 · 2 · 3 · 4 · 5 · 6 · Directory First part · A Next part · B None — — Allocation · None Application · — 0 operations · This region already has six data blocks and space for file records. Which records must the formatter create?",
             "1 · 2 · 3 · 4 · 5 · 6 · Directory First part · A Next part · B Empty — — Allocation · All free Application · — 1 operation · Run the formatter. It creates an empty directory and allocation map. Formatting an old volume can lose files without securely erasing every byte.",
             "1 · 2 A 3 · 4 · 5 B 6 · Directory First part · A Next part · B bird.img Block 2 Block 5 Allocation · 2 and 5 used Application · — 2 operations · Save bird.img. File management allocates two blocks and stores the two parts of the image.",
             "1 · 2 A 3 · 4 · 5 B 6 · Directory First part · A Next part · B bird.img Block 2 Block 5 Allocation · 2 and 5 used Application · File open 3 operations · Open bird.img. Look up the addresses in its record. Which block will the application read first?",
@@ -19132,8 +19135,8 @@
             "title": "Defragmentation software"
           },
           "coreExplanation": [
-            "File A starts in three separate blocks on a magnetic hard disk (HDD). Each step moves one part into a free block (·).",
-            "1 A1 2 · 3 B1 4 A2 5 · 6 A3 File part A1 A2 A3 B1 Block 1 4 6 3 Blocks moved · 0 Free blocks · 2 / 6 Start with A split across positions 1, 4 and 6. Where can A2 go now?",
+            "On this magnetic hard disk (HDD), keep A1 in block 1. Put A1, A2 and A3 next to each other in order. Move one part at a time to a free block (·).",
+            "1 A1 2 · 3 B1 4 A2 5 · 6 A3 File part A1 A2 A3 B1 Block 1 4 6 3 Blocks moved · 0 Free blocks · 2 / 6 Which free block immediately follows A1? What occupies the place A3 will need?",
             "1 A1 2 A2 3 B1 4 · 5 · 6 A3 File part A1 A2 A3 B1 Block 1 2 6 3 Blocks moved · 1 Free blocks · 2 / 6 Move A2 from 4 to 2. Which block must move next to make A contiguous?",
             "1 A1 2 A2 3 · 4 B1 5 · 6 A3 File part A1 A2 A3 B1 Block 1 2 6 4 Blocks moved · 2 Free blocks · 2 / 6 Move B1 from 3 to 4. Which block must move next to make A contiguous?",
             "1 A1 2 A2 3 A3 4 B1 5 · 6 · File part A1 A2 A3 B1 Block 1 2 3 4 Blocks moved · 3 Free blocks · 2 / 6 Move A3 from 6 to 3. A now occupies adjacent positions. Its three parts contain the same bytes."
@@ -19166,7 +19169,7 @@
             "title": "Disk contents analysis and disk repair"
           },
           "coreExplanation": [
-            "Which report calls for a repair? Space used · 100 GB 70 25 5 Read test · one faulty sector Evidence Nearly full volume File read error Observation 70 GB media, 25 GB other files, 5 GB free. One sector (a storage unit) cannot be read. Action An analyser totals space by file or folder. A repair utility checks for faults, marks bad sectors and tries to recover data. Why use it? The user sees which files to review first. Recovered data or a corrected record may make a file usable. If repair cannot recover the data, which earlier copy could help?"
+            "Check the space totals. Which report calls for a repair? 100 GB total · 95 GB used · 5 GB free 70 25 5 Read test · one faulty sector Evidence Nearly full volume File read error Observation 70 GB media, 25 GB other files, 5 GB free. One sector (a storage unit) cannot be read. Action An analyser totals space by file or folder. A repair utility checks for faults, marks bad sectors and tries to recover data. Why use it? The user sees which files to review first. Recovered data or a corrected record may make a file usable. If repair cannot recover the data, which earlier copy could help?"
           ]
         },
         {
@@ -19302,7 +19305,7 @@
             "title": "Program libraries · reusing tested routines"
           },
           "coreExplanation": [
-            "Developer decision Consequence Import a tested square-root routine Existing tests increase confidence. Calling SQRT saves coding and testing time. Share one documented routine Teams reuse one calculation. A specialist can exploit features of another language through a compatible interface. Read its documented inputs and result SQRT(Area) is easy to read and can replace a calculation the developer cannot implement. Test the call inside the app A library may be unsuitable, buggy or infected. Check its source and test that 81 cm² gives 9 cm. Explain one benefit of sharing the routine. Why should every app test it after an update?"
+            "Developer decision Consequence Import a tested square-root routine Existing tests increase confidence. Calling SQRT saves coding and testing time. Share one documented routine SQRT takes a non-negative number and returns a number. A library in another language needs a compatible interface so the app can pass the input and use the result. Read its documented inputs and result SQRT(Area) is easy to read and can replace a calculation the developer cannot implement. Test the call inside the app A library may be unsuitable, buggy or infected. Check its source and test that 81 cm² gives 9 cm. Explain one benefit of sharing the routine. Why should every app test it after an update?"
           ]
         },
         {
@@ -19335,7 +19338,7 @@
             "title": "Dynamic Link Library (DLL) files"
           },
           "coreExplanation": [
-            "A build prepares an application file that can run, called an executable. Two apps, Map and Guide, both need a routine called Label to print a room name. Installed file Routine copied into each app Routine in a separate DLL Map app Map code + Label code Map code → calls Label Guide app Guide code + Label code Guide code → calls Label Room.dll — One compiled copy of Label Trace both calls to one DLL. Loading it only when needed can save RAM. The supplier can maintain it for both apps."
+            "A build prepares an application file that can run, called an executable. Two apps, Map and Guide, both need a routine called Label to print a room name. Installed file Routine copied into each app Routine in a separate DLL Map app Map code + Label code Map code → calls Label Guide app Guide code + Label code Guide code → calls Label Room.dll — One compiled copy of Label On disk, one DLL replaces two copies of Label. At run time, Map and Guide can share its read-only code in RAM. Loading it only on demand also saves RAM when neither app needs it."
           ]
         },
         {
@@ -20021,7 +20024,7 @@
             "title": "Why a program needs a translator"
           },
           "coreExplanation": [
-            "Three trips cost 2 each. The source file holds instructions a programmer can read. The CPU needs machine code for its instruction set. Source editor · fare.c #include &lt;stdio.h&gt; int main(void) { int trips = 3; printf(\"%d\\n\", trips * 2); } printf displays the calculated fare. Terminal · on the target computer Build $ cc fare.c -o fare The native compiler toolchain builds the executable file fare . No fare is displayed. Run $ ./fare 6 Point to the command that translates the program. Which command makes the CPU execute the built program and display its result?"
+            "Three trips cost 2 each. The source file holds instructions a programmer can read. The CPU needs machine code for its instruction set. Source editor · fare.c #include &lt;stdio.h&gt; int main(void) { int trips = 3; printf(\"%d\\n\", trips * 2); } When the program runs, printf displays 3 × 2. Terminal · on the target computer Build $ cc fare.c -o fare The $ is a prompt. The compiler reads fare.c and builds the executable fare . Nothing prints yet. Run $ ./fare Start that file. Output: 6 Point to the command that translates the program. Which command makes the CPU execute the built program and display its result?"
           ]
         },
         {
@@ -20103,7 +20106,7 @@
             "title": "Interpreter · reading a loop"
           },
           "coreExplanation": [
-            "The source 1 Count ← 0 2 Total ← 0 3 WHILE Count &lt; Limit 4 Total ← Total + 2 5 Count ← Count + 1 6 ENDWHILE 7 OUTPUT Total Follow the next line Count records completed additions. Total holds their sum. Limit is an input set before the run. At line 3, test whether Count is smaller than Limit. True enters line 4. False goes straight to line 7. Line 6 takes you back to the test. Only line 7 prints a value. If Limit is zero, which line follows the first test? If it is two, which assignment happens first?"
+            "The source 1 Count ← 0 2 Total ← 0 3 WHILE Count &lt; Limit 4 Total ← Total + 2 5 Count ← Count + 1 6 ENDWHILE 7 OUTPUT Total Follow the next line Count records completed additions. Total holds their sum. Limit is an input set before the run. At line 3, test whether Count is smaller than Limit. True enters line 4. False goes straight to line 7. Line 6 takes you back to the test. Only line 7 prints a value. If Limit is zero, which line follows the first test? If Limit is two, which assignment runs next after the first true test at line 3?"
           ]
         },
         {
@@ -20353,16 +20356,16 @@
             "title": "Java console · bytecode on two hosts"
           },
           "coreExplanation": [
-            "A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host. Score.java · print statement System.out.println(7); Compiler output — Same class file Host A · x86 CPU Host B · ARM CPU Installed copy — — Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — What will the Java compiler produce when it translates Score.java?",
-            "A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host. Score.java · print statement System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy — — Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — The class file contains portable bytecode. Copy the identical file to both computers.",
-            "A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host. Score.java · print statement System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — Predict each result when both hosts try to launch their copy.",
-            "A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host. Score.java · print statement System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM No JVM Last launch Ran v1 Could not start Console output 7 — Host A’s JVM interpreted the bytecode for its CPU. What software does Host B need?",
-            "A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host. Score.java · print statement System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Could not start Console output 7 — The copy on B still has the same bytes. Predict what happens when B retries.",
-            "A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host. Score.java · print statement System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 Which file will change when the author edits the print statement?",
-            "A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host. Score.java · print statement System.out.println(9); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 The source now says 9. What will the compiler produce if you rebuild it?",
-            "A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host. Score.java · print statement System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 The new build exists at the developer’s computer. Which copies must be replaced at the kiosks?",
-            "A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host. Score.java · print statement System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v2 Score.class · v2 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 Both hosts have version 2. Predict their outputs on the next launch.",
-            "A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host. Score.java · print statement System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v2 Score.class · v2 Host software Compatible JVM Compatible JVM Last launch Ran v2 Ran v2 Console output 9 9 Both consoles now show 9. Identify the compile, copy and run actions that carried the edit to the users."
+            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output — Same class file Host A · x86 CPU Host B · ARM CPU Installed copy — — Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — What will the Java compiler produce when it translates Score.java?",
+            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy — — Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — The class file contains portable bytecode. Copy the identical file to both computers.",
+            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM No JVM Last launch Waiting Waiting Console output — — Predict each result when both hosts try to launch their copy.",
+            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM No JVM Last launch Ran v1 Could not start Console output 7 — Host A’s JVM interpreted the bytecode for its CPU. What software does Host B need?",
+            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Could not start Console output 7 — The copy on B still has the same bytes. Predict what happens when B retries.",
+            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(7); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 Which file will change when the author edits the print statement?",
+            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 7 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 The source now says 9. What will the compiler produce if you rebuild it?",
+            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v1 Score.class · v1 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 The developer has built v2. Both kiosks still have v1. Which files must be replaced?",
+            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v2 Score.class · v2 Host software Compatible JVM Compatible JVM Last launch Ran v1 Ran v1 Console output 7 7 Both hosts have version 2. Predict their outputs on the next launch.",
+            "A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode. Developer · Score.java System.out.println(9); Compiler output Score.class · prints 9 Same class file Host A · x86 CPU Host B · ARM CPU Installed copy Score.class · v2 Score.class · v2 Host software Compatible JVM Compatible JVM Last launch Ran v2 Ran v2 Console output 9 9 Both consoles now show 9. Identify the compile, copy and run actions that carried the edit to the users."
           ]
         },
         {
@@ -20577,7 +20580,7 @@
       "independentChecks": [
         {
           "after": "java-console",
-          "prompt": "Both kiosks have version 1. Only kiosk A receives the rebuilt class that prints 12 instead of 5. Predict the next run."
+          "prompt": "Both kiosks have compatible JVMs and run version 1, which prints 5. Only kiosk A replaces its installed class with version 2, which prints 12. Predict the next output at each kiosk."
         }
       ]
     },
@@ -20745,7 +20748,7 @@
             "title": "Integrated Development Environment (IDE)"
           },
           "coreExplanation": [
-            "An IDE combines editing, translation and debugging. The bill should use Price. Execution is paused before line 3. Bill project · paused Source editor · Bill 1 Fee ← 2 2 Cost ← Quantity * Fee 3 OUTPUT Cost Line 2 stored Cost. Line 3 has not run. Debugger · variables Name Value Quantity 3 Price 4 Fee 2 Cost 6 Build report · Translation succeeded. No syntax errors. The build succeeded. Why is Cost 6? What would Quantity × Price give?"
+            "An IDE combines editing, translation and debugging. Bill needs the cost of 3 items at 4 each. The fee of 2 is a separate charge. Bill project · paused Source editor · Bill 1 Fee ← 2 2 Cost ← Quantity * Fee 3 OUTPUT Cost Line 2 stored Cost. Line 3 has not run. Debugger · variables Name Value Quantity 3 Price 4 Fee 2 Cost 6 Build report · Translation succeeded. No syntax errors. The build succeeded. Why is Cost 6? What would Quantity × Price give?"
           ]
         },
         {
@@ -21246,7 +21249,7 @@
             "title": "Security, privacy and integrity compared"
           },
           "coreExplanation": [
-            "Property What to look for English answer Data security Access, change, loss or damage Protect data against unauthorised access or alteration, and against loss or damage. Data privacy Who may receive or use personal information? Disclose personal information only to authorised recipients. Respect the permitted use. Data integrity Does the record still represent the original fact? Keep data accurate, complete, consistent and up to date during storage, processing and transfer. Worked answer The recipient had no permission to see the phone number. Giving them an accurate copy still breached the owner’s privacy."
+            "Property What to look for English answer Data security Access, change, loss or damage Protect data against unauthorised access or alteration, and against loss or damage. Data privacy Who may receive or use personal information? Disclose personal information only to authorised recipients. Respect the permitted use. Data integrity Does the record still represent the original fact? Keep data accurate, complete, consistent and up to date during storage, processing and transfer. Worked answer Access controls blocked the stranger. Sending Mira’s correct time to an advertiser without consent breached privacy. Changing 14:50 to 04:50 damaged the register’s integrity."
           ]
         },
         {
@@ -21278,7 +21281,7 @@
             "title": "Data security and computer system security"
           },
           "coreExplanation": [
-            "Protect What could happen? What the protection achieves The system Malware damages the software on a stand-alone PC. Scan and isolate detected malware so the computer can continue running safely. The data A readable copy leaves a network server. Encrypt the file so an unauthorised recipient cannot read the intercepted copy without the key. Both together A working machine can disclose data. A protected file can sit on a failed machine. Protect access to the data and keep the service able to process it. Worked answer The dispatcher needs both the correct route file and a working route service. A backup can restore a lost file, but the service must also be made usable."
+            "Protect What could happen? What the protection achieves The system Malware (harmful software) stops RouteDesk printing passes on the stand-alone PC. Scan and isolate detected malware so the computer can continue running safely. The data A readable copy of Routes.csv leaves a network server. Encrypt the file. This turns readable data into a form that needs the right key to read. Both together A working machine can disclose data. A protected file can sit on a failed machine. Protect access to the data and keep the service able to process it. Worked answer The dispatcher needs both the correct route file and a working route service. A backup can restore a lost file, but the service must also be made usable."
           ]
         }
       ],
@@ -21645,7 +21648,7 @@
             "title": "Biometrics · face, fingerprint and iris"
           },
           "coreExplanation": [
-            "Method Feature compared Facial recognition Train a model on many face images to recognise features. A camera captures a new face. The model extracts its features and compares them with the enrolled template. Fingerprint recognition Patterns of ridges in a fingertip. Iris recognition Patterns in the coloured ring around the pupil. A model estimates a match probability of 0.91. The minimum is 0.95. Would the system accept the user? Could it reject the real owner?"
+            "Method Feature compared Facial recognition Train a model on many face images to recognise features. A camera captures a new face. The model extracts its features and compares them with the enrolled template. Fingerprint recognition Patterns of ridges in a fingertip. Iris recognition Patterns in the coloured ring around the pupil. The reader expressed the share of matching features as a score out of 100. A different model estimates a match probability of 0.91 on a 0–1 scale. Its minimum is 0.95. Accept or reject? Could it reject the real owner?"
           ]
         },
         {
@@ -21663,7 +21666,7 @@
             "title": "Accounts, passwords, biometrics and access rights"
           },
           "coreExplanation": [
-            "Method Action Consequence User account Identify a distinct user and bind that identity to permissions. The system can apply that user’s rights. Password Check the supplied secret for the claimed account. Reject login if the secret is wrong. Biometrics Compare fresh physical features with an enrolled template. Accept the identity claim when the features match closely enough. Access rights Check the identified user’s rights for this file or table and operation. A read-only user may view it. Changing or deleting it requires the relevant permission. Worked answer The assistant can sign in with her fingerprint. Her account has read-only rights, so the system rejects her attempt to change the timetable."
+            "Method Action Consequence User account Identify a distinct user and bind that identity to permissions. The system can apply that user’s rights. Password Check the supplied secret for the claimed account. Reject login if the secret is wrong. Biometrics Compare fresh physical features with an enrolled template. Rejecting the real user is false rejection. Accepting an impostor is false acceptance. Access rights Check the identified user’s rights for this file or table and operation. A read-only user may view it. Changing or deleting it requires the relevant permission. Worked answer The assistant can sign in with her fingerprint. Her account has read-only rights, so the system rejects her attempt to change the timetable."
           ]
         },
         {
@@ -21699,11 +21702,11 @@
             "title": "Public and private keys · who owns the pair?"
           },
           "coreExplanation": [
-            "The teacher must send mark 46 privately. The office owns a public key O1.pub and its matching private key O1.priv. Teacher No key yet Mark 46 Network Idle No traffic Office O1.pub O1.priv Waiting Which office key can be copied to the teacher while the decryption key stays at the office? Try shared-key encryption Choose which key to share Choose the encryption and decryption keys",
-            "The teacher must send mark 46 privately. The office owns a public key O1.pub and its matching private key O1.priv. Teacher O1.pub Trusted copy Mark 46 Network O1.pub Key copy Office O1.pub O1.priv Waiting The teacher holds a copy of the office public key. Which private key still matches it? Try shared-key encryption Choose which key to share Choose the encryption and decryption keys",
-            "The teacher must send mark 46 privately. The office owns a public key O1.pub and its matching private key O1.priv. Teacher O1.pub Trusted copy Mark 46 Encrypted C7 Network Idle No traffic Office O1.pub O1.priv Waiting The teacher used the office public key to encrypt a copy of 46. What should cross the network? Try shared-key encryption Choose which key to share Choose the encryption and decryption keys",
-            "The teacher must send mark 46 privately. The office owns a public key O1.pub and its matching private key O1.priv. Teacher O1.pub Trusted copy Mark 46 Encrypted C7 Network C7 Ciphertext Office O1.pub O1.priv Received C7 Both ends now hold C7. Which local office key can recover the mark? Try shared-key encryption Choose which key to share Choose the encryption and decryption keys",
-            "The teacher must send mark 46 privately. The office owns a public key O1.pub and its matching private key O1.priv. Teacher O1.pub Trusted copy Mark 46 Encrypted C7 Network Idle No traffic Office O1.pub O1.priv Received C7 Recovered 46 Only the office needed the private key. The teacher used a trusted public copy. C7 is a classroom ciphertext label. Try shared-key encryption Choose which key to share Choose the encryption and decryption keys"
+            "A teacher sends mark 46 privately. C7 will stand for its encrypted form. The office owns the key pair O1.pub and O1.priv. Teacher No key yet Mark 46 Network Idle No traffic Office O1.pub O1.priv Waiting Which office key can be copied to the teacher while the decryption key stays at the office? Try shared-key encryption Choose which key to share Choose the encryption and decryption keys",
+            "A teacher sends mark 46 privately. C7 will stand for its encrypted form. The office owns the key pair O1.pub and O1.priv. Teacher O1.pub Trusted copy Mark 46 Network O1.pub Key copy Office O1.pub O1.priv Waiting The teacher gets the office public key from a verified school directory. Which private key matches it? Try shared-key encryption Choose which key to share Choose the encryption and decryption keys",
+            "A teacher sends mark 46 privately. C7 will stand for its encrypted form. The office owns the key pair O1.pub and O1.priv. Teacher O1.pub Trusted copy Mark 46 Encrypted C7 Network Idle No traffic Office O1.pub O1.priv Waiting The teacher used the office public key to encrypt a copy of 46. What should cross the network? Try shared-key encryption Choose which key to share Choose the encryption and decryption keys",
+            "A teacher sends mark 46 privately. C7 will stand for its encrypted form. The office owns the key pair O1.pub and O1.priv. Teacher O1.pub Trusted copy Mark 46 Encrypted C7 Network C7 Ciphertext Office O1.pub O1.priv Received C7 Both ends now hold C7. Which local office key can recover the mark? Try shared-key encryption Choose which key to share Choose the encryption and decryption keys",
+            "A teacher sends mark 46 privately. C7 will stand for its encrypted form. The office owns the key pair O1.pub and O1.priv. Teacher O1.pub Trusted copy Mark 46 Encrypted C7 Network Idle No traffic Office O1.pub O1.priv Received C7 Recovered 46 Only the office needed the private key. The teacher used a trusted public copy. C7 is a classroom ciphertext label. Try shared-key encryption Choose which key to share Choose the encryption and decryption keys"
           ]
         },
         {
@@ -21734,7 +21737,7 @@
             "title": "Digital signatures · why sign a readable message?"
           },
           "coreExplanation": [
-            "These public notices carry the same instruction number and printed sender name. A ferry crew sees only the copy on the right. Dock office · approved original Order F-12 From Dock Load at Bay 4 Ferry bridge · received copy Order F-12 From Dock Load at Bay 7 How can the crew check which instruction the dock approved? A hash gives a short value called a digest. Anyone can hash a changed instruction. Signing ties the original digest to the dock’s private key."
+            "The loading bay can be public. Now the ferry crew must check who approved the instruction. They see only the copy on the right. Dock office · approved original Order F-12 From Dock Load at Bay 4 Ferry bridge · received copy Order F-12 From Dock Load at Bay 7 A hash gives a short value called a digest. Anyone can hash a changed instruction, so the digest alone cannot identify the sender. The dock signs with its private key. Which key should the crew use to verify the signature?"
           ]
         },
         {
@@ -21803,10 +21806,10 @@
           },
           "coreExplanation": [
             "Destination port 443 22",
-            "A firewall checks traffic against rules. Test the same request against two independent policies. Boundary Web server Admin server Policy Allow 443 only Allow 22 only Request Waiting Waiting Rule hit — — Receipt Pending Pending Predict which server can receive this request. Try the single-server firewall",
-            "A firewall checks traffic against rules. Test the same request against two independent policies. Boundary Web server Admin server Policy Allow 443 only Allow 22 only Request Port 443 Port 443 Rule hit — — Receipt Pending Pending Compare the destination port with each allow rule. Try the single-server firewall",
-            "A firewall checks traffic against rules. Test the same request against two independent policies. Boundary Web server Admin server Policy Allow 443 only Allow 22 only Request Port 443 Port 443 Rule hit Allow 443 Default block Receipt Pending Pending Each rule now has a decision. Predict the number of copies received inside each server. Try the single-server firewall",
-            "A firewall checks traffic against rules. Test the same request against two independent policies. Boundary Web server Admin server Policy Allow 443 only Allow 22 only Request Port 443 Port 443 Rule hit Allow 443 Default block Receipt Delivered · 1 Blocked · 0 A firewall can also block outgoing traffic from an unauthorised application. Does allowing a connection prove its files are safe? Try the single-server firewall"
+            "An IP address identifies the server. A destination port selects a service, here 443 for web or 22 for remote administration. Compare two firewall policies. Boundary Web server Admin server Policy Allow 443 only Allow 22 only Request Waiting Waiting Rule hit — — Receipt Pending Pending Predict which server can receive this request. Try the single-server firewall",
+            "An IP address identifies the server. A destination port selects a service, here 443 for web or 22 for remote administration. Compare two firewall policies. Boundary Web server Admin server Policy Allow 443 only Allow 22 only Request Port 443 Port 443 Rule hit — — Receipt Pending Pending Compare the destination port with each allow rule. Try the single-server firewall",
+            "An IP address identifies the server. A destination port selects a service, here 443 for web or 22 for remote administration. Compare two firewall policies. Boundary Web server Admin server Policy Allow 443 only Allow 22 only Request Port 443 Port 443 Rule hit Allow 443 Default block Receipt Pending Pending Each rule now has a decision. Predict the number of copies received inside each server. Try the single-server firewall",
+            "An IP address identifies the server. A destination port selects a service, here 443 for web or 22 for remote administration. Compare two firewall policies. Boundary Web server Admin server Policy Allow 443 only Allow 22 only Request Port 443 Port 443 Rule hit Allow 443 Default block Receipt Delivered · 1 Blocked · 0 A firewall can also block outgoing traffic from an unauthorised application. Does allowing a connection prove its files are safe? Try the single-server firewall"
           ]
         },
         {
@@ -21854,11 +21857,11 @@
             "title": "Anti-spyware · stop further disclosure"
           },
           "coreExplanation": [
-            "A monitoring program on the workshop PC secretly sent a log yesterday. Follow a scan and removal, then predict what happens to the copy already outside. Workshop PC Installed monitor 1 · running Scanner evidence Ready New key after removal — New logs sent in this trial 0 Third party’s store Yesterday’s log Copies retained here: 1 The dashed boundary encloses another machine. Which copy can the scanner act on? Trace spyware removal",
-            "A monitoring program on the workshop PC secretly sent a log yesterday. Follow a scan and removal, then predict what happens to the copy already outside. Workshop PC Installed monitor 1 · running Scanner evidence Program scanned New key after removal — New logs sent in this trial 0 Third party’s store Yesterday’s log Copies retained here: 1 The program has been scanned. Compare it with the known spyware definitions. Trace spyware removal",
-            "A monitoring program on the workshop PC secretly sent a log yesterday. Follow a scan and removal, then predict what happens to the copy already outside. Workshop PC Installed monitor 1 · running Scanner evidence Known spyware match New key after removal — New logs sent in this trial 0 Third party’s store Yesterday’s log Copies retained here: 1 A match identifies the monitor. Predict which count removal changes. Trace spyware removal",
-            "A monitoring program on the workshop PC secretly sent a log yesterday. Follow a scan and removal, then predict what happens to the copy already outside. Workshop PC Installed monitor 0 · removed Scanner evidence Removal complete New key after removal — New logs sent in this trial 0 Third party’s store Yesterday’s log Copies retained here: 1 The monitor has been removed. Predict the number of new logs if the user types another character. Trace spyware removal",
-            "A monitoring program on the workshop PC secretly sent a log yesterday. Follow a scan and removal, then predict what happens to the copy already outside. Workshop PC Installed monitor 0 · removed Scanner evidence Removal complete New key after removal K typed New logs sent in this trial 0 Third party’s store Yesterday’s log Copies retained here: 1 A test character is typed. The removed program records nothing. Replace any exposed password and keep definitions current. Trace spyware removal"
+            "Yesterday spyware secretly recorded keystrokes on the workshop PC and sent the log to another computer. What can removal change today? Workshop PC Keystroke recorder 1 · running Scanner evidence Ready Key pressed after removal — New logs sent in this trial 0 Third party’s store Yesterday’s log Copies retained here: 1 The dashed boundary encloses another machine. Which copy can the scanner act on? Trace spyware removal",
+            "Yesterday spyware secretly recorded keystrokes on the workshop PC and sent the log to another computer. What can removal change today? Workshop PC Keystroke recorder 1 · running Scanner evidence Program scanned Key pressed after removal — New logs sent in this trial 0 Third party’s store Yesterday’s log Copies retained here: 1 The program has been scanned. Compare it with the known spyware definitions. Trace spyware removal",
+            "Yesterday spyware secretly recorded keystrokes on the workshop PC and sent the log to another computer. What can removal change today? Workshop PC Keystroke recorder 1 · running Scanner evidence Known spyware match Key pressed after removal — New logs sent in this trial 0 Third party’s store Yesterday’s log Copies retained here: 1 A match identifies the recorder. Predict which count removal changes. Trace spyware removal",
+            "Yesterday spyware secretly recorded keystrokes on the workshop PC and sent the log to another computer. What can removal change today? Workshop PC Keystroke recorder 0 · removed Scanner evidence Removal complete Key pressed after removal — New logs sent in this trial 0 Third party’s store Yesterday’s log Copies retained here: 1 The recorder has been removed. Predict the number of new logs if the user types another character. Trace spyware removal",
+            "Yesterday spyware secretly recorded keystrokes on the workshop PC and sent the log to another computer. What can removal change today? Workshop PC Keystroke recorder 0 · removed Scanner evidence Removal complete Key pressed after removal K typed New logs sent in this trial 0 Third party’s store Yesterday’s log Copies retained here: 1 A test character is typed. The removed program records nothing. Replace any exposed password and keep definitions current. Trace spyware removal"
           ]
         },
         {
@@ -22309,10 +22312,10 @@
             "title": "Malware · virus and spyware"
           },
           "coreExplanation": [
-            "Malware is harmful software. Compare an infected file on PC 1 with spyware installed without the user’s knowledge on PC 2. A striped V marks an infected file. Evidence Virus on PC 1 Spyware on PC 2 Program Host A closed Recorder idle Local contents A B 1 infected / 2 files 0 local logs Outside the PC 0 logs disclosed 0 logs disclosed Count the infected files and the disclosed logs before either program runs.",
-            "Malware is harmful software. Compare an infected file on PC 1 with spyware installed without the user’s knowledge on PC 2. A striped V marks an infected file. Evidence Virus on PC 1 Spyware on PC 2 Program Host A running Secret recorder running Local contents A B 1 infected / 2 files 0 local logs Outside the PC 0 logs disclosed 0 logs disclosed Both programs now run. Predict whether the next change is a second infected file or a record of typing.",
-            "Malware is harmful software. Compare an infected file on PC 1 with spyware installed without the user’s knowledge on PC 2. A striped V marks an infected file. Evidence Virus on PC 1 Spyware on PC 2 Program Host A running Secret recorder running Local contents A B 2 infected / 2 files Key log 1 local log Outside the PC 0 logs disclosed 0 logs disclosed B acquired a virus copy. The recorder collected a local key log. Has that log reached anyone outside?",
-            "Malware is harmful software. Compare an infected file on PC 1 with spyware installed without the user’s knowledge on PC 2. A striped V marks an infected file. Evidence Virus on PC 1 Spyware on PC 2 Program Host A running Secret recorder running Local contents A B 2 infected / 2 files Key log 1 local log Outside the PC 0 logs disclosed Key log 1 log disclosed The third party now has the log. A virus can damage files; spyware discloses information. Use current scanning software and trusted downloads."
+            "PC 1 has program files A and B. Only A starts infected (striped V). PC 2 has spyware that records typing without permission. Compare what changes. Evidence Virus on PC 1 Spyware on PC 2 Program Infected program A closed Recorder idle Local contents A B 1 infected / 2 files 0 local logs Outside the PC 0 logs disclosed 0 logs disclosed Count the infected files and the disclosed logs before either program runs.",
+            "PC 1 has program files A and B. Only A starts infected (striped V). PC 2 has spyware that records typing without permission. Compare what changes. Evidence Virus on PC 1 Spyware on PC 2 Program Infected program A running Secret recorder running Local contents A B 1 infected / 2 files 0 local logs Outside the PC 0 logs disclosed 0 logs disclosed Both programs now run. Predict whether the next change is a second infected file or a record of typing.",
+            "PC 1 has program files A and B. Only A starts infected (striped V). PC 2 has spyware that records typing without permission. Compare what changes. Evidence Virus on PC 1 Spyware on PC 2 Program Infected program A running Secret recorder running Local contents A B 2 infected / 2 files Key log 1 local log Outside the PC 0 logs disclosed 0 logs disclosed B acquired a virus copy. The recorder collected a local key log. Has that log reached anyone outside?",
+            "PC 1 has program files A and B. Only A starts infected (striped V). PC 2 has spyware that records typing without permission. Compare what changes. Evidence Virus on PC 1 Spyware on PC 2 Program Infected program A running Secret recorder running Local contents A B 2 infected / 2 files Key log 1 local log Outside the PC 0 logs disclosed Key log 1 log disclosed The third party now has the log. A virus can damage files; spyware discloses information. Use current scanning software and trusted downloads."
           ]
         },
         {
@@ -22346,10 +22349,10 @@
             "title": "Phishing and pharming · trace the route"
           },
           "coreExplanation": [
-            "Offline illustration. Both members intend to visit gym.example at G. Phishing Visit starts: Waiting Browser name pending DNS result: — Awaiting page Pharming Visit starts: Waiting Browser name pending DNS result: — Awaiting page Visits at F: 0 Predict which visit needs a deceptive message.",
-            "Offline illustration. Both members intend to visit gym.example at G. Phishing Visit starts: Renewal message Browser name pending DNS result: — Awaiting page Pharming Visit starts: Member types real name Browser name pending DNS result: — Awaiting page Visits at F: 0 One member follows the imitation link. The other types the real name. Which browser should ask DNS for gym.example?",
-            "Offline illustration. Both members intend to visit gym.example at G. Phishing Visit starts: Renewal message renew.example DNS result: F for linked name Awaiting page Pharming Visit starts: Member types real name gym.example DNS result: F instead of G Awaiting page Visits at F: 0 Read both name–address pairs. Which member was redirected despite entering the correct name?",
-            "Offline illustration. Both members intend to visit gym.example at G. Phishing Visit starts: Renewal message renew.example DNS result: F for linked name F · imitation Pharming Visit starts: Member types real name gym.example DNS result: F instead of G F · imitation Visits at F: 2 Both reach F. Check messages independently. Restrict unauthorised changes to DNS records."
+            "Two members want to renew at gym.example. G is the real gym server’s address. F is the imitation server’s address. Phishing Visit starts: Waiting Browser name pending DNS result: — Awaiting page Pharming Visit starts: Waiting Browser name pending DNS result: — Awaiting page Visits at F: 0 Predict which visit needs a deceptive message.",
+            "Two members want to renew at gym.example. G is the real gym server’s address. F is the imitation server’s address. Phishing Visit starts: Renewal message Browser name pending DNS result: — Awaiting page Pharming Visit starts: Member types correct domain name Browser name pending DNS result: — Awaiting page Visits at F: 0 One member follows the imitation link. The other types the correct domain name. Which browser should ask DNS for gym.example?",
+            "Two members want to renew at gym.example. G is the real gym server’s address. F is the imitation server’s address. Phishing Visit starts: Renewal message renew.example DNS result: F for linked name Awaiting page Pharming Visit starts: Member types correct domain name gym.example DNS result: F instead of G Awaiting page Visits at F: 0 Read both name–address pairs. Which member was redirected despite entering the correct name?",
+            "Two members want to renew at gym.example. G is the real gym server’s address. F is the imitation server’s address. Phishing Visit starts: Renewal message renew.example DNS result: F for linked name F · imitation Pharming Visit starts: Member types correct domain name gym.example DNS result: F instead of G F · imitation Visits at F: 2 Both reach F. Check messages independently. Restrict unauthorised changes to DNS records."
           ]
         },
         {
@@ -22365,7 +22368,7 @@
             "title": "Phishing and pharming compared"
           },
           "coreExplanation": [
-            "Comparison Phishing Pharming How it starts A message impersonates a trusted source and persuades someone to act. Malware or altered DNS settings redirect a correct domain name to a fake site automatically. Shared risk A fake login page may collect personal data. A fake login page may collect the same data. Where to intervene Avoid unknown links and attachments. Contact the organisation separately. Protect DNS settings. A trusted VPN carrying DNS queries reduces local tampering but cannot fix an infected device. Worked answer Both may lead to an imitation site. Phishing relies on a deceptive message, while pharming can redirect someone who typed the correct address."
+            "Comparison Phishing Pharming How it starts A message impersonates a trusted source and persuades someone to act. Malware or altered DNS settings redirect a correct domain name to a fake site automatically. Shared risk A fake login page may collect personal data. A fake login page may collect the same data. Where to intervene Avoid unknown links and attachments. Contact the organisation separately. A virtual private network (VPN) protects the connection to a trusted endpoint. Sending DNS queries through it reduces local tampering but cannot fix an infected device. Worked answer Both may lead to an imitation site. Phishing relies on a deceptive message, while pharming can redirect someone who typed the correct address."
           ]
         },
         {
@@ -22400,7 +22403,7 @@
             "title": "Prevention, detection, removal and recovery"
           },
           "coreExplanation": [
-            "When Action Reason Prevent Use reputable sources. Avoid unknown USB drives. Remove admin rights from everyday accounts. Reduce exposure to infected software and block installations needing admin approval. Detect Run regular scans with current definitions. Identify known malware still present on a system. Contain or remove Quarantine a detected file, or delete the identified malware. Prevent that copy running and causing further harm. Recover Schedule regular backups. Restore damaged files from a clean copy. Replace credentials that were disclosed. Recover previous data and limit further use of a stolen secret. Worked answer Block unused ports to reduce the risk of unwanted connections. A new virus may escape a signature scan."
+            "When Action Reason Prevent Use reputable sources. Avoid unknown USB drives. Remove admin rights from everyday accounts. Reduce exposure to infected software and block installations needing admin approval. Detect Run regular scans with current definitions. Identify known malware still present on a system. Contain or remove Quarantine a detected file, or delete the identified malware. Prevent that copy running and causing further harm. Recover Schedule regular backups. Restore damaged files from a clean copy. Replace credentials that were disclosed. Recover previous data and limit further use of a stolen secret. Worked answer A school has yet to install a patch, an update that fixes a fault in its network service. Reduce the risk by installing it and blocking unused ports. A new virus may escape a signature scan."
           ]
         }
       ],
@@ -22777,7 +22780,7 @@
             "title": "Protecting a transfer, a device and a database"
           },
           "coreExplanation": [
-            "A school sends attendance records to its office. Match each risk to a control. Risk Control Effect and limit Intercepted traffic An encrypted virtual private network (VPN) tunnel Reading the traffic requires the key. A VPN cannot establish website authenticity. Unauthorised visitors Physical security Lock the office to restrict access. Emailed copies remain exposed. Stolen password Two-factor authentication Require both a password and approval on an enrolled device. Excess access A restricted database view Show attendance, hide contact details and deny direct table access. Which control protects data in transit? Which protects a login?"
+            "A school sends attendance records to its office. Match each risk to a control. Risk Control Effect and limit Intercepted traffic An encrypted virtual private network (VPN) tunnel Reading the traffic requires the key. A VPN cannot establish website authenticity. Unauthorised visitors Physical security Lock the office to restrict access. Emailed copies remain exposed. Stolen password Two-factor authentication Require both a password and approval on an enrolled device. Excess access A restricted database view Record: Jo, present, phone 1234. Attendance staff see only Jo and present. Deny access to the full table. Which control protects data in transit? Which protects a login?"
           ]
         }
       ],
@@ -22963,7 +22966,7 @@
       "independentChecks": [
         {
           "after": "data-methods-summary",
-          "prompt": "A receptionist may read a timetable but must not alter it. A courier carries a saved copy. Give two controls and explain what each protects."
+          "prompt": "A receptionist may read a timetable but must not alter it. A courier carries the private timetable on a USB drive. If it is lost, a finder must be unable to read it. Give two controls and explain what each protects."
         }
       ]
     },
@@ -23388,7 +23391,7 @@
             "title": "Check digit calculation and validation"
           },
           "coreExplanation": [
-            "Find the check digit. Add it to the weighted sum to make a multiple of 10. Data digits 4726 · A 4726 · B 2462 4276"
+            "A label printer adds a fifth digit to make the weighted sum a multiple of 10. On entry, recalculate that digit and compare it with the one supplied. Data digits 4726 · A 4726 · B 2462 4276"
           ]
         },
         {
@@ -23403,7 +23406,7 @@
             "title": "Check digits with different rules"
           },
           "coreExplanation": [
-            "Use each rule on the same digits. Which label changes? Rule Data digits 4726 Data digits 2462 Weights 3, 1, 3, 1. Add a digit to reach a multiple of 10. 12 + 7 + 6 + 6 = 31. Add 9. Label 47269 . 6 + 4 + 18 + 2 = 30. Add 0. Label 24620 . Sum the data digits. Append the remainder after dividing by 10. 4 + 7 + 2 + 6 = 19. Remainder 9. Label 47269 . 2 + 4 + 6 + 2 = 14. Remainder 4. Label 24624 . Missed error · Swapping two digits preserves a plain sum. Raising one digit by 3 and another by 7 changes the sum by 10 but preserves the remainder. Both errors can pass."
+            "Use each rule on the same digits. Which label changes? Rule Data digits 4726 Data digits 2462 Weights 3, 1, 3, 1. Add a digit to reach a multiple of 10. 12 + 7 + 6 + 6 = 31. Add 9. Label 47269 . 6 + 4 + 18 + 2 = 30. Add 0. Label 24620 . Sum the data digits. Append the remainder after dividing by 10. 4 + 7 + 2 + 6 = 19. Remainder 9. Label 47269 . 2 + 4 + 6 + 2 = 14. Remainder 4. Label 24624 . Missed error · Plain sums for 4726, 7426 and 7796 are 19, 19 and 29. All leave remainder 9, so both errors can pass. With weights, swapping 47 to 74 changes 31 to 37. Does the original 9 still work?"
           ]
         },
         {
@@ -23442,7 +23445,7 @@
             "title": "Validation at a boundary"
           },
           "coreExplanation": [
-            "A machine may be used after 5 full years of service. Records use whole calendar years. In the inspection year 2032, can a machine first used in 2028 qualify? First-use year Service in 2032 At least 5 years? 2026 2032 − 2026 = 6 years Pass 2027 2032 − 2027 = 5 years Pass 2028 2032 − 2028 = 4 years Fail Write the condition · Accept year ≤ 2027. For a full date, check 1 ≤ month ≤ 12, then test the day against that month and year. A day of 31 passes 1–31 but fails in June. Why does February need the year?"
+            "List machines for inspection when the inspection year minus the first-use year is at least 5. In 2032, should a machine first used in 2028 be on the list? First-use year Service in 2032 At least 5 years? 2026 2032 − 2026 = 6 years Pass 2027 2032 − 2027 = 5 years Pass 2028 2032 − 2028 = 4 years Fail Write the condition · Accept year ≤ 2027. Separate date check · If a full date is entered, check 1 ≤ month ≤ 12, then test the day against that month and year. A day of 31 passes 1–31 but fails in June. Why does February need the year?"
           ]
         },
         {
@@ -23505,7 +23508,7 @@
             "title": "Byte parity at the receiver"
           },
           "coreExplanation": [
-            "Both lanes send the same seven data bits, 1011001. Apply the same changes to their data bits. The original checking bit travels with each byte. Delivery Flip bit 2 Flip bits 2 and 3 Unchanged"
+            "Count transmission positions from the left. Both lanes send 1011001 in positions 1–7, followed by the original parity bit P. Delivery Flip 2nd bit from left Flip 2nd and 3rd from left Unchanged"
           ]
         },
         {
@@ -23535,7 +23538,7 @@
             "title": "Byte and block parity on the same delivery"
           },
           "coreExplanation": [
-            "Even parity. Compare single bytes with the complete block. Delivery One changed data bit Two changes in one row Four corners changed Unchanged"
+            "Restart with even parity and parity byte 00010001. Use the same received data for both the byte and block checks. Delivery One changed data bit Two changes in one row Four corners changed Unchanged"
           ]
         },
         {
@@ -23598,7 +23601,7 @@
             "title": "Check digit and checksum compared"
           },
           "coreExplanation": [
-            "Enter 47269. Send it as text. Check digit · part of label 9 Checksum · sent with file 12 When and why? Reference value How to check Check digit · validate an entered identifier Calculate from four data digits. Compare the result for 4726 with 9. Recheck a mismatch. Checksum · verify a transferred block Send the checksum of all five characters with the file. Recalculate from the received bytes. Request retransmission if the result differs from 12. One label, two values · The ASCII values 52, 55, 50, 54 and 57 total 268. The checksum is 268 mod 256 = 12. Neither check identifies the specimen."
+            "A museum clerk enters specimen number 47269 and sends it as text to another branch. Check digit · part of label 9 Checksum · sent with file 12 When and why? Reference value How to check Check digit · validate an entered identifier Calculate from four data digits. Compare the result for 4726 with 9. Recheck a mismatch. Checksum · verify a transferred block Send the checksum of all five characters with the file. Recalculate from the received bytes. Request retransmission if the result differs from 12. One label, two values · The ASCII values 52, 55, 50, 54 and 57 total 268. The checksum is 268 mod 256 = 12. A valid label on the wrong specimen can pass both checks."
           ]
         },
         {
@@ -24378,7 +24381,7 @@
       "independentChecks": [
         {
           "after": "checksum",
-          "prompt": "A sensor sends bytes 210 and 60 with their sum modulo 256. The receiver gets 211 and 59. Calculate both checks and state the limit."
+          "prompt": "A sensor sends bytes 210 and 60 with their sum modulo 256. The receiver gets 211 and 59. Calculate both checksums. Will the receiver request retransmission? Use the received values to explain whether matching checksums prove all bytes are unchanged."
         }
       ]
     },
@@ -24488,14 +24491,14 @@
             "title": "Why computing professionals need ethics"
           },
           "coreExplanation": [
-            "Omar tests the reading app. Leo relies on the words he hears. His teacher sees only the result Omar reports.",
+            "Leo struggles to read signs. Omar tests an app that reads them aloud. Omar’s boss wants it approved today.",
             "Reading assistant Release test · 04 Test log What Omar can check Printed sign Do not enter Headphones “Do enter” Test report — School decision —",
-            "The manager wants a pass today. Which word changes what Leo might do?",
+            "Compare the sign with what Leo would hear. Which word is missing?",
             "Reading assistant Release test · 04 Test log What Omar can check Printed sign Do not enter Headphones “Do enter” Test report Failed · the word “not” is missing School decision —",
-            "Omar records the failure honestly. How can the teacher protect Leo tomorrow?",
-            "Reading assistant Release test · 04 Test log What Omar can check Printed sign Do not enter Headphones “Do enter” Test report Failed · the word “not” is missing School decision Hold this version. A teacher checks the signs.",
-            "The school loses a day of independent use, but Leo need not rely on a reversed warning.",
-            "Ethics means principles of right and wrong conduct. Other people depend on technical decisions they cannot check for themselves."
+            "Omar reports the failure. What would Leo do if he followed the spoken instruction?",
+            "Reading assistant Release test · 04 Test log What Omar can check Printed sign Do not enter Headphones “Do enter” Test report Failed · the word “not” is missing School decision Wait for a fix before using the app.",
+            "Leo might enter a forbidden area. Tomorrow his teacher will read the signs.",
+            "Ethics guides right and wrong conduct. Leo’s teacher sees only Omar’s report. She trusts him to say if Leo can use the app alone."
           ]
         },
         {
@@ -24511,17 +24514,17 @@
             "title": "Professional duties and legal compliance"
           },
           "coreExplanation": [
-            "The law sets enforceable rules. What should Omar say when his manager asks him to approve audio outside his expertise?",
-            "Release review Manager · today “Approve the audio test so we can release tomorrow.”",
+            "Omar can check the words. He lacks the training to certify sound quality in noisy places. How should he reply?",
+            "Release review Manager · today “Certify the sound quality so we can release tomorrow.”",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Approve the audio test. Competence. Explain the skills gap and request a qualified audio reviewer. Send us Leo’s recordings. — Take our gift. — I told you to sign. —",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Explain the skills gap and request a qualified audio reviewer. Supplier: send us Leo’s recordings. — Bidder: take our gift before you choose. — Manager: I told you to sign. —",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Approve the audio test. Competence. Explain the skills gap and request a qualified audio reviewer. Send us Leo’s recordings. Confidentiality. Give only the necessary evidence to authorised reviewers. Take our gift. — I told you to sign. —",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Explain the skills gap and request a qualified audio reviewer. Supplier: send us Leo’s recordings. Confidentiality. Give only the necessary evidence to authorised reviewers. Bidder: take our gift before you choose. — Manager: I told you to sign. —",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Approve the audio test. Competence. Explain the skills gap and request a qualified audio reviewer. Send us Leo’s recordings. Confidentiality. Give only the necessary evidence to authorised reviewers. Take our gift. Conflict of interest. Declare the offer. A reward could bias the decision. I told you to sign. —",
+            "Pressure A responsible response Manager: certify sound quality. Competence. Explain the skills gap and request a qualified audio reviewer. Supplier: send us Leo’s recordings. Confidentiality. Give only the necessary evidence to authorised reviewers. Bidder: take our gift before you choose. Conflict of interest. Declare the offer. A reward could bias the decision. Manager: I told you to sign. —",
             "Write a response before revealing the evidence.",
-            "Pressure A responsible response Approve the audio test. Competence. Explain the skills gap and request a qualified audio reviewer. Send us Leo’s recordings. Confidentiality. Give only the necessary evidence to authorised reviewers. Take our gift. Conflict of interest. Declare the offer. A reward could bias the decision. I told you to sign. Accountability. Omar must justify his report and correct false claims.",
-            "Why could a permitted choice still expose Leo to harm?"
+            "Pressure A responsible response Manager: certify sound quality. Competence. Explain the skills gap and request a qualified audio reviewer. Supplier: send us Leo’s recordings. Confidentiality. Give only the necessary evidence to authorised reviewers. Bidder: take our gift before you choose. Conflict of interest. Declare the offer. A reward could bias the decision. Manager: I told you to sign. Accountability. Omar must justify his report and correct false claims.",
+            "The law sets enforceable rules. How might a lawful choice still harm Leo?"
           ]
         },
         {
@@ -24971,7 +24974,7 @@
             "title": "Ethical and unethical actions · a patient record"
           },
           "coreExplanation": [
-            "Ben finds a fault. Asha repeats the test before release.",
+            "Patients can see the booking screen. Tester Ben spots a fault. Asha retests it. At noon the manager will use her log to decide whether to launch.",
             "Appointments Fictional test · 09:00 Selected patient 42 · Dev Record displayed 24 · Lee",
             "Which patient could see another person’s details? Write the 10:00 log.",
             "Event Asha reports it Asha hides it 09:00 · test 42 selected · 24 shown 42 selected · 24 shown 10:00 · log Fail · Ben credited Pass · report omitted 12:00 · release — — 13:00 · desk — —",
@@ -24996,7 +24999,7 @@
             "title": "Professional responsibility · constructive criticism"
           },
           "coreExplanation": [
-            "Ben is worried that Asha will blame him. What can she say that another tester could act on? Review log What the next tester learns “Ben got it wrong.” No one knows what to repeat or what failed. “Select 42 after 24. The name still belongs to 24.” A tester can repeat the steps and check the displayed name. “Ben found this. Please retest both orders.” Ben receives credit. The team can check that the fix works in each order.",
+            "Ben recalls opening record 24 first. How could Asha help a tester check whether the order matters? Review log What the next tester learns “Ben got it wrong.” No one knows what to repeat or what failed. “Select 42 after 24. The name still belongs to 24.” A tester can repeat the steps and check the displayed name. “Ben found this. Please retest both orders.” Ben receives credit. The team can check that the fix works in each order.",
             "Constructive criticism describes how work can improve. Listen to feedback from junior and senior staff on the same evidence."
           ]
         },
@@ -25080,7 +25083,7 @@
             "title": "Ethical judgement · justify a safeguard"
           },
           "coreExplanation": [
-            "Worked example · The hospital wants to keep booking while the fault is fixed. Is a second check enough?",
+            "Worked example · Selecting patient 42 showed record 24. Would asking another clerk to recheck the same screen protect patients? A verified register is available.",
             "Which fact in the situation matters? Write the first sentence.",
             "What to pick out Evidence to use Risk A second look at the same faulty screen may repeat the error. Available alternative Staff can check the patient number in a separate, verified register.",
             "Use that evidence to answer the exact question.",
@@ -25264,7 +25267,7 @@
       "independentChecks": [
         {
           "after": "access",
-          "prompt": "A class folder contains a private staff rota and a public rehearsal plan. A pupil needs rehearsal times. Recommend a response and explain a cost."
+          "prompt": "You teach the class. Your link shares a whole folder containing a private staff rota and a public rehearsal plan. Pupils need the times now. Preparing a separate file takes time. Recommend a response and explain a cost."
         }
       ]
     },
@@ -25474,7 +25477,7 @@
             "title": "Copyright and licensing · explain a restriction"
           },
           "coreExplanation": [
-            "Worked example · A club member credits Mina on a public download page. Does that make the upload acceptable under the club agreement?",
+            "Worked example · The club agreement permits copies for members only. A member credits Mina on a public download page. Is the upload allowed?",
             "Which fact in the situation matters? Write the first sentence.",
             "What to pick out Evidence to use Permission Copies for members only. Audience Anyone can use a public link.",
             "Use that evidence to answer the exact question.",
@@ -26439,7 +26442,7 @@
             "title": "AI models · training, testing and use"
           },
           "coreExplanation": [
-            "Which images can change a model? How models learn",
+            "A model can learn from errors. A checked 7 is a label. How models learn",
             "Training · 7 Test · hidden label New parcel · ? Stage How to use the evidence Training Compare guesses with checked labels. Adjust the model. Independent test — In use —",
             "Predict the digit on the test image before revealing its label.",
             "Training · 7 Test · 7 New parcel · ? Stage How to use the evidence Training Compare guesses with checked labels. Adjust the model. Independent test Compare predictions with held-back labels. Count errors without changing the model. In use —",
@@ -26645,7 +26648,7 @@
             "title": "AI and participation · interpreting a result"
           },
           "coreExplanation": [
-            "A reading tutor sees that Imani pauses for longer after lunch. The system flags a possible difficulty. What else could explain the pattern? Decision Possible effect Check first Imani may be sharing a device. Asking her can help the tutor choose a better time for support. Share the log Passing activity records to another company can expose private behaviour. Knowing every pause is logged may cause anxiety. Check authorship If a tool writes the response, the tutor may need an oral check of Imani’s own reasoning and a review of the rights in reused material.",
+            "A reading tutor sees that Imani pauses for longer after lunch. The system flags a possible difficulty. What else could explain the pattern? Decision Possible effect Check first Imani may be sharing a device. Asking her can help the tutor choose a better time for support. Share the log Passing activity records to another company can expose private behaviour. Knowing every pause is logged may cause anxiety. Check authorship Separate case: Imani submits text written by a tool. Ask her to explain her reasoning and check reuse rights. Pauses alone cannot show who wrote it.",
             "The system measured pauses. The tutor must check the cause before drawing a conclusion."
           ]
         },
@@ -26722,7 +26725,7 @@
             "Cost (£) Manual AI with review Monthly items Staff 1,200 Service 500 + review 400 + upkeep 100 + fixes 100 Per month 1,200 1,100 1 month 1,200 1,100 Set-up once 0 600 Total — —",
             "Now include set-up just once. Predict the cheaper method.",
             "Cost (£) Manual AI with review Monthly items Staff 1,200 Service 500 + review 400 + upkeep 100 + fixes 100 Per month 1,200 1,100 1 month 1,200 1,100 Set-up once 0 600 Total 1,200 1,700",
-            "AI costs £500 more. The first month with no extra cost overall is month 6."
+            "AI costs £500 more. Monthly saving: £1,200 − £1,100 = £100. Set-up: £600 ÷ £100 = 6 months to break even."
           ]
         },
         {
@@ -27513,11 +27516,11 @@
             "title": "Flat-file databases"
           },
           "coreExplanation": [
-            "A database organises related data. This flat file stores one loan per row. Paper: 8 loans. Live library: 5.",
+            "A database organises related data. One row records one loan. Start with two of loans 201–205. Add 198–200 on paper to see more repetition.",
             "Loan ID Date Copy ID Member ID Name Current email 201 1 Nov 101 1 Asha asha@ school.example 202 1 Oct 102 1 Asha asha@ school.example",
             "Compare 201 and 202. Which detail repeats even though the copies differ?",
             "Loan ID Date Copy ID Member ID Name Current email 198* 4 Sept 103 1 Asha asha@ school.example 199* 8 Sept 101 2 Ben ben@ school.example 200* 21 Sept 104 1 Asha asha@ school.example 201 1 Nov 101 1 Asha asha@ school.example 202 1 Oct 102 1 Asha asha@ school.example 203 2 Nov 102 2 Ben ben@ school.example 204 3 Oct 103 3 Chen chen@ school.example 205 3 Nov 103 2 Ben ben@ school.example",
-            "* Extra paper loans. How often is Asha’s email stored now?"
+            "* Paper only. The library keeps five loans. How often does Asha’s email appear here?"
           ]
         },
         {
@@ -27555,7 +27558,7 @@
             "Flat file · 1 of 4 edited Loan ID Member ID Current email 198 1 asha.new@ school.example 200 1 asha@ school.example 201 1 asha@ school.example 202 1 asha@ school.example Conflicting addresses · 3 still old. Member table · 1 of 1 edited Member ID Current email 1 asha.new@ school.example All four loans use member ID 1 to find this one address.",
             "Data inconsistency means the stored facts disagree. Loans 198 and 200 now give different current addresses for Asha.",
             "Flat file · 2 of 4 edited Loan ID Member ID Current email 198 1 asha.new@ school.example 200 1 asha.new@ school.example 201 1 asha@ school.example 202 1 asha@ school.example Conflicting addresses · 2 still old. Member table · 1 of 1 edited Member ID Current email 1 asha.new@ school.example All four loans use member ID 1 to find this one address.",
-            "Loans 201 and 202 still show the old address. A reminder for the open loan 201 would go there.",
+            "201 and 202 still show the old address. Loan 201 is open: copy 101 is still out. Where would its reminder go?",
             "Flat file · 3 of 4 edited Loan ID Member ID Current email 198 1 asha.new@ school.example 200 1 asha.new@ school.example 201 1 asha.new@ school.example 202 1 asha@ school.example Conflicting addresses · 1 still old. Member table · 1 of 1 edited Member ID Current email 1 asha.new@ school.example All four loans use member ID 1 to find this one address.",
             "One missed copy is enough. Which loan still has the old address?",
             "Flat file · 4 of 4 edited Loan ID Member ID Current email 198 1 asha.new@ school.example 200 1 asha.new@ school.example 201 1 asha.new@ school.example 202 1 asha.new@ school.example All four copies agree again. Member table · 1 of 1 edited Member ID Current email 1 asha.new@ school.example All four loans use member ID 1 to find this one address.",
@@ -27575,13 +27578,13 @@
             "title": "Relational databases · match the identifier"
           },
           "coreExplanation": [
-            "A relational database links tables by matching values. Store each person once. Repeat only their ID in Loan. Loan 201 202 203 204 205",
+            "Match MemberID in both tables. Each Member row stores one email. Loan 201 202 203 204 205",
             "Loan · events LoanID MemberID CopyID 201 1 101 202 1 102 203 2 102 204 3 103 205 2 103 Member · people MemberID Name Group 1 Asha 8A 2 Ben 8A 3 Chen 8B 4 Dara 8B",
             "Find the chosen loan. Which value links the two tables?",
             "Loan · events LoanID MemberID CopyID 201 1 101 202 1 102 203 2 102 204 3 103 205 2 103 Member · people MemberID Name Group 1 Asha 8A 2 Ben 8A 3 Chen 8B 4 Dara 8B",
             "Look up MemberID 1 in Member.",
             "Loan · events LoanID MemberID CopyID 201 1 101 202 1 102 203 2 102 204 3 103 205 2 103 Member · people MemberID Name Group 1 Asha 8A 2 Ben 8A 3 Chen 8B 4 Dara 8B",
-            "Asha borrowed copy 101. All this member’s loans now lead to one email address."
+            "Asha borrowed copy 101. SchoolEmail (not shown): asha.new@school.example."
           ]
         },
         {
@@ -27668,8 +27671,8 @@
             "title": "Data isolation and record locking"
           },
           "coreExplanation": [
-            "A database management system (DBMS) coordinates shared access. How can two desks avoid losing a change?",
-            "Problem How a shared database helps Separate formats A contact file says “Asha K”. A loan says “Asha”. Use the same MemberID to match the records. Different needs A view presents selected data. Show book titles while hiding other members’ contact details. Concurrent edits Two desks each add one to a count of 5. Predict the final count if both read 5 before either writes.",
+            "Files kept apart can be hard to combine. After matching them, a database management system (DBMS) controls who can see or change each record.",
+            "Problem How a shared database helps Data isolation A contact file says “Asha K”. A loan says “Asha”. Use the same MemberID to match the records. Different needs A view presents selected data. Show book titles while hiding other members’ contact details. Concurrent edits Two desks each add one to a count of 5. Predict the final count if both read 5 before either writes.",
             "Action Without coordination With a record lock Read A and B both read 5. A locks the record and reads 5. B waits. Desk A — — Desk B — —",
             "What value did B read?",
             "Action Without coordination With a record lock Read A and B both read 5. A locks the record and reads 5. B waits. Desk A Writes 6. Writes 6 and releases the lock. Desk B — —",
@@ -27808,7 +27811,7 @@
           },
           "coreExplanation": [
             "Member 1 still has a card and two loans. What would those references mean if we deleted this member? Rule on the link Possible result Restrict deletion Reject the deletion while a child still refers to the parent. This library protects its loans. Cascade if specified The DBMS can delete linked rows, or propagate a changed key on update, if the corresponding action is declared. Allow NULL if specified An optional link could be set to NULL on deletion. A mandatory borrower link cannot be cleared.",
-            "An orphan refers to a missing parent. An inner join would omit that loan. Keeping references consistent prevents this loss from the results."
+            "An orphan loan has no matching member. The row may still exist, but a report listing matched pairs only (an inner join) omits it."
           ]
         },
         {
@@ -28447,7 +28450,7 @@
             "title": "Normalisation · introduce a missing key"
           },
           "coreExplanation": [
-            "The catalogue stores a title and its author on every copy. The librarian confirms that copies 101 and 102 belong to one edition. Another edition could share its title. CopyID Title Author Shelf 101 Atlas J. Ade A1 102 Atlas J. Ade A1 103 Orbit H. Lin B1 Which facts describe the edition? Can Title identify it reliably?",
+            "An older catalogue has no BookID. Two editions can share a title. Copies 101 and 102 are the same edition. How can we identify it? CopyID Title Author Shelf 101 Atlas J. Ade A1 102 Atlas J. Ade A1 103 Orbit H. Lin B1 Which facts describe the edition? Can Title identify it reliably?",
             "Use a new BookID for each edition. Keep the shelf with each physical copy. A repeated spelling alone would not prove the editions match."
           ]
         },
@@ -28514,8 +28517,8 @@
             "title": "How to explain or produce a 3NF design"
           },
           "coreExplanation": [
-            "Command What to write Explain why Check repeating groups and resolve many-to-many links. Show that every non-key fact needs the whole key with no transitive dependency. Explain why not Name the offending fields and the dependency. State which rule fails and why. Produce a design Group facts under their keys. Name every table. Underline all parts of each PK and keep the FKs that link the tables. Check the design Rebuild an original record. Test a repeated pairing and a change to one shared fact.",
-            "Further design · Each RatingID now has one score per criterion. Add Detail( RatingID , CriterionID , Score). Both keys reference parents. Their pair identifies each detail."
+            "Command What to write Explain why Check repeating groups and resolve many-to-many links. Show that every non-key fact needs the whole key with no transitive dependency. Explain why not Name the offending fields and the dependency. State which rule fails and why. Produce a design Group facts under their keys. Name every table. Underline all parts of each PK and keep the FKs that link the tables. Check the design Rebuild an original record. Test a repeated pairing and a change to one shared fact. New task · extra tables allowed Rating 7 now has two scores. Criterion 1 is plot and 2 is style. Detail( RatingID , CriterionID , Score) stores (7, 1, 4) and (7, 2, 5).",
+            "Each pair identifies one score. RatingID references Rating and CriterionID references Criterion."
           ]
         },
         {
@@ -29331,7 +29334,7 @@
             "title": "Database management system (DBMS)"
           },
           "coreExplanation": [
-            "A database holds the records. A DBMS is the software that defines, stores, retrieves and protects them. Try the library’s local PostgreSQL database. In the workbench Try this first Database Choose schoollibrary and press Connect. Under User choose Administrator and press Select user. Data Choose Loan. Find 203 and read Fee and Returned. The starting values are 6 and FALSE. Developer & SQL A query requests data. Loading fills the editor. Press Run SQL to execute. Form buttons submit their changes directly. Inspect Loan ↗ Tour the seven panels",
+            "A DBMS defines, stores, retrieves and protects records. Paper changes were not saved. Workbench edits can persist. In the workbench Try this first Database Choose schoollibrary and press Connect. Under User choose Administrator and press Select user. Data Check the starting data: 4 members, 5 loans. Loan 203 has Fee 6 and Returned FALSE. If different, check which copy you opened. Developer & SQL A query requests data. Loading fills the editor. Press Run SQL to execute. Form buttons submit their changes directly. Inspect Loan ↗ Tour the seven panels",
             "Wait for saving before closing the new tab. In temporary mode keep that tab open and pick examples there. Restore starting library replaces this library and its backup."
           ]
         },
@@ -29550,8 +29553,8 @@
             "title": "Access rights · one UPDATE, two users"
           },
           "coreExplanation": [
-            "Loan 203 starts at FALSE. Both users try to mark it as returned. Only the identity changes. UPDATE Loan SET Returned = TRUE WHERE LoanID = 203; Student · library_readers Librarian · library_writers Which result shows that a record actually changed? Load the same request ↗",
-            "The student lacks UPDATE, so the value stays FALSE. The librarian has UPDATE and the value passes the rules. Permission alone cannot make invalid data acceptable."
+            "UPDATE targets Loan. SET marks a return. WHERE selects only loan 203. UPDATE Loan SET Returned = TRUE WHERE LoanID = 203; Student · library_readers Librarian · library_writers Change only the user. Who can record the return? Load the same request ↗",
+            "Student lacks UPDATE, so Returned stays FALSE. Librarian can set it to TRUE. Data rules still apply."
           ]
         },
         {
@@ -29607,7 +29610,7 @@
             "title": "Access rights · compare the same request"
           },
           "coreExplanation": [
-            "Paper first. Use schoollibrary with 4 members, 5 loans and loan 203 showing Returned = FALSE, Fee = 6. Predict each result. User Action to try Student In Users & groups, run Read as Student, then Try UPDATE as Student. Use Run SQL each time. Librarian Change User, press Select user and rerun the same update. Inspect Returned for loan 203. Administrator Use the access-rights form. Set Right to UPDATE, Table to loan. Repeat the four grants and revocations with student_user and library_readers. Optional · use a separate practice copy If there is saved work or the starting data differ, stay on paper. In a fresh practice copy, back up as Administrator before edits. Never replace an existing backup. Back up the practice copy ↗ Load the update ↗",
+            "Paper first. Use schoollibrary with 4 members, 5 loans and loan 203 showing Returned = FALSE, Fee = 6. Keep a fresh copy for recovery. Predict each result. User Action to try Student In Users & groups, run Read as Student, then Try UPDATE as Student. Use Run SQL each time. Librarian Change User, press Select user and rerun the same update. Inspect Returned for loan 203. Administrator Use the access-rights form. Set Right to UPDATE, Table to loan. Repeat the four grants and revocations with student_user and library_readers. Optional · use a separate practice copy If there is saved work or the starting data differ, stay on paper. In a fresh practice copy, back up as Administrator before edits. Never replace an existing backup. Back up the practice copy ↗ Load the update ↗",
             "After each grant, check Student again. Use Administrator for the next change."
           ]
         },
@@ -29648,7 +29651,7 @@
             "title": "Backup and recovery · run the procedure"
           },
           "coreExplanation": [
-            "Choose Administrator. Start with Loan 203 showing FALSE and 6. Use only the practice workspace. Replacing a backup or restoring it requires confirmation. Panel What to do and check Backup & recovery Create backup. Check its time. Load Change Loan 203 after backup. Developer & SQL Run SQL. In Data check that 203 now reads TRUE and 0. Backup & recovery Simulate data unavailable. Try Data. Return and choose Restore teaching backup. Data Read 203 again. Verify FALSE and 6. The earlier schema, records and grants return together. Open recovery ↗",
+            "As Administrator, check Loan 203 in Data for FALSE and 6. If changed, use a fresh practice copy or work on paper. Never overwrite your only backup. Panel What to do and check Backup & recovery Create backup. Check its time. Load Change Loan 203 after backup. Developer & SQL Run SQL. In Data check that 203 now reads TRUE and 0. Backup & recovery Simulate data unavailable. Try Data. Return and choose Restore teaching backup. Data Read 203 again. Verify FALSE and 6. The earlier schema, records and grants return together. Open recovery ↗",
             "Automatic browser saving lets you continue. The teaching backup is a separate snapshot on this device. Neither protects against losing the device."
           ]
         },
@@ -30285,7 +30288,7 @@
             "title": "Reading a given SQL statement"
           },
           "coreExplanation": [
-            "Read a request in plain English. For each line, point to the object or values it describes.",
+            "Use the starting Member rows. Asha and Ben are in 8A. Chen and Dara are in 8B. The earlier index exercise did not move Ben here.",
             "SELECT MemberName FROM Member WHERE TutorGroup = '8A'; Question Interpretation What comes out? — Where from? — Which rows? —",
             "State the output field, source and condition.",
             "SELECT MemberName FROM Member WHERE TutorGroup = '8A'; Question Interpretation What comes out? SELECT asks for the MemberName column only. Where from? — Which rows? —",
@@ -30293,7 +30296,7 @@
             "SELECT MemberName FROM Member WHERE TutorGroup = '8A'; Question Interpretation What comes out? SELECT asks for the MemberName column only. Where from? FROM uses the Member table. Which rows? —",
             "State the output field, source and condition.",
             "SELECT MemberName FROM Member WHERE TutorGroup = '8A'; Question Interpretation What comes out? SELECT asks for the MemberName column only. Where from? FROM uses the Member table. Which rows? WHERE requires the text 8A. Asha and Ben qualify.",
-            "The quotes mark a literal value. No stored record changes."
+            "Quotes mark a text value. If Ben moved to 8B, whose name would disappear?"
           ]
         },
         {
@@ -30335,7 +30338,7 @@
       "independentChecks": [
         {
           "after": "languages",
-          "prompt": "A club adds a DateJoined field, stores a date for one member and lists all dates. Classify each operation in order and give a reason."
+          "prompt": "A club adds a DateJoined field, stores a date for one member and lists all dates. Classify each operation as DDL or DML in order. Explain what each does to the structure or the data."
         }
       ]
     },
@@ -30536,7 +30539,7 @@
             "title": "CREATE TABLE and PRIMARY KEY"
           },
           "coreExplanation": [
-            "Paper example. Turn “each reader has a unique number and a name up to 40 characters” into one empty table.",
+            "Paper only. Keep librarybuild empty. Turn “each reader has a unique number and a name up to 40 characters” into one empty table.",
             "CREATE TABLE ExampleMember ( … Name the table. What must be stored for each reader?",
             "CREATE TABLE ExampleMember ( MemberID INTEGER, … MemberID is a whole number. Use a comma before the next definition.",
             "CREATE TABLE ExampleMember ( MemberID INTEGER, MemberName VARCHAR(40), … MemberName is text. Which field identifies exactly one record?",
@@ -30555,7 +30558,7 @@
             "title": "FOREIGN KEY and REFERENCES"
           },
           "coreExplanation": [
-            "ExampleMember already exists. Every loan needs its own number and must refer to an existing member. CREATE TABLE ExampleLoan ( LoanID INTEGER, MemberID INTEGER NOT NULL, PRIMARY KEY (LoanID), FOREIGN KEY (MemberID) REFERENCES ExampleMember(MemberID) ); Point to the child field, then the target table and field. Can MemberID occur in two loans?",
+            "On paper only, assume ExampleMember exists. Each loan needs its own number and a member. Keep librarybuild empty. CREATE TABLE ExampleLoan ( LoanID INTEGER, MemberID INTEGER NOT NULL, PRIMARY KEY (LoanID), FOREIGN KEY (MemberID) REFERENCES ExampleMember(MemberID) ); Point to the child field, then the target table and field. Can MemberID occur in two loans?",
             "Yes. Only LoanID must be unique here. The child MemberID must match its parent and cannot be missing."
           ]
         },
@@ -30573,7 +30576,7 @@
             "title": "CREATE TABLE · Member and MemberCard"
           },
           "coreExplanation": [
-            "A rule after a type applies to that field. UNIQUE and NOT NULL make SchoolEmail a candidate key. CREATE TABLE Member ( MemberID INTEGER PRIMARY KEY, MemberName VARCHAR(40) NOT NULL, SchoolEmail VARCHAR(80) UNIQUE NOT NULL, TutorGroup VARCHAR(4), Active BOOLEAN NOT NULL ); CREATE TABLE MemberCard ( MemberID INTEGER PRIMARY KEY REFERENCES Member(MemberID), CardCode CHARACTER(6) UNIQUE NOT NULL, IssueDate DATE NOT NULL ); Why can the same MemberID appear only once in MemberCard?",
+            "Return to the five library tables. Read the definitions before running the build scripts. UNIQUE and NOT NULL make SchoolEmail a candidate key. CREATE TABLE Member ( MemberID INTEGER PRIMARY KEY, MemberName VARCHAR(40) NOT NULL, SchoolEmail VARCHAR(80) UNIQUE NOT NULL, TutorGroup VARCHAR(4), Active BOOLEAN NOT NULL ); CREATE TABLE MemberCard ( MemberID INTEGER PRIMARY KEY REFERENCES Member(MemberID), CardCode CHARACTER(6) UNIQUE NOT NULL, IssueDate DATE NOT NULL ); Why can the same MemberID appear only once in MemberCard?",
             "MemberCard.MemberID is both PK and FK. Inline REFERENCES specifies the FK target."
           ]
         },
@@ -30740,7 +30743,7 @@
       "independentChecks": [
         {
           "after": "references",
-          "prompt": "Team has primary key TeamID. Player.TeamID is required, has the same type and contains only existing team IDs. Add the reference and then add a text field Nickname of up to 25 characters."
+          "prompt": "Team has primary key TeamID. Player.TeamID is required, has the same type and contains only existing team IDs. Add the reference. The club also wants to record each player’s nickname. Add a text field Nickname of up to 25 characters."
         }
       ]
     },
@@ -31257,15 +31260,15 @@
           },
           "coreExplanation": [
             "Library and Task are separate examples. Which estimates enter the mean?",
-            "Library · every fee is required SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee FROM Loan; Load in SQL ↗ Five loans. Total 15. Mean 3. Paper only · Task TaskID Estimate Count it? 1 0 — 2 NULL — 3 6 —",
+            "Library · every fee is required SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee FROM Loan; Load in SQL ↗ TotalFee = 15 · LoanCount = 5 · MeanFee = 3. AS names a result column. Loan is unchanged. Paper only · Task TaskID Estimate Count it? 1 0 — 2 NULL — 3 6 —",
             "Check the next estimate. Does it record a value?",
-            "Library · every fee is required SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee FROM Loan; Load in SQL ↗ Five loans. Total 15. Mean 3. Paper only · Task TaskID Estimate Count it? 1 0 Yes 2 NULL — 3 6 —",
+            "Library · every fee is required SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee FROM Loan; Load in SQL ↗ TotalFee = 15 · LoanCount = 5 · MeanFee = 3. AS names a result column. Loan is unchanged. Paper only · Task TaskID Estimate Count it? 1 0 Yes 2 NULL — 3 6 —",
             "Check the next estimate. Does it record a value?",
-            "Library · every fee is required SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee FROM Loan; Load in SQL ↗ Five loans. Total 15. Mean 3. Paper only · Task TaskID Estimate Count it? 1 0 Yes 2 NULL No 3 6 —",
+            "Library · every fee is required SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee FROM Loan; Load in SQL ↗ TotalFee = 15 · LoanCount = 5 · MeanFee = 3. AS names a result column. Loan is unchanged. Paper only · Task TaskID Estimate Count it? 1 0 Yes 2 NULL No 3 6 —",
             "Check the next estimate. Does it record a value?",
-            "Library · every fee is required SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee FROM Loan; Load in SQL ↗ Five loans. Total 15. Mean 3. Paper only · Task TaskID Estimate Count it? 1 0 Yes 2 NULL No 3 6 Yes",
+            "Library · every fee is required SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee FROM Loan; Load in SQL ↗ TotalFee = 15 · LoanCount = 5 · MeanFee = 3. AS names a result column. Loan is unchanged. Paper only · Task TaskID Estimate Count it? 1 0 Yes 2 NULL No 3 6 Yes",
             "Which denominator should AVG use?",
-            "Library · every fee is required SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee FROM Loan; Load in SQL ↗ Five loans. Total 15. Mean 3. Paper only · Task TaskID Estimate Count it? 1 0 Yes 2 NULL No 3 6 Yes",
+            "Library · every fee is required SELECT SUM(Fee) AS TotalFee, COUNT(*) AS LoanCount, AVG(Fee) AS MeanFee FROM Loan; Load in SQL ↗ TotalFee = 15 · LoanCount = 5 · MeanFee = 3. AS names a result column. Loan is unchanged. Paper only · Task TaskID Estimate Count it? 1 0 Yes 2 NULL No 3 6 Yes",
             "Task: COUNT(*) = 3, COUNT(Estimate) = 2. AVG = (0 + 6) ÷ 2 = 3."
           ]
         },
@@ -31374,7 +31377,7 @@
             "title": "INNER JOIN with GROUP BY"
           },
           "coreExplanation": [
-            "Count copies per category. Only include categories that have copies. Which key links the tables? SELECT Book.Category, COUNT(Copy.CopyID) AS Copies FROM Book INNER JOIN Copy ON Book.BookID = Copy.BookID GROUP BY Book.Category ORDER BY Book.Category; Predicted result Category Copies Fiction 2 Reference 2 COUNT counts matching copy IDs. Adding the ID numbers would have no useful meaning. Orbit and River share a category. How could you get one row per book?",
+            "Match BookID first. Reference: Atlas → 101, 102. Fiction: Orbit → 103, River → 104. Count copies in each category. SELECT Book.Category, COUNT(Copy.CopyID) AS Copies FROM Book INNER JOIN Copy ON Book.BookID = Copy.BookID GROUP BY Book.Category ORDER BY Book.Category; Predicted result Category Copies Fiction 2 Reference 2 COUNT counts matching copy IDs. Adding the ID numbers would have no useful meaning. Orbit and River share a category. How could you get one row per book?",
             "For separate books, select and group by Book.BookID and Book.Title. For one total per title, group by Title."
           ]
         },
@@ -31605,7 +31608,7 @@
             "title": "INSERT INTO, UPDATE and DELETE FROM"
           },
           "coreExplanation": [
-            "Need Pattern Check New record INSERT INTO Tag (Code, Qty) VALUES ('002', 4); Match value order to the fields. Quote text codes. Check type and uniqueness. Change values UPDATE Tag SET Qty = 2, Used = TRUE WHERE Code = '002'; One SET with comma-separated changes. Use a unique condition for one row. Remove rows DELETE FROM Tag WHERE Used = TRUE; Every matching record is removed. The table definition remains.",
+            "On paper, start with an empty Tag(Code, Qty, Used) table. Used defaults to FALSE. Follow code 002. Need Pattern Check New record INSERT INTO Tag (Code, Qty) VALUES ('002', 4); 002 now has Qty 4 and Used FALSE. Quote text codes and match field order. Change values UPDATE Tag SET Qty = 2, Used = TRUE WHERE Code = '002'; 002 now has Qty 2 and Used TRUE. One SET lists both changes. Remove rows DELETE FROM Tag WHERE Used = TRUE; 002 is removed. The empty table remains.",
             "Preview the same WHERE with SELECT. Omitting WHERE targets all rows for UPDATE or DELETE, subject to constraints. A condition matching nothing affects zero rows."
           ]
         },
@@ -47417,7 +47420,7 @@
     },
     {
       "path": "web/course-v3/section-2/internet.js",
-      "sha256": "7a72a05be52544d85e34552f4824207c596e5592d52dc5a2dd56e550abf10b72"
+      "sha256": "6b285ae801b4c2530e10572093c71423fd41753bfa64f04f5915330569dc8961"
     },
     {
       "path": "web/course-v3/section-2/media/bridge-hardware.webp",
@@ -47481,7 +47484,7 @@
     },
     {
       "path": "web/course-v3/section-2/networks.js",
-      "sha256": "7fc043aa841d6a939eab415071cd8d30be3c595d0953ce146707085656aae278"
+      "sha256": "b69348c845544d7de3f6bca7a1bab7f91a796bfa5f5ae0f12c812025b1a081ec"
     },
     {
       "path": "web/course-v3/section-2/papers.js",
@@ -47757,7 +47760,7 @@
     },
     {
       "path": "web/course-v3/section-2/transport-diagrams.js",
-      "sha256": "efd76f61b0bbc621b7d6717b7dc82a85cb0a670e442f18181a17035c9072318f"
+      "sha256": "073a67ae063c5bae279ea8b3b04eac49f804e928a2d2392cf3f34424d7c2613e"
     },
     {
       "path": "web/course-v3/section-2/transport.css",
@@ -47765,7 +47768,7 @@
     },
     {
       "path": "web/course-v3/section-2/transport.js",
-      "sha256": "0f3abdf487a29c68375fad78e84992611da3a18a8da1d03624b02d45941b15cd"
+      "sha256": "a19568bca47713bd4495c0e95f9677d5842ba79ab4070bca27073b49c9b4fd46"
     },
     {
       "path": "web/course-v3/section-3/buffers.css",
@@ -47789,7 +47792,7 @@
     },
     {
       "path": "web/course-v3/section-3/device-scenes.js",
-      "sha256": "44f68e282d091033d5a6d540050eb4346b2a5640c62a86ff833d7a199ff6f34a"
+      "sha256": "8ea1e87b927049876fea1a7d358ae1f04347c101ea11dc58557ef04a87d1e0ba"
     },
     {
       "path": "web/course-v3/section-3/hardware.css",
@@ -47797,7 +47800,7 @@
     },
     {
       "path": "web/course-v3/section-3/hardware.js",
-      "sha256": "6cf56457d22d877b6026c6761f680f18726a2e956395a6d173cbf7f4ddfa79c2"
+      "sha256": "f735a8369e7bd3490a64633cafef3644eed9f68619ebed5783604f063ed5a9c9"
     },
     {
       "path": "web/course-v3/section-3/logic.css",
@@ -47805,7 +47808,7 @@
     },
     {
       "path": "web/course-v3/section-3/logic.js",
-      "sha256": "47aad820426f3fd7bf6f4f31074acc8a8752f24f2429c96600a11336d905e719"
+      "sha256": "365ccf01e7b2b09c766636efdf02c6d35b5c2395d4092bb7e5e135dd677cf66b"
     },
     {
       "path": "web/course-v3/section-3/media/eprom.webp",
@@ -47821,11 +47824,11 @@
     },
     {
       "path": "web/course-v3/section-3/memory-cells.js",
-      "sha256": "8226b63c1e8ba8f77d62f9a4489f0175df0d068dea73fa01576de583ae728ccc"
+      "sha256": "ac49903358515531a4cec63c6c757b0f321fe89ebcb1f43e08270c1c326fe4ba"
     },
     {
       "path": "web/course-v3/section-3/papers.js",
-      "sha256": "95115f06e45bbd00fcae323161bb3d969497c2c32a22dfcc1f4e5bab85aeb643"
+      "sha256": "b94664888fd85324f8a539a4cfa2d867119912d7ba6dc89f3deaca734d766b5e"
     },
     {
       "path": "web/course-v3/section-3/papers/e021-ms-1.png",
@@ -48057,7 +48060,7 @@
     },
     {
       "path": "web/course-v3/section-3/systems.js",
-      "sha256": "789c230b1bcdea541f343e44decf2709ff92ae7e430ca5fbc06a9657e9168d6e"
+      "sha256": "192ee761611a63f6f0c8297cd7abf01a1d47ffd349b0099c405c269fa0a44f9a"
     },
     {
       "path": "web/course-v3/section-4/architecture.css",
@@ -48065,7 +48068,7 @@
     },
     {
       "path": "web/course-v3/section-4/architecture.js",
-      "sha256": "cef3c2bc6032d14647f2e0b3c099826f1e83daa4f0a2d0904910f934dd363df9"
+      "sha256": "a9d0abddbffe6d8da2176bdfbd9524ed9a3e8a6f3bac5562bd8de75fe6a3ee39"
     },
     {
       "path": "web/course-v3/section-4/assembly.css",
@@ -48073,7 +48076,7 @@
     },
     {
       "path": "web/course-v3/section-4/assembly.js",
-      "sha256": "977ad3f596009892834fa73d9e779cebcee7c3c180c4e1a62cc7ab8181b1236f"
+      "sha256": "7cfb528af0ec003db0aa61a997685b8408273618dc94c300ce634beb209b1f4b"
     },
     {
       "path": "web/course-v3/section-4/bits.css",
@@ -48081,7 +48084,7 @@
     },
     {
       "path": "web/course-v3/section-4/bits.js",
-      "sha256": "b3b8b8a352cf7683b5be4d1f189184dc5897d3bc1e9320889e8fd74d56fb778b"
+      "sha256": "20a548f608b4d96938613ac54ec94ddc0988c77e8da953c5022aac54872179a4"
     },
     {
       "path": "web/course-v3/section-4/deck.css",
@@ -48121,7 +48124,7 @@
     },
     {
       "path": "web/course-v3/section-4/papers.js",
-      "sha256": "0faa7283c3bbed163570ceaf078ed7a81d305cfbd70c1f4d651be4379d73aa55"
+      "sha256": "bb54c2b2886a819414748d64fe355742a526207daf4215bfe0e73388fca9bf44"
     },
     {
       "path": "web/course-v3/section-4/papers/e029-ms-1.png",
@@ -48425,7 +48428,7 @@
     },
     {
       "path": "web/course-v3/section-5/deck.js",
-      "sha256": "7a6f060fc2dd6bbaf45e9b63b25f3757cf1dfdb114a21334c84512d2610921c1"
+      "sha256": "18b95f8c7d3a1ce89fe685d0052c703c80bbe172d6406ed2f4c567e9c2f6fe55"
     },
     {
       "path": "web/course-v3/section-5/development.css",
@@ -48433,7 +48436,7 @@
     },
     {
       "path": "web/course-v3/section-5/development.js",
-      "sha256": "f2f8fbd400ee787e8830a798530f4274934c2b9e69de741fb323ad27e128c1ac"
+      "sha256": "eaafb508fd8b70b2e82677030eb7a61a70d17a07f0fbc09607eb9d81dc03944e"
     },
     {
       "path": "web/course-v3/section-5/libraries.css",
@@ -48441,7 +48444,7 @@
     },
     {
       "path": "web/course-v3/section-5/libraries.js",
-      "sha256": "c52d4e6671bba4f3b8eec8d472aff12afcd20ad93241ab245af03631a2a38385"
+      "sha256": "1606dac29b15c86efe25407103881c35c9030613c860c2562a27a3cf68ffc040"
     },
     {
       "path": "web/course-v3/section-5/media/backup-devices.png",
@@ -48461,7 +48464,7 @@
     },
     {
       "path": "web/course-v3/section-5/papers.js",
-      "sha256": "02196d2ae5c0f12815a28fad0a1eb0710cd711600b2ce07dcac3adda56e609aa"
+      "sha256": "35baa580467f0734219c34fbbec0cc09115bec3b6644f9faf510378d5b4a755f"
     },
     {
       "path": "web/course-v3/section-5/papers/e039-ms-1.png",
@@ -48621,7 +48624,7 @@
     },
     {
       "path": "web/course-v3/section-5/systems.js",
-      "sha256": "d86996393dd304e5a228350a51dd73d233bb041338f41991b1564162336606b2"
+      "sha256": "73d70a0f512d2c8e18d2233046c3cc650c1f686eb68aeb6d872e0a7884b239fc"
     },
     {
       "path": "web/course-v3/section-6/activities/key-flows.js",
@@ -48673,7 +48676,7 @@
     },
     {
       "path": "web/course-v3/section-6/integrity.js",
-      "sha256": "79cb85e59e9fece048da0aa5b4e9f4b6fd5c338ea14380ce4d4bf08537806563"
+      "sha256": "90a25701863de5bb41e76e72625759da695c4497c4c1bae3c5e1b81613345fee"
     },
     {
       "path": "web/course-v3/section-6/media/clamtk-eicar.webp",
@@ -48945,11 +48948,11 @@
     },
     {
       "path": "web/course-v3/section-6/security.js",
-      "sha256": "893817c5368d84bf682b7dfb077cf1c3d198c0a0477ccbc58d950eca25a01646"
+      "sha256": "409e11ccabdda94739ce279b83413ee721284cbba16491f1473bc1a4ef052003"
     },
     {
       "path": "web/course-v3/section-7/ai.js",
-      "sha256": "f38632e6eb076891a36bcd02597ebb1e51c50b9a4de7fc3b8fab77d20dbdf7d1"
+      "sha256": "070072ca6c05027cb82b89f2823bd93c608527a2cfd1c9f06965378388c6583d"
     },
     {
       "path": "web/course-v3/section-7/chapter.css",
@@ -48961,11 +48964,11 @@
     },
     {
       "path": "web/course-v3/section-7/deck.js",
-      "sha256": "fbf6824a7ae6b75376318bd377b88248e6dcf3940630b4cbd0d48fdaf1138289"
+      "sha256": "5c73f696b26be51c92802b96e2cce4ed68b9bdcd08c1f52cff6064a41284ae94"
     },
     {
       "path": "web/course-v3/section-7/ethics.js",
-      "sha256": "7ad865a2c54581d499f928b176b3d1c384ddaf377a753833a79310a138aa8710"
+      "sha256": "2104e9b4041463e1305b37b4f4014cf5169878412bcfef73ce18d6513d2c7709"
     },
     {
       "path": "web/course-v3/section-7/media/command.wav",
@@ -48993,7 +48996,7 @@
     },
     {
       "path": "web/course-v3/section-7/ownership.js",
-      "sha256": "c082a0a7272ae16b146a87d41c1b24579a5ba431a9449271a6c0eb7bbb647325"
+      "sha256": "8625867fafbde62f0179bd466d05a00ed8d4b18b4853eebc4e0e71315c9bf935"
     },
     {
       "path": "web/course-v3/section-7/papers.js",
@@ -49169,7 +49172,7 @@
     },
     {
       "path": "web/course-v3/section-7/reading/index.html",
-      "sha256": "d4fb86e39e1ba5004c99437b8684fa46374ea8760858f00cddad9de5143d705f"
+      "sha256": "037cc8b9a5382314e0a011cdd7cd3a0fd5d13a365d5a656b814fc6079002f176"
     },
     {
       "path": "web/course-v3/section-7/reading/lesson.css",
@@ -49193,7 +49196,7 @@
     },
     {
       "path": "web/course-v3/section-8/concepts.js",
-      "sha256": "01a127505d4fd8779d8ff717299b47e983f7b99ad456666a537b03446e1c31dd"
+      "sha256": "c25029d70d9281132d91cf1a59f6f2787ed11b82e40564b222fa46904b60eddb"
     },
     {
       "path": "web/course-v3/section-8/dbms-lesson.css",
@@ -49201,7 +49204,7 @@
     },
     {
       "path": "web/course-v3/section-8/dbms.js",
-      "sha256": "4e72f931a95829886941a3a40d006cf9dfebbb596a1e5f1ee56614ce2e873317"
+      "sha256": "b78e8c533817252d54da5984b64af95e79b43edc369cd44fd20bd414f8418486"
     },
     {
       "path": "web/course-v3/section-8/deck.css",
@@ -49213,7 +49216,7 @@
     },
     {
       "path": "web/course-v3/section-8/definitions.js",
-      "sha256": "8663a9ad699d42c045953caf146573f8b8282e59c0545db87344015d771f6cbe"
+      "sha256": "a92e2aabc4a70a2e5e4d10960816125f1d725481b85ba538a0fe7ea6898a7986"
     },
     {
       "path": "web/course-v3/section-8/flat-file.css",
@@ -49321,7 +49324,7 @@
     },
     {
       "path": "web/course-v3/section-8/normalisation.js",
-      "sha256": "e37d47a543bb2e887c410bfcc3846cf46b34662876de2d3b40e4f7321b87c7cc"
+      "sha256": "245a2b5bc2b52857f309ea920da468b6832eb17593d16da977a93380e9f16029"
     },
     {
       "path": "web/course-v3/section-8/papers.css",
@@ -49569,7 +49572,7 @@
     },
     {
       "path": "web/course-v3/section-8/queries.js",
-      "sha256": "6237f8fee777ed359ff460d4ff42d478b81f76d11b996df573cd8f74e61637e0"
+      "sha256": "8cc7af4bf8b3569c3f296df49382aba0d6c022c18554c040e5ec90238f8104f3"
     },
     {
       "path": "web/course-v3/section-8/reading/course.css",
@@ -49577,7 +49580,7 @@
     },
     {
       "path": "web/course-v3/section-8/reading/labs.html",
-      "sha256": "03258470d920a4e9bbf0a3ba76ed2a87a18b717b5e595f9b3986d4f8ec8bce30"
+      "sha256": "92a4264b5d10517273796a49140fe12b0b157679b19d63018c9553ff1854b4a2"
     },
     {
       "path": "web/course-v3/section-8/reading/labs.js",
@@ -49585,15 +49588,15 @@
     },
     {
       "path": "web/course-v3/section-8/reading/lesson-042/index.html",
-      "sha256": "ae6719e9af3782f79e1693b8a660288f60e1b404ba32b17d50f8581d07e516a1"
+      "sha256": "5f7f518038460685279e66b6466392d0c3772337d6a47e67280fe87fec1a5eec"
     },
     {
       "path": "web/course-v3/section-8/reading/lesson-043/index.html",
-      "sha256": "c36bc2f1f3ccaa5d2a193224f94b60fb2581ee202aa0094c5735d7b43f0bbe2d"
+      "sha256": "363b60fd16080416570a8b80983e5a48f8335b8bbaf78aacbc94798873420ba5"
     },
     {
       "path": "web/course-v3/section-8/reading/lesson-044/index.html",
-      "sha256": "b360579d48d5b035c26516392e8d92e52628b6759f26dce9562ca4659999f471"
+      "sha256": "58f4cbcd4963c920f3471a437a3981ccec37f606a6d7eb50b257c55db12b6d54"
     },
     {
       "path": "web/course-v3/section-8/reading/lesson-045/index.html",
@@ -49605,7 +49608,7 @@
     },
     {
       "path": "web/course-v3/section-8/reading/lesson-047/index.html",
-      "sha256": "90b002096d5361462e3a08e9ecc2f77d674e4eadc4fc090f485e9bc5f8e023ef"
+      "sha256": "48371ee628854008945a93c3b0734fba64b091af49e288357e5fac609debb9d6"
     },
     {
       "path": "web/course-v3/section-8/reading/models.js",

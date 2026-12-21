@@ -154,8 +154,8 @@ const section9Models = (() => {
         r.record('test', `Iteration ${index} of ${entries.length}. The FOR control permits this iteration.`, { Index: index });
         if (resetInside) { total = 0; r.record('init', 'Resetting the accumulator inside the body discards the sum from all earlier iterations.', { Total: 0 }); }
         const quantity = entries[index - 1]; read += 1; iterations += 1;
-        r.record('input', `Read the next value, ${quantity}. Replace the previous Quantity.`, { Quantity: quantity });
-        if (variant === 'conditional') r.record('positive', `${quantity} > 0 is ${formatValue(quantity > 0)}. ${quantity > 0 ? 'Add this value.' : 'Skip the addition.'}`);
+        r.record('input', variant === 'conditional' ? `Input ${read} is ${quantity}. Check whether Matches and Total should change.` : `Read the next value, ${quantity}. Replace the previous Quantity.`, { Quantity: quantity });
+        if (variant === 'conditional') r.record('positive', `${quantity} > 0 is ${formatValue(quantity > 0)}. ${quantity > 0 ? 'Add this value.' : 'Keep both Matches and Total unchanged.'}`);
         if (variant !== 'conditional' || quantity > 0) {
           if (variant === 'conditional') r.record('match', 'Count this entry once, regardless of its size.', { Matches: ++matches });
           const before = total; total += quantity;
@@ -670,7 +670,7 @@ if (typeof window !== 'undefined') window.Section9Models = section9Models;
       const variant = value(lab, 'variant');
       const result = M.refinement({ variant, quantity: variant === 'points' ? 2 : numeric(lab, 'quantity'), student: checked(lab, 'student'), detail: value(lab, 'detail'), missing: value(lab, 'missing'), places: variant === 'payment' ? numeric(lab, 'places') : 8, total: value(lab, 'total'), paid: value(lab, 'paid'), amount: value(lab, 'amount'), truncateFirst: checked(lab, 'truncateFirst') });
       const comparison = result.ready && variant === 'points' && checked(lab, 'truncateFirst') ? `<p>The stated rules give <strong>${result.run.correctPoints}</strong> points. ${result.run.correctPoints === result.run.calculatedPoints ? 'This example does not expose the changed order; try 100.50.' : 'The changed order selects the wrong band for this amount.'}</p>` : '';
-      show(lab, `<h4>Current leaves of the solution</h4><ol>${result.leaves.map(leaf => `<li><code>${esc(leaf)}</code></li>`).join('')}</ol><p><strong>${result.ready ? 'Each operation is now defined.' : 'More refinement is needed.'}</strong></p>${result.unresolved.map(text => `<p>${esc(text)}</p>`).join('')}${result.ready ? `<p>Result for these inputs: <strong>${esc(result.run.frames.at(-1).output.at(-1))}</strong>.</p>${comparison}<details><summary>Follow the calculation</summary><ol>${result.run.frames.map(frame => `<li><code>${esc(frame.statement)}</code><p>${esc(frame.explanation)}</p></li>`).join('')}</ol></details>` : '<p>A result is not computed while a rule remains unspecified.</p>'}`);
+      show(lab, `<h4>Current steps of the solution</h4><ol>${result.leaves.map(leaf => `<li><code>${esc(leaf)}</code></li>`).join('')}</ol><p><strong>${result.ready ? 'Each operation is now defined.' : 'More refinement is needed.'}</strong></p>${result.unresolved.map(text => `<p>${esc(text)}</p>`).join('')}${result.ready ? `<p>Result for these inputs: <strong>${esc(result.run.frames.at(-1).output.at(-1))}</strong>.</p>${comparison}<details><summary>Follow the calculation</summary><ol>${result.run.frames.map(frame => `<li><code>${esc(frame.statement)}</code><p>${esc(frame.explanation)}</p></li>`).join('')}</ol></details>` : '<p>A result is not computed while a rule remains unspecified.</p>'}`);
       status(lab, result.ready ? 'This refinement can be implemented using the stated rules.' : 'Inspect the unresolved operation before adding detail.');
     }
   }

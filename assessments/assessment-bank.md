@@ -122,7 +122,7 @@ Award one mark for each distinct marking point, up to the stated maximum for eac
 
 ### 1. explain - 5 marks
 
-Explain why a label printer with a built-in controller is an embedded system. Describe the two roles of a laser printer's photosensitive drum and heated pressure rollers. Give one drawback if the dedicated controller needs a new, memory-intensive function.
+Explain why a laser label printer with a dedicated built-in controller is an embedded system. Describe the two roles of its photosensitive drum and heated pressure rollers. Give one drawback if the dedicated controller needs a new, memory-intensive function.
 
 **Answer and guidance:**
 
@@ -276,7 +276,7 @@ Original marking guidance: award one mark per numbered point within the stated a
 
 An 8-bit interface byte uses bit 4 for ready and bit 2 for motor enable. It is stable during this sequence and writes replace the byte. Use the supplied program. State the AND test result and final stored byte for initial 00010001 (2 marks) and 00000001 (2 marks), then explain why reloading before OR is necessary (1 mark).
 
-Initial ACC=0, IX=0, PC=100; comparison result unset. Memory[900]=17. No input is needed. Addresses are denary; each listed instruction or data item occupies one location.
+Initial ACC=0, IX=0, PC=100; comparison result unset. Start two independent runs at the PC above. Set Memory[900]=17 for run 1 and Memory[900]=1 for run 2. No input is needed. Addresses are denary; each listed instruction or data item occupies one location.
 
 ```text
 100  LDD 900
@@ -389,7 +389,7 @@ Award one mark for each point. A generic instruction to be careful does not iden
 
 ### 3. describe - 5 marks
 
-A business blocks unsolicited administration connections. Visitors can request web pages only through an intermediary. Describe how a firewall applies this rule and how a reverse proxy prevents direct contact with the internal web server. Explain how encryption protects a lost backup and permits recovery, and what an auditor with read-only access can do. [5]
+An online invoicing service backs up invoices regularly. An auditor may read invoices but cannot edit them. The service blocks unsolicited external administration connections. Visitors can request web pages only through an intermediary. Describe how a firewall blocks these administration requests and how a reverse proxy prevents direct contact with the internal web server. Explain how encryption protects a lost backup and permits recovery, and what an auditor with read-only access can do. [5]
 
 **Answer and guidance:**
 
@@ -419,7 +419,7 @@ Award one mark per point. Use the supplied check-digit rule; do not add weights 
 
 ### 1. Explain - 5 marks
 
-A programmer reviewing a flood-warning system is pressured to hide failures to detect danger. Explain why professional ethics is needed, identify BCS and IEEE, and explain two ways membership of either body could help the programmer respond.
+In a test, a flood-warning system sounded no alarm when water rose above the danger level. A supervisor asks the programmer to omit this failure from the report. The council will use that report to decide whether to launch the system. Explain why professional ethics is needed, identify BCS and IEEE, and explain two ways membership of either body could help the programmer respond.
 
 **Answer and guidance:**
 
@@ -483,7 +483,7 @@ A volunteering service repeats VolunteerName and Phone in separate visit files. 
 
 - A single Volunteer row holds the phone number, so an update need not be repeated across visit files that could otherwise disagree.
 - Show Volunteer 1 — many Visit, with the identifiers marking the respective entity keys.
-- Every non-null Visit.VolunteerID must match an existing Volunteer.VolunteerID.
+- Every non-null Visit.VolunteerID must match an existing Volunteer.VolunteerID. This service also requires a volunteer for every visit, so the field cannot be null.
 
 Award one mark for each requested element. Accept a clearly labelled equivalent E-R notation.
 
@@ -533,7 +533,7 @@ Award one mark per point, distinguishing structure creation from data insertion.
 
 ### 5. Write - 4 marks
 
-Write a query returning each stall name and its total paid receipt amount, ordered by stall name. Use an INNER JOIN and GROUP BY. Give the exact result using the supplied tables.
+Write a query returning the name and total paid receipt amount of each stall with at least one paid receipt, ordered by stall name. Use an INNER JOIN and GROUP BY. Give the exact result using the supplied tables.
 
 Stall
 
@@ -672,7 +672,7 @@ Award one mark for each listed independent point, accepting equivalent correct s
 
 ### 1. write - 5 marks
 
-Write pseudocode for the following task. A stock record must store ItemName, UnitPrice and Available. Define StockRecord with suitable types, declare Item of that type and write an assignment that sets its price to 4.75.
+Write pseudocode for the following task. A stock record must store ItemName, UnitPrice and Available. Available records only whether the item can be sold now. No quantity is needed. Define StockRecord with suitable types, declare Item of that type and write an assignment that sets its price to 4.75.
 
 **Answer and guidance:**
 
@@ -696,7 +696,7 @@ Award one mark for each listed point. Accept equivalent correct declarations, al
 
 ### 2. write - 5 marks
 
-Write an array declaration for the following task. A table stores one INTEGER score per team for 3 teams and 4 rounds. Declare a suitable array, describe complete nested traversal, and give its capacity. Separately, give the first matching 1-based position for target 6 in [4,6,2,6] and the result of one ascending bubble-sort pass on that array.
+Write an array declaration for the following task. Each of three teams receives one INTEGER score in each of four rounds. Store every score. Declare a suitable array, describe complete nested traversal, and give its capacity. Separately, give the first matching 1-based position for target 6 in [4,6,2,6] and the result of one ascending bubble-sort pass on that array.
 
 **Answer and guidance:**
 
@@ -828,7 +828,7 @@ Award one mark for each listed independent point. Accept equivalent correct pseu
 
 ### 1. explain - 5 marks
 
-(a) A museum needs a prototype interface in ten days and staff can review it daily. Explain why RAD could suit this project and give one limitation (3 marks). (b) A parent calls ReadTicket and PrintTicket. TicketID is obtained by ReadTicket and supplied to PrintTicket. Describe the hierarchy and data transfers (2 marks).
+(a) A museum needs a prototype interface in ten days and staff can review it daily. Explain why RAD could suit this project and give one limitation (3 marks). (b) In the ticketing program, the parent module Main calls ReadTicket and PrintTicket. TicketID is obtained by ReadTicket and supplied to PrintTicket. Describe the hierarchy and data transfers (2 marks).
 
 **Answer and guidance:**
 
@@ -842,7 +842,7 @@ Award one mark per numbered point, up to the stated subpart allocation. Accept e
 
 ### 2. state - 5 marks
 
-(a) A scanner begins Ready. scan changes Ready to Busy, and finish changes Busy to Ready. State the states after scan, finish and explain what the diagram documents (2 marks). (b) A pass-selection program uses IF Mark > 40 THEN OUTPUT "Pass" ELSE OUTPUT "Fail" ENDIF; the requirement says 40 or more passes. Give a revealing input, its actual and expected result, and a correction (3 marks).
+(a) A scanner begins Ready. scan changes Ready to Busy, and finish changes Busy to Ready. State the state after each event in the sequence scan, finish. What would a state-transition diagram for this scanner show? (2 marks). (b) A pass-selection program uses IF Mark > 40 THEN OUTPUT "Pass" ELSE OUTPUT "Fail" ENDIF; the requirement says 40 or more passes. Give a revealing input, its actual and expected result, and a correction (3 marks).
 
 **Answer and guidance:**
 
@@ -870,7 +870,7 @@ Award one mark per numbered point, up to the stated subpart allocation. Accept e
 
 ### 4. identify - 5 marks
 
-(a) A school repairs an incorrect report total and adds a requested configurable pass threshold. Identify the type of each change (2 marks). (b) The supplied program uses a fixed threshold of 50. Describe three coordinated amendments needed to read one INTEGER PassMark in 0–100 before the four valid marks and use that threshold while retaining one final pass count (3 marks).
+(a) A school repairs an incorrect report total and adds a requested configurable pass threshold. Identify the type of each change (2 marks). (b) The supplied program uses a fixed threshold of 50. The new threshold and all four marks have already been validated as integers from 0 to 100. Describe three coordinated amendments needed to read one INTEGER PassMark in 0–100 before the four valid marks and use that threshold while retaining one final pass count (3 marks).
 
 Use this supplied program and the stated assumptions.
 
@@ -926,7 +926,7 @@ Award one mark per numbered point, up to the stated subpart allocation. Accept e
 
 ### 1. calculate - 8 marks
 
-A digital field guide contains a 1.5 MiB image, an RLE text block and a vector icon. (a) Calculate the image size in bytes and MB. [2] (b) Each RLE pair uses an 8-bit count and an 8-bit character. Decode 5D 2E 2F, calculate its encoded bit size and the saving relative to the original 8-bit characters. [3] (c) Explain what a dictionary-based decoder must preserve for the guide text to remain lossless. [1] (d) Explain how the vector icon is stored and why it can be resized without pixelation. [2]
+A digital field guide contains a 1.5 MiB image, an RLE text block and a vector icon. (a) Calculate the image size in bytes and MB. [2] (b) Each RLE pair uses an 8-bit count and an 8-bit character. Each pair below is written as a decimal count followed by one letter. Decode 5D 2E 2F, calculate its encoded bit size and the saving relative to the original 8-bit characters. [3] (c) Explain what a dictionary-based decoder must preserve for the guide text to remain lossless. [1] (d) Explain how the vector icon is stored and why it can be resized without pixelation. [2]
 
 **Answer and guidance:**
 
@@ -961,7 +961,7 @@ Award one mark for each listed point, with a maximum of three marks per part. Ac
 
 ### 3. explain - 9 marks
 
-Explain the following choices for a desktop computer: SRAM for a small processor cache, DRAM for large main memory, and EEPROM for firmware that may need updating. A peripheral sends a burst of six data blocks into an empty buffer of capacity six; the computer then removes one block per millisecond with no further arrivals. State how many blocks remain after 4 ms and explain why the buffer cannot accommodate a permanently higher incoming rate.
+(a) Explain why a desktop uses SRAM for a small processor cache and DRAM for large main memory. Compare how they store a bit, their need for refresh and what happens without power. [5] (b) Explain why EEPROM suits firmware that may need updating. [2] (c) A peripheral sends a burst of six data blocks into an empty buffer of capacity six; the computer then removes one block per millisecond with no further arrivals. State how many blocks remain after 4 ms and explain why the buffer cannot accommodate a permanently higher incoming rate. [2]
 
 **Answer and guidance:**
 
@@ -979,7 +979,7 @@ Award one mark for each listed point, or an equivalent correct response. Do not 
 
 ### 4. explain - 10 marks
 
-(a) An interrupt saves PC=330 and a comparison result of TRUE. The ISR changes the comparison result to FALSE. On return, PC and ACC are restored but the comparison result is not. The next user instruction at 330 is JPE 410, which should branch when the saved comparison is TRUE. Explain the incorrect next address and why restoring PC alone does not repair the fault (3 marks). (b) Complete the supplied indirect-load trace and state the final contents of Memory[302] (4 marks). (c) Separately, logically shift unsigned 8-bit 00110110 right by two places, then set bit 7 using OR; give the intermediate byte, mask and result (3 marks).
+(a) An interrupt saves PC=330 and a comparison result of TRUE. The ISR changes the comparison result to FALSE. On return, PC and ACC are restored but the comparison result is not. The next user instruction at 330 is JPE 410, which should branch when the saved comparison is TRUE. Explain the incorrect next address and why restoring PC alone does not repair the fault (3 marks). (b) Start a separate run at PC=50. The program, initial values and trace table below apply only to this part. Complete the indirect-load trace and state the final contents of Memory[302] (4 marks). (c) Separately, logically shift unsigned 8-bit 00110110 right by two places, then set bit 7 using OR; give the intermediate byte, mask and result (3 marks).
 
 Initial ACC=0, IX=0, PC=50; comparison result unset. Memory[300]=301, Memory[301]=5. No input is needed. Addresses are denary; each listed instruction or data item occupies one location.
 
@@ -1137,13 +1137,23 @@ A lift controller chooses whether one arriving group can enter. It needs the num
 
 **Answer and guidance:**
 
+Identifier table for the lift controller
+
+| Identifier | Type | Purpose |
+| --- | --- | --- |
+| Occupants | INTEGER | People already in the lift |
+| GroupSize | INTEGER | People waiting to enter |
+| Capacity | INTEGER constant | Maximum of 12 people |
+| Combined | INTEGER | Number of people if the group enters |
+| CanEnter | BOOLEAN | Whether the group may enter |
+
 - The model retains current occupancy, arriving group size and the capacity of 12.
 - A detail such as passengers' shoe colours is irrelevant to the specified count-based decision.
 - Separate responsibilities obtain counts, decide admission and report the result.
 - The decision module receives both counts and returns a Boolean admission result.
 - Occupants and GroupSize are meaningful INTEGER identifiers for the two counts.
 - Capacity is an INTEGER constant 12 and CanEnter is a BOOLEAN result.
-- Combined <- Occupants + GroupSize defines the combined count.
+- Combined is an INTEGER. Combined <- Occupants + GroupSize gives the proposed occupancy.
 - CanEnter <- Combined <= Capacity permits the inclusive maximum.
 
 Award one mark for each listed independent point, accepting equivalent correct solutions. Apply the rules and data stated in this question.
@@ -1275,7 +1285,7 @@ Award one mark for each listed independent point, accepting equivalent correct s
 
 ### 6. write - 10 marks
 
-Write complete pseudocode to input five INTEGER values into Values[1:5] and a target, then output the first matching index or 0 if the target is absent. State the output for values [21,9,14,9,30] and target 9, and explain why 0 is unambiguous. Separately, trace one ascending bubble-sort pass on [7,3,6,2] and explain the final position reached by 7.
+Write complete pseudocode to input five INTEGER values into Values[1:5] and a target, then output the first matching index or 0 if the target is absent. State the output for values [21,9,14,9,30] and target 9, and explain why 0 is unambiguous. Separately, trace one ascending bubble-sort pass on [7,3,6,2], comparing adjacent values from left to right, and explain the final position reached by 7.
 
 **Answer and guidance:**
 
@@ -1308,7 +1318,7 @@ OUTPUT Position
 - Output Position after the search finishes.
 - The specified search outputs 2, the first matching index.
 - 0 is outside the declared 1-based bounds, so it cannot be a valid match position.
-- The bubble-sort pass produces [3,6,2,7].
+- After each comparison: [3,7,6,2], then [3,6,7,2], then [3,6,2,7].
 - 7 is the greatest value and each adjacent comparison moves it one position to the right until it reaches the end.
 
 Award one mark for each listed point. Accept equivalent correct declarations, algorithms and explanations that satisfy the stated task.
@@ -1353,7 +1363,7 @@ Award one mark for each listed independent point. Accept equivalent correct pseu
 
 ### 8. identify - 10 marks
 
-(a) A school repairs a duplicated result, supports a new operating-system interface and adds a user-selected pass threshold. Identify the type of each change (3 marks). (b) Analyse and amend the supplied fixed-50 program to read one INTEGER PassMark in 0–100 before four validated INTEGER marks in 0–100. Count marks at least PassMark and output the final count. Include the complete amended program and state the outputs for thresholds 50 and 60 using marks 49, 50, 69, 70 in each run (7 marks).
+(a) A school repairs a duplicated result, supports a new operating-system interface and adds a user-selected pass threshold. Identify the type of each change (3 marks). (b) Analyse and amend the supplied fixed-50 program to read one INTEGER PassMark in 0–100 before four validated INTEGER marks in 0–100. All five inputs have already passed validation. Count marks at least PassMark and output the final count. Include the complete amended program and state the outputs for two independent runs with thresholds 50 and 60 using marks 49, 50, 69, 70 in each run (7 marks).
 
 Use this supplied program and the stated assumptions.
 

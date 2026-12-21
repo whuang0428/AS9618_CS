@@ -259,11 +259,11 @@
       ],
       "worked": {
         "title": "Choose the next useful change",
-        "setup": "A review suggests clearer rejection text, a new report and a colour theme. This iteration has time for one requirement.",
+        "setup": "In trials, customers saw “Rejected” and gave up because they did not know the allowed range. Would clearer guidance, a new report or a colour theme best help them finish booking? Choose one change.",
         "steps": [
           {
             "title": "Choose from the evidence",
-            "body": "Prioritise the rejection explanation because it prevents users completing a booking. Record the report and theme as separate requests for later decisions."
+            "body": "Show the allowed range so customers can correct their request. The report and colour theme can wait because neither addresses the difficulty seen in trials."
           },
           {
             "title": "Define completion",
@@ -1516,7 +1516,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Large means at least 4 seats. Give tests that isolate the two additions, with expected results.",
+        "prompt": "Each booking is for ordinary or premium seats. Add 2 for a booking of at least 4 seats. Add 3 for premium seating. Both charges can apply. Give two tests that trigger one charge each and state the expected addition for each test.",
         "answer": "Use 4 ordinary seats for an addition of 2 and 3 premium seats for an addition of 3. Each test makes exactly one condition true."
       },
       "takeaway": "Black-box selects from the specification; white-box selects using the internal structure. Choose inputs that force different internal paths for white-box tests. Check visible results against the rule for black-box tests.",
@@ -1602,7 +1602,7 @@
         "conclusion": "A stub enables progress on a caller while making the unverified responsibility explicit."
       },
       "check": {
-        "prompt": "A stub returns TRUE for every Seats value and all caller tests pass. What still needs to be tested after the real function replaces it?",
+        "prompt": "The stub always returns TRUE. The only test so far checks that the caller then displays Accepted. It passes. The real function must accept exactly 1–6 seats. After connecting it, which inputs and caller outputs would you check, including rejections?",
         "answer": "Test the real function’s required results and its integration with the caller, including 0 and 7 → Rejected and 3 and 6 → Accepted. Stub success did not verify the missing range logic."
       },
       "takeaway": "A stub preserves an interface but supplies a controlled temporary response; integration must be checked after replacement.",
@@ -3290,7 +3290,7 @@
       "practice": [
         {
           "id": "S12-L03-Q2",
-          "prompt": "State the turnstile state after each event in push, coin, pass, starting from Locked. Explain the first result.",
+          "prompt": "At a turnstile, pushing before payment leaves the gate locked. Inserting a coin unlocks it. Passing through the unlocked gate locks it again. Start in Locked. For push, coin, pass, state whether the gate is Locked or Unlocked after each event. Explain the first transition in terms of a state diagram.",
           "objectiveIds": [
             "S12.03.A01"
           ],
@@ -3537,7 +3537,7 @@
         },
         {
           "id": "S12-L04-Q3",
-          "prompt": "Describe the execution of the supplied faulty program with Mark 50. State the actual and required output, identify the faulty comparison and write a correction.",
+          "prompt": "The school awards Pass for a mark of at least 50 and Fail otherwise. Predict the required output for Mark = 50. Describe the program’s execution for this mark, state the actual output and correct the first comparison that disagrees with the rule.",
           "objectiveIds": [
             "S12.04.A03",
             "S12.04.A05",
@@ -3900,7 +3900,7 @@
         },
         {
           "id": "S12-L05-Q3",
-          "prompt": "Explain how white-box and black-box testing could each guide the choice of tests for the supplied member-discount program. Give a member input and a non-member input with expected prices.",
+          "prompt": "The shop promises members 10% off. Other customers pay full price. Cover the code and choose a member input and a non-member input. Calculate both expected prices from the offer. Then inspect the code. Explain how black-box and white-box testing each guide your choice of cases.",
           "objectiveIds": [
             "S12.05.A03",
             "S12.05.A04",

@@ -53,7 +53,7 @@
 
   add('S5R1', 'utility-choice-summary', '9618/12 · Oct/Nov 2025 · Q8(b)(ii)', 'A restaurant touchscreen', 2,
     'A restaurant accesses software and stores data using cloud computing. The restaurant uses touchscreens as input devices to allow staff to select items from a menu. The image files that are displayed on the touchscreen have been corrupted. Identify two examples of utility software that could be used to recover the images.',
-    ['One mark for disk repair (the scheme also accepts disk contents analysis here).',
+    ['One mark for disk repair (the scheme also accepts disk contents analysis here). Counting space alone cannot restore files. Repair software tries to recover readable data.',
      'One mark for backup software. Recovery from a backup requires a usable earlier copy.'],
     'Disk repair software and backup software.', {questionSheets: 3});
 
@@ -102,7 +102,7 @@
   add('E5D06', 'ide-editor-summary', '9618/11 · Oct/Nov 2024 · Q4(d)(i)', 'Displaying source code', 2,
     'A student uses a laptop to write a program that is saved as a text file. The program code is written using an Integrated Development Environment (IDE). One presentation feature found in a typical IDE is prettyprint. Identify and describe one other presentation feature found in a typical IDE.',
     ['One mark for an eligible feature and one for its matching description.',
-     'Expanding and collapsing shows or hides the statements in a code block. The scheme also accepts automatic indentation or formatting with a description of its action as the programmer types.'],
+     'Expanding and collapsing shows or hides the statements in a code block. The scheme also accepts automatic indentation or formatting as you type. For example, the editor indents the next line after IF. Explain this action separately from prettyprint, which can reformat existing code.'],
     'Expand and collapse code blocks. The programmer can hide the statements inside a block to see the surrounding structure, then expand the block to read them again.', {questionSheets: 2, recall: true});
 
   add('E044', 'debugger-summary', '9618/12 · May/June 2023 · Q7(c)', 'Features used by a development team', 4,

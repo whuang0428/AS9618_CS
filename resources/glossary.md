@@ -12,9 +12,10 @@
 | database | An organised collection of related data. | 数据库：有组织的相关数据集合。 |
 | encryption | Transforming data so it cannot be understood without the correct key. | 加密：没有正确密钥就无法理解数据。 |
 | existence check | Look for the value in an allowed list or an existing set of records. | 存在性检查：在指定清单或记录中查找该值。 |
-| foreign key | A field that links to the primary key of another table. | 外键：连接到另一张表主键的字段。 |
+| primary key | A field or group of fields identifying one row uniquely. Member.MemberID identifies one member. | 主键由一个或多个字段组成，唯一标识一条记录，不能为空。 |
+| foreign key | A field or group of fields referencing a key in a related table. Loan.MemberID can repeat across loans for one member. | 外键引用关联表中的键。同一位会员可有多笔借阅，各笔借阅可以引用同一个会员编号。 |
 | format check | Test the pattern and positions, such as two letters followed by four digits. | 格式检查：检查字符的排列规则，例如两个字母后接四位数字。 |
-| interrupt | A signal that causes the processor to pause its current task and run a service routine. | 中断：使处理器暂停当前任务并运行服务程序的信号。 |
+| interrupt | A signal requesting processor attention. It may wait. When the processor accepts it, it saves the required state and runs a service routine. | 中断请求可能等待。处理器受理后暂停当前任务，保存必要状态并执行中断服务程序。 |
 | length check | Test the number of characters. Leading zeros count in a code. | 长度检查：检查字符数，编号开头的零也要计入。 |
 | limit check | Compare the value with one upper or lower bound. | 界限检查：检查一个上限或下限。 |
 | presence check | Test whether a required field has an entry. | 非空检查：检查必填字段是否已填写。 |

@@ -70,7 +70,7 @@
     stage.innerHTML = '<article class="cover"><div class="cover-copy">' +
       '<div class="eyebrow"><i></i>Section 07 <span>/</span> Cambridge AS Level · 2027–2029</div>' +
       '<h1>Ethics and<br> ownership</h1>' +
-      '<p>Leo’s tablet reads signs aloud. The developer has found a mistake that Leo cannot see. Should the school use the app tomorrow?</p></div>' +
+      '<p>Leo cannot read school signs clearly. His teacher usually helps. Tomorrow he hopes to use a tablet that reads signs aloud. Omar tests the app for its maker. Is it safe for Leo to use alone?</p></div>' +
       '<figure class="workstation"><img src="media/reading-assistant-scene.png" alt="Leo listens to his tablet through headphones as a teacher looks on and a developer checks a printed warning.">' +
       '<figcaption><strong>The reading assistant</strong><span>ImageGen illustration</span></figcaption></figure></article>';
   }

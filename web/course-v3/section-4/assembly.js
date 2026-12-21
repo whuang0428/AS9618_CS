@@ -107,11 +107,13 @@
       return '<div class="asm-passline"><b>'+safe(f.recall?'Pause · rebuild both columns':f.pass?'Pass '+f.pass:'Before translation')+'</b></div>'+
         '<div class="asm-split asm-listing"><table class="asm-grid asm-code"><thead><tr><th>Addr.</th><th>Source</th><th>Data</th><th>Object word</th></tr></thead><tbody>'+source+'</tbody></table>'+
         '<div class="asm-lookup"><h2>Symbol addresses</h2>'+symbols+operands+'</div></div>'+
-        prompt(i===0?'Locate the declaration of FIRST. What address belongs to it?':
+        prompt(i===0?'LDD uses FIRST before we reach its definition. Where will pass 1 find its address?':
           f.recall?'Write each label address. Does relocation change the data?':
-          f.pass===1&&f.row===6?'Check TOTAL before rebuilding the table.':
+          f.pass===1&&f.row===6?'We now know FIRST = '+f.symbols.FIRST+'. Pass 2 can go back and fill this address into LDD.':
           f.pass===1?'Advance one address. Which lines define labels?':
-          f.source[f.row][1]==='DATA'?'Compare this word with its address.':
+          f.source[f.row][1]==='DATA'?'Encode the data value in 16 bits. How does this differ from encoding its address?':
+          f.row===0?'This CPU assigns 8-bit opcodes: LDD 1, ADD 2, STO 3, END 255.':
+          f.row===1?'ADD gives opcode 2. SECOND gives address '+f.symbols.SECOND+'. Read both halves.':
           f.row===3?'END uses a zero operand.':'Which field changes with the start address?');
     });
 
@@ -135,7 +137,7 @@
   }))});
   review(5,'two-pass-summary','How to explain a two-pass assembler',['Stage','What to write'],[
     ['Pass 1','Scan each source line, remove unnecessary spaces and record each label with its address in a symbol table. Count each instruction or data word using the stated location rule.'],
-    ['Pass 2','Read the source lines again. Look up each symbolic operand, encode the opcode and resolved operand, and produce machine code for the target processor.'],
+    ['Pass 2','Read the source lines again. Look up each symbolic operand, encode the opcode and resolved operand, and produce machine code for the target processor. The emitted words form the object code.'],
     ['Explain a forward reference','An instruction can use a label before its definition. The completed table supplies its address on the second pass.']
   ],'“With origin 10, FIRST is at 14. On pass 2 the assembler replaces FIRST in LDD FIRST with 14 and encodes LDD 14.”');
   task(5,'assembly-relocate-task','A recorder starts at address 30',4,
@@ -239,7 +241,7 @@
   }
   pairedTraces('acc-ix','ACC and the index register',['INC IX','INC ACC'],
     ['IX','ACC'].map(reg=>runProgram({source:['LDR #2','LDM #7','MOV IX','INC '+reg,'INC ACC','END'],ix:0})),[
-      'Only line 3 differs. Predict which register each load changes.',
+      'LDR #n loads n into IX. LDM #n loads n into ACC. Predict both values before MOV IX.',
       'LDR loads 2 into IX. What will LDM #7 change?',
       'ACC holds 7. MOV IX copies ACC into IX. Will ACC change?',
       'ACC and IX both hold 7. Predict which register reaches 8 in each run.',
@@ -290,7 +292,7 @@
     ([literal,address],i)=>{
       const value=literal.operand, location=address.operand;
       const notes=[
-        'Both instructions have already been fetched. Which one can get its operand without reading data memory?',
+        'Unlike the earlier 8-bit address field, this model allows wider addresses. Both instructions are fetched. Which needs no data read?',
         'The # prefix gives a denary literal. The bare number selects a memory location. Predict the data word there.',
         'Only LDD reads data memory. Which values will the two instructions copy into ACC?',
         'LDM uses '+value+' directly. LDD reads memory['+location+'] = '+address.acc+'. Compare the two results and try another operand pair.'
@@ -464,7 +466,7 @@
     const runs=searchKeys.map(([key])=>runProgram({
       origin:10,source:['LDR #0','IN','STO 60','LDX 70','CMP 60','JPE 18','INC IX','JMP 13','OUT','END'],
       ix:0,input:key,data:{60:0,70:73,71:75},showCompare:true,outputDevice:true,
-      predict:'STO saves the key at 60. Which list entry matches it?'}));
+      predict:'The input is always in this two-item list. STO saves the key at 60. Which entry matches it?'}));
     const selected=runs[searchKeys.findIndex(([key])=>key===input)];
     for (const [i,f] of selected.entries()) {
       f.search=true;
@@ -478,7 +480,7 @@
     selected.at(-1).summary=table(['Key','Addresses read','Final IX'],runs.map((run,i)=>{
       const addresses=run.filter(f=>f.current===13).map(f=>70+f.ix);
       return [searchKeys[i][0],addresses.join(', '),run.at(-1).ix];
-    }));
+    }))+prompt('A missing key would take IX to 2 and read past the list at 72. Where should a bounds check stop the search?');
     return selected;
   }
   lab(6,'indexed-search','Tracing an indexed search loop',

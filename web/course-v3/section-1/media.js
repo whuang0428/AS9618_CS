@@ -147,7 +147,7 @@
       id: 'unicode-code-points', unit: 4, title: 'Unicode and UTF encodings',
       lines: ['A museum label needs Latin and Chinese text together. Its old 8-bit table contains A but has no entry for 水 (water).', 'Unicode assigns code points to characters across writing systems and to symbols such as emoji.'],
       frames: [
-        {html: grid(['Character', 'Unicode code point', 'UTF-8 bytes (hex)'], [['A', 'U+0041', '41'], ['水 (water)', 'U+6C34', 'E6 B0 B4']]), note: 'The museum chooses Unicode so both characters have an agreed code. In UTF-8, each pair of hex digits is one byte. Count the bytes for A水.'},
+        {html: grid(['Character', 'Unicode code point', 'UTF-8 bytes (hex)'], [['A', 'U+0041', '41'], ['水 (water)', 'U+6C34', 'E6 B0 B4']]), note: 'U+ introduces a character number in hex. UTF-8 gives the bytes to store. For 水 the number is 6C34 and the bytes are E6 B0 B4. Count the bytes for A水.'},
         {html: '<table><caption>UTF-8 file · four byte positions</caption><thead><tr><th>Byte offset</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><th>Hex byte</th><td>41</td><td>E6</td><td>B0</td><td>B4</td></tr><tr><th>Character</th><td>A</td><td colspan="3">水 (water) · three bytes</td></tr></tbody></table>', note: 'A uses one byte and 水 uses three. The encoding determines how a code point is written into a file.'},
         {html: grid(['Same code point', 'UTF-16', 'UTF-32'], [['水 (U+6C34)', '2 bytes (16 bits)', '4 bytes (32 bits)']]), note: 'A UTF-16 unit has 2¹⁶ possible bit patterns. One displayed symbol can use several code points. Its size depends on the encoding and the symbol.'}
       ]
@@ -272,7 +272,7 @@
       frames: [
         {html: formula('6 × 6 image → 12 × 12 display area'), note: 'How many display pixels must reuse each stored colour?'},
         {html: formula('2 × 2 = 4 display pixels per original pixel'), note: 'The image still contains 36 pixels. Each stored colour is copied to four display pixels, so the file size stays the same.'},
-        {html: formula('1,200 display pixels ÷ 10 inches = 120 pixels per inch'), note: 'A display specification may give resolution as a density, often labelled dpi. The same file can be shown on screens of different densities.'}
+        {html: formula('1,200 display pixels ÷ 10 inches = 120 pixels per inch'), note: 'Now measure the whole screen. It is 10 inches wide with 1,200 columns of pixels. The enlarged icon occupies just 12 of those columns. The file size is unchanged.'}
       ]
     },
     {
@@ -327,7 +327,7 @@
         ['Circle', 'Centre (70, 30)', 'Radius 15, orange']
       ]),
       frames: [
-        {html: formula('1. Rectangle &nbsp; 2. Circle'), note: 'Sketch the drawing. What would change if the order were reversed?'},
+        {html: formula('1. Rectangle &nbsp; 2. Circle'), note: 'Mark (0, 0) at the top left. In (x, y), count x to the right and y down. Mark the rectangle corner and circle centre. Sketch the shapes. What if you reversed the order?'},
         {html: badgeDrawing(70, 'An orange circle covers the right side of a green rectangle.'), note: 'The circle is drawn last. Reversing the order hides it behind the rectangle.'}
       ]
     },
@@ -435,7 +435,7 @@
     {
       id: 'sound-lab', unit: 6, kicker: 'Sound experiment', title: 'Sound sampling rate and resolution',
       lines: ['At 8 kHz, switch from 8 to 16 bits. How does the rounding error change?',
-        'At 16 bits, play the chime at 48 kHz and 4 kHz. Which sounds brighter?'],
+        'At 16 bits, compare the chime at 48 and 4 kHz. This demo filters out higher tones at the lower rate. Where is the high ringing clearer?'],
       visual: window.s1SoundLab.visual, mount: window.s1SoundLab.mount
     },
     {
@@ -450,10 +450,10 @@
     },
     {
       id: 'field-recorder-budget', unit: 6, title: 'Sampling rate, storage and upload time',
-      lines: ['A field recorder has 96 kB free. Each three-second mono clip uses 8 bits per sample.', 'The link sends 12 kB/s and opens for three seconds. Would lowering the sampling rate let a whole clip through?'],
+      lines: ['A field recorder has 96 kB free. Each three-second mono clip uses 8 bits per sample.', 'A whole clip must upload in one 3-second connection at 12 kB/s. When the recorder fills up, each new clip replaces the oldest.'],
       frames: [
-        {html: grid(['Rate', 'One clip', 'Clips that fit', 'Upload time'], [['16 kHz', '48 kB', '2', '4 s'], ['8 kHz', '?', '?', '?']]), note: 'Calculate the second row. Check the free space and the link window separately.'},
-        {html: grid(['Rate', 'One clip', 'Clips that fit', 'Upload time'], [['16 kHz', '48 kB', '2', '4 s'], ['8 kHz', '24 kB', '4', '2 s']]), note: 'The lower rate halves the readings per clip. Four clips now fit, and one can be sent before the link closes. At the higher rate, why would a looping recorder overwrite older clips sooner?'}
+        {html: grid(['Rate', 'One clip', 'Clips that fit', 'Upload time'], [['16 kHz', '48 kB', '2', '4 s'], ['8 kHz', '?', '?', '?']]), note: 'Calculate the second row. At which rate can a whole clip upload before the connection closes?'},
+        {html: grid(['Rate', 'One clip', 'Clips that fit', 'Upload time'], [['16 kHz', '48 kB', '2', '4 s'], ['8 kHz', '24 kB', '4', '2 s']]), note: 'The lower rate halves the readings per clip. Four clips now fit, and one can be sent before the link closes. At each rate, which clip first overwrites an older clip?'}
       ]
     },
     {
@@ -486,7 +486,7 @@
       visual: grid(['What matters?', 'How to explain the benefit'], [
         ['Storage space', 'Each file requires less storage space, so more files fit on the same device.'],
         ['Transfer time', 'Fewer bits need to be transmitted, so an upload or download takes less time at the same data rate.'],
-        ['Streaming bandwidth', 'Fewer bits are needed per second of playback, so a slower link can keep up with less buffering.'],
+        ['Streaming bandwidth', 'A player receives data as it plays. If it uses bits faster than they arrive, its reserve runs out and playback pauses. Compression reduces the bits needed per second.'],
         ['Data limits', 'Each transfer uses less of a data allowance. A smaller file may also fit within an attachment size limit.']
       ])
     },
@@ -539,11 +539,11 @@
     },
     {
       id: 'photo-preview', unit: 7, title: 'Compression choices for photographs',
-      lines: ['Leaf illustration · 16 levels per RGB channel. Insets show the same 24 × 16 pixels. Brighter means more change.'],
+      lines: ['The preview uses 16 levels per RGB channel. All insets show the same 24 × 16 pixels. The right image multiplies each colour difference by 30 to make it visible.'],
       visual: window.s1BitmapLab.preview, mount: window.s1BitmapLab.mountPreview,
       frames: [
         {html: grid(['Separate grey example', 'Left', 'Middle', 'Right'], [['Original', '101', '102', '103'], ['Rounded', '102', '102', '102']]),
-          note: 'Could a decoder tell which end was darker? Would this copy suit a colour archive?'},
+          note: 'Each grey value rounds to the nearest allowed level. The nearby choices are 85, 102 and 119. Could a decoder tell which end was darker? Would this suit an archive?'},
         {html: grid(['Example files', 'Size', 'Purpose'], [['Lossless master', '900 kB', 'Compare exact colours'], ['Lossy thumbnail', '110 kB', 'Browse a catalogue']]),
           note: 'These sizes are illustrative. The leaf shows measured pixel changes, not file sizes.'}
       ]
@@ -554,7 +554,7 @@
       frames: [
         {html: grid(['Sample time', '1', '2', '3', '4'], [['Original', '2', '7', '2', '1'], ['Keep alternate samples', '2', '—', '2', '—']]), note: 'This halves the sampling rate. Can the decoder work out the two missing readings from the remaining pair?'},
         {html: grid(['Clip', '1 · kept', '2 · discarded', '3 · kept', '4 · discarded'], [['A', '2', '7', '2', '1'], ['B', '2', '0', '2', '6']]), note: 'Both clips produce the same pair. Fewer samples per second take fewer bits, but the missing values cannot be reconstructed exactly.'},
-        {html: grid(['Another trial', 'Codes for 2, 7, 2, 1'], [['Original · 3 bits each', '010 · 111 · 010 · 001'], ['Keep only the top bit', '0 · 1 · 0 · 0']]), note: 'Fewer bits per sample make distinct amplitudes share a code. Both trials are lossy. A sound encoder can also omit frequencies outside human hearing and save bits by leaving those components out of the file.'}
+        {html: grid(['Another trial', 'Codes for 2, 7, 2, 1'], [['Original · 3 bits each', '010 · 111 · 010 · 001'], ['Keep only the top bit', '0 · 1 · 0 · 0']]), note: 'Fewer bits make different amplitudes share a code. Both trials lose data. A third method selects frequencies. A speech recording may also contain an inaudible high tone. Removing that tone saves bits but changes the recording.'}
       ]
     },
     {

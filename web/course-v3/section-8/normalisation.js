@@ -138,7 +138,7 @@
     ].map(([rule,reason],i)=>[rule,at(n,i+1,reason)]),'compact'),
       note:n===4?'A repeated FK is allowed. A diagram alone cannot prove 3NF.':'Which field determines the fact you are testing?'}));
   page('new-identifier','Normalisation · introduce a missing key',
-    lead('The catalogue stores a title and its author on every copy. The librarian confirms that copies 101 and 102 belong to one edition. Another edition could share its title.')+
+    lead('An older catalogue has no BookID. Two editions can share a title. Copies 101 and 102 are the same edition. How can we identify it?')+
     table(['CopyID','Title','Author','Shelf'],[[101,'Atlas','J. Ade','A1'],[102,'Atlas','J. Ade','A1'],[103,'Orbit','H. Lin','B1']],'compact')+
     prompt('Which facts describe the edition? Can Title identify it reliably?'),
     'Use a new BookID for each edition. Keep the shelf with each physical copy. A repeated spelling alone would not prove the editions match.');
@@ -166,8 +166,9 @@
       ['Explain why','Check repeating groups and resolve many-to-many links. Show that every non-key fact needs the whole key with no transitive dependency.'],
       ['Explain why not','Name the offending fields and the dependency. State which rule fails and why.'],
       ['Produce a design','Group facts under their keys. Name every table. Underline all parts of each PK and keep the FKs that link the tables.'],
-      ['Check the design','Rebuild an original record. Test a repeated pairing and a change to one shared fact.']
-    ]),'Further design · Each RatingID now has one score per criterion. Add Detail(<u>RatingID</u>, <u>CriterionID</u>, Score). Both keys reference parents. Their pair identifies each detail.');
+      ['Check the design','Rebuild an original record. Test a repeated pairing and a change to one shared fact.'],
+      ['New task · extra tables allowed','Rating 7 now has two scores. Criterion 1 is plot and 2 is style. Detail(<u>RatingID</u>, <u>CriterionID</u>, Score) stores (7, 1, 4) and (7, 2, 5).']
+    ]),'Each pair identifies one score. RatingID references Rating and CriterionID references Criterion.');
   worked('nf-answer','3NF · justify a decision','Does Product(ProductID, Name, Price) meet 3NF? Each value is single. Only the ID determines other attributes.',
     [['First rule','Name and Price are single values. There are no repeating groups.'],['Dependencies','Only one candidate key, a single ID. Name and Price do not determine one another.']],
     'There are no repeating groups. Name and Price both depend fully on ProductID. Neither depends on another non-key attribute, so Product is in 3NF.');

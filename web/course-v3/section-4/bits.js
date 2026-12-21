@@ -85,12 +85,12 @@
           const history = Array.from({length:step+1},(_,i)=>bitResult(s.word,op,i).result);
           if (family!=='cyclic') {
             const values=family==='arithmetic'?history.map(signed):history;
-            readings=table([family==='arithmetic'?'Signed':'Unsigned','Start',...Array.from({length:s.count},(_,i)=>'Move '+(i+1))],
+            readings=table([family==='arithmetic'?'Signed (8-bit two’s complement)':'Unsigned','Start',...Array.from({length:s.count},(_,i)=>'Move '+(i+1))],
               [['Value',...values,...Array(s.count-step).fill('?')]]);
           }
           if (family==='arithmetic') {
             if (left) meaning='The intended product is '+signed(s.word)*2**step+'. '+(result.overflow?'Overflow: it lies outside −128 to 127.':'It fits in eight signed bits.');
-            else meaning='Each move divides by two and rounds down.';
+            else meaning=s.word===151 && step===1 ? '−128 + 16 + 4 + 2 + 1 = −105. Divide by 2 to get −52.5, then round down to −53.' : 'Each move divides by two and rounds down.';
           } else if (family==='logical') meaning='Bits that leave the byte are lost.';
           else meaning='The new '+other+' edge contains the old '+edge+' edge bit. Count the ones in each row.';
         }
@@ -140,10 +140,10 @@
         return [goal+(step?' · '+op:''),markedBits(maskBits,s.bit),markedBits(output,s.bit)];
       });
       const notes=[
-        'A mask selects bits to test or change. Start with the same ACC in every row. Which mask bit should go in the highlighted column?',
+        'Pair each ACC bit with the mask bit in its column. Each row starts with the same ACC. Which mask bit selects the highlighted column?',
         'OR with 1 sets the bit. AND with 0 clears it. XOR with 1 flips it. AND with 1 copies it for a test.',
         'To preserve the other bits, use 0 for OR and XOR, or 1 for AND. For a test, clear every other bit in the copy. Predict the four results.',
-        'The test gives '+(s.word & selected)+'. A nonzero result means bit '+s.bit+' was set. Compare which other input bits survive in each row.'
+        'The test gives '+(s.word & selected)+'. A nonzero result means bit '+s.bit+' was set. Try 10101011 with target 3. OR 1 keeps that 1 while XOR 1 flips it to 0.'
       ];
       return '<div class="bit-compare mask-overview"><p>ACC in '+markedBits(byte(s.word),s.bit)+'</p>'+
         table(['Goal','Mask','ACC out'],rows)+'</div><p class="bit-reading">'+notes[step]+'</p>';
@@ -273,7 +273,7 @@
       '<p><b>Monitor.</b> Read a copy, isolate the required status bit with AND, then interpret zero or nonzero. A bit 5 test can return 32 when the bit is set.</p>'+
       '<p><b>Control.</b> Read the current interface byte, OR a one-bit mask into the copy, then store the updated byte. The device responds to the write. If a previous AND removed other bits from the copy, reload the interface before updating it.</p>'+
       '<p><b>Example.</b> A fan enable uses bit 5. OR &20 sets it. Every zero in the mask preserves another setting. Repeating the update keeps the fan enabled.</p>'),
-    task('pump-status','A pump controller','At address 620, bit 6 reports “ready” and bit 2 enables a pump. Other settings must be preserved. Start with 01000001. Give the masked ready reading, the final byte when the pump is enabled and the instruction sequence. Show what happens if the starting byte is 00000001.',5,
+    task('pump-status','A pump controller','At address 620, bit 6 means ready. If it is 1, set bit 2 to enable the pump and preserve all other bits. If it is 0, do not write to the port. Start with 01000001. Give the masked ready reading, the final byte when the pump is enabled and the instruction sequence. Show what happens if the starting byte is 00000001.',5,
       ['Test with AND B01000000. The first reading gives 01000000.','Compare with zero and skip the write on zero.','Reload the interface after the test to recover the unrelated bits.','Set bit 2 with OR #4 and STO 620. The final byte is 01000101.','With ready clear, the program reaches END without writing. 00000001 remains.'],
       'LDD 620\nAND B01000000\nCMP #0\nJPE DONE\nLDD 620\nOR #4\nSTO 620\nDONE: END\nThe ready reading is 01000000. The write stores 01000101. The second input skips the update and keeps 00000001.')
   ];

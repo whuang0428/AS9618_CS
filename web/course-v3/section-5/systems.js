@@ -114,8 +114,8 @@
     ['Waiting','Ready','OS','Line 2','—','The editor requests input. The OS saves where to resume while the editor waits.'],
     ['Waiting','Running','Player','Line 2','—','The scheduler runs the player. The core can do useful work while the editor waits.'],
     ['Ready','Running','Player','Line 2','—','A device interrupt signals that input has arrived. The editor is ready. Who still has the core?'],
-    ['Ready','Ready','OS','Line 2','Line 5','The OS saves the player’s position. It can also let processes exchange data via a shared buffer while protecting their private memory.'],
-    ['Running','Ready','Editor','Resumed at 2','Line 5','The scheduler selects the editor and restores its saved state. It resumes at line 2.']
+    ['Ready','Ready','OS','Line 2','Line 5','The player’s time slice ends. The OS saves line 5 as the next line to run when the player resumes.'],
+    ['Running','Ready','Editor','Resumed at 2','Line 5','The scheduler restores the editor at line 2. Separate example: to send a sound clip to the player, an editor can use a shared buffer. Other memory stays private.']
   ];
   steps(1,'os-process','Process management',
     lead('A process is a program in execution. On one CPU core, a scheduler chooses which ready process runs next. One step below is one scheduling or input event.'),
@@ -224,7 +224,7 @@
     'The OS recognises Mira from her sign-in. Her account lacks write permission, so the OS rejects the replacement. The scheduler gives the ready metronome the core while the recording process waits. The OS saves the recording process’s state so it can resume when input arrives.');
 
   task(1,'os-file-transfer','A shared map file',4,
-    'Two different applications use a map stored on a memory card. A user renames maps/old.dat to maps/town.dat. The allocation record still points to blocks 8 and 12. One application tries to open the old path, and the other tries the new path. Both accounts have read access.\n\nPredict each result and explain why [2]. Explain how the operating system and the card reader’s driver help both applications read the map [2].',
+    'Two different applications use a map stored on a memory card. A user renames maps/old.dat to maps/town.dat. The allocation record still points to blocks 8 and 12. One application tries to open the old path, and the other tries the new path. Both accounts have read access.\n\nPredict each result and explain why [2]. Both applications now use maps/town.dat. Explain how the operating system and the card reader’s driver help them read the map [2].',
     ['The old path no longer has a directory entry, so opening it fails.','The new path leads to the same blocks and returns the original map.','Both applications can request the same OS file-reading service.','The driver handles the commands needed to transfer data from the card reader.'],
     'The old name is absent from the directory, so the first open fails. The new entry still leads to blocks 8 and 12, so the second application reads the same map. Both applications can use the OS file service. The reader’s driver supplies the device-specific commands to read the blocks.');
 
@@ -241,7 +241,7 @@
       '<span>' + name + ' · <b>' + value + '</b></span>').join('') + '</figcaption>';
   }
   const formatEvents = [
-    ['None','None','—','These six blocks already exist. There is no file system to organise named files yet.'],
+    ['None','None','—','This region already has six data blocks and space for file records. Which records must the formatter create?'],
     ['Empty','All free','—','Run the formatter. It creates an empty directory and allocation map. Formatting an old volume can lose files without securely erasing every byte.'],
     ['bird.img','2 and 5 used','—','Save bird.img. File management allocates two blocks and stores the two parts of the image.'],
     ['bird.img','2 and 5 used','File open','Open bird.img. Look up the addresses in its record. Which block will the application read first?'],
@@ -249,7 +249,7 @@
     ['bird.img','2 and 5 used','Part A + B','Read block 5. Both parts have arrived in file order.']
   ];
   steps(2,'utility-format','Disk formatter',
-    lead('Partitioning divides a disk into regions. Formatting sets up a file system on a volume. This volume has six data blocks and separate space for file records.'),
+    lead('Partitioning divides a disk into regions. Here one region forms a volume the OS can use separately. Formatting sets up its file system.'),
     formatEvents.map(([dir,alloc,app,message],i) => {
       const disk = i<2 ? ['·','·','·','·','·','·'] : ['·','A','·','·','B','·'];
       return '<figure class="sys-utility">' + blocks(disk,1,i===4 ? 1 : i===5 ? 4 : -1) +
@@ -289,13 +289,13 @@
     layouts.push(next);
   }
   steps(2,'utility-defragment','Defragmentation software',
-    lead('File A starts in three separate blocks on a magnetic hard disk (HDD). Each step moves one part into a free block (·).'),
+    lead('On this magnetic hard disk (HDD), keep A1 in block 1. Put A1, A2 and A3 next to each other in order. Move one part at a time to a free block (·).'),
     layouts.map((layout,i) => '<figure class="sys-utility">' + blocks(layout,1,i ? defragMoves[i-1][1]-1 : -1) +
       table(['File part','A1','A2','A3','B1'],[['Block',...['A1','A2','A3','B1'].map(part=>layout.indexOf(part)+1)]]) +
       readings([['Blocks moved',i],['Free blocks',layout.filter(part=>part==='·').length + ' / ' + layout.length]]) + '</figure>' +
       event(i ? 'Move '+layout[defragMoves[i-1][1]-1]+' from '+defragMoves[i-1][0]+' to '+defragMoves[i-1][1]+'. '+
         (i===3?'A now occupies adjacent positions. Its three parts contain the same bytes.':'Which block must move next to make A contiguous?') :
-        'Start with A split across positions 1, 4 and 6. Where can A2 go now?')));
+        'Which free block immediately follows A1? What occupies the place A3 will need?')));
 
   // Each action reads one block beneath the head or moves the head one position.
   // A completed reader preserves its last action, head position and counters.
@@ -338,8 +338,8 @@
     });
 
   page(2,'utility-analysis','Disk contents analysis and disk repair',
-    lead('Which report calls for a repair?')+
-    '<div class="disk-evidence"><figure><figcaption>Space used · 100 GB</figcaption>'+
+    lead('Check the space totals. Which report calls for a repair?')+
+    '<div class="disk-evidence"><figure><figcaption>100 GB total · 95 GB used · 5 GB free</figcaption>'+
     '<div class="space-use" role="img" aria-label="70 GB media, 25 GB other files and 5 GB free"><span>70</span><span>25</span><span>5</span></div></figure>'+
     '<figure><figcaption>Read test · one faulty sector</figcaption>'+
     '<svg viewBox="0 0 300 72" role="img" aria-label="A small area of a disk track with an unreadable sector marked by a cross">'+

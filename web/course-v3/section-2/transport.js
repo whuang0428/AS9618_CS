@@ -30,8 +30,8 @@
     'A transmission medium is the path that carries the signal. A wired path follows a cable. A wireless path crosses space.');
   teach(4,'copper-and-fibre','Copper cable and fibre-optic cable',
     table(['Medium','How data travels','A link it suits'],[
-      ['Copper','Electrical signals travel along metal conductors. Twisted pairs reduce interference.','A short run to a fixed till can use existing copper ports.'],
-      ['Fibre-optic','A light source sends pulses along a glass or plastic core. A detector receives them.','A long link beside electric motors avoids pickup of electrical interference in the fibre.']
+      ['Copper','A motor can disturb electrical signals in copper and cause bit errors. Twisting the wires in pairs reduces interference.','A short run to a fixed till can use existing copper ports.'],
+      ['Fibre-optic','A light source sends pulses along a glass or plastic core. A detector receives them.','Electrical interference from a nearby motor does not affect the light pulses.']
     ]), 'Both need a cable route. Fibre can support high data rates over long runs with low signal loss. Installing optical equipment at each end adds cost.',
     'An installer offers cheap copper and costlier fibre beside a factory motor. Say which property would justify paying more.');
   teach(4,'radio-wifi','Radio waves and Wi-Fi',
@@ -48,7 +48,7 @@
     figure('satellites-diagram','A satellite relays signals between ground equipment and a ship.',
       '<h2>Reach a ship beyond coastal coverage</h2><p>A ground terminal sends a microwave uplink to a satellite. The satellite relays the signal on a downlink to another terminal.</p>'),
     'A wide coverage area can reach isolated users without a cable to shore. The terminal needs a suitable view of the satellite.',
-    'A longer signal path adds propagation delay. Orbit matters. A high data rate can move a large file quickly even when a reply takes time to return.');
+    'Compare two links at 10 Mbit/s. A higher orbit usually means a longer path. The first bit and the reply take longer to travel, even at the same bit rate.');
   summary(4,'transmission-media','Transmission media compared',
     table(['Name the medium','Describe the signal','Use the property in a reason'],[
       ['Copper cable','Electrical changes along a conductor','Short fixed link with inexpensive compatible ports.'],
@@ -83,7 +83,7 @@
     'Trace a message from a tablet’s WNIC to this access point and out to a wired server. What part of the path is lost if the access point’s uplink is unplugged?');
   teach(4,'switch-draw','Switch, server and router connections',
     drawing.star(), 'Draw one cable from each end device to a separate switch port. A network printer connects directly. A host computer or file server can also share an attached printer.',
-    'Connect the internet router to a switch port. A server configured as a gateway can also forward traffic to an upstream router.');
+    'Here the switch connects directly to the internet router. In a different setup, a server configured as a gateway forwards traffic from the LAN to a router on the internet side.');
   steps(4,'switch-learning','Switch forwarding and the MAC address table',
     '<p>A <b>frame</b> carries local data. Its header names both MAC addresses. A, B and C represent addresses.</p>',
     drawing.switchFrames());
@@ -101,14 +101,14 @@
     drawing.repeater(), 'Read from left to right. Pulses representing the same bit pattern have weakened along the cable. If the pattern is still readable, the repeater regenerates and retransmits it.',
     'A bridge selects frames for the other segment. A repeater extends signal reach, including on a link carrying a frame intended for a different device.');
   hardware('router-hardware','Router network interfaces','router',
-    'The LAN sockets on this home router share one local network through an internal switch. The WAN socket connects to the upstream network.',
-    'The router uses the destination IP (Internet Protocol) address to choose an outgoing link. A home gateway may also lease private addresses and translate them to one shared public address (NAT).');
+    'The LAN ports share a local network. The WAN port faces the provider.',
+    'A router uses the destination IP (Internet Protocol) address to choose the exit. A home gateway may also lease private addresses to local devices for a time and use one shared public address online (NAT).');
   steps(4,'router-next-hop','Router and next-hop forwarding',
     '<p>Two directly connected LANs. In this table <b>x</b> stands for any last number. W and E are the router’s two interfaces.</p>',[
       frame(drawing.routerPanel('west',false),'A packet from the west has destination 10.2.0.7. Match that address to a network in the table. Which interface should carry it out?'),
       frame(drawing.routerPanel('west',true),'The destination matches 10.2.0.x. The router puts the packet in a new frame for link E and forwards it to the eastern LAN.'),
       frame(drawing.routerPanel('east',false),'A reply arrives for 10.1.0.9. Which interface should it leave by? A gateway can also run a firewall to filter incoming packets.'),
-      frame(drawing.routerPanel('east',true),'10.1.0.9 belongs to the western LAN, so this packet leaves through W. A distant network may need a next-hop router. Routing updates can change the preferred next hop when a link fails.')
+      frame(drawing.routerPanel('east',true),'10.1.0.9 is west, so use W. Now imagine a longer route, West → R1 → R2 → remote LAN. R1 sends to R2, its next hop. If R2 fails, R1 needs another route, perhaps via R3.')
     ]);
   summary(4,'lan-hardware','LAN hardware and router roles',
     table(['When the question asks about…','Write the action and its object'],[
@@ -234,7 +234,7 @@
       ['Usable arrival rate','Media bits actually delivered to this player per second.','500 kB/s × 8 = 4000 kbit/s = 4 Mbit/s.'],
       ['Buffer level','Amount received and still waiting to play.','8 Mbit stored supplies 2 seconds at 4 Mbit/s if arrivals stop.']
     ]), 'One byte (B) is eight bits. Here k means 1000 and M means 1 000 000. Multiply a rate by time to get an amount.',
-    'A broadband connection’s advertised speed is a limit. Other users and protocol overhead can reduce the usable media rate.');
+    'Other users share the link. Frame addresses and error checks also use bits. This protocol overhead leaves fewer bits per second for the media itself.');
   steps(5,'buffer-balance','Buffer level during playback',
     '<p>A stored video needs 4 Mbit/s. There are 6 Mbit in the buffer when playback begins. Assume enough free space.</p>',[
       frame(drawing.bufferDiagram(0,0,6,12), 'During the first second, 5 Mbit will arrive and 4 Mbit will play. Predict what remains.'),

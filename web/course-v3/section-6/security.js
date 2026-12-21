@@ -133,7 +133,7 @@
       ['Data security','Access, change, loss or damage','Protect data against unauthorised access or alteration, and against loss or damage.'],
       ['Data privacy','Who may receive or use personal information?','Disclose personal information only to authorised recipients. Respect the permitted use.'],
       ['Data integrity','Does the record still represent the original fact?','Keep data accurate, complete, consistent and up to date during storage, processing and transfer.']
-    ]) + example('The recipient had no permission to see the phone number. Giving them an accurate copy still breached the owner’s privacy.'), true);
+    ]) + example('Access controls blocked the stranger. Sending Mira’s correct time to an advertiser without consent breached privacy. Changing 14:50 to 04:50 damaged the register’s integrity.'), true);
 
   trace(property, 'system-and-data', 'Why protect both data and computer systems?', 3, i =>
     lead('A visitor desk uses RouteDesk to print passes from Routes.csv. Each incident starts from the same working system.') +
@@ -146,8 +146,8 @@
       'Point to one failure that stops the service and another that exposes the file. Each needs a different protection.'][i]));
   screen(property, 'protection-targets-summary', 'Data security and computer system security',
     table(['Protect','What could happen?','What the protection achieves'], [
-      ['The system','Malware damages the software on a stand-alone PC.','Scan and isolate detected malware so the computer can continue running safely.'],
-      ['The data','A readable copy leaves a network server.','Encrypt the file so an unauthorised recipient cannot read the intercepted copy without the key.'],
+      ['The system','Malware (harmful software) stops RouteDesk printing passes on the stand-alone PC.','Scan and isolate detected malware so the computer can continue running safely.'],
+      ['The data','A readable copy of Routes.csv leaves a network server.','Encrypt the file. This turns readable data into a form that needs the right key to read.'],
       ['Both together','A working machine can disclose data. A protected file can sit on a failed machine.','Protect access to the data and keep the service able to process it.']
     ]) + example('The dispatcher needs both the correct route file and a working route service. A backup can restore a lost file, but the service must also be made usable.'), true);
   paper(property, 'E045', 'Two properties of data');
@@ -209,12 +209,12 @@
         ['Facial recognition','Train a model on many face images to recognise features. A camera captures a new face. The model extracts its features and compares them with the enrolled template.'],
         ['Fingerprint recognition','Patterns of ridges in a fingertip.'],
         ['Iris recognition','Patterns in the coloured ring around the pupil.']
-      ]) + ask('A model estimates a match probability of 0.91. The minimum is 0.95. Would the system accept the user? Could it reject the real owner?'));
+      ]) + ask('The reader expressed the share of matching features as a score out of 100. A different model estimates a match probability of 0.91 on a 0–1 scale. Its minimum is 0.95. Accept or reject? Could it reject the real owner?'));
   screen(identity, 'identity-summary', 'Accounts, passwords, biometrics and access rights',
     table(['Method','Action','Consequence'],[
       ['User account','Identify a distinct user and bind that identity to permissions.','The system can apply that user’s rights.'],
       ['Password','Check the supplied secret for the claimed account.','Reject login if the secret is wrong.'],
-      ['Biometrics','Compare fresh physical features with an enrolled template.','Accept the identity claim when the features match closely enough.'],
+      ['Biometrics','Compare fresh physical features with an enrolled template.','Rejecting the real user is false rejection. Accepting an impostor is false acceptance.'],
       ['Access rights','Check the identified user’s rights for this file or table and operation.','A read-only user may view it. Changing or deleting it requires the relevant permission.']
     ])+example('The assistant can sign in with her fingerprint. Her account has read-only rights, so the system rejects her attempt to change the timetable.'), true);
   task(identity,'two-volunteers','Two volunteers at a shelter',3,
@@ -238,7 +238,7 @@
         'This small XOR example lets us inspect each value. Real confidential data needs a secure encryption algorithm and protected keys.'][i]);
   },{label:'Plaintext character',values:['M','P']});
   trace(keys,'public-key-pair','Public and private keys · who owns the pair?',5,i => {
-    return lead('The teacher must send mark 46 privately. The office owns a public key O1.pub and its matching private key O1.priv.') +
+    return lead('A teacher sends mark 46 privately. C7 will stand for its encrypted form. The office owns the key pair O1.pub and O1.priv.') +
       '<figure class="id-key-route"><section><h2>Teacher</h2><div class="id-held-key">' +
       (i >= 1 ? officeKey('public',i===2) + '<small>Trusted copy</small>' : 'No key yet') +
       '</div><p>Mark <b>46</b>' + (i >= 2 ? '<span>Encrypted <b>C7</b></span>' : '') + '</p></section>' +
@@ -246,7 +246,7 @@
       '<section><h2>Office</h2><div class="id-held-key">' + officeKey('public') + officeKey('private',i===4) + '</div>' +
       '<p>' + (i >= 3 ? 'Received <b>C7</b>' : 'Waiting') + (i >= 4 ? '<span>Recovered <b>46</b></span>' : '') + '</p></section></figure>' +
       ask(['Which office key can be copied to the teacher while the decryption key stays at the office?',
-        'The teacher holds a copy of the office public key. Which private key still matches it?',
+        'The teacher gets the office public key from a verified school directory. Which private key matches it?',
         'The teacher used the office public key to encrypt a copy of 46. What should cross the network?',
         'Both ends now hold C7. Which local office key can recover the mark?',
         'Only the office needed the private key. The teacher used a trusted public copy. C7 is a classroom ciphertext label.'][i]) +
@@ -261,12 +261,12 @@
     ]) + example('Anyone who copies the encrypted file receives ciphertext. Without the decryption key they cannot understand its contents.'),true);
 
   screen(keys,'signature-need','Digital signatures · why sign a readable message?',
-    lead('These public notices carry the same instruction number and printed sender name. A ferry crew sees only the copy on the right.') +
+    lead('The loading bay can be public. Now the ferry crew must check who approved the instruction. They see only the copy on the right.') +
     '<figure class="id-notices"><div class="id-files"><section class="id-paper"><div class="id-file-caption">Dock office · approved original</div>' +
       '<dl><dt>Order</dt><dd>F-12</dd><dt>From</dt><dd>Dock</dd><dt>Load at</dt><dd>Bay 4</dd></dl></section>' +
       '<section class="id-paper"><div class="id-file-caption">Ferry bridge · received copy</div><dl><dt>Order</dt><dd>F-12</dd><dt>From</dt><dd>Dock</dd>' +
       '<dt>Load at</dt><dd class="id-edited">Bay 7</dd></dl></section></div></figure>' +
-    ask('How can the crew check which instruction the dock approved? A hash gives a short value called a digest. Anyone can hash a changed instruction. Signing ties the original digest to the dock’s private key.'));
+    ask('A hash gives a short value called a digest. Anyone can hash a changed instruction, so the digest alone cannot identify the sender. The dock signs with its private key. Which key should the crew use to verify the signature?'));
   trace(keys,'digital-signature-trace','Digital signature · check two deliveries',7,(i, key) => {
     const trusted = key === 'Dock public key';
     const signed = i >= 2 ? 'S1' : '—';
@@ -322,7 +322,7 @@
       const count = i < 3 ? '' : port === serverPort ? ' · 1' : ' · 0';
       return flag(result + count, i < 3 ? '' : port === serverPort ? 'pass' : 'stop');
     });
-    return lead('A firewall checks traffic against rules. Test the same request against two independent policies.') +
+    return lead('An IP address identifies the server. A destination port selects a service, here 443 for web or 22 for remote administration. Compare two firewall policies.') +
       table(['Boundary','Web server','Admin server'],[
         ['Policy','Allow 443 only','Allow 22 only'],
         ['Request', i >= 1 ? 'Port ' + port : 'Waiting', i >= 1 ? 'Port ' + port : 'Waiting'],
@@ -363,19 +363,19 @@
 
   trace(defence,'antispyware-response','Anti-spyware · stop further disclosure',5,i => {
     const removed = i >= 3;
-    return lead('A monitoring program on the workshop PC secretly sent a log yesterday. Follow a scan and removal, then predict what happens to the copy already outside.') +
+    return lead('Yesterday spyware secretly recorded keystrokes on the workshop PC and sent the log to another computer. What can removal change today?') +
       '<div class="df-boundary"><fieldset class="df-zone"><legend>Workshop PC</legend>' +
-      '<dl class="df-ledger"><dt>Installed monitor</dt><dd>' + (removed ? '0 · removed' : '1 · running') +
+      '<dl class="df-ledger"><dt>Keystroke recorder</dt><dd>' + (removed ? '0 · removed' : '1 · running') +
       '</dd><dt>Scanner evidence</dt><dd>' + ['Ready','Program scanned','Known spyware match','Removal complete','Removal complete'][i] +
-      '</dd><dt>New key after removal</dt><dd>' + (i === 4 ? 'K typed' : '—') +
+      '</dd><dt>Key pressed after removal</dt><dd>' + (i === 4 ? 'K typed' : '—') +
       '</dd><dt>New logs sent in this trial</dt><dd>0</dd></dl></fieldset>' +
       '<fieldset class="df-zone outside"><legend>Third party’s store</legend><div class="df-store">' +
       fileToken('Yesterday’s log','log') + '</div>' + countLine('Copies retained here: 1') +
       '</fieldset></div>' +
       ask(['The dashed boundary encloses another machine. Which copy can the scanner act on?',
         'The program has been scanned. Compare it with the known spyware definitions.',
-        'A match identifies the monitor. Predict which count removal changes.',
-        'The monitor has been removed. Predict the number of new logs if the user types another character.',
+        'A match identifies the recorder. Predict which count removal changes.',
+        'The recorder has been removed. Predict the number of new logs if the user types another character.',
         'A test character is typed. The removed program records nothing. Replace any exposed password and keep definitions current.'][i]) +
       links(activity('antispyware','Trace spyware removal'));
   });
@@ -408,9 +408,9 @@
     const fileInventory = '<div class="df-store">' + fileToken('A','bad') + fileToken('B',i >= 2 ? 'bad' : '') + '</div>' +
       countLine(infected + ' infected / 2 files');
     const logInventory = i >= 2 ? fileToken('Key log','log') + countLine('1 local log') : countLine('0 local logs');
-    return lead('Malware is harmful software. Compare an infected file on PC 1 with spyware installed without the user’s knowledge on PC 2. A striped V marks an infected file.') +
+    return lead('PC 1 has program files A and B. Only A starts infected (striped V). PC 2 has spyware that records typing without permission. Compare what changes.') +
       table(['Evidence','Virus on PC 1','Spyware on PC 2'],[
-        ['Program',i ? 'Host A running' : 'Host A closed',i ? 'Secret recorder running' : 'Recorder idle'],
+        ['Program',i ? 'Infected program A running' : 'Infected program A closed',i ? 'Secret recorder running' : 'Recorder idle'],
         ['Local contents',fileInventory,logInventory],
         ['Outside the PC','0 logs disclosed',i >= 3 ? fileToken('Key log','log') + countLine('1 log disclosed') : '0 logs disclosed']
       ],'sec-compare df-comparison') +
@@ -441,12 +441,12 @@
     const browser = (label,start,name,lookup)=>'<section class="visit-window"><header>'+label+'</header>'+
       '<p>Visit starts: '+(i?start:'Waiting')+'</p><samp class="df-screen">'+(i>=2?name:'Browser name pending')+'</samp>'+
       '<p>DNS result: '+(i>=2?lookup:'—')+'</p><b>'+(arrived?'F · imitation':'Awaiting page')+'</b></section>';
-    return lead('Offline illustration. Both members intend to visit gym.example at G.')+
+    return lead('Two members want to renew at gym.example. G is the real gym server’s address. F is the imitation server’s address.')+
       '<div class="visit-pair">'+browser('Phishing','Renewal message','renew.example','F for linked name')+
-      browser('Pharming','Member types real name','gym.example','F instead of G')+'</div>'+
+      browser('Pharming','Member types correct domain name','gym.example','F instead of G')+'</div>'+
       '<p>Visits at F: '+(arrived?'2':'0')+'</p>'+
       ask(['Predict which visit needs a deceptive message.',
-        'One member follows the imitation link. The other types the real name. Which browser should ask DNS for gym.example?',
+        'One member follows the imitation link. The other types the correct domain name. Which browser should ask DNS for gym.example?',
         'Read both name–address pairs. Which member was redirected despite entering the correct name?',
         'Both reach F. Check messages independently. Restrict unauthorised changes to DNS records.'][i]);
   });
@@ -454,7 +454,7 @@
     table(['Comparison','Phishing','Pharming'],[
       ['How it starts','A message impersonates a trusted source and persuades someone to act.','Malware or altered DNS settings redirect a correct domain name to a fake site automatically.'],
       ['Shared risk','A fake login page may collect personal data.','A fake login page may collect the same data.'],
-      ['Where to intervene','Avoid unknown links and attachments. Contact the organisation separately.','Protect DNS settings. A trusted VPN carrying DNS queries reduces local tampering but cannot fix an infected device.']
+      ['Where to intervene','Avoid unknown links and attachments. Contact the organisation separately.','A virtual private network (VPN) protects the connection to a trusted endpoint. Sending DNS queries through it reduces local tampering but cannot fix an infected device.']
     ]) + example('Both may lead to an imitation site. Phishing relies on a deceptive message, while pharming can redirect someone who typed the correct address.'),true);
   screen(threats,'threat-controls-summary','Five network threats and suitable precautions',
     table(['Threat','What the threat does','A measure linked to its action'],[
@@ -470,7 +470,7 @@
       ['Detect','Run regular scans with current definitions.','Identify known malware still present on a system.'],
       ['Contain or remove','Quarantine a detected file, or delete the identified malware.','Prevent that copy running and causing further harm.'],
       ['Recover','Schedule regular backups. Restore damaged files from a clean copy. Replace credentials that were disclosed.','Recover previous data and limit further use of a stolen secret.']
-    ]) + example('Block unused ports to reduce the risk of unwanted connections. A new virus may escape a signature scan.'),true);
+    ]) + example('A school has yet to install a patch, an update that fixes a fault in its network service. Reduce the risk by installing it and blocking unused ports. A new virus may escape a signature scan.'),true);
   paper(threats,'E047','Two threats to a computer system');
   paper(threats,'E6S01','Two routes to a false website');
   paper(threats,'E6S02','A five-computer local network');
@@ -505,7 +505,7 @@
       ['Intercepted traffic','An encrypted virtual private network (VPN) tunnel','Reading the traffic requires the key. A VPN cannot establish website authenticity.'],
       ['Unauthorised visitors','Physical security','Lock the office to restrict access. Emailed copies remain exposed.'],
       ['Stolen password','Two-factor authentication','Require both a password and approval on an enrolled device.'],
-      ['Excess access','A restricted database view','Show attendance, hide contact details and deny direct table access.']
+      ['Excess access','A restricted database view','Record: Jo, present, phone 1234. Attendance staff see only Jo and present. Deny access to the full table.']
     ],'sec-compact') + ask('Which control protects data in transit? Which protects a login?'),true);
   paper(choice,'E6S04','A programmer’s files');
   paper(choice,'E6S05','Customer records');

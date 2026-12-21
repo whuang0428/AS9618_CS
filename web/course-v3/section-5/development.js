@@ -44,10 +44,10 @@
   screen(4,'why-translators','Why a program needs a translator',
     lead('Three trips cost 2 each. The source file holds instructions a programmer can read. The CPU needs machine code for its instruction set.') +
     '<div class="dv-build"><section><h2>Source editor · fare.c</h2><pre><code>#include &lt;stdio.h&gt;\nint main(void) {\n  int trips = 3;\n  printf("%d\\n", trips * 2);\n}</code></pre>' +
-    '<p>printf displays the calculated fare.</p></section>' +
+    '<p>When the program runs, printf displays 3 × 2.</p></section>' +
     '<section><h2>Terminal · on the target computer</h2><dl class="dv-transcript"><dt>Build</dt><dd><code>$ cc fare.c -o fare</code></dd>' +
-    '<dd>The native compiler toolchain builds the executable file <code>fare</code>. No fare is displayed.</dd>' +
-    '<dt>Run</dt><dd><code>$ ./fare</code></dd><dd><samp>6</samp></dd></dl></section></div>'+
+    '<dd>The $ is a prompt. The compiler reads fare.c and builds the executable <code>fare</code>. Nothing prints yet.</dd>' +
+    '<dt>Run</dt><dd><code>$ ./fare</code></dd><dd>Start that file. Output: <samp>6</samp></dd></dl></section></div>'+
     ask('Point to the command that translates the program. Which command makes the CPU execute the built program and display its result?'));
 
   screen(4,'translator-families','Assembler, compiler and interpreter',
@@ -123,7 +123,7 @@
       '<p><b>Count</b> records completed additions. <b>Total</b> holds their sum. <b>Limit</b> is an input set before the run.</p>'+
       '<p>At line 3, test whether Count is smaller than Limit. True enters line 4. False goes straight to line 7.</p>'+
       '<p>Line 6 takes you back to the test. Only line 7 prints a value.</p>'))+
-    ask('If Limit is zero, which line follows the first test? If it is two, which assignment happens first?'));
+    ask('If Limit is zero, which line follows the first test? If Limit is two, which assignment runs next after the first true test at line 3?'));
 
   function markedProgram(lines,a,b) {
     return '<ol class="dv-code dv-lanes">'+lines.map((line,index)=>{
@@ -137,7 +137,7 @@
     const traces=[0,2].map(limit=>loopTrace(limit,addend));
     const a=traces[0][Math.min(i,traces[0].length-1)], b=traces[1][i];
     const result=x=> x===null?'—':String(x);
-    return lead('One line per run. A finished run keeps its readings.')+
+    return lead('A and B run the same program. Each click executes one statement in each active run. A finished run keeps its readings.')+
       '<div class="dv-trace">'+panel('Source · next in A / B',markedProgram(interpreterProgram(addend),a.next,b.next))+
       '<div>'+table(['At this step','A · Limit 0','B · Limit 2'],[
         ['Last visit',a.last,b.last],['Next line',a.next??'End',b.next??'End'],['Count',result(a.count),result(b.count)],
@@ -189,8 +189,8 @@
   experiment(5,'java-console','Java console · bytecode on two hosts',10,i=>{
     const source=i>=6?9:7, build=i>=7?9:7, installed=i>=8?'v2':'v1';
     const outputA=i>=9?'9':i>=3?'7':'—',outputB=i>=9?'9':i>=5?'7':'—';
-    return lead('A console program prints text or numbers. The Java compiler translates the source into bytecode, instructions for a Java Virtual Machine (JVM). A compatible JVM is software built for its host.')+
-      '<div class="dv-console"><span>Score.java · print statement</span>'+code('System.out.println('+source+');')+
+    return lead('A developer compiles a Java console program and sends it to two kiosks, hosts A and B. Each host needs a compatible Java Virtual Machine (JVM) to run the bytecode.')+
+      '<div class="dv-console"><span>Developer · Score.java</span>'+code('System.out.println('+source+');')+
         '<span>Compiler output</span>'+code(i>=1?'Score.class · prints '+build:'—')+'</div>'+
       table(['Same class file','Host A · x86 CPU','Host B · ARM CPU'],[
         ['Installed copy',i>=2?'Score.class · '+installed:'—',i>=2?'Score.class · '+installed:'—'],
@@ -204,7 +204,7 @@
         'The copy on B still has the same bytes. Predict what happens when B retries.',
         'Which file will change when the author edits the print statement?',
         'The source now says 9. What will the compiler produce if you rebuild it?',
-        'The new build exists at the developer’s computer. Which copies must be replaced at the kiosks?',
+        'The developer has built v2. Both kiosks still have v1. Which files must be replaced?',
         'Both hosts have version 2. Predict their outputs on the next launch.',
         'Both consoles now show 9. Identify the compile, copy and run actions that carried the edit to the users.'][i]);
   });
@@ -221,7 +221,7 @@
     ['Compare the actual installed class files or their versions.','Compile the corrected source to make the updated bytecode file.','Install that same class file on both terminals and run it using each compatible JVM.'],
     'Check whether one terminal still has the older Routes.class. Compile the corrected source to bytecode, put the resulting class file on both terminals and run it with each terminal’s JVM.');
   screen(6,'ide-workspace','Integrated Development Environment (IDE)',
-    lead('An IDE combines editing, translation and debugging. The bill should use Price. Execution is paused before line 3.')+
+    lead('An IDE combines editing, translation and debugging. Bill needs the cost of 3 items at 4 each. The fee of 2 is a separate charge.')+
     '<figure class="dv-ide"><figcaption>Bill project · paused</figcaption><div class="dv-ide-panes">' +
     '<section><h2>Source editor · Bill</h2>'+program(['Fee ← 2','Cost ← Quantity * Fee','OUTPUT Cost'],3)+
     '<p>Line 2 stored Cost. Line 3 has not run.</p></section>' +

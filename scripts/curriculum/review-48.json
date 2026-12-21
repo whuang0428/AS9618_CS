@@ -94,7 +94,7 @@
   "subtitle": "Integrated retrieval, error diagnosis, transfer and answer construction across the completed paper.",
   "guidingQuestion": "Can you move from a representation or system description to the exact mechanism and consequence that earns the mark?",
   "diagnostic": {
-    "prompt": "An 8-bit unsigned calculation gives 1 00000000. A student stores 00000000 and says that a matching checksum proves the result correct. Identify both mistakes.",
+    "prompt": "An 8-bit unsigned calculation gives 1 00000000. The register stores 00000000. A student says, “The exact sum is zero. A matching checksum proves my calculation is correct.” Identify both mistakes.",
     "answer": "The true result 256 exceeds the unsigned byte range, so the stored byte has overflowed. A matching checksum means no error was detected by that check; it cannot prove the calculation or source data correct."
   },
   "objectives": [
@@ -1523,7 +1523,7 @@
       "id": "REV-P1-S4-Q4",
       "type": "Application",
       "authored": true,
-      "prompt": "A status byte starts at 00010001. Ready is bit 4 and motor enable is bit 2. Explain a conditional test-and-set sequence that preserves all other bits. State the final byte here and when the initial byte is 00000001. Assume stable, writable byte storage during the sequence.",
+      "prompt": "A status byte starts at 00010001. Count from bit 0 on the right. Only when Ready (bit 4) is 1 should the motor be enabled by setting bit 2. Otherwise leave the byte unchanged. Explain a conditional test-and-set sequence that preserves all other bits. State the final byte here and when the initial byte is 00000001. Assume stable, writable byte storage during the sequence.",
       "objectiveIds": [
         "S4.15.R"
       ],
@@ -1575,7 +1575,7 @@
     },
     {
       "id": "REV-P1-S7-Q2",
-      "prompt": "A student claims, 'Copyright ends when source is published, and shareware can always be used forever without paying.' Explain the two errors. A separate question requires source modification and paid maintenance: state why paying for maintenance does not rule out the OSI/FSF choice.",
+      "prompt": "A student claims, 'Copyright ends when source is published, and shareware can always be used forever without paying.' Explain the two errors. Separately, a licence allows users to run, study, modify and redistribute the program and its source. The developer charges for maintenance. Explain why this fee is compatible with free or open-source licensing.",
       "objectiveIds": [
         "S7.04.R",
         "S7.05.R"
@@ -1583,7 +1583,7 @@
       "answerPoints": [
         "Publication does not itself surrender rights in source code; permissions depend on the licence.",
         "A shareware offer can limit trial time or features and require a purchase for continued full use.",
-        "The OSI/FSF choice permits source access and modification, while the programmer can receive maintenance fees; payment does not cancel those permissions."
+        "Users keep the rights to study, modify and share the software. The maintenance fee pays for a service and does not remove these freedoms."
       ],
       "commonError": "Use each question's context: copyright, trial terms, and source modification with paid maintenance.",
       "marks": 3,
@@ -2004,7 +2004,7 @@
     },
     {
       "id": "REV-P1-S8-Q4",
-      "prompt": "Using Member and Loan, write a query returning each member name and number of unreturned loans, grouped by MemberID and MemberName and ordered by MemberID. State the result. Then write SQL marking LoanID 205 as returned and explain why that update must not identify the loan by MemberID alone.",
+      "prompt": "Using Member and Loan, write a query returning the name and outstanding loan count for each member with at least one unreturned loan, grouped by MemberID and MemberName and ordered by MemberID. State the result. Then write SQL marking LoanID 205 as returned and explain why that update must not identify the loan by MemberID alone.",
       "objectiveIds": [
         "S8.10.R",
         "S8.11.R"

@@ -15,10 +15,10 @@
   </figure>`;
   section('8.2 · Database management systems');
   page('dbms-tour','Database management system (DBMS)',
-    lead('A database holds the records. A DBMS is the software that defines, stores, retrieves and protects them. Try the library’s local PostgreSQL database.')+
+    lead('A DBMS defines, stores, retrieves and protects records. Paper changes were not saved. Workbench edits can persist.')+
     pairs(['In the workbench','Try this first'],[
       ['Database','Choose schoollibrary and press Connect. Under User choose Administrator and press Select user.'],
-      ['Data','Choose Loan. Find 203 and read Fee and Returned. The starting values are 6 and FALSE.'],
+      ['Data','Check the starting data: 4 members, 5 loans. Loan 203 has Fee 6 and Returned FALSE. If different, check which copy you opened.'],
       ['Developer &amp; SQL','A query requests data. Loading fills the editor. Press Run SQL to execute. Form buttons submit their changes directly.']
     ])+lab('data','Inspect Loan','','loan')+read(44,'s8-dbms-tour','Tour the seven panels'),
     'Wait for saving before closing the new tab. In temporary mode keep that tab open and pick examples there. Restore starting library replaces this library and its backup.');
@@ -115,13 +115,13 @@
     lab('users','Check the grants list'),
     'Both groups can read Member and Loan. Only library_writers can edit Loan through these grants. Administrator owns the database and can assign rights.');
   page('rights-results','Access rights · one UPDATE, two users',
-    lead('Loan 203 starts at FALSE. Both users try to mark it as returned. Only the identity changes.')+
+    lead('UPDATE targets Loan. SET marks a return. WHERE selects only loan 203.')+
     code(sql['security-write'])+
     compare(caption('Student · library_readers',photo('denied','PostgreSQL denies UPDATE on Loan. The value remains FALSE.')),
       caption('Librarian · library_writers',photo('allowed','One row affected. Loan 203 changes from FALSE to TRUE.')))+
-    prompt('Which result shows that a record actually changed?')+
+    prompt('Change only the user. Who can record the return?')+
     load('security-write','Load the same request'),
-    'The student lacks UPDATE, so the value stays FALSE. The librarian has UPDATE and the value passes the rules. Permission alone cannot make invalid data acceptable.');
+    'Student lacks UPDATE, so Returned stays FALSE. Librarian can set it to TRUE. Data rules still apply.');
   demo('grants','Access rights · grant and revoke',
     lead('GRANT adds a right. REVOKE removes a grant. Predict whether Student can UPDATE Loan after each change. An inherited right comes through the group.'),4,
     n=>({html:table(['Change','Direct','Group','Allowed?'],[
@@ -137,7 +137,7 @@
     lab('users','Inspect the form'),
     'GRANT to student_user affects one helper. A group grant reaches all readers. Apply access right submits the change.');
   page('rights-lab','Access rights · compare the same request',
-    lead('<b>Paper first.</b> Use schoollibrary with 4 members, 5 loans and loan 203 showing Returned = FALSE, Fee = 6. Predict each result.')+
+    lead('<b>Paper first.</b> Use schoollibrary with 4 members, 5 loans and loan 203 showing Returned = FALSE, Fee = 6. Keep a fresh copy for recovery. Predict each result.')+
     pairs(['User','Action to try'],[
       ['Student','In Users &amp; groups, run Read as Student, then Try UPDATE as Student. Use Run SQL each time.'],
       ['Librarian','Change User, press Select user and rerun the same update. Inspect Returned for loan 203.'],
@@ -157,7 +157,7 @@
         note:n===4?(early?'The return was after the copy. It has been lost from the restored state.':'This copy already contains the return. It survives recovery.'):'Read the current row before the next action.'};
     },[['time','Backup',{before:'Before return',after:'After return'}]]);
   page('restore','Backup and recovery · run the procedure',
-    lead('Choose Administrator. Start with Loan 203 showing FALSE and 6. Use only the practice workspace. Replacing a backup or restoring it requires confirmation.')+
+    lead('As Administrator, check Loan 203 in Data for FALSE and 6. If changed, use a fresh practice copy or work on paper. Never overwrite your only backup.')+
     pairs(['Panel','What to do and check'],[
       ['Backup &amp; recovery','Create backup. Check its time. Load Change Loan 203 after backup.'],
       ['Developer &amp; SQL','Run SQL. In Data check that 203 now reads TRUE and 0.'],

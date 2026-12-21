@@ -1,3 +1,4 @@
+import {evidence} from './evidence.mjs';
 import models from '../labs/10/models.js';
 
 // Render the same states as the editable experiments, with one decision per frame.
@@ -84,7 +85,7 @@ function queuePanels(){
     view(added,'Enqueue · wrap around to index 0','If Count equals capacity, reject the insertion. Otherwise move Rear one place and store C. MOD gives the remainder after division, so (4 + 1) MOD 5 is 0.',
       'Rear ← (Rear + 1) MOD 5\nQueue[Rear] ← "C"\nCount ← Count + 1','Only the physical position wraps. Who is served next?'),
     view(served,'Dequeue · move Front','If Count is zero, do not remove anything. Otherwise read Front before moving it. A has left the queue.',
-      'Item ← Queue[Front]\nFront ← (Front + 1) MOD 5\nCount ← Count - 1','To edit an active entry directly, change the value at its slot and keep its place in the queue.')
+      'Item ← Queue[Front]\nFront ← (Front + 1) MOD 5\nCount ← Count - 1','If a separate edit is allowed, correct B to Bo at the front. The service order stays the same.')
   ];
 }
 
@@ -129,6 +130,17 @@ function linkedPanels(withFree){
 // Give supplementary examples their own input data so a deep link works without the previous page.
 export function refine(c){
   const group=n=>c.groups[n-1];
+  // A syllabus objective can cover several structures. Keep each hint with its example.
+  for(const n of [12,13,14])group(n).examTips=[evidence['S10.04'][1]];
+  const [firstMatch,sortRows]=evidence['S10.06'];
+  for(const n of [18,19])group(n).examTips=[firstMatch];
+  for(const n of [20,21,22])group(n).examTips=[sortRows];
+  const [queueOrder,stackOrder]=evidence['S10.09'];
+  const [push,enqueue,insert,follow]=evidence['S10.10'];
+  for(const n of [30,31])group(n).examTips=[stackOrder,push];
+  for(const n of [32,33,34])group(n).examTips=[queueOrder,enqueue];
+  for(const n of [35,36,37,39])group(n).examTips=[follow,insert];
+  group(38).examTips=[push,enqueue];
   group(7).worked.setup='A booking record already stores Name, Seats and Paid. Add a field for a price per seat that can include cents.';
   group(9).worked.setup='Request[1:5] holds 8, 3, 5, 3, 1. Index is 4. Compare Request[Index - 1] with Request[Index] - 1.';
   group(9).worked.steps[1].table={headers:['Expression','Index used','Result'],rows:[['Request[Index - 1]',3,5],['Request[Index] - 1',4,'3 − 1 = 2']]};
@@ -137,9 +149,10 @@ export function refine(c){
   group(21).worked.steps[0].table={headers:['Pass','Values after the pass','Last'],rows:[[1,'3, 5, 1, 8',3],[2,'3, 1, 5, 8',2],[3,'1, 3, 5, 8',1]]};
   group(21).worked.steps[0].body='Trace the shrinking region. Each pass fixes its largest remaining value at the right.';
   group(26).worked.setup='A file contains three lines. Reopen it in WRITE mode, write "Cy", close it, then count the lines in READ mode.';
-  group(39).worked.setup='Head = 3, FreeHead = 1. Active chain 3 → 0 → 2 → −1. Free chain 1 → 4 → −1. Insert Break after Workshop at 0, then remove Break.';
+  group(39).worked.setup='Before allocation, Head = 3 and FreeHead = 1. Active 3 → 0 → 2 → −1. Free 1 → 4 → −1. Insert Break after Workshop, then delete it.';
   for(const [i,links] of [[0,[2,4,-1,0,-1]],[1,[1,2,-1,0,-1]],[2,[2,4,-1,0,-1]]]){
-    group(39).worked.steps[i].table={headers:['Slot','Data','Next'],rows:links.map((next,j)=>[j,['Workshop',['Reserved','Break','Free'][i],'Questions','Welcome','Free'][j],next])};
+    const caption=['Reserved 1 · FreeHead = 4','Active 3 → 0 → 1 → 2 · FreeHead = 4','Active 3 → 0 → 2 · FreeHead = 1'][i];
+    group(39).worked.steps[i].table={caption,headers:['Slot','Data','Next'],rows:links.map((next,j)=>[j,['Workshop',['Reserved','Break','Free'][i],'Questions','Welcome','Free'][j],next])};
   }
   group(8).check.prompt='The record Booking has fields Name and Paid. Display its name, then set its payment state to TRUE.';
   group(25).check.prompt='Count starts at zero. A program reads one line and adds one to Count while NOT EOF holds. What does OUTPUT Count display for an empty file?';
@@ -171,33 +184,69 @@ export function refine(c){
     ['Saved text','Field','Restored value'],[['A03','ID','"A03"'],['12','Seats','12 · INTEGER'],['Y','Active','TRUE · BOOLEAN']]);
   edit(23,5,'Choose the format before writing. A separator must be excluded from field data unless an escaping rule is agreed.',
     ['Format','Example','Cost'],[['One field per line','A03 then 12','More reads'],['Fixed width','A030012','Padding'],['Separated','A03|12','Reserve |']]);
+  edit(24,4,'New file format. Each line holds a four-digit customer ID and a booking count. Read the last ID and close the file before reopening for APPEND. Start at 0001 for an empty register. Create a missing file with WRITE.',
+    ['Register line','ID','Bookings'],[['0097,1','0097',1],['0098,3','0098',3]]);
+  edit(24,5,group(24).steps[4].body,
+    ['Serial','File name'],[[3,'Desk-3.txt'],[4,'Desk-4.txt']]);
   edit(24,6,'Convert the serial number to text and add leading zeros until the suffix is three characters long. Open and close each new file separately.',
     ['Serial','Suffix','Full name'],[[9,'009','Hall.009'],[10,'010','Hall.010'],[98,'098','Hall.098']]);
+  edit(24,7,'Return to the register. The last ID represents 98. Increment it for each new customer, show the ID and append a new line. New customers have no bookings yet. Close after both writes.',
+    ['Action','Last line'],[['Before','0098,3'],['Append','0099,0'],['Append','0100,0']]);
   edit(25,4,'Keep the last three lines. After each read assign X ← Y, then Y ← Z, then Z ← Line. Reversing the order would copy the newest line into all three variables.',
     ['Read','X','Y','Z'],[['Start','""','""','""'],['A','""','""','A'],['B','""','A','B'],['C','A','B','C'],['D','B','C','D']]);
+  edit(25,5,'For a group starting at line 4, skip three lines and read three. Check EOF before each read. The original three-line file ends too early. Try this longer file.',
+    ['Lines','Values','Action'],[['1–3','A, B, C','Skip'],[4,'D','Keep'],[5,'E','Keep'],[6,'F','Keep']]);
+  edit(25,6,'Now search sorted ticket codes for A15. Stop at a match, a larger code or EOF. Why can we skip the third line?',
+    ['Line','Code','Action'],[[1,'A12','Continue'],[2,'A16','Stop'],[3,'A19','Unread']]);
   edit(26,4,'Insert key 4 into an ordered copy. Write it once before the first larger key, then copy that key too. If still missing at EOF, write 4 last. Close both files.',
     ['Read key','Write keys','Inserted'],[[2,2,'FALSE'],[5,'4 then 5','TRUE'],[8,8,'TRUE'],['EOF','—','TRUE']]);
+  edit(26,5,'New file. Each record starts with a unique key from 1 to 50. Place each line in its numbered slot and add 4,Cy. Write occupied slots in order. Why would a huge range waste memory?',
+    ['Input','Slot','Output order'],[['5,Bo',5,3],['2,Ada',2,1],['4,Cy',4,2]]);
+  edit(26,6,'New fixed-width file. Replace RED with BLU only for ID A1. Copy each description from position 6 and keep every other line intact. How many records change?',
+    ['ID (1–2)','Code (3–5)','Description','Write'],[['A1','RED','Bag','A1BLUBag'],['A2','RED','Hat','A2REDHat']]);
+  edit(26,7,'Clean each note. TrimLeft(text) returns text without leading spaces. BeforeHash(text) returns everything before #, or all the text if there is no #. Write only non-empty results to a fresh file. Count kept and removed lines separately.',
+    ['Line','TrimLeft','BeforeHash','Action'],[['"  #test"','#test','""','Remove'],['"  Jo#OK"','Jo#OK','Jo','Keep']]);
   edit(27,4,'Select only B rows. Every read advances the source line. Only a match advances the result count. To print the count first in one pass, store the matching rows.',
     ['Line','Room','Results so far'],[[1,'B',1],[2,'A',1],[3,'B',2]]);
   edit(27,5,'For sorted room codes, report the old group on a change. At EOF report the final group, unless the file was empty.',
     ['Read','Current group','Output'],[['A','A × 1','—'],['A','A × 2','—'],['C','C × 1','A, 2'],['EOF','—','C, 1']]);
   edit(27,6,'For interleaved hours, initialise counts at indices 0 to 23 to zero. Convert each hour to an integer index. At EOF print the non-zero counts in order.',
     ['Hour text','Count[8]','Count[9]'],[['08',1,0],['09',1,1],['08',2,1]]);
+  edit(27,7,'Return to rooms. Start the report with the requested room B. Read ID, name and room on each line. Print a matching ID and name and increment Count. Always report the final count, even for no matches.',
+    ['ID','Name','Room','Report'],[[12,'Jo','B','12 Jo'],[14,'Ali','A','—']]);
+  edit(27,8,'Desk A sends each name to desk B through port 4. The file supplies the name. The program adds <, destination, sender and >. Call Send(message, port). At EOF close the file and send END as the final payload.',
+    ['Payload','Message','Port'],[['Jo','<BAJo>',4],['Ali','<BAAli>',4],['END','<BAEND>',4]]);
   edit(27,9,'Receive and write data until the reserved marker arrives. Count only data characters. The marker closes the transfer and is never written.',
     ['Received','Lines saved','Characters'],[['Jo',1,2],['Ali',2,5],['END',2,5]]);
   edit(27,10,'A real line may say END. Prefix all data with D and remove exactly that first D when decoding. END alone is the control message.',
     ['Source','Sent','Receiver'],[['Blank','D','Save empty line'],['END','DEND','Save END'],['D','DD','Save D'],['No more lines','END','Stop']]);
+  edit(31,4,'Now use Stack[1:8]. Top marks the last occupied cell. For this array, 0 is outside the lower bound. Check the stated convention before using Top.',
+    ['State','Occupied cells','Top'],[['Empty','None',0],['After push','1',1],['Full','1–8',8]]);
   edit(31,5,'Cells 1 to 3 use a next-free pointer. Check Count before each operation. A full stack has SP = 4, outside the array. Decrease SP before a valid pop.',
     ['Operation','Cell used','SP after','Count'],[['Start','—',1,0],['Push A',1,2,1],['Push B',2,3,2],['Push C',3,4,3],['Pop C',3,3,2]]);
   edit(31,7,'A checked push can return a Boolean success flag. For a pop that returns a record, test Exists before using the returned Data.',
     ['Operation','Result','State'],[['Push when full','FALSE','Unchanged'],['Pop when empty','Exists = FALSE','Unchanged'],['Pop B','Exists = TRUE','B removed']]);
+  edit(31,8,'The stack grows from address 20 to 26. Top = 23. Count 23 − 20 + 1 = 4 possible pops or 26 − 23 = 3 possible pushes. Which address becomes Top after one pop?',
+    ['Address','Contents','State'],[['24–26','—','Free'],[23,'D','Top'],[22,'C','Active'],[21,'B','Active'],[20,'A','Bottom']]);
   edit(34,2,'An authorised edit changes B to Bo in cell 4. A dequeue then reads Bo, advances Front and reduces Count. Rear remains 1 throughout.',
     ['After','Order','Front','Count'],[['Start','B, C, D',4,3],['Edit','Bo, C, D',4,3],['Dequeue','C, D',0,2]],true);
   group(35).worked.setup='Head = 3. Read Data at each visited index, then follow Next. Stop at −1.';
   for(const i of [1,2])edit(35,i,group(35).worked.steps[i-1].body,
     ['Index','Data','Next'],[[0,'Workshop',2],[1,'Unused','−1'],[2,'Questions','−1'],[3,'Welcome',0]],true);
+  edit(36,2,'After insertion, a rename would change Data at 0 only. Which links must stay fixed? Keep the original name for the next step.',
+    ['Index','Data','Next'],[[3,'Welcome',0],[0,'Workshop',1],[1,'Break',2],[2,'Questions','−1']]);
+  edit(36,3,'Bypass Break by copying Next[1] to Next[0]. Starting at Head = 3, check that Questions is still reachable. Release slot 1 for reuse.',
+    ['Index','Before','After'],[[3,'Welcome → 0','Welcome → 0'],[0,'Workshop → 1','Workshop → 2'],[1,'Break → 2','Free'],[2,'Questions → −1','Questions → −1']]);
   edit(36,4,'Insert 7 in ascending order. Follow links from index 4. Stop before the first key greater than 7, keeping Previous one step behind Current. Link the new node to 3 before changing Next[1].',
     ['Previous','Current','Key','Action'],[['−1',4,2,'Move'],[4,1,5,'Move'],[1,3,9,'Stop']]);
+  edit(38,2,'Now leave one free cell in each array, indexed 0 to 4. Push X by advancing Top and writing. For the queue, Front = 1. Advance Rear with wrap, write X, then increase Count.',
+    ['Operation','Before','After'],[['Push','Top = 3','Top = 4, cell 4 holds X'],['Enqueue','Rear = 4, Count = 4','Rear = 0, Count = 5']]);
+  edit(40,4,'New record format. Each booking has a text ID and a seat count. Group both fields in one record type. A single index selects the booking and the field name selects the fact.',
+    ['Index','ID · STRING','Seats · INTEGER'],[[1,'B12',3],[2,'B15',1]]);
+  edit(40,5,'An empty ID can mark an unused row if valid IDs are never empty. Alternatively store a single string per row. Split the fields and convert the count back to an integer before arithmetic.',
+    ['ID','Seats','String'],[['B12',3,'B12|3'],['""',0,'Unused']]);
+  edit(40,6,'The venue now uses a numeric ID and adds a name and room. Bookings holds records of this new type. Zero seats marks an unused row. For active rows, test Bookings[I].Seats >= Low AND Bookings[I].Seats <= High.',
+    ['Field','Type','Bookings[1]'],[['Number','INTEGER',12],['Name','STRING','Jo'],['Room','STRING','B'],['Seats','INTEGER',3]]);
   edit(40,7,'Save one active record as 12|Jo|B|3. Reload all four fields into the same indexed record before moving on. Convert numeric fields before arithmetic.',
     ['Text','Field','Type'],[['12','Number','INTEGER'],['Jo','Name','STRING'],['B','Room','STRING'],['3','Seats','INTEGER']]);
   edit(41,5,'Stack cells 1 to 3 start with A, B, C. Top marks the last item. Queue cells 1 to 3 start empty. Rear marks the next free slot and wraps from 3 to 1. Stop when Top reaches 0.',
@@ -229,12 +278,12 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
         ['Code','Type','Reason'],["'7'",'CHAR','Single quotes surround one character.'],['"7"','STRING','Double quotes enclose text, even one character.'],['6 / 2','REAL','Ordinary division gives a real result.'],['6 > 2','BOOLEAN','The comparison gives TRUE.'],['"6 > 2"','STRING','The expression inside the quotes is text.'],['"09/04/2027"','STRING','A quoted date is text.'])}),
     S(6,'Declarations and storage',trace('DECLARE gives a variable a name and a type. Assignment stores a value. To use a count after the program ends, save it in a file.',
       'DECLARE Seats : INTEGER\nSeats ← 3\nSeats ← Seats + 1\nOUTPUT Seats',table(['After line','Seats','Effect'],['1','—','No value assigned yet'],['2','3','Store the first value'],['3','4','Read 3, add 1, replace 3'],['4','4','Display 4'])),
-      {id:'booking-declare-and-update--results',...trace('Assignment copies the current value. It does not join the variables. Calculate the result on the right before deciding which type can hold it.',
-        'DECLARE Seats, Copy : INTEGER\nDECLARE Price, Cost : REAL\nDECLARE Paid : BOOLEAN\nSeats ← 3\nCopy ← Seats\nSeats ← Seats + 1\nPrice ← 2.50\nCost ← Seats * Price\nPaid ← (Cost = 0)\nOUTPUT Copy, Seats',
-        table(['Variable','Final value','Type'],['Seats',4,'INTEGER'],['Copy',3,'INTEGER'],['Cost','10.00','REAL'],['Paid','FALSE','BOOLEAN']),'Which variables change?')},
+      {id:'booking-declare-and-update--results',...trace('Copy keeps the old seat count. IsFree records whether the cost is zero. Which type can hold each result?',
+        'DECLARE Seats, Copy : INTEGER\nDECLARE Price, Cost : REAL\nDECLARE IsFree : BOOLEAN\nSeats ← 3\nCopy ← Seats\nSeats ← Seats + 1\nPrice ← 2.50\nCost ← Seats * Price\nIsFree ← (Cost = 0)\nOUTPUT Copy, Seats',
+        table(['Variable','Final value','Type'],['Seats',4,'INTEGER'],['Copy',3,'INTEGER'],['Cost','10.00','REAL'],['IsFree','FALSE','BOOLEAN']),'Which variables change?')},
       {id:'booking-declare-and-update--save',title:'What should still be available tomorrow?',html:pair(
-        `<p>Enter Mina, Jo and Sam in order. One variable keeps only the latest name. An array keeps all three in numbered positions during the run.</p>
-         ${figure('Names · working array',strip(['Mina','Jo','Sam'],1,[0,1,2]),'Which position gives Jo? What happens at shutdown?')}`,
+        `<p>One variable keeps only the latest name. An array stores all three. Each position number is an index. Jo is at index 2.</p>
+         ${figure('Names · working array',strip(['Mina','Jo','Sam'],1,[0,1,2]),'Names : ARRAY[1:3] OF STRING. Indices run from 1 to 3. What happens at shutdown?')}`,
         `<p>Writing each name to a file on secondary storage lets a later run recover it.</p>
          ${figure('Register.txt · saved lines','<div class="editor"><span>1</span>Mina<br><span>2</span>Jo<br><span>3</span>Sam</div>','OUTPUT displays a name. WRITEFILE saves it in the open file.')}`)}),
     S(8,'Records and fields',{panels:[
@@ -274,7 +323,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
       trace('For readings of at least five, count how many qualify and add their values. An item worth 8 adds one to Count and eight to Total.',
         'Count ← 0\nTotal ← 0\nFOR I ← 1 TO 5\n    IF A[I] >= 5 THEN\n        Count ← Count + 1\n        Total ← Total + A[I]\n    ENDIF\nNEXT I',
         table(['Value','Count','Total'],[8,1,8],[3,1,8],[5,2,13],[3,2,13],[1,2,13]),'Count items or add values?'),
-      trace('Find the largest value in a non-empty array. Start with the first value as the best so far. Why would starting at zero fail on this input?',
+      trace('Best holds a position in A[1:4]. Would A[0] exist? If we stored the largest value instead, why would an initial value of 0 fail for these readings?',
         'Best ← 1\nFOR I ← 2 TO 4\n    IF A[I] > A[Best] THEN\n        Best ← I\n    ENDIF\nNEXT I\nOUTPUT Best, A[Best]',
         table(['I','A[I]','Best index','Largest'],[1,'−4',1,'−4'],[2,'−8',1,'−4'],[3,'−2',3,'−2'],[4,'−6',3,'−2']),'Keep the index of the maximum')
       ]},
@@ -285,7 +334,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
         'Best ← 1\nFOR I ← 2 TO 3\n    IF A[I] < A[Best] THEN\n        Best ← I\n    ENDIF\nNEXT I',
         table(['I','A[I]','Best with <','Best with <='],[1,8,1,1],[2,3,2,2],[3,3,2,3]),'First or last minimum?')},task(14)),
     S(17,'Two-dimensional arrays',{html:seatMap()},
-      lab(16,'Now use a 2 × 3 INTEGER array. Follow Row and Column across the last cell of row 1. Which variable returns to its lower bound?'),
+      lab(16,'New task. Scores stores an integer score for each of two teams in three rounds. A row is a team. A column is a round. Which index restarts for team 2?'),
       {id:'booking-two-dimensional-choice--bounds',...compare('Write one pair of bounds for each index. Count both endpoints of each range separately, then multiply the two counts.',
         ['Grid','Rows','Columns','Cells'],['Seats[1:3, 1:4]','3 − 1 + 1 = 3','4 − 1 + 1 = 4','12'],['Grid[0:1, 0:2]','1 − 0 + 1 = 2','2 − 0 + 1 = 3','6']),title:'Count cells from the bounds'},
       write('matrix'),
@@ -293,11 +342,11 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
         trace('Count rows containing "Art" in either column. Read both cells before deciding. Two matches on the same row still add only one.',
           'Count ← 0\nFOR R ← 1 TO 3\n    IF (Choice[R, 1] = "Art") OR\n       (Choice[R, 2] = "Art") THEN\n        Count ← Count + 1\n    ENDIF\nNEXT R',
           table(['Row','Col 1','Col 2','Count'],[1,'Art','Art',1],[2,'PE','Music',1],[3,'Music','Art',2]),'One decision per row'),
-        trace('Now average only scores above 10 in each column. Start both variables at zero for each new column. What happens if the next column contains 2, 6 and 8?',
-          'IF Scores[R, C] > 10 THEN\n    Sum ← Sum + Scores[R, C]\n    Count ← Count + 1\nENDIF\n// After all rows in this column\nIF Count > 0 THEN\n    OUTPUT Sum / Count\nELSE\n    OUTPUT "No scores"\nENDIF',
-          table(['Score','Sum','Count'],[6,0,0],[13,13,1],[18,31,2],['Mean','31 / 2','15.5']),'Choose the right denominator')
+        trace('New score grid. Find the mean of scores above 10 in each column. Start Sum and Count at zero for each column. What will column 2 output?',
+          'FOR C ← 1 TO 2\n    Sum ← 0\n    Count ← 0\n    FOR R ← 1 TO 3\n        IF Scores[R, C] > 10 THEN\n            Sum ← Sum + Scores[R, C]\n            Count ← Count + 1\n        ENDIF\n    NEXT R\n    IF Count > 0 THEN\n        OUTPUT Sum / Count\n    ELSE\n        OUTPUT "No scores"\n    ENDIF\nNEXT C',
+          table(['Row','Col 1','Col 2','Sum, Count for col 1'],[1,6,2,'0, 0'],[2,13,6,'13, 1'],[3,18,8,'31, 2'],['Mean','15.5','?','31 / 2']),'Choose the right denominator')
       ]}),
-    S(19,'Linear search',note('Compare each element from index 1 until a match or the end. Return −1 for a miss. Unlike binary search, a linear search works even when the values are unsorted.',
+    S(19,'Linear search',note('Compare elements from index 1 until a match or the end. Return −1 for a miss. In unsorted data, a larger value cannot rule out a match later. Binary search needs sorted data so a middle value can rule out half the list.',
       show(18)),lab(19,'Predict the index for target 3. Try 9, then trace the final test. Why is Values[6] never read?'),write('search'),
       {id:'booking-linear-search-method--first',...trace('A function sends its result back with RETURN. Compare this FOR loop with the earlier WHILE loop. Trace a second 3. Which IF protects the first match? How many values are still read?',
         'Found ← -1\nFOR I ← 1 TO 4\n    IF A[I] = 3 THEN\n        IF Found = -1 THEN\n            Found ← I\n        ENDIF\n    ENDIF\nNEXT I\nRETURN Found',
@@ -307,7 +356,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
       {id:'booking-bubble-pass--swap',...trace('Save the original left value before copying the right one. Trace the temporary duplicate in the middle row. What would be lost without Temp?',
         'Temp ← A[1]\nA[1] ← A[2]\nA[2] ← Temp',
         table(['Line','A[1]','A[2]','Temp'],['Start',6,2,'—'],[1,6,2,6],[2,2,2,6],[3,2,6,6]),'How does one swap work?')},
-      {id:'booking-bubble-pass--flags',...compare('CALL Rank() runs the procedure between PROCEDURE Rank() and ENDPROCEDURE. Its REPEAT loop runs a complete pass before testing UNTIL. Reset the flag at the start of each pass.',
+      {id:'booking-bubble-pass--flags',...compare('CALL Rank() runs the sorting procedure. One pass compares rows 1–2, 2–3, then 3–4. Reset one flag per pass. Trace Swapped first. NoSwaps is an alternative. REPEAT checks UNTIL after the pass.',
         ['Event','Swapped','NoSwaps'],['Before comparisons','FALSE','TRUE'],['Any swap','TRUE','FALSE'],['An ordered pair','Keep current value','Keep current value'],['Stop after no swaps','UNTIL NOT Swapped','UNTIL NoSwaps']), title:'What does the flag mean?'},
       lab(21,'Use paired rows. Stop after one pass. Check both runners with time 6. Why do they stay in the same relative order?'),
       write('bubble')),
@@ -326,18 +375,18 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
       trace('Test EOF before reading. READFILE replaces Name with the next line and advances the read position. An empty file skips the entire loop.',
         'DECLARE Name : STRING\nOPENFILE "Names.txt" FOR READ\nWHILE NOT EOF("Names.txt")\n    READFILE "Names.txt", Name\n    OUTPUT Name\nENDWHILE\nCLOSEFILE "Names.txt"',
         table(['Next line','EOF','Read into Name'],[1,'FALSE','"Asha"'],[2,'FALSE','""'],[3,'FALSE','"Ben"'],['None','TRUE','No read']),'Follow the file position'),
-      {...compare('A sender streams the file one line at a time. It reserves <END> as a completion marker. A blocking receive waits for a message. Silence alone cannot tell us that the file is complete.',
-        ['Received','Receiver action'],['Asha','Write the line.'],['Empty string','Write a blank line.'],['<END>','Close the file. Omit the marker.'],['No message yet','If a timeout is available, report the delay or retry.']),title:'How does a receiver know when to stop?'}
+      {...compare('Only the sender can check the file for EOF. It sends each line, then <END>. A blocking receive waits for a message. A delay can occur between any two messages.',
+        ['Received','Receiver action'],['Asha','Write the line.'],['Empty string','Write a blank line.'],['Ben','Write the line.'],['<END>','Close the file. Omit the marker.'],['Delay at any stage','Wait or retry after a timeout.']),title:'How does a receiver know when to stop?'}
       ]},lab(26,'Open for READ. Check EOF before each read, including the blank line and the check after Ben. Close the file. Compare APPEND and WRITE using Reset between trials.'),
       {id:'booking-file-read-eof--record',title:'One record, several lines',html:pair(
-        `<p>Each booking occupies two lines. Read both fields before writing one line. The &amp; operator joins strings. Use | only if neither field can contain it.</p>
+        `<p>Each booking occupies two lines. Use OUTPUT to preview one joined line on screen. To save it later use WRITEFILE. The &amp; operator joins strings. Reserve | for the separator.</p>
         ${figure('Bookings.txt','<div class="editor"><span>1</span>Mina<br><span>2</span>A3<br><span>3</span>Jo</div>','Jo has no seat code. Can we read another line?')}`,
         `<p>The file is open for reading. Run this body while NOT EOF("Bookings.txt"). Check again before the second read.</p>
         ${work('READFILE "Bookings.txt", Name\nIF NOT EOF("Bookings.txt") THEN\n    READFILE "Bookings.txt", Seat\n    OUTPUT Name & "|" & Seat\nELSE\n    OUTPUT "Missing seat"\nENDIF')}
         ${check('Check both passes','First pair gives Mina|A3. After reading Jo, EOF is TRUE. Report the missing seat without reading again.')}`)},
       write('files')),
-    S(29,'Abstract data types',compare('An abstract data type (ADT) defines a collection of data and its allowed operations. A programmer can change the storage while keeping the same behaviour. Add A, then B. Which leaves first?',
-      ['Structure','Add both','Remove one','Result'],['Stack','Push A, push B','Pop','B · newest first'],['Queue','Enqueue A, enqueue B','Dequeue','A · oldest first'],['Linked list','Put B after A','Remove the first node','A · follow the specified links']),
+    S(29,'Abstract data types',compare('An abstract data type (ADT) defines data and allowed operations. Each linked list node holds data and a link to the next node. In A → B, inserting C after A gives A → C → B. Try the separate actions below.',
+      ['Structure','Add both','Remove one','Result'],['Stack','Push A, push B','Pop','B · newest first'],['Queue','Enqueue A, enqueue B','Dequeue','A · oldest first'],['Linked list','A → B','Here, remove the first node','A · B becomes first']),
       {id:'booking-adt-contract--active',title:'Stored values and active items',html:pair(
         `<p>A stack stores five letters. Its top pointer marks the last active item. Popping E, D and C changes the pointer but need not clear the cells.</p>
         ${check('How many items remain?','Two. B is the next item to leave. New items may reuse the other three cells.')}`,
@@ -353,9 +402,9 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,show}
     S(37,'Linked lists',{panels:linkedPanels(false)},
       lab(36,'Use position 2. Change Ben to Dara with Update. Go Back and choose Insert instead. Compare the links, number of active nodes and position of Ben.'),
       {id:'booking-linked-nodes--ends',title:'First, last or only node?',panels:[
-        panel('Insert at the head',pair(`<p>The first node has no predecessor. Give the new node the old Head before changing Head itself. Slot 1 has already been allocated.</p>${work('Next[1] ← Head\nHead ← 1')}`,
+        panel('Insert at the head',pair(`<p>Fresh list. Start at 2 (Asha) → 0 (Ben) → −1. Slot 1 holds Dara. Give Dara the old Head before changing Head itself.</p>${work('Next[1] ← Head\nHead ← 1')}`,
           figure('Follow indices from Head',strip(['Ben','Dara','Asha'],0,[0,1,2],{0:'Next −1',1:'Next 2',2:'Next 0'}),'Start at 1. Which node is now last?'))),
-        trace('The only active node is 2. Append the allocated node 4, then remove the head twice. The last link is always −1. Never read Data[−1].',
+        trace('Reset to a one-node list, 2 → −1. Append the allocated node 4, then remove the head twice. Never read Data[−1].',
           'Next[4] ← -1\nNext[2] ← 4\n// Remove first node twice\nHead ← Next[Head]\nHead ← Next[Head]',
           table(['After','Head','Active order'],['Start',2,'2'],['Append',2,'2, 4'],['Remove',4,'4'],['Remove','−1','Empty']),'Append and remove the final item')
       ]}),

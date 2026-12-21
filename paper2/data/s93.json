@@ -685,7 +685,7 @@
         },
         {
           "id": "REV-P2-S12-Q2",
-          "prompt": "A parent calls GetScore, DecideAward and ShowAward. GetScore returns a score to the parent; DecideAward receives it and returns an award label; ShowAward displays the label. Describe the interface directions and a suitable integration test, then identify why a display-library update for a new operating system is needed.",
+          "prompt": "A parent calls GetScore, DecideAward and ShowAward. GetScore returns a score to the parent; DecideAward receives it and returns an award label; ShowAward displays the label. The specification awards Gold for 80. Describe the interface directions and a suitable integration test. Separately, ShowAward uses a library incompatible with the new operating system. Identify the maintenance type and explain why.",
           "objectiveIds": [
             "S12.02.R",
             "S12.05.R",
@@ -694,7 +694,7 @@
           "answerPoints": [
             "Score flows from GetScore to the parent and from the parent to DecideAward.",
             "The award label returns to the parent and is passed into ShowAward.",
-            "A known score with an independently expected award checks the connected modules' data and result.",
+            "Supply 80 to GetScore. Check that DecideAward receives 80 and that ShowAward displays Gold.",
             "The operating-system change requires adaptive maintenance because an external interface changed."
           ],
           "commonError": "Follow values through the caller rather than inventing direct child-to-child calls.",

@@ -45,7 +45,7 @@ const objectiveSlides = {
   'S1.11.A02': 'test-the-decoder lossy-lossless-summary transfer-exact-or-lossy',
   'S1.11.A03': 'run-length-code run-cost-test bitmap-rle',
   'S1.11.A04': 'dictionary-message run-length-code compression-methods-summary',
-  'S1.11.A05': 'photo-preview bitmap-rle compression-methods-summary',
+  'S1.11.A05': 'photo-preview bitmap-rle lossy-lossless-summary compression-methods-summary',
   'S1.11.A06': 'compression-by-medium compression-methods-summary',
   'S1.11.A07': 'fewer-audio-samples stream-on-a-budget restore-sample-run compression-methods-summary transfer-exact-or-lossy',
   'S1.11.A08': 'local-display-link lossy-lossless-summary stream-on-a-budget run-cost-test transfer-exact-or-lossy',

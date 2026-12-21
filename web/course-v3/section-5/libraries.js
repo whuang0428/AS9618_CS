@@ -73,7 +73,7 @@
   slide('library-reuse', 'Program libraries · reusing tested routines', {
     visual: table(['Developer decision', 'Consequence'], [
       ['Import a tested square-root routine', 'Existing tests increase confidence. Calling SQRT saves coding and testing time.'],
-      ['Share one documented routine', 'Teams reuse one calculation. A specialist can exploit features of another language through a compatible interface.'],
+      ['Share one documented routine', 'SQRT takes a non-negative number and returns a number. A library in another language needs a compatible interface so the app can pass the input and use the result.'],
       ['Read its documented inputs and result', 'SQRT(Area) is easy to read and can replace a calculation the developer cannot implement.'],
       ['Test the call inside the app', 'A library may be unsuitable, buggy or infected. Check its source and test that 81 cm² gives 9 cm.']
     ]) + ask('Explain one benefit of sharing the routine. Why should every app test it after an update?')
@@ -95,7 +95,7 @@
         ['Map app', 'Map code + Label code', 'Map code → calls Label'],
         ['Guide app', 'Guide code + Label code', 'Guide code → calls Label'],
         ['Room.dll', '—', 'One compiled copy of Label'],
-      ], 'lib-compare') + ask('Trace both calls to one DLL. Loading it only when needed can save RAM. The supplier can maintain it for both apps.')
+      ], 'lib-compare') + ask('On disk, one DLL replaces two copies of Label. At run time, Map and Guide can share its read-only code in RAM. Loading it only on demand also saves RAM when neither app needs it.')
   });
 
   const latest = state => state === 2 ? 'Room 7' : 'Room7';
@@ -144,7 +144,7 @@
   });
 
   slide('maps-transfer', 'Two calls in a map app', {
-    task:{marks:4,prompt:'A map app uses a library. Its Distance routine accepts two stops and returns the distance in km. The app calls Distance(A, B), discards the result, then displays a variable called Fare that still holds 0. The correct distance is 8 km.\n\n(a) Explain why the screen shows 0. State a change to display the distance. [2]\n(b) A supplier replaces Distance with a routine called TripLength. Predict what happens to the existing app on its next launch and give a remedy. [2]',
+    task:{marks:4,prompt:'At launch, a map app looks up Distance in an external DLL. This routine takes two stops and returns the distance in km. The app calls Distance(A, B), discards the result, then displays a variable called Fare that still holds 0. The correct distance is 8 km.\n\n(a) Explain why the screen shows 0. State a change to display the distance. [2]\n(b) The supplier replaces the DLL. It now exports only TripLength. The app is unchanged. Predict the next launch and give a remedy. [2]',
       points:['The app displays the old value of Fare. It never uses the value returned by Distance.','Store the return value and display it, or display the result of the call directly.','The old routine name is missing from the new library, so the existing call cannot be resolved.','Provide a compatible Distance entry point, or change the caller to use TripLength and rebuild it.'],
       sample:'Fare still holds 0 because the caller discarded the returned distance. Store Distance(A, B) in a variable and display that variable. The old app still requests Distance, which the replacement library no longer provides. Restore a library that provides Distance.'}
   });

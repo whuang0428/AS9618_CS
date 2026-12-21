@@ -82,7 +82,7 @@
       const ports = table.has(dest) ? [dest] : macs.filter(key=>key!==source);
       show(source,dest,'out',reason,ports);
     }
-    show('A','B','none','A has one frame for B. Watch the two address fields. No device has sent anything through the switch yet.');
+    show('A','B','none','A sends a unicast frame, addressed to B alone. Watch both address fields. The switch has not learned any addresses yet.');
     receive('A','B','The frame enters port 1. Read its source MAC. The switch learns A on port 1. Can it already locate B?');
     forward('A','B','B is unknown, so the switch floods this frame to ports 2 and 3. B accepts it. C sees a different destination MAC and discards it.');
     receive('B','A','B replies on port 3. The switch learns B from the new source field. Its table already places destination A on port 1.');
@@ -158,7 +158,7 @@
       ];
       if (state.collision) return [
         event('B starts too','Transmitting','Sensed idle','both-short',state.line+' B starts sending left along the same cable.'),
-        event('Signals overlap','Transmitting','Transmitting','overlap','The signals overlap. Collision information takes time to reach each transmitter.')
+        event('Signals overlap','Transmitting','Transmitting','overlap','The signals overlap. Collision information takes time to travel. On a longer cable, what if A finished transmitting before it arrived?')
       ];
       if (state.collision === false) {
         if (state.active[0]===2) return event('B gets a turn','A finished','Sending','b-full',state.line);

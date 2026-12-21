@@ -67,7 +67,7 @@ function schedule(model){
     rad:[['Prototype',1,1],['User trials',1,3],['Build',2,4],['Test',4,3]]
   }[model];
   const reviews={waterfall:[6],iterative:[2,4,6],rad:[1,2,3]}[model];
-  return `<figure class="life-plan"><figcaption>Atlas Cinema <span>Example schedule</span></figcaption>
+  return `<figure class="life-plan"><figcaption>Atlas Cinema <span>Starting limit · 6 seats</span></figcaption>
   <div class="life-weeks"><b>Week</b>${[1,2,3,4,5,6].map(i=>`<span>${i}</span>`).join('')}</div>
   ${rows.map(([label,start,len],i)=>`<div><b>${label}</b><i style="grid-column:${start+1}/span ${len}" aria-label="Week ${start}${len===1?'':' to '+(start+len-1)}"></i></div>`).join('')}
   <div class="reviews"><b>Staff try it</b>${reviews.map(n=>`<strong style="grid-column:${n+1}" aria-label="Week ${n}">◆</strong>`).join('')}</div></figure>`;
@@ -105,9 +105,9 @@ export function cycleView(page,{code,table}){
        ${note('Change request','Keep the minimum at 1. Change the limit in the form, code and test plan.')}
        <p>Try 6, 7, 8 and 9. Why was rejecting 7 correct in the released version?</p>`),
     match:matching,
-    waterfall:()=>split(schedule(life),`<p>A model describes how the team organises the stages. In waterfall the team finishes and signs off one stage before starting the next.</p>
-      ${note('With fixed rules','The manager can approve each deliverable and check progress against clear milestones.')}
-      <p>Staff first try this build in week 6. They now want eight seats. What has to change?</p>
+    waterfall:()=>split(schedule(life),`<p>Go back to the original six-seat limit. Compare three ways to organise the same project. Each plan starts again at week 1.</p>
+      ${note('Waterfall','Finish and approve each stage before the next. Fixed rules make progress easy to check.')}
+      <p>Staff first try this build in week 6 and ask for an eight-seat limit. What has to change?</p>
       ${response('Trace the rework','Revise the agreed limit, screen design, code and expected results. A late change can delay release.')}`),
     iterative:()=>split(schedule(life)+`<div class="life-builds"><div><small>Version 1 · 7 seats</small>Rejected</div><div><small>Version 2 · 7 seats</small>Choose 1 to 6 seats.</div></div>`,
       `<p>Build a working version, test it with users and use their feedback to plan the next version.</p>

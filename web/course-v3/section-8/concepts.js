@@ -16,7 +16,7 @@
   const address = email => email.replace('@','@<wbr>');
   section('8.1 · Files and related tables');
   demo('flat-file','Flat-file databases',
-    lead('A database organises related data. This flat file stores one loan per row. <b>Paper: 8 loans. Live library: 5.</b>'),1,
+    lead('A database organises related data. One row records one loan. Start with two of loans 201–205. Add 198–200 on paper to see more repetition.'),1,
     n=>({html:table(['Loan ID','Date','Copy ID','Member ID','Name','Current email'],
       (n?paperLoans:Loan.slice(0,2)).map(([id,member,copy,date])=>{
         const [,name,email]=Member.find(r=>r[0]===member);
@@ -24,7 +24,7 @@
         return [id+(id<201?'*':''),day,copy,member,person(member,name),
           '<span class="ff-mail ff-member-'+member+'">'+address(email)+'</span>'];
       }),'compact ff-list'),
-      note:n?'* Extra paper loans. How often is Asha’s email stored now?':'Compare 201 and 202. Which detail repeats even though the copies differ?'}));
+      note:n?'* Paper only. The library keeps five loans. How often does Asha’s email appear here?':'Compare 201 and 202. Which detail repeats even though the copies differ?'}));
   page('flat-count','Data redundancy · count the copies',
     lead('Asha borrowed four times. We need all four events, but she has only one current email. Count the stored addresses for each member.') +
     table(['Member','Loan IDs','Stored','Needed','Extra'],borrowers.map(([id,name])=>{
@@ -50,19 +50,19 @@
         '<p>All four loans use member ID 1 to find this one address.</p></section></div>',
         note:['After one edit, which loans will still give the old address?',
           'Data inconsistency means the stored facts disagree. Loans 198 and 200 now give different current addresses for Asha.',
-          'Loans 201 and 202 still show the old address. A reminder for the open loan 201 would go there.',
+          '201 and 202 still show the old address. Loan 201 is open: copy 101 is still out. Where would its reminder go?',
           'One missed copy is enough. Which loan still has the old address?',
           'Four edits in the flat file, one in the member table. Next, follow the five original loans.'][n]};
     });
   demo('lookup','Relational databases · match the identifier',
-    lead('A relational database links tables by matching values. Store each person once. Repeat only their ID in Loan.'), 2,
+    lead('Match MemberID in both tables. Each Member row stores one email.'), 2,
     (n,s) => {
       const loan = loans.find(r=>r[0]===Number(s.id));
       const member = Member.find(r=>r[0]===loan[1]);
       return {html:split(caption('Loan · events',table(['LoanID','MemberID','CopyID'],loans.map(r=>row(r,n>0&&r===loan)),'compact')),
         caption('Member · people',table(['MemberID','Name','Group'],members.map(r=>row(r,n===2&&r[0]===member[0])),'compact'))),
         note:[ 'Find the chosen loan. Which value links the two tables?', 'Look up MemberID '+loan[1]+' in Member.',
-          member[1]+' borrowed copy '+loan[2]+'. All this member’s loans now lead to one email address.'][n] };
+          member[1]+' borrowed copy '+loan[2]+'. SchoolEmail (not shown): '+ (member[0]===1?newEmail:member[2])+'.'][n] };
     },[['id','Loan',{201:'201',202:'202',203:'203',204:'204',205:'205'}]]);
   page('copies','Book and Copy',
     lead('One title may have several physical copies. The shelf code tells the librarian where each copy belongs.') +
@@ -93,9 +93,9 @@
       'Ask for SchoolEmail by name. Moving the stored value need not change this request.'][n])}),
     [],['Data independence lets the storage layout change while a stable logical interface stays the same. Renaming a requested field may still break the program.']);
   demo('isolation','Data isolation and record locking',
-    lead('A database management system (DBMS) coordinates shared access. How can two desks avoid losing a change?'),3,
+    lead('Files kept apart can be hard to combine. After matching them, a database management system (DBMS) controls who can see or change each record.'),3,
     n=> n===0 ? {html:pairs(['Problem','How a shared database helps'],[
-      ['Separate formats','A contact file says “Asha K”. A loan says “Asha”. Use the same MemberID to match the records.'],
+      ['Data isolation','A contact file says “Asha K”. A loan says “Asha”. Use the same MemberID to match the records.'],
       ['Different needs','A view presents selected data. Show book titles while hiding other members’ contact details.'],
       ['Concurrent edits','Two desks each add one to a count of 5. Predict the final count if both read 5 before either writes.']
     ])} : {html:table(['Action','Without coordination','With a record lock'],[
@@ -155,7 +155,7 @@
       ['Restrict deletion','Reject the deletion while a child still refers to the parent. This library protects its loans.'],
       ['Cascade if specified','The DBMS can delete linked rows, or propagate a changed key on update, if the corresponding action is declared.'],
       ['Allow NULL if specified','An optional link could be set to NULL on deletion. A mandatory borrower link cannot be cleared.']
-    ]), 'An orphan refers to a missing parent. An inner join would omit that loan. Keeping references consistent prevents this loss from the results.');
+    ]), 'An orphan loan has no matching member. The row may still exist, but a report listing matched pairs only (an inner join) omits it.');
   page('composite','Composite keys',
     lead('A reading group admits a member only once. Either identifier may repeat across the list. Try covering each column in turn.')+
     split(table(['GroupID','MemberID'],[[7,1],[7,2],[8,1],['7 ?','1 ?']]),

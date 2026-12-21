@@ -1,3 +1,5 @@
+import {evidence} from './evidence.mjs';
+
 // Keep a task on the same screen as its evidence. Explanations stay closed during a prediction.
 const check=(label,answer)=>`<div class="feedback"><details class="answer"><summary>${label}</summary><div>${answer}</div></details></div>`;
 const scale=`<div class="split s11-time">
@@ -14,7 +16,7 @@ const scale=`<div class="split s11-time">
   </div></div>`;
 // The six pairs are visited in loop order. Multiple pairs may set the same flag.
 const pairs=`<div class="split s11-pairs">
-  <div><p>A parcel can include zero, one or two 2 kg packs and at most one extra pack. Find all possible masses.</p>
+  <div><p>A parcel can include zero, one or two 2 kg packs and at most one extra pack. A is the mass from the 2 kg packs (0, 2 or 4 kg). B is the extra mass (0 or one pack). Find all possible totals.</p>
     <p class="copy"><strong>Reachable[0:8]</strong> starts entirely FALSE. The array index is a total mass in kilograms.</p>
     <figure class="program"><figcaption>Set a flag for each pair</figcaption><pre>FOR A ← 0 TO 4 STEP 2
     FOR B ← 0 TO <span data-b>4</span> STEP <span data-b>4</span>
@@ -111,7 +113,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
     S(2,'Variables and constants',trace('A variable can change during a run. DECLARE gives it a name and type, with no starting value. A constant keeps its value. Define it with = and a literal, a value written directly in the program.',
       'CONSTANT Rate = 12.50\nDECLARE Code : STRING\nDECLARE Seats : INTEGER\nDECLARE Total : REAL\nCode ← "0072"\nSeats ← 3\nTotal ← Seats * Rate',
       table(['Name','Before line 5','After line 7'],['Rate','12.50','12.50'],['Code','Unassigned','"0072"'],['Seats','Unassigned','3'],['Total','Unassigned','37.50'])),
-      trace('A name explains what the value means. If the price rises to 14.00, changing one definition keeps both calculations consistent. What might happen if each used its own number?',
+      trace('Sell two tickets at the counter and three online, all at the same rate. Rebuild with Rate = 14.00. Why change just one definition?',
         'CONSTANT Rate = 12.50\nCounterCost ← 2 * Rate\nWebCost ← 3 * Rate',
         table(['Example','Old build','New build'],['Counter','25.00','28.00'],['Web','37.50','42.00']),'One price used in two calculations'),
       task(2,'check')),
@@ -129,9 +131,9 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       'Fits ← (Seats >= 1) AND (Seats <= 6)\nConfirm ← Fits AND Paid\nOutside ← (Seats < 1) OR (Seats > 6)',
       table(['Seats','Paid','Fits','Confirm'],['0','TRUE','FALSE','FALSE'],['6','TRUE','TRUE','TRUE'],['3','FALSE','TRUE','FALSE']),'Combine two complete comparisons')),
       lab(8,'Available now sets the upper bound. Change Paid only. Then try Available + 1 seats. Is Attention always the opposite of Confirm?'),
-      trace('Evaluating uses the values in one run. Simplifying must work for all inputs. NOT reverses a Boolean. Can both a flag and its opposite be TRUE?',
+      trace('Is the booking fee waived? Member means the buyer belongs to the club. FreeDay makes bookings free of fees for everyone. Can a flag and its opposite both be TRUE?',
         'Waived ← (Member AND NOT Member) OR FreeDay',
-        table(['Member','NOT Member','Both true?'],['FALSE','TRUE','FALSE'],['TRUE','FALSE','FALSE']),'Simplify for every possible input'),
+        table(['Member','NOT Member','Both true?','Waived if FreeDay','Waived otherwise'],['FALSE','TRUE','FALSE','TRUE','FALSE'],['TRUE','FALSE','FALSE','TRUE','FALSE']),'Simplify for every possible input'),
       {id:'program-logic-simplify',paperTask:{prompt:'A gate opens if (Busy AND NOT Busy) OR HasPass. Write a simpler expression. Give its result if Busy is TRUE and HasPass is FALSE.',answer:'HasPass. Busy AND NOT Busy is always FALSE. FALSE OR HasPass has the same value as HasPass. With this input the result is FALSE.'},title:'Use the expression, then simplify it'}),
     S(11,'IF, nested IF and CASE',stages('IF, nested IF and CASE',
       trace('For a positive request, choose one message. After ENDIF both paths continue. If ELSE and its message are removed, what does a request for 5 seats display?',
@@ -156,7 +158,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
         'Total ← 0\nFOR I ← 6 TO 1 STEP -2\n    Total ← Total + I\nNEXT I\nOUTPUT Total',
         table(['I','Total'],[6,6],[4,10],[2,12],[0,'Stop']),'Count down without overshooting'),
       lab(14,'Start at 6 with step −2. Compare end values 0 and 1. Record the body visits separately from the sum in the previous example.'),
-      {...trace('Initialise Total once before the loop. With inputs 3, 2, 4, compare that program with moving line 1 just inside FOR. What if N = 0 in the original program?',
+      {...trace('N = 3 bookings. Read 3, 2, 4 seats in that order. Compare resetting Total before FOR and inside FOR. Now try N = 0 with no inputs.',
         'Total ← 0\nFOR I ← 1 TO N\n    INPUT Seats\n    Total ← Total + Seats\nNEXT I\nOUTPUT Total',
         table(['Read','Reset once','Reset each pass'],[3,3,3],[2,5,2],[4,9,4]),'Where does a running total start?'),id:'program-running-total'},task(12,'check')),
     S(15,'Nested loops',trace('A cinema has two rows of three seats. Clear every booking flag. Each new row starts at column 1. Which seat follows [1, 3]?',
@@ -171,27 +173,27 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       'Total ← 0\nINPUT Seats\nWHILE Seats <> 0\n    Total ← Total + Seats\n    INPUT Seats\nENDWHILE\nOUTPUT Total',
       table(['Read','Test','Total'],[3,'TRUE',3],[2,'TRUE',5],[4,'TRUE',9],[0,'FALSE',9])),
       lab(16,'Compare 3, 2, 4, 0 with 0 alone. Count the reads separately from the additions. What would happen if the read inside the loop were missing?'),
-      {...trace('REPEAT runs the body before testing. UNTIL ends repetition when its condition is TRUE. Why must an input occur even if the first attempt is valid?',
+      {...trace('One booking now needs 1–6 seats. Zero means retry. REPEAT runs the body first. UNTIL stops on TRUE. Why must the first input always run?',
         'REPEAT\n    INPUT Seats\nUNTIL (Seats >= 1) AND (Seats <= 6)',table(['Input','UNTIL test','Action'],[0,'FALSE','Repeat'],[7,'FALSE','Repeat'],[3,'TRUE','Stop']),'REPEAT tests for exit'),id:'program-booking-while--part2'},
       lab(17,'Start with 6 alone. Try 0, 7, 3 next. At a TRUE test, how does UNTIL differ from WHILE?'),
       {id:'program-loop-equivalence',title:'Which loop runs more often?',html:twins}),
     S(19,'Justifying a loop choice',compare('Is the count fixed? If a condition controls the loop, decide whether to test it before or after the first pass.',
       ['Requirement','Loop','Reason'],['Process all 12 slots','FOR','The count is fixed.'],['Read a file that may be empty','WHILE','Test EOF before the first read.'],['Ask until an entry is valid','REPEAT','One attempt is always needed.'])),
-    S(21,'Stop at the sentinel or capacity',trace('Store up to three positive integers in A[1:3]. Stop on zero or when storage is full. Count is the number already stored. Increase it before writing to the next position.',
+    S(21,'Stop at the sentinel or capacity',trace('The stream supplies only positive integers and the end marker 0. Store up to three positive integers in A[1:3]. Stop on zero or when full. Count is the number already stored. Increase it before writing to the next position.',
       'Count ← 0\nREPEAT\n    INPUT Value\n    IF Value <> 0 THEN\n        Count ← Count + 1\n        A[Count] ← Value\n    ENDIF\nUNTIL (Count = 3) OR (Value = 0)',
       table(['Stream','Stored','Unread'],['0, 4','None','4'],['2, 0, 5','2','5'],['2, 3, 4, 9','2, 3, 4','9'])),
       {id:'program-capacity-flow',title:'Turn two exits into a flowchart',html:stopChart},
       {...compare('Count is how many readings we have stored. NextFree starts at 1 and names the next destination. Both describe the same array. Can NextFree be 4 even though A[4] does not exist?',
         ['A[1:3]','Count','NextFree','Read another?'],['·   ·   ·',0,1,'Yes'],['2   ·   ·',1,2,'Yes'],['2   3   ·',2,3,'Yes'],['2   3   4',3,4,'No. Stop before reading.']),id:'program-next-free',title:'Count stored or track the next space?'}),
     S(23,'Translate a design into code',note('Mark the repeated action and the decision in this design. For inputs 2, −1 and 3, should the final result be 2 or 5? Draft the loop before checking the next page.',show(22)),
-      trace('Translate the flowchart. The count increases by one for each positive input. Both paths advance Index. How would the update change if the total of positive values were required?',
-        'DECLARE Count, Index, Seats : INTEGER\nCount ← 0\nFOR Index ← 1 TO 3\n    INPUT Seats\n    IF Seats > 0 THEN\n        Count ← Count + 1\n    ENDIF\nNEXT Index\nOUTPUT Count',
+      trace('The flowchart reads Value. FOR starts Index at 1, tests it against 3 and NEXT advances it on both paths. What would change to sum positive inputs?',
+        'DECLARE Count, Index, Value : INTEGER\nCount ← 0\nFOR Index ← 1 TO 3\n    INPUT Value\n    IF Value > 0 THEN\n        Count ← Count + 1\n    ENDIF\nNEXT Index\nOUTPUT Count',
         graphic('count-positive.svg','Flowchart for counting positive requests among three inputs.'),'Preserve the input, branch and exit'),
       {...trace('Find the start, test and update of Index. Does a negative input still advance it?',
         'Count ← 0\nIndex ← 1\nWHILE Index <= 3\n    INPUT Value\n    IF Value > 0 THEN\n        Count ← Count + 1\n    ENDIF\n    Index ← Index + 1\nENDWHILE\nOUTPUT Count',
         graphic('count-positive.svg','Both branches rejoin before advancing the input index.'),'Follow the return path explicitly'),id:'program-flow-while'}),
     S(24,'Numeric functions and ranges',stages('Numeric functions and ranges',
-      trace('A function supplies a value. The value inside the brackets is an argument. Use the documented type and range of the result before doing anything else.',
+      trace('Assign a student to desk 1–6 at random. The argument 6 tells RAND to return a REAL from 0 up to but excluding 6. INT drops the fraction. Why add 1?',
         'Roll ← RAND(6)\nWhole ← INT(Roll)\nDesk ← Whole + 1',
         table(['If Roll is 2.75','Value','Type'],['Roll','2.75','REAL'],['Whole',2,'INTEGER'],['Desk',3,'INTEGER']),'Read a function from the inside out'),
       {html:draw,title:'Where do the six intervals go?'},
@@ -214,7 +216,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
         'PROCEDURE Show(BYVAL Code : STRING, BYVAL N : INTEGER)\n    OUTPUT Code, " ", N\nENDPROCEDURE\nCALL Show("A4", 3)',
         table(['Parameter','Argument'],['Code : STRING','"A4"'],['N : INTEGER','3']),'Match the arguments to the header'),
       lab(30,'Trace the one-parameter procedure. Identify the value copied from Seats into Quantity, the output inside the procedure and the next output in the caller.'),
-      {...trace('Local variables belong to one call. The next call starts with fresh storage. A global variable is shared across calls. Why does the second output lose A?',
+      {...trace('Each call gets a fresh local Line. Line 3 also clears it. Even a global Line would lose A if cleared on every call. Where should a shared buffer start?',
         'PROCEDURE Append(BYVAL Part : STRING)\n    DECLARE Line : STRING\n    Line ← ""\n    Line ← Line & Part\n    OUTPUT Line\nENDPROCEDURE\nCALL Append("A")\nCALL Append("B")',
         table(['Call','Line at line 3','Displayed'],[1,'""','A'],[2,'""','B']),'How long does a local value last?'),id:'program-local-scope'}),
     S(31,'BYVAL and BYREF',compare('Add 3 to RunningTotal. BYVAL creates a local copy. BYREF makes RunningTotal another name for the caller’s Total. Which value will the caller display if it starts at 7?',
@@ -223,7 +225,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       {...trace('Keep Line in the caller. BYREF needs a writable variable. BYVAL can take an expression or a literal. Which argument can be replaced with "C"?',
         'PROCEDURE Append(BYREF Line : STRING,\n    BYVAL Part : STRING)\n    Line ← Line & Part\nENDPROCEDURE\nDECLARE Buffer : STRING\nBuffer ← ""\nCALL Append(Buffer, "A")\nCALL Append(Buffer, "B")\nOUTPUT Buffer',
         table(['Call','Buffer before','Buffer after'],[1,'""','"A"'],[2,'"A"','"AB"']),'Keep earlier text across calls'),id:'program-caller-storage'}),
-    S(33,'Functions and return values',trace('The function header names the parameter N and the result type. Charge(3) supplies the argument 3. RETURN sends the value back to the caller. Which line displays it?',
+    S(33,'Functions and return values',trace('The function header names the parameter N and the result type. Charge(3) supplies the argument 3. What does line 2 return? What does line 4 add before line 5 displays Due?',
       'FUNCTION Charge(N : INTEGER) RETURNS REAL\n    RETURN N * 12.50\nENDFUNCTION\nDue ← Charge(3) + 2.00\nOUTPUT Due',
       table(['Expression','Value'],['Charge(3)','37.50'],['Due','39.50'])),
       lab(32,'The price is now a second argument and there is no extra fee. Pause at RETURN, at the assignment and at OUTPUT. When does the screen change?'),
@@ -234,7 +236,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
     S(34,'Return at the right time',trace('Return TRUE as soon as one free place is found. One occupied place does not prove that all are occupied. Return FALSE after the last failed test.',
       'FUNCTION HasSpace() RETURNS BOOLEAN\n    DECLARE I : INTEGER\n    FOR I ← 1 TO 3\n        IF NOT Taken[I] THEN\n            RETURN TRUE\n        ENDIF\n    NEXT I\n    RETURN FALSE\nENDFUNCTION',
       table(['Taken[1:3]','Tests','Result'],['T, F, T','2','TRUE'],['T, T, T','3','FALSE'])),
-      trace('Now use an array of booking records. An empty Name and zero seats mark an unused row. Store Jo’s two seats in the first free row, leaving later rows untouched. Put this fragment inside the search.',
+      trace('Now use an array of booking records. A row has an empty Name exactly when Seats is zero. Testing Name alone finds unused rows. Store Jo’s two seats in the first free row, leaving later rows untouched. Put this fragment inside the search.',
         'IF Orders[I].Name = "" THEN\n    Orders[I].Name ← "Jo"\n    Orders[I].Seats ← 2\n    RETURN TRUE\nENDIF',
         table(['I','Name before','Name after','Seats after'],[1,'Mina','Mina',1],[2,'""','Jo',2],[3,'""','""',0]),'Update the selected record before returning')),
     S(37,'Efficient pseudocode',trace('Two actions use a repeated test. Combine them only if the first action leaves the condition unchanged. Could they still share a test if the first action reduced Seats?',
@@ -246,14 +248,25 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
         table(['I','Total','Largest'],[1,3,3],[2,4,3],[3,8,4]),'Combine two array traversals'),
       {...compare('Which readings exceed the final mean? Try comparing immediately after each input. The second reading, 3, seems above average at first. What does the third value change?',
         ['Reading','Running mean','Above it?','Above final mean?'],['1st · 1',1,'No','No'],['2nd · 3',2,'Yes','No'],['3rd · 8',4,'Yes','Yes']),id:'program-final-mean',title:'When a second pass matters'}),
-    S(40,'Building a complete program',note('Separate an attempted quantity from an accepted booking. Which variables must survive a call? State what each routine receives and what must change.',show(40)),write('booking'),
-      lab(40,'Use 0, 3, 7, 2, 4. Which calls advance the accepted count? Predict both final outputs.'))
+    S(40,'Building a complete program',note('Accept three orders of 1–6 seats. Invalid entries retry. Start Total and Groups at 0. Groups counts orders of at least three seats. Which values must survive a call?',show(40)),write('booking'),
+      lab(40,'Use 0, 3, 7, 2, 4. Which attempts pass ValidSeats and trigger RecordBooking? When does the outer loop advance? Predict both final outputs.'))
   ];
 }
 
 // Keep the original source step numbers for deep links. Standalone practice must supply its own inputs.
 export function refine(c){
   const group=key=>c.groups.find(g=>g.id==='program-booking-'+key);
+  // A shared objective can span different tasks. Keep each hint on its own task.
+  const tip=(keys,en)=>keys.forEach(k=>{group(k).examTips=[{en}];});
+  group('constants').examTips=[evidence['S11.02'][0]];
+  tip(['data'],'Declare a type that supports the operations on the value. Keep leading zeros in text.');
+  tip(['assignment'],'Trace the old value on the right before replacing the value on the left.');
+  tip(['input-output'],'Distinguish a displayed prompt from the value read by INPUT.');
+  tip(['for-bounds','for-step','running-total','nested-for'],'List the counter values using the given step. Mark the last reachable value and any output after NEXT.');
+  tip(['while','repeat','loop-polarity'],'Trace the first test. Can execution skip the body? Show the read that makes the loop stop.');
+  tip(['structured-english','flowchart'],'Read all three values. Count only positives. Both paths advance the index. Display the result once after the loop.');
+  tip(['complete-design','complete-control'],'A rejected attempt must leave both totals unchanged. Trace the next attempt for the same booking.');
+  tip(['function-interface'],'CountKept skips matches. A task asking for matches reverses this test. In both cases return the count after the traversal.');
   // State the inputs and rules even when the example is opened directly.
   group('input-output').worked.setup='Input 3 into Seats. Calculate Total at 12.50 per seat and display "Total:" followed by the amount.';
   group('flowchart').worked.setup='Start Index at 1 and Count at 0. While Index ≤ 3, read a value, count it if positive, then advance Index. Trace −2, 0, 5.';
@@ -276,19 +289,22 @@ export function refine(c){
     grid(['Points','Rewards','Left'],['3 + 20','23 DIV 7 = 3','23 MOD 7 = 2']));
   step('div-mod',5,'Work on a copy. Take its last digit with MOD 10 before removing it with DIV 10. The sum of the digits is 12. Which step processes the zero?',
     grid(['Copy','MOD 10','Next copy'],[507,7,50],[50,0,5],[5,5,0]));
-  step('div-mod',6,'Add the two items to a balance of 13 points. Redeem seven points per item while enough points and an unredeemed item remain. Stop as soon as either runs out.',
+  step('div-mod',6,'New shop rule: each of two purchases earns one point. Start at 13, so the balance becomes 15. Redeem seven points per item while enough points and an unredeemed item remain. Stop as soon as either runs out.',
     grid(['Points','Items left','Rewards'],[15,2,0],[8,1,1],[1,0,2]));
+  step('logic',5,'New task: three positive lengths can arrive in any order. For a right triangle, test A² = B² + C² OR B² = A² + C² OR C² = A² + B². Why do we need all three tests?',
+    grid(['A','B','C','Longest','Equality'],[5,3,4,'A','25 = 9 + 16'],[3,5,4,'B','25 = 9 + 16'],[4,3,5,'C','25 = 16 + 9']));
   step('logic',6,'A(1, 1), B(4, 5) and C(4, 1) form a triangle. Square each coordinate difference, then add. These are already squared lengths. Does the largest equal the sum of the others?',
     grid(['Side','Horizontal','Vertical','Sum'],['AB','3 × 3','4 × 4',25],['AC','3 × 3','0 × 0',9],['BC','0 × 0','4 × 4',16]));
   ask('if','Trace a request for 4 seats. Which output changes if <= is replaced with <?',
     'Seats ← 4\nIF Seats <= 4 THEN\n    OUTPUT "Seats available"\nELSE\n    OUTPUT "Not enough seats"\nENDIF\nOUTPUT "Check complete"');
   const nested=group('nested-if');
+  nested.steps[0].body='A separate check has already rejected quantities below 1. '+nested.steps[0].body;
   nested.worked.setup='Four seats remain. Test Paid only if the request fits. Try (5, TRUE), (4, FALSE) and (3, TRUE).';
   nested.worked.steps[0].table=grid(['Seats','Paid tested?','Display'],[5,'No','Not enough seats'],[4,'Yes','Payment needed'],[3,'Yes','Confirmed']);
   ask('nested-if','Which ELSE belongs to IF Paid? Give inputs that reach its output.',
     nested.steps[2].code.slice(nested.steps[2].code.indexOf('IF Seats')).replace('Available','4'));
   nested.check.answer='The first ELSE belongs to IF Paid. With Seats = 4 and Paid = FALSE the program displays Payment needed.';
-  step('repeat',4,'A zero ends each batch. Stop after the second zero. Each batch counts once when finding the mean, even if it contains several sales.',
+  step('repeat',4,'Switch to sales. Here zero is a batch marker, not an invalid entry. The first zero starts batch 2. The second stops input. Each batch counts once when finding the mean, even if it contains several sales.',
     grid(['Input','First batch','Second batch'],[2,2,0],[3,5,0],['0 · switch',5,0],[9,5,9],['0 · finish',5,9],['Mean of batches','(5 + 9) / 2',7]));
   ask('repeat','Read a whole number until it is in the range 1 to 6 inclusive. How many passes are needed for 6? What goes wrong if the test is changed to Seats < 1 OR Seats > 6?',
     'REPEAT\n    INPUT Seats\nUNTIL (Seats >= 1) AND (Seats <= 6)');
@@ -301,6 +317,8 @@ export function refine(c){
   attempts.steps[1].table=grid(['Last input','Attempts','Success','Try again?'],['open',3,'TRUE','No'],['z',3,'FALSE','No']);
   ask('attempt-limit','Accept the password "open" or stop after three attempts. The loop increments Attempts after each input of Password. Write its UNTIL condition.');
   ask('capacity-sentinel','Count starts at 1 and points to the next free slot in A[1:3]. Why would stopping as soon as Count reaches 3 leave space unused?');
+  step('capacity-sentinel',4,'New task. A four-cell log always has a first reading. Store it. Zero is ordinary data. Stop before storing any later reading that is no larger than the last stored one, or when full.',
+    grid(['Read','Store?','Count'],[0,'First reading',1],[2,'2 > 0',2],[2,'Equal: stop',2],[9,'Unread',2]));
   group('capacity-sentinel').check.answer='Count = 3 means only cells 1 and 2 are full. Use cell 3, advance Count to 4 and stop before another input or write.';
   ask('structured-english','Trace 2, 3, −1. If line 1 moves immediately inside the FOR loop, what final count is displayed?',
     'Count ← 0\nFOR I ← 1 TO 3\n    INPUT N\n    IF N > 0 THEN\n        Count ← Count + 1\n    ENDIF\nNEXT I\nOUTPUT Count');
@@ -317,6 +335,10 @@ export function refine(c){
     grid(['Position',1,2,3,4,5,6,7],['Text','T','|','3','7','5','|','N']));
   step('string-positions',5,'Read groups of three in "042,117,908". Skip one separator after each group. There is no final comma, so (LENGTH(Line) + 1) DIV 4 gives the number of groups.',
     grid(['Start','Count','Text'],[1,3,'042'],[5,3,'117'],[9,3,'908']));
+  step('string-positions',6,'A double slash starts a comment. Inspect pairs from position 1 to LENGTH(Line) − 1. Stop at the first // and return the preceding text. Keep the whole line if no pair matches.',
+    grid(['Line','Marker starts','Return'],['Ada//note',4,'Ada'],['//note',1,'""'],['A/B','No marker','A/B']));
+  step('string-positions',7,'New task: remove leading spaces only. Check the index before reading. Start the result at the first non-space. Preserve internal and trailing spaces. Here · represents a space.',
+    grid(['Input','First non-space','Return'],['··A·B·',3,'A·B·'],['···','None','""'],['""','None','""']));
   step('string-join',4,'Append one symbol per column. Use # on any outer edge and a dot inside. Start each row with empty text and output once after its inner loop.',
     grid(['Row','1 × 1','4 × 4'],[1,'#','####'],[2,'—','#..#'],[3,'—','#..#'],[4,'—','####']));
   step('string-join',5,'Keep the final two characters. For codes at least two characters long, append LENGTH(Code) − 2 stars, then RIGHT(Code, 2).',
@@ -325,6 +347,7 @@ export function refine(c){
     grid(['Width','Top','Inner rows','Bottom'],[1,'#',0,'None'],[2,'##',0,'##'],[4,'####','2 × #..#','####']));
   step('string-join',7,'A display holds twelve characters. For longer labels reserve three positions for dots. Remove whole words until nine characters remain or fewer. Assume the first word fits.',
     grid(['Stage','Text','Length'],['Start','Blue Room West',14],['Trim','Blue Room',9],['Append','Blue Room...',12]));
+  worked('supplied-interface').setup='Code = "HQB28", Limit = 8, Paid = TRUE. Evaluate TO_LOWER(MID(Code, 3, 1)), LENGTH(Code & "-X") >= Limit, Limit MOD 3 and Limit < 9 AND NOT Paid.';
   step('supplied-interface',4,'Here IS_NUM checks whether text represents a number. Check before converting. Before division, also test the converted divisor for zero.',
     grid(['Text','IS_NUM','STR_TO_NUM'],['"012"','TRUE','12'],['"0"','TRUE','0'],['"O"','FALSE','Do not call']));
   step('supplied-interface',5,'The supplied ASCII functions work with codes, while NUM_TO_STR writes the digits of a number. Count the characters in each output.',
@@ -335,14 +358,16 @@ export function refine(c){
     grid(['After','Fresh local text','Caller buffer'],['Append A','A','A'],['Append B','B','AB']));
   step('procedure',5,'Keep a receipt buffer in the caller. Its capacity is five characters. If another item would overflow it, print the previous line first. At the end print the remaining text.',
     grid(['Input','Printed','Buffer'],['"ABC"','—','"ABC"'],['"DE"','—','"ABCDE"'],['"F"','ABCDE','"F"'],['End','F','""']));
-  step('procedure',6,'A tick adds one second. Carry at 60 seconds, 60 minutes and 24 hours. Call NewDay once after the final carry. Which calls would be unnecessary at 23:59:58?',
+  step('procedure',6,'In a clock Tick adds a second. At 60 seconds call NextMinute, at 60 minutes call NextHour and at 24 hours call NewDay. Which calls can Tick skip at 23:59:58?',
     grid(['Action','Hours','Minutes','Seconds'],['Start',23,59,59],['Carry second',23,60,0],['Carry minute',24,0,0],['Call NewDay',0,0,0]));
   const heading=group('procedure');
   heading.worked.setup='Run Heading twice. Follow each CALL back to its own next statement.';
   heading.worked.steps[0].code=heading.steps[2].code;
   heading.worked.steps[1].table=grid(['Call line','Output inside','Resume at'],[4,'School bookings','5 · First request'],[6,'School bookings','7 · Second request']);
-  step('procedure-interface',5,'For percentages 0–100, use Percent DIV 25 + 1 to select a picture. Convert the result to text before joining the filename. What does CALL Display need at exactly 50%?',
+  step('procedure-interface',5,'Display(FileName : STRING) shows a progress picture. Stage = Percent DIV 25 + 1 for 0–100. Join the stage number as text to form the filename. Write the call for 50%.',
     grid(['Percent','Stage','Filename'],[24,1,'Hall-1.bmp'],[25,2,'Hall-2.bmp'],[50,3,'Hall-3.bmp'],[100,5,'Hall-5.bmp']));
+  step('procedure-interface',6,'New task. A terminal receives first. Receive() returns plain text. Display it. On STOP, finish without replying. Otherwise enclose the reply in < > and call Send(Message : STRING, Port : INTEGER). Stop after sending <STOP>.',
+    grid(['Received','Reply','Call on port 2'],['Hi','OK','CALL Send("<OK>", 2)'],['Bye','STOP','CALL Send("<STOP>", 2)'],['STOP','None','No call']));
   ask('by-value','Seats holds 3. The header is PROCEDURE PreviewExtra(BYVAL Quantity : INTEGER). Can you use CALL PreviewExtra(Seats + 1)? Give the initial Quantity.');
   step('by-reference',5,'In this example a repeat visit within the same month and year earns 2 points. Other visits earn 1. Check the old date before overwriting it. What would reversing the order do?',
     grid(['Previous','Today','Add'],['3 May 2027','8 May 2027',2],['3 May 2026','8 May 2027',1],['3 April 2027','8 May 2027',1]));
@@ -354,15 +379,24 @@ export function refine(c){
     table:grid(['A','B','OK','Value'],['"0"','"5"','TRUE','0.0'],['"5"','"0"','FALSE','0.0'],['"A"','"2"','FALSE','0.0'])};
   step('function-return',6,'In <ABCDhello>, two IDs precede the text. Select a field with CASE. For field 3, start at position 6 and exclude the last bracket by taking LENGTH(Message) − 6 characters.',
     grid(['Field','Positions','Result'],[1,'2–3','AB'],[2,'4–5','CD'],[3,'6–10','hello'],['Other','None','""']));
+  group('function-interface').steps[0].body='This version takes Letter as CHAR. Here the question allows a comparison with the one-character STRING from MID. CountKept counts non-matches. GetNum asks for matches. Both return INTEGER.';
   step('function-interface',4,'Build a string from left to right. For each hyphen append a slash. Otherwise append the original character. Return the completed result only after the last position.',
     grid(['Read','A','-','B','-','C'],['So far','A','A/','A/B','A/B/','A/B/C']));
+  step('function-interface',5,'New function AddParity(Bits : STRING) returns a STRING. For even parity append 1 to an odd count of ones, otherwise append 0. For odd parity reverse that choice.',
+    grid(['Bits','Ones','Even result','Odd result'],['0100',1,'01001','01000'],['0110',2,'01100','01101']));
+  step('function-interface',7,'New function Command(Label : STRING) returns text. Check for at least six characters and a ROOM or DESK prefix followed by a space, ignoring case. Keep the original suffix and use R or D for the command. Return empty text for invalid input.',
+    grid(['Label','Prefix recognised?','Return'],['desk West','Yes','DWest'],['ROOM 2','Yes','R2'],['DESK','No suffix','""']));
   step('function-interface',6,'Check LENGTH before extracting a two-character suffix. Compare directly for an exact match. To ignore case, use the supplied TO_UPPER on both strings.',
     grid(['Text','Target','Exact?','Ignore case?'],['B7','b7','No','Yes'],['AB7','B7','Yes','Yes'],['7','B7','Too short','Too short']));
-  ask('function-interface','CountKept(Text, Skip : STRING) counts every character except Skip. What should CountKept("", "a") return? What happens if Count is never initialised?');
+  ask('function-interface',"CountKept(Text : STRING, Letter : CHAR) counts every character except Letter. What should CountKept(\"\", 'a') return? What happens if Count is never initialised?");
   step('return-paths',4,'Match both the name and the event. An empty row need not be the last row. Where can a search for the first active Jo booking for Art stop?',
     grid(['Row','Name','Event','Active'],[1,'Jo','Art','FALSE'],[2,'""','—','—'],[3,'Jo','Art','TRUE'],[4,'Jo','Art','TRUE']));
   step('return-paths',5,'Compare the same records. How soon can you tell whether Jo has an active Art booking? When do you know whether there are two? When can you report the exact total?',
     grid(['Row','Name','Active for Art','Running count'],[1,'Jo','No',0],[2,'""','—',0],[3,'Jo','Yes',1],[4,'Jo','Yes',2],[5,'Li','Yes',2]));
+  step('return-paths',7,'New room table. Convert the ticket key to an integer. Skip unused rows. Return the first room where Low ≤ Key ≤ High, or 0 if none. Try keys 20, 21 and 31.',
+    grid(['Room','Low','High','In use?'],[1,10,20,'Yes'],[2,21,30,'No'],[3,21,30,'Yes']));
+  step('return-paths',8,'New booking report. Skip blank IDs. First count active AB records. For a paid-seat report also require Art and payment. Count those records and sum their seats. Report no matches if the count is zero.',
+    grid(['ID','Active','Event','Paid','Seats'],['AB1','Yes','Art','Yes',3],['AB2','Yes','Art','No',2],['CD3','Yes','Art','Yes',1]));
   worked('return-paths').setup='Names[1:3] is global. Return the first empty position, or 0 if full.';
   worked('return-paths').steps[0].body='Index is local to this call. The function finds a position. Only the caller changes a name.';
   step('repeated-decisions',5,'Matching halves score 5. A suffix of 000 scores 3. Three identical non-zero final digits score 2. Take the highest matching score. Why would saving the last match fail?',
@@ -373,13 +407,25 @@ export function refine(c){
   ask('repeated-decisions','For at least 3 seats, increment the group count and print a group message. Would replacing >= 3 with > 3 when combining the tests preserve this rule?');
   step('shared-traversal',6,'Test Index MOD 2, then add the value at that index to the correct total. For 8, 3, 1, 6 the totals tie. Which positions would change groups if you tested the values instead?',
     grid(['Index','A[Index]','Odd positions','Even positions'],[1,8,8,0],[2,3,8,3],[3,1,9,3],[4,6,9,9]));
-  step('complete-design',5,'Add six days to 28 December 2027. Use the original month length before advancing. For a longer interval repeat until the day fits the current month.',
+  step('shared-traversal',7,'New check-digit rule: convert the integer to text, sum every digit and append the sum MOD 10. For 507 this gives 5072. New search: between 5070 and 5074, excluding both ends, find codes whose last two digits sum to 9.',
+    grid(['Candidate','Last two digits','Keep?'],[5071,'7 + 1 = 8','No'],[5072,'7 + 2 = 9','Yes'],[5073,'7 + 3 = 10','No']));
+  const calendar=group('complete-design').steps[3];
+  calendar.title='New task: turn DDMMYYYY into a date';
+  calendar.body='Convert "28122027" to 28 December 2027. SETDATE(day, month, year) takes three integers and returns a DATE. Use the calendar month lengths below when adding days.';
+  step('complete-design',6,'Separate task: find the third Sunday of a month. FirstDate is day 1. DAYINDEX returns 1 for Sunday through 7 for Saturday. From day 1 skip (8 − DAYINDEX(FirstDate)) MOD 7 days to reach the first Sunday. Add another 14 days.',
+    grid(['Day 1','Skip','First Sunday','Third Sunday'],['Sunday',0,1,15],['Monday',6,7,21]));
+  step('complete-design',7,'Return to adding six days. Read DAY, MONTH and YEAR. Look up the old month length before advancing the month. If the day exceeds the limit, carry into the next month. Return a DATE using SETDATE.',
+    grid(['Start','Limit','After adding 6','Result'],['25 Dec 2027',31,31,'31 Dec 2027'],['28 Dec 2027',31,34,'3 Jan 2028']));
+  step('complete-design',5,'Add six days to 28 December 2027. The calendar gives December 31 days and January 31 days. Subtract the old month length before advancing the month.',
     grid(['Operation','Day','Month','Year'],['Add six',34,12,2027],['Carry 31 days',3,13,2027],['Carry 12 months',3,1,2028]));
   step('complete-control',4,'For three digits then two letters, test length 5 before reading any positions. Convert the prefix only after all three digits pass. Test each letter separately.',
     grid(['Code','Length','Digits','Letters'],['12A','Fail','Skip','Skip'],['1X3AB','Pass','Fail','Skip'],['123A7','Pass','Pass','Fail'],['123AB','Pass','Pass','Pass']));
+  step('complete-control',5,'New seven-character label. Check length first. Positions 1–3 must be digits forming 100–499 inclusive. IsLetter(C : CHAR) accepts A–Z or a–z at positions 4 and 5. The final two characters are unrestricted.',
+    grid(['Label','Prefix','Letters','Result'],['123Ab#4',123,'A, b','Accept'],['099AB12',99,'Skip','Reject'],['125A312',125,'A, 3','Reject']));
   ask('complete-control','Accept three bookings of 1–6 seats. Report the seat total and the number of bookings with at least three seats. Predict the two outputs for 1, 1, 1 and for 6, 6, 6.');
   const desk=worked('complete-interfaces');
   desk.steps[2].body='Set Target ← INT(RAND(6)) + 4 once before the loop. Keep it fixed while reading new guesses. Give a direction only on an incorrect guess. Show success once after the loop.';
   desk.steps[2].table=grid(['Target','Guess','Message'],[7,9,'Go lower'],[7,4,'Go higher'],[7,7,'Success']);
+  desk.steps[2].setup='New task: guess a desk row from 4 to 9. The program chooses a target once. Repeat guesses until a match.';
   desk.steps[2].title='A different task · find the fixed row';
 }

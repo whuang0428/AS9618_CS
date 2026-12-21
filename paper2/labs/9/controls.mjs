@@ -61,7 +61,7 @@ export const labMarkup = {
     <div data-s9-option="charge-fields">${controls(number('quantity', 'Requested quantity', 2, 1) + `<span data-s9-option="student">${student()}</span>`)}</div>
     <div data-s9-option="payment-fields">${controls(number('places', 'Places left', 8) + number('total', 'Known amount due', '45.00', 0, 100000, 0.01) + number('paid', 'Amount paid', '50.00', 0, 100000, 0.01))}</div>
     <div data-s9-option="points-fields">${controls(number('amount', 'Original amount spent', '99.77', 0, 100000, 0.01) + checkbox('truncateFirst', 'Try choosing the band after discarding the fraction'))}<p>Below 10: 5 points per whole dollar. From 10 through 100: 7. Above 100: 10. The original amount determines the band.</p></div>
-    <p class="s9-lab-prediction"><strong>Predict:</strong> Could a programmer implement every leaf without inventing a rule?</p>`, false),
+    <p class="s9-lab-prediction"><strong>Predict:</strong> Can a programmer code each step shown without guessing a rule?</p>`, false),
   ticket: wrap('ticket', `
     <p>Each ticket costs 25.00. A student gets 10% off the subtotal. Confirm and reduce the places only after sufficient payment.</p>
     ${controls(quantity() + number('places', 'Places left', 8) + student() + number('paid', 'Amount paid', '50.00', 0, 100000, 0.01))}

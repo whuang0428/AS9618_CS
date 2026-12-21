@@ -52,7 +52,7 @@
     'ide-workspace': {
       file: 'intellij-debug-controls.png', title: 'IntelliJ IDEA debugger controls',
       alt: 'A red gutter dot marks the breakpoint at line 5. The Step Over control is in the Debug toolbar above the variables.',
-      caption: 'In this Java example, Step Over runs line 5. Predict cost from quantity = 3 and unitPrice = 4 before comparing with the Bill project.',
+      caption: 'Java reference · paused before line 5. Step Over multiplies quantity (3) by unitPrice (4). Compare with Bill below.',
       source: '<a href="https://www.jetbrains.com/help/idea/using-breakpoints.html#set-breakpoints" target="_blank" rel="noopener">JetBrains · Breakpoints</a> · <a href="https://www.jetbrains.com/help/idea/stepping-through-the-program.html#step-over" target="_blank" rel="noopener">Step Over</a>'
     }
   };

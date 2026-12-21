@@ -103,7 +103,7 @@
     <details id="s7-ai-neural-networks" name="topic">
       <summary>Artificial neural networks and weights</summary>
       <section>
-        <p>A small network receives three readings and produces two scores. Each circle represents a calculation. A line carries a value to the next layer. Its <b>weight</b> is a number that scales that value.</p>
+        <p>Add a speed sensor to the pump. From top to bottom, the inputs are temperature, vibration and speed. The outputs score “normal” and “needs inspection”. Each circle represents a calculation. A line carries a value to the next layer. Its <b>weight</b> is a number that scales that value.</p>
         <figure>
           <svg viewBox="0 0 324 154" role="img" aria-label="Three inputs, four units in the first hidden layer, three in the second, and two output units. One path through both hidden layers is highlighted.">
             <g text-anchor="middle"><text x="24" y="16">Input</text><text x="115" y="16">Hidden 1</text><text x="209" y="16">Hidden 2</text><text x="296" y="16">Output</text></g>
@@ -120,7 +120,7 @@
               <circle cx="296" cy="68" r="9"/><circle cx="296" cy="106" r="9"/>
             </g>
           </svg>
-          <figcaption>Follow the heavy line from input 2 to the upper output. Other connections also contribute to that score.</figcaption>
+          <figcaption>Trace the vibration reading (input 2) to the normal score (upper output). Other connections also contribute to that score.</figcaption>
         </figure>
         <p>Training can adjust the weights. For an input of 4, a weight of 0.5 passes a contribution of 2. A weight of 0.25 passes 1.</p>
         <p><b>Check</b> What makes this a deep network? Would that alone guarantee a correct prediction?</p>
@@ -193,7 +193,7 @@
             <tr><th>Up</th><td>Hit a wall and stayed at A</td><td>−5</td></tr>
           </tbody>
         </table>
-        <p>In <b>reinforcement learning</b> the robot tries actions and uses feedback to improve its strategy. It aims to increase the expected total reward over a route. A useful move can have a small cost now if it leads to a larger reward later.</p>
+        <p>In <b>reinforcement learning</b> the robot tries actions and uses feedback to improve its strategy. It aims to increase the expected total reward over a route. Try a different layout. A wall now blocks the goal straight ahead. Stepping right onto a clear square (−1) then up to the goal (+10) earns +9. Hitting the wall twice earns −5 − 5 = −10.</p>
         <p><b>Check</b> A new layout moves the goal. Is the earlier reward of +10 an instruction to turn right again?</p>
         <details><summary>Show checking points</summary>
           <p>Distinguish feedback about a past outcome from a target action in the new layout.</p>

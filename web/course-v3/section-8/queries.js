@@ -77,7 +77,7 @@
   demo('null-aggregate','COUNT(*) and COUNT(field)',
     lead('Library and Task are separate examples. Which estimates enter the mean?'),4,
     n=>({html:split(caption('Library · every fee is required',code('SELECT SUM(Fee) AS TotalFee,\n       COUNT(*) AS LoanCount,\n       AVG(Fee) AS MeanFee\nFROM Loan;')+
-        load('aggregate')+'<p>Five loans. Total 15. Mean 3.</p>'),
+        load('aggregate')+'<p>TotalFee = 15 · LoanCount = 5 · MeanFee = 3. AS names a result column. Loan is unchanged.</p>'),
       caption('Paper only · Task',table(['TaskID','Estimate','Count it?'],[0,'NULL',6].map((v,i)=>
         [i+1,v,at(n,i+1,v==='NULL'?'No':'Yes')]),'compact'))),
       note:n===4?'Task: COUNT(*) = 3, COUNT(Estimate) = 2. AVG = (0 + 6) ÷ 2 = 3.':
@@ -111,7 +111,7 @@
     prompt('For every unreturned loan, show the borrower’s name and the fee. Where does the filter go?'),
     'Select Member.MemberName and Loan.Fee. After ON and before ORDER BY, add WHERE Loan.Returned = FALSE. Expect Asha 2, Ben 6 and Ben 3.');
   page('join-count','INNER JOIN with GROUP BY',
-    lead('Count copies per category. Only include categories that have copies. Which key links the tables?')+
+    lead('Match BookID first. Reference: Atlas → 101, 102. Fiction: Orbit → 103, River → 104. Count copies in each category.')+
     split(code('SELECT Book.Category,\n COUNT(Copy.CopyID) AS Copies\nFROM Book INNER JOIN Copy\n ON Book.BookID = Copy.BookID\nGROUP BY Book.Category\nORDER BY Book.Category;'),
       caption('Predicted result',table(['Category','Copies'],[['Fiction',2],['Reference',2]])+'<p>COUNT counts matching copy IDs. Adding the ID numbers would have no useful meaning.</p>'))+
     prompt('Orbit and River share a category. How could you get one row per book?'),
@@ -208,10 +208,11 @@
     ],'compact')+load('delete','Load DELETE'),note:['Predict the remaining list.','WHERE Returned = TRUE would also match 202 and the newly updated 203.',
       'The Loan definition remains. Removing this child row leaves its parents in Member and Copy.'][n]}));
   summary('maintenance-summary','INSERT INTO, UPDATE and DELETE FROM',
+    lead('On paper, start with an empty Tag(Code, Qty, Used) table. Used defaults to FALSE. Follow code 002.')+
     table(['Need','Pattern','Check'],[
-      ['New record',"INSERT INTO Tag (Code, Qty) VALUES ('002', 4);",'Match value order to the fields. Quote text codes. Check type and uniqueness.'],
-      ['Change values',"UPDATE Tag SET Qty = 2, Used = TRUE WHERE Code = '002';",'One SET with comma-separated changes. Use a unique condition for one row.'],
-      ['Remove rows','DELETE FROM Tag WHERE Used = TRUE;','Every matching record is removed. The table definition remains.']
+      ['New record',"INSERT INTO Tag (Code, Qty) VALUES ('002', 4);",'002 now has Qty 4 and Used FALSE. Quote text codes and match field order.'],
+      ['Change values',"UPDATE Tag SET Qty = 2, Used = TRUE WHERE Code = '002';",'002 now has Qty 2 and Used TRUE. One SET lists both changes.'],
+      ['Remove rows','DELETE FROM Tag WHERE Used = TRUE;','002 is removed. The empty table remains.']
     ]),'Preview the same WHERE with SELECT. Omitting WHERE targets all rows for UPDATE or DELETE, subject to constraints. A condition matching nothing affects zero rows.');
   task('stocktake','Studio stock',4,"Paint(Code, Tins, Reserved) starts with ('01', 4, TRUE) and ('02', 2, FALSE). Increase the tin count for '02' to 5 and reserve it in one statement. Then remove only unreserved rows. Give the final records.",
     ['UPDATE Paint and set both values.','Use the quoted key to limit the change.','DELETE FROM Paint with the correct Boolean condition.','Apply the statements in order. Both rows remain.'],

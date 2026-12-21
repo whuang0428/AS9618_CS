@@ -144,8 +144,8 @@
       path('M-10 20H10 M-8 25H8','dc-pins');
   }
   const timerSteps = [
-    {heading:'Inspect the appliance',pressed:false,read:'Waiting',level:'0',on:false,active:'',note:'The dashed enclosure is one handwashing timer. The controller inside it runs a dedicated program. Predict which device supplies the start signal.'},
-    {heading:'Press the start button',pressed:true,read:'Read key',level:'0',on:false,active:'input',note:'Pressing the switch changes the input from 0 to 1. The controller reads it before starting the stored countdown. Predict the lamp signal.'},
+    {heading:'Inspect the appliance',pressed:false,read:'Waiting',level:'0',on:false,active:'',note:'The handwashing timer has one job. After a button press, keep the lamp on (output 1) for 20 seconds, then turn it off (0). Which device sends the start signal?'},
+    {heading:'Press the start button',pressed:true,read:'Read key',level:'0',on:false,active:'input',note:'Pressing the button changes the input from 0 to 1. The controller reads it. Predict the input and output once you release the button and the countdown begins.'},
     {heading:'Load the countdown',pressed:false,read:'20 s',level:'1',on:true,active:'output',note:'The button is released. The program has loaded 20 seconds into the counter and set the output to 1, so the lamp stays on.'},
     {heading:'Ten seconds later',pressed:false,read:'10 s',level:'1',on:true,active:'output',note:'The controller reduces the remaining time while the lamp stays on. What output should the program write when the count reaches zero?'},
     {heading:'Reach zero',pressed:false,read:'0 s',level:'0',on:false,active:'output',note:'At zero the program sets the output to 0. The lamp goes dark. The controller performs this dedicated task inside the appliance.'}

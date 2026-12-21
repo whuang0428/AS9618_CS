@@ -38,7 +38,7 @@
     ]));
 
   worked('rights-example', 'Copyright and licensing · explain a restriction',
-    'A club member credits Mina on a public download page. Does that make the upload acceptable under the club agreement?',
+    'The club agreement permits copies for members only. A member credits Mina on a public download page. Is the upload allowed?',
     [['Permission', 'Copies for members only.'], ['Audience', 'Anyone can use a public link.']],
     'Naming Mina acknowledges her work. The club licence only allows copies for members, so the uploader needs permission to distribute the program publicly.');
 

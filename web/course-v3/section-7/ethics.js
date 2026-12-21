@@ -4,32 +4,32 @@
   section('7.1.1 · Professional ethical bodies');
 
   demo('professional-ethics', 'Why computing professionals need ethics',
-    lead('Omar tests the reading app. Leo relies on the words he hears. His teacher sees only the result Omar reports.'), 2,
+    lead('Leo struggles to read signs. Omar tests an app that reads them aloud. Omar’s boss wants it approved today.'), 2,
     n => ({
       html: '<section class="record"><header>Reading assistant <span>Release test · 04</span></header>' +
         pairs(['Test log', 'What Omar can check'], [
           ['Printed sign', '<b>Do not enter</b>'],
           ['Headphones', '“Do enter”'],
           ['Test report', at(n, 1, 'Failed · the word “not” is missing')],
-          ['School decision', at(n, 2, 'Hold this version. A teacher checks the signs.')],
+          ['School decision', at(n, 2, 'Wait for a fix before using the app.')],
         ]) + '</section>',
       note: [
-        'The manager wants a pass today. Which word changes what Leo might do?',
-        'Omar records the failure honestly. How can the teacher protect Leo tomorrow?',
-        'The school loses a day of independent use, but Leo need not rely on a reversed warning.'
+        'Compare the sign with what Leo would hear. Which word is missing?',
+        'Omar reports the failure. What would Leo do if he followed the spoken instruction?',
+        'Leo might enter a forbidden area. Tomorrow his teacher will read the signs.'
       ][n]
-    }), [], ['Ethics means principles of right and wrong conduct. Other people depend on technical decisions they cannot check for themselves.']);
+    }), [], ['Ethics guides right and wrong conduct. Leo’s teacher sees only Omar’s report. She trusts him to say if Leo can use the app alone.']);
 
   demo('professional-duties', 'Professional duties and legal compliance',
-    lead('The law sets enforceable rules. What should Omar say when his manager asks him to approve audio outside his expertise?'),4,
+    lead('Omar can check the words. He lacks the training to certify sound quality in noisy places. How should he reply?'),4,
     n=>({html:n?pairs(['Pressure','A responsible response'],[
-      ['Approve the audio test.','Competence. Explain the skills gap and request a qualified audio reviewer.'],
-      ['Send us Leo’s recordings.','Confidentiality. Give only the necessary evidence to authorised reviewers.'],
-      ['Take our gift.','Conflict of interest. Declare the offer. A reward could bias the decision.'],
-      ['I told you to sign.','Accountability. Omar must justify his report and correct false claims.']
+      ['Manager: certify sound quality.','Competence. Explain the skills gap and request a qualified audio reviewer.'],
+      ['Supplier: send us Leo’s recordings.','Confidentiality. Give only the necessary evidence to authorised reviewers.'],
+      ['Bidder: take our gift before you choose.','Conflict of interest. Declare the offer. A reward could bias the decision.'],
+      ['Manager: I told you to sign.','Accountability. Omar must justify his report and correct false claims.']
     ].map(([request,reply],i)=>[request,at(n,i+1,reply)])):
-      '<section class="record"><header>Release review <span>Manager · today</span></header><blockquote>“Approve the audio test so we can release tomorrow.”</blockquote></section>',
-      note:n===4?'Why could a permitted choice still expose Leo to harm?':'Write a response before revealing the evidence.'}));
+      '<section class="record"><header>Release review <span>Manager · today</span></header><blockquote>“Certify the sound quality so we can release tomorrow.”</blockquote></section>',
+      note:n===4?'The law sets enforceable rules. How might a lawful choice still harm Leo?':'Write a response before revealing the evidence.'}));
   page('bcs', 'BCS · British Computer Society',
     lead('A professional body is an organisation that supports people in a profession and sets standards for their work. BCS serves computing professionals.') +
     pairs(['BCS Code of Conduct', 'How Omar can apply it'], [
@@ -83,7 +83,7 @@
 
   section('7.1.2 · Ethical and unethical actions');
   demo('record-error', 'Ethical and unethical actions · a patient record',
-    lead('Ben finds a fault. Asha repeats the test before release.'), 3,
+    lead('Patients can see the booking screen. Tester Ben spots a fault. Asha retests it. At noon the manager will use her log to decide whether to launch.'), 3,
     n => ({
       html: n===0?'<section class="record"><header>Appointments <span>Fictional test · 09:00</span></header>'+
         '<div class="visit-test"><div>Selected patient<strong>42 · Dev</strong></div>'+
@@ -99,7 +99,7 @@
     }), [], ['A stakeholder is anyone affected by the decision. Patient 24 is affected even while away from the hospital.']);
 
   page('feedback', 'Professional responsibility · constructive criticism',
-    lead('Ben is worried that Asha will blame him. What can she say that another tester could act on?') +
+    lead('Ben recalls opening record 24 first. How could Asha help a tester check whether the order matters?') +
     table(['Review log', 'What the next tester learns'], [
       ['“Ben got it wrong.”', 'No one knows what to repeat or what failed.'],
       ['“Select 42 after 24. The name still belongs to 24.”', 'A tester can repeat the steps and check the displayed name.'],
@@ -140,7 +140,7 @@
     ]), 'Justify a safeguard by saying who will check what, when they will check it and which harm it reduces.');
 
   worked('judgement', 'Ethical judgement · justify a safeguard',
-    'The hospital wants to keep booking while the fault is fixed. Is a second check enough?',
+    'Selecting patient 42 showed record 24. Would asking another clerk to recheck the same screen protect patients? A verified register is available.',
     [['Risk', 'A second look at the same faulty screen may repeat the error.'], ['Available alternative', 'Staff can check the patient number in a separate, verified register.']],
     'Use the verified register before showing any details. If staff cannot check every record, keep the faulty screen closed. This delays bookings but protects the other patient’s privacy.');
 

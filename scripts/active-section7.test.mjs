@@ -23,6 +23,17 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
     const step = async (count=1) => {
       for (let i=0; i<count; i++) await stage.locator('[data-action="advance"]').click();
     };
+    await go('opening');
+    assert.match(await read(),/Leo.*signs.*teacher.*Omar.*tests.*alone/s);
+    // The lesson link can skip the chapter opening.
+    await go('professional-ethics');
+    assert.match(await read(),/Leo.*signs.*Omar tests.*boss.*Do not enter.*Do enter/s);
+    assert.doesNotMatch(await read(),/Failed|Wait for a fix/);
+    await step();
+    assert.match(await read(),/Failed.*not.*missing/);
+    assert.doesNotMatch(await read(),/Wait for a fix/);
+    await step();
+    assert.match(await read(),/Wait for a fix.*teacher will read the signs/s);
     await go('professional-duties');
     assert.doesNotMatch(await read(),/Confidentiality/);
     await step(4);

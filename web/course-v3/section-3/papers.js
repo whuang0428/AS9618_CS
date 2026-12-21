@@ -126,12 +126,12 @@
     E3P01: question('E3P01', 'Memory in a central computer', '9618/11 · May/June 2023 · 4(a)(i–ii)', 4,
       cctv + '\nThis computer has both Read Only Memory (ROM) and Random Access Memory (RAM).\n(i) Describe the contents of the ROM in the central computer. [2]\n(ii) The central computer has Dynamic RAM (DRAM). Identify two advantages of using DRAM instead of Static RAM (SRAM). [2]',
       ['(i) Give two distinct accepted contents. The central computer’s bootstrap program and the CCTV system’s own firmware are separate points.', '(ii) One mark each for two advantages. Accepted reasons include lower unit cost, higher bit density and a simpler cell using fewer transistors.'],
-      '(i) ROM stores the bootstrap instructions that start the central computer. It can also store the start-up firmware for the CCTV system.\n(ii) DRAM costs less per unit of capacity. It can fit more bits into the same chip area.'),
+      '(i) ROM stores the bootstrap instructions that start the central computer. If this computer also controls CCTV, its ROM can hold the firmware that starts the CCTV system.\n(ii) DRAM costs less per unit of capacity. It can fit more bits into the same chip area.'),
 
     E3P02: question('E3P02', 'Storing the CCTV recordings', '9618/11 · May/June 2023 · 4(b)', 4,
       cctv + '\nThe central computer stores the video files on secondary storage.\nDescribe two reasons why magnetic storage is more appropriate than solid state storage for this computer.',
       ['Two reason-and-application pairs, worth two marks each.', 'Link lower cost per storage unit to the capacity required for large video files. Link continuous read/write activity to the expected longevity of magnetic storage under this recording workload.'],
-      'Magnetic storage costs less per gigabyte, so the high capacity needed for large video files is more affordable. The system continually reads and writes recordings. Under this sustained write workload, a magnetic drive can last longer because it avoids the write/erase limit of flash cells.', { questionSheets: 2 }),
+      'Magnetic storage costs less per gigabyte, so the high capacity needed for large video files is more affordable. If people pass often, the system may repeatedly record and overwrite video. Under that heavy workload a magnetic drive can last longer because it avoids the write/erase limit of flash cells.', { questionSheets: 2 }),
 
     E3P03: question('E3P03', 'Memory in a game headset', '9618/12 · May/June 2024 · 2(c)', 3,
       game + '\nThe VR headset has Electrically Erasable Programmable Read Only Memory (EEPROM).\nExplain the benefits of using EEPROM instead of other types of Read Only Memory (ROM) in the VR headset.',
@@ -147,7 +147,7 @@
     E3P05: question('E3P05', 'Checking a completed table', '9618/12 · Oct/Nov 2025 · 9(b)', 2,
       'Consider the following logic expression: X = NOT ((A NAND B) XOR (NOT A OR NOT C)).\nA truth table for the logic expression is given. There are three errors in the truth table. Identify the three errors in the truth table by writing the row numbers with an incorrect output.',
       ['One mark for one or two correct row numbers. Both marks require all three correct row numbers.'],
-      'Row 2, row 4 and row 7.',
+      'Row 2, row 4 and row 7.\nCheck row 2 (001). A NAND B = 1 and NOT A OR NOT C = 1. Their XOR gives 0. The last NOT makes X = 1, but the table shows 0. Check rows 4 and 7 the same way.',
       { questionHtml: table(['Row number', 'A', 'B', 'C', 'X'], rows('10101011', true)) }),
 
     E3P06: question('E3P06', 'An expression for output Q', '9618/11 · Oct/Nov 2025 · 3(b)', 2,

@@ -126,7 +126,7 @@
   demo('speaker-polarity',2,'Speaker current, force and cone movement',
     {label:'Test pulse',values:['Forward','Reverse']},3,(i,v)=>{
       const s=[
-        ['Start at rest','The coil is attached to the cone. In this side section the upper and lower wires are on opposite sides of one coil. The magnet stays fixed.','For this winding, a forward pulse gives a force to the left, towards the front. Predict the effect of reversing only the current.'],
+        ['Start at rest','The coil is attached to the cone. In this side section the upper and lower wires are on opposite sides of one coil. The magnet stays fixed.','A forward pulse pushes left. Swapping the two leads at the coil reverses the current for that same pulse. Predict the new force.'],
         ['Read the current direction',v?'The reverse pulse sends current into the page in the upper wire and out of the page in the lower wire.':'The forward pulse sends current out of the page in the upper wire and into the page in the lower wire.','The field arrows still point from N to S. From rest, will the coil first move left or right?'],
         [v?'The force is towards the back':'The force is towards the front',v?'Reversing the current reverses the magnetic force. The coil and attached cone begin moving right, towards the back. The dotted outline marks the rest position.':'With forward current, the field exerts a force to the left. The attached cone begins moving forwards and pushes the air. The dotted outline marks the rest position.','Change the pulse. Which parts move, and which arrows stay fixed? A varying audio current drives repeated cone vibrations.']
       ][i];
@@ -173,7 +173,7 @@
   }
   demo('touchscreen',2,'Touchscreen coordinates and selection',{label:'Touch position',values:['Left pad','Right pad','Below both']},3,(i,v)=>{
     const s=[
-      ['A finger changes capacitance on the electrode grid. Pressure on a resistive screen brings two conducting layers together.', 'Predict the column and row at the cross.'],
+      ['Capacitance measures the ability to store charge. A finger changes it at nearby grid electrodes. The controller senses where. On the resistive screen, pressure joins two conducting layers.', 'Predict the column and row at the cross.'],
       ['The grid locates the change in capacitance. A resistive controller measures voltages along both axes. Both report the same (x, y).','LIGHT covers columns 0–1. FAN covers 4–5. Both use rows 0–1. Which pad is hit?'],
       ['Software tests whether the coordinates lie inside a control. A touch in empty space runs neither action.', 'Try another position and check both sensors.']
     ][i];
@@ -196,7 +196,7 @@
     const diagram=fig('<div class="hw-room '+(turned?'view-right':'')+'"><img src="photos/vr-room.webp" alt="'+(turned?'The cube is left of centre and the doorway is central.':'The cube is in the centre and the doorway is on the right.')+'"></div>',
       'Displayed view · '+(i===0?'head faces forward':'head turned right')+' · '+(turned?'updated viewpoint':'original viewpoint'));
     const s=[
-      ['Give each eye its own view','Screens inside a VR headset show the virtual scene through lenses. Slightly different left-eye and right-eye images provide depth cues. This diagram shows one view.','Find the doorway. Predict where it will appear if you turn to face it.'],
+      ['Give each eye its own view','Screens inside a VR headset show the virtual scene through lenses. Slightly different left-eye and right-eye images provide depth cues. This diagram shows one view.','Someone speaks from the doorway on your right. Where should you see the door and hear the voice when you turn to face it?'],
       ['Measure the movement','A gyroscope senses rotation. An accelerometer measures acceleration. The processor uses tracking data to estimate the speed and direction of head movement.','When tracking works, which way should the virtual camera turn?'],
       [v?'The display is stuck':'Render the updated scene',v?'The displays can still show a sharp image. With head tracking lost, the processor has no new head orientation for this update.':'The processor renders new views for the head’s orientation. The doorway is now near the centre and the stationary cube has moved left in the image.','Switch the tracking condition. Find the cube and doorway again.']
     ][i];
@@ -204,10 +204,10 @@
   });
   add('vr-summary','Virtual reality input and output',
     table(['Component','Information or action','Explain its use'],[
-      ['Gyroscope / accelerometer','Rotation / acceleration of the headset','The processor updates the estimated position or orientation and renders the appropriate view.'],
-      ['Inward-facing camera, if fitted','Images of the eye','Software estimates gaze direction, for example to select an object while the head stays still.'],
+      ['Gyroscope / accelerometer','Rotation / acceleration of the headset','The processor estimates movement and redraws the view.'],
+      ['Inward-facing camera, if fitted','Images of the eye','Software tracks gaze to select an object without a head turn.'],
       ['Displays and lenses','A separate view for each eye','The two views represent slightly different viewpoints and give a sense of depth.']])+
-    model('Explain a changed view.','The gyroscope detects my turn. The processor updates the view and adjusts each speaker so voices seem to stay in place.'));
+    model('Explain a changed view.','I turn towards the voice on my right. The gyroscope detects my turn. The processor centres the doorway and adjusts both speakers so I hear the voice straight ahead.'));
 
   function laserDiagram(stage,cold) {
     const darkDot=(x,y)=>circle(x,y,5,'#252a28','#252a28');
@@ -256,7 +256,7 @@
     const t=v?.25:.5,n=1.5/t;
     const s=[
       ['Slice a digital model','A designer supplies a 3D model from computer-aided design (CAD) software. Slicing software divides its height into horizontal cross-sections.','Model height 1.50 mm. Divide by the chosen thickness to predict the layer count.'],
-      ['Trace one cross-section','The nozzle extrudes heated plastic along x and y paths, starting at the base. A temperature sensor checks that the plastic is hot enough to flow without overheating.','Identify the width and height of the first deposited layer.'],
+      ['Trace one cross-section','The nozzle extrudes heated plastic along x and y paths, starting at the base. A temperature sensor checks that the plastic is hot enough to flow without overheating.','Does the first layer follow the wide base or the narrow top? How thick is that layer?'],
       ['Raise the relative height','After each layer, the nozzle and plate move apart by one layer height along the z axis. The next toolpath follows the shape of the next slice.','Why would repeating the bottom outline on every pass give the wrong part?'],
       ['Complete the physical part',`The layers cool and bond. Here ${n} layers × ${t.toFixed(2)} mm = 1.50 mm. This is additive manufacturing because material is added in successive layers.`,'Switch the layer thickness. What changes if the finished height stays fixed?']
     ][i];
@@ -486,7 +486,7 @@
     const pageName=flashPages[m.page], block='B'+s.eraseBlock;
     const remaining='B'+(1-s.eraseBlock);
     const texts=[
-      ['Find the controller (2) and flash chip (3). An SSD also uses a controller and NAND flash. In this model a block contains two pages. Each erased cell reads 1.',
+      ['Find the USB controller (2) and NAND chip (3). The SSD model uses the same kind of flash. Each block has two pages. B0/P0 means block 0, page 0.',
         'For data '+s.pattern+', which cell in '+pageName+' needs trapped charge to represent 0?'],
       ['To write '+s.pattern+', a pulse traps electrons for 0. A 1 stays erased.',
         'Which cell received electrons?'],
@@ -523,7 +523,7 @@
         const focus=step===0 ?
           '<section class="fl-intro"><h3>USB flash drive</h3>'+flashPhoto+'</section>'+
           '<section class="fl-page"><h3>Erased page · '+address+'</h3><div class="fl-bits"><span>Cell A <b>1</b></span><span>Cell B <b>1</b></span></div>'+
-          '<p>Write '+settings.pattern+' in order, A then B.</p><details><summary>Locate this page in its block</summary>'+array+'</details></section>' :
+          '<p>One bit per cell. Both start at 1. Write '+settings.pattern+' in order, A then B.</p><details><summary>Locate this page in its block</summary>'+array+'</details></section>' :
           array+(step<3?flashPair(step,m):flashCrossSection(step,m));
         root.querySelector('.fl-lab').innerHTML='<div class="fl-top"><h2>'+flashSteps[step]+'</h2><div class="fl-controls">'+flashControls(step,settings)+'</div></div>'+
           '<div class="fl-columns">'+focus+'<section class="fl-controller"><h3>Controller readings</h3>'+bus+flashExplain(step,m,settings)+'</section></div>';
@@ -614,7 +614,7 @@
     const s=[
       ['Position the optical head','The disc spins rapidly. The optical head follows the spiral outwards from near the centre. A lens focuses the laser onto the spot between the brackets.',v?'Find the pale area between the brackets. What will a write pulse change?':'Find the dark area between the brackets. Which part of the head will receive the reflected light?'],
       [v?'Change the recording layer':'Sense reflected light',v?'A higher-power pulse changes the recording layer on this recordable disc. The new mark reflects less light in this example.':'A low-power laser illuminates the track. The detector senses changes in reflected light as different regions pass under the head. On a pressed disc, pits and lands produce the pattern.','The dark regions here reflect less light. Where will the detector signal be lowest?'],
-      [v?'Read the mark later':'Recover the data',v?'The mark remains without power. A later low-power read detects it. Rewritable discs use material whose optical state can be changed back.':'The detector converts reflected light into an electrical signal. Drive electronics decode the changes in the signal to recover the stored bits.','Match the low parts of the trace to the dark regions. A writer needs a recording layer. Pits on a pressed disc are fixed at manufacture.']
+      [v?'Read the mark later':'Recover the data',v?'The mark remains without power. A later low-power read detects it. Rewritable discs use material whose optical state can be changed back.':'The detector converts reflected light into an electrical signal. Drive electronics decode the changes in the signal to recover the stored bits.',v?'Match the trace to the dark marks. Compare the write pulse with the weaker read beam.':'Pits on a pressed disc are fixed. Select Write for a recordable disc. Compare the spot before and after the strong pulse, then read it.']
     ][i];
     return layout(fig(opticalDiagram(i,v),'Schematic · darker marks reflect less light here'),copy(...s));
   });
@@ -625,10 +625,10 @@
       ['Write','Change the surface magnetisation.','Program charge states. Blocks can be erased electrically.','Use laser energy to change a compatible recording layer.']])+
     model('Describe a read.','Give the positioning step, the change sensed and how the signal becomes data.'),
     table(['Flash memory','How the parts work'],[
-      ['NAND and NOR','Two flash array designs. NAND links cells in strings. NOR provides parallel paths to read individual locations.'],
-      ['Floating gate','Insulation traps electrons even when power is off. The stored charge changes the voltage needed for current to flow.'],
-      ['Control gate','An applied voltage controls conduction. At the test voltage, the circuit senses current to read a bit.'],
-      ['Two-transistor design','One transistor stores the bit and one selects the cell. Other designs can share selection circuitry.']])+
+      ['Array · NAND and NOR','Look across the block. NAND links cells in strings. NOR gives parallel paths to individual locations.'],
+      ['Cell · Floating gate','Zoom in on one cell. Insulation traps electrons even without power. Charge changes the voltage needed for current to flow.'],
+      ['Cell · Control gate','An applied voltage controls conduction. At the test voltage, the circuit senses current to read a bit.'],
+      ['Cell · Two-transistor design','In this design one transistor stores the bit and one selects the cell. Other designs can share selection circuitry.']])+
     model('Try a camera card.','Which gate keeps the charge while unplugged? Which gate receives the test voltage during a read?'));
   add('storage-summary','Magnetic and solid-state storage choices',
     table(['Requirement','Relevant property','Consequence'],[
@@ -667,15 +667,15 @@
       ['Infra-red (IR)','Light reaching the receiver','Count a parcel as it interrupts a beam.'],
       ['Sound','Air pressure at the diaphragm','Speech software can recognise a stop command.'],
       ['Light sensor','Visible light intensity','Switch on lamps below a daylight threshold.']])+
-    model('Check.','A gallery logs fading daylight and counts visitors entering. Choose a sensor for each. If a beam stays blocked, when should the count increase?'));
+    model('Check.','A gallery logs fading daylight and counts visitors. Choose two sensors. Sample the entrance beam repeatedly. Clear → blocked → blocked → clear → blocked. Count only each change from clear to blocked. How many visitors, assuming a gap between them?'));
   add('actuators','Sensors, actuators and a controller',
     layout(fig(loopDiagram(1,0),'Water tank · just switched on'),
       table(['Part','Input','Output'],[
         ['Sensor','Water at 19&nbsp;°C','Signal for 19&nbsp;°C'],
         ['Controller','19&nbsp;°C, target 20&nbsp;°C','Heater ON command'],
         ['Actuator','Power on','Heat enters the water.']]))+
-    '<p>An ADC digitises the probe signal. A motor actuator turns electrical energy into movement, for example pushing an item off a conveyor.</p>'+
-    model('Predict.','A motor opens a hot-water valve. If it jams, does the OPEN command prove that the water warmed?'),4);
+    '<p>An ADC digitises the probe signal. An actuator turns a control command into a physical change, here heating the water.</p>'+
+    model('Predict.','Replace the heater with a motorised hot-water valve. If the valve jams, does OPEN prove the water warmed?'),4);
   function tankReadings(step,mode) {
     const water = step>=2 && mode===0 ? 21 : 19;
     const sample = step>=3 ? water : 19;
@@ -741,7 +741,7 @@
       ['What is sensed?','A sensor measures a physical condition.','A sensor measures the condition being regulated.'],
       ['What happens to the reading?','The system can display it, log it or give a warning.','The controller compares it with a rule and commands an actuator.'],
       ['What changes next?','A warning leaves correction to a person. No actuator regulates the measured condition.','The action can change the condition. A fresh measurement guides the next action.']])+
-    model('Justify the classification.','A wildlife sensor starts a camera. It monitors animal movement because filming leaves the movement unchanged. It also controls recording by switching the camera on automatically. Which variable is being controlled?'),
+    model('Justify the classification.','A camera monitors animal movement and controls recording automatically. Filming does not regulate movement. In the tank, heating changes the next temperature reading. Which is closed-loop control of the measured condition?'),
     4);
   task('sensor-check',4,'Transporting musical instruments',4,'A shipping case must record whether its contents got too hot, even inside a silent vehicle. It must also flag a loud bang that may damage the contents even if the air stays cool. Choose one sensor for each requirement and explain what the system would do with each reading.',
     ['Select a temperature sensor for the heat requirement.','Compare the measured internal air temperature with the allowed maximum and log a breach.','Select a sound sensor or microphone for the bang.','Compare the measured sound level with the noise threshold and flag the event.'],

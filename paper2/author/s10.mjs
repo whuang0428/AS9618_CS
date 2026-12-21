@@ -95,7 +95,7 @@ export default {
   'booking-find-extremes': e('Finding a maximum or minimum', [
     ['Initialise', 'For a non-empty array use the first actual value. Handle an empty range separately.'],
     ['Compare', 'Inspect every remaining item. Update the best value and its index together. Strict comparison keeps the first tie.']
-  ], 'For −4, −8, −2, −6 the maximum is −2. Starting at zero would invent a result above all four values.',
+  ], 'For A[1:4] holding −4, −8, −2, −6, start Best at index 1. A[0] does not exist. A maximum value of 0 would exceed every reading. The real maximum is A[3] = −2.',
   'Times[2:5] contains 7, 4, 4, 8. Write the loop to find the index of the first fastest time. Explain what changes with <=.',
   'Fastest ← 2\nFOR I ← 3 TO 5\n    IF Times[I] < Times[Fastest] THEN\n        Fastest ← I\n    ENDIF\nNEXT I\nThe result is 3. With <= the later tie gives 4.'),
 

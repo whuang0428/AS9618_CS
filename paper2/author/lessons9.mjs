@@ -1,3 +1,5 @@
+import {evidence} from './evidence.mjs';
+
 // These two flowcharts use real branch paths. Only the selected decisions change in the first one.
 const arrow=(id,d,route='')=>`<path d="M${d}" class="s9-arrow" marker-end="url(#${id})" ${route?`data-route="${route}"`:''}/>`;
 const figure=(id,w,h,alt,body)=>`<figure class="drawing"><svg viewBox="0 0 ${w} ${h}" class="s9-rule" role="img" aria-label="${alt}">
@@ -74,11 +76,11 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       {afterPaper:true,id:'s9-u02',title:'Can one total answer both requests?',html:performances},
       {...task(2,'check'),afterPaper:true}),
     S(3,'Identifier tables',compare('Mina requests 3 tickets. The price is 25.00 each. She has not paid. An identifier names a variable. Choose its type to fit every possible value.',
-      ['Example','Purpose','Identifier','Data type'],['"Mina"','Buyer’s name (text)','Buyer','STRING'],['3','Number of tickets (whole)','Quantity','INTEGER'],['25.00','Price per ticket (may include cents)','TicketPrice','REAL'],['FALSE','Has payment been received? (TRUE or FALSE)','Paid','BOOLEAN']),
+      ['Example','Purpose','Identifier','Data type'],['"Mina"','Buyer’s name (text)','Buyer','STRING'],['3','Number of tickets (whole)','Quantity','INTEGER'],['25.00','Price per ticket (may include cents)','TicketPrice','REAL'],['FALSE','Is the bill paid in full?','HasPaid','BOOLEAN']),
       {...compare('A variable keeps its name when its value changes. A constant stays fixed during the run. A declaration gives a type. An initial value must still be supplied.',
         ['Identifier','Before sales','Mina buys 3','Arun buys 2'],['TicketPrice · constant','25.00','25.00','25.00'],['Quantity · input','No value yet','3','2'],['TicketsSold · running count','Set to 0','0 + 3 = 3','3 + 2 = 5']),
         id:'s9-u03--values',title:'Which values can change?'}),
-    S(4,'Sequence and assignment',trace('An algorithm is a sequence of defined steps that solves a problem. DECLARE names a variable and sets its type. INPUT supplies a value. The arrow stores the result on its left. Only OUTPUT displays it.',
+    S(4,'Sequence and assignment',trace('An algorithm solves a problem in steps. Here is the ticket desk in pseudocode. DECLARE sets a name and type. On line 3 the buyer enters 2. The * multiplies by 25.00 per ticket. ← stores the result. OUTPUT displays it.',
       'DECLARE Quantity : INTEGER\nDECLARE Total : REAL\nINPUT Quantity\nTotal ← Quantity * 25.00\nOUTPUT Total',
       table(['Line','Quantity','Total','Output'],['3','2','—','—'],['4','2','50.00','—'],['5','2','50.00','50.00'])),
       lab(4,'Enter 3. On which line is 75.00 stored? When is it displayed? Move OUTPUT before the calculation and explain what is missing.'),
@@ -90,7 +92,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
     S(6,'Selection with IF',trace('Selection chooses a path. A 10% student discount leaves 90% to pay. When Student is TRUE, follow THEN. Otherwise follow ELSE. Both paths continue after ENDIF.',
       'IF Student THEN\n    Total ← Subtotal * 0.90\nELSE\n    Total ← Subtotal\nENDIF\nOUTPUT Total',table(['Subtotal','Student','Output'],['50.00','TRUE','45.00'],['50.00','FALSE','50.00'])),
       lab(6,'Try the same two tickets twice, changing only Student. This version sets Total to the full price first. Why does it work without ELSE?'),
-      {...trace('A comparison gives TRUE or FALSE. The symbol >= means greater than or equal to. Which condition accepts exact payment?',
+      {...trace('Paid is the amount received (REAL). HasPaid records whether it covers Total (BOOLEAN). Here >= means greater than or equal to. Which test accepts exact payment?',
         'IF Paid >= Total THEN\n    OUTPUT "Paid"\nELSE\n    OUTPUT "Too little"\nENDIF',table(['Paid','Total','Paid > Total','Paid >= Total'],['44.99','45','FALSE','FALSE'],['45.00','45','FALSE','TRUE'],['45.01','45','TRUE','TRUE'])),
         id:'s9-u06--equal',title:'Which branch includes equality?'}),
     S(7,'Drawing a decision',note('A temperature sensor reads a number, tests it and displays a message. Sketch the symbols for each action. Which one needs two exits?',
@@ -106,7 +108,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       'Total ← 0\nFOR Index ← 1 TO 4\n    INPUT Quantity\n    Total ← Total + Quantity\nNEXT Index\nOUTPUT Total',
       table(['Index','Quantity','New total'],['1','2','0 + 2 = 2'],['2','1','2 + 1 = 3'],['3','3','3 + 3 = 6'],['4','2','6 + 2 = 8'])),
       lab(10,'Trace 2, 1, 3, 2. How many inputs and outputs occur? Now move Total ← 0 inside the loop. Which earlier inputs are lost?'),
-      lab(11,'Try 2, −1, 3. Count every input. Which assignments update Matches and Total for positive inputs? What stays unchanged otherwise? Try 0, −1, −3.'),
+      lab(11,'Try 2, −1, 3. Track all inputs read. Matches counts only positive inputs. Total adds only those inputs. Otherwise skip both assignments. What changes at −1?'),
       write('accumulate')),
     S(13,'WHILE and REPEAT',trace('Read non-negative quantities. Zero is a sentinel, a value reserved to end the input. WHILE tests before adding. It repeats while its condition is true.',
       'Total ← 0\nINPUT Quantity\nWHILE Quantity > 0\n    Total ← Total + Quantity\n    INPUT Quantity\nENDWHILE\nOUTPUT Total',
@@ -116,7 +118,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
         'REPEAT\n    INPUT Quantity\nUNTIL Quantity > 0\nOUTPUT Quantity',table(['Input','Exit test','Action'],['0','FALSE','Repeat'],['−2','FALSE','Repeat'],['3','TRUE','Display 3']),'REPEAT tests after the input'),
       lab(13,'Try 3 alone, then 0, −2, 3. Compare the number of attempts. What would happen if the exit comparison were reversed?'),
       task(13,'check')),
-    S(14,'Convert between representations',trace('Structured English uses precise instructions. Set the total to zero. Repeat three times, reading and adding one quantity each time. Display the final total.',
+    S(14,'Convert between representations',trace('Structured English says to start at zero, add three quantities and display the total. In the chart I is Index and Q is Quantity. Find the start and test for FOR, then the increment for NEXT.',
       'Total ← 0\nFOR I ← 1 TO 3\n    INPUT Q\n    Total ← Total + Q\nNEXT I\nOUTPUT Total',graphic('sumThree.svg','Count-controlled loop to add three inputs.')),
       lab(14,'Use 2, 1, 3. Here WHILE makes the FOR counter explicit. Locate the initial index, its update and the final failed test, then trace the output.'),task(14,'check')),
     S(15,'Two stopping conditions',trace('Ignore readings until −1 arrives. Then count readings up to, but excluding, 99. The symbol <> means “not equal to”.',
@@ -134,7 +136,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       {id:'s9-u17--words',title:'Write a refinement in words',paperTask:{
         prompt:'A club takes four donations. Count those worth at least 5 dollars. Display the count after the last donation. Outline five steps in words. Check your steps with 3, 5, 7, 2.',
         answer:'1. Set the count to zero.\n2. Read the next donation.\n3. If the donation is at least 5 dollars, increase the count by one.\n4. Repeat steps 2 and 3 until four donations have been read.\n5. Display the count once. The example gives 2.'}}),
-    S(18,'Test a complete transaction',note('Eight seats remain. Each ticket costs 25.00. A student pays 90% of the subtotal. Check the quantity before asking for payment. Predict the change and remaining places.',
+    S(18,'Test a complete transaction',note('Reset to eight free seats for each row. Each ticket costs 25.00. A student pays 90% of the subtotal. Check the quantity before asking for payment. Predict the change and remaining places.',
       table(['Student request','Amount paid','What to check'],['2 tickets','45.00','Exact payment'],['2 tickets','44.99','One cent short'],['9 tickets','Do not ask','Too many seats'])) ,
       lab(18,'Keep Student selected. Compare exact payment with one cent short. Then request 9 places. Which two paths leave 8 places available?'),
       task(18,'check')),
@@ -142,7 +144,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       {...compare('Discarding a fraction means keeping only complete units. Use the original time to select the rate. Test equality before deciding which branch owns a limit.',
         ['Hours','Whole hours','Rate per hour','Bill'],['2.9',2,2,4],['3.0',3,2,6],['3.1',3,3,9]),
         id:'s9-u19--units',title:'Why does 0.1 hour change the rate?'}),
-    S(20,'Design an algorithm from a brief',note('A hire desk starts with five devices. Handle three requests, then display the number of successful hires. Which step changes the stock for the next request?',
+    S(20,'Design an algorithm from a brief',note('A hire desk starts with five devices. Handle three requests in sequence, carrying stock forward. Display the number of successful hires. Which step changes stock?',
       table(['Requirement','Design decision'],['3 requests','Count-controlled outer loop'],['1 to stock available','Only valid orders reach payment.'],['4 per unit + 10 per order','Display the charge before reading Paid.'],['Insufficient payment','Keep both stock and the success count unchanged.'])),
       trace('Initialise the long-term values once. Each request has its own Quantity. On paper, replace the comment with a check and the two actions that update the saved values.',
         'DevicesLeft ← 5\nSuccesses ← 0\nFOR I ← 1 TO 3\n    INPUT Quantity\n    IF (Quantity >= 1) AND (Quantity <= DevicesLeft) THEN\n        // Charge and check payment\n    ELSE\n        OUTPUT "Unavailable"\n    ENDIF\nNEXT I\nOUTPUT Successes',
@@ -150,8 +152,8 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       trace('Insert this inside the valid branch. Start with 5 devices. The first hire costs 18.00, leaving 2.00 change. Which test prevents the second request from reaching this code?',
         'Charge ← Quantity * 4.00 + 10.00\nOUTPUT Charge\nINPUT Paid\nIF Paid >= Charge THEN\n    DevicesLeft ← DevicesLeft - Quantity\n    Successes ← Successes + 1\n    OUTPUT "Confirmed", Paid - Charge\nELSE\n    OUTPUT "Insufficient payment"\nENDIF',
         table(['Quantity','Payment','Left','Hires'],['2','20.00',3,1],['4','Unavailable',3,1],['3','21.00',3,1]),'Track what survives each request'),
-      {...trace('Find a mean only if at least one item qualifies. A counter gives the divisor. Trace two runs before trying the next problem.',
-        'IF Count > 0 THEN\n    OUTPUT Total / Count\nELSE\n    OUTPUT "No readings"\nENDIF',table(['Total','Count','Result'],[9,2,'4.5'],[0,0,'No readings'])),
+      {...trace('New task. Average only positive readings. For 4, 0, 5, only 4 and 5 qualify. What is the divisor for 0, −1? Check it before dividing.',
+        'IF Count > 0 THEN\n    OUTPUT Total / Count\nELSE\n    OUTPUT "No readings"\nENDIF',table(['Readings','Total','Count','Result'],[['4, 0, 5',9,2,'4.5'],['0, −1',0,0,'No readings']])),
         id:'s9-u20--mean',title:'What if no readings qualify?'},
       task(20,'check'))
   ];
@@ -161,7 +163,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
 // E067 assesses the choice of fields. Change the task after the paper, then test the new model.
 const performances=`<div class="split s9-shows">
   <div><p>There are two performances. Can a group of two attend the show it wants?</p>
-    <p>A <b>field</b> stores one fact, such as a show ID. A model needs a rule too. Find the requested show and compare the group size with its free seats.</p>
+    <p>Each <b>field</b> stores a fact, such as the show ID or free seats. Compare the request with that show’s free seats. We assume the group can sit apart.</p>
     <div class="s9-choices"><label>Show <select name="show"><option>A</option><option>B</option></select></label>
     <label>Tickets <select name="tickets">${[1,2,8,9].map(n=>`<option${n===2?' selected':''}>${n}</option>`).join('')}</select></label></div>
     <button data-seat="check" class="primary">Test both models</button> <button data-seat="reset">Reset</button>
@@ -175,6 +177,10 @@ const performances=`<div class="split s9-shows">
 
 export function refine(c){
   const unit=i=>c.groups[i-1];
+  // Introduce the loop-specific scoring points only with the loop examples.
+  for(const i of [4,5])unit(i).examTips=[evidence['S9.05'][0]];
+  unit(10).examTips=[evidence['S9.05'][1],evidence['S9.06'][0]];
+  unit(11).examTips=evidence['S9.06'];
   const steps=(i,items,map)=>{
     unit(i).steps=items;
     unit(i).stepMap={explain:map};
@@ -197,7 +203,7 @@ export function refine(c){
     {title:'Test the limit of this model',body:'A group of four wants to sit together. A count of five cannot distinguish these two rows. To answer the new question, record seat positions.',table:grid(['Row · × means taken','Free','Four together?'],['○ ○ ○ ○ ○ × × ×',5,'Yes'],['○ × ○ × ○ × ○ ○',5,'No'])}
   ],'A model can answer only questions supported by the details it keeps.',[1,1,2]);
   unit(3).check.prompt='Quantity has been entered as type 3 and purpose INTEGER. Correct both columns. Does declaring the type also set Quantity to zero?';
-  unit(3).summary.model='AmountPaid is a REAL holding the money received. Paid is a BOOLEAN showing whether payment is complete.';
+  unit(3).summary.model='Paid is a REAL amount. HasPaid is a BOOLEAN flag. With 44.99 received for a 45.00 bill, Paid is 44.99 and HasPaid is FALSE.';
   example(4,'Which way round is the subtraction?','The bill is 75.00. The buyer pays 100.00.',[
     {title:'Store each input before using it',body:'Trace each line in order. Which variable is written on the third line?',code:'INPUT Cost\nINPUT Paid\nChange ← Paid - Cost\nOUTPUT Change'},
     {title:'Check the sign using the meaning of change',body:'Change is the money returned to the buyer. Exact payment returns zero. A negative result for overpayment exposes the reversed subtraction.',table:grid(['Paid','Paid − Cost','Cost − Paid'],['100.00','25.00','−25.00'],['75.00','0.00','0.00'])}
@@ -210,8 +216,8 @@ export function refine(c){
   };
   steps(7,[
     {title:'Find the path that rejoins',body:'Put common operations after the branches meet. For the student route, change the price. The other route must still reach the single output.',code:'Total ← Subtotal\nIF Student THEN\n    Total ← Subtotal * 0.90\nENDIF\nOUTPUT Total'},
-    {title:'Does every visit count as a success?',body:'Stop after two customers request exactly one ticket. Increase Attempts on every visit. Increase Singles only on the Yes path, then rejoin before testing whether to stop.',table:grid(['Request','Attempts','Singles','Stop?'],[2,1,0,'No'],[1,2,1,'No'],[1,3,2,'Yes'])},
-    {title:'Keep the maximum and the total separately',body:'Start Best with the first reading. On each later input, replace Best only if it is larger. Add every input to Total so the mean uses all three readings.',table:grid(['Reading','Best','Total'],[3,3,3],[8,8,11],[5,8,16],['Mean','—','16 / 3 ≈ 5.33'])}
+    {title:'Does every visit count as a success?',body:'New task. Stop once two customers have each requested one ticket. Count every visit in Attempts. Add 1 to Singles only for one ticket. Both paths reach the same test. Is Singles now 2?',table:grid(['Request','Attempts','Singles','Stop?'],[2,1,0,'No'],[1,2,1,'No'],[1,3,2,'Yes'])},
+    {title:'Keep the maximum and the total separately',body:'New task. Find the maximum and mean of three readings. Start Best at the first reading. Replace it only for a larger value. Both paths must add the reading to Total.',table:grid(['Reading','Best','Total'],[3,3,3],[8,8,11],[5,8,16],['Mean','—','16 / 3 ≈ 5.33'])}
   ],[1,1,1,1,2,3]);
   steps(8,[
     {title:'Try to break the rule',body:'Which operator rejects both 0 and 9? The lower and upper bounds must hold together. Use NOT around the complete valid test to reject a quantity.',table:grid(['Q','Q ≥ 1','Q ≤ 8','AND','OR'],[0,'F','T','F','T'],[1,'T','T','T','T'],[8,'T','T','T','T'],[9,'T','F','F','T'])},
@@ -222,7 +228,7 @@ export function refine(c){
   unit(9).experimentPrompt='First request 0 tickets. Which inputs does the program skip? Change only the quantity to 2 and find the first statement that was previously skipped.';
   steps(11,[
     {title:'Read the headings first',body:'The same statement can have more than one role. A function is a named block that returns a value. Here Qualifies returns TRUE or FALSE.',table:grid(['Statement','Control structure','Other action'],['IF Qualifies(Value) THEN','Selection','Call the function'],['WHILE More() DO','Iteration','Call the function'],['Total ← Total + Value','None','Calculate and store'])},
-    {title:'Recognise parts of a larger structure',body:'A fragment may show only the end of a loop or one alternative. Identify the structure it belongs to before you classify the individual actions.',table:grid(['Fragment','Belongs to','Why'],['UNTIL Done','REPEAT loop','Tests whether to stop'],['OTHERWISE','CASE selection','No other case matched'],['INPUT Value','Input','Reads a supplied value'])}
+    {title:'Recognise parts of a larger structure',body:'CASE selects one alternative. For a ticket menu, 1 selects Adult, 2 selects Child. OTHERWISE runs only if no label matches. What happens for 3?',table:grid(['Fragment','Belongs to','Why'],['UNTIL Done','REPEAT loop','Tests whether to stop'],['CASE OF Choice','Selection','1 Adult, 2 Child'],['OTHERWISE','CASE selection','Show menu again'],['INPUT Value','Input','Reads a supplied value'])}
   ],[1,1,1,1,1,2]);
   unit(12).check.prompt='Trace the code with 0, then with 4 followed by 0. If you remove the second INPUT, which run stops and which keeps repeating?';
   unit(12).check.code='Total ← 0\nINPUT Quantity\nWHILE Quantity > 0\n    Total ← Total + Quantity\n    INPUT Quantity\nENDWHILE\nOUTPUT Total';
@@ -235,8 +241,8 @@ export function refine(c){
   ],[1,1,1,1,2,2,3,4]);
   steps(15,[
     {title:'When does a marker count as data?',body:'Wait for −1. Then count values until 99. While waiting, 99 has no special role. Once counting starts, another −1 is ordinary data.',table:grid(['Read','Phase','Action'],[99,'Wait','Ignore'],['−1','Wait','Start'],['−1','Collect','Count 1'],[99,'Collect','Stop'])},
-    {title:'Add a limit on storage',body:'Three slots are numbered from 1. Check for space before reading. Check for the stop marker before storing. Start a reverse display at the last filled slot.',table:grid(['Input stream','Stored','Next free','Unread'],['99, 4','None',1,'4'],['8, 2, 99','8, 2',3,'None'],['8, 2, 6, 4','8, 2, 6',4,'4'])},
-    {title:'Stop as soon as a limit is exceeded',body:'At most two faults are allowed. A third fault stops the scan. The next position must be reached after both a good item and a tolerated fault.',table:grid(['Result','Faults','Action'],['Bad',1,'Continue'],['Good',1,'Continue'],['Bad',2,'Continue'],['Bad',3,'Stop'])}
+    {title:'Add a limit on storage',body:'New task, no start marker. Store inputs from slot 1. Stop before storing 99 or as soon as all three slots are full. To display in reverse, start at the last filled slot.',table:grid(['Input stream','Stored','Next free','Unread'],['99, 4','None',1,'4'],['8, 2, 99','8, 2',3,'None'],['8, 2, 6, 4','8, 2, 6',4,'4'])},
+    {title:'Stop as soon as a limit is exceeded',body:'Now scan a production line. Replace the storage limit with a fault limit. Move on after a good item or an allowed fault. Stop on the third fault.',table:grid(['Result','Faults','Action'],['Bad',1,'Continue'],['Good',1,'Continue'],['Bad',2,'Continue'],['Bad',3,'Stop'])}
   ],[1,1,1,1,2,3,3]);
   unit(15).check.prompt='Wait for the first 27. Sum all later values up to but excluding the first 0 after that 27. Draw a flowchart and trace 27, 0 and then 0, 27, 27, 0. Which 27 is added?';
   unit(15).experimentPrompt='After the paper, trace 0, 5, 27, 4, 27, 0. Point to the input that starts the sum and the later input that adds 27.';

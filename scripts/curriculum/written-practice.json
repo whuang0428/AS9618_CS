@@ -37,7 +37,7 @@
       "id": "S6-L01-Q3",
       "type": "Application",
       "authored": true,
-      "prompt": "Explain why a company must protect its computer system as well as encrypt its stored customer files. Give two different consequences of system compromise.",
+      "prompt": "Staff sign in to a company application. It opens encrypted customer files and displays readable names and addresses. Explain why the company must protect the running system as well as encrypt the stored files. Give two different consequences of system compromise.",
       "objectiveIds": [
         "S6.02.A01"
       ],
@@ -779,7 +779,7 @@
     },
     {
       "id": "S7-L02-Q5",
-      "prompt": "A response to an attendance proposal says, 'Tracking everyone is good because it is efficient.' Explain two weaknesses in this reasoning and suggest an alternative to continuous location tracking.",
+      "prompt": "A school wants to check attendance in each lesson. It proposes recording each pupil’s phone location all day. A supporter says, 'Tracking everyone is good because it is efficient.' Explain two weaknesses in this reasoning and suggest an alternative to continuous location tracking.",
       "objectiveIds": [
         "S7.03.A01",
         "S7.03.A03"
@@ -987,7 +987,7 @@
     },
     {
       "id": "S7-L03-Q9",
-      "prompt": "An archive needs software for twelve staff for three years. It must not modify source, but requires a support response within one working day. Offer A permits all installations at no charge with community help and no response commitment. Offer B covers twelve staff for three years and contracts the required response; its cost fits the budget and it forbids redistribution. Justify a choice and one trade-off. Later the archive must distribute an adapted version to partner archives: explain how that change affects the choice and one next step.",
+      "prompt": "An archive needs software for twelve staff for three years. Initially it only needs to install the original program and get a support response within one working day. Offer A permits all installations at no charge with community help and no response commitment. Offer B covers twelve staff for three years and contracts the required response; its cost fits the budget and it forbids redistribution. Justify a choice and one trade-off. Later the archive must distribute an adapted version to partner archives: explain how that change affects the choice and one next step.",
       "objectiveIds": [
         "S7.05.A04",
         "S7.05.A05"

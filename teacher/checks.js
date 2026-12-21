@@ -30,7 +30,7 @@ window.teacherChecks = {
  'S3.10.A02':['E028','原题 (a) 第一个给分条件包含 XOR 与最终 AND。无需重复计分。','What must be true of the two inputs to the final gate for Z to be 1?','Both intermediate outputs must be 1.'],
  'S3.10.A07':['E028','综合表达式有真值表，单门还要检查输入组合是否列齐。','Construct complete truth tables for NOT and NAND, including every input combination.','NOT: 0 gives 1, 1 gives 0. NAND: 00 gives 1, 01 gives 1, 10 gives 1 and 11 gives 0.'],
  'S4.01.A01':['E4P01','IAS 的内容已有得分点，追加存储程序的意义。','How can the same hardware run two different calculation programs?','Instructions and data are held in memory. Loading a different instruction sequence changes what the processor does.'],
- 'S4.02.A05':['lab-cycle','第 48 页直接考查加载后 ACC 的内容。追问中间结果。','ACC contains 6 and ADD #4 runs. What does ACC now hold?','It holds the arithmetic result 10 for subsequent instructions.'],
+ 'S4.02.A05':['lab-cycle','第 48 页直接考查加载后 ACC 的内容。追问中间结果。','ACC contains 6. In ADD #4, #4 means the number 4 itself, not a memory address. What does ACC hold after the addition?','It holds the arithmetic result 10 for subsequent instructions.'],
  'S4.02.A07':['lab-cycle','同题区分 CIR 和被重新使用的 MDR。','When MDR receives the operand, why is the instruction still available?','CIR holds a copy of the current instruction for decoding and execution.'],
  'S4.05.A01':['','控制数据量，避免把指令条数直接换算成总用时。','A vector operation adds to four independent pixels at once. Compare the add counts for twelve pixels with a scalar processor.','Three vector adds versus twelve scalar adds. Elapsed time also depends on costs such as data transfer.'],
  'S4.08.A01':['E034','题目重点是处理中断，补查为什么需要它。','Why use an interrupt when a printer finishes a job?','The CPU can do other work until the printer requests attention instead of repeatedly polling it.'],

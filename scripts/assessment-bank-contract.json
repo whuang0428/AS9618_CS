@@ -228,7 +228,7 @@
           "section": 3,
           "marks": 5,
           "commandWord": "explain",
-          "prompt": "Explain why a label printer with a built-in controller is an embedded system. Describe the two roles of a laser printer's photosensitive drum and heated pressure rollers. Give one drawback if the dedicated controller needs a new, memory-intensive function.",
+          "prompt": "Explain why a laser label printer with a dedicated built-in controller is an embedded system. Describe the two roles of its photosensitive drum and heated pressure rollers. Give one drawback if the dedicated controller needs a new, memory-intensive function.",
           "answer": "The controller is a computer system built into the larger printer. It performs the dedicated task of operating the printer. The drum receives a charge pattern representing the page and attracts toner to the required areas. The heated pressure rollers fuse transferred toner to the paper. Limited memory or processing resources may make the new function require replacement hardware.",
           "guidance": "Award one mark for each listed point, or an equivalent correct response. Do not award the same idea twice.",
           "semanticFingerprint": "assessment|S3|1|transfer",
@@ -635,7 +635,7 @@
           "semanticFingerprint": "authored|A-S4-4|processor-execution",
           "programKey": "deviceReady",
           "code": "100  LDD 900\n101  AND B00010000\n102  CMP #0\n103  JPE DONE\n104  LDD 900\n105  OR B00000100\n106  STO 900\n107  DONE: END",
-          "codeCaption": "Initial ACC=0, IX=0, PC=100; comparison result unset. Memory[900]=17. No input is needed. Addresses are denary; each listed instruction or data item occupies one location."
+          "codeCaption": "Initial ACC=0, IX=0, PC=100; comparison result unset. Start two independent runs at the PC above. Set Memory[900]=17 for run 1 and Memory[900]=1 for run 2. No input is needed. Addresses are denary; each listed instruction or data item occupies one location."
         }
       ]
     },
@@ -803,7 +803,7 @@
           "section": 6,
           "marks": 5,
           "commandWord": "describe",
-          "prompt": "A business blocks unsolicited administration connections. Visitors can request web pages only through an intermediary. Describe how a firewall applies this rule and how a reverse proxy prevents direct contact with the internal web server. Explain how encryption protects a lost backup and permits recovery, and what an auditor with read-only access can do. [5]",
+          "prompt": "An online invoicing service backs up invoices regularly. An auditor may read invoices but cannot edit them. The service blocks unsolicited external administration connections. Visitors can request web pages only through an intermediary. Describe how a firewall blocks these administration requests and how a reverse proxy prevents direct contact with the internal web server. Explain how encryption protects a lost backup and permits recovery, and what an auditor with read-only access can do. [5]",
           "answer": "The firewall checks the destination port or service against its rules and blocks disallowed administration traffic. The proxy accepts the visitor's request and forwards a permitted request itself, so the visitor connects only to the proxy. Encryption turns backup plaintext into ciphertext that a finder without the required key cannot normally read. The legitimate user uses the correct decryption key and method to recover plaintext. The auditor may read invoices but may not modify or delete them.",
           "guidance": "Award one mark per point. Credit a rule and its action for the firewall and a separate connection made by the proxy for the second mark.",
           "semanticFingerprint": "assessment|S6|3|transfer",
@@ -860,7 +860,7 @@
           "section": 7,
           "marks": 5,
           "commandWord": "Explain",
-          "prompt": "A programmer reviewing a flood-warning system is pressured to hide failures to detect danger. Explain why professional ethics is needed, identify BCS and IEEE, and explain two ways membership of either body could help the programmer respond.",
+          "prompt": "In a test, a flood-warning system sounded no alarm when water rose above the danger level. A supervisor asks the programmer to omit this failure from the report. The council will use that report to decide whether to launch the system. Explain why professional ethics is needed, identify BCS and IEEE, and explain two ways membership of either body could help the programmer respond.",
           "objectiveIds": [
             "S7.01.A01",
             "S7.02.A01",
@@ -969,7 +969,7 @@
           "answerPoints": [
             "A single Volunteer row holds the phone number, so an update need not be repeated across visit files that could otherwise disagree.",
             "Show Volunteer 1 — many Visit, with the identifiers marking the respective entity keys.",
-            "Every non-null Visit.VolunteerID must match an existing Volunteer.VolunteerID."
+            "Every non-null Visit.VolunteerID must match an existing Volunteer.VolunteerID. This service also requires a volunteer for every visit, so the field cannot be null."
           ],
           "guidance": "Award one mark for each requested element. Accept a clearly labelled equivalent E-R notation.",
           "semanticFingerprint": "authored|A-S8-1|20260906"
@@ -1050,7 +1050,7 @@
           "section": 8,
           "marks": 4,
           "commandWord": "Write",
-          "prompt": "Write a query returning each stall name and its total paid receipt amount, ordered by stall name. Use an INNER JOIN and GROUP BY. Give the exact result using the supplied tables.",
+          "prompt": "Write a query returning the name and total paid receipt amount of each stall with at least one paid receipt, ordered by stall name. Use an INNER JOIN and GROUP BY. Give the exact result using the supplied tables.",
           "objectiveIds": [
             "S8.10.A01",
             "S8.10.A02",
@@ -1327,7 +1327,7 @@
           ],
           "marks": 5,
           "commandWord": "write",
-          "prompt": "Write pseudocode for the following task. A stock record must store ItemName, UnitPrice and Available. Define StockRecord with suitable types, declare Item of that type and write an assignment that sets its price to 4.75.",
+          "prompt": "Write pseudocode for the following task. A stock record must store ItemName, UnitPrice and Available. Available records only whether the item can be sold now. No quantity is needed. Define StockRecord with suitable types, declare Item of that type and write an assignment that sets its price to 4.75.",
           "answerPoints": [
             "TYPE StockRecord and ENDTYPE enclose the field definitions.",
             "DECLARE ItemName : STRING.",
@@ -1360,7 +1360,7 @@
           ],
           "marks": 5,
           "commandWord": "write",
-          "prompt": "Write an array declaration for the following task. A table stores one INTEGER score per team for 3 teams and 4 rounds. Declare a suitable array, describe complete nested traversal, and give its capacity. Separately, give the first matching 1-based position for target 6 in [4,6,2,6] and the result of one ascending bubble-sort pass on that array.",
+          "prompt": "Write an array declaration for the following task. Each of three teams receives one INTEGER score in each of four rounds. Store every score. Declare a suitable array, describe complete nested traversal, and give its capacity. Separately, give the first matching 1-based position for target 6 in [4,6,2,6] and the result of one ascending bubble-sort pass on that array.",
           "answerPoints": [
             "DECLARE Score : ARRAY[1:3, 1:4] OF INTEGER.",
             "Loop over teams 1 to 3 and rounds 1 to 4, processing Score[Team, Round].",
@@ -1570,7 +1570,7 @@
           "sourceType": "original",
           "section": 12,
           "commandWord": "explain",
-          "prompt": "(a) A museum needs a prototype interface in ten days and staff can review it daily. Explain why RAD could suit this project and give one limitation (3 marks). (b) A parent calls ReadTicket and PrintTicket. TicketID is obtained by ReadTicket and supplied to PrintTicket. Describe the hierarchy and data transfers (2 marks).",
+          "prompt": "(a) A museum needs a prototype interface in ten days and staff can review it daily. Explain why RAD could suit this project and give one limitation (3 marks). (b) In the ticketing program, the parent module Main calls ReadTicket and PrintTicket. TicketID is obtained by ReadTicket and supplied to PrintTicket. Describe the hierarchy and data transfers (2 marks).",
           "syllabusIds": [
             "S12.01",
             "S12.02"
@@ -1597,7 +1597,7 @@
           "sourceType": "original",
           "section": 12,
           "commandWord": "state",
-          "prompt": "(a) A scanner begins Ready. scan changes Ready to Busy, and finish changes Busy to Ready. State the states after scan, finish and explain what the diagram documents (2 marks). (b) A pass-selection program uses IF Mark > 40 THEN OUTPUT \"Pass\" ELSE OUTPUT \"Fail\" ENDIF; the requirement says 40 or more passes. Give a revealing input, its actual and expected result, and a correction (3 marks).",
+          "prompt": "(a) A scanner begins Ready. scan changes Ready to Busy, and finish changes Busy to Ready. State the state after each event in the sequence scan, finish. What would a state-transition diagram for this scanner show? (2 marks). (b) A pass-selection program uses IF Mark > 40 THEN OUTPUT \"Pass\" ELSE OUTPUT \"Fail\" ENDIF; the requirement says 40 or more passes. Give a revealing input, its actual and expected result, and a correction (3 marks).",
           "syllabusIds": [
             "S12.03",
             "S12.04"
@@ -1654,7 +1654,7 @@
           "sourceType": "original",
           "section": 12,
           "commandWord": "identify",
-          "prompt": "(a) A school repairs an incorrect report total and adds a requested configurable pass threshold. Identify the type of each change (2 marks). (b) The supplied program uses a fixed threshold of 50. Describe three coordinated amendments needed to read one INTEGER PassMark in 0–100 before the four valid marks and use that threshold while retaining one final pass count (3 marks).",
+          "prompt": "(a) A school repairs an incorrect report total and adds a requested configurable pass threshold. Identify the type of each change (2 marks). (b) The supplied program uses a fixed threshold of 50. The new threshold and all four marks have already been validated as integers from 0 to 100. Describe three coordinated amendments needed to read one INTEGER PassMark in 0–100 before the four valid marks and use that threshold while retaining one final pass count (3 marks).",
           "syllabusIds": [
             "S12.08",
             "S12.09"
@@ -1697,7 +1697,7 @@
           "section": 1,
           "marks": 8,
           "commandWord": "calculate",
-          "prompt": "A digital field guide contains a 1.5 MiB image, an RLE text block and a vector icon. (a) Calculate the image size in bytes and MB. [2] (b) Each RLE pair uses an 8-bit count and an 8-bit character. Decode 5D 2E 2F, calculate its encoded bit size and the saving relative to the original 8-bit characters. [3] (c) Explain what a dictionary-based decoder must preserve for the guide text to remain lossless. [1] (d) Explain how the vector icon is stored and why it can be resized without pixelation. [2]",
+          "prompt": "A digital field guide contains a 1.5 MiB image, an RLE text block and a vector icon. (a) Calculate the image size in bytes and MB. [2] (b) Each RLE pair uses an 8-bit count and an 8-bit character. Each pair below is written as a decimal count followed by one letter. Decode 5D 2E 2F, calculate its encoded bit size and the saving relative to the original 8-bit characters. [3] (c) Explain what a dictionary-based decoder must preserve for the guide text to remain lossless. [1] (d) Explain how the vector icon is stored and why it can be resized without pixelation. [2]",
           "answer": "(1) 1.5 × 2^20 = 1,572,864 bytes. (2) 1,572,864 / 1,000,000 = 1.572864 MB. (3) The original text is DDDDDEEFF. (4) There are three pairs, requiring 3 × 16 = 48 bits. (5) The original nine characters require 9 × 8 = 72 bits, so RLE saves 24 bits. (6) Dictionary references must expand to the exact original words and preserve separators. (7) A vector icon stores drawing objects and properties rather than a colour for every pixel. (8) Resizing recalculates coordinates and dimensions and redraws the objects, avoiding bitmap pixelation.",
           "guidance": "Award one mark per distinct point within each part. Accept equivalent working. Byte prefixes and the RLE storage format are as stated; do not assume additional compression.",
           "semanticFingerprint": "assessment|P1|S1|1|cumulative",
@@ -1757,7 +1757,7 @@
           "section": 3,
           "marks": 9,
           "commandWord": "explain",
-          "prompt": "Explain the following choices for a desktop computer: SRAM for a small processor cache, DRAM for large main memory, and EEPROM for firmware that may need updating. A peripheral sends a burst of six data blocks into an empty buffer of capacity six; the computer then removes one block per millisecond with no further arrivals. State how many blocks remain after 4 ms and explain why the buffer cannot accommodate a permanently higher incoming rate.",
+          "prompt": "(a) Explain why a desktop uses SRAM for a small processor cache and DRAM for large main memory. Compare how they store a bit, their need for refresh and what happens without power. [5] (b) Explain why EEPROM suits firmware that may need updating. [2] (c) A peripheral sends a burst of six data blocks into an empty buffer of capacity six; the computer then removes one block per millisecond with no further arrivals. State how many blocks remain after 4 ms and explain why the buffer cannot accommodate a permanently higher incoming rate. [2]",
           "answer": "SRAM provides fast access for the small cache, reducing processor waiting time. DRAM has lower cost per bit and higher density, making large main memory practical. SRAM stores a bit in a powered bistable latch, whereas DRAM stores capacitor charge. DRAM requires periodic refresh because charge leaks; SRAM does not require that refresh while powered. Both SRAM and DRAM lose stored data when power is removed. EEPROM retains firmware when the desktop computer is switched off. Its electrical erase and rewrite capability permits later firmware updates. After 4 ms, four blocks have been removed, leaving two blocks in the buffer. A sustained excess arrival rate eventually fills the finite buffer; transfer must pause or data can be lost.",
           "guidance": "Award one mark for each listed point, or an equivalent correct response. Do not award the same idea twice.",
           "semanticFingerprint": "assessment|P1|S3|3|cumulative",
@@ -1787,7 +1787,7 @@
           "section": 4,
           "sourceType": "original",
           "commandWord": "explain",
-          "prompt": "(a) An interrupt saves PC=330 and a comparison result of TRUE. The ISR changes the comparison result to FALSE. On return, PC and ACC are restored but the comparison result is not. The next user instruction at 330 is JPE 410, which should branch when the saved comparison is TRUE. Explain the incorrect next address and why restoring PC alone does not repair the fault (3 marks). (b) Complete the supplied indirect-load trace and state the final contents of Memory[302] (4 marks). (c) Separately, logically shift unsigned 8-bit 00110110 right by two places, then set bit 7 using OR; give the intermediate byte, mask and result (3 marks).",
+          "prompt": "(a) An interrupt saves PC=330 and a comparison result of TRUE. The ISR changes the comparison result to FALSE. On return, PC and ACC are restored but the comparison result is not. The next user instruction at 330 is JPE 410, which should branch when the saved comparison is TRUE. Explain the incorrect next address and why restoring PC alone does not repair the fault (3 marks). (b) Start a separate run at PC=50. The program, initial values and trace table below apply only to this part. Complete the indirect-load trace and state the final contents of Memory[302] (4 marks). (c) Separately, logically shift unsigned 8-bit 00110110 right by two places, then set bit 7 using OR; give the intermediate byte, mask and result (3 marks).",
           "syllabusIds": [
             "S4.08",
             "S4.11",
@@ -2186,7 +2186,7 @@
             "The decision module receives both counts and returns a Boolean admission result.",
             "Occupants and GroupSize are meaningful INTEGER identifiers for the two counts.",
             "Capacity is an INTEGER constant 12 and CanEnter is a BOOLEAN result.",
-            "Combined <- Occupants + GroupSize defines the combined count.",
+            "Combined is an INTEGER. Combined <- Occupants + GroupSize gives the proposed occupancy.",
             "CanEnter <- Combined <= Capacity permits the inclusive maximum."
           ],
           "guidance": "Award one mark for each listed independent point, accepting equivalent correct solutions. Apply the rules and data stated in this question.",
@@ -2197,7 +2197,42 @@
             "S9.03.A01",
             "S9.04.A01",
             "S9.09.A01"
-          ]
+          ],
+          "answerTable": {
+            "title": "Identifier table for the lift controller",
+            "headers": [
+              "Identifier",
+              "Type",
+              "Purpose"
+            ],
+            "rows": [
+              [
+                "Occupants",
+                "INTEGER",
+                "People already in the lift"
+              ],
+              [
+                "GroupSize",
+                "INTEGER",
+                "People waiting to enter"
+              ],
+              [
+                "Capacity",
+                "INTEGER constant",
+                "Maximum of 12 people"
+              ],
+              [
+                "Combined",
+                "INTEGER",
+                "Number of people if the group enters"
+              ],
+              [
+                "CanEnter",
+                "BOOLEAN",
+                "Whether the group may enter"
+              ]
+            ]
+          }
         },
         {
           "id": "A-P2-2",
@@ -2367,7 +2402,7 @@
           ],
           "marks": 10,
           "commandWord": "write",
-          "prompt": "Write complete pseudocode to input five INTEGER values into Values[1:5] and a target, then output the first matching index or 0 if the target is absent. State the output for values [21,9,14,9,30] and target 9, and explain why 0 is unambiguous. Separately, trace one ascending bubble-sort pass on [7,3,6,2] and explain the final position reached by 7.",
+          "prompt": "Write complete pseudocode to input five INTEGER values into Values[1:5] and a target, then output the first matching index or 0 if the target is absent. State the output for values [21,9,14,9,30] and target 9, and explain why 0 is unambiguous. Separately, trace one ascending bubble-sort pass on [7,3,6,2], comparing adjacent values from left to right, and explain the final position reached by 7.",
           "answerPoints": [
             "Declare the five-element INTEGER array and scalar INTEGER search variables.",
             "Input every element using indices 1 through 5, then input the target.",
@@ -2377,7 +2412,7 @@
             "Output Position after the search finishes.",
             "The specified search outputs 2, the first matching index.",
             "0 is outside the declared 1-based bounds, so it cannot be a valid match position.",
-            "The bubble-sort pass produces [3,6,2,7].",
+            "After each comparison: [3,7,6,2], then [3,6,7,2], then [3,6,2,7].",
             "7 is the greatest value and each adjacent comparison moves it one position to the right until it reaches the end."
           ],
           "answer": "Declare the five-element INTEGER array and scalar INTEGER search variables. Input every element using indices 1 through 5, then input the target. Initialise Index to 1 and Position to 0. Continue only while the index is valid and no match has been recorded. On a match save Index in Position; on a mismatch advance Index. Output Position after the search finishes. The specified search outputs 2, the first matching index. 0 is outside the declared 1-based bounds, so it cannot be a valid match position. The bubble-sort pass produces [3,6,2,7]. 7 is the greatest value and each adjacent comparison moves it one position to the right until it reaches the end.",
@@ -2440,7 +2475,7 @@
           "sourceType": "original",
           "section": 12,
           "commandWord": "identify",
-          "prompt": "(a) A school repairs a duplicated result, supports a new operating-system interface and adds a user-selected pass threshold. Identify the type of each change (3 marks). (b) Analyse and amend the supplied fixed-50 program to read one INTEGER PassMark in 0–100 before four validated INTEGER marks in 0–100. Count marks at least PassMark and output the final count. Include the complete amended program and state the outputs for thresholds 50 and 60 using marks 49, 50, 69, 70 in each run (7 marks).",
+          "prompt": "(a) A school repairs a duplicated result, supports a new operating-system interface and adds a user-selected pass threshold. Identify the type of each change (3 marks). (b) Analyse and amend the supplied fixed-50 program to read one INTEGER PassMark in 0–100 before four validated INTEGER marks in 0–100. All five inputs have already passed validation. Count marks at least PassMark and output the final count. Include the complete amended program and state the outputs for two independent runs with thresholds 50 and 60 using marks 49, 50, 69, 70 in each run (7 marks).",
           "syllabusIds": [
             "S12.08",
             "S12.09"

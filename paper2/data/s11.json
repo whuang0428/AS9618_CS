@@ -1569,7 +1569,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "A 20-second timer starts at Tick 5000. Give the end tick and the tick for a warning 3 seconds before it. Should a poll 1 ms late miss the warning?",
+        "prompt": "Tick increases by 1 each millisecond. Polls can skip ticks. A 20-second timer starts at Tick 5000. Give the end tick and the tick for a warning 3 seconds before it. Should a poll 1 ms late miss the warning?",
         "answer": "End tick 25000, warning tick 22000. At 22001 the >= comparison succeeds. A flag or a change to the next loop prevents a second warning."
       },
       "takeaway": "Choose the test position, define initial state and use the correct continuation or stopping condition. For a changing external value use a reachable threshold and prevent repeated messages.",
@@ -1808,7 +1808,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Store increasing readings in four cells. Trace 2, 7, 7, 9. Give the number stored and the number read.",
+        "prompt": "Store the first reading in a four-cell array. Store later readings only while each exceeds the last stored value. Stop as soon as one fails this test or the array fills. Trace 2, 7, 7, 9. Give the number stored and the number read.",
         "answer": "Read three values and store two, 2 and 7. The repeated 7 ends the sequence and 9 remains unread."
       },
       "takeaway": "Check a sentinel before storing and check remaining capacity before requesting more data. For increasing inputs, compare with the last stored item and exclude the first failed comparison.",
@@ -2064,7 +2064,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Select two different integers from -2 through 3. Give the expression and describe what happens when both draws give 1. How would you average six accepted draws?",
+        "prompt": "Select two different integers from -2 through 3. Give the expression and describe what happens when both draws give 1. Separately, start again and average six independent draws from this range. Repeats are allowed. How do you compute the mean?",
         "answer": "Use INT(RAND(6)) - 2. Keep the first 1 and repeat only the second draw until it differs. To average six accepted draws, add one accepted value per iteration and return Total / 6 as REAL."
       },
       "takeaway": "Use the supplied numeric contract to derive both the result type and its possible range. Count both endpoints before shifting INT(RAND(...)). Retain accepted draws while retrying invalid choices.",
@@ -2171,7 +2171,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Give the start and length of 42 in \"K|42|Q\". For three-digit fields in \"005,012,036\", how many can fit in two cells?",
+        "prompt": "Give the start and length of 42 in \"K|42|Q\". Now store quantities in an INTEGER array with two cells. For three-digit fields in \"005,012,036\", how many can fit in two cells?",
         "answer": "Start 3, length 5 - 3 = 2. Only two groups fit. Read positions 1 and 5, storing 5 and 12 after conversion. Skip the third group."
       },
       "takeaway": "Read the supplied position convention and count exactly the characters requested. A slice uses a start and a count. For variable widths, find the separator and preserve the final field.",
@@ -2365,7 +2365,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Using the given interfaces, evaluate CHR(66), NUM_TO_STR(2 + 3) and STR_TO_NUM(\"12\") + 3. Why would NUM_TO_STR(2 + \"3\") fail?",
+        "prompt": "CHR takes an INTEGER ASCII code and returns a CHAR. NUM_TO_STR converts a number to a STRING. STR_TO_NUM converts numeric text to a number. Using these interfaces, evaluate CHR(66), NUM_TO_STR(2 + 3) and STR_TO_NUM(\"12\") + 3. Why would NUM_TO_STR(2 + \"3\") fail?",
         "answer": "The values are 'B', \"5\" and 15. The final expression attempts addition between INTEGER and STRING before NUM_TO_STR is called."
       },
       "takeaway": "An unfamiliar name is manageable when its interface and behaviour are supplied clearly. Read the supplied types. IS_NUM tests, STR_TO_NUM parses, NUM_TO_STR formats, ASC and CHR translate between characters and codes.",
@@ -2690,7 +2690,7 @@
       "steps": [
         {
           "title": "State which parameter may update the caller",
-          "body": "BYREF RunningTotal makes assignments to the parameter affect the caller variable supplied for it. BYVAL Quantity copies the read-only input quantity."
+          "body": "BYREF RunningTotal makes assignments to the parameter affect the caller variable supplied for it. BYVAL Quantity holds a local copy. This procedure only reads it. Changing the copy would still leave the caller’s quantity unchanged."
         },
         {
           "title": "Supply a writable variable for the reference argument",
@@ -2841,7 +2841,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Compare Ratio(\"0\", \"2\"), Ratio(\"2\", \"0\") and Ratio(\"2\", \"x\"). Why is Value alone insufficient?",
+        "prompt": "Ratio takes two strings and returns a record. For two numeric values with non-zero divisor, OK is TRUE and Value holds their quotient. Otherwise OK is FALSE and Value is 0. Compare Ratio(\"0\", \"2\"), Ratio(\"2\", \"0\") and Ratio(\"2\", \"x\"). Why is Value alone insufficient?",
         "answer": "Only the first call returns OK = TRUE. All three Value fields are zero. The flag separates the valid quotient from the error cases."
       },
       "takeaway": "A function’s header declares its result type; RETURN supplies the value used by its caller. A single record result can carry both a success flag and a value.",
@@ -3545,7 +3545,7 @@
       },
       "challenge": {
         "title": "Try a different case · Teacher-written",
-        "prompt": "Test \"012Az\", \"1.2Az\", \"012A\" and a previously issued \"012ZZ\" against the rule. Why is IS_NUM alone insufficient?",
+        "prompt": "Use five characters: three digits 0–9 and two English letters in either case. Reject previously issued codes. IS_NUM accepts decimal text. Test \"012Az\", \"1.2Az\", \"012A\" and a previously issued \"012ZZ\" against the rule. Why is IS_NUM alone insufficient?",
         "answer": "Only the first is suitable. A decimal point is not a digit even though \"1.2\" is numeric. The third is too short and the last is already issued."
       },
       "takeaway": "An inner retry changes the current attempt; the outer loop advances only after an accepted booking is recorded. Validate length and individual fields before conversion or a call with restricted inputs.",
@@ -6127,7 +6127,7 @@
         },
         {
           "id": "S11-L11-Q5",
-          "prompt": "Write a revision of the supplied two-traversal marks program that performs one processing read per stored element while preserving Total and Passed. State both results for 49, 50, 80, 21, 50 and compare processing reads, excluding input.",
+          "prompt": "Count each access to an array element as one processing read. Reusing a local copy costs no extra array read. Write a revision of the supplied two-traversal marks program that performs one processing read per stored element while preserving Total and Passed. State both results for 49, 50, 80, 21, 50 and compare processing reads, excluding input.",
           "objectiveIds": [
             "S11.09.A01"
           ],
@@ -6257,7 +6257,7 @@
       "practice": [
         {
           "id": "S11-L12-Q2",
-          "prompt": "Calculate the results of the integrated program for attempts 20, -5, 60, 80. State accepted marks, final Total, mean and Passed.",
+          "prompt": "New task for the next three questions: a marks program accepts three integers in 0–100. Retry invalid entries. A mark of at least 50 passes. Start Total and Passed at 0. Display the mean and Passed. Trace attempts 20, -5, 60, 80. State accepted marks, final Total, mean and Passed.",
           "objectiveIds": [
             "S11.04.A01",
             "S11.04.A03",
@@ -6276,7 +6276,7 @@
         },
         {
           "id": "S11-L12-Q3",
-          "prompt": "Write the ValidMark and RecordMark definitions required by the integrated design. Explain the return type and each parameter mode.",
+          "prompt": "The marks program repeats INPUT Mark UNTIL ValidMark(Mark), then runs CALL RecordMark(Mark, Total, Passed). The function tests the range 0–100. The procedure updates the running sum and number of passes. Write both definitions. Explain the return type and each parameter mode.",
           "objectiveIds": [
             "S11.06.A01",
             "S11.06.A02",
@@ -6307,7 +6307,7 @@
       "optionalPractice": [
         {
           "id": "S11-L12-Q1",
-          "prompt": "Using the integrated design in this lesson, write the main program's control outline from accumulator initialisation to final output. Explain why RecordMark must follow the validation loop.",
+          "prompt": "Accept three valid marks using ValidMark and RecordMark. Display only the mean and Passed. Write the main program's control outline from accumulator initialisation to final output. Explain why RecordMark must follow the validation loop.",
           "objectiveIds": [
             "S11.01.A01",
             "S11.04.A03",

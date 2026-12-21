@@ -38,6 +38,19 @@ test('Every brief has a complete listing, concise frames and independently reada
   }
 });
 
+test('Switching tasks changes the brief and the full program together',()=>{
+  for(const [id,name] of [['func','FirstSpace'],['booking','Fits']]){
+    const task=constructions[id], variant=task.steps.at(-1);
+    assert.ok(variant.brief && variant.brief!==task.brief,id);
+    assert.match(variant.listing,new RegExp('FUNCTION '+name+'\\('));
+    assert.equal(variant.code,variant.listing);
+  }
+  const {steps,listingFrom}=constructions.patch;
+  assert.doesNotMatch(JSON.stringify(steps.slice(0,2)),/Log\.txt|ID\|Note/);
+  assert.match(steps[2].body,/booking ID.*note/);
+  assert.match(steps[listingFrom-1].code,/OPENFILE "Log\.txt"/);
+});
+
 test('The post-attempt maps cover every code answer and point to real lines of that answer',()=>{
   for(const p of sources.filter(solution)) assert.ok(scoring[p.id],p.id);
   for(const [id,t] of Object.entries(scoring)){

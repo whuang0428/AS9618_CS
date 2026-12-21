@@ -78,8 +78,8 @@
     'The CU coordinates processor operations. On a clock pulse it sends the control signal for the next operation on the control bus.',{recall:true});
   question('E4C01','architecture-summary','Correct three processor statements',3,
     'Three statements below are incorrect. Give each incorrect number and replace its statement with a correct one.',
-    ['1: PC stores the address of the next instruction to fetch.', '3: CU signals travel on the control bus.', '4: MDR holds the data read from, or to be written to, the location addressed by MAR. Each mark needs the correct number and its correction.'],
-    '1. PC holds the address of the next instruction.\n3. The CU sends signals to other components on the control bus.\n4. MDR holds the value read from the memory location selected by MAR.',
+    ['1: PC stores the address of the next instruction to fetch.', '3: CU signals travel on the control bus.', '4: MDR holds the data read from, or to be written to, the location addressed by MAR. Give the number and correction. Recall STO 6: MAR holds 6, MDR holds 42, the data bus carries 42 and the CU signals WRITE.'],
+    '1. PC holds the address of the next instruction.\n3. The CU sends signals to other components on the control bus.\n4. MDR holds data read from or to be written to the location selected by MAR.',
     {questionHtml:table(['No.','Statement'],[[1,'PC stores the next instruction to be fetched from memory.'],[2,'The ALU performs mathematical and logical operations.'],[3,'The CU sends signals to other components on the data bus.'],[4,'MDR transfers data to the memory address stored in MAR.'],[5,'MAR stores an address from memory.'],[6,'ACC stores the result of calculations.']])});
   question('E4P11','architecture-summary','Writing to an optical disc',3,
     'An optical disc reader/writer is connected to the computer. Describe the roles of the address bus, the data bus and a buffer when data is written to the drive.',
@@ -121,7 +121,7 @@
     'MAR receives the next instruction address from PC and holds the address to be read. MDR holds the instruction read from that memory location. The instruction then passes from MDR to CIR for decoding and execution.',{recall:true});
   question('E4P10','fetch-summary','Write the register transfers in order',4,
     'Write the stages of the fetch–execute cycle using register transfer notation.',
-    ['The scheme groups the transfer from PC to MAR with the increment of PC for one mark.', 'The memory read into MDR earns one mark. Moving the fetched instruction to CIR earns one mark.', 'Give the transfers in the correct order for the fourth mark. These four transfers describe the fetch required by this question.'],
+    ['The scheme groups the transfer from PC to MAR with the increment of PC for one mark.', 'The memory read into MDR earns one mark. Moving the fetched instruction to CIR earns one mark.', 'Give the transfers in the correct order for the fourth mark. These four transfers cover fetch. No instruction is specified. After decoding, LDD copies data from MDR to ACC, but STO copies ACC into MDR before writing.'],
     'MAR ← [PC]\nPC ← [PC] + 1\nMDR ← [[MAR]]\nCIR ← [MDR]',{recall:true});
   question('E4C07','interrupt-summary','An event originating in software',1,
     'State one cause of a software interrupt.',

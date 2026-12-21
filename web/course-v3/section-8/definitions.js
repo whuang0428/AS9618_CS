@@ -10,13 +10,13 @@
     ])+code("ALTER TABLE Member ADD Note VARCHAR(80);\nUPDATE Member SET Note = 'Email first' WHERE MemberID = 1;"),
     'Read the first line as “add a field” and the second as “change a stored value”. A semicolon ends each statement.');
   demo('interpret','Reading a given SQL statement',
-    lead('Read a request in plain English. For each line, point to the object or values it describes.'),3,
+    lead('Use the starting Member rows. Asha and Ben are in 8A. Chen and Dara are in 8B. The earlier index exercise did not move Ben here.'),3,
     n=>({html:code("SELECT MemberName\nFROM Member\nWHERE TutorGroup = '8A';")+
       pairs(['Question','Interpretation'],[
         ['What comes out?',at(n,1,'SELECT asks for the MemberName column only.')],
         ['Where from?',at(n,2,'FROM uses the Member table.')],
         ['Which rows?',at(n,3,'WHERE requires the text 8A. Asha and Ben qualify.')]
-      ]),note:n===3?'The quotes mark a literal value. No stored record changes.':'State the output field, source and condition.'}));
+      ]),note:n===3?'Quotes mark a text value. If Ben moved to 8B, whose name would disappear?':'State the output field, source and condition.'}));
   summary('language-summary','SQL, DDL and DML compared',
     table(['Class','Purpose','Statements'],[
       ['DDL','Create or change the structure.','CREATE DATABASE, CREATE TABLE, ALTER TABLE.'],
@@ -55,19 +55,19 @@
     ])+prompt('Which type would you choose if a future code might be A0427?'),
     'Use text of sufficient length. Use numeric fields for amounts to calculate with. Keep SQL numbers free of currency symbols.');
   demo('create-table','CREATE TABLE and PRIMARY KEY',
-    lead('Paper example. Turn “each reader has a unique number and a name up to 40 characters” into one empty table.'),3,
+    lead('Paper only. Keep librarybuild empty. Turn “each reader has a unique number and a name up to 40 characters” into one empty table.'),3,
     n=>({html:code(['CREATE TABLE ExampleMember (','  MemberID INTEGER,','  MemberName VARCHAR(40),','  PRIMARY KEY (MemberID)'].slice(0,n+1).join('\n')+(n===3?'\n);':'\n  …'))+
       prompt(['Name the table. What must be stored for each reader?','MemberID is a whole number. Use a comma before the next definition.',
         'MemberName is text. Which field identifies exactly one record?',
         'Declare the key once. Alternatively, write MemberID INTEGER PRIMARY KEY inline. Close the parentheses. Two columns, zero records.'][n])}));
   page('references','FOREIGN KEY and REFERENCES',
-    lead('ExampleMember already exists. Every loan needs its own number and must refer to an existing member.')+
+    lead('On paper only, assume ExampleMember exists. Each loan needs its own number and a member. Keep librarybuild empty.')+
     code('CREATE TABLE ExampleLoan (\n  LoanID INTEGER,\n  MemberID INTEGER NOT NULL,\n  PRIMARY KEY (LoanID),\n  FOREIGN KEY (MemberID) REFERENCES ExampleMember(MemberID)\n);')+
     prompt('Point to the child field, then the target table and field. Can MemberID occur in two loans?'),
     'Yes. Only LoanID must be unique here. The child MemberID must match its parent and cannot be missing.');
   const definitions = sql['create-tables'].trim().split(/;\s*/).filter(Boolean);
   page('member-definition','CREATE TABLE · Member and MemberCard',
-    lead('A rule after a type applies to that field. UNIQUE and NOT NULL make SchoolEmail a candidate key.')+
+    lead('Return to the five library tables. Read the definitions before running the build scripts. UNIQUE and NOT NULL make SchoolEmail a candidate key.')+
     split(code(definitions[0]+';'),code(definitions[1]+';'))+
     prompt('Why can the same MemberID appear only once in MemberCard?'),
     'MemberCard.MemberID is both PK and FK. Inline REFERENCES specifies the FK target.');

@@ -50,6 +50,8 @@ test('unit conversions, negation, sampling and run costs expose their intermedia
       await page.locator('[data-action="reset"]').click();
       assert.equal(await page.locator('.frame td').filter({ hasText: '·' }).count(), 6);
       await page.goto(entry + '#run-cost-test');
+      // A same-document navigation can finish before the hashchange handler replaces the sampling slide.
+      await page.getByRole('heading', { name: 'Run lengths and encoded size' }).waitFor();
       await advance();
       assert.deepEqual((await rows())[2], ['RLE size', '3 × 11 = 33 bits', '?']);
       await advance();
