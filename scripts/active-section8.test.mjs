@@ -2,6 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
 import {readSection8Deck} from './course-v3-section8-deck-contract.mjs';
 
 test('Section 8 · two desks can lose a change without a lock', () => {
@@ -31,6 +32,33 @@ test('Section 8 · explain additional relationships, field constraints and SQL a
   assert.doesNotMatch(batch.question, /Assume one current price/);
   assert.match(batch.points.join(' '), /Assume one current price.*Type, Flavour and Size.*matching prices alone cannot prove/);
   assert.match(slides.find(s => s.id === 'insert').draw(0).note, /Without a column list.*declared order/);
+});
+
+test('E065 keeps the three COMPLAINT forks in the deck, reading copy and Paper 1 review', () => {
+  const read = path => readFileSync(new URL('../web/course-v3/'+path,import.meta.url),'utf8');
+  const {question,sample} = readSection8Deck().find(s=>s.paper==='E065A').material;
+  const connections = svg => [...svg.matchAll(/<path\b[^>]*\sd="([^"]+)"/g)].map(m=>m[1]);
+  const expected = connections(sample);
+  assert.deepEqual(connections(question),[]);
+  assert.equal(expected.length,3);
+  for (const path of expected) assert.match(path,/ M\d+ \d+L\d+ \d+L\d+ \d+$/);
+  const reading = read('section-8/reading/lesson-043/index.html').match(/<svg class="paper-er"[^]*?<\/svg>/)[0];
+  const review = read('lesson-048/index.html').match(/<svg id="E065-solution-0-svg"[^]*?<\/svg>/)[0];
+  assert.deepEqual(connections(reading),expected);
+  assert.deepEqual(connections(review.replace(/<defs>[^]*?<\/defs>/,'')),expected);
+  assert.doesNotMatch(review,/marker-(?:start|end)=/);
+});
+
+test('A-S8-1 shows the keyed Volunteer to Visit diagram only in the answer', () => {
+  const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
+  const bank = JSON.parse(read('scripts/assessment-bank-contract.json'));
+  const item = bank.sets.flatMap(s=>s.questions).find(q=>q.id==='A-S8-1');
+  assert.equal(item.diagram,undefined);
+  const svg = read('web'+item.answerDiagram);
+  assert.match(svg,/VolunteerID PK<.*VolunteerID FK<.*VisitID PK</s);
+  assert.match(svg,/<path class="relationship" d="M143 51H213 M213 40L191 51L213 62"/);
+  assert.ok(read('web/assessments/index.html').includes('src="'+item.answerDiagram.slice('/assessments/'.length)+'"'));
+  assert.ok(read('docs/章节测验与模拟卷-含答案.md').includes('../web'+item.answerDiagram));
 });
 
 const runtime = process.env.AS9618_PLAYWRIGHT_MODULE;

@@ -18,15 +18,16 @@
       links: ['Aa', 'ab', 'Bb', 'bc', 'Cc', 'la', 'cr']
     },
     star: {
-      label: 'Star', nodes: { A: [50, 76], S: [240, 76], B: [430, 76], C: [240, 24], D: [240, 130] },
-      links: ['AS', 'SB', 'SC', 'SD']
+      label: 'Star', nodes: { A: [50, 76], S: [240, 76], B: [430, 76], C: [240, 20], D: [240, 130] },
+      links: ['AS', 'SB', 'SC', 'SD'], labels: { S: 'Switch' }
     },
     flood: {
-      label: 'Flood warning station', nodes: { A: [38, 26], B: [38, 126], X: [199, 38], Y: [199, 118], H: [402, 78] },
+      label: 'Flood warning station', nodes: { A: [38, 126], B: [38, 26], X: [199, 38], Y: [199, 118], H: [402, 78] },
       links: ['AX', 'BX', 'XH', 'YH', 'XY', 'AY'], labels: { H: 'Station' }
     },
     full: {
-      label: 'Full mesh', nodes: { A: [87, 26], B: [395, 26], C: [395, 122], D: [87, 122] },
+      // Put D inside the triangle so the six links never suggest a fifth node at a crossing.
+      label: 'Full mesh', nodes: { A: [87, 24], B: [393, 24], C: [240, 130], D: [240, 61] },
       links: ['AB', 'AC', 'AD', 'BC', 'BD', 'CD']
     },
     mesh: {
@@ -41,12 +42,14 @@
 
   function draw(type, active = [], broken = '', caption = '') {
     const { label, nodes, links, labels = {} } = networks[type];
-    const accessible = label + ' network. Links: ' + links.filter(link => type !== 'bus').map(link =>
-      [...link].map(key => labels[key] || key).join(' to ')).join(', ') + (type === 'bus' ? ' Three computers A, B and C tap the same cable, terminated at both ends.' : '.');
+    const endpoints = link => [...link].map(key => labels[key] || key).join(' to ');
+    const accessible = label + ' network. ' + (type === 'bus' ?
+      'Three computers A, B and C tap the same cable, terminated at both ends.' :
+      'Links: ' + links.map(endpoints).join(', ') + '.' + (broken ? ' Failed link: ' + endpoints(broken) + '.' : ''));
     const lines = links.map(link => {
       const [first, second] = [...link].map(key => nodes[key]);
       const state = link === broken ? ' fault' : active.includes(link) ? ' in-use' : '';
-      const line = `<line class="wire${state}" x1="${first[0]}" y1="${first[1]}" x2="${second[0]}" y2="${second[1]}"/>`;
+      const line = `<line data-link="${link}" class="wire${state}" x1="${first[0]}" y1="${first[1]}" x2="${second[0]}" y2="${second[1]}"/>`;
       if (state !== ' in-use' || type === 'flood') return line;
       // Bus backbone signals spread both ways from A's tap, including up the receiving branches.
       const reverse = type === 'bus' && ['la','Bb','Cc'].includes(link);
@@ -56,10 +59,10 @@
     }).join('');
     const devices = Object.entries(nodes).map(([key, [x, y]]) => {
       if (key === 'l' || key === 'r') return `<path class="stop" d="M${x} ${y-8}v16"/>`;
-      if (key === key.toLowerCase()) return '';
+      if (key === key.toLowerCase()) return `<circle class="net-tap" cx="${x}" cy="${y}" r="4"/>`;
       const isSwitch = (type === 'star' && key === 'S') || (type === 'hybrid' && ['L','M','R'].includes(key));
-      const name = labels[key] || (isSwitch ? 'Switch' : key);
-      if (isSwitch) return diagrams.symbol('switch',x,y+4,{size:.9}) + diagrams.words(x,y-15,name,'ns-key');
+      const name = labels[key] || key;
+      if (isSwitch) return diagrams.symbol('switch',x,y+4,{size:.9}) + diagrams.words(type==='star'?x+56:x,y-23,name,'ns-key');
       if (type === 'flood' && ['A','B'].includes(key)) return diagrams.symbol('sensor',x,y,{screen:key});
       if (type === 'flood' && ['X','Y'].includes(key)) return diagrams.symbol('router',x,y) + diagrams.words(x,y,key,'ns-key');
       if (type === 'flood' && key === 'H') return diagrams.symbol('gateway',x,y) + diagrams.words(x,y+25,'Station','ns-key');
@@ -68,7 +71,8 @@
     let cross = '';
     if (broken) {
       const [first, second] = [...broken].map(k => nodes[k]);
-      cross = `<text class="fault-cross" x="${(first[0]+second[0])/2}" y="${(first[1]+second[1])/2}">×</text>`;
+      // On the short vertical spoke, centre the mark between the laptop base and the switch case.
+      cross = diagrams.fault((first[0]+second[0])/2, (first[1]+second[1])/2 + (broken==='SC' ? 4 : 0));
     }
     const height = type === 'bus' ? 114 : 154;
     return `<figure><svg class="net-drawing" viewBox="0 0 480 ${height}" role="img" aria-label="${accessible}">${lines}${devices}${cross}</svg><figcaption class="net-caption">${caption}</figcaption></figure>`;
@@ -187,22 +191,22 @@
   lesson(1, 'server-requests', 'Client–server requests and responses', {
     visual: '<p>A station keeps one current list of empty lockers. Two ticket desks can reserve lockers. Who should update the list?</p>',
     frames: [
-      frame(diagrams.reservations(0), 'Desk A is the client. Its request identifies the locker that the station server must check.'),
-      frame(diagrams.reservations(1), 'The server changes the shared record only if locker 12 is free. Both desks consult that record.'),
-      frame(diagrams.reservations(2), 'The server returns confirmation for A to display. At home a browser can be the client, sending requests over the internet. Which device updates the shared record?')
+      frame(diagrams.reservations(0), 'Desk A is the client. It requests locker 12 and waits for a reply. The dashed arrow shows the message. The cables carry it through the switch.'),
+      frame(diagrams.reservations(1), 'The server checks that locker 12 is free, then updates its own record. Both desks consult that same list.'),
+      frame(diagrams.reservations(2), 'The server replies to Desk A, which displays the confirmation. A web browser can also act as a client. Which device updated the shared record?')
     ]
   });
   lesson(1, 'peer-roles', 'Peer-to-peer roles', {
     visual: '<p>Bea shares only her owl photo. Arun shares only his fox. Viewing a photo does not share it.</p>',
     frames: [
-      frame(diagrams.peerRoles(0), 'Both laptops run file-sharing software. Trace the request and reply through the switch. Which peer holds the photo?'),
-      frame(diagrams.peerRoles(1), 'The same computers exchange another resource. Who is the requester now? There is no dedicated file server.'),
-      frame(diagrams.peerRoles(2), 'Bea is the only provider of the owl photo. Name one file a third peer can still obtain from an online device.')
+      frame(diagrams.peerRoles(0), 'Both peers run file-sharing software. Follow the arrows to identify the requester and provider. Trace the cables through the switch.'),
+      frame(diagrams.peerRoles(1), 'The roles reverse for the fox photo. Which peer now provides the file? Neither laptop is a dedicated file server.'),
+      frame(diagrams.peerRoles(2), 'The cables are intact, but Bea is offline. Only Bea shares the owl photo. Which file could a third peer still obtain?')
     ]
   });
   lesson(1, 'service-outage', 'Service models and file availability', {
-    visual: '<p>Laptop A needs a library map. Its only copy is on the server or on Peer B, depending on the model.</p><div class="net-settings"><label>Sharing model<select data-sharing><option value="server">Client–server</option><option value="peers">Peer-to-peer</option></select></label><label>Offline device<select data-offline><option value="none">None</option><option value="server">Library server</option><option value="peer-b">Peer B</option></select></label><button data-send>Send request</button><button data-provider-reset>Reset</button></div><div data-provider-result aria-live="polite"></div>',
-    mount: serviceLab, lines: ['Take Peer B offline. Try both models. Now take only the server offline. When does the request fail?']
+    visual: '<p>Laptop A needs the only shared map. Find its provider before sending a request.</p><div class="net-settings"><label>Sharing model<select data-sharing><option value="server">Client–server</option><option value="peers">Peer-to-peer</option></select></label><label>Offline device<select data-offline><option value="none">None</option><option value="server">Library server</option><option value="peer-b">Laptop B</option></select></label><button data-send>Send request</button><button data-provider-reset>Reset</button></div><div data-provider-result aria-live="polite"></div>',
+    mount: serviceLab, lines: ['Try both models with laptop B offline, then with only the server offline. Which requests fail?']
   });
   lesson(1, 'model-selection', 'Choosing a network service model', {
     visual: table(['Requirement', 'Choice', 'Reason in this setting'],[
@@ -223,19 +227,20 @@
     task: task(3, 'Four artists show previews on their own laptops. They can tolerate a preview disappearing when its artist leaves. They also take orders at any desk. Every desk must see one current stock list. Recommend a network model for each service and justify the different choices.', ['Previews: peers can supply their own images directly.', 'Orders: clients request changes from a central stock service.', 'Connect each choice to the stated availability or consistency requirement.'], 'Use peer-to-peer sharing for previews. Each artist can supply their own images until they leave. Use client–server for orders. Each desk sends changes to one stock server, so all desks can consult the same current record.')
   });
   lesson(1, 'client-processing', 'Thin and thick clients: where the work happens', {
-    visual: '<p>Two surveyors use the same map tool. Each presses “measure distance”. Follow the calculation.</p>',
+    visual: '<p>Two surveyors measure distances. The chip marks the processor (CPU) running the map app.</p>',
     frames: [
-      frame(diagrams.survey(0), 'The thin client sends two points and displays the answer. Where is the map stored? Which processor (CPU) calculates the distance?'),
-      frame(diagrams.survey(1), 'Both links fail. Find the map and processor for each tool. Which surveyor can still measure a new distance?'),
-      frame(diagrams.survey(2), 'The thick client uses its local map and processor. It can share the result later. The thin client needs a reply from the server.')
+      frame(diagrams.survey(0), 'The thin client sends two points and displays 5 km. Which device stores the map and calculates the distance?'),
+      frame(diagrams.survey(1), 'Both links fail. Locate the app and map in each diagram. Who can measure a new distance?'),
+      frame(diagrams.survey(2), 'The thick client has both the app and the map locally. The thin client needs a reply from the server.')
     ]
   });
   lesson(1, 'client-types-summary', 'Thin and thick clients compared', {
-    visual: table(['What to compare', 'Thin client', 'Thick client'],[
-      ['Application processing', 'Runs mainly on a server. The terminal can have modest local resources.', 'Runs mainly on the device using local resources. The server might only store shared results.'],
-      ['Connection lost', 'A remote application or remote-only file becomes unavailable.', 'Locally installed tools can still use locally available files.'],
-      ['Updates', 'Updating one server application gives clients access to the new version.', 'Local copies of applications need updates on the individual devices.']
-    ]), lines: ['For “describe how used”, pair each property with the named task. A thin terminal can display distances without keeping the map. If the server fails, even a working link cannot supply new results.']
+    visual: table(['Map tool', 'Thin client', 'Thick client'],[
+      ['App', 'Server calculates. Client displays the result.', 'Laptop calculates locally.'],
+      ['Map file', 'On the server.', 'On the laptop.'],
+      ['Link lost', 'No new result from the server.', 'Can use the local app and map.'],
+      ['Updates', 'Update the app on the server.', 'Update each local copy.']
+    ]), lines: ['The thin client relies on the server for processing and map storage. Could the thick client work offline if its only map were on the server?']
   });
   paper(1, 'paper-e012', 'Paper practice · Examination marking', 'E012');
   lesson(1, 'clients-transfer', 'Transfer task · The cave survey', {
@@ -287,19 +292,30 @@
       ['Two labs need cheap local host connections and a spare path between buildings.', 'Use a local star in each lab and a mesh between their switches.', 'The hybrid spends extra cable on the links that must survive a single inter-building fault.']
     ]), lines: ['A demand for easy expansion favours an available switch port. A demand that every pair stay connected after a link failure calls for an actual alternate path for that pair.']
   });
-  function routeIcon(kind, path) {
-    return '<svg class="ns-topology" viewBox="0 0 110 48" role="img" aria-label="' + kind + ' route between A and B">' +
-      '<path d="' + path + '" fill="none" stroke="#18513d" stroke-width="2.5"/>' +
-      '<g fill="#18513d"><circle cx="12" cy="24" r="11"/><circle cx="98" cy="24" r="11"/></g>' +
-      '<g fill="white" text-anchor="middle" font-size="15"><text x="12" y="29">A</text><text x="98" y="29">B</text></g></svg>' + kind;
+  function routeIcon(kind, description, path, hostY, nodes, switches = []) {
+    return `<svg class="ns-topology" viewBox="0 0 110 48" role="img" aria-label="${kind}. ${description}">` +
+      `<path d="${path}" fill="none" stroke="#18513d" stroke-width="2.5"/>` +
+      nodes.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#18513d"/>`).join('') +
+      switches.map(xy => diagrams.symbol('switch',...xy,{size:.32})).join('') +
+      [12,98].map((x,i) => `<circle cx="${x}" cy="${hostY}" r="11" fill="#18513d"/>` +
+        `<text x="${x}" y="${hostY+5}" fill="white" text-anchor="middle" font-size="15">${i?'B':'A'}</text>`).join('') +
+      '</svg>' + kind;
   }
 
   lesson(2, 'topology-paths-summary', 'Bus, star, mesh and hybrid paths compared', {
     visual: '<div class="ns-route-table">' + table(['Topology', 'Path from A to B', 'Cost or failure'], [
-      [routeIcon('Bus', 'M12 24V38H98V24 M55 38V15'), 'A shared backbone carries the frame. B accepts it.', 'Less cable. A backbone break may interrupt the whole segment.'],
-      [routeIcon('Star', 'M12 24H98 M55 4V44 M50 19h10v10h-10Z'), 'A switch sends a frame for a known B to its port.', 'A broken spoke isolates one host. A failed centre disconnects all.'],
-      [routeIcon('Mesh', 'M12 24L55 4L98 24L55 44Z M55 4V44'), 'Use a direct or relayed path.', 'Extra links cost more but can provide a spare path.'],
-      [routeIcon('Hybrid', 'M12 24H98 M32 4V44 M78 4V44 M32 24L55 43L78 24'), 'Follow each layout and its connecting links.', 'A spare link protects only the paths it can replace.']
+      [routeIcon('Bus', 'Three hosts share a backbone with a terminator at each end.',
+        'M2 31V45 M2 38H108 M108 31V45 M12 14V38 M55 14V38 M98 14V38',14,[[55,14]]),
+        'A shared backbone carries the frame. B accepts it.', 'Less cable. A backbone break may interrupt the whole segment.'],
+      [routeIcon('Star', 'Four independent links to one switch.',
+        'M12 24H55 M98 24H55 M55 5V24 M55 43V24',24,[[55,5],[55,43]],[[55,24]]),
+        'A switch sends a frame for a known B to its port.', 'A broken spoke isolates one host. A failed centre disconnects all.'],
+      [routeIcon('Mesh', 'Two paths from A share the last link to B.',
+        'M12 24L40 6L70 24L40 42Z M70 24H98',24,[[40,6],[40,42],[70,24]]),
+        'Use a direct or relayed path.', 'Extra links cost more but can provide a spare path.'],
+      [routeIcon('Hybrid', 'Two local stars joined by three interconnected switches.',
+        'M12 12L36 21L12 42 M98 12L74 21L98 42 M36 21H74L55 41Z',12,[[12,42],[98,42]],[[36,21],[74,21],[55,41]]),
+        'Follow each layout and its connecting links.', 'A spare link protects only the paths it can replace.']
     ]) + '</div>',
     lines: ['Draw and label a star using two tablets and a wireless router. Its access point is built in.']
   });
@@ -312,7 +328,7 @@
   });
 
   lesson(3, 'cloud-resources', 'Cloud computing: requesting a resource', {
-    visual: '<p>A print shop needs four extra computers to prepare a catalogue this Friday. Most weeks they would sit idle.</p>',
+    visual: '<p>A print shop needs four extra processors for Friday’s catalogue. Most weeks they would sit idle.</p>',
     frames: [
       frame(diagrams.cloudResources(0), 'Cloud computing supplies resources on demand across a network. The provider allocates processing capacity to this job.'),
       frame(diagrams.cloudResources(1), 'The cloud application runs on physical machines. The shop retrieves the print files and can release the extra capacity.'),
@@ -323,14 +339,14 @@
     reference: {
       file: 'public-private-cloud-analogy.png',
       alt: 'Cutaway server racks in several tenant areas beside equipment reserved for one organisation.',
-      caption: 'Locate the server racks. Who is entitled to use each group of machines?'
+      caption: 'Who can use each pool? Rack count does not tell you.'
     },
     visual: diagrams.deployment(),
     lines: ['A hospital can run a private cloud to control its own backups. A password on a file does not make the cloud private.']
   });
   lesson(3, 'cloud-dependence', 'Cloud access and service failure', {
     visual: '<div class="net-settings"><label>Order system<select data-hosting><option value="remote">Off-site public cloud</option><option value="local">On-site private cloud</option></select></label><label>Fault<select data-outage><option value="none">None</option><option value="internet">Shop internet link fails</option><option value="service">Order service fails</option></select></label><button data-retrieve>Open saved order</button><button data-cloud-reset>Reset</button></div><div data-cloud-result aria-live="polite"></div>',
-    mount: cloudLab, lines: ['The desk has no local copy. The LAN works in both cases. Test the same internet outage for both locations.', 'An off-site private cloud also needs a working route to the host. Check where the service runs when explaining a failure.']
+    mount: cloudLab, lines: ['The desk has no local copy. The shop LAN works. Test the same internet outage at both locations.', 'An off-site private cloud would also need a working route to its host.']
   });
   lesson(3, 'cloud-backup', 'Cloud storage, backup and recovery', {
     frames: [

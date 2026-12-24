@@ -15,22 +15,27 @@
     return '<table><thead><tr>' + headings.map(h => '<th scope="col">' + h + '</th>').join('') +
       '</tr></thead><tbody>' + rows.map(row => '<tr>' + row.map(x => '<td>' + x + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
   }
-  function figure(name, alt, caption) {
-    return '<figure class="tr-figure"><img src="media/' + name + '.webp" alt="' + alt + '"><figcaption>' + caption + '</figcaption></figure>';
+  function figure(name, alt, caption, annotation) {
+    return `<figure class="tr-figure"><div class="tr-medium"><img src="media/${name}.webp" alt="${alt}">${annotation}</div><figcaption>${caption}</figcaption></figure>`;
+  }
+  function mediaTable(headings, rows) {
+    return '<div class="tr-media-table">' + table(headings, rows) + '</div>';
   }
   function frame(html, note) { return { html, note }; }
   function hardware(id, title, key, ...lines) {
-    teach(4, id, title, window.HardwarePhotos.figure(key), ...lines);
+    const connections = key === 'bridge' ? drawing.powerline() : '';
+    teach(4, id, title, window.HardwarePhotos.figure(key, connections), ...lines);
   }
 
   teach(4,'signal-carriers','Transmission media',
-    figure('transmission-media-analogy','Cutaways of a copper conductor and optical fibre beside a pair of radio dishes.',
-      '<h2>Send the same message</h2><p>A bit is a binary value. To send bits, a transmitter varies a physical signal. The receiver reads the changes and recovers the data.</p>'),
-    'Left to right, trace the electrical signal in metal, light in a fibre, and radio waves travelling between antennas.',
+    figure('transmission-media-analogy','A coaxial copper cable, an optical fibre and two radio dishes, from left to right.',
+      '<h2>Send the same message</h2><p>A bit is a binary value. To send bits, a transmitter varies a physical signal. The receiver reads the changes and recovers the data.</p>',
+      '<div class="tr-carriers"><span>Coaxial cable</span><span>Optical fibre</span><span>Radio link</span></div>'),
+    'The copper conductor carries electrical signals. Light pulses travel along the fibre. Radio waves travel between the dishes.',
     'A transmission medium is the path that carries the signal. A wired path follows a cable. A wireless path crosses space.');
   teach(4,'copper-and-fibre','Copper cable and fibre-optic cable',
-    table(['Medium','How data travels','A link it suits'],[
-      ['Copper','A motor can disturb electrical signals in copper and cause bit errors. Twisting the wires in pairs reduces interference.','A short run to a fixed till can use existing copper ports.'],
+    mediaTable(['Medium','How data travels','A link it suits'],[
+      ['Copper','A motor can disturb electrical signals and cause bit errors. In twisted-pair cable, the twists reduce interference.','A short run to a fixed till can use existing copper ports.'],
       ['Fibre-optic','A light source sends pulses along a glass or plastic core. A detector receives them.','Electrical interference from a nearby motor does not affect the light pulses.']
     ]), 'Both need a cable route. Fibre can support high data rates over long runs with low signal loss. Installing optical equipment at each end adds cost.',
     'An installer offers cheap copper and costlier fibre beside a factory motor. Say which property would justify paying more.');
@@ -40,17 +45,19 @@
     'Within coverage the tablet can move. Distance, thick walls and other transmitters on the channel can weaken the signal or reduce the usable data rate.',
     'Nearby receivers may pick up a radio transmission. Authentication restricts who joins and encryption protects the data they might intercept.');
   teach(4,'microwave-link','Terrestrial microwave links',
-    figure('microwaves-diagram','Two towers with aligned directional dishes on opposite sides of a valley.',
-      '<h2>Two fixed sites across a valley</h2><p>A dish directs a narrow beam of high-frequency radio waves towards the receiving dish. Align the antennas along a clear line of sight.</p>'),
+    figure('microwaves-diagram','A dashed arrow traces a clear line of sight across the valley from the transmitting dish on the left to the receiving dish on the right.',
+      '<h2>Two fixed sites</h2><p>The dashed arrow traces a narrow beam of high-frequency radio waves across the valley. The receiver needs a clear line of sight to the transmitter.</p>',
+      drawing.radioPath(false)),
     'A microwave link can cross the valley without trenching a cable. A ridge blocking the beam may require a relay on higher ground.',
     'Wi-Fi also uses radio frequencies in the microwave range. Here the fixed link uses directional dishes to reach a particular site.');
   teach(4,'satellite-relay','Satellite uplink and downlink',
-    figure('satellites-diagram','A satellite relays signals between ground equipment and a ship.',
-      '<h2>Reach a ship beyond coastal coverage</h2><p>A ground terminal sends a microwave uplink to a satellite. The satellite relays the signal on a downlink to another terminal.</p>'),
+    figure('satellites-diagram','Two dashed arrows trace a microwave uplink from the left ground station to the satellite and a downlink to the ship. A faint line connects the satellite to a separate station on the right.',
+      '<h2>Beyond coastal coverage</h2><p>Follow the dashed arrows. The satellite receives the microwave uplink from shore and relays the signal to the ship on the downlink. The faint line serves another ground station.</p>',
+      drawing.radioPath(true)),
     'A wide coverage area can reach isolated users without a cable to shore. The terminal needs a suitable view of the satellite.',
     'Compare two links at 10 Mbit/s. A higher orbit usually means a longer path. The first bit and the reply take longer to travel, even at the same bit rate.');
   summary(4,'transmission-media','Transmission media compared',
-    table(['Name the medium','Describe the signal','Use the property in a reason'],[
+    mediaTable(['Name the medium','Describe the signal','Use the property in a reason'],[
       ['Copper cable','Electrical changes along a conductor','Short fixed link with inexpensive compatible ports.'],
       ['Fibre-optic cable','Pulses of light along a core','Long, high-capacity link through an electrically noisy area.'],
       ['Wi-Fi radio','Modulated electromagnetic waves on a radio frequency','A moving terminal can stay connected within coverage.'],
@@ -88,7 +95,7 @@
     '<p>A <b>frame</b> carries local data. Its header names both MAC addresses. A, B and C represent addresses.</p>',
     drawing.switchFrames());
   hardware('bridge-hardware','Network bridge','bridge',
-    'This adapter bridges Ethernet and the building’s power-line network. A matching adapter in another room links that room’s Ethernet device to the power-line network.',
+    'The two adapters carry Ethernet frames between rooms over the building’s power lines.',
     'A bridge joins LAN segments using compatible frame formats, such as two Ethernet segments. It uses learned MAC addresses to decide which frames need to cross.');
   steps(4,'bridge-repeater','Bridge filtering and forwarding',
     '<p>Known table: A and B are on port 1, C is on port 2. A sends a frame on the left segment.</p>',[
@@ -103,9 +110,9 @@
   hardware('router-hardware','Router network interfaces','router',
     'A frame uses the MAC address of the next local interface. Inside it, the packet carries the IP (Internet Protocol) address of the final destination. The router uses that IP address to choose the exit.');
   steps(4,'router-next-hop','Router and next-hop forwarding',
-    '<p>Two directly connected LANs. In this table <b>x</b> stands for any last number. W and E are the router’s two interfaces.</p>',[
+    '<p>W and E connect the router to two LANs. Here <b>/24</b> means the first three numbers of the IP address must match the network.</p>',[
       frame(drawing.routerPanel('west',false),'A packet from the west has destination 10.2.0.7. Match that address to a network in the table. Which interface should carry it out?'),
-      frame(drawing.routerPanel('west',true),'The destination matches 10.2.0.x. The router puts the packet in a new frame for link E and forwards it to the eastern LAN.'),
+      frame(drawing.routerPanel('west',true),'The destination matches 10.2.0.0/24. The router puts the packet in a new frame for link E and forwards it to the eastern LAN.'),
       frame(drawing.routerPanel('east',false),'A reply arrives for 10.1.0.9. Which interface should it leave by? A gateway can also run a firewall to filter incoming packets.'),
       frame(drawing.routerPanel('east',true),'10.1.0.9 is west, so use W. Now imagine a longer route, West → R1 → R2 → remote LAN. R1 sends to R2, its next hop. If R2 fails, R1 needs another route, perhaps via R3.')
     ]);
@@ -123,24 +130,20 @@
     ['A bridge (or a suitably configured switch) can filter traffic between the studio segments.','It uses the known destination MAC location to keep this local frame from crossing to B.','A repeater regenerates the weak signal on the other link.'],
     'Use a bridge between the studio segments. Its table places the destination MAC on the incoming side, so it does not forward this frame to B. Use a repeater on the weak link.');
 
+  const ethernetFrame = models.ethernetFields('A', 'B');
   steps(5,'ethernet-frame','Ethernet frames',
-    '<p>Ethernet protocols govern wired LANs. A sends one frame to B. Find both addresses.</p>', [
-      frame(ethernetStrip(''), 'Simplified field order, not to scale. Which MAC address does the switch learn?'),
-      frame(ethernetStrip('Source'), 'The switch learns where A is by matching its source MAC address to the incoming port.'),
-      frame(ethernetStrip('Destination') + table(['Field', 'Use'], [
-        ['Destination MAC', 'Forward to the known port for B.'],
-        ['Source MAC', 'Learn the port for A.'],
-        ['Payload', 'Carry data such as an IP packet.'],
-        ['Frame check sequence (FCS)', 'Detect corruption. Discard a frame that fails the check.']
-      ]), 'The destination comes first in the frame. A switch looks it up to choose an outgoing port.')
+    '<p>Ethernet carries frames on wired LANs. A sends one to B.</p>' +
+    '<p class="tr-frame-caption">Untagged Ethernet II frame · Simplified, not to scale. A and B represent MAC addresses.</p>', [
+      frame(drawing.ethernetStrip(ethernetFrame), 'Find the sender and the recipient. Which MAC address does the switch learn?'),
+      frame(drawing.ethernetStrip(ethernetFrame, 'Source MAC'), 'The frame arrives on port 1. The switch learns that source A is on port 1.'),
+      frame(drawing.ethernetStrip(ethernetFrame, 'Destination MAC') + table(['Field', 'Use'], [
+        ['Destination MAC', 'Look up the port for B.'],
+        ['Source MAC', 'Learn that A is on port 1.'],
+        ['EtherType', '0x0800 identifies IPv4.'],
+        ['Payload + pad', 'Add padding after short packets to reach 46 bytes.'],
+        ['Frame check sequence (FCS)', 'Discard the frame if the CRC check fails.']
+      ]), 'The destination comes first. The switch looks up B and sends the frame via port 3.')
     ]);
-
-  function ethernetStrip(selected) {
-    return '<div class="tr-fields" aria-label="Simplified Ethernet frame">' +
-      [['Destination', 'MAC B'], ['Source', 'MAC A'], ['Type', 'IP'], ['Payload', 'Packet'], ['FCS', 'Check']].map(([label, value]) =>
-        '<span' + (label === selected ? ' class="tr-selected"' : '') + '>' + label + '<b>' + value + '</b></span>'
-      ).join('') + '</div>';
-  }
   teach(5,'ethernet-modes','Shared and switched Ethernet',
     table(['At the same instant', 'Shared half-duplex cable', 'Full-duplex link to a switch'], [
       ['One end sends a frame', 'The other end listens on the shared channel.', 'The switch can receive on this link while transmitting a frame back.'],
@@ -149,7 +152,7 @@
     ]),
     'CSMA/CD applies to shared half-duplex Ethernet. A busy switch output can still queue frames on a modern network.');
   steps(5,'collision-sequence','CSMA/CD collision detection and retry',
-    '<p><b>Carrier Sense Multiple Access with Collision Detection.</b> Several stations share one half-duplex channel. Watch where the signal has reached before deciding what B hears.</p>',
+    '<p><b>Carrier Sense Multiple Access with Collision Detection.</b> The grey line is one shared half-duplex cable. The arrow tips show how far each signal has travelled.</p>',
     drawing.collisionStates('together','different').map(state => frame(drawing.collisionDrawing(state),state.note)));
   function option(value, label) { return '<option value="' + value + '">' + label + '</option>'; }
   function choose(name, label, choices) {
@@ -181,9 +184,9 @@
   section(5,'collision-lab','CSMA/CD timing experiment',{
     visual: labControls(
       choose('timing','When does B listen?', [['together','Before A’s signal arrives'],['later','After A’s signal arrives']]) +
-      choose('backoff','First random choices', [['different','Different slots'],['same','Same slot']])
+      choose('backoff','Backoff after a collision', [['different','Different slots'],['same','Same slot']])
     ),
-    lines: ['Predict the first attempt. Step through it, then change when B listens. Keep the timing fixed on a collision and try equal retry slots.'],
+    lines: ['Follow the arrow tips on one cable. Change when B listens, then try equal delays after a collision.'],
     mount(root) {
       mountTrace(root, fields => drawing.collisionStates(fields.timing.value,fields.backoff.value),
         (state, i, length) => '<h2>Event ' + (i+1) + ' of ' + length + ' · ' + state.name + '</h2>' +
@@ -204,9 +207,9 @@
     'The equal waits can lead A and B to retry together and collide again. The second studio does not need CSMA/CD. Each desk has a separate full-duplex link, so both directions can carry data simultaneously.');
   steps(5,'bit-streaming','Bit streaming and the receiver buffer',
     '<p>A listener opens a long audio programme. A and B are two successive media segments. What can the player do while the rest is still in transit?</p>',[
-      frame(drawing.mediaDelivery(false,0), 'The server sends media data over a communication path. Bit streaming supplies a continuous, ordered flow for processing or playback.'),
-      frame(drawing.mediaDelivery(false,1), 'A buffer is temporary storage. Incoming data waits there until the player needs it. Playback can start before the whole programme arrives.'),
-      frame(drawing.mediaDelivery(false,2), 'Reception and playback overlap. If arrival briefly slows, previously stored data can still feed the player.')
+      frame(drawing.mediaDelivery(false,0), 'The server sends segment A first. Bit streaming transfers a continuous, ordered sequence of bits over a communication channel.'),
+      frame(drawing.mediaDelivery(false,1), 'Segment A reaches the player’s buffer, a temporary store. Playback can start before the whole programme arrives.'),
+      frame(drawing.mediaDelivery(false,2), 'Follow B from the server into the buffer while A plays. If delivery slows briefly, the player can use the stored data.')
     ], 'The buffer holds an amount of data. The arrival rate tells us how quickly that amount is replenished.');
   teach(5,'live-and-recorded','Real-time and on-demand bit streaming',
     table(['','Real-time','On-demand'],[
@@ -223,9 +226,9 @@
   paper(5,'paper-s24-stream','Knowledge recall · A video doorbell','X2STREAM');
   steps(5,'real-time-chain','Real-time bit streaming through a media server',
     '<p>A guide sends live video of an excavation through a media server. A and B label two successive pieces of video.</p>',[
-      frame(drawing.mediaDelivery(true,0), 'Encoding represents the audio and video as bits. Compression reduces how many bits must travel for each second of media.'),
-      frame(drawing.mediaDelivery(true,1), 'In this arrangement the media server receives and relays the stream. It can send early portions while later ones are being captured.'),
-      frame(drawing.mediaDelivery(true,2), 'The buffer keeps arriving data until playback can use it, smoothing short changes in delivery. Waiting for the entire live event would prevent live viewing.')
+      frame(drawing.mediaDelivery(true,0), 'The camera captures and encodes the live video as bits. Compression reduces the number of bits to upload. The media server receives A.'),
+      frame(drawing.mediaDelivery(true,1), 'The media server relays A to the viewer’s device. The buffer holds A while the camera captures B.'),
+      frame(drawing.mediaDelivery(true,2), 'The player decodes and plays A while B travels through the server into the buffer. The viewer can watch before the event ends.')
     ], 'Trace both sides of the media server. Explain what is transmitted, where incoming bits wait and when the viewer sees them.');
   teach(5,'video-bit-rate','Bit rate and broadband speed',
     table(['Quantity','Meaning','Example'],[
@@ -245,9 +248,9 @@
     visual: '<p class="tr-rule">New run · Start with 8 Mbit. Receive first. Play a whole second or wait. Restart at 4 Mbit.</p>' + labControls(
       choose('arrival','Usable link capacity (Mbit/s)', [[2,'2'],[4,'4'],[6,'6']]) +
       choose('playback','Encoded media rate (Mbit/s)', [[4,'4'],[2,'2']]) +
-      choose('source','Source', [['demand','Recorded'],['live','Live at the source rate']])
+      choose('source','Source', [['demand','Recorded'],['live','Live at encoded rate']])
     ),
-    lines: ['Predict the first missed second. Change only the encoded rate. Then try a faster link with live video.'],
+    lines: ['Predict the first stall. Vary the encoded rate, then try a faster live link.'],
     mount(root) {
       mountTrace(root, fields => models.streamingTrace({ initial:8, threshold:4, download:Number(fields.arrival.value), playback:Number(fields.playback.value), kind:fields.source.value, seconds:8 }),
         (state, i, length, fields, previous) => {
@@ -258,7 +261,7 @@
               '<div class="tr-stall"><p>Second ' + previous.second + ' completed · ' + previous.used + ' Mbit played, ' + previous.buffer + ' left.</p>' +
               '<p>Second ' + i + ' missed · only ' + state.receivedBuffer + ' Mbit available, ' + fields.playback.value + ' needed.</p></div>' :
               i ? '<p>' + state.before + ' + ' + state.arrived + ' − ' + state.used + ' = ' + state.buffer + ' Mbit</p>' : '') +
-            (limitedByLiveSource ? '<p>The live sender has produced only the amount needed for playback. Spare capacity cannot fetch future footage.</p>' : '');
+            (limitedByLiveSource ? '<p>The link can carry ' + fields.arrival.value + ' Mbit/s, but the live source produces only ' + fields.playback.value + ' Mbit/s.</p>' : '');
         });
     }
   });

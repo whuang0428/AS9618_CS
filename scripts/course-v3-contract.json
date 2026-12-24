@@ -2868,7 +2868,7 @@
             "In this file, 1 means green and 0 means cream. Rows run from left to right, starting at the top.",
             "Use the width to group the bits. Draw the three rows in order.",
             "Read the picture back to a partner. Give one colour code for each pixel in turn.",
-            "With a width of 3 and a height of 4, the same codes form a different picture. Explain why."
+            "Only the header changed. Why do the same twelve bits now form a different picture?"
           ]
         },
         {
@@ -2943,8 +2943,8 @@
             "title": "Bitmap colour depth and image resolution"
           },
           "coreExplanation": [
-            "Lower the colour depth. Which shades merge in the leaf?",
-            "Reset, then lower the image resolution. Which veins can you still distinguish? Compare the bytes used."
+            "Lower the colour depth. Which shades merge? Reset, then lower the resolution. Which veins remain visible?",
+            "Both views use the same display area. The byte count covers pixel data only, excluding the header and palette."
           ]
         },
         {
@@ -2961,9 +2961,9 @@
           "coreExplanation": [
             "A 6 × 6 icon is enlarged onto a 12 × 12 area of a display using nearest-neighbour scaling.",
             "Screen resolution describes the display grid. Pixel density tells you how many pixels fit along one inch of the screen.",
-            "How many display pixels must reuse each stored colour?",
-            "The image still contains 36 pixels. Each stored colour is copied to four display pixels, so the file size stays the same.",
-            "Now measure the whole screen. It is 10 inches wide with 1,200 columns of pixels. The enlarged icon occupies just 12 of those columns. The file size is unchanged."
+            "Find the outlined pixel on the left. How many display pixels copy it on the right?",
+            "Each original pixel fills a block of four display pixels. The file still stores 36 pixels.",
+            "The whole screen is 10 inches wide. The icon uses 12 of its 1,200 columns. Its file size stays the same."
           ]
         },
         {
@@ -3055,8 +3055,8 @@
             "title": "Vector objects and drawing lists"
           },
           "coreExplanation": [
-            "A drawing object is a mathematically defined shape. A drawing list stores commands for every object and its properties, such as fill and position. A circle needs a centre and radius.",
-            "Mark (0, 0) at the top left. In (x, y), count x to the right and y down. Mark the rectangle corner and circle centre. Sketch the shapes. What if you reversed the order?",
+            "A drawing object is a mathematically defined shape. A drawing list stores commands and object properties such as position, size and fill.",
+            "Count x right and y down from (0, 0). Draw the rectangle first, then the circle.",
             "The circle is drawn last. Reversing the order hides it behind the rectangle."
           ]
         },
@@ -3074,7 +3074,7 @@
           "coreExplanation": [
             "A designer wants the orange disc on the left of the badge. The background must keep its position and size.",
             "Which one property would you edit to move the disc to the left?",
-            "The list stores the circle as a separate drawing object. Editing its centre moves only that object.",
+            "Only the x-coordinate of the centre changes. The radius and rectangle stay the same.",
             "Explain why an editable vector master suits a badge that needs several versions."
           ]
         },
@@ -3091,8 +3091,8 @@
           },
           "coreExplanation": [
             "A theatre uses the same circular symbol on tickets and on a large entrance sign. The curved edge should stay smooth at both sizes.",
-            "How can a vector renderer double the circle’s size?",
-            "The vector renderer calculates the edge from the circle’s geometry at each size. This keeps the curve smooth on the large sign."
+            "The vector circle has radius 15. What radius will double its size? Predict how the bitmap edge will look.",
+            "Enlarging the same 36 pixels makes the steps more visible. The vector renderer redraws a smooth curve at radius 30."
           ]
         },
         {
@@ -3663,8 +3663,8 @@
             "title": "Sound sampling on a waveform"
           },
           "coreExplanation": [
-            "Each horizontal line marks an available amplitude. At 4 Hz all four readings are 0.5. Halfway between levels, this recorder rounds up.",
-            "Rate sets samples per second. Resolution sets bits per sample. Which control changes the time gaps? Which adds more heights?"
+            "Vertical guides mark the sampling times. Δt is the gap between readings. Follow each orange mark to its code.",
+            "At 4 Hz all four readings are 0.5. Halfway between levels, this recorder rounds up. Which setting changes Δt? Which adds levels?"
           ]
         },
         {
@@ -3679,10 +3679,10 @@
             "title": "Sampling rate and waveform detail"
           },
           "coreExplanation": [
-            "A test signal rises and falls twice per second. Both settings on our recorder use the same four amplitude levels.",
+            "The signal completes two cycles in one second. Each reading uses 2 bits. A dash means no reading at that time.",
             "Keep the bits per sample fixed. Predict the effect of taking readings twice as often.",
             "Each 0.5 rounds up to ⅔, code 10. The codes look constant. What could have happened between samples?",
-            "The extra readings catch a peak and a trough. The waveform follows the original more closely in time. The two-bit amplitude steps stay the same."
+            "The extra readings catch both peaks and troughs. The samples follow the signal more closely in time. The two-bit amplitude steps stay the same."
           ]
         },
         {
@@ -3857,10 +3857,9 @@
             "title": "Lossless and lossy compression"
           },
           "coreExplanation": [
-            "These four values are original greyscale samples. One format stores exact repeats; the other rounds each value to the nearest ten.",
-            "Try to reconstruct the original from each stored description.",
-            "Which description could also have come from a different original?",
-            "Lossless decoding restores the original data exactly. Lossy decoding cannot recover discarded distinctions."
+            "Each pair stores (count, grey value). The lossy encoder rounds to the nearest ten before counting repeats.",
+            "Expand each pair. Find the absolute difference from each original value. Which encoding could fit another original?",
+            "Lossless decoding restores all four values exactly. Rounding maps both 31 and 32 to 30, so the decoder cannot tell them apart."
           ]
         },
         {
@@ -3875,10 +3874,9 @@
             "title": "Dictionary encoding for text"
           },
           "coreExplanation": [
-            "A route display stores common words once in a dictionary. Its decoder reads one two-bit reference at a time.",
-            "It must reproduce every space and letter so that the message and place names survive exactly.",
-            "Expand each reference in order. How would you send GATE WEST instead?",
-            "Short references can replace repeated words throughout the timetable. Count the dictionary itself when deciding whether the file gets smaller."
+            "The route display stores each entry once and reuses its two-bit code. Only 10 inserts a space (␣).",
+            "Decode the first message from left to right. Then encode GATE WEST.",
+            "References take 3 × 2 = 6 bits per message. Add the shared dictionary size once."
           ]
         },
         {
@@ -3893,9 +3891,9 @@
             "title": "Lossless compression of vector graphics"
           },
           "coreExplanation": [
-            "Each seat is a blue circle of radius 4. All seats must remain individually editable.",
-            "Store one shape S. What else must the file keep to recover all three seats?",
-            "Keep an ordered list of references to S with their positions. Each seat remains editable.",
+            "Repeated objects can share one shape definition. The decoder must restore the exact drawing and keep each object editable.",
+            "Each seat is a blue circle of radius 4. Store this shape once as S. What else must the file keep to recover all three seats?",
+            "Keep one blue circle S of radius 4 and a list of references to S with their positions. Each seat remains editable.",
             "On paper, describe a lossless way to store 80 identical tree symbols on a map. Show how to move just one tree.",
             "The decoder restores every tree at its own position. The shared shape stays unchanged."
           ]
@@ -3912,9 +3910,9 @@
             "title": "Compression choices for photographs"
           },
           "coreExplanation": [
-            "The preview uses 16 levels per RGB channel. All insets show the same 24 × 16 pixels. The right image multiplies each colour difference by 30 to make it visible.",
-            "Each grey value rounds to the nearest allowed level. The nearby choices are 85, 102 and 119. Could a decoder tell which end was darker? Would this suit an archive?",
-            "These sizes are illustrative. The leaf shows measured pixel changes, not file sizes."
+            "Lossy preview with 16 levels per RGB channel. Each 24 × 16 inset marks pixel (96, 64). Absolute errors are magnified 30 times.",
+            "In this separate example, round to the nearest of 85, 102 and 119. Can the decoder identify the darker end?",
+            "The sizes are illustrative. The pixel changes are measured."
           ]
         },
         {
@@ -3929,10 +3927,10 @@
             "title": "Lossy compression of sound"
           },
           "coreExplanation": [
-            "The master must keep all four readings. Compare two ways of reducing the data for a listening copy.",
-            "This halves the sampling rate. Can the decoder work out the two missing readings from the remaining pair?",
-            "Both clips produce the same pair. Fewer samples per second take fewer bits, but the missing values cannot be reconstructed exactly.",
-            "Fewer bits make different amplitudes share a code. Both trials lose data. A third method selects frequencies. A speech recording may also contain an inaudible high tone. Removing that tone saves bits but changes the recording."
+            "Start each trial with the same four 3-bit samples. Keep the duration fixed and count only sample data.",
+            "Keeping alternate samples halves the sampling rate. A dash marks a discarded sample. Can you recover readings 2 and 4?",
+            "Both clips store 2 followed by 2. The decoder cannot tell whether the second sample was 7 or 0.",
+            "Keeping only the top bit merges different amplitudes. Another lossy encoder can save bits by omitting an inaudible frequency from the stored data."
           ]
         },
         {
@@ -3949,7 +3947,7 @@
             "title": "Lossy and lossless compression compared"
           },
           "coreExplanation": [
-            "Video calls need a steady flow of data. Lossy encoding can shrink video more than lossless. A lower picture resolution can keep callers on slow links in sync. Which details must remain clear?"
+            "Lossy encoding can shrink video more than lossless. A lower picture resolution can keep callers on slow links in sync. Which details must stay clear?"
           ]
         },
         {
@@ -3965,11 +3963,10 @@
             "title": "Audio compression for live streaming"
           },
           "coreExplanation": [
-            "A ferry receives live speech at up to 96 kbit/s. Its buffer holds audio ready to play.",
-            "The smaller copy drops sounds masked by louder speech. Every word is still clear.",
-            "How many bits does the exact stream lose from its buffer in one second? Which trial could keep playing?",
-            "The exact stream eventually runs out of buffered sound and pauses. The 72 kbit stream fits the link with enough detail for the passengers.",
-            "For exact analysis choose lossless when the link can carry it. A low-resolution video might already fit too. What if the audience only needs a small preview?"
+            "A ferry has a steady 96 kbit/s link. A buffer holds speech ready to play. The lossy stream omits sounds masked by louder speech. Every word stays clear.",
+            "How much data does the lossless stream drain from the buffer each second? Which stream could keep playing?",
+            "Lossless playback drains 24 kbit each second and eventually pauses. The 72 kbit/s stream fits the link and passengers can hear every word.",
+            "A faster link can carry either stream. Choose lossless for analysis that needs every original sample."
           ]
         },
         {
@@ -3985,11 +3982,11 @@
             "title": "Run-length encoding (RLE)"
           },
           "coreExplanation": [
-            "A sensor log stores one character per reading, in time order. Run-length encoding (RLE) stores consecutive repeats as a count and one copy of the character.",
-            "Each count uses 3 bits and each letter 8 bits. All runs here fit the count field.",
-            "Write the pairs before revealing them.",
-            "The final W begins a new run because K readings separate the two W runs.",
-            "Three pairs use 3 × (3 + 8) bits. Repeat each letter by its count to recover every reading."
+            "Read the sensor log from left to right. A run is a sequence of identical consecutive readings. Store each run as (count, letter), counting the first letter too.",
+            "Here a 3-bit count holds 1 to 7 readings. Each letter uses 8 bits. There is no padding.",
+            "Where does each run end? Write the pairs in order.",
+            "The last two Ws form a new run because three Ks separate them from the first six Ws.",
+            "Three pairs use 3 × (3 + 8) bits. To decode, repeat each letter by its count in the order shown."
           ]
         },
         {
@@ -4005,8 +4002,8 @@
             "title": "Run lengths and encoded size"
           },
           "coreExplanation": [
-            "A log stores four eight-bit status letters. Its RLE format spends three additional bits on each run count.",
-            "Decode a different packet first. Then compare two four-letter logs using the same format.",
+            "Each log contains four 8-bit letters. Each (count, letter) pair uses 3 bits for the count and 8 for the letter.",
+            "Decode the first log. Then compare it with the second log.",
             "Expand the runs in order. Could the two A runs be joined?",
             "Each run costs 3 + 8 = 11 bits. Three counts cost more than the one letter saved. Predict the cost of the second log.",
             "The same number of readings can cost 33 bits or 11 bits in this format. Which feature of the input made the difference?"
@@ -4025,9 +4022,9 @@
             "title": "Run-length encoding of bitmap pixels"
           },
           "coreExplanation": [
-            "An indicator strip stores one colour byte per pixel, from left to right. Each encoded pair uses two bytes: a pixel count and a colour code.",
-            "Complete the last run. Why must the final green pixels start a new pair?",
-            "Read each pair back into pixels. All eight colours return in order. Three pairs use 6 bytes instead of 8."
+            "Read the pixels from left to right. Each original pixel uses one byte. Each (count, colour) pair uses one byte for the count and one for the colour code.",
+            "Complete the last pair. Why must the final green pixels start a new run?",
+            "The two white pixels separate the green runs. Decode the three pairs in order to recover all eight pixels."
           ]
         },
         {
@@ -4042,10 +4039,9 @@
             "title": "Lossless compression of sound"
           },
           "coreExplanation": [
-            "A digital recording has a quiet stretch. Six consecutive eight-bit readings all have the value 12.",
-            "In this format a count takes one byte and a sample value takes one byte.",
-            "Pack the readings into one pair. How many bytes could you save?",
-            "The pair uses 2 bytes instead of 6. The restored digital samples match exactly. Lossless decoding preserves what the recorder actually stored."
+            "Six consecutive samples in a digital recording all have the value 12. Each (count, sample value) pair uses one byte for each field.",
+            "Each sample uses one byte. Pack these readings into one pair. How many bytes could you save?",
+            "To decode (6, 12), repeat the value 12 six times. Lossless decoding restores every stored sample exactly."
           ]
         },
         {
@@ -4063,7 +4059,7 @@
             "title": "Compression methods by file type"
           },
           "coreExplanation": [
-            "Short runs can cost more in counts than they save. Try RLE on BBBBAAB. Researchers measure calls above human hearing. Would you remove those frequencies from a bat research archive? Why?"
+            "Short runs can cost extra bits. Try RLE on BBBBAAB. Researchers measure ultrasonic calls. What must a bat research archive keep?"
           ]
         }
       ],
@@ -4759,9 +4755,9 @@
             "title": "Client–server requests and responses"
           },
           "coreExplanation": [
-            "Desk A is the client. Its request identifies the locker that the station server must check.",
-            "The server changes the shared record only if locker 12 is free. Both desks consult that record.",
-            "The server returns confirmation for A to display. At home a browser can be the client, sending requests over the internet. Which device updates the shared record?"
+            "Desk A is the client. It requests locker 12 and waits for a reply. The dashed arrow shows the message. The cables carry it through the switch.",
+            "The server checks that locker 12 is free, then updates its own record. Both desks consult that same list.",
+            "The server replies to Desk A, which displays the confirmation. A web browser can also act as a client. Which device updated the shared record?"
           ]
         },
         {
@@ -4777,9 +4773,9 @@
             "title": "Peer-to-peer roles"
           },
           "coreExplanation": [
-            "Both laptops run file-sharing software. Trace the request and reply through the switch. Which peer holds the photo?",
-            "The same computers exchange another resource. Who is the requester now? There is no dedicated file server.",
-            "Bea is the only provider of the owl photo. Name one file a third peer can still obtain from an online device."
+            "Both peers run file-sharing software. Follow the arrows to identify the requester and provider. Trace the cables through the switch.",
+            "The roles reverse for the fox photo. Which peer now provides the file? Neither laptop is a dedicated file server.",
+            "The cables are intact, but Bea is offline. Only Bea shares the owl photo. Which file could a third peer still obtain?"
           ]
         },
         {
@@ -4794,7 +4790,7 @@
             "title": "Service models and file availability"
           },
           "coreExplanation": [
-            "Take Peer B offline. Try both models. Now take only the server offline. When does the request fail?"
+            "Try both models with laptop B offline, then with only the server offline. Which requests fail?"
           ]
         },
         {
@@ -4844,9 +4840,9 @@
             "title": "Thin and thick clients: where the work happens"
           },
           "coreExplanation": [
-            "The thin client sends two points and displays the answer. Where is the map stored? Which processor (CPU) calculates the distance?",
-            "Both links fail. Find the map and processor for each tool. Which surveyor can still measure a new distance?",
-            "The thick client uses its local map and processor. It can share the result later. The thin client needs a reply from the server."
+            "The thin client sends two points and displays 5 km. Which device stores the map and calculates the distance?",
+            "Both links fail. Locate the app and map in each diagram. Who can measure a new distance?",
+            "The thick client has both the app and the map locally. The thin client needs a reply from the server."
           ]
         },
         {
@@ -4863,7 +4859,7 @@
             "title": "Thin and thick clients compared"
           },
           "coreExplanation": [
-            "For “describe how used”, pair each property with the named task. A thin terminal can display distances without keeping the map. If the server fails, even a working link cannot supply new results."
+            "The thin client relies on the server for processing and map storage. Could the thick client work offline if its only map were on the server?"
           ]
         }
       ],
@@ -5916,8 +5912,8 @@
             "title": "Cloud access and service failure"
           },
           "coreExplanation": [
-            "The desk has no local copy. The LAN works in both cases. Test the same internet outage for both locations.",
-            "An off-site private cloud also needs a working route to the host. Check where the service runs when explaining a failure."
+            "The desk has no local copy. The shop LAN works. Test the same internet outage at both locations.",
+            "An off-site private cloud would also need a working route to its host."
           ]
         },
         {
@@ -6364,7 +6360,7 @@
             "title": "Transmission media"
           },
           "coreExplanation": [
-            "Left to right, trace the electrical signal in metal, light in a fibre, and radio waves travelling between antennas.",
+            "The copper conductor carries electrical signals. Light pulses travel along the fibre. Radio waves travel between the dishes.",
             "A transmission medium is the path that carries the signal. A wired path follows a cable. A wireless path crosses space."
           ]
         },
@@ -6961,7 +6957,7 @@
             "title": "Network bridge"
           },
           "coreExplanation": [
-            "This adapter bridges Ethernet and the building’s power-line network. A matching adapter in another room links that room’s Ethernet device to the power-line network.",
+            "The two adapters carry Ethernet frames between rooms over the building’s power lines.",
             "A bridge joins LAN segments using compatible frame formats, such as two Ethernet segments. It uses learned MAC addresses to decide which frames need to cross."
           ]
         },
@@ -7041,7 +7037,7 @@
           },
           "coreExplanation": [
             "A packet from the west has destination 10.2.0.7. Match that address to a network in the table. Which interface should carry it out?",
-            "The destination matches 10.2.0.x. The router puts the packet in a new frame for link E and forwards it to the eastern LAN.",
+            "The destination matches 10.2.0.0/24. The router puts the packet in a new frame for link E and forwards it to the eastern LAN.",
             "A reply arrives for 10.1.0.9. Which interface should it leave by? A gateway can also run a firewall to filter incoming packets.",
             "10.1.0.9 is west, so use W. Now imagine a longer route, West → R1 → R2 → remote LAN. R1 sends to R2, its next hop. If R2 fails, R1 needs another route, perhaps via R3."
           ]
@@ -7078,9 +7074,9 @@
             "title": "Ethernet frames"
           },
           "coreExplanation": [
-            "Simplified field order, not to scale. Which MAC address does the switch learn?",
-            "The switch learns where A is by matching its source MAC address to the incoming port.",
-            "The destination comes first in the frame. A switch looks it up to choose an outgoing port."
+            "Find the sender and the recipient. Which MAC address does the switch learn?",
+            "The frame arrives on port 1. The switch learns that source A is on port 1.",
+            "The destination comes first. The switch looks up B and sends the frame via port 3."
           ]
         },
         {
@@ -7112,14 +7108,14 @@
           },
           "coreExplanation": [
             "A and B share one half-duplex medium. A listens before sending.",
-            "A’s signal is travelling right. Its leading edge has not reached B.",
-            "Both devices had observed idle at their own end. B starts sending left along the same cable.",
-            "The signals overlap. A checks for collisions only while sending. On a longer cable, what if B’s signal reaches A after A finishes?",
-            "A would miss the collision. Here both detect it in time. They send a jam signal so all stations notice the collision, then stop. Neither damaged frame is accepted.",
-            "After the first collision, each independently chooses 0 or 1 slot. After further collisions the range grows up to a limit; random choices need not be different. A slot is a unit of waiting time. Predict the next attempt.",
-            "A senses again. After the required gap it can transmit. B’s longer delay has not yet ended.",
-            "A retries first; B senses A and waits.",
-            "Once A has finished and the medium is idle, B can transmit. These illustrated choices avoid another overlap."
+            "The arrow tip marks the front of A’s signal. It has not reached B. What would B sense now?",
+            "Both devices sensed an idle cable at their own end. Both arrows show signals on the same cable.",
+            "The signals overlap in the shaded area. A checks for collisions only while sending. What if B’s signal reaches A after A finishes?",
+            "If B’s signal arrived after A finished, A would miss the collision. Here both detect it in time, B first. Each sends a jam signal and stops. Both damaged frames are discarded.",
+            "A slot is a unit of delay. Each sender randomly picks 0 or 1 slot after the first collision. Further collisions widen the range up to a limit. Who can retry first?",
+            "A senses the cable again. Even with a zero-slot delay, A must wait for the required gap before sending.",
+            "When B’s delay ends, it senses A’s transmission and waits.",
+            "B senses an idle cable and waits for the required gap before retrying. This time the frames do not collide."
           ]
         },
         {
@@ -7135,7 +7131,7 @@
             "title": "CSMA/CD timing experiment"
           },
           "coreExplanation": [
-            "Predict the first attempt. Step through it, then change when B listens. Keep the timing fixed on a collision and try equal retry slots."
+            "Follow the arrow tips on one cable. Change when B listens, then try equal delays after a collision."
           ]
         },
         {
@@ -7649,9 +7645,9 @@
           },
           "coreExplanation": [
             "The buffer holds an amount of data. The arrival rate tells us how quickly that amount is replenished.",
-            "The server sends media data over a communication path. Bit streaming supplies a continuous, ordered flow for processing or playback.",
-            "A buffer is temporary storage. Incoming data waits there until the player needs it. Playback can start before the whole programme arrives.",
-            "Reception and playback overlap. If arrival briefly slows, previously stored data can still feed the player."
+            "The server sends segment A first. Bit streaming transfers a continuous, ordered sequence of bits over a communication channel.",
+            "Segment A reaches the player’s buffer, a temporary store. Playback can start before the whole programme arrives.",
+            "Follow B from the server into the buffer while A plays. If delivery slows briefly, the player can use the stored data."
           ]
         },
         {
@@ -7699,9 +7695,9 @@
           },
           "coreExplanation": [
             "Trace both sides of the media server. Explain what is transmitted, where incoming bits wait and when the viewer sees them.",
-            "Encoding represents the audio and video as bits. Compression reduces how many bits must travel for each second of media.",
-            "In this arrangement the media server receives and relays the stream. It can send early portions while later ones are being captured.",
-            "The buffer keeps arriving data until playback can use it, smoothing short changes in delivery. Waiting for the entire live event would prevent live viewing."
+            "The camera captures and encodes the live video as bits. Compression reduces the number of bits to upload. The media server receives A.",
+            "The media server relays A to the viewer’s device. The buffer holds A while the camera captures B.",
+            "The player decodes and plays A while B travels through the server into the buffer. The viewer can watch before the event ends."
           ]
         },
         {
@@ -7755,7 +7751,7 @@
             "title": "Bit rate and buffer experiment"
           },
           "coreExplanation": [
-            "Predict the first missed second. Change only the encoded rate. Then try a faster link with live video."
+            "Predict the first stall. Vary the encoded rate, then try a faster live link."
           ]
         },
         {
@@ -8137,7 +8133,7 @@
             "title": "The internet and the World Wide Web"
           },
           "coreExplanation": [
-            "Trace a route from the school to the museum. The internet is a global system of interconnected networks that carry packets using shared protocols.",
+            "The internet is a global system of interconnected networks that carry packets using shared protocols. Each router uses the destination IP address to choose the next hop. Trace a possible route from the school to the museum.",
             "The World Wide Web (WWW) is a collection of linked resources. Browsers fetch these resources from web servers using HTTP or HTTPS.",
             "The mail app sends a message without requesting a web page. If the same student opens webmail in a browser, which server provides the webmail page?"
           ]
@@ -8189,10 +8185,10 @@
           },
           "coreExplanation": [
             "On the traditional Public Switched Telephone Network (PSTN), a home phone and a dial-up modem can share one local line. The diagram uses short example numbers.",
-            "Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 Before a call Trace the home line to the local telephone exchange. Which outgoing line would the exchange need for a call to the clinic on 210? Installed line Connected call",
-            "Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The home phone dials 210 The clinic answers. Follow the connection inside the local exchange to the clinic line. The circuit stays connected throughout the call. Installed line Connected call",
-            "Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The caller hangs up The exchange releases the circuit. The cables stay in place. The home modem now dials 730. Trace the path you expect it to use. Installed line Connected call",
-            "Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The home modem dials 730 The internet service provider (ISP) answers. The exchanges reserve one channel on the link between them, called a trunk. The two modems can now send and receive data at the same time. The ISP connects the user to the internet. Installed line Connected call"
+            "Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 Before a call Trace the home line to the local telephone exchange. Which outgoing line would the exchange need for a call to the clinic on 210? Installed line Connected call Free port Selected port",
+            "Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The home phone dials 210 The clinic answers. Follow the connection inside the local exchange to the clinic line. The circuit stays connected throughout the call. Installed line Connected call Free port Selected port",
+            "Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The caller hangs up The exchange releases the circuit. The cables stay in place. Which path will the modem use when it dials 730? Installed line Connected call Free port Selected port",
+            "Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The home modem dials 730 The internet service provider (ISP) answers. The exchanges reserve one channel on the link between them, called a trunk. The two modems can now send and receive data at the same time. The ISP connects the user to the internet. Installed line Connected call Free port Selected port"
           ]
         },
         {
@@ -8208,11 +8204,11 @@
             "title": "Dedicated lines and dial-up circuits"
           },
           "coreExplanation": [
-            "Before dialling Reserved channel ◆ User data PSTN dial-up Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The home line reaches the local exchange. There is no call to the ISP yet. Dedicated (leased) line Home Line interface Carrier network Reserved capacity ISP interface The carrier has already connected the home and the ISP. The agreed capacity is reserved.",
-            "Dial the ISP Reserved channel ◆ User data PSTN dial-up Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 730 The modem sends 730 to the local exchange. The call to the ISP is being set up. Dedicated (leased) line Home Line interface Carrier network Reserved capacity ISP interface No number is dialled. The same two sites can already exchange data.",
-            "Send data Reserved channel ◆ User data PSTN dial-up Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The ISP has answered. A channel is reserved for this call, and the modems are carrying user data. Dedicated (leased) line Home Line interface Carrier network Reserved capacity ISP interface User data travels over the connection already reserved for these two sites.",
-            "Pause the transfer Reserved channel ◆ User data PSTN dial-up Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 User data stops. The call is still open, so its channel stays reserved. Dedicated (leased) line Home Line interface Carrier network Reserved capacity ISP interface User data stops here too. The leased capacity remains available. Predict what hanging up will change.",
-            "Hang up Reserved channel ◆ User data PSTN dial-up Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The exchanges release the circuit. Another caller can use the channel. To reach the ISP again, dial 730. Dedicated (leased) line Home Line interface Carrier network Reserved capacity ISP interface Capacity stays reserved for these two sites throughout the lease. They can send again immediately."
+            "Before dialling Installed line Reserved channel ◆ User data PSTN dial-up Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The home line reaches the local exchange. There is no call to the ISP yet. Dedicated (leased) line Home Line interface Carrier network Reserved capacity ISP interface The carrier has already connected the home and the ISP. The agreed capacity is reserved.",
+            "Dial the ISP Installed line Reserved channel ◆ User data PSTN dial-up Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 730 The modem sends 730 to the local exchange. The call to the ISP is being set up. Dedicated (leased) line Home Line interface Carrier network Reserved capacity ISP interface No number is dialled. The same two sites can already exchange data.",
+            "Send data Installed line Reserved channel ◆ User data PSTN dial-up Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The ISP has answered. A channel is reserved for this call, and the modems are carrying user data. Dedicated (leased) line Home Line interface Carrier network Reserved capacity ISP interface User data travels over the connection already reserved for these two sites.",
+            "Pause the transfer Installed line Reserved channel ◆ User data PSTN dial-up Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 User data stops. The call is still open, so its channel stays reserved. Dedicated (leased) line Home Line interface Carrier network Reserved capacity ISP interface User data stops here too. The leased capacity remains available. Predict what hanging up will change.",
+            "Hang up Installed line Reserved channel ◆ User data PSTN dial-up Home Phone Modem Local line Local exchange Trunk link Distant exchange Clinic phone 210 ISP modem 730 The exchanges release the circuit. Another caller can use the channel. To reach the ISP again, dial 730. Dedicated (leased) line Home Line interface Carrier network Reserved capacity ISP interface Capacity stays reserved for these two sites throughout the lease. They can send again immediately."
           ]
         },
         {
@@ -8863,7 +8859,7 @@
           },
           "coreExplanation": [
             "Keep the source at .70. Compare .90 and .140 with /26. Then keep .140 and change only the prefix to /24.",
-            "The first 24 bits match in every trial. The highlighted bits in the final octet also belong to the prefix."
+            "The first 24 bits match in every trial. With /26, compare two more bits. With /24, all eight bits of the final octet identify the host."
           ]
         },
         {
@@ -8959,8 +8955,8 @@
             "title": "Uniform Resource Locators (URLs)"
           },
           "coreExplanation": [
-            "A Uniform Resource Locator describes how to access a resource. A resource can be a page, picture or other content.",
-            "Only the path changed. The browser can use the same host address and request a different map."
+            "A URL identifies a resource. Here :// separates the scheme from the host name. The next slash starts the path.",
+            "Only the last part of the path changes from coast to rivers. The protocol and host name stay the same. The browser can reuse a valid cached IP address to request the other map."
           ]
         },
         {
@@ -8976,8 +8972,8 @@
             "title": "Domain Name Service (DNS) and web requests"
           },
           "coreExplanation": [
-            "The browser has no saved address. It sends the host name atlas.example to the DNS resolver and asks for its IP address. The path /maps/coast stays with the browser.",
-            "The resolver uses its cache or other DNS servers. The browser can cache the returned address 192.0.2.40 until it expires. Where should it send the map request?",
+            "Read from top to bottom. The browser has no cached address. It asks the resolver for the A record of atlas.example, which gives its IPv4 address. The browser keeps /maps/coast for the web request.",
+            "The resolver checks its cache or asks other DNS servers. The dashed arrow shows its reply. The browser can cache the returned address 192.0.2.40 until it expires.",
             "Routers carry the packets to the resolved address. The browser establishes an HTTPS connection and requests /maps/coast from the named web service.",
             "The web server returns the map data. The browser interprets and displays it. Locate the two replies and identify what each one supplies."
           ]
@@ -8995,8 +8991,7 @@
             "title": "DNS cache and service availability"
           },
           "coreExplanation": [
-            "Trace one request with both services available. Then make DNS unavailable and predict the last event.",
-            "Keep DNS unavailable. Change only the local address cache to a valid entry. Can the web request proceed?"
+            "Solid arrows show requests. Dashed arrows show replies. With DNS unavailable, which cache setting lets you fetch the page?"
           ]
         },
         {
@@ -9955,8 +9950,8 @@
           "coreExplanation": [
             "Moving-coil microphone · schematic A sound arrives Sound is a changing air pressure. Trace the sound wave towards the thin flexible diaphragm. Which part can the air push?",
             "Moving-coil microphone · schematic Sound moves a coil The diaphragm vibrates. A coil attached to it moves through the field of the fixed magnet. Point to the moving part and the fixed part.",
-            "Moving-coil microphone · schematic Movement produces a signal Motion of the coil in the magnetic field induces a changing voltage. The curve shows this analogue signal over time. Where is the voltage highest? How could the computer store numbers for this curve?",
-            "Moving-coil microphone · schematic A computer can store samples An analogue-to-digital converter (ADC) measures the voltage at regular intervals. It rounds each reading to an available level and encodes it in binary. This 2-bit example uses 00 for the lowest level and 11 for the highest. Which sample has the highest value?"
+            "Moving-coil microphone · schematic Movement produces a signal Motion of the coil in the magnetic field induces a changing voltage. The curve shows this analogue signal over time. This converter encodes four levels. Which level is nearest to 0.6?",
+            "Circle = input · Orange bar = stored level Sampling and quantisation The analogue-to-digital converter (ADC) samples at equal intervals. On this 0–3 scale the readings are 0.6, 2.7, 1.6, 0.3. It rounds each to the nearest level and outputs its binary code. Read left to right on the graph and down the table. Why does 0.6 give 01? What does 2.7 give?"
           ]
         },
         {
@@ -9971,7 +9966,7 @@
             "title": "Speakers and digital-to-analogue conversion"
           },
           "coreExplanation": [
-            "Moving-coil speaker · illustrative cutaway From stored numbers to current A digital-to-analogue converter (DAC) converts stored samples into a varying analogue signal. An amplifier provides current strong enough to drive the speaker. Locate 1 cone, 2 voice coil and 3 fixed magnet.",
+            "Moving-coil speaker · illustrative cutaway Playing the four samples The digital-to-analogue converter (DAC) turns each code into a voltage. Here it holds that level until the next code arrives. An amplifier drives the coil. Locate 1 cone, 2 voice coil and 3 fixed magnet.",
             "Moving-coil speaker · illustrative cutaway Current moves the coil Current in the coil creates a magnetic field that interacts with the fixed magnet’s field. Reversing the current reverses the force on the coil. The coil first pushes the cone forwards. Which way will it push when the current reverses?",
             "Moving-coil speaker · illustrative cutaway The cone moves the air The coil moves backwards and forwards with the changing force. The attached cone moves too, making pressure waves in the surrounding air. If the cone detaches, which link from electrical signal to sound is broken?"
           ]
@@ -11723,7 +11718,7 @@
             "title": "Sensors, actuators and a controller"
           },
           "coreExplanation": [
-            "Water tank · just switched on Part Input Output Sensor Water at 19&nbsp;°C Signal for 19&nbsp;°C Controller 19&nbsp;°C, target 20&nbsp;°C Heater ON command Actuator Power on Heat enters the water. An ADC digitises the probe signal. An actuator turns a control command into a physical change, here heating the water. Predict. Replace the heater with a motorised hot-water valve. If the valve jams, does OPEN prove the water warmed?"
+            "Heater just switched on · sample held Part Input Output Sensor Water at 19&nbsp;°C Analogue signal ADC Probe signal Digital reading Controller 19&nbsp;°C, target 20&nbsp;°C ON command Actuator Switched power Heat enters water The probe senses the water temperature. The ADC digitises its signal. The controller switches power to the heater, which acts as the actuator. Predict. If a motorised valve replaces the heater and jams, does an OPEN command prove the water warmed?"
           ]
         },
         {
@@ -11742,10 +11737,10 @@
             "title": "Monitoring, control and feedback"
           },
           "coreExplanation": [
-            "Tank system Working heater Failed heater Warning only Tank section · one sampling interval · no external heat change Same instant Water Last sample Output Working heater 19 °C 19 °C Waiting Failed heater 19 °C 19 °C Waiting Warning only 19 °C 19 °C Waiting Measure the water The water starts at 19 °C. The sensor reports it. The target, or set point, is 20 °C. Compare the reading with the target. What should the controller request?",
-            "Tank system Working heater Failed heater Warning only Tank section · one sampling interval · no external heat change Same instant Water Last sample Output Working heater 19 °C 19 °C ON Failed heater 19 °C 19 °C ON Warning only 19 °C 19 °C LOW Apply the rule Switch on below 20 °C, off at or above 20 °C. The controller sends ON. No new sample yet. Read the output and the water temperature separately. Will the water warm under the selected condition?",
-            "Tank system Working heater Failed heater Warning only Tank section · one sampling interval · no external heat change Same instant Water Last sample Output Working heater 21 °C 19 °C ON Failed heater 19 °C 19 °C ON Warning only 19 °C 19 °C LOW Observe the result The heater warms the water to 21 °C. The display still holds the last sample. Predict the next reading and the next output before moving on.",
-            "Tank system Working heater Failed heater Warning only Tank section · one sampling interval · no external heat change Same instant Water Last sample Output Working heater 21 °C 21 °C OFF Failed heater 19 °C 19 °C ON Warning only 19 °C 19 °C LOW Use the next reading The new sample is 21 °C. The controller uses this feedback to switch the heater off. Compare all three water readings. Which output actually changed the next measurement?"
+            "Tank system Working heater Failed heater Warning only Water tank · dashed arrows are inactive System Water Last sample Output Working heater 19 °C 19 °C Waiting Failed heater 19 °C 19 °C Waiting Warning only 19 °C 19 °C Waiting Measure the water The probe senses 19 °C. The ADC sends the controller a digital reading. The target is 20 °C. Should the heater switch on?",
+            "Tank system Working heater Failed heater Warning only Water tank · dashed arrows are inactive System Water Last sample Output Working heater 19 °C 19 °C ON Failed heater 19 °C 19 °C ON Warning only 19 °C 19 °C LOW Apply the rule Below 20 °C the controller sends ON. At 20 °C or above it sends OFF. Will this output change the water temperature?",
+            "Tank system Working heater Failed heater Warning only Water tank · dashed arrows are inactive System Water Last sample Output Working heater 21 °C 19 °C ON Failed heater 19 °C 19 °C ON Warning only 19 °C 19 °C LOW Observe the result The heater warms the water to 21 °C. The controller still holds the 19 °C sample. Predict the next sample and output.",
+            "Tank system Working heater Failed heater Warning only Water tank · dashed arrows are inactive System Water Last sample Output Working heater 21 °C 21 °C OFF Failed heater 19 °C 19 °C ON Warning only 19 °C 19 °C LOW Use the next reading The probe now reports 21 °C. This feedback makes the controller switch the heater off. Which output changed the next reading?"
           ]
         },
         {
@@ -15224,7 +15219,7 @@
             "title": "Writing a fetch–execute answer"
           },
           "coreExplanation": [
-            "Stage Register transfer or action Select and advance MAR ← [PC] and PC ← [PC] + 1. MAR keeps the current address while PC moves to the following one. Read and retain MDR ← [[MAR]], then CIR ← [MDR]. The address selects the memory word. CIR holds the instruction during decoding and execution. Decode and execute The CU decodes the instruction in CIR and sends control signals. State the actual action, for example an operand read followed by an ALU addition into ACC. For a register question, name both ends: “The instruction at the address held in MAR is copied into MDR and then into CIR for decoding.”"
+            "Stage Register transfer or action Fetch MAR ← [PC], then PC ← [PC] + 1. MAR keeps the current address. MDR ← [[MAR]], then CIR ← [MDR]. Decode The control unit decodes the opcode in CIR and identifies any operand. Execute The CU sends control signals. For ADD 5, read location 5 into MDR. The ALU performs the addition. ACC ← [ACC] + [MDR]. Next fetch END returns control to the operating system (OS). Otherwise check for interrupts before fetching from the address in PC. The double lines mark a predefined process. Here the CPU saves the registers, runs one interrupt service routine (ISR) and restores the program. No other request is pending."
           ]
         }
       ],
@@ -15675,7 +15670,7 @@
             "title": "Explaining interrupt handling and resumption"
           },
           "coreExplanation": [
-            "When What to say During the instruction An event sets a flag. At the instruction boundary the processor checks the interrupt register for pending, enabled requests. On acceptance Identify the source and compare priority. Save the return address and required register state on the stack. Load PC with the appropriate ISR entry address. When service ends Clear the serviced request if still pending. Check for eligible higher-priority requests. Restore the context, re-enable lower priorities as appropriate and resume. For a disk completion: “The calculation can run while the disk is busy. The controller requests service when data are ready, so repeated polling is unnecessary.”"
+            "Stage Device interrupt in a running program Check Finish the instruction. Check pending requests in the interrupt register for source, enable bit and priority. Masked requests stay pending. Accept Choose the highest-priority eligible request. Save PC, ACC and flags on the stack. Load PC with the address of the interrupt service routine (ISR). Recheck After the ISR acknowledges the device, check for an eligible higher-priority request. If one exists, service it and check again. Resume Otherwise restore the saved state, re-enable the lower priorities masked during service and fetch from the restored PC. A printer can signal completion while the CPU does other work. The CPU need not keep polling the printer."
           ]
         }
       ],
@@ -16100,9 +16095,9 @@
             "title": "Two-pass assembler worked example"
           },
           "coreExplanation": [
-            "Pass 1 Symbol Address at origin 0 START 0 FIRST 4 SECOND 5 TOTAL 6 One location per line. FIRST is defined at address 4 and contains 18. Open the complete worked diagram ↗",
-            "Pass 2 Opcode · 8 bits 00000001 Operand · 8 bits 00000100 The first emitted word contains the load opcode and address 4. The data word at address 4 holds 18. Open the complete worked diagram ↗",
-            "Relocation Origin FIRST address Stored value 0 4 18 10 14 18 Starting at 10 moves FIRST to 14. LDD encodes address 14 and the data word still holds 18. Open the complete worked diagram ↗"
+            "Pass 1 Labelled line Symbol Address START: LDD FIRST START 0 FIRST: 18 FIRST 4 SECOND: 24 SECOND 5 TOTAL: 0 TOTAL 6 This example starts at 0 and uses 18 and 24. Each line takes one word, so FIRST names address 4. Open the complete worked diagram ↗",
+            "Pass 2 LDD FIRST → LDD 4 Opcode · 8 bits 00000001 Operand · 8 bits 00000100 Reread LDD FIRST. The symbol table gives address 4. Encode LDD 4 at address 0 and store 18 at address 4. Open the complete worked diagram ↗",
+            "Relocation Origin Instruction Stored value 0 LDD 4 18 10 LDD 14 18 Assemble again at origin 10. LDD now uses address 14. The data word there still holds 18. Open the complete worked diagram ↗"
           ]
         },
         {
@@ -16118,7 +16113,7 @@
             "title": "How to explain a two-pass assembler"
           },
           "coreExplanation": [
-            "Stage What to write Pass 1 Scan each source line, remove unnecessary spaces and record each label with its address in a symbol table. Count each instruction or data word using the stated location rule. Pass 2 Read the source lines again. Look up each symbolic operand, encode the opcode and resolved operand, and produce machine code for the target processor. The emitted words form the object code. Explain a forward reference An instruction can use a label before its definition. The completed table supplies its address on the second pass. Worked answer “With origin 10, FIRST is at 14. On pass 2 the assembler replaces FIRST in LDD FIRST with 14 and encodes LDD 14.”"
+            "Stage What to write Pass 1 Read each line, remove extra spaces and record each label and its address in the symbol table. Here each instruction or data word takes one address. Pass 2 Read the source again. Look up opcodes in the instruction table and symbolic operands in the completed symbol table. Emit machine instructions and data words as object code. Forward reference LDD uses FIRST before its definition. Pass 1 finds its address, so pass 2 can encode the instruction. Worked answer At origin 10, FIRST names address 14. The assembler encodes LDD 14 even though the value at that address is 18."
           ]
         }
       ],
@@ -16739,7 +16734,7 @@
             "title": "Five addressing modes compared"
           },
           "coreExplanation": [
-            "Mode How to find the operand or target Immediate Use the literal supplied in the instruction. LDM #18 loads 18. Direct Use the operand as a memory address. LDD 300 loads the contents of address 300. Indirect Read the address stored at the operand location. Then read the data from that second address. Indexed Add IX to the base operand. Read the word at that calculated address. Relative Add the signed displacement in the instruction to the stated reference value. Use the resulting address for the memory access or branch specified. Worked answer “Both direct and indexed loads copy a word from memory into ACC. A direct load uses the address in the instruction. An indexed load first adds IX to it.”"
+            "Mode How to find the operand or target Example transfer Immediate LDM #18 supplies a literal. No extra data read is needed. ACC ← 18 Direct LDD 300 uses the operand as the data address. ACC ← M[300] Indirect LDI 310 reads a pointer at 310, then reads the word at that address. ACC ← M[M[310]] Indexed LDX 298 adds the contents of IX to the base before reading memory. IX stays unchanged. ACC ← M[298 + [IX]] Relative Add the signed offset to the stated base. A load reads the word there. A branch puts the target address in PC. ACC ← M[101 − 4] Worked answer M[a] means the word at address a. If M[310] = 300 and M[300] = 18, LDI 310 takes two reads to load 18. LDD 300 loads the same value in one read."
           ]
         },
         {
@@ -16755,7 +16750,7 @@
             "title": "Data movement instructions"
           },
           "coreExplanation": [
-            "Instruction form Example What changes LDM #n LDM #18 ACC receives the denary literal. LDD address LDD PRICE ACC receives the addressed word. LDI address LDI 310 Follow a pointer, then load the data word into ACC. LDX address LDX 298 Load ACC from address + IX. LDR #n LDR #2 IX receives the denary literal. MOV register MOV IX Copy ACC into IX. ACC keeps its value. STO address STO TOTAL Copy ACC to the addressed word. An absolute address is a number. A symbolic address is a label for a location. This model has one general-purpose register (ACC) and one index register (IX)."
+            "Instruction form Example What changes LDM #n LDM #18 ACC receives the denary literal. LDD address LDD PRICE ACC receives the addressed word. LDI address LDI 310 Follow a pointer, then load the data word into ACC. LDX address LDX 298 Add IX to the base. Load the word at that address into ACC. LDR #n LDR #2 IX receives the denary literal. MOV register MOV IX Copy ACC into IX. ACC keeps its value. STO address STO TOTAL Copy ACC to the addressed word. An absolute address is a number. A symbolic address is a label for a location. This model has one general-purpose register (ACC) and one index register (IX)."
           ]
         },
         {
@@ -17681,7 +17676,7 @@
             "title": "How to show a binary shift"
           },
           "coreExplanation": [
-            "One-place move New left edge on a right shift New right edge on a left shift Logical 0 0 Arithmetic · two’s complement Copy the old sign bit 0. Check the signed range. Cyclic Wrap the old rightmost bit Wrap the old leftmost bit LSR #n shifts ACC right n places, discards low bits and inserts zeros on the left. LSL #n shifts left, discards high bits and inserts zeros on the right. Arithmetic right shifts of 11111011 (−5) give 11111101 (−3), then 11111110 (−2). For a cyclic shift, draw where the outgoing bit re-enters."
+            "One-place move New left edge on a right shift New right edge on a left shift Logical 0 0 Arithmetic · two’s complement Copy the original sign bit b7 0. If b7 changes in one move, the signed result overflows. Cyclic Wrap b0 into b7 Wrap b7 into b0 LSR #n shifts ACC right n places, discards low bits and inserts zeros on the left. LSL #n shifts left, discards high bits and inserts zeros on the right. Arithmetic right shifts of 11111011 (−5) give 11111101 (−3), then 11111110 (−2). For a cyclic shift, draw where the outgoing bit re-enters."
           ]
         },
         {
@@ -17740,7 +17735,7 @@
             "title": "How to choose and explain a mask"
           },
           "coreExplanation": [
-            "Goal Mask at target / elsewhere Worked instruction Test bit 3 AND · 1 / 0 AND #8 gives 0 or 8. Set bit 3, preserve the rest OR · 1 / 0 OR &08 Clear bit 3, preserve the rest AND · 0 / 1 AND B11110111 Toggle bit 3, preserve the rest XOR · 1 / 0 XOR #8 AND #0 clears ACC. CMP #0 checks that every bit is clear. OR #8 then sets only bit 3. How would you leave only bit 6 on? Only bit 0 has odd weight. AND #1 isolates it, then CMP #1 tests for an odd integer. OR #1 forces an odd value while preserving every other bit."
+            "Goal Mask at target / elsewhere Worked instruction Test bit 3 AND · 1 / 0 AND #8 gives 0 or 8. Set bit 3, preserve the rest OR · 1 / 0 OR &08 Clear bit 3, preserve the rest AND · 0 / 1 AND B11110111 Toggle bit 3, preserve the rest XOR · 1 / 0 XOR #8 AND #0 clears ACC. CMP #0 checks that every bit is clear. OR #8 then sets only bit 3. How would you leave only bit 6 on? Only bit 0 has odd weight. To test for an odd integer, use AND #1 then CMP #1. To make the value odd, apply OR #1 to the original byte so the other bits stay unchanged."
           ]
         },
         {
@@ -17778,15 +17773,15 @@
             "title": "Testing a switch before changing an output"
           },
           "coreExplanation": [
-            "ACC — [510] 00011001 Before the read ACC — [510] 00001001 Before the read Bit 4 reports an open cover. Bit 3 powers the heater. Turn off only the heater if the cover is open. Which byte will each run read?",
-            "ACC 00011001 [510] 00011001 LDD 510 ACC 00001001 [510] 00001001 LDD 510 Each run reads its own interface at address 510. AND #16 will keep only bit 4. Predict each result.",
-            "ACC 00010000 [510] 00011001 AND #16 ACC 00000000 [510] 00001001 AND #16 Compare the masked copies in ACC. Do the heaters still receive power?",
-            "ACC 00010000 [510] 00011001 CMP #0 Unequal ACC 00000000 [510] 00001001 CMP #0 Equal CMP #0 tests whether the masked value is zero. Which run will jump to DONE on equality?",
-            "ACC 00010000 [510] 00011001 JPE DONE Next: LDD 510 ACC 00000000 [510] 00001001 JPE DONE Jump to DONE The closed-cover run jumps straight to END. The open-cover run needs its other settings back. Where are they?",
-            "ACC 00011001 [510] 00011001 LDD 510 ACC 00000000 [510] 00001001 DONE: END Finished · no write LDD 510 recovers all settings in the open-cover run. The closed-cover run has finished.",
-            "ACC 00010001 [510] 00011001 AND &F7 ACC 00000000 [510] 00001001 DONE: END Finished · no write AND &F7 clears bit 3 in ACC. Which instruction will send this change to the heater?",
-            "ACC 00010001 [510] 00010001 STO 510 ACC 00000000 [510] 00001001 DONE: END Finished · no write STO 510 writes the open-cover byte. Check bit 0 in both interfaces. It must stay at 1.",
-            "ACC 00010001 [510] 00010001 DONE: END Finished ACC 00000000 [510] 00001001 DONE: END Finished · no write Both runs have finished. Trace the first difference in control flow back to the value of bit 4."
+            "ACC — [510] = 00011001 Before the read ACC — [510] = 00001001 Before the read Bit 4 reports an open cover. Bit 3 powers the heater. Turn off only the heater if the cover is open. Which byte will each run read?",
+            "ACC 00011001 [510] = 00011001 LDD 510 ACC 00001001 [510] = 00001001 LDD 510 Each run reads its own interface at address 510. AND #16 will keep only bit 4. Predict each result.",
+            "Cover b7 b6 b5 b4 b3 b2 b1 b0 ACC in 0 0 0 1 1 0 0 1 AND mask 0 0 0 1 0 0 0 0 ACC out 0 0 0 1 0 0 0 0 AND #16 · [510] = 00011001 Cover b7 b6 b5 b4 b3 b2 b1 b0 ACC in 0 0 0 0 1 0 0 1 AND mask 0 0 0 1 0 0 0 0 ACC out 0 0 0 0 0 0 0 0 AND #16 · [510] = 00001001 Compare the masked copies in ACC. Do the heaters still receive power?",
+            "ACC 00010000 [510] = 00011001 CMP #0 Unequal ACC 00000000 [510] = 00001001 CMP #0 Equal CMP #0 tests whether the masked value is zero. Which run will jump to DONE on equality?",
+            "ACC 00010000 [510] = 00011001 JPE DONE Next: LDD 510 ACC 00000000 [510] = 00001001 JPE DONE Jump to DONE The closed-cover run jumps straight to END. The open-cover run needs its other settings back. Where are they?",
+            "ACC 00011001 [510] = 00011001 LDD 510 ACC 00000000 [510] = 00001001 DONE: END Finished · no write LDD 510 recovers all settings in the open-cover run. The closed-cover run has finished.",
+            "Heater b7 b6 b5 b4 b3 b2 b1 b0 ACC in 0 0 0 1 1 0 0 1 AND mask 1 1 1 1 0 1 1 1 ACC out 0 0 0 1 0 0 0 1 AND &F7 · [510] = 00011001 ACC 00000000 [510] = 00001001 DONE: END Finished · no write AND &F7 clears bit 3 in ACC. Which instruction will send this change to the heater?",
+            "ACC 00010001 [510] = 00010001 STO 510 ACC 00000000 [510] = 00001001 DONE: END Finished · no write STO 510 writes the open-cover byte. Check bit 0 in both interfaces. It must stay at 1.",
+            "ACC 00010001 [510] = 00010001 DONE: END Finished ACC 00000000 [510] = 00001001 DONE: END Finished · no write Both runs have finished. Trace the first difference in control flow back to the value of bit 4."
           ]
         },
         {
@@ -27516,9 +27511,9 @@
           },
           "coreExplanation": [
             "A database organises related data. One row records one loan. Start with two of loans 201–205. Add 198–200 on paper to see more repetition.",
-            "Loan ID Date Copy ID Member ID Name Current email 201 1 Nov 101 1 Asha asha@ school.example 202 1 Oct 102 1 Asha asha@ school.example",
+            "Loan ID Date Copy ID Member ID Name Current email 201 1 Nov 101 1 Asha asha@school.example 202 1 Oct 102 1 Asha asha@school.example",
             "Compare 201 and 202. Which detail repeats even though the copies differ?",
-            "Loan ID Date Copy ID Member ID Name Current email 198* 4 Sept 103 1 Asha asha@ school.example 199* 8 Sept 101 2 Ben ben@ school.example 200* 21 Sept 104 1 Asha asha@ school.example 201 1 Nov 101 1 Asha asha@ school.example 202 1 Oct 102 1 Asha asha@ school.example 203 2 Nov 102 2 Ben ben@ school.example 204 3 Oct 103 3 Chen chen@ school.example 205 3 Nov 103 2 Ben ben@ school.example",
+            "Loan ID Date Copy ID Member ID Name Current email 198* 4 Sept 103 1 Asha asha@school.example 199* 8 Sept 101 2 Ben ben@school.example 200* 21 Sept 104 1 Asha asha@school.example 201 1 Nov 101 1 Asha asha@school.example 202 1 Oct 102 1 Asha asha@school.example 203 2 Nov 102 2 Ben ben@school.example 204 3 Oct 103 3 Chen chen@school.example 205 3 Nov 103 2 Ben ben@school.example",
             "* Paper only. The library keeps five loans. How often does Asha’s email appear here?"
           ]
         },
@@ -27551,16 +27546,16 @@
             "title": "Data redundancy and inconsistency"
           },
           "coreExplanation": [
-            "Asha’s new email is asha.new@ school.example . Update one old address per step in each design. Stop when all copies are current.",
-            "Flat file · 0 of 4 edited Loan ID Member ID Current email 198 1 asha@ school.example 200 1 asha@ school.example 201 1 asha@ school.example 202 1 asha@ school.example One address stored four times. Member table · 0 of 1 edited Member ID Current email 1 asha@ school.example All four loans use member ID 1 to find this one address.",
+            "Asha’s new email is asha.new@school.example . Update one old address per step in each design. Stop when all copies are current.",
+            "Flat file · 0 of 4 edited Loan ID Member ID Current email 198 1 asha@school.example 200 1 asha@school.example 201 1 asha@school.example 202 1 asha@school.example One address stored four times. Member table · 0 of 1 edited Member ID Current email 1 asha@school.example All four loans use member ID 1 to find this one address.",
             "After one edit, which loans will still give the old address?",
-            "Flat file · 1 of 4 edited Loan ID Member ID Current email 198 1 asha.new@ school.example 200 1 asha@ school.example 201 1 asha@ school.example 202 1 asha@ school.example Conflicting addresses · 3 still old. Member table · 1 of 1 edited Member ID Current email 1 asha.new@ school.example All four loans use member ID 1 to find this one address.",
+            "Flat file · 1 of 4 edited Loan ID Member ID Current email 198 1 asha.new@school.example 200 1 asha@school.example 201 1 asha@school.example 202 1 asha@school.example Conflicting addresses · 3 still old. Member table · 1 of 1 edited Member ID Current email 1 asha.new@school.example All four loans use member ID 1 to find this one address.",
             "Data inconsistency means the stored facts disagree. Loans 198 and 200 now give different current addresses for Asha.",
-            "Flat file · 2 of 4 edited Loan ID Member ID Current email 198 1 asha.new@ school.example 200 1 asha.new@ school.example 201 1 asha@ school.example 202 1 asha@ school.example Conflicting addresses · 2 still old. Member table · 1 of 1 edited Member ID Current email 1 asha.new@ school.example All four loans use member ID 1 to find this one address.",
+            "Flat file · 2 of 4 edited Loan ID Member ID Current email 198 1 asha.new@school.example 200 1 asha.new@school.example 201 1 asha@school.example 202 1 asha@school.example Conflicting addresses · 2 still old. Member table · 1 of 1 edited Member ID Current email 1 asha.new@school.example All four loans use member ID 1 to find this one address.",
             "201 and 202 still show the old address. Loan 201 is open: copy 101 is still out. Where would its reminder go?",
-            "Flat file · 3 of 4 edited Loan ID Member ID Current email 198 1 asha.new@ school.example 200 1 asha.new@ school.example 201 1 asha.new@ school.example 202 1 asha@ school.example Conflicting addresses · 1 still old. Member table · 1 of 1 edited Member ID Current email 1 asha.new@ school.example All four loans use member ID 1 to find this one address.",
+            "Flat file · 3 of 4 edited Loan ID Member ID Current email 198 1 asha.new@school.example 200 1 asha.new@school.example 201 1 asha.new@school.example 202 1 asha@school.example Conflicting addresses · 1 still old. Member table · 1 of 1 edited Member ID Current email 1 asha.new@school.example All four loans use member ID 1 to find this one address.",
             "One missed copy is enough. Which loan still has the old address?",
-            "Flat file · 4 of 4 edited Loan ID Member ID Current email 198 1 asha.new@ school.example 200 1 asha.new@ school.example 201 1 asha.new@ school.example 202 1 asha.new@ school.example All four copies agree again. Member table · 1 of 1 edited Member ID Current email 1 asha.new@ school.example All four loans use member ID 1 to find this one address.",
+            "Flat file · 4 of 4 edited Loan ID Member ID Current email 198 1 asha.new@school.example 200 1 asha.new@school.example 201 1 asha.new@school.example 202 1 asha.new@school.example All four copies agree again. Member table · 1 of 1 edited Member ID Current email 1 asha.new@school.example All four loans use member ID 1 to find this one address.",
             "Four edits in the flat file, one in the member table. Next, follow the five original loans."
           ]
         },
@@ -27651,9 +27646,9 @@
           },
           "coreExplanation": [
             "Start again with the original email. The new layout inserts a tutor group. The reminder program still reads item 3 as the email address.",
-            "Layout 1 2 3 4 Old 1 Asha asha@ school. example — New 1 Asha 8A asha@ school. example Predict the value the old program will read from the new layout.",
-            "Layout 1 2 3 4 Old 1 Asha asha@ school. example — New 1 Asha 8A asha@ school. example It reads 8A. Each program tied to that position needs checking.",
-            "Layout 1 2 3 4 Old 1 Asha asha@ school. example — New 1 Asha 8A asha@ school. example Ask for SchoolEmail by name. Moving the stored value need not change this request.",
+            "Layout 1 2 3 4 Old 1 Asha asha@school.example — New 1 Asha 8A asha@school.example Predict the value the old program will read from the new layout.",
+            "Layout 1 2 3 4 Old 1 Asha asha@school.example — New 1 Asha 8A asha@school.example It reads 8A. Each program tied to that position needs checking.",
+            "Layout 1 2 3 4 Old 1 Asha asha@school.example — New 1 Asha 8A asha@school.example Ask for SchoolEmail by name. Moving the stored value need not change this request.",
             "Data independence lets the storage layout change while a stable logical interface stays the same. Renaming a requested field may still break the program."
           ]
         },
@@ -31419,17 +31414,17 @@
           },
           "coreExplanation": [
             "Follow the rows from Loan to the four output columns. Predict the next step before revealing it. Returned = FALSE TRUE Data Starting loans Equal totals · paper only",
-            "Loan Loan ID Member ID Fee Returned 201 1 2 FALSE 202 1 4 TRUE 203 2 6 FALSE 204 3 0 TRUE 205 2 3 FALSE",
+            "Loan LoanID MemberID Fee Returned 201 1 2 FALSE 202 1 4 TRUE 203 2 6 FALSE 204 3 0 TRUE 205 2 3 FALSE",
             "Which Member row supplies each name? Use the starting library records.",
-            "INNER JOIN on MemberID Loan ID Member ID Member Name Fee Returned 201 1 Asha 2 FALSE 202 1 Asha 4 TRUE 203 2 Ben 6 FALSE 204 3 Chen 0 TRUE 205 2 Ben 3 FALSE",
+            "INNER JOIN on MemberID LoanID MemberID MemberName Fee Returned 201 1 Asha 2 FALSE 202 1 Asha 4 TRUE 203 2 Ben 6 FALSE 204 3 Chen 0 TRUE 205 2 Ben 3 FALSE",
             "Each matching loan contributes one row. Which rows pass the return test?",
-            "WHERE Returned = FALSE Loan ID Member ID Member Name Fee Returned 201 1 Asha 2 FALSE 203 2 Ben 6 FALSE 205 2 Ben 3 FALSE",
+            "WHERE Returned = FALSE LoanID MemberID MemberName Fee Returned 201 1 Asha 2 FALSE 203 2 Ben 6 FALSE 205 2 Ben 3 FALSE",
             "Keep each member’s ID alongside the name. Which fees belong together?",
-            "GROUP BY MemberID, MemberName Member ID Member Name Fees in this group 1 Asha 2 2 Ben 6, 3",
+            "GROUP BY MemberID, MemberName MemberID MemberName Fees in this group 1 Asha 2 2 Ben 6, 3",
             "Count the fees in each group and add them. A recorded zero counts as a loan.",
-            "COUNT(*) and SUM(Fee) · before sorting Member ID Member Name Loan Count Total Fee 1 Asha 1 2 2 Ben 2 9",
+            "COUNT(*) and SUM(Fee) · before sorting MemberID MemberName LoanCount TotalFee 1 Asha 1 2 2 Ben 2 9",
             "Sort by the largest total first. If totals match, which member comes first?",
-            "ORDER BY SUM(Loan.Fee) DESC, Member.MemberID ASC Member ID Member Name Loan Count Total Fee 2 Ben 2 9 1 Asha 1 2",
+            "ORDER BY SUM(Loan.Fee) DESC, Member.MemberID ASC MemberID MemberName LoanCount TotalFee 2 Ben 2 9 1 Asha 1 2",
             "TotalFee decreases. If totals match, the smaller MemberID comes first."
           ]
         },
@@ -46678,8 +46673,12 @@
   ],
   "assets": [
     {
+      "path": "web/assessments/figures/er-sectionCheck.svg",
+      "sha256": "7fe1d76bf926976630b36052f9cb3ca1fd38a1678d03784435f14398bb46290b"
+    },
+    {
       "path": "web/assessments/figures/logic-sectionCheck.svg",
-      "sha256": "9c50624f2c820c1792b88b90969cc1faafd3c1de5625da8f41c327e62ee402fe"
+      "sha256": "101db3250d3b35331c96558715db0354da42ff01a9bef7251ba46664df8422c4"
     },
     {
       "path": "web/assets/past-paper-questions/e064-ms-1.png",
@@ -47119,11 +47118,11 @@
     },
     {
       "path": "web/course-v3/section-11/media/count-positive.svg",
-      "sha256": "f07aba54319c18325241e244148ef74abc2919203a583cad700bbd6759ea4523"
+      "sha256": "b960f31f07d0489fd36914ec51d2469d394ff4c464667efc6b4f79282cf323f9"
     },
     {
       "path": "web/course-v3/section-11/media/warning-stream.svg",
-      "sha256": "34535908676063d91dd888060e549c3dee7f99038e555263bb9dab83784491b4"
+      "sha256": "2f8970f9aeb58f8ae8665b53611a6cb9b42246c00de0260589f7d825de19eafd"
     },
     {
       "path": "web/course-v3/section-11/papers/9618_s23_in_21-p4-158-349.png",
@@ -47283,19 +47282,19 @@
     },
     {
       "path": "web/course-v3/section-12/media/batch-orders.svg",
-      "sha256": "23979c60f0bd86ae6279c3f824fb4d96741d71c1d47e7573994fdc686b38103f"
+      "sha256": "ea84ee0f1808a2a74c2bbbcb82abe1b0bde4826f152880690bc1b5f75b01c08a"
     },
     {
       "path": "web/course-v3/section-12/media/booking-states.svg",
-      "sha256": "260d544a501fc6ed30bf6af59ef714f1af8f4c4c93484106d5a667e78baddce0"
+      "sha256": "addbe068d582fddc2b7b69bb477b88646681a2b0caaa72af5824bad2e5c5dbc6"
     },
     {
       "path": "web/course-v3/section-12/media/booking-structure.svg",
-      "sha256": "b3ccab79d3ce18f85e1ba8351e0bfea9deccbca0404ad8ab218bcd8aaf8e8c25"
+      "sha256": "ae6801403b9791327465689905090a16200bdb93af6cc62ca61fc0e7cb80dcae"
     },
     {
       "path": "web/course-v3/section-12/media/order.svg",
-      "sha256": "510d45de8dd678e45ffea8e5f68bd1ca5f29edc40e45f7821ead5ba95f68cd2f"
+      "sha256": "25335b4ae0e18ad17803d8e65c3db436a7e053469819420c9a9b13d7f1b1335b"
     },
     {
       "path": "web/course-v3/section-12/media/structure-couples.svg",
@@ -47303,7 +47302,7 @@
     },
     {
       "path": "web/course-v3/section-12/media/upload-states.svg",
-      "sha256": "df80171a43248b5bfad09320c42aa6311193f221773ac0727b2e58ac32d041e2"
+      "sha256": "e02953df96fc9acddf01e226cde0f738d2d5bca80bdd63a4c101ae63d3a82d7e"
     },
     {
       "path": "web/course-v3/section-12/papers/9618_s24_in_22-p2-397-700.png",
@@ -47431,7 +47430,7 @@
     },
     {
       "path": "web/course-v3/section-2/deck.css",
-      "sha256": "a1f6b855159703486d9c33924d1d3b9a61559822dcbdec24a3e6e6142a1bed4c"
+      "sha256": "6bf22e7be53d789507e19c861d51b213a63f8125aade882e077a4a5fb1505df2"
     },
     {
       "path": "web/course-v3/section-2/deck.js",
@@ -47443,15 +47442,15 @@
     },
     {
       "path": "web/course-v3/section-2/hardware-photos.js",
-      "sha256": "e90c143061a59076979d4bce0c2a2eb87aea8e2629123636251767af06913caf"
+      "sha256": "9774b6cc414fe87615648d8fbf21149acf9c2992d63616bae9d6c8a4c031508c"
     },
     {
       "path": "web/course-v3/section-2/internet.css",
-      "sha256": "d19ea26cdb724633254a10b835bee70636816b6650762d4632e27ed6b6c56f88"
+      "sha256": "77291bb52bd5d1eeac928f29e674a91f3886a992d1fa225afb06bb3c1a46781f"
     },
     {
       "path": "web/course-v3/section-2/internet.js",
-      "sha256": "7fe65156e8d03348d11078581ad712f20ad414396876e51493476598cdc2d41d"
+      "sha256": "2ffc76e41f6ea1df5fe3afbf66fa69c9738509c47b4f889ddd8afc6c52c2dafb"
     },
     {
       "path": "web/course-v3/section-2/media/bridge-hardware.webp",
@@ -47503,23 +47502,23 @@
     },
     {
       "path": "web/course-v3/section-2/models.js",
-      "sha256": "85fd7d51d4a66422bd5ec647b5926cb8565d505cfb3a3f557b53ebad5f6d775b"
+      "sha256": "ae4ad638cfb74c0c4346f7392ebe79c214e5db4a7efa5bf19694db4fd6eea0b2"
     },
     {
       "path": "web/course-v3/section-2/networks-diagrams.js",
-      "sha256": "c0837b00f431a3fb9fcbb01472427f0dbe9c598773ee28d0288124c7cbe6fe1e"
+      "sha256": "ce6199ad9521dc917db9f9cd514c5d48bde4e2d315765d0d80802691e49ad109"
     },
     {
       "path": "web/course-v3/section-2/networks.css",
-      "sha256": "b17e8b1046bc0bcf0c51751fdfd32e23420aea113f0a99c03ea2316a97fd0905"
+      "sha256": "b124577fba21ca3bf8c1fad4e7ddb63328e8d47d35646776764388fa397483b3"
     },
     {
       "path": "web/course-v3/section-2/networks.js",
-      "sha256": "9eb640a3c86cc786a83825aa73d1db1cbd3489c9ea0c690fc70e42ae84e8bca9"
+      "sha256": "05442b250bc88b10312f8ebb2424f77d33f93115cf148abc026e3fe10f2ea037"
     },
     {
       "path": "web/course-v3/section-2/papers.js",
-      "sha256": "e4aba61360dc6b760655bb32544b694d4d691b0f614e1101475a142518014221"
+      "sha256": "52d5655d7e8a337e3815c78abcf702db7f68691c4b754e0400cf9de67a31de4a"
     },
     {
       "path": "web/course-v3/section-2/papers/doorbell-ms.png",
@@ -47791,15 +47790,15 @@
     },
     {
       "path": "web/course-v3/section-2/transport-diagrams.js",
-      "sha256": "3c34d4ba9f95be08fef8d8770f917ce711ed51bd7c79cb4e8bae4c1273212273"
+      "sha256": "a27fbc341bec1c912e706411c5eabd597b9b8d61c647a998694703fb7a2607aa"
     },
     {
       "path": "web/course-v3/section-2/transport.css",
-      "sha256": "57cebe142a12d320c69301be3d82b2ae961662f102e36083e8ee81f49f92867f"
+      "sha256": "7a49f59bbe5387e9efe0e7a203d5dcd767f4314e0f4c0fda2c317afb6c1b473b"
     },
     {
       "path": "web/course-v3/section-2/transport.js",
-      "sha256": "3f8127defddc465ed6c3cf3c5b6086ff42f831bdac340bf319ac4f07b91b8085"
+      "sha256": "5106498ca1a4e182695037a4be372f14c86bb26a971d0814e4499d57b349aaed"
     },
     {
       "path": "web/course-v3/section-3/buffers.css",
@@ -47827,19 +47826,19 @@
     },
     {
       "path": "web/course-v3/section-3/hardware.css",
-      "sha256": "98cd8a3c087bf1bfdd910b954f4af3d07b038c32d4c679d915ffe13e87124430"
+      "sha256": "cbf17fcefea41c37f0b27fcb1865e2138d3ba392999cfcf9503c716f44a29f77"
     },
     {
       "path": "web/course-v3/section-3/hardware.js",
-      "sha256": "6ea46f609f6385971b4a901720cc741c3fae4218c0734774135de919b4de3f03"
+      "sha256": "e6a93cf717b12755271bb098ebdd509f9e2f7afc78e6e21f669ebc5f95ee6d86"
     },
     {
       "path": "web/course-v3/section-3/logic.css",
-      "sha256": "e65897fa377a051751ace0ee967e390e2fbd7a34dfa774001ab6b6c3a9187bc8"
+      "sha256": "60e42099ffbc033e75dd61dd25119c928f29bf8f8d08e96195901ab0ef5521c1"
     },
     {
       "path": "web/course-v3/section-3/logic.js",
-      "sha256": "3b08062d7bb87df1bb8cb9691e95eb2f4f92eef44f37d0f919a3e73297123196"
+      "sha256": "efcabe2445c4be9368b118ef650f0f840d2bdde39b09f299963c7279176543a5"
     },
     {
       "path": "web/course-v3/section-3/media/eprom.webp",
@@ -47851,11 +47850,11 @@
     },
     {
       "path": "web/course-v3/section-3/memory-cells.css",
-      "sha256": "f6a2adee020e4c114ae5cc6475c5b25a6f32f1a22d4a62aa1dcc8709dd453778"
+      "sha256": "9fb41b44df23d2f78468efedf3243e3544f8b68f02b161ca459b1a758caa6dcf"
     },
     {
       "path": "web/course-v3/section-3/memory-cells.js",
-      "sha256": "ac49903358515531a4cec63c6c757b0f321fe89ebcb1f43e08270c1c326fe4ba"
+      "sha256": "b59ef4cc5d6b8e173e3fcecec44c358191479c6e6596999660a241c7a687a853"
     },
     {
       "path": "web/course-v3/section-3/papers.js",
@@ -48095,27 +48094,27 @@
     },
     {
       "path": "web/course-v3/section-4/architecture.css",
-      "sha256": "2f9d9044d3da71d126aa3b99d9ce9d590e6997b9974cfe4454682ec7ca4067fc"
+      "sha256": "8fc6a50ce88143ceecc2cbedc69690e86d9ae8af70b968ebbcd43cb2c819584f"
     },
     {
       "path": "web/course-v3/section-4/architecture.js",
-      "sha256": "f0fc5ba15102910378b7c39d478bc06b6f5870e2762ca095963da070895f9857"
+      "sha256": "9dda9c5fa6a2f20c03aed95bf94c33fd0fc94483ca427b1880cd86b2a4bf3b22"
     },
     {
       "path": "web/course-v3/section-4/assembly.css",
-      "sha256": "071b4019adc1d52d10d7ff621969ca23781d727db5e2dde6c54d43f16e573d0e"
+      "sha256": "78af5bd0bce2f59a59403bbff3a15dcc7ecc5a4430a8937f2c1b53b3564e7069"
     },
     {
       "path": "web/course-v3/section-4/assembly.js",
-      "sha256": "bbf96d24083233d1d6d1593ebe6f27898d1c5e7bc6b7135da5a05a899ccd4cb4"
+      "sha256": "b78562cb546985c04d16798958c5d9cb06c850e211f0c8e194217ced8c9557fa"
     },
     {
       "path": "web/course-v3/section-4/bits.css",
-      "sha256": "222116bf149e60b28f6f14a11d5bc463278cb9f6030ba26afa98f86efdcd9076"
+      "sha256": "b9fc9d877a3c097d7f9b7701c97a1078636892c3a7c477d80e65a4d993de8f6e"
     },
     {
       "path": "web/course-v3/section-4/bits.js",
-      "sha256": "6e0cd553dbcc2e50139da400fa32aaf10b27ad335da4b39606e6d2b4cb78696b"
+      "sha256": "138d9b4d35ee169a402b98f50dac009e37ad8fe5e2496fe6c533a9cd127bc4af"
     },
     {
       "path": "web/course-v3/section-4/deck.css",
@@ -48123,11 +48122,11 @@
     },
     {
       "path": "web/course-v3/section-4/deck.js",
-      "sha256": "f104fe4cb9c33da1a3c316aa9df77ef816f2bdbaee1687bb4690d8ba821eb936"
+      "sha256": "2439e79e6a225a4072cc1b8d573425d258ac28e904bc7d4d6685098199e0a97f"
     },
     {
       "path": "web/course-v3/section-4/media/assembly-two-pass.svg",
-      "sha256": "0d6137306fe273772ee4d73d228b359e769affc219b1bc31f0560c91221e201a"
+      "sha256": "8bff6241cba6fb8b64ffefce769112313a5005be70ccc1b381cb2e382b964748"
     },
     {
       "path": "web/course-v3/section-4/media/eniac-national-archives-594262.jpg",
@@ -48151,11 +48150,11 @@
     },
     {
       "path": "web/course-v3/section-4/models.js",
-      "sha256": "cffb5b3a406324250b7d91970b16f0b1073ebc74b7083fa028275e9c08e3c904"
+      "sha256": "e1292a3ce3f141289f583785005d15393d7d0e630f5d38883b33cd159ac2e245"
     },
     {
       "path": "web/course-v3/section-4/papers.js",
-      "sha256": "2cb1e67a69bf68dd2a1d2b54ee9c600de9dffbb3a8d71b4c224820554231d9eb"
+      "sha256": "2dad8d72b79c78f92d04e665f34008615dac2d710ff2841673e7a8a9965cc9a8"
     },
     {
       "path": "web/course-v3/section-4/papers/e029-ms-1.png",
@@ -49223,11 +49222,11 @@
     },
     {
       "path": "web/course-v3/section-8/chapter.css",
-      "sha256": "78684b2c1e2988e5b22df17b1882d04a23c38c5fad84a6f205d0ee64a58e613e"
+      "sha256": "a170c44212ec93e14520460cbaeee35f35a9f26c4caeff8a6afbec951a4201a1"
     },
     {
       "path": "web/course-v3/section-8/concepts.js",
-      "sha256": "dbd3aa533e9bce139805f263dd8baf86ec7004c153f1063ee79d60f54153bfbd"
+      "sha256": "71cb5afb8675e4e41a9ab8fa5c7f74806e17c67fe4fac2999ca2f2d04202fa75"
     },
     {
       "path": "web/course-v3/section-8/dbms-lesson.css",
@@ -49691,19 +49690,19 @@
     },
     {
       "path": "web/course-v3/section-9/media/cold.svg",
-      "sha256": "973664e09e3074d7f9d34fa084f8f666332d08e10cb2ba53b2e9360f3f4511d5"
+      "sha256": "bebdc10472b7c14b23c336ae013881fe498394149efbfa752b9a8d50e462ba90"
     },
     {
       "path": "web/course-v3/section-9/media/height.svg",
-      "sha256": "607b9537c3c30082471e4d4d23dd5f4b5f5215b75b80257e7917adcb090f7f02"
+      "sha256": "ca9337dc0f209d8bf976542920e6671195e69930e1afa355cbb20f184f8f9be1"
     },
     {
       "path": "web/course-v3/section-9/media/refill.svg",
-      "sha256": "a157eb11405137a24b791f7cfa0c5e861f56224aa18dca4fc1abfb6e646f67a1"
+      "sha256": "50abcd6d84cdbb18be65274d0e7727543460dd9d2f46ab213974fd7741b2d6c5"
     },
     {
       "path": "web/course-v3/section-9/media/sumFour.svg",
-      "sha256": "0ff35a2adaa4c48ef75cdb183f8a70003158894e10689157523e740e157bbad3"
+      "sha256": "0cfe0738330eb91094578b1fdc015b85029cba9a1f195c5ceb92028d0110a114"
     },
     {
       "path": "web/course-v3/section-9/media/sumThree.svg",

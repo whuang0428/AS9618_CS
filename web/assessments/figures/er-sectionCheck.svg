@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="534" height="189" viewBox="0 0 356 126" role="img" aria-labelledby="title description">
+  <title id="title">Volunteer and Visit</title>
+  <desc id="description">One volunteer can make many visits. Each visit belongs to one volunteer. The three branches meet Visit, where VolunteerID is the foreign key.</desc>
+  <style>
+    text{font:14px Arial,sans-serif;fill:#172f4e;text-anchor:middle}
+    .entity{fill:#eef7f7;stroke:#172f4e;stroke-width:1.5}
+    .name{font-size:17px;font-weight:bold}
+    .key{font-weight:bold}
+  </style>
+  <rect width="356" height="126" fill="white"/>
+  <rect class="entity" x="2" y="3" width="141" height="120"/>
+  <rect class="entity" x="213" y="3" width="141" height="120"/>
+  <path d="M2 34H143 M213 34H354" stroke="#172f4e"/>
+  <text class="name" x="72.5" y="24">Volunteer</text>
+  <text class="name" x="283.5" y="24">Visit</text>
+  <text class="key" x="72.5" y="56">VolunteerID PK</text>
+  <text class="key" x="283.5" y="56">VolunteerID FK</text>
+  <text x="72.5" y="84">VolunteerName</text>
+  <text class="key" x="283.5" y="84">VisitID PK</text>
+  <text x="72.5" y="111">Phone</text>
+  <text x="283.5" y="111">VisitDate</text>
+  <path class="relationship" d="M143 51H213 M213 40L191 51L213 62" fill="none" stroke="#155e75" stroke-width="2.5"/>
+</svg>

@@ -1,3 +1,37 @@
+.pixel-grid, .vector-badge {
+  display: block;
+  margin: .4em auto;
+}
+.pixel-grid g rect {
+  vector-effect: non-scaling-stroke;
+  stroke: #a3b6aa;
+  stroke-width: 1;
+}
+.pixel-selection {
+  fill: none;
+  stroke: #ffc15c;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+.vector-badge { width: min(100%, 17rem); margin-block: 0; }
+.image-pair {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 5vw, 6rem);
+  margin-bottom: .5em;
+}
+.image-pair figure {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: .4em;
+}
+.image-pair figcaption { color: var(--pine); font-size: .9em; font-weight: 600; }
+.image-pair svg { display: block; margin: 0; }
+.frame table + .bit-row { margin-top: .5em; }
+.visual:has(.vector-badge, .leaf-preview) :is(th,td) { padding-block: .15em; }
+
 .bitmap-lab {
   display: grid;
   gap: clamp(9px, 1.5vh, 17px);
@@ -17,13 +51,16 @@
   font-weight: 600;
 }
 .bitmap-compare {
-  width: min(100%, 99vh, 60rem);
+  width: min(100%, 94vh, 60rem);
   margin-inline: auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(7px, 1.8vw, 26px);
 }
 .bitmap-compare figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .45em;
   font-size: .85em;
   font-weight: 600;
   margin-bottom: 4px;
@@ -35,6 +72,7 @@
   aspect-ratio: 3 / 2;
   border-radius: 4px;
   image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 .bitmap-readout {
   align-items: baseline;
@@ -48,13 +86,35 @@
   .bitmap-settings select, .bitmap-settings button { padding-inline: 6px; }
   .bitmap-readout { justify-content: start; }
 }
+@media (max-width: 380px) {
+  .bitmap-compare figcaption { flex-direction: column; }
+}
 
 .leaf-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 58rem; margin: auto; }
 .leaf-preview figure { margin: 0; text-align: center; font-size: .85em; }
-.leaf-preview canvas { width: 54%; vertical-align: middle; }
-.leaf-preview canvas + canvas { width: 45%; margin-left: 1%; image-rendering: pixelated; }
+.leaf-full, .leaf-crop { display: inline-block; position: relative; width: 54%; vertical-align: middle; }
+.leaf-crop { width: 45%; margin-left: 1%; }
+.leaf-preview canvas { display: block; width: 100%; }
+.leaf-crop canvas { image-rendering: pixelated; }
+/* Outline the central 24 × 16 pixels without writing into the 192 × 128 image. */
+.leaf-full::after {
+  content: '';
+  position: absolute;
+  left: 43.75%; top: 43.75%;
+  width: 12.5%; height: 12.5%;
+  outline: 1px solid white;
+}
+/* The crop starts at (84, 56), so source pixel (96, 64) starts at its midpoint. */
+.leaf-crop::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  width: calc(100% / 24); height: calc(100% / 16);
+  box-shadow: 0 0 0 1px white, 0 0 0 2px #172e28;
+}
 .leaf-values { display: block; text-align: center; font-size: .85em; margin-top: .25em; }
 @media (max-width: 680px) {
-  .leaf-preview canvas, .leaf-preview canvas + canvas { width: 100%; margin-left: 0; display: block; }
-  .leaf-preview figcaption { min-height: 2.8em; }
+  .leaf-preview { max-width: 32rem; }
+  .leaf-full, .leaf-crop { width: 100%; margin-left: 0; display: block; }
+  .leaf-preview figcaption { min-height: 1.6em; }
 }

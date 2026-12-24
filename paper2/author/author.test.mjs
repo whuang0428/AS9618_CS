@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {load,prepareChapter} from '../build.mjs';
 import {segments} from '../segments.mjs';
+import {teachingDiagram} from '../../scripts/past-paper-teaching-diagrams.mjs';
 import {parcelFlow,transferVisuals} from './illustrations.mjs';
 import s9 from './s9.mjs';
 import s10 from './s10.mjs';
@@ -140,6 +141,38 @@ test('The flowchart key shows examples inside the symbols before the temperature
     assert.ok(graphic.includes('>'+text+'</text>'),text);
   }
   assert.doesNotMatch(graphic,/font-size="[0-9]"/);
+  const sheet=readFileSync(new URL('../media/symbols.svg',import.meta.url),'utf8');
+  assert.doesNotMatch(sheet,/font-size="[0-9]"/);
+  assert.match(sheet,/direction of flow/i);
+});
+
+test('The array flowchart continues at A before counting down to the end',async()=>{
+  const {html}=prepareChapter(await load(10));
+  for(const [part,first,last] of [['input','START','A'],['output','A','END']]){
+    const chart=html.split('id="s10-'+part+'-tip"')[1].split('</svg>')[0];
+    assert.equal(chart.match(/<circle /g)?.length,1);
+    const labels=[...chart.matchAll(/<text [^>]+>([^<]+)<\/text>/g)].map(m=>m[1]);
+    assert.deepEqual(labels.slice(0,2),[first,last]);
+    for(const branch of ['Yes','No'])assert.ok(labels.includes(branch));
+    const edges=chart.split('marker-end="url(#s10-'+part+'-tip)"')[1].split('</g>')[0];
+    assert.equal(edges.match(/<path d="M/g)?.length,6);
+  }
+});
+
+test('Teacher flowcharts centre input and output on the flow lines in all three answers',async()=>{
+  for(const [n,id,name] of [[9,'E071','sentinel-flow'],[10,'E078','reverse-array-flow'],[11,'E092','bounded-input-flow']]){
+    const {lessons}=await load(n);
+    const question=lessons.flatMap(l=>l.pastPaperQuestions??[]).find(q=>q.id===id);
+    const svg=question.solution.find(a=>a.type==='diagram').html;
+    assert.equal(svg,teachingDiagram(name,'paper-'+id));
+    // The two sloping sides must straddle the centre line by equal amounts.
+    const symbols=[...svg.matchAll(/<path d="M([\d.]+),[\d.]+ h(\d+) l-(\d+),[^"]+ Z"\/><text x="(\d+)"/g)];
+    assert.ok(symbols.length,id);
+    for(const [,left,width,slant,centre] of symbols){
+      assert.equal(Number(left)+(width-slant)/2,Number(centre),id);
+    }
+    for(const branch of ['YES','NO'])assert.equal(svg.split('>'+branch+'</text>').length-1,2,id);
+  }
 });
 
 test('Record copies, list updates and stand-alone transfer tasks state the assumptions students need', async()=>{
@@ -193,6 +226,76 @@ test('Module exercises supply the calls and signatures used in their solutions',
   assert.equal(childHeaders.length,3);
   assert.deepEqual(order.code.split('\n'),childHeaders);
   assert.doesNotMatch(order.code,/Member/);
+});
+
+test('Structure charts give each transferred value its own arrow and couple',()=>{
+  const charts={
+    'booking-structure':['↑Seats ↑Price','↓Seats ↓Price ↑Total','↓Total'],
+    order:['↑Quantity ↑UnitPrice','↓Quantity ↓UnitPrice ↑Cost','↓Cost'],
+    'batch-orders':['↑Quantity ↑UnitPrice ↑Member','↓Quantity ↓UnitPrice ↓Member ↑Cost','↓Cost',
+      '↓Quantity ↓UnitPrice ↑Result','↓Quantity ↓UnitPrice ↑Result']
+  };
+  for(const [name,expected] of Object.entries(charts)){
+    const svg=readFileSync(new URL('../media/'+name+'.svg',import.meta.url),'utf8');
+    assert.match(svg,/\.data[^{]*\{[^}]*marker-end:url\(#tip\)/,name);
+    const groups=[...svg.matchAll(/<g class="body">([\s\S]*?)<\/g>/g)];
+    const actual=groups.map(([,body])=>{
+      const paths=[...body.matchAll(/<path class="data" d="([^"]+)"/g)];
+      const circles=[...body.matchAll(/<circle cx="(\d+)" cy="(\d+)"([^>]*)\/>/g)];
+      const labels=[...body.matchAll(/<text [^>]+>([^<]+)<\/text>/g)];
+      assert.equal(paths.length,labels.length,name);
+      assert.equal(circles.length,labels.length,name);
+      return paths.map(([,d],i)=>{
+        // marker-end only draws the arrowhead at the end of the entire path.
+        const line=d.match(/^M(\d+) (\d+) V(\d+)$/);
+        assert.ok(line,name+' '+d);
+        assert.deepEqual(circles[i].slice(1,3),line.slice(1,3),name);
+        const label=labels[i][1];
+        assert.equal(circles[i][3].includes('class="control"'),label==='Member',name+' '+label);
+        return (Number(line[3])>Number(line[2])?'↓':'↑')+label;
+      }).join(' ');
+    });
+    assert.deepEqual(actual,expected,name);
+  }
+});
+
+test('Each state diagram has one initial dot, single circles and directed transitions',async()=>{
+  const {html}=prepareChapter(await load(12));
+  const embedded=id=>[...html.matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/g)].find(([svg])=>svg.includes('id="'+id+'"'))[0];
+  const media=name=>readFileSync(new URL('../media/'+name+'-states.svg',import.meta.url),'utf8');
+  for(const [svg,states,arrows] of [
+    [embedded('s12-lamp-tip'),2,5],
+    [embedded('s12-row-tip'),2,4],
+    [embedded('s12-upload-tip'),3,6],
+    [media('booking'),3,8],
+    [media('upload'),3,9]
+  ]){
+    const radii=[...svg.matchAll(/<circle\b[^>]* r="(\d+)"/g)].map(m=>Number(m[1]));
+    assert.equal(radii.filter(r=>r<=10).length,1);
+    assert.equal(radii.filter(r=>r>10).length,states);
+    assert.match(svg,/marker-end[=:]"?url\(#/);
+    // The initial dot starts the diagram, after the marker definitions and lamp artwork.
+    assert.equal(svg.slice(svg.indexOf('<circle')).match(/<path\b/g).length,arrows);
+  }
+});
+
+test('PIN answer connects every labelled arrow to the states in its table',async()=>{
+  const {lessons}=await load(12);
+  const {solution}=lessons.flatMap(l=>l.pastPaperQuestions??[]).find(q=>q.id==='E100');
+  const svg=solution.find(s=>s.type==='diagram').html;
+  assert.equal(svg,teachingDiagram('pin-states','paper-E100'));
+  const circles=[...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="(\d+)"[^>]*\/>(?:<text [^>]+>(S\d)<\/text>)?/g)];
+  const stateAt=(x,y)=>{
+    const match=circles.find(([,cx,cy,r])=>Math.abs(Math.hypot(x-cx,y-cy)-r)<0.1);
+    assert.ok(match,'Arrow detached at '+x+','+y);
+    return match[4]??'Start';
+  };
+  const rows=[...svg.matchAll(/<path class="connector" d="([^"]+)" marker-end="[^"]+"\/><text [^>]+>([^<]+)<\/text>/g)].map(([,d,label])=>{
+    const [x,y,...rest]=d.match(/[\d.]+/g).map(Number);
+    const end=d.includes('H')?stateAt(rest[0],y):stateAt(rest.at(-2),rest.at(-1));
+    return [stateAt(x,y)+' → '+end,label];
+  });
+  assert.deepEqual(rows,[['Start → S1','START'],...solution.find(s=>s.type==='table').rows]);
 });
 
 test('The upload diagram uses only the five traced transitions, including the Progress loop',async()=>{

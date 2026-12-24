@@ -77,7 +77,7 @@
     slide.onFrame?.(stage.querySelector('.visual'), index);
     if (slide.checkpoints) {
       const stops = slide.checkpoints(experiments.get(slide.sharedRun || slide.id));
-      const current = stops.findLastIndex(([step])=>step <= index);
+      const current = stops.findLastIndex(([step,,activeFrom=step])=>activeFrom <= index);
       tools.querySelector('.step-jumps').innerHTML = stops.map(([step,label], i) =>
         '<button type="button" data-jump="' + step + '" aria-pressed="' + (current === i) + '">' + escape(label) + '</button>'
       ).join('');

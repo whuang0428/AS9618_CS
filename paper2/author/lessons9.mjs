@@ -103,7 +103,7 @@ export default function lessons({S,table,note,compare,trace,lab,write,task,graph
       {...trace('Paid is the amount received (REAL). HasPaid records whether it covers Total (BOOLEAN). Here >= means greater than or equal to. Which test accepts exact payment?',
         'IF Paid >= Total THEN\n    OUTPUT "Paid"\nELSE\n    OUTPUT "Too little"\nENDIF',table(['Paid','Total','Paid > Total','Paid >= Total'],['44.99','45','FALSE','FALSE'],['45.00','45','FALSE','TRUE'],['45.01','45','TRUE','TRUE'])),
         id:'s9-u06--equal',title:'Which branch includes equality?'}),
-    S(7,'Drawing a decision',{html:`<div class="split"><div><p>A sensor reads a temperature, tests whether it is below zero and displays a message. Sketch the symbols for these actions. Which one needs two exits?</p>
+    S(7,'Drawing a decision',{html:`<div class="split"><div><p>A sensor measures temperature. The program tests whether it is below zero and displays a message. Sketch the symbols for these actions. Which one needs two exits?</p>
       <p>The rectangle shows the earlier metres calculation. Does this temperature test need a calculation?</p></div>${symbols}</div>`},
       note('Use a diamond for the condition. Label both exits. Show exactly one output on each possible path. Trace 0 and −1 to check where zero goes.',
       graphic('cold.svg','Flowchart for a temperature test with Frost and Clear outputs.'),'Trace both paths')),

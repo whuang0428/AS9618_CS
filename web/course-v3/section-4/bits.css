@@ -3,12 +3,15 @@
 .bit-controls select { max-width:100%; font-weight:500; }
 .bit-shift { display:grid; grid-template-columns:minmax(250px,1.1fr) minmax(250px,1fr); gap:clamp(16px,3vw,45px); align-items:center; }
 .bit-routing { width:100%; display:block; }
-.bit-routing text { text-anchor:middle; font:600 12px ui-monospace,Menlo,monospace; fill:var(--muted); }
-.bit-routing .digit { font-size:18px; fill:var(--ink); dominant-baseline:middle; }
-.bit-box,.edge-box { stroke-width:1.5; stroke:#91a798; fill:#f3f6ec; }
+.bit-routing text { text-anchor:middle; font:600 15px ui-monospace,Menlo,monospace; fill:var(--muted); }
+.bit-routing .bit-label { font:700 15px system-ui,sans-serif; fill:var(--ink); }
+.bit-routing .digit { font-size:20px; fill:var(--ink); dominant-baseline:middle; }
+.bit-box,.edge-box,.lost-box { stroke-width:1.5; stroke:#91a798; fill:#f3f6ec; }
 .edge-box { stroke:#9a4e18; fill:#fff0ca; }
-.bit-wire { stroke:#3f6656; stroke-width:1.8; fill:none; }
-.bit-wire.accented { stroke:#9a4e18; stroke-width:2.7; }
+.lost-box { stroke:#824458; fill:#fae8eb; }
+.bit-wire { stroke:#3f6656; stroke-width:1.9; stroke-linejoin:round; fill:none; }
+.bit-wire.incoming { stroke:#9a4e18; stroke-width:2.7; }
+.bit-wire.discard { stroke:#824458; stroke-width:2.7; }
 .bit-reading { padding:.5em .7em; background:#edf2de; border-left:3px solid #537942; }
 .visual .bit-shift .bit-table {margin:.35em 0;font-size:.87em;}
 .visual .bit-shift .bit-table :is(td,th) {padding:.2em .32em;}
@@ -18,13 +21,14 @@
 .bit-compare :is(th,td):not(:first-child) { text-align:center; }
 .bit-pattern { white-space:nowrap; color:var(--pine); font:600 1.06em ui-monospace,Menlo,monospace; letter-spacing:.08em; }
 .bit-pattern mark { background:#ffe8b2; color:#713807; border-bottom:2px solid #9a4e18; }
-.mask-overview > p { margin:0 0 8px; font-weight:600; }
-.operand-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px 4vw; margin-bottom:16px; }
+.mask-overview,.operand-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px 3vw; margin-bottom:12px; }
 .operand-pair section { display:grid; gap:6px; }
-.byte-strip { display:grid; grid-template-columns: minmax(104px,.32fr) 1fr; align-items:center; gap:.5em; }
-.byte-strip b { font-size:.86em; }
-.byte-strip > div { display:grid; grid-template-columns:repeat(8,1fr); gap:3px; }
-.byte-strip span { color:var(--pine); font:650 1.04em ui-monospace,Menlo,monospace; text-align:center; padding:.25em 0; border:1px solid var(--line); background:#f3f5ed; border-radius:4px; }
+.visual .mask-calc { table-layout:fixed; font-size:.89em; line-height:1.18; }
+.visual .mask-calc :is(th,td) { padding:.14em 0; vertical-align:middle; }
+.visual .mask-calc th:first-child { width:7.6em; padding-left:.35em; white-space:nowrap; }
+.visual .mask-calc :is(th,td):not(:first-child) { text-align:center; font-family:ui-monospace,Menlo,monospace; font-weight:600; }
+.visual .mask-calc tbody tr:last-child > * { border-top:2px solid #638172; }
+.visual .mask-calc .mask-target { color:#713807; background:#ffe8b2; }
 .mask-example { display:flex; flex-wrap:wrap; gap:6px 36px; align-items:baseline; margin-bottom:12px; }
 .visual .mask-example p { margin:0; }
 .device-bench { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(18px,3vw,42px); align-items:center; }
@@ -38,6 +42,9 @@
 .lamp-scenes [data-bus]:not([data-bus="Idle"]) path,.lamp-scenes .powered>path { stroke:#98460d; stroke-width:3; }
 .lamp-scenes .powered .lamp-state { fill:#8e430d; }
 .lamp-note code { display:block; font-size:1.1em; }
+.lamp-note .mask-calc { margin:.4em 0; }
+.visual .lamp-note .mask-calc th:first-child { width:5.8em; }
+.lamp-note:has(.mask-calc) { font-size:.94em; }
 .bit-table { margin-bottom:12px; }
 @media(max-width:760px) {
   .bit-shift { grid-template-columns:1fr; gap:10px; }
@@ -45,8 +52,12 @@
   .device-bench {grid-template-columns:1fr;gap:8px;}
   .lamp-scenes {max-height:225px;}
   .lamp-note code {display:inline-block;margin-right:.5em;}
-  .byte-strip { gap:4px; grid-template-columns:78px 1fr; }
-  .operand-pair { grid-template-columns:1fr; }
+  .mask-overview,.operand-pair { grid-template-columns:1fr; gap:7px; }
+  .visual .mask-calc { font-size:clamp(14px,3.85vw,17px); }
+  .visual .mask-calc th:first-child { width:7em; }
+  .visual:has(.mask-overview,.device-bench) .bit-controls label { display:grid; gap:3px; }
+  .visual:has(.mask-overview,.device-bench) :is(.bit-controls,.mask-overview) { margin-bottom:7px; }
+  .visual:has(.mask-overview,.safety-bench) .mask-calc :is(th,td) { padding-block:.035em; }
   .operand-pair section { gap:3px; }
   .operand-pair h2 { font-size:1em; margin-bottom:2px; }
   .bit-pattern { letter-spacing:0; }
@@ -62,7 +73,7 @@
 .safety-bench .heater-action { margin-top:4px; font-size:.92em; background:#f2f4e9; padding:4px; }
 @media(max-width:760px) {
   .safety-bench { grid-template-columns:1fr; gap:8px; }
-  .safety-wiring { max-height:105px; }
+  .safety-wiring { max-height:100px; }
   .safety-bench .heater-values { font-size:.92em; }
   .safety-bench .heater-action { padding:2px; }
 }

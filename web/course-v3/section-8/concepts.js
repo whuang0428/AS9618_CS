@@ -207,10 +207,10 @@
     note:['Start with the October loan. Name both identifiers.','Member 1 borrowed copy 102 and returned it.','Member 1 also borrowed 101. One member can have several copies.',
       'Copy 102 later went to member 2. Each Loan stores both FKs. Its own LoanID distinguishes later borrowings.'][n]}));
   const edges=[
-    ['Member to Loan','M148 37H232M232 21L202 37L232 53','Each loan has one member. Loan.MemberID can repeat. Find both loans for member 1.'],
-    ['Copy to Loan','M378 37H462M378 21L408 37L378 53','Each loan is for one copy. Loans 202 and 203 both point to copy 102.'],
-    ['Book to Copy','M535 63V143M519 63L535 94L551 63','Copy.BookID points to Book.BookID. Copies 101 and 102 both belong to Atlas.'],
-    ['Member to MemberCard','M75 63V143','MemberCard.MemberID is both PK and FK. It cannot repeat, so a member has at most one current card.']
+    ['Member to Loan','M148 37H232M232 21L202 37L232 53','Each loan has one member. Loan.MemberID can repeat. Find both loans for member 1.','one-to-many'],
+    ['Copy to Loan','M378 37H462M378 21L408 37L378 53','Each loan is for one copy. Loans 202 and 203 both point to copy 102.','one-to-many'],
+    ['Book to Copy','M535 63V143M519 63L535 94L551 63','Copy.BookID points to Book.BookID. Copies 101 and 102 both belong to Atlas.','one-to-many'],
+    ['Member to MemberCard','M75 63V143','MemberCard.MemberID is both PK and FK. It cannot repeat, so a member has at most one current card.','one-to-one']
   ];
   const matches=[
     [['Member.MemberID','Loan.MemberID'],[1,1,'Loan 201'],[1,1,'Loan 202']],
@@ -220,11 +220,11 @@
   ];
   demo('library-er','E–R diagram · the five library tables',
     lead('Read the entity names first. Use the business rules to draw one relationship at a time.'),4,
-    n=>({html:er(610,206,'Library relationships. '+edges.slice(0,n).map(r=>r[0]).join(', '),
+    n=>({html:er(610,206,'Library relationships. '+edges.slice(0,n).map(([name,,,cardinality])=>name+' '+cardinality).join(', '),
       box(2,11,'Member')+box(232,11,'Loan')+box(462,11,'Copy')+box(2,143,'MemberCard')+box(462,143,'Book')+
       edges.slice(0,n).map((r,i)=>link(r[1],i===n-1)).join(''))+
       '<p>'+(n?'<b>'+edges[n-1][0]+'.</b> '+edges[n-1][2]:'A member can make several loans. Each loan has one member. Which end needs a fork?')+'</p>'+
-      (n?table([...matches[n-1][0],'Record'],matches[n-1].slice(1),'compact'):'')+
+      (n?table([...matches[n-1][0].map(field=>field.replace('.','.<wbr>')),'Record'],matches[n-1].slice(1),'compact'):'')+
       read(42,'s8-library-er','Highlight links on the full diagram with keys')}));
   summary('er-summary','One-to-one, one-to-many and many-to-many',
     pairs(['Decision','How to draw and implement it'],[

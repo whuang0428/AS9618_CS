@@ -5,15 +5,16 @@
   const safe = value => String(value ?? '—').replace(/[&<>"']/g, c =>
     ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const word = n => n.toString(2).padStart(8, '0');
-  const h = (unit,id,title,visual) => slides.push({unit,id,title,visual:'<div class="asm">'+visual+'</div>'});
+  const h = (unit,id,title,visual) => slides.push({unit,id,title,visual:'<div class="asm" data-topic="'+id+'">'+visual+'</div>'});
   const prompt = text => '<p class="asm-predict">'+safe(text)+'</p>';
   const caption = text => '<p class="asm-caption">'+safe(text)+'</p>';
-  function table(headers, rows) {
+  function table(headers, rows, active=-1) {
     return '<table class="asm-grid"><thead><tr>'+headers.map(x=>'<th scope="col">'+safe(x)+'</th>').join('')+
-      '</tr></thead><tbody>'+rows.map(cells=>'<tr>'+cells.map(cell=>'<td>'+safe(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+      '</tr></thead><tbody>'+rows.map((cells,index)=>'<tr'+(index===active?' class="asm-active"':'')+'>'+cells.map(cell=>'<td>'+safe(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   }
-  function review(unit,id,title,headers,rows,answer) {
-    h(unit,id,title,table(headers,rows)+'<p class="asm-example"><b>Worked answer</b> '+safe(answer)+'</p>');
+  function review(unit,id,title,headers,rows,answer,diagram) {
+    const explanation=table(headers,rows)+'<p class="asm-example"><b>Worked answer</b> '+safe(answer)+'</p>';
+    h(unit,id,title,diagram?'<div class="ar-summary-pair">'+diagram+'<div>'+explanation+'</div></div>':explanation);
   }
   function task(unit,id,title,marks,question,points,sample,questionHtml='') {
     slides.push({unit,id,title,task:{marks,prompt:question,questionHtml,points,sample}});
@@ -98,48 +99,53 @@
       }).join('');
       const reference=f.reference;
       const operandRow=f.row;
-      const operands=f.pass===2 && operandRow<3?'<div class="asm-operands"><b>'+safe(f.source[operandRow].slice(1).join(' '))+' · operand bits</b>'+
+      const [definition,op,arg]=f.source[operandRow] || [];
+      const lookup=f.pass===2 && Object.hasOwn(f.symbols,arg);
+      const operands=lookup?'<div class="asm-operands"><b>'+safe(f.source[operandRow].slice(1).join(' '))+' · operand bits</b>'+
         [f,reference].map(run=>'<span>Start '+run.origin+' <code>'+run.output[operandRow].word.slice(8)+'</code></span>').join('')+'</div>':'';
       const labels=['START','FIRST','SECOND','TOTAL'];
       const compare=f.recall || f.pass===2;
+      const activeSymbol=f.pass===1?definition:lookup?arg:null;
       const symbols=table(compare?['Label','Start '+f.origin,'Start '+reference.origin]:['Label','Address'],
-        labels.map(label=>compare?[label,f.recall?'?':f.symbols[label],f.recall?'?':reference.symbols[label]]:[label,f.symbols[label]]));
+        labels.map(label=>compare?[label,f.recall?'?':f.symbols[label],f.recall?'?':reference.symbols[label]]:[label,f.symbols[label]]),
+        labels.indexOf(activeSymbol));
       return '<div class="asm-passline"><b>'+safe(f.recall?'Pause · rebuild both columns':f.pass?'Pass '+f.pass:'Before translation')+'</b></div>'+
         '<div class="asm-split asm-listing"><table class="asm-grid asm-code"><thead><tr><th>Addr.</th><th>Source</th><th>Data</th><th>Object word</th></tr></thead><tbody>'+source+'</tbody></table>'+
         '<div class="asm-lookup"><h2>Symbol addresses</h2>'+symbols+operands+'</div></div>'+
         prompt(i===0?'LDD uses FIRST before we reach its definition. Where will pass 1 find its address?':
           f.recall?'Write each label address. Does relocation change the data?':
-          f.pass===1&&f.row===6?'We now know FIRST = '+f.symbols.FIRST+'. Pass 2 can go back and fill this address into LDD.':
-          f.pass===1?'Advance one address. Which lines define labels?':
-          f.source[f.row][1]==='DATA'?'Encode the data value in 16 bits. How does this differ from encoding its address?':
-          f.row===0?'This CPU assigns 8-bit opcodes: LDD 1, ADD 2, STO 3, END 255.':
-          f.row===1?'ADD gives opcode 2. SECOND gives address '+f.symbols.SECOND+'. Read both halves.':
-          f.row===3?'END uses a zero operand.':'Which field changes with the start address?');
+          op==='END' && f.pass===1?'END stops the program when it runs. The assembler still reads the data definitions below it.':
+          op==='END'?'END has no operand. The assembler emits opcode 255 and fills the unused field with zeros.':
+          f.pass===1 && !definition?op+' takes one word. It uses '+arg+' here. Where is '+arg+' defined?':
+          f.message);
     });
 
   slides.at(-1).checkpoints=()=>[[0,'Pass 1'],[8,'Recall'],[9,'Pass 2']];
 
   const figure='media/assembly-two-pass.svg';
+  const diagramSlice=(top,height,style,label)=>
+    '<svg class="'+style+'" viewBox="0 '+top+' 820 '+height+'" role="img" aria-label="'+safe(label)+'"><image width="820" height="1400" href="'+figure+'"/></svg>';
   const slices=[
-    [0,354,'Pass 1','One location per line. FIRST is defined at address 4 and contains 18.'],
-    [360,190,'Pass 2','The first emitted word contains the load opcode and address 4. The data word at address 4 holds 18.'],
-    [548,165,'Relocation','Starting at 10 moves FIRST to 14. LDD encodes address 14 and the data word still holds 18.']
+    [0,354,'Pass 1','This example starts at 0 and uses 18 and 24. Each line takes one word, so FIRST names address 4.'],
+    [360,190,'Pass 2','Reread LDD FIRST. The symbol table gives address 4. Encode LDD 4 at address 0 and store 18 at address 4.'],
+    [548,157,'Relocation','Assemble again at origin 10. LDD now uses address 14. The data word there still holds 18.']
   ];
   const phoneFigure = [
-    table(['Symbol','Address at origin 0'],[['START',0],['FIRST',4],['SECOND',5],['TOTAL',6]]),
-    binaryFields('00000001','00000100'),
-    table(['Origin','FIRST address','Stored value'],[[0,4,18],[10,14,18]])
+    table(['Labelled line','Symbol','Address'],[['START: LDD FIRST','START',0],['FIRST: 18','FIRST',4],['SECOND: 24','SECOND',5],['TOTAL: 0','TOTAL',6]],1),
+    '<p><code>LDD FIRST → LDD 4</code></p>'+binaryFields('00000001','00000100'),
+    table(['Origin','Instruction','Stored value'],[[0,'LDD 4',18],[10,'LDD 14',18]])
   ];
   slides.push({unit:5,id:'assembler-worked-figure',title:'Two-pass assembler worked example',frames:slices.map(([top,height,name,note],index)=>({
-    html:'<div class="asm"><svg class="asm-original" viewBox="0 '+top+' 820 '+height+'" role="img" aria-label="'+safe(name+'. '+note)+'"><image width="820" height="716" href="'+figure+'"/></svg>'+
+    html:'<div class="asm">'+diagramSlice(top,height,'asm-original',name+'. '+note)+
       '<div class="asm-phone-figure"><h2>'+safe(name)+'</h2>'+phoneFigure[index]+'</div>'+
       caption(note)+'<a class="asm-source" href="'+figure+'" target="_blank" rel="noopener">Open the complete worked diagram ↗</a></div>'
   }))});
   review(5,'two-pass-summary','How to explain a two-pass assembler',['Stage','What to write'],[
-    ['Pass 1','Scan each source line, remove unnecessary spaces and record each label with its address in a symbol table. Count each instruction or data word using the stated location rule.'],
-    ['Pass 2','Read the source lines again. Look up each symbolic operand, encode the opcode and resolved operand, and produce machine code for the target processor. The emitted words form the object code.'],
-    ['Explain a forward reference','An instruction can use a label before its definition. The completed table supplies its address on the second pass.']
-  ],'“With origin 10, FIRST is at 14. On pass 2 the assembler replaces FIRST in LDD FIRST with 14 and encodes LDD 14.”');
+    ['Pass 1','Read each line, remove extra spaces and record each label and its address in the symbol table. Here each instruction or data word takes one address.'],
+    ['Pass 2','Read the source again. Look up opcodes in the instruction table and symbolic operands in the completed symbol table. Emit machine instructions and data words as object code.'],
+    ['Forward reference','LDD uses FIRST before its definition. Pass 1 finds its address, so pass 2 can encode the instruction.']
+  ],'At origin 10, FIRST names address 14. The assembler encodes LDD 14 even though the value at that address is 18.',
+  diagramSlice(720,680,'ar-cycle-diagram','Pass 1 records labels and advances the address until no source lines remain. Pass 2 restarts at the first line, resolves symbolic operands and emits a word for each line, including data after END.'));
   task(5,'assembly-relocate-task','A recorder starts at address 30',4,
     'Each line occupies one word. Write the symbol table and the two 8-bit fields of the first instruction. Explain what changes if the same program begins at address 40.',
     ['START = 30 and LEVEL = 32.','Encode LDD as 00000001 and 32 as 00100000.','At origin 40, LEVEL moves to 42 and START moves to 40.','The first instruction now uses address 42. The declared value at LEVEL stays 9.'],
@@ -274,6 +280,20 @@
       'The screen changes only when OUT runs. Check that ACC keeps its number.',
       'END returns control to the operating system. The screen shows a character in each run.'
     ],caption('Uppercase ASCII letters have consecutive codes from A = 65 to Z = 90. B = 66, C = 67.'));
+  // Follow operand resolution, not physical buses. M[a] means the word at address a.
+  function addressPath(mode,step,stages){
+    const labels=[];
+    const body=stages.map(([kind,title,value,at],index)=>{
+      const current=step===at, shown=step>=at?value:'?';
+      labels.push(title+' '+shown);
+      const arrow=index && step>=at?'<i class="asm-transfer"></i>':'';
+      return '<div data-part="'+kind+'"'+(current?' class="asm-current"':'')+'>'+arrow+
+        '<small>'+safe(title)+'</small><code>'+safe(shown)+'</code></div>';
+    }).join('');
+    return '<div class="asm-path" data-mode="'+mode+'" role="img" aria-label="'+safe(labels.join(' → '))+'">'+body+'</div>';
+  }
+  const memoryStage=(address,value,at)=>['memory','M['+(address??'?')+']',value,at];
+  const accumulator=value=>['register','ACC',value,3];
   function ramRows(memory,selected,pointer){
     return '<table class="asm-grid asm-memory"><thead><tr><th>Address</th><th>Stored word</th><th>Read</th></tr></thead><tbody>'+
       Object.entries(memory).map(([a,v])=>'<tr'+(Number(a)===selected?' class="asm-active"':'')+'><td>'+a+'</td><td>'+v+'</td><td>'+
@@ -297,21 +317,28 @@
         'Only LDD reads data memory. Which values will the two instructions copy into ACC?',
         'LDM uses '+value+' directly. LDD reads memory['+location+'] = '+address.acc+'. Compare the two results and try another operand pair.'
       ];
-      return '<div class="asm-split"><div>'+table(['Step','Immediate','Direct'],[
+      return '<div class="asm-paths">'+
+        addressPath('immediate',i,[['operand','Immediate','LDM #'+value,0],accumulator(literal.acc)])+
+        addressPath('direct',i,[['operand','Direct','LDD '+location,0],memoryStage(address.effective,address.memory[location],2),accumulator(address.acc)])+
+        '</div><div class="asm-split"><div>'+table(['Step','Immediate','Direct'],[
         ['Instruction','LDM #'+value,'LDD '+location],
         ['Use operand',i?'Value '+value:'?',i?'Address '+location:'?'],
         ['Data read',i>=2?'None':'—',i>=2?address.memory[address.address]:'—'],
         ['ACC',literal.acc,address.acc]
-      ])+'</div><div><h2>Data memory</h2>'+ramRows(dataWords(address.memory),address.address,false)+'</div></div>'+prompt(notes[i]);
+      ],i)+'</div><div><h2>Data memory · M[address]</h2>'+ramRows(dataWords(address.memory),i===2?address.address:null,false)+'</div></div>'+prompt(notes[i]);
     });
   function addressView(f,i){
     const pointer=f.mode==='indirect';
-    const source=pointer?
-      '<h2>Pointer words</h2>'+ramRows(Object.fromEntries(Object.entries(f.memory).filter(([a])=>Number(a)>=310)),f.pointer==null?null:f.operand,true):
-      '<h2>Address calculation</h2>'+readings([['Base address',f.operand],['IX · offset',f.ix],['Base + IX',i?f.operand+' + '+f.ix:'?']],i===1?2:-1);
     const selected=pointer?f.pointer:f.effective;
-    const operation=pointer?'LDI ':'LDX ';
-    const calculation=pointer?'Read 1 · address':'Base + IX';
+    const sum=f.operand+' + '+f.ix;
+    const source=pointer?
+      '<h2>Pointer words</h2>'+ramRows(Object.fromEntries(Object.entries(f.memory).filter(([a])=>Number(a)>=310)),i===1?f.operand:null,true):
+      '<h2>Address calculation</h2>'+readings([['Base address',f.operand],['IX · offset',f.ix],['Base + IX',i?f.operand+'+'+f.ix+'='+selected:'?']],i===1?2:-1);
+    const path=addressPath(f.mode,i,[
+      ['operand',pointer?'Indirect':'Indexed',(pointer?'LDI ':'LDX ')+f.operand,0],
+      pointer?memoryStage(f.operand,f.pointer,1):['sum','Base + IX',sum,1],
+      memoryStage(selected,f.memory[selected],2),accumulator(f.acc)
+    ]);
     const notes=pointer?[
       'The operand locates a pointer. A pointer holds an address. What is stored at '+f.operand+'?',
       'Read 1 returned the address '+f.pointer+'. What data word will the second read return?',
@@ -323,10 +350,9 @@
       'Read the data at the calculated address. Which value will enter ACC?',
       'ACC now holds '+f.acc+'. Change IX and predict which value the same instruction will load.'
     ];
-    return '<div class="asm-passline"><b><code>'+operation+f.operand+'</code></b><span>'+f.mode+' addressing</span></div>'+
-      '<div class="asm-datapath"><div>'+source+'</div>'+
-      '<div><h2>Data memory</h2>'+ramRows(dataWords(f.memory),i>=2?f.address:null,false)+'</div>'+
-      '<div><h2>Processor</h2>'+readings([[calculation,selected??'?'],[pointer?'Read 2 · data':'Data word',i>=2?f.memory[f.address]:'?'],['ACC',f.acc??'Pending']],i-1)+'</div></div>'+
+    return path+'<div class="asm-datapath"><div>'+source+'</div>'+
+      '<div><h2>Data memory</h2>'+ramRows(dataWords(f.memory),i===2?f.address:null,false)+'</div>'+
+      '<div><h2>Processor</h2>'+readings([[pointer?'Read 1 · address':'Effective address',selected??'?'],[pointer?'Read 2 · data':'Data word',i>=2?f.memory[f.address]:'?'],['ACC',f.acc??'Pending']],i-1)+'</div></div>'+
       prompt(notes[i]);
   }
   lab(6,'indirect-address','Indirect addressing and pointers',
@@ -335,36 +361,39 @@
   lab(6,'indexed-address','Indexed addressing and the effective address',
     [setting('variant','IX · offset',[[0,'2'],[1,'3'],[2,'4']])],c=>modelFrames('addressing',{...c,mode:'indexed'}),addressView);
   lab(6,'score-index','Indexed addressing in an array',
-    [setting('offset','Starting IX',[[0,'0'],[1,'1']])],
+    [setting('offset','IX loaded by LDR',[[0,'0'],[1,'1']])],
     c=>runProgram({source:['LDR #'+c.offset,'LDX 400','LDX 400','INC IX','LDX 400','END'],ix:0,data:{400:72,401:85,402:68},
       predict:'The scores occupy consecutive words. Predict both reads before INC IX. Which instruction moves to the next score?'}),traceView);
   lab(6,'relative-address','Relative addressing with a signed offset',
     [setting('offset','Signed offset',[[-4,'−4'],[3,'+3'],[0,'0']])],
     c=>[0,1,2,3].map(step=>({...c,step})),
     ({offset,step})=>{
-      const base=101, addr=base+offset;
+      const base=101, addr=base+offset, sum=base+(offset<0?' − ':' + ')+Math.abs(offset);
       const words={97:52,101:38,104:16};
       const program={97:'LDD 8',101:'ADD #1',104:'OUT'};
       const notes=[
         'Compare two separate programs. Both use 101 as the reference. Which address does the signed offset select?',
-        '101 '+(offset<0?'−':'+')+' '+Math.abs(offset)+' = '+addr+'. Which program needs to read a data word at this address?',
-        'The load reads a word. The branch puts the calculated address into PC. Predict the next instruction fetched in that program.',
-        'ACC receives '+words[addr]+' in the load example. In the branch example the next fetch starts at '+addr+' and reads '+program[addr]+'.'
+        sum+' = '+addr+'. Which program needs to read a data word at this address?',
+        'The load reads data. The branch updates PC and leaves ACC unchanged. Which instruction will be fetched next?',
+        'The load puts '+words[addr]+' into ACC. The branch selects address '+addr+' for the next fetch of '+program[addr]+'.'
       ];
-      return '<div class="asm-split"><div>'+table(['Step','Load','Branch'],[
-        ['Reference','Base = 101','PC after fetch = 101'],['Target address',step?addr:'?',step?addr:'?'],
+      return '<div class="asm-paths">'+
+        addressPath('relative-load',step,[['sum','Load · base',sum,0],memoryStage(step?addr:null,words[addr],2),accumulator(words[addr])])+
+        addressPath('relative-branch',step,[['sum','Branch · PC',sum,0],['register','PC',addr,2],['fetch','Next fetch',program[addr],3]])+
+        '</div><div class="asm-split"><div>'+table(['Step','Load','Branch'],[
+        ['Reference','Base = '+base,'PC after fetch = '+base],['Target address',step?addr:'?',step?addr:'?'],
         ['At the target',step>=2?'Read '+words[addr]:'—',step>=2?'PC ← '+addr:'—'],
         ['Result',step===3?'ACC ← '+words[addr]:'—',step===3?'Fetch '+program[addr]:'—']
-      ])+'</div><div><h2>Two separate memory maps</h2>'+table(['Address','Load program','Branch program'],
+      ],step)+'</div><div><h2>Two separate memory maps</h2>'+table(['Address','Load program','Branch program'],
         Object.keys(words).map(a=>[a,words[a],program[a]]))+'</div></div>'+prompt(notes[step]);
     });
-  review(6,'addressing-summary','Five addressing modes compared',['Mode','How to find the operand or target'],[
-    ['Immediate','Use the literal supplied in the instruction. LDM #18 loads 18.'],
-    ['Direct','Use the operand as a memory address. LDD 300 loads the contents of address 300.'],
-    ['Indirect','Read the address stored at the operand location. Then read the data from that second address.'],
-    ['Indexed','Add IX to the base operand. Read the word at that calculated address.'],
-    ['Relative','Add the signed displacement in the instruction to the stated reference value. Use the resulting address for the memory access or branch specified.']
-  ],'“Both direct and indexed loads copy a word from memory into ACC. A direct load uses the address in the instruction. An indexed load first adds IX to it.”');
+  review(6,'addressing-summary','Five addressing modes compared',['Mode','How to find the operand or target','Example transfer'],[
+    ['Immediate','LDM #18 supplies a literal. No extra data read is needed.','ACC ← 18'],
+    ['Direct','LDD 300 uses the operand as the data address.','ACC ← M[300]'],
+    ['Indirect','LDI 310 reads a pointer at 310, then reads the word at that address.','ACC ← M[M[310]]'],
+    ['Indexed','LDX 298 adds the contents of IX to the base before reading memory. IX stays unchanged.','ACC ← M[298 + [IX]]'],
+    ['Relative','Add the signed offset to the stated base. A load reads the word there. A branch puts the target address in PC.','ACC ← M[101 − 4]']
+  ],'M[a] means the word at address a. If M[310] = 300 and M[300] = 18, LDI 310 takes two reads to load 18. LDD 300 loads the same value in one read.');
   task(6,'archive-records','Locating three archive records',4,
     'An archive processor starts with IX = 2. Give ACC after each independent load. Then give the address reached by a relative branch whose stated PC base is 90 and whose offset is −3.',
     ['LDM #8 loads 8.','LDI 80 uses M[80] = 83 as the address and loads M[83] = 9.','LDX 80 reads address 82 and loads 83.','90 − 3 gives target address 87.'],
@@ -373,7 +402,7 @@
   h(6,'data-instructions','Data movement instructions',
     table(['Instruction form','Example','What changes'],[
       ['LDM #n','LDM #18','ACC receives the denary literal.'],['LDD address','LDD PRICE','ACC receives the addressed word.'],
-      ['LDI address','LDI 310','Follow a pointer, then load the data word into ACC.'],['LDX address','LDX 298','Load ACC from address + IX.'],
+      ['LDI address','LDI 310','Follow a pointer, then load the data word into ACC.'],['LDX address','LDX 298','Add IX to the base. Load the word at that address into ACC.'],
       ['LDR #n','LDR #2','IX receives the denary literal.'],['MOV register','MOV IX','Copy ACC into IX. ACC keeps its value.'],
       ['STO address','STO TOTAL','Copy ACC to the addressed word.']
     ])+caption('An absolute address is a number. A symbolic address is a label for a location. This model has one general-purpose register (ACC) and one index register (IX).'));
@@ -414,22 +443,17 @@
     const decoded=frames[decode];
     frames.splice(decode,1,
       {...decoded,links:['mdrCir'],active:['MDR','CIR'],message:'Copy LDX 4 into CIR. Which kind of load will the control unit identify?'},
-      {...decoded,links:['cirCu'],active:['CIR','CU'],message:'The control unit decodes an indexed load. Add the operand 4 to IX to predict the address.'});
-    // This view shows IX in the space used for the clock on the fetch page.
-    for(const frame of frames){
-      frame.links=frame.links.filter(link=>link!=='clockCu');
-      if(frame.links.includes('ixAlu')) frame.active.push('CIR');
-    }
+      {...decoded,notation:null,links:['cirCu'],active:['CIR','CU'],message:'The control unit decodes an indexed load. Add the operand 4 to IX to predict the address.'});
     const compared=frames.pop();
     const loaded=frames.at(-1);
     const next=loaded.memory[loaded.pc];
-    function transfer(links,active,change,message){
-      frames.push({...frames.at(-1),links,active,...change,message});
+    function transfer(links,active,change,message,notation=null){
+      frames.push({...frames.at(-1),links,active,...change,message,notation});
     }
-    transfer(['pcMar','marAddress'],['PC','MAR'],{mar:loaded.pc},'LDX is complete. Select the next instruction address. What will happen to PC?');
-    transfer(['incPC'],['PC'],{pc:loaded.pc+1},'MAR still selects address 1. Predict the instruction that will enter MDR.');
-    transfer(['cuControl','dataMdr'],['CU','MDR'],{mdr:next},'MDR has received the new instruction. CIR still holds LDX 4.');
-    transfer(['mdrCir'],['CIR','MDR'],{cir:next},'CIR now holds CMP #42. Which value will be compared with ACC?');
+    transfer(['pcMar','marAddress'],['PC','MAR'],{mar:loaded.pc,address:loaded.pc},'LDX is complete. No interrupt is pending. MAR selects the next instruction. What will happen to PC?',0);
+    transfer(['clockCu','incPC'],['CLOCK','PC'],{pc:loaded.pc+1},'MAR still selects address 1. Predict the instruction that will enter MDR.',1);
+    transfer(['cuControl','dataMdr'],['CU','MDR'],{mdr:next},'MDR has received the new instruction. CIR still holds LDX 4.',2);
+    transfer(['mdrCir'],['CIR','MDR'],{cir:next},'CIR now holds CMP #42. Which value will be compared with ACC?',3);
     transfer(['cirCu'],['CIR','CU'],{},'The control unit decodes an immediate comparison. Predict the zero flag before the ALU compares the values.');
     frames.push({...compared,links:[...compared.links,'cirAlu'],active:[...compared.active,'CIR'],message:'ACC and the literal both equal 42. The ALU sets the zero flag to 1. ACC and IX keep their values.'});
     return frames;
@@ -438,7 +462,7 @@
     indexedLoadAndComparison,
     (f,i)=>window.ProcessorMachine(f,true)+
        prompt(i===0?'IX = 2. When LDX 4 runs, which address will MAR hold and which value will ACC receive?':f.message));
-  slides.at(-1).checkpoints=()=>[[0,'Fetch'],[6,'Index'],[9,'Compare']];
+  slides.at(-1).checkpoints=()=>[[0,'Fetch & decode'],[6,'Index'],[9,'Compare']];
   function indirectComparison(input){
     const [initial,readKey,...rest]=modelFrames('trace',{input,program:'branch'});
     const pointer=readKey.memory[340];
@@ -477,7 +501,7 @@
         f.reason='Prior IX '+before+' · Effective address 70 + '+before+' = '+(70+before)+'. Match M[60]?';
       }
     }
-    selected.at(-1).summary=table(['Key','Addresses read','Final IX'],runs.map((run,i)=>{
+    selected.at(-1).summary=table(['Key','LDX addresses','Final IX'],runs.map((run,i)=>{
       const addresses=run.filter(f=>f.current===13).map(f=>70+f.ix);
       return [searchKeys[i][0],addresses.join(', '),run.at(-1).ix];
     }))+prompt('A missing key would take IX to 2 and read past the list at 72. Where should a bounds check stop the search?');

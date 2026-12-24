@@ -22,6 +22,19 @@
 .asm-encoding code { font-size:1.1em; letter-spacing:.06em; }
 .asm .asm-passline { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; margin:.15em 0 .65em; }
 .asm-passline span { color:var(--asm-muted); font-size:.88em; }
+.asm-paths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,3vw,38px); }
+.asm-path { --path-gap:clamp(22px,3vw,52px); display:flex; gap:var(--path-gap); margin:0 auto .45em; width:100%; max-width:40em; }
+.asm-path > div { flex:1; position:relative; display:grid; text-align:center; border:1px solid #789382; background:#f4f7ef; }
+.asm-path small { font-size:.76em; font-weight:600; color:var(--asm-muted); padding:.1em 0; }
+.asm-path code { font-size:.94em; font-weight:650; padding:.09em 0; }
+.asm-path [data-part="memory"] small { color:#164f61; background:#e3f0f3; border-bottom:1px solid #98b8ba; }
+.asm-path [data-part="register"] { border-radius:6px; }
+.asm-path .asm-current { background:var(--asm-tint); border-color:var(--asm-mark); box-shadow:inset 0 0 0 1px var(--asm-mark); }
+.asm-transfer { position:absolute; width:var(--path-gap); right:calc(100% + 1px); top:50%; transform:translateY(-50%); color:#60796d; height:2px; background:currentColor; }
+.asm-transfer::after { content:""; position:absolute; right:0; top:50%; margin-top:-5px; border-block:5px solid transparent; border-left:8px solid currentColor; }
+.asm-current .asm-transfer { color:#92421c; height:3px; }
+.asm[data-topic="addressing-summary"] tr > :last-child { white-space:nowrap; }
+.asm-datapath .asm-readings td { white-space:nowrap; }
 .asm .asm-listing { grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); }
 .asm-object,.asm-code td,.asm-lines code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-variant-numeric:tabular-nums; }
 .asm .asm-grid .asm-active >td { background:var(--asm-tint); color:#12392c; font-weight:700; }
@@ -59,7 +72,23 @@
   .asm .asm-lines :is(td,th) {padding:.19em .35em;line-height:1.18;}
   .asm .asm-example,.asm .asm-predict { margin-top:.45em; }
 }
+@media(min-width:761px) and (max-width:960px){
+  .asm .asm-datapath { gap:12px; }
+  .asm .asm-datapath .asm-grid :is(td,th) { padding:.25em .28em; }
+  .asm .asm-datapath .asm-readings th { width:auto; }
+}
 @media(max-width:760px){
+  .asm-paths { grid-template-columns:minmax(0,1fr); gap:0; }
+  .asm-path { --path-gap:clamp(12px,4vw,22px); font-size:clamp(13px,4.1vw,17px); margin-bottom:6px; }
+  .asm-paths .asm-path { font-size:clamp(14px,4.1vw,17px); }
+  .asm:has(.asm-paths) .asm-grid :is(td,th) { padding:.15em .23em; }
+  .asm:has(.asm-path) .asm-predict { margin-top:.4em; font-size:.94em; }
+  .asm[data-topic="addressing-summary"] .asm-grid { display:block; overflow-wrap:normal; }
+  .asm[data-topic="addressing-summary"] :is(thead,tbody) { display:block; }
+  .asm[data-topic="addressing-summary"] tr { display:grid; grid-template-columns:36% 64%; }
+  .asm[data-topic="addressing-summary"] th:nth-child(2) { position:absolute; clip-path:inset(50%); }
+  .asm[data-topic="addressing-summary"] td:nth-child(2) { grid-area:2 / 1 / 3 / -1; padding-top:0; }
+  .asm[data-topic="addressing-summary"] .asm-grid td:not(:nth-child(2)) { color:var(--asm-mark); font-weight:650; border:0; }
   .asm .asm-code th:first-child { white-space:nowrap; }
   .asm .asm-listing .asm-lookup { grid-row:1; }
   .asm .asm-state:has(.asm-data) { grid-row:1; }
@@ -80,12 +109,12 @@
   .asm .asm-grid :is(td,th){padding:.25em .32em;}
   .asm .asm-encoding{max-width:100%;}
   .asm .asm-lines :is(td,th),.asm .asm-state :is(th,td) {padding:.29em .21em;font-size:14px;overflow-wrap:normal;}
-  .lesson:has(.asm-lines,.asm-datapath) h1 {font-size:28px;margin-block:5px 7px;}
-  .visual:has(.asm-lines,.asm-datapath) {padding-block:7px;}
-  .visual:has(.asm-lines,.asm-datapath) .frame-tools {margin-top:6px;padding-top:6px;}
-  .visual:has(.asm-lines,.asm-datapath) .frame {margin-top:5px;}
+  .lesson:has(.asm-lines,.asm-path) h1 {font-size:28px;margin-block:5px 7px;}
+  .visual:has(.asm-lines,.asm-path) {padding-block:7px;}
+  .visual:has(.asm-lines,.asm-path) .frame-tools {margin-top:6px;padding-top:6px;}
+  .visual:has(.asm-lines,.asm-path) .frame {margin-top:5px;}
   .asm .asm-split:has(.asm-lines),.asm .asm-datapath {gap:6px;}
-  .asm :is(.asm-state,.asm-datapath) h2,.asm h2:has(+.asm-lines) {font-size:1em;margin-bottom:4px;}
+  .asm :is(.asm-state,.asm-datapath) h2,.asm:has(.asm-paths) h2,.asm h2:has(+.asm-lines) {font-size:1em;margin-bottom:4px;}
   .asm .asm-lines :is(td,th),.asm .asm-state :is(th,td) {padding-block:.16em;line-height:1.12;}
   .asm .asm-state .asm-predict {margin-top:6px;font-size:16px;line-height:1.24;}
   .asm .asm-data,.asm .asm-data+table {margin-top:6px;}

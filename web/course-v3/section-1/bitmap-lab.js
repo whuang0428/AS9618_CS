@@ -33,8 +33,8 @@
       <button type="button" data-bitmap-reset>Reset</button>
     </div>
     <div class="bitmap-compare">
-      <figure><figcaption>Original · 192 × 128</figcaption><img data-bitmap-source alt="Green leaf with diagonal veins, fine teeth and a lighter tip" width="192" height="128"></figure>
-      <figure><figcaption>Encoded bitmap</figcaption><canvas data-bitmap-output role="img" aria-label="Leaf encoded with the selected resolution and colour depth" width="96" height="64"></canvas></figure>
+      <figure><figcaption>Original <span>192 × 128</span></figcaption><img data-bitmap-source alt="Green leaf with diagonal veins, fine teeth and a lighter tip" width="192" height="128"></figure>
+      <figure><figcaption>Encoded <span data-bitmap-size></span></figcaption><canvas data-bitmap-output role="img" aria-label="Leaf encoded with the selected resolution and colour depth" width="96" height="64"></canvas></figure>
     </div>
     <output class="bitmap-readout" data-bitmap-summary aria-live="polite"></output>
   </div>`;
@@ -66,6 +66,7 @@
     const width = root.querySelector('[data-bitmap-width]');
     const depth = root.querySelector('[data-bitmap-depth]');
     const summary = root.querySelector('[data-bitmap-summary]');
+    const size = root.querySelector('[data-bitmap-size]');
     const ctx = output.getContext('2d', { willReadFrequently: true });
 
     function draw() {
@@ -76,13 +77,17 @@
       output.height = model.height;
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(source, 0, 0, model.width, model.height);
+      const image = ctx.getImageData(0, 0, model.width, model.height);
       const palette = palettes.get(model.depth);
       if (palette) {
-        const image = ctx.getImageData(0, 0, model.width, model.height);
         applyPalette(image, palette);
         ctx.putImageData(image, 0, 0);
       }
-      summary.innerHTML = `<strong>${number.format(model.colours)} possible colours</strong><span>Raw pixel data: ${w} × ${model.height} × ${model.depth} = ${number.format(model.bits)} bits (${number.format(model.bytes)} B)</span>`;
+      // All pixels in the source are opaque, so one RGBA word identifies one colour.
+      const used = new Set(new Uint32Array(image.data.buffer)).size;
+      size.textContent = `${w} × ${model.height}`;
+      output.setAttribute('aria-label', `Leaf at ${size.textContent} pixels, ${model.depth} bits per pixel, ${used} colours used.`);
+      summary.innerHTML = `<strong>${number.format(model.colours)} possible colours · ${number.format(used)} used</strong><span>Raw pixel data: ${size.textContent} × ${model.depth} = ${number.format(model.bits)} bits (${number.format(model.bytes)} B)</span>`;
     }
 
     width.onchange = depth.onchange = draw;
@@ -96,9 +101,9 @@
     source.src = leafSource;
   }
 
-  const preview = '<div class="leaf-preview">' + ['Original', 'Lossy preview', 'Difference × 30'].map(label =>
-    '<figure><figcaption>' + label + '</figcaption><canvas width="192" height="128" role="img" aria-label="' + label +
-    ' leaf"></canvas><canvas width="24" height="16" role="img" aria-label="Central crop, ' + label + '"></canvas></figure>'
+  const preview = '<div class="leaf-preview">' + ['Original', 'Preview', 'Error × 30'].map(label =>
+    '<figure><figcaption>' + label + '</figcaption><span class="leaf-full"><canvas width="192" height="128" role="img" aria-label="' + label +
+    ' leaf"></canvas></span><span class="leaf-crop"><canvas width="24" height="16" role="img" aria-label="Central crop, ' + label + ', pixel (96, 64) outlined"></canvas></span></figure>'
   ).join('') + '</div><output class="leaf-values"></output>';
 
   function mountPreview(root) {
@@ -125,11 +130,9 @@
         const ctx = full.getContext('2d');
         ctx.putImageData(image, 0, 0);
         detail.getContext('2d').drawImage(full, 84, 56, 24, 16, 0, 0, 24, 16);
-        ctx.strokeStyle = 'white';
-        ctx.strokeRect(83.5, 55.5, 25, 17);
         return image.data[center + channel];
       });
-      values.textContent = ['Red','Green','Blue'][channel] + ' at (96, 64) · Original ' + colours[0] + ' · Preview ' + colours[1] + ' · Difference × 30 = ' + colours[2];
+      values.textContent = ['Red','Green','Blue'][channel] + ' at (96, 64) · Original ' + colours[0] + ' · Preview ' + colours[1] + ' · Error × 30 = |' + colours[0] + ' − ' + colours[1] + '| × 30 = ' + colours[2];
     };
     source.onerror = () => { values.textContent = 'The leaf could not be loaded.'; };
     source.src = leafSource;

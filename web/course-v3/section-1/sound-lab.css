@@ -1,3 +1,16 @@
+.wave-settings,.wave-key { display:flex; align-items:center; justify-content:center; gap:.65rem; flex-wrap:wrap; margin:.5rem 0; }
+canvas[data-wave] { display:block; width:100%; max-width:46rem; height:clamp(168px,25vh,210px); margin:auto; }
+.visual .sample-times table { table-layout:fixed; font-variant-numeric:tabular-nums; }
+.visual .sample-times :is(th,td) { text-align:center; padding:.45em 0; }
+.visual .sample-times :is(th,td):first-child { width:4.3em; }
+@media(max-width:580px) {
+  canvas[data-wave] { height:168px; }
+  .wave-settings { align-items:end; margin-top:0; }
+  .wave-settings label { display:grid; gap:2px; font-size:15px; }
+  .wave-key,.visual [data-wave-summary] { font-size:15px; }
+  .visual .sample-times table { font-size:clamp(14px,4vw,17px); }
+}
+
 .sound-lab {
   display: grid;
   gap: .65rem;
@@ -50,14 +63,15 @@
 }
 .sound-error-track i { display: block; height: 100%; background: #9c451c; }
 .sound-error-scale { font-size: .81em; margin-top: .23em; color: #546155; }
-.sound-ref-key::before, .sound-sample-key::before {
+.sound-ref-key::before, .sound-sample-key::before, .sound-input-key::before {
   display: inline-block;
   content: '';
   margin-right: .35em;
   vertical-align: middle;
 }
-.sound-ref-key::before { width: 1.1em; border-top: 2px solid #15675a; }
-.sound-sample-key::before { width: .53em; height: .53em; border-radius: 50%; background: #9c451c; }
+.sound-ref-key::before { width: 1.1em; border-top: 2px solid #728b85; }
+.sound-input-key::before { width:.6em; height:.6em; border:2px solid #15675a; border-radius:50%; }
+.sound-sample-key::before { width:.9em; border-top:3px solid #9c451c; }
 .sound-lab canvas {
   display: block;
   width: 100%;
@@ -80,6 +94,6 @@
   .sound-lab-settings { gap: .15rem .35rem; }
   .sound-lab-settings button { padding-inline: .45rem; }
   .sound-lab-settings select { padding-inline: .3rem; }
-  .sound-lab figcaption { font-size: .81rem; }
+  .sound-lab figcaption { font-size: .81rem; column-gap: .55rem; }
   .sound-lab figure { padding-inline: .35rem; }
 }

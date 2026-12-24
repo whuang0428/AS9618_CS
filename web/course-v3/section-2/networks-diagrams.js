@@ -12,7 +12,7 @@
       switch: `<path d="M-26-9l6-6h40l6 6v20h-52z" class="ns-case"/><path d="M-25-8h50" class="ns-line"/>${[-17,-7,3,13].map(v=>`<rect x="${v}" y="1" width="7" height="5" class="ns-port"/>`).join('')}`,
       gateway: '<path d="M-18 0v-20m35 20v-20" class="ns-line"/><rect x="-24" y="-4" width="48" height="17" rx="4" class="ns-case"/><path d="M-17 5h12m17 0h5" class="ns-slot"/><circle cx="3" cy="5" r="2" class="ns-led"/>',
       wap: '<path d="M-18-8q18-16 36 0m-30 6q12-10 24 0m-17 6q5-4 10 0" class="ns-line"/><rect x="-18" y="9" width="36" height="7" rx="3" class="ns-case"/>',
-      router: '<ellipse cy="4" rx="22" ry="10" class="ns-case"/><path d="M-22-3v7c0 13 44 13 44 0v-7" class="ns-case"/><ellipse cy="-3" rx="22" ry="10" class="ns-glass"/><path d="M-12-3h24m-6-3 6 3-6 3m-1-7-4 4 4 4" class="ns-rule"/>',
+      router: '<ellipse cy="4" rx="22" ry="10" class="ns-case"/><path d="M-22-3v7c0 13 44 13 44 0v-7" class="ns-case"/><ellipse cy="-3" rx="22" ry="10" class="ns-glass"/><path d="M-11-6H11M7-9l4 3-4 3M11 0H-11m4-3-4 3 4 3" class="ns-rule"/>',
       printer: '<path d="M-13-6v-15h26v15" class="ns-sheet"/><path d="M-20-7h40l4 5v17h-48V-2z" class="ns-case"/><path d="M-13 9h26v12h-26z" class="ns-sheet"/><path d="M-9 14h14m-14 3h17" class="ns-rule"/><circle cx="16" cy="1" r="2" class="ns-led"/>',
       file: `<path d="M-15-19H5l10 10v29h-30z" class="ns-sheet"/><path d="M5-18v10h10M-9 14H8" class="ns-rule"/>${words(0,3,screen,'ns-file-text')}`,
       cpu: '<rect x="-14" y="-14" width="28" height="28" rx="4" class="ns-case"/><rect x="-8" y="-8" width="16" height="16" rx="2" class="ns-chip"/>'+[-9,0,9].map(v=>`<path d="M${v} -20v6m0 28v6M-20 ${v}h6m28 0h6" class="ns-line"/>`).join(''),
@@ -40,11 +40,12 @@
   function workshop(step) {
     const desks = [42,108,174,240].flatMap(x => [[x,32],[x,112]]);
     const live = step > 0;
-    const wires = live ? desks.map(([x,y])=>link(x,y,289,72)).join('')+link(289,72,394,72,'ns-send') : '';
+    const centre = [141,72];
+    const wires = live ? desks.map(([x,y])=>link(x,y,...centre)).join('')+link(...centre,394,72,'ns-send') : '';
     const devices = desks.map(([x,y],i) => symbol('laptop',x,y,{screen:live ? '' : i === 0 ? 'v2' : 'v1',size:.87})).join('');
     const shared = step === 1 ? symbol('server',398,69)+symbol('file',438,64,{screen:'v2',size:.95})+words(404,111,'Shared file') : step === 2 ? symbol('printer',399,71,{size:1.15})+words(397,113,'Shared printer') : symbol('file',401,58,{screen:'v2'})+words(394,101,'New pattern');
     const title = ['Find the corrected desk.','One updated master copy serves eight desks.','Eight desks can send jobs to one printer.'][step];
-    return picture(138,title,wires+devices+(live ? symbol('switch',289,72,{size:.64}) : '')+shared,title);
+    return picture(138,title,wires+devices+(live ? symbol('switch',...centre,{size:.74}) : '')+shared,title);
   }
   function campuses(step) {
     const wireless = step >= 2, local = step === 0 || step === 4;
@@ -65,15 +66,16 @@
         return `<g data-edge="${side}-${from}-${to}" data-active="${active}">${line}</g>`;
       }
       function node(id, kind, px, py, label, options = {}) {
-        return `<g data-device="${side}-${id}">${symbol(kind,x(px),py,options)}${words(x(px),py+29,label,'ns-short ns-node-label')}</g>`;
+        const labelX = kind === 'wap' ? px+36 : px;
+        return `<g data-device="${side}-${id}">${symbol(kind,x(px),py,options)}${words(x(labelX),py+29,label,'ns-short ns-node-label')}</g>`;
       }
       let body = zone(2,2,320,174,(north?'North':'South')+' campus LAN',!north);
       if (north && wireless) {
-        body += edge('pc','wap',47,55,151,55,true,true)+words(x(99),39,'Wi-Fi','ns-short');
+        body += edge('pc','wap',62,55,139,66,true,true)+words(x(99),39,'Wi-Fi','ns-short');
       } else {
         body += edge('pc','switch',47,55,151,125,north);
       }
-      body += edge('wap','switch',151,55,151,125,north&&wireless);
+      body += edge('wap','switch',151,69,151,125,north&&wireless);
       body += edge('switch',north?'printer':'server',151,125,47,125,north?local:!local);
       body += edge('switch','router',151,125,265,125,!local);
       body += node('pc','laptop',47,55,north?'Laptop A':'PC B',{screen:north?'A':'B',size:.88});
@@ -106,133 +108,170 @@
   // Application messages are addressed to another computer. Physical LAN cables lead to a switch.
   function lanCables(left, right, centre, switchY) {
     const point=[240,switchY];
+    const below = centre && centre[1] > switchY;
     const cableFrom = ([x,y]) => link(x,y,...point,'ns-cable');
     return cableFrom(left)+cableFrom(right)+(centre?cableFrom(centre):'')+
-      symbol('switch',...point,{size:.68})+words(240,switchY+17,'LAN switch','ns-short ns-node-label');
+      symbol('switch',...point,{size:.8})+words(below?323:240,switchY+19,'LAN switch','ns-node-label');
   }
   function message(x1,y1,x2,y2,reply=false) {
     return arrow(x1,y1,x2,y2,reply?'ns-message ns-return':'ns-message');
   }
-  function serviceLegend() {
-    return '<div class="ns-legend"><span><i class="ns-cable-key"></i>Physical LAN cable</span><span><i class="ns-message-key"></i>Logical application message</span></div>';
+  function serviceLegend(linkLabel = 'LAN cable') {
+    return '<div class="ns-legend">' +
+      (linkLabel ? '<span><i class="ns-cable-key"></i>' + linkLabel + '</span>' : '') +
+      '<span><i class="ns-message-key"></i>Request</span><span><i class="ns-message-key ns-reply-key"></i>Reply</span></div>';
   }
-  function servicePicture(height, description, body, caption='') {
-    return picture(height,description,body,caption)+serviceLegend();
+  function servicePicture(height, description, body, caption='', linkLabel) {
+    return '<div class="ns-service">' + picture(height,description,body,caption) + serviceLegend(linkLabel) + '</div>';
   }
   function reservations(step) {
-    const accepted = step > 0;
-    let content = lanCables([57,76],[427,76],[242,72],136);
-    content += symbol('laptop',57,76,{screen:step===2?'12 ✓':'A'})+symbol('server',242,72)+symbol('laptop',427,76,{screen:'B'});
-    content += words(49,108,'Desk A','ns-node-label')+words(332,73,'Server · locker app','ns-short ns-node-label')+words(427,108,'Desk B','ns-node-label');
-    content += symbol('file',215,21,{size:.65})+words(291,21,'Locker 12: '+(accepted?'held':'free'),'ns-short');
-    if (step===0) content += message(85,65,216,65)+words(148,46,'Reserve 12','ns-short');
-    if (step===1) content += arrow(240,47,225,34)+words(324,46,'Update record','ns-short');
-    if (step===2) content += message(216,65,85,65,true)+words(148,46,'Confirmed','ns-short');
-    return servicePicture(165,['Desk A requests a reservation. The server runs the locker app and holds the shared locker list.','The server updates its shared locker list.','The server replies to A through the LAN.'][step],content);
+    let content = lanCables([80,85],[400,85],[240,100],136);
+    content += symbol('laptop',60,78,{screen:step===2?'12 ✓':'A'})+symbol('server',240,78)+symbol('laptop',420,78,{screen:'B'});
+    content += words(55,112,'Desk A')+words(329,78,'Locker server')+words(425,112,'Desk B');
+    content += symbol('file',240,19,{size:.7})+words(329,19,'Locker 12: '+(step?'held':'free'));
+    if (step===0) content += message(80,71,223,71)+words(151,52,'Reserve 12');
+    if (step===1) content += arrow(240,59,240,33,'ns-local')+words(329,46,'Update record');
+    if (step===2) content += message(223,71,80,71,true)+words(151,52,'Confirmed');
+    return servicePicture(169,[
+      'Desk A asks the server to reserve locker 12, currently free.',
+      'The server marks locker 12 as held in its own shared record.',
+      'The server confirms the reservation to Desk A. Desk B has sent no request.'
+    ][step],content);
   }
   function peerRoles(step) {
     const reverse = step === 1, off = step === 2;
-    let content = lanCables([68,76],[409,76],null,136);
-    content += symbol('laptop',68,76,{screen:'A'})+symbol('laptop',409,76,{off,screen:'B'})+
-      words(49,105,'Arun','ns-node-label')+words(426,105,off?'Bea · offline':'Bea','ns-node-label')+
-      symbol('file',34,24,{size:.65})+words(89,24,'Fox photo','ns-short')+symbol('file',367,24,{size:.65})+words(425,24,'Owl photo','ns-short');
-    if (off) content += link(99,65,378,65,'ns-failed')+fault(342,65)+words(224,45,'Owl unavailable','ns-short');
-    else {
-      content += message(reverse?378:100,58,reverse?100:378,58)+words(240,42,reverse?'Bea asks for the fox':'Arun asks for the owl','ns-short');
-      content += message(reverse?100:378,80,reverse?378:100,80,true)+words(240,96,reverse?'Arun supplies fox photo':'Bea supplies owl photo','ns-short ns-node-label');
-    }
-    return servicePicture(165,['Arun requests the owl. Bea provides it.','Bea requests the fox. Arun provides it.','Bea is offline. Her file cannot be retrieved.'][step],content);
+    let content = lanCables([82,95],[398,95],null,139);
+    content += symbol('laptop',68,76,{screen:'A'})+symbol('laptop',412,76,{off,screen:'B'})+
+      words(58,121,'Arun')+words(420,121,off?'Bea offline':'Bea')+
+      symbol('file',25,21,{size:.7})+words(87,21,'Fox photo')+symbol('file',367,21,{size:.7})+words(428,21,'Owl photo');
+    const [from,to] = reverse ? [392,88] : [88,392];
+    content += message(from,67,to,67)+words(240,48,reverse?'Bea asks for the fox':'Arun asks for the owl');
+    if (off) content += fault(359,67)+words(240,98,'No reply');
+    else content += message(to,83,from,83,true)+words(240,100,reverse?'Arun sends the fox':'Bea sends the owl');
+    return servicePicture(172,['Arun requests the owl. Bea provides it.','Bea requests the fox. Arun provides it.','Arun requests the owl. Bea is offline and cannot reply.'][step],content);
   }
   function survey(step) {
-    if (step === 0) {
-      const body = symbol('laptop', 48, 68) + words(48, 109, 'Thin client') +
-        arrow(82, 53, 286, 53) + words(184, 34, 'Send two points') +
-        arrow(286, 83, 82, 83, 'ns-return') + words(184, 104, 'Distance: 5 km') +
-        symbol('server', 337, 65) + words(337, 109, 'Server') +
-        symbol('file', 420, 24) + words(420, 58, 'Map') +
-        symbol('cpu', 420, 98) + words(420, 133, 'CPU');
-      return '<div class="ns-survey-link">' + picture(148, 'The laptop sends two points. The server uses its map and returns 5 km.', body) + '</div>';
+    const connected = step === 0;
+    // The chip identifies the CPU running this app. Both computers have processors.
+    function device(kind, x, label, runsApp, screen = '') {
+      const icon = symbol(kind, x, 51, { screen });
+      if (!runsApp) return words(x, 17, label) + icon;
+      return `<g data-survey-host="${kind}">` + zone(x - 62, 2, 124, 128, label) + icon +
+        symbol('file', x - 46, 88, { size: .5 }) + words(x + 12, 88, 'Stores map') +
+        symbol('cpu', x - 46, 115, { size: .5 }) + words(x + 12, 115, 'Runs app') + '</g>';
     }
-    const pair = local => {
-      const x = local ? 56 : 232;
+    function view(local) {
       const label = local ? 'Thick client' : 'Thin client';
-      const conclusion = local ? 'Local tool still runs' : 'Server cannot reply';
-      const body = link(54, 39, 230, 39, 'ns-failed') + fault(142, 39) +
-        symbol('laptop', 54, 39) + words(54, 76, label) +
-        symbol('server', 231, 38) + words(231, 76, 'Server') +
-        symbol('file', x - 23, 112) + symbol('cpu', x + 23, 112) +
-        words(x, 145, 'Map + CPU');
-      return '<figure><svg viewBox="0 0 290 162" class="ns-svg" role="img" aria-label="' + label +
-        ' disconnected. The map and processing are on the ' + (local ? 'laptop' : 'server') + '.">' + body +
-        '</svg><figcaption>' + (step === 1 ? 'New distance?' : conclusion) + '</figcaption></figure>';
-    };
-    return '<div class="ns-pair ns-survey">' + pair(false) + pair(true) + '</div>';
+      const screen = connected ? '5 km' : step === 1 ? '' : local ? '✓' : '…';
+      const devices = device('laptop', 64, label, local, screen) + device('server', 272, 'Server', !local);
+      const traffic = connected
+        ? message(84, 43, 255, 43) + words(168, 24, '2 points') +
+          message(255, 60, 84, 60, true) + words(168, 79, '5 km')
+        : link(84, 51, 255, 51, 'ns-failed') + fault(169.5, 51) + words(168, 30, 'Link lost');
+      const description = connected
+        ? 'The thin client sends two points. The server uses its stored map to calculate the distance and returns 5 km for display.'
+        : label + ' disconnected. The ' + (local ? 'laptop' : 'server') + ' stores the map and runs the distance app.';
+      const result = local ? 'Local tool still runs' : 'No reply reaches the client';
+      const caption = step === 1 ? 'New distance?' : result;
+      return `<figure><svg viewBox="0 0 336 132" class="ns-svg" role="img" aria-label="${description}">${devices}${traffic}</svg>` +
+        (connected ? '' : `<figcaption>${caption}</figcaption>`) + '</figure>';
+    }
+    if (connected) return '<div class="ns-survey-link">' + view(false) + serviceLegend(false) + '</div>';
+    return '<div class="ns-pair ns-survey">' + view(false) + view(true) + '</div>';
   }
   function provider(server, offline, sent) {
     const peerOff=offline==='peer-b', serverOff=offline==='server';
     const failed=server?serverOff:peerOff;
-    const tx=server?241:418, ty=server?44:94;
-    let body=lanCables([61,94],[419,94],[241,44],139);
-    // Only the dotted overlay changes when the service model changes. All three cables stay connected.
-    const endX=server?213:388, endY=server?49:82;
-    body+=message(89,82,endX,endY);
-    if(sent && !failed) body+=message(endX,endY+12,90,94,true);
-    if(failed) body+=fault(89+0.88*(endX-89),82+0.88*(endY-82));
-    body+=symbol('laptop',61,94,{screen:sent&&!failed?'✓':'A'})+symbol('server',241,44,{off:serverOff,size:.87})+symbol('laptop',419,94,{screen:'B',off:peerOff});
-    body+=words(60,123,'Laptop A','ns-node-label')+words(241,16,serverOff?'Server offline':'Library server','ns-short')+words(419,123,peerOff?'B offline':'Peer B','ns-short ns-node-label');
-    body+=`<g data-map-holder="${server?'server':'peer-b'}">` + symbol('file',tx+25,ty-12,{size:.62}) + words(server?322:409,server?35:50,'Only map','ns-short') + '</g>';
-    const result=sent?(failed?'Request fails':'Map received'):'Predict the response';
-    return servicePicture(167,`The only map is on ${server?'the library server':'Peer B'}. ${result}.`,body,result);
+    // Keep the server below the switch, clear of both peer messages. Going offline leaves the cables in place.
+    let body=lanCables([80,55],[400,55],[240,126],92);
+    body+=symbol('laptop',60,44,{screen:'A'})+symbol('server',240,145,{off:serverOff})+symbol('laptop',420,44,{screen:'B',off:peerOff});
+    body+=words(60,13,server?'Client A':'Peer A')+words(338,133,serverOff?'Server offline':'Library server')+words(420,13,peerOff?'B offline':server?'Laptop B':'Peer B');
+    body+=`<g data-map-holder="${server?'server':'peer-b'}">` + symbol('file',server?282:458,server?159:44,{size:.7}) + words(server?345:419,server?159:83,'Only map') + '</g>';
+    if (sent) {
+      body+=server?message(73,63,223,138):message(80,34,400,34);
+      if (failed) body+=server?fault(197,125):fault(365,34);
+      else body+=server?message(223,155,47,63,true):message(400,48,80,48,true);
+    }
+    const holder=server?'the library server':'Peer B';
+    const result=!sent?'Predict the response':failed?'Request fails · No reply':'Map received from '+holder;
+    return servicePicture(175,`The only map is on ${holder}. ${serverOff?'The server is offline. ':peerOff?'Laptop B is offline. ':''}${sent?'A requests the map. ':''}${result}.`,body,result);
   }
   function cloudResources(step) {
-    let body=zone(250,5,226,134,'Provider’s resource pool',true)+symbol('laptop',58,76,{screen:'Shop'})+words(58,113,'Print shop');
-    if (step<2) {
-      body += [293,337,381,425].map(x=>symbol('cpu',x,72,{size:.77})).join('');
-      body += words(360,114,step===0?'4 processors allocated':'4 processors working','ns-short');
-      body+=arrow(90,62,240,62)+words(164,45,step===0?'Request capacity':'Send designs','ns-short');
-      if(step===1) body+=arrow(240,88,90,88,'ns-return')+words(164,109,'Print files','ns-short');
+    const storage = step === 2;
+    const description = [
+      'The print shop requests processing capacity. The cloud provider allocates four processors.',
+      'The shop sends the designs to the four processors. The provider returns the print files to the shop.',
+      'The shop sends files to the provider for storage.'
+    ][step];
+    let body = zone(248,5,228,134,'Cloud resource pool',true) +
+      symbol('laptop',52,74,{screen:'Shop',size:1.2}) + words(52,113,'Print shop');
+    if (storage) {
+      body += symbol('storage',332,72,{size:1.35}) + symbol('file',390,72) + words(362,114,'Remote storage');
     } else {
-      body+=symbol('storage',332,75,{size:1.35})+symbol('file',390,73,{screen:'File'})+words(360,119,'Remote storage','ns-short')+arrow(90,76,240,76)+words(166,54,'Save files','ns-short');
+      body += [293,339,385,431].map(x => symbol('cpu',x,70,{size:.85})).join('');
+      body += words(362,114,step === 0 ? '4 processors allocated' : '4 processors working');
     }
-    return picture(146,'The print shop obtains a specific cloud resource over its network.',body);
+    body += message(76,64,248,64) + words(162,44,['Request capacity','Send designs','Save files'][step]);
+    if (step === 1) body += message(248,84,76,84,true) + words(162,105,'Print files');
+    return servicePicture(144,description,body,'',false);
   }
   function deployment() {
-    const one = (shared) => {
-      const heading=shared?'Public cloud':'Private cloud';
-      let body=zone(80,8,154,105,shared?'Provider pool':'Dedicated pool',true)+symbol('server',134,66,{size:.95})+symbol('server',188,65,{size:.95});
-      if(shared) body+=symbol('laptop',30,40,{screen:'A',size:.8})+symbol('laptop',30,93,{screen:'B',size:.8})+arrow(52,41,103,56)+arrow(52,91,103,75);
-      else body+=symbol('laptop',30,66,{screen:'A',size:.8})+arrow(52,65,105,65);
-      return `<figure><h2>${heading}</h2><svg viewBox="0 0 242 120" class="ns-svg" role="img" aria-label="${heading}: ${shared?'organisations A and B share provider infrastructure':'the pool serves only organisation A'}.">${body}</svg><figcaption>${shared?'Organisations A and B use one provider’s infrastructure. Each controls access to its files.':'The whole pool serves organisation A. It can be hosted on-site or off-site.'}</figcaption></figure>`;
-    };
-    return `<div class="ns-pair">${one(true)}${one(false)}</div>`;
+    function pool(shared) {
+      const heading = shared ? 'Public cloud' : 'Private cloud';
+      const caption = shared ? 'A and B share infrastructure. Each organisation controls access to its files.'
+        : 'Only organisation A uses this pool. It can be hosted on-site or off-site.';
+      const clients = shared ? [['A',34],['B',86]] : [['A',60]];
+      const body = zone(90,5,149,110,shared ? 'Shared pool' : 'Dedicated pool',true) +
+        symbol('server',137,69) + symbol('server',192,69) +
+        clients.map(([name,y]) => symbol('laptop',29,y,{screen:name}) + link(49,y,90,y,'ns-cable')).join('');
+      return `<figure><h2>${heading}</h2><svg viewBox="0 0 242 120" class="ns-svg" role="img" aria-label="${heading}. ${caption}">${body}</svg><figcaption>${caption}</figcaption></figure>`;
+    }
+    return `<div class="ns-pair ns-cloud-pools">${pool(true)}${pool(false)}</div>`;
   }
   function cloudAccess(remote, outage, checked) {
-    const linkDown=outage==='internet', serviceDown=outage==='service';
-    let body=zone(3,6,208,153,'Shop LAN')+zone(327,6,150,153,'Provider',true);
-    body+=link(46,81,155,52)+link(46,81,155,115,remote?'ns-quiet':'ns-send');
-    body+=link(155,52,401,85,linkDown?'ns-failed':remote?'ns-send':'ns-quiet')+words(268,45,'Internet','ns-short');
-    if(linkDown) body+=fault(266,67);
-    if(checked&&!serviceDown&&!(remote&&linkDown)) body+=remote?arrow(350,78,195,58,'ns-return'):arrow(128,107,76,89,'ns-return');
-    body+=symbol('laptop',43,79,{screen:'Desk'})+symbol('gateway',155,50,{size:.8})+symbol('server',158,110,{size:.82,off:!remote&&serviceDown})+symbol('server',402,80,{off:remote&&serviceDown});
-    body+=words(43,118,'Desk','ns-short')+words(158,145,'Local server','ns-short')+words(402,124,'Remote server','ns-short');
-    const [sx,sy]=remote?[439,72]:[186,100];
-    body+=symbol('file',sx,sy,{size:.7})+words(remote?421:169,remote?44:78,'Order file','ns-short');
-    if(serviceDown) body+=fault(remote?392:149,remote?66:98);
-    return picture(166,`The order is stored on ${remote?'the remote provider':'the shop server'}. ${linkDown?'The internet link is broken.':serviceDown?'The selected service is down.':'Links and service are working.'}`,body);
+    const linkDown = outage === 'internet', serviceDown = outage === 'service';
+    const reached = !remote || !linkDown;
+    const delivered = checked && reached && !serviceDown;
+    const host = remote ? 'off-site public cloud' : 'on-site private cloud';
+    const status = linkDown ? 'The internet link is broken.' : serviceDown ? 'The order service is down.' : 'The network and service work.';
+    const result = !checked ? '' : delivered ? ' The order reaches the desk.' : ' No reply reaches the desk.';
+
+    // Physical links stay in place. Only the off-site exchange passes through the gateway.
+    let body = zone(3,4,250,174,'Shop LAN') + zone(343,4,134,174,'Public cloud',true) +
+      link(70,67,160,67,'ns-cable') + link(51,89,107,130,'ns-cable') +
+      link(220,67,363,67,linkDown ? 'ns-failed' : 'ns-cable') + words(298,39,'Internet') +
+      symbol('laptop',45,65,{screen:'Desk',size:1.25}) + symbol('gateway',190,62,{size:1.25}) + words(190,94,'Gateway') +
+      symbol('server',124,130,{off:!remote && serviceDown}) + words(112,164,'Private cloud') +
+      symbol('server',380,67,{off:remote && serviceDown}) + words(380,101,'Host') + words(410,164,'Off-site');
+    const [x,y] = remote ? [444,67] : [212,130];
+    body += `<g data-order-host="${remote ? 'remote' : 'local'}">` + symbol('file',x,y,{size:.85}) + words(x,y+34,'Order') + '</g>';
+    if (linkDown) body += fault(298,67);
+    if (serviceDown) body += remote ? fault(380,67) : fault(124,130);
+    if (checked && remote) {
+      body += message(70,59,160,59);
+      if (reached) body += message(220,59,363,59);
+      if (delivered) body += message(363,75,220,75,true) + message(160,75,70,75,true);
+    } else if (checked) {
+      body += message(68,89,107,118);
+      if (delivered) body += message(107,143,34,89,true);
+    }
+    return servicePicture(182,`The order is in the ${host}. ${status}${result}`,body,'','Link');
   }
   function backup(reveal) {
-    const moments=[136,277,414];
-    const version=(x,y,n)=>symbol('file',x-10,y,{size:.62})+words(x+15,y,'v'+n,'ns-version');
-    const body=words(53,67,'Working file','ns-short')+words(53,122,'Backup','ns-short')+
-      arrow(111,38,463,38,'ns-time')+moments.map((x,i)=>words(x,17,['14:00','14:10','14:20'][i])+link(x,33,x,44)).join('')+
-      version(136,67,2)+version(277,67,3)+fault(414,66)+words(414,88,'Deleted','ns-short')+
-      arrow(126,83,126,104)+version(136,123,2)+arrow(177,123,386,123)+words(277,108,'Retained copy','ns-short')+
-      (reveal ? version(414,123,2) : words(414,123,'?'));
-    return picture(147, 'Backup at 14:00 from v2. Edit to v3 at 14:10. Working file deleted at 14:20.' +
-      (reveal ? ' Restore v2.' : ' Which version survives?'), body);
+    const version = (x,y,n) => symbol('file',x,y,{size:.8}) + words(x+28,y,'v'+n);
+    const times = ['14:00','14:10','14:20','Recovery'];
+    let body = arrow(119,36,474,36,'ns-time') +
+      [150,240,331,429].map((x,i) => words(x,15,times[i]) + link(x,31,x,42)).join('') +
+      words(58,68,'Working file') + version(140,68,2) + version(230,68,3) +
+      fault(331,68) + words(331,91,'Deleted') +
+      words(58,140,'Backup') + '<rect class="ns-zone" x="119" y="117" width="351" height="46" rx="9"/>' +
+      version(140,140,2) + words(288,140,'Retained copy') + arrow(140,84,140,117,'ns-local');
+    body += reveal ? arrow(419,117,419,84,'ns-return') + version(419,68,2) : words(429,68,'?');
+    return '<div class="ns-service">' + picture(168, 'Backup at 14:00 from v2. Edit to v3 at 14:10. Working file deleted at 14:20.' +
+      (reveal ? ' Restore v2 from the backup.' : ' Which version can be recovered?'), body) + '</div>';
   }
   function hosts() {
-    return picture(111,'Laptop A sends a locally addressed frame carrying a packet to laptop B.',symbol('laptop',54,52,{screen:'A'})+symbol('laptop',425,52,{screen:'B'})+arrow(84,59,396,59)+words(54,91,'Sender')+words(425,91,'Recipient')+`<rect x="145" y="23" width="188" height="43" rx="5" class="ns-envelope"/><rect x="221" y="30" width="100" height="29" rx="3" class="ns-chip"/>`+words(182,44,'To B','ns-short')+words(271,44,'Packet','ns-short')+words(241,88,'Frame on the local link','ns-short'));
+    return picture(111,'Laptop A sends a locally addressed frame carrying a packet to laptop B.',symbol('laptop',54,52,{screen:'A'})+symbol('laptop',425,52,{screen:'B'})+arrow(74,59,405,59)+words(54,91,'Sender')+words(425,91,'Recipient')+`<rect x="145" y="23" width="188" height="43" rx="5" class="ns-envelope"/><rect x="221" y="30" width="100" height="29" rx="3" class="ns-chip"/>`+words(182,44,'To B','ns-short')+words(271,44,'Packet','ns-short')+words(241,88,'Frame on the local link','ns-short'));
   }
-  window.NetworkDiagrams={symbol,words,workshop,campuses,reservations,peerRoles,survey,provider,cloudResources,deployment,cloudAccess,backup,hosts};
+  window.NetworkDiagrams={symbol,words,fault,workshop,campuses,reservations,peerRoles,survey,provider,cloudResources,deployment,cloudAccess,backup,hosts};
 })();

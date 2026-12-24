@@ -54,17 +54,42 @@ const Section2Models = (() => {
     return [frame('Identify what carries the bits', m.carrier, `Scenario: ${scenarios[scenario]}. ${wireless ? 'The signal crosses space rather than a conductor or fibre.' : 'The signal follows an installed cable.'}`, { nodes: m.path, active: [0] }), frame('Follow the signal', m.path.join(' → '), m.strengths, { nodes: m.path, active: [0, 1, 2] }), frame('Check the trade-off', suitable ? 'A plausible candidate for this scenario' : 'Question the fit before choosing this medium', `${m.limits} ${scenario === 'mobile' && medium !== 'radio' ? 'This path does not by itself provide Wi-Fi access to moving tablets.' : ''} A final choice also needs the actual distance, capacity, availability and budget; this is not a measured speed ranking.`, { nodes: m.path, active: [0, 1, 2], suitable })];
   }
 
+  // Untagged Ethernet II, from the first MAC address through the FCS.
+  function ethernetFields(source, destination) {
+    return [
+      { name: 'Destination MAC', value: destination, bytes: 6 },
+      { name: 'Source MAC', value: source, bytes: 6 },
+      { name: 'EtherType', value: '0x0800', bytes: 2 },
+      { name: 'Payload + pad', value: 'IPv4 packet', bytes: '46–1500' },
+      { name: 'FCS', value: 'CRC-32', bytes: 4 }
+    ];
+  }
+
   function ethernetTrace({ mode = 'shared', timing = 'together', backoff = 'different', topic = '' } = {}) {
     choice(mode, ['shared', 'switched'], 'Ethernet link'); choice(timing, ['together', 'later'], 'transmission timing'); choice(backoff, ['different', 'same'], 'backoff outcome');
     const nodes = mode === 'shared' && topic !== 'frames' ? ['A', 'Shared medium', 'B'] : ['A', 'Switch', 'B'];
     const f = (title, line, why, extra = {}) => frame(title, line, why, { nodes, active: [], ...extra });
-    if (topic === 'frames') return [f('Prepare a frame', 'Destination MAC + source MAC + payload + error-check field', 'This is a simplified field list. A link-layer frame carries payload data and addressing for this Ethernet delivery.', { active: [0], fields: ['Destination MAC', 'Source MAC', 'Payload', 'Error check'] }), f('Transmit across the LAN', 'The interface puts the frame onto the link.', 'On a switched LAN, the switch uses the destination MAC address to choose the appropriate outgoing port when it has learned the destination.', { active: [0, 1] }), f('Receive and inspect', 'B checks the destination and the received frame.', 'A damaged frame is discarded. Error detection is not the same as repairing the frame; any recovery depends on the protocols in use.', { active: [2] })];
-    const trace = [f('Make a prediction', mode === 'shared' ? 'A and B share one half-duplex medium.' : 'Each device uses a dedicated full-duplex switch link.', mode === 'shared' ? 'Signals take time to propagate. An idle observation at A does not instantly reveal that B has just started.' : 'Sending and receiving use independent directions. CSMA/CD is not used on these full-duplex links.')];
+    if (topic === 'frames') {
+      const fields = ethernetFields('A', 'B').map(field => field.name);
+      return [
+        f('Prepare a frame', fields.join(' | '), 'This simplified Ethernet II frame carries an IPv4 packet. The frame check sequence (FCS) helps detect errors.', { active: [0], fields }),
+        f('Transmit across the LAN', 'The interface puts the frame onto the link.', 'On a switched LAN, the switch uses the destination MAC address to choose the appropriate outgoing port when it has learned the destination.', { active: [0, 1] }),
+        f('Receive and inspect', 'B checks the destination and the received frame.', 'A damaged frame is discarded. Error detection is not the same as repairing the frame; any recovery depends on the protocols in use.', { active: [2] })
+      ];
+    }
+    const trace = [f('Make a prediction', mode === 'shared' ? 'A and B share one half-duplex medium.' : 'Each device uses a dedicated full-duplex switch link.', mode === 'shared' ? 'Signals take time to propagate. B can sense idle before A’s signal arrives.' : 'Sending and receiving use independent directions. CSMA/CD is not used on these full-duplex links.')];
     if (mode === 'switched') return [...trace, f('Both devices send', 'Separate full-duplex links carry the frames.', 'The two transmissions do not create a shared-medium collision.', { active: [0, 1, 2], collision: false }), f('Forward or queue', 'The switch forwards frames to their destination ports.', 'Output congestion can require buffering or cause drops; that is different from an Ethernet collision.', { active: [0, 1, 2], collision: false })];
     trace.push(f('Carrier sense', 'A listens and starts when its local medium is idle.', 'Carrier sense reduces collisions but cannot remove the propagation delay.', { active: [0] }));
     if (timing === 'later') return [...trace, f('B hears the busy medium', 'B defers instead of transmitting.', 'A’s signal has reached B before B attempts to send.', { active: [0, 1], collision: false }), f('Transmit after the medium becomes idle', 'B sends after A finishes and the required gap has passed.', 'This timing causes no collision. Waiting for a busy medium is different from collision recovery.', { active: [2, 1], collision: false })];
-    trace.push(f('B starts before A’s signal arrives', 'Both devices had observed idle at their own end.', 'The transmissions overlap on the shared medium because propagation is not instantaneous.', { active: [0, 1, 2], collision: true }), f('Detect and announce the collision', 'A would miss the collision. Here both detect it in time.', 'They send a jam signal so all stations notice the collision, then stop. Neither damaged frame is accepted.', { active: [0, 1, 2], collision: true, jam: true }), f('Choose random backoff delays', backoff === 'different' ? 'Illustrative first choices: A = 0 slots, B = 1 slot.' : 'Illustrative first choices: A = 0 slots, B = 0 slots.', 'After the first collision, each independently chooses 0 or 1 slot. After further collisions the range grows up to a limit; random choices need not be different.', { slots: backoff === 'different' ? [0, 1] : [0, 0] }));
-    trace.push(backoff === 'different' ? f('Retry after the selected delays', 'A retries first; B senses A and waits.', 'Once A has finished and the medium is idle, B can transmit. These illustrated choices avoid another overlap.', { active: [0, 1], collision: false, recovered: true }) : f('A second collision is possible', 'Equal choices can produce overlapping retries.', 'Choose fresh backoff values from the expanded range. Random backoff reduces repeated contention; it does not guarantee success on the next attempt.', { active: [0, 1, 2], collision: true, recovered: false }));
+    const slots = backoff === 'different' ? [0, 1] : [0, 0];
+    trace.push(
+      f('B starts before A’s signal arrives', 'Both devices sensed an idle cable at their own end.', 'The transmissions overlap because signals take time to travel.', { active: [0, 1, 2], collision: true }),
+      f('Detect and announce the collision', 'If B’s signal arrived after A finished, A would miss the collision. Here both detect it in time, B first.', 'Each sends a jam signal and stops. Both damaged frames are discarded.', { active: [0, 1, 2], collision: true, jam: true }),
+      f('Choose random backoff delays', `First choices in this example: A = 0 slots, B = ${slots[1]} ${slots[1] ? 'slot' : 'slots'}.`, 'A slot is a unit of delay. Each sender randomly picks 0 or 1 slot after the first collision. Further collisions widen the range up to a limit.', { slots })
+    );
+    trace.push(backoff === 'different'
+      ? f('Retry after the selected delays', 'When B’s delay ends, it senses A’s transmission and waits.', 'B senses an idle cable and waits for the required gap before retrying. This time the frames do not collide.', { active: [0, 1], collision: false, recovered: true })
+      : f('A second collision is possible', 'Both detect the collision again when the signals reach the opposite ends.', 'Each sends a jam signal, stops and chooses a new delay from 0 to 3 slots.', { active: [0, 1, 2], collision: true, recovered: false }));
     return trace;
   }
 
@@ -157,7 +182,7 @@ const Section2Models = (() => {
     return [frame('Identify who can use the service', isPublic ? 'A provider offers a cloud service to multiple customers.' : 'Cloud resources are dedicated to this organisation.', isPublic ? 'Public cloud does not mean everyone can read every customer’s data. Access controls still apply.' : 'This example is a private cloud hosted at school. A private cloud can also be hosted elsewhere.', { nodes, active: [2], failed: -1 }), frame('Follow the dependencies', nodes.join(' → '), 'The school device needs a working route and an available service. The diagram models one service with no redundant route or local cached copy.', { nodes, active: [0, 1, 2], failed: -1 }), frame('Apply the outage', failed >= 0 ? 'The service is unavailable from this device.' : 'The selected service remains reachable.', failed === 2 ? 'The only service instance has failed. Either deployment needs recovery or redundancy to tolerate that failure.' : failed === 1 ? 'The public service is healthy, but this device cannot reach it over the failed internet link.' : failure === 'internet' ? 'The on-site private cloud remains reachable over the working school LAN in this example. A remotely hosted private cloud could still depend on the internet.' : 'The required path and service are available.', { nodes, active: failed >= 0 ? [] : [0, 1, 2], failed, delivered: failed < 0 })];
   }
 
-  return { networkTrace, shortestPath, topologyModel, media, scenarios, mediaTrace, ethernetTrace, streamingTrace, ipv4, ipv6, addressScope, subnetModel, subnetComparison, addressingTrace, dnsTrace, cloudTrace };
+  return { networkTrace, shortestPath, topologyModel, media, scenarios, mediaTrace, ethernetFields, ethernetTrace, streamingTrace, ipv4, ipv6, addressScope, subnetModel, subnetComparison, addressingTrace, dnsTrace, cloudTrace };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = Section2Models;
 if (typeof window !== 'undefined') window.Section2Models = Section2Models;

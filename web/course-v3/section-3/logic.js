@@ -29,7 +29,8 @@
     const cls = bit === undefined ? '' : bit === null ? ' lg-pending' : ' lg-bit-' + bit;
     return '<path class="lg-wire' + cls + '" d="' + d + '"/>';
   }
-  // The inputs of OR-shaped symbols meet their concave edge at x=7, y=±12.
+  // At y=±12 the quadratic input edge is 6.75 units inside an OR-shaped gate.
+  const inlet = (name, x) => x + (['OR', 'NOR', 'XOR'].includes(name) ? 6.75 : 0);
   function gate(name, x, y) {
     let shape;
     if (name === 'NOT') {
@@ -44,17 +45,16 @@
       const cx = { NAND: 54, NOR: 61, NOT: 51 }[name];
       shape += '<circle cx="' + cx + '" cy="0" r="5"/>';
     }
-    return '<g class="lg-gate" transform="translate(' + x + ' ' + y + ')">' + shape + '</g>';
+    return '<g class="lg-gate" data-gate="' + name + '" transform="translate(' + x + ' ' + y + ')">' + shape + '</g>';
   }
   const outlet = { NOT: 56, AND: 49, OR: 56, NAND: 59, NOR: 66, XOR: 56 };
-  const inlet = name => ['OR', 'NOR', 'XOR'].includes(name) ? 7 : 0;
   function singleGate(name, a, b, output) {
     const g = 97, y = 62, unary = name === 'NOT';
     const outputBit = output === null ? '?' : output;
     const signals = unary ? [[a, y, 'A']] : [[a, y - 12, 'A'], [b, y + 12, 'B']];
     let drawing = signals.map(([value, port, text], i) => {
       const sy = unary ? port : i === 0 ? port - 13 : port + 13;
-      return label(5, sy + 5, text + ' ' + value) + wire('M45 ' + sy + ' H68 V' + port + ' H' + (g + inlet(name)), value);
+      return label(5, sy + 5, text + ' ' + value) + wire('M45 ' + sy + ' H68 V' + port + ' H' + inlet(name, g), value);
     }).join('');
     drawing += wire('M' + (g + outlet[name]) + ' ' + y + ' H199', output) + gate(name, g, y) +
       label(205, y + 5, 'Q ' + outputBit);
@@ -167,7 +167,7 @@
   summary(5, 'gates', 'Logic gates: symbols, functions and truth tables',
     '<div class="lg-rules">' + Object.keys(gates).map(n => {
       const unary = n === 'NOT';
-      const shape = wire(unary ? 'M0 29 H31' : 'M0 17 H' + (31 + inlet(n)) + ' M0 41 H' + (31 + inlet(n))) +
+      const shape = wire(unary ? 'M0 29 H31' : 'M0 17 H' + inlet(n,31) + ' M0 41 H' + inlet(n,31)) +
         wire('M' + (31 + outlet[n]) + ' 29 H117') + gate(n,31,29);
       return '<div>' + svg(118,58,n+' symbol',shape) + '<section><h2>' + n + '</h2><p>' + gates[n].rule + '</p></section></div>';
     }).join('') + '</div>',
@@ -255,7 +255,7 @@
     const [x,y,q] = known, shown = v => v === null ? '?' : v;
     const drawing =
       label(2,28,'A '+a) + label(2,92,'B '+b) + label(2,164,'C '+c) +
-      wire('M47 22 H78 V45 H104',a) + wire('M47 86 H78 V69 H104',b) + wire('M47 158 H97',c) +
+      wire('M47 22 H78 V45 H'+inlet('XOR',97),a) + wire('M47 86 H78 V69 H'+inlet('XOR',97),b) + wire('M47 158 H97',c) +
       wire('M153 57 H249 V85 H284',x) + wire('M153 158 H254 V109 H284',y) + wire('M333 97 H360',q) +
       gate('XOR',97,57) + gate('NOT',97,158) + gate('AND',284,97) +
       label(168,47,'X '+shown(x)) + label(168,147,'Y '+shown(y)) + label(365,102,'Q '+shown(q));
@@ -302,7 +302,8 @@
     const top = stage >= 1 ? wire('M25 24 H75 V35 H110 M25 69 H75 V59 H110')+
       gate('AND',110,47)+wire('M159 47 H191')+label(164,33,labels[0]) : '';
     const low = stage >= 2 ? wire('M25 142 H110')+gate('NOT',110,142)+wire('M166 142 H191')+label(170,128,labels[1]) : '';
-    const end = stage >= 3 ? wire('M191 47 H232 V76 H266 M191 142 H236 V100 H266')+
+    const pin = inlet(finalName,259);
+    const end = stage >= 3 ? wire('M191 47 H232 V76 H'+pin+' M191 142 H236 V100 H'+pin)+
       gate(finalName,259,88)+wire('M'+(259+outlet[finalName])+' 88 H357')+label(363,93,outputName) : '';
     return svg(392,176,'Two branches join at the final '+finalName+' gate to give '+outputName,src+top+low+end);
   }
@@ -335,10 +336,11 @@
       'Cover the printed output. Compute your own column first. Compare it with the printed values and write only the row numbers with a mismatch.'))
   });
   function sharedWire(reveal) {
+    const norPin = inlet('NOR',125), xorPin = inlet('XOR',242);
     const drawing = label(2,95,'A') + label(2,146,'B') +
-      wire('M30 90 H88 V97 H132 M30 141 H87 V121 H132 M62 90 V39 H228 V73 H249') +
+      wire('M30 90 H88 V97 H'+norPin+' M30 141 H87 V121 H'+norPin+' M62 90 V39 H228 V73 H'+xorPin) +
       '<circle class="lg-junction" cx="62" cy="90" r="4"/>' +
-      gate('NOR',125,109) + wire('M191 109 H220 V97 H249') + gate('XOR',242,85) +
+      gate('NOR',125,109) + wire('M191 109 H220 V97 H'+xorPin) + gate('XOR',242,85) +
       label(197,99,'J') + wire('M298 85 H336') + label(342,90,'Q');
     return split(svg(376,166,'A wire branches at a dot, supplying both NOR and XOR; B enters NOR',drawing),
       reveal ? panel('Trace both ends of A',formula('J = A NOR B')+formula('Q = A XOR (A NOR B)')) :
@@ -358,15 +360,13 @@
   // Build exactly one term per accepted row. Repeating the named input
   // terminals keeps each signal unambiguous without crossing long wires.
   function rowBranch(values, top, number, join, names) {
-    const y = top + 16;
-    const rowY = [y, y+44, y+89];
     let g = '';
     values.forEach((v,i) => {
-      const yy = rowY[i];
+      // Leave space for adjacent full-size NOT gates without distorting the bubbles.
+      const yy = top + 14 + 50*i;
       g += label(3,yy+5,names[i]);
-      if (!v) g += wire('M24 '+yy+' H43') +
-        '<g transform="translate(0 '+yy+') scale(1 .8) translate(0 '+(-yy)+')">' + gate('NOT',43,yy) + '</g>';
-      const origin = v ? 24 : 99;
+      if (!v) g += wire('M24 '+yy+' H43') + gate('NOT',43,yy);
+      const origin = v ? 24 : 43 + outlet.NOT;
       if (i !== 2) {
         const pinY = top + (i ? 50 : 26);
         g += wire('M'+origin+' '+yy+' H119 V'+pinY+' H141');
@@ -376,7 +376,7 @@
       gate('AND',244,top+66) + wire('M293 '+(top+66)+' H316') + label(296,top+55,'T'+number);
     if (join) {
       const targetY = number === 1 ? 128 : 152;
-      g += wire('M316 '+(top+66)+' H338 V'+targetY+' H363');
+      g += wire('M316 '+(top+66)+' H338 V'+targetY+' H'+inlet('OR',356));
     }
     return g;
   }

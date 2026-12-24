@@ -17,7 +17,7 @@
 
   function gate(x, y, name, highlighted) {
     return `<g transform="translate(${x} ${y})" class="mc-gate ${highlighted?'mc-highlight':''}">`+
-      path('M0 -23 Q28 -26 49 0 Q30 24 0 23 Q11 0 0 -23Z','mc-gate-body')+
+      path('M0 -23 Q30 -23 49 0 Q30 23 0 23 Q13 0 0 -23Z','mc-gate-body')+
       circle(54,0,5,'mc-bubble')+text(23,6,name,'mc-gate-id')+'</g>';
   }
   function switchAt(y, closed, name) {
@@ -36,9 +36,9 @@
       circle(325,134,3.5,'mc-junction')+
       gate(130,89,'A',focus==='a')+gate(239,134,'B',focus==='b');
     circuit += text(211,25,'Feedback from Q','mc-label')+
-      text(203,68,'X','mc-label')+text(309,112,'Q','mc-label')+
-      signal(82,87,s)+signal(116,163,r)+signal(119,65,q)+
-      signal(203,85,x)+signal(309,129,q);
+      text(203,57,'X','mc-label')+text(309,102,'Q','mc-label')+
+      signal(82,87,s)+signal(116,158,r)+signal(120,65,q)+
+      signal(203,76,x)+signal(309,121,q);
     circuit += `<g data-mc-lamp data-level="${q}">`+circle(373,134,14,'mc-lamp')+
       path('M364 125L382 143 M364 143L382 125','mc-filament')+'</g>'+
       path('M373 148V163 M364 163H382 M367 168H379 M370 173H376','mc-ground')+
@@ -124,14 +124,14 @@
 
   function inverter(x, y, flipped) {
     return `<g transform="translate(${x} ${y}) scale(${flipped?-1:1} 1)">`+
-      path('M-18 -16L12 0L-18 16Z','mc-gate-body')+circle(17,0,4.5,'mc-bubble')+'</g>';
+      path('M-18 -16L12 0L-18 16Z','mc-gate-body')+circle(17,0,5,'mc-bubble')+'</g>';
   }
   function sramCore(powered) {
     const q=powered?1:'?',other=powered?0:'?';
     let drawing=wire('q',q,'M173 39H221V101H154')+
       wire('x',other,'M114 101H59V39H133')+
       inverter(151,39,false)+inverter(136,101,true);
-    drawing+=circle(208,39,3,'mc-junction')+text(193,29,'Q = '+q,'mc-label')+
+    drawing+=text(193,29,'Q = '+q,'mc-label')+
       text(88,125,'X = '+other,'mc-label')+
       path('M80 35L88 39L80 43 M191 97L183 101L191 105','mc-direction')+
       text(140,152,'Two cross-coupled inverters','mc-label');

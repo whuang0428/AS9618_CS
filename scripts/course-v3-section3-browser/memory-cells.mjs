@@ -20,6 +20,21 @@ export function memoryChecks(entry) {
       for (const svg of stage.querySelectorAll('svg[viewBox]')) {
         const box = svg.getBoundingClientRect();
         if (!box.width || !box.height) continue;
+        const feedback = svg.querySelector('[data-mc-wire="feedback"]');
+        if (svg.querySelectorAll('.mc-junction').length !== (feedback ? 1 : 0)) {
+          problems.push('Only the Q feedback branch needs a junction dot');
+        }
+        const badges = [...svg.querySelectorAll('.mc-signal rect')];
+        for (const wire of svg.querySelectorAll('.mc-wire')) {
+          const length = wire.getTotalLength();
+          for (let i = 0; i <= length; i++) {
+            const point = wire.getPointAtLength(i);
+            if (badges.some(rect => rect.isPointInFill(point))) {
+              problems.push('Signal label covers wire ' + wire.dataset.mcWire);
+              break;
+            }
+          }
+        }
         const labels = [];
         for (const text of svg.querySelectorAll('text')) {
           const label = text.getBoundingClientRect();

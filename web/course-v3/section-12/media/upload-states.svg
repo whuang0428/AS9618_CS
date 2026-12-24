@@ -1,1 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-label="Upload states: the same event can have different outcomes"><defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#17676f" stroke-width="1.5"/></marker></defs><style>text{font-family:Arial,sans-serif;fill:#18364d}.title{font-size:30px;font-weight:700}.heading{font-size:23px;font-weight:700}.body{font-size:21px}.box{fill:#edf5f7;stroke:#254963;stroke-width:2}.arrow{fill:none;stroke:#17676f;stroke-width:3;marker-end:url(#arrow)}.call{fill:none;stroke:#526b80;stroke-width:3}</style><rect width="1200" height="880" fill="#fbfcfd"/><text x="35" y="48" class="title" text-anchor="start">Upload states: the same event can have different outcomes</text><text x="35" y="90" class="body" text-anchor="start">Start in Ready. Valid is supplied with complete; its conditions are mutually exclusive.</text><circle cx="50" cy="235" r="9" fill="#18364d"/><path d="M65 235 H145" class="arrow"/><rect x="145" y="185" width="260" height="100" rx="6" class="box"/><text x="275" y="219" class="heading" text-anchor="middle">Ready</text><text x="163" y="254" class="body" text-anchor="start">Waiting for start</text><rect x="700" y="185" width="325" height="100" rx="6" class="box"/><text x="862.5" y="219" class="heading" text-anchor="middle">Uploading</text><text x="718" y="254" class="body" text-anchor="start">Waiting for progress / complete</text><rect x="700" y="545" width="325" height="100" rx="6" class="box"/><text x="862.5" y="579" class="heading" text-anchor="middle">Error</text><text x="718" y="614" class="body" text-anchor="start">Waiting for retry / cancel</text><path d="M405 220 H700" class="arrow"/><text x="525" y="198" class="body" text-anchor="start">start</text><path d="M745 185 C670 110 1030 110 960 185" class="arrow"/><text x="827" y="127" class="body" text-anchor="start">progress</text><path d="M700 265 H430 V310 H275 V285" class="arrow"/><text x="310" y="350" class="body" text-anchor="start">complete [Valid = TRUE]</text><path d="M885 285 V545" class="arrow"/><text x="907" y="415" class="body" text-anchor="start">complete</text><text x="907" y="443" class="body" text-anchor="start">[Valid = FALSE]</text><path d="M745 545 V285" class="arrow"/><text x="675" y="458" class="body" text-anchor="start">retry</text><path d="M700 595 H160 V285" class="arrow"/><text x="180" y="569" class="body" text-anchor="start">cancel from Error → Ready</text><path d="M1025 225 H1135 V735 H95 V285 H145" class="arrow"/><text x="360" y="715" class="body" text-anchor="start">cancel from Uploading → Ready</text><path d="M210 185 C105 85 400 85 335 185" class="arrow"/><text x="245" y="127" class="body" text-anchor="start">cancel</text><text x="35" y="795" class="body" text-anchor="start">Unshown state/event combinations are unspecified. Do not assume that they are ignored.</text><text x="35" y="823" class="body" text-anchor="start">Ready is not a terminal state: the next start event can begin another upload.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-labelledby="title desc">
+  <title id="title">Upload states: the same event can have different outcomes</title>
+  <desc id="desc">Start in Ready. Start enters Uploading. Progress stays in Uploading. Complete returns to Ready if Valid is true and enters Error otherwise. Retry returns from Error to Uploading. Cancel from any state leads to Ready.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#17676f"/>
+    </marker>
+  </defs>
+  <style>
+    text{font:27px Arial,sans-serif;fill:#18364d;text-anchor:middle}
+    .title{font-size:32px;font-weight:700;text-anchor:start}
+    .note{font-size:24px;text-anchor:start}
+    .state{fill:#edf5f7;stroke:#17676f;stroke-width:3}
+    .name{font-size:29px;font-weight:700}
+    .edges path{fill:none;stroke:#17676f;stroke-width:3.5;marker-end:url(#tip)}
+  </style>
+  <rect width="1200" height="880" fill="#fbfcfd"/>
+  <text class="title" x="35" y="45">Upload states: the same event can have different outcomes</text>
+  <text class="note" x="35" y="85">Start in Ready. The Complete event supplies Valid, which chooses one of two paths.</text>
+  <circle cx="40" cy="325" r="10" fill="#18364d"/>
+  <circle class="state" cx="242" cy="325" r="100"/>
+  <circle class="state" cx="840" cy="325" r="100"/>
+  <circle class="state" cx="840" cy="660" r="100"/>
+  <text class="name" x="242" y="335">Ready</text>
+  <text class="name" x="840" y="335">Uploading</text>
+  <text class="name" x="840" y="670">Error</text>
+  <g class="edges">
+    <path d="M50 325H142"/>
+    <path d="M322 265Q541 167 760 265"/>
+    <text x="541" y="198">Start</text>
+    <path d="M780 245C700 125 980 125 900 245"/>
+    <text x="840" y="136">Progress</text>
+    <path d="M760 385Q541 493 322 385"/>
+    <text x="541" y="476">Complete [Valid = TRUE]</text>
+    <path d="M900 405V580"/>
+    <text x="1038" y="480">Complete</text>
+    <text x="1038" y="515">[Valid = FALSE]</text>
+    <path d="M780 580V405"/>
+    <text x="724" y="502">Retry</text>
+    <path d="M182 245C102 125 382 125 302 245"/>
+    <text x="242" y="136">Cancel</text>
+    <path d="M740 325H342"/>
+    <text x="541" y="310">Cancel</text>
+    <path d="M740 660H286Q242 660 242 616V425"/>
+    <text x="490" y="644">Cancel</text>
+  </g>
+  <text class="note" x="35" y="810">The model leaves unlisted state and event combinations unspecified.</text>
+  <text class="note" x="35" y="849">An upload can start again from Ready.</text>
+</svg>

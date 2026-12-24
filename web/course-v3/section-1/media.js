@@ -18,11 +18,15 @@
     return `<div class="bit-row">${values.map(value => `<span class="bit">${value}</span>`).join('')}</div>`;
   }
 
-  function pixels(rows, cellSize, label) {
-    const cells = rows.join('').split('').map(value =>
-      `<span style="background:${value === '1' ? '#15675a' : '#f4f7f2'};border:1px solid #c2ccc7;box-sizing:border-box;aspect-ratio:1"></span>`
-    ).join('');
-    return `<div role="img" aria-label="${label}" style="display:grid;grid-template-columns:repeat(${rows[0].length},1fr);width:min(100%,${cellSize * rows[0].length}px);margin:.3rem auto">${cells}</div>`;
+  function pixels(rows, cellSize, label, { paper = '#f4f7f2', highlight = 0 } = {}) {
+    const width = rows[0].length;
+    const cells = rows.map((row, y) => [...row].map((value, x) =>
+      `<rect x="${x}" y="${y}" width="1" height="1" fill="${value === '1' ? '#15675a' : paper}"/>`
+    ).join('')).join('');
+    return `<svg class="pixel-grid" role="img" aria-label="${label}" width="${width * cellSize}" viewBox="0 0 ${width} ${rows.length}">
+      <g>${cells}</g>
+      ${highlight ? `<rect class="pixel-selection" x="${2 * highlight}" y="${highlight}" width="${highlight}" height="${highlight}"/>` : ''}
+    </svg>`;
   }
 
   function swatches(bitsPerPixel) {
@@ -38,14 +42,13 @@
   }
 
   const button = (key, label) => `<button type="button" data-media-action="${key}">${label}</button>`;
-  const controlsStyle = 'display:flex;align-items:center;justify-content:center;gap:.65rem;flex-wrap:wrap;margin:.5rem 0';
-  const chartLegend = '<span><b style="color:#15675a">━</b> Analogue signal</span><span><b style="color:#9e411e">●</b> Stored sample</span>';
+  const chartLegend = '<span><b style="color:#15675a">━</b> Analogue</span><span><b style="color:#15675a">○</b> Reading</span><span><b style="color:#9e411e">━</b> Stored</span>';
   const wavePanel = `
-    <div style="${controlsStyle}"><label>Rate <select data-rate><option value="4">4 Hz</option><option value="8">8 Hz</option><option value="16">16 Hz</option></select></label>
+    <div class="wave-settings"><label>Rate <select data-rate><option value="4">4 Hz</option><option value="8">8 Hz</option><option value="16">16 Hz</option></select></label>
     <label>Resolution <select data-depth><option value="2">2 bits</option><option value="3">3 bits</option></select></label>
     ${button('wave-reset', 'Reset')}</div>
-    <canvas data-wave width="820" height="200" style="display:block;width:100%;max-width:46rem;height:auto;margin:auto" aria-label="One second of a model sound signal and its stored amplitude levels" role="img"></canvas>
-    <div style="${controlsStyle}">${chartLegend}</div>
+    <canvas data-wave aria-label="One second of a model sound signal and its stored amplitude levels" role="img"></canvas>
+    <div class="wave-key">${chartLegend}</div>
     <div style="text-align:center;font-variant-numeric:tabular-nums" data-wave-summary aria-live="polite"></div>`;
 
   function mountWave(root) {
@@ -54,18 +57,41 @@
     const canvas = root.querySelector('[data-wave]');
     const summary = root.querySelector('[data-wave-summary]');
     const pen = canvas.getContext('2d');
-    const x = time => 34 + time * 749;
-    const y = amplitude => 159 - amplitude * 135;
     const reference = models.samplingModel(64, 8).samples;
     function draw() {
+      const width = canvas.clientWidth, height = canvas.clientHeight;
+      if (!width || !height) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      pen.scale(dpr, dpr);
+      const x = time => 34 + time * (width - 75);
+      const y = amplitude => height - 26 - amplitude * (height - 52);
       const signal = models.samplingModel(Number(rate.value), Number(depth.value));
-      pen.clearRect(0, 0, canvas.width, canvas.height);
+      const maxLevel = signal.levels - 1;
+      pen.font = '13px monospace';
       pen.lineWidth = 1;
       pen.strokeStyle = '#b6c6be';
-      for (let level = 0; level < signal.levels; level++) {
-        const row = y(level / (signal.levels - 1));
+      for (let level = 0; level <= maxLevel; level++) {
+        const row = y(level / maxLevel);
         pen.beginPath(); pen.moveTo(x(0), row); pen.lineTo(x(1), row); pen.stroke();
+        pen.textAlign = 'right';
+        pen.fillStyle = '#385448';
+        pen.fillText(level === maxLevel ? '1' : level ? level + '/' + maxLevel : '0', x(0) - 8, row + 4);
+        pen.textAlign = 'center';
+        pen.fillStyle = '#813411';
+        pen.fillText(models.binary(level, signal.depth), width - 18, row + 4);
       }
+      // Each vertical guide denotes one sample. The next second starts at the right edge.
+      pen.strokeStyle = '#8ca59b';
+      pen.setLineDash([3, 4]);
+      pen.beginPath();
+      for (const { time } of signal.samples) {
+        pen.moveTo(x(time), y(1));
+        pen.lineTo(x(time), y(0) + 5);
+      }
+      pen.stroke();
+      pen.setLineDash([]);
       pen.lineWidth = 3;
       pen.strokeStyle = '#15675a';
       pen.beginPath();
@@ -76,23 +102,26 @@
       pen.lineTo(x(1), y(reference[0].amplitude));
       pen.stroke();
       signal.samples.forEach(sample => {
-        pen.strokeStyle = '#ca8c6c';
-        pen.lineWidth = 2;
-        pen.beginPath(); pen.moveTo(x(sample.time), y(sample.amplitude)); pen.lineTo(x(sample.time), y(sample.quantized)); pen.stroke();
+        const time = x(sample.time), input = y(sample.amplitude), stored = y(sample.quantized);
+        const radius = Math.max(2, Math.min(3.5, Math.abs(input - stored) - 2.5));
+        pen.strokeStyle = '#a24514';
+        pen.lineWidth = 1.5;
+        pen.beginPath(); pen.moveTo(time, input); pen.lineTo(time, stored); pen.stroke();
+        pen.fillStyle = 'white';
+        pen.strokeStyle = '#15675a';
+        pen.beginPath(); pen.arc(time, input, radius, 0, Math.PI * 2); pen.fill(); pen.stroke();
         pen.fillStyle = '#9e411e';
-        pen.beginPath(); pen.arc(x(sample.time), y(sample.quantized), 5, 0, Math.PI * 2); pen.fill();
+        pen.fillRect(time - 5, stored - 1, 10, 2);
       });
-      pen.font = '15px system-ui, sans-serif';
+      pen.font = '13px system-ui, sans-serif';
       pen.fillStyle = '#385448';
       pen.textAlign = 'left';
-      pen.fillText('Amplitude', x(0), 16);
-      pen.fillText('1', 8, y(1) + 5);
-      pen.fillText('0', 8, y(0) + 5);
-      pen.fillText('0 s', x(0), 183);
+      pen.fillText('Amplitude', 0, 13);
       pen.textAlign = 'right';
-      pen.fillText('1 s', x(1), 183);
+      pen.fillText('Code', width - 2, 13);
       pen.textAlign = 'center';
-      pen.fillText('Time', x(0.5), 184);
+      pen.fillText('Δt = ' + (1000 / signal.rate) + ' ms', x(0.5), 13);
+      ['0 s', '¼ s', '½ s', '¾ s', '1 s'].forEach((label, i) => pen.fillText(label, x(i / 4), height - 5));
       summary.textContent = `1 s · ${signal.count} samples · ${signal.levels} amplitude levels · ${signal.bits} bits stored`;
       const captured = signal.samples.map(s => s.bits).join(', ');
       canvas.setAttribute('aria-label', `One second of a two-cycle signal. ${signal.rate} samples at ${signal.depth} bits each: ${captured}.`);
@@ -105,21 +134,43 @@
       draw();
     });
     draw();
+    const observer = new ResizeObserver(draw);
+    observer.observe(canvas);
+    return () => observer.disconnect();
   }
 
   const rle = models.rleEncode('WWWWWWKKKWW', 3);
-  const pairs = log => log.runs.map(run => `(${run.count}, ${run.symbol})`).join(' ');
+  const pair = (count, value) => `<span class="rle-pair">(${count}, ${value})</span>`;
+  const pairs = log => log.runs.map(run => pair(run.count, run.symbol)).join(' ');
+
+  // The bracket under a run occupies exactly the columns of its source values.
+  function runDiagram(values, runs = [], { bitmap = false, hideLast = false } = {}) {
+    const colour = symbol => symbol === 'G' ? 'green' : 'white';
+    const row = bitmap
+      ? pixels([[...values].map(v => v === 'G' ? '1' : '0').join('')], 35,
+        'Pixels from left to right: ' + [...values].map(colour).join(', '), { paper: '#fff' })
+      : [...values].map(v => `<span class="rle-value">${v}</span>`).join(' ');
+    const groups = runs.map(({ count, symbol }, i) => {
+      const label = hideLast && i === runs.length - 1 ? '?' : pair(count, bitmap ? colour(symbol) : symbol);
+      return `<span class="rle-run" style="grid-column:span ${count}">${label}</span>`;
+    }).join(' ');
+    return `<div class="rle-diagram" style="--items:${values.length}">${row} ${groups}</div>`;
+  }
+
+  const pixelLog = models.rleEncode('GGGGWWGG', 8);
+  const sampleRun = { count: 6, symbol: 12 };
+  const sampleValues = Array(sampleRun.count).fill(sampleRun.symbol);
   const separated = models.rleEncode('AACA');
   const repeated = models.rleEncode('AAAA');
   function logComparison(reveal) {
     const size = log => `${log.runs.length} × ${log.countBits + log.symbolBits} = ${log.encodedBits} bits`;
-    return grid(['Log', 'A A C A', 'A A A A'], [
+    const header = log => [...log.text].join(' ');
+    return '<div class="rle-comparison">' + grid(['Log', header(separated), header(repeated)], [
       ['Original', `${separated.originalBits} bits`, `${repeated.originalBits} bits`],
       ['Runs', pairs(separated), reveal ? pairs(repeated) : '?'],
       ['RLE size', size(separated), reveal ? size(repeated) : '?'],
-    ]);
+    ]) + '</div>';
   }
-  const codeStrip = text => codeRow([...text]);
   const busText = models.asciiEncode('M 7');
   const bitmap = models.bitmapModel(160, 96, 4);
   const characterSlides = [
@@ -206,21 +257,68 @@
     }
   ];
 
-  function badgeDrawing(circleX, label) {
-    return `<div role="img" aria-label="${label}" style="position:relative;width:min(80%,13rem);aspect-ratio:100/60;margin:.3rem auto;background:#f4f7f2">
-      <span style="position:absolute;left:10%;top:16.6667%;width:80%;height:66.6667%;background:#15675a"></span>
-      <span style="position:absolute;left:${circleX - 15}%;top:25%;width:30%;height:50%;border-radius:50%;background:#c96d35"></span></div>`;
+  const iconData = '011010010110';
+  function decodeIcon(width, showPixels) {
+    const rows = [];
+    for (let i = 0; i < iconData.length; i += width) rows.push(iconData.slice(i, i + width));
+    const size = width + ' × ' + rows.length;
+    return grid(['File header', 'Pixel data'], [[size + ' pixels · 1 bit per pixel', iconData]]) +
+      (showPixels ? pixels(rows, 28, size + ' bitmap. Rows from the top: ' + rows.join(', ')) : codeRow(rows));
+  }
+
+  const screenIcon = ['001100','011110','110011','110011','011110','001100'];
+  const displayIcon = screenIcon.flatMap(row => {
+    const doubled = [...row].map(bit => bit.repeat(2)).join('');
+    return [doubled, doubled];
+  });
+
+  function badgeDrawing(cx, showShapes = true) {
+    const label = showShapes ? 'Green rectangle, 80 by 40, then orange circle of radius 15.' : 'Plot the two marked points.';
+    return `<svg class="vector-badge" role="img" viewBox="-20 -10 135 76"
+        aria-label="${label} Top left (10, 10), centre (${cx}, 30). From the origin, x increases right and y down.">
+      <path d="M105 0H0V60" stroke="#385448" stroke-width=".7" fill="none"/>
+      <path d="M106 0l-4 -1.6v3.2Z M0 61l-1.6 -4h3.2Z" fill="#385448"/>
+      <g fill="#24483d" font-size="6.5" text-anchor="middle">
+        <text x="-9" y="-3">(0,0)</text><text x="110" y="2">x</text><text x="-5" y="61">y</text>
+        <text x="10" y="-3">10</text><text x="${cx}" y="-3">${cx}</text>
+        <text x="-6" y="12">10</text><text x="-6" y="32">30</text>
+      </g>
+      ${showShapes ? `<g class="badge-objects">
+        <rect x="10" y="10" width="80" height="40" fill="#15675a"/>
+        <circle cx="${cx}" cy="30" r="15" fill="#c96d35"/>
+      </g>` : ''}
+      <g fill="none" stroke-width=".65" stroke-dasharray="2 1.5">
+        <path d="M10 0V10H0 M${cx} 0V10 M0 30H10" stroke="#61766a"/>
+        <path d="M${cx} 10V30H10" stroke="${showShapes ? '#fff' : '#61766a'}"/>
+      </g>
+      <g stroke="#fff" stroke-width=".65" fill="#172e28">
+        <circle cx="10" cy="10" r="1.75"/><circle cx="${cx}" cy="30" r="1.75"/>
+      </g>
+    </svg>`;
+  }
+
+  function scaledCircle(scale) {
+    const radius = 15 * scale;
+    return `<div class="image-pair">
+      <figure><figcaption>Bitmap · 6 × 6</figcaption>
+        ${pixels(['001100','011110','111111','111111','011110','001100'], 9 * scale, 'Six by six bitmap at ' + scale + '×. The edge follows whole pixels.')}
+      </figure>
+      <figure><figcaption>Vector · r = ${radius}</figcaption>
+        <svg width="108" viewBox="0 0 64 64" role="img" aria-label="Circle redrawn with radius ${radius}">
+          <circle cx="32" cy="32" r="${radius}" fill="#15675a"/>
+        </svg>
+      </figure>
+    </div>`;
   }
 
   const imageSlides = [
     {
       id: 'unpack-an-icon', unit: 5, title: 'Bitmap pixels and colour codes',
       lines: ['A pixel is the smallest element in a bitmap. Each pixel has one colour.', 'In this file, 1 means green and 0 means cream. Rows run from left to right, starting at the top.'],
-      visual: grid(['File header', 'Pixel data'], [['4 × 3 pixels · 1 bit per pixel', '011010010110']]),
       frames: [
-        {html: codeRow(['0110', '1001', '0110']), note: 'Use the width to group the bits. Draw the three rows in order.'},
-        {html: pixels(['0110', '1001', '0110'], 31, 'A four-by-three icon decoded from the bit stream.'), note: 'Read the picture back to a partner. Give one colour code for each pixel in turn.'},
-        {html: pixels(['011', '010', '010', '110'], 26, 'The same stream decoded as three pixels across and four down.'), note: 'With a width of 3 and a height of 4, the same codes form a different picture. Explain why.'}
+        {html: decodeIcon(4, false), note: 'Use the width to group the bits. Draw the three rows in order.'},
+        {html: decodeIcon(4, true), note: 'Read the picture back to a partner. Give one colour code for each pixel in turn.'},
+        {html: decodeIcon(3, true), note: 'Only the header changed. Why do the same twelve bits now form a different picture?'}
       ]
     },
     {
@@ -229,7 +327,7 @@
       frames: [
         {html: grid(['Field in this example', 'Value'], [['Dimensions', '4 × 3 pixels'], ['Colour depth', '1 bit per pixel'], ['Compression', 'None'], ['Start of pixel data', 'Byte 32']]), note: 'If the reader started at byte 0, what might appear as colours?'},
         {html: grid(['Byte offset', 'Part of this file', 'What the reader finds'], [['0–31', 'Header', 'Dimensions, colour depth, compression and the data offset'], ['32 onwards', 'Pixel data', 'The first pixel code starts here']]), note: 'The offset tells the reader where the first pixel code begins. The compression field tells it whether it must unpack these data.'},
-        {html: grid(['Change to the header', 'What the reader does'], [['Offset becomes 48 bytes', 'Skips 48 bytes before reading pixels'], ['Width becomes 6 pixels', 'Starts a new row after six pixel codes']]), note: 'Identify one field that changes the layout and one that changes where reading starts.'}
+        {html: grid(['Change to the file', 'What the reader does'], [['Header grows to 48 bytes and pixel data moves to byte 48', 'Uses the new offset to skip 48 bytes'], ['Dimensions become 6 × 2 pixels', 'Reads the same 12 codes in two rows of six']]), note: 'Identify one field that changes the layout and one that changes where reading starts.'}
       ]
     },
     {
@@ -252,8 +350,8 @@
     },
     {
       id: 'bitmap-lab', unit: 5, kicker: 'Bitmap experiment', title: 'Bitmap colour depth and image resolution',
-      lines: ['Lower the colour depth. Which shades merge in the leaf?',
-        'Reset, then lower the image resolution. Which veins can you still distinguish? Compare the bytes used.'],
+      lines: ['Lower the colour depth. Which shades merge? Reset, then lower the resolution. Which veins remain visible?',
+        'Both views use the same display area. The byte count covers pixel data only, excluding the header and palette.'],
       visual: window.s1BitmapLab.visual, mount: window.s1BitmapLab.mount
     },
     {
@@ -268,11 +366,14 @@
     {
       id: 'screen-versus-image', unit: 5, title: 'Screen resolution and image resolution',
       lines: ['A 6 × 6 icon is enlarged onto a 12 × 12 area of a display using nearest-neighbour scaling.', 'Screen resolution describes the display grid. Pixel density tells you how many pixels fit along one inch of the screen.'],
-      visual: pixels(['001100','011110','110011','110011','011110','001100'], 18, 'Six by six pixel icon.'),
+      visual: `<div class="image-pair">
+        <figure><figcaption>File · 6 × 6</figcaption>${pixels(screenIcon, 12, 'One source pixel outlined in row 2, column 3.', { highlight: 1 })}</figure>
+        <figure><figcaption>Display · 12 × 12</figcaption>${pixels(displayIcon, 12, 'Each source pixel fills a two by two block. The matching block is outlined.', { highlight: 2 })}</figure>
+      </div>`,
       frames: [
-        {html: formula('6 × 6 image → 12 × 12 display area'), note: 'How many display pixels must reuse each stored colour?'},
-        {html: formula('2 × 2 = 4 display pixels per original pixel'), note: 'The image still contains 36 pixels. Each stored colour is copied to four display pixels, so the file size stays the same.'},
-        {html: formula('1,200 display pixels ÷ 10 inches = 120 pixels per inch'), note: 'Now measure the whole screen. It is 10 inches wide with 1,200 columns of pixels. The enlarged icon occupies just 12 of those columns. The file size is unchanged.'}
+        {html: formula('6 × 6 image → 12 × 12 display area'), note: 'Find the outlined pixel on the left. How many display pixels copy it on the right?'},
+        {html: formula('2 × 2 = 4 display pixels per original pixel'), note: 'Each original pixel fills a block of four display pixels. The file still stores 36 pixels.'},
+        {html: formula('1,200 pixels ÷ 10 inches = 120 pixels per inch'), note: 'The whole screen is 10 inches wide. The icon uses 12 of its 1,200 columns. Its file size stays the same.'}
       ]
     },
     {
@@ -321,34 +422,31 @@
     },
     {
       id: 'vector-drawing-list', unit: 5, title: 'Vector objects and drawing lists',
-      lines: ['A drawing object is a mathematically defined shape. A drawing list stores commands for every object and its properties, such as fill and position. A circle needs a centre and radius.'],
-      visual: grid(['Object', 'Position from top-left', 'Size and fill'],[
-        ['Rectangle', 'Top-left (10, 10)', '80 × 40, green'],
-        ['Circle', 'Centre (70, 30)', 'Radius 15, orange']
+      lines: ['A drawing object is a mathematically defined shape. A drawing list stores commands and object properties such as position, size and fill.'],
+      visual: grid(['Object', 'Position', 'Size and fill'],[
+        ['Rectangle', 'Top-left (10,&nbsp;10)', '80 × 40, green'],
+        ['Circle', 'Centre (70,&nbsp;30)', 'Radius 15, orange']
       ]),
       frames: [
-        {html: formula('1. Rectangle &nbsp; 2. Circle'), note: 'Mark (0, 0) at the top left. In (x, y), count x to the right and y down. Mark the rectangle corner and circle centre. Sketch the shapes. What if you reversed the order?'},
-        {html: badgeDrawing(70, 'An orange circle covers the right side of a green rectangle.'), note: 'The circle is drawn last. Reversing the order hides it behind the rectangle.'}
+        {html: badgeDrawing(70, false), note: 'Count x right and y down from (0, 0). Draw the rectangle first, then the circle.'},
+        {html: badgeDrawing(70), note: 'The circle is drawn last. Reversing the order hides it behind the rectangle.'}
       ]
     },
     {
       id: 'edit-vector-object', unit: 5, title: 'Editing vector object properties',
       lines: ['A designer wants the orange disc on the left of the badge. The background must keep its position and size.'],
       frames: [
-        {html: badgeDrawing(70, 'The orange disc is on the right.') + formula('Circle · centre (70, 30) · radius 15'), note: 'Which one property would you edit to move the disc to the left?'},
-        {html: badgeDrawing(30, 'The same orange disc is now on the left of the unchanged badge.') + formula('Circle · centre (30, 30) · radius 15'), note: 'The list stores the circle as a separate drawing object. Editing its centre moves only that object.'},
+        {html: badgeDrawing(70) + formula('Circle · centre (70, 30) · radius 15'), note: 'Which one property would you edit to move the disc to the left?'},
+        {html: badgeDrawing(30) + formula('Circle · centre (30, 30) · radius 15'), note: 'Only the x-coordinate of the centre changes. The radius and rectangle stay the same.'},
         {html: grid(['Design change', 'Property to edit'], [['Make the disc larger in place', 'Circle radius'], ['Change the badge background', 'Rectangle fill']]), note: 'Explain why an editable vector master suits a badge that needs several versions.'}
       ]
     },
     {
       id: 'enlarge-an-icon', unit: 5, title: 'Scaling bitmap and vector graphics',
       lines: ['A theatre uses the same circular symbol on tickets and on a large entrance sign. The curved edge should stay smooth at both sizes.'],
-      visual: '<div class="comparison"><div class="tile"><strong>Pixel grid</strong>' +
-        pixels(['001100','011110','111111','111111','011110','001100'], 15, 'Enlarged grid circle with a stepped edge.') +
-        '</div><div class="tile"><strong>Drawing object</strong><div role="img" aria-label="A smooth circle redrawn from its radius" style="width:90px;height:90px;border-radius:50%;background:#15675a;margin:.3rem auto"></div></div></div>',
       frames: [
-        {html: formula('Radius 15 → radius 30'), note: 'How can a vector renderer double the circle’s size?'},
-        {html: formula('Redraw the curve at the new radius.'), note: 'The vector renderer calculates the edge from the circle’s geometry at each size. This keeps the curve smooth on the large sign.'}
+        {html: scaledCircle(1) + formula('Ticket · 1×'), note: 'The vector circle has radius 15. What radius will double its size? Predict how the bitmap edge will look.'},
+        {html: scaledCircle(2) + formula('Sign · 2×'), note: 'Enlarging the same 36 pixels makes the steps more visible. The vector renderer redraws a smooth curve at radius 30.'}
       ]
     },
     {
@@ -384,6 +482,15 @@
 
   const levels = ['0', '⅓', '⅔', '1'];
   const readings = [0.62, 0.91, 0.08];
+  function samplingTimes(rates) {
+    const rows = rates.map(rate => {
+      const { samples } = models.samplingModel(rate, 2);
+      const codes = Array(8).fill('—');
+      for (const { time, bits } of samples) codes[time * 8] = bits;
+      return [rate + ' Hz', ...codes];
+    });
+    return '<div class="sample-times">' + grid(['Time (s)', '0', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'], rows) + '</div>';
+  }
   const samplingSteps = [
     'Start at 0 ms. Which available level is closest to 0.62?',
     'Rounding to an available level is quantisation. Which code represents ⅔?',
@@ -393,6 +500,64 @@
     'At 2 ms, 0.08 is closer to 0 than to ⅓. What are the last two bits?',
     'Read the codes in time order. Which other input amplitudes would also give the first code?',
   ];
+  const routeDictionary = [
+    { code: '00', entry: 'WEST' },
+    { code: '01', entry: 'GATE' },
+    { code: '10', entry: ' ' }
+  ];
+  // Show a visible space in the lookup only. The message contains the original character.
+  const dictionaryToken = value => value === ' ' ? '<span role="img" aria-label="one space">␣</span>' : value;
+
+  function dictionaryLookup(action, input, reveal) {
+    const decoding = action === 'Decode';
+    const from = decoding ? 'code' : 'entry';
+    const to = decoding ? 'entry' : 'code';
+    const output = input.map(value => routeDictionary.find(item => item[from] === value)[to]);
+    const slots = input.map((value, i) => `<div class="dictionary-slot">
+      <code>${dictionaryToken(value)}</code><span aria-hidden="true">↓</span>
+      <code>${reveal ? dictionaryToken(output[i]) : '?'}</code>
+    </div>`).join('');
+    return `<figure>
+      <figcaption>${action} <code>${input.join('')}</code></figcaption>
+      <div class="dictionary-slots">${slots}</div>
+      <div class="dictionary-result">${decoding ? 'Text' : 'Bits'} <samp>${reveal ? output.join('') : '?'}</samp></div>
+    </figure>`;
+  }
+
+  function routeMessages(reveal) {
+    return `<div class="dictionary-messages">
+      ${dictionaryLookup('Decode', ['00', '10', '01'], reveal)}
+      ${dictionaryLookup('Encode', ['GATE', ' ', 'WEST'], reveal)}
+    </div>`;
+  }
+
+  function decoderComparison(reveal) {
+    const original = [31, 31, 32, 32];
+    const row = (label, values) => `<tr><th scope="row">${label}</th>${values.map(value => `<td>${value}</td>`).join('')}</tr>`;
+    function method(label, runs) {
+      const stored = runs.map(([count, value]) => `<td colspan="${count}">${pair(count, value)}</td>`).join('');
+      const decoded = runs.flatMap(([count, value]) => Array(count).fill(value));
+      return `<tbody><tr><th scope="row">${label}</th>${stored}</tr>
+        ${row('Decoded', decoded.map(value => reveal ? value : '?'))}
+        ${row('Abs. error', decoded.map((value, i) => reveal ? Math.abs(value - original[i]) : '?'))}</tbody>`;
+    }
+    return `<table class="sample-comparison">
+      <thead><tr><th scope="col">Sample</th>${original.map((_, i) => `<th scope="col">${i + 1}</th>`).join('')}</tr></thead>
+      <tbody>${row('Original', original)}</tbody>
+      ${method('Lossless', [[2, 31], [2, 32]])}
+      ${method('Lossy', [[4, 30]])}
+    </table>`;
+  }
+
+  const clipA = [2, 7, 2, 1];
+  const alternate = clipA.map((value, i) => i % 2 ? '—' : value);
+  const clipCodes = clipA.map(value => models.binary(value, 3));
+  function soundTrial(rows, size) {
+    const table = grid(['Sample', '1', '2', '3', '4'], rows);
+    return `<div class="sound-trial">${table}${size ? formula(size) : ''}</div>`;
+  }
+
+  const seatCentres = [8, 20, 32];
   const soundSlides = [
     {
       id: 'sample-a-voltage', unit: 6, title: 'Analogue-to-digital sound conversion',
@@ -412,23 +577,23 @@
     },
     {
       id: 'sound-sampler', unit: 6, title: 'Sound sampling on a waveform',
-      lines: ['Each horizontal line marks an available amplitude. At 4 Hz all four readings are 0.5. Halfway between levels, this recorder rounds up.', 'Rate sets samples per second. Resolution sets bits per sample. Which control changes the time gaps? Which adds more heights?'],
+      lines: ['Vertical guides mark the sampling times. Δt is the gap between readings. Follow each orange mark to its code.', 'At 4 Hz all four readings are 0.5. Halfway between levels, this recorder rounds up. Which setting changes Δt? Which adds levels?'],
       visual: wavePanel, mount: mountWave
     },
     {
       id: 'sample-time-gaps', unit: 6, title: 'Sampling rate and waveform detail',
-      lines: ['A test signal rises and falls twice per second. Both settings on our recorder use the same four amplitude levels.', 'Keep the bits per sample fixed. Predict the effect of taking readings twice as often.'],
+      lines: ['The signal completes two cycles in one second. Each reading uses 2 bits. A dash means no reading at that time.', 'Keep the bits per sample fixed. Predict the effect of taking readings twice as often.'],
       frames: [
-        {html: grid(['Sample time', '0 s', '¼ s', '½ s', '¾ s'], [['At 4 Hz', '10', '10', '10', '10']]), note: 'Each 0.5 rounds up to ⅔, code 10. The codes look constant. What could have happened between samples?'},
-        {html: grid(['Time', '0 s', '⅛ s', '¼ s', '⅜ s'], [['At 8 Hz', '10', '11', '10', '00']]), note: 'The extra readings catch a peak and a trough. The waveform follows the original more closely in time. The two-bit amplitude steps stay the same.'}
+        {html: samplingTimes([4]), note: 'Each 0.5 rounds up to ⅔, code 10. The codes look constant. What could have happened between samples?'},
+        {html: samplingTimes([4, 8]), note: 'The extra readings catch both peaks and troughs. The samples follow the signal more closely in time. The two-bit amplitude steps stay the same.'}
       ]
     },
     {
       id: 'sample-level-accuracy', unit: 6, title: 'Sampling resolution and quantisation error',
       lines: ['Freeze the recorder at one instant. A normalised amplitude of 0.86 falls between available levels.', 'Both settings sample at the same time. Only the number of bits per reading changes.'],
       frames: [
-        {html: grid(['Available codes', 'Available amplitudes'], [['2 bits · 4 levels', '0, 1/3, 2/3, 1'], ['3 bits · 8 levels', '0, 1/7, 2/7, 3/7, 4/7, 5/7, 6/7, 1']]), note: 'Choose the nearest level in each row. Which would give a smaller rounding error?'},
-        {html: grid(['Reading 0.86', 'Restored level', 'Distance from reading'], [['2 bits', '1', '0.14'], ['3 bits', '6/7 ≈ 0.857', '≈ 0.003']]), note: 'Eight levels give a finer spacing. Now test an amplitude of exactly 1. Does this particular reading improve?'},
+        {html: grid(['Resolution', 'Available amplitudes'], [['2 bits · 4 levels', '0, 1/3, 2/3, 1'], ['3 bits · 8 levels', '0, 1/7, 2/7, 3/7, 4/7, 5/7, 6/7, 1']]), note: 'Choose the nearest level in each row. Which would give a smaller rounding error?'},
+        {html: grid(['Bits', 'Nearest level', 'Code', 'Absolute error'], [['2', '1', '11', '0.14'], ['3', '6/7 ≈ 0.857', '110', '≈ 0.003']]), note: 'Eight levels give a finer spacing. Now test an amplitude of exactly 1. Does this particular reading improve?'},
         {html: formula('1.00 → 1.00 on both scales'), note: 'Closer levels improve sampling accuracy by reducing the maximum rounding error. A reading already on a level can have zero error.'}
       ]
     },
@@ -509,86 +674,96 @@
     },
     {
       id: 'test-the-decoder', unit: 7, title: 'Lossless and lossy compression',
-      lines: ['These four values are original greyscale samples. One format stores exact repeats; the other rounds each value to the nearest ten.', 'Try to reconstruct the original from each stored description.'],
-      visual: formula('31 · 31 · 32 · 32'),
+      lines: ['Each pair stores (count, grey value). The lossy encoder rounds to the nearest ten before counting repeats.'],
       frames: [
-        {html: grid(['Exact repeats', 'Rounded values'],[['2 copies of 31, then 2 of 32', '4 copies of 30']]), note: 'Which description could also have come from a different original?'},
-        {html: grid(['Lossless reconstruction', 'Lossy reconstruction'],[['31 · 31 · 32 · 32', '30 · 30 · 30 · 30']]), note: 'Lossless decoding restores the original data exactly. Lossy decoding cannot recover discarded distinctions.'}
+        {html: decoderComparison(false), note: 'Expand each pair. Find the absolute difference from each original value. Which encoding could fit another original?'},
+        {html: decoderComparison(true), note: 'Lossless decoding restores all four values exactly. Rounding maps both 31 and 32 to 30, so the decoder cannot tell them apart.'}
       ]
     },
     {
       id: 'dictionary-message', unit: 7, title: 'Dictionary encoding for text',
-      lines: ['A route display stores common words once in a dictionary. Its decoder reads one two-bit reference at a time.', 'It must reproduce every space and letter so that the message and place names survive exactly.'],
-      visual: grid(['Reference', '00', '01', '10'], [['Entry', 'WEST', 'GATE', 'one space']]),
+      lines: ['The route display stores each entry once and reuses its two-bit code. Only 10 inserts a space (␣).'],
+      visual: '<div class="dictionary-key">' + grid(['Code', ...routeDictionary.map(item => item.code), '11'],
+        [['Entry', ...routeDictionary.map(item => dictionaryToken(item.entry)), 'Unused']]) + '</div>',
       frames: [
-        {html: codeRow(['00', '10', '01']), note: 'Expand each reference in order. How would you send GATE WEST instead?'},
-        {html: grid(['Reference sequence', 'First entry', 'Second', 'Third entry'], [['00 10 01', 'WEST', 'space', 'GATE'], ['01 10 00', 'GATE', 'space', 'WEST']]), note: 'Short references can replace repeated words throughout the timetable. Count the dictionary itself when deciding whether the file gets smaller.'}
+        {html: routeMessages(false), note: 'Decode the first message from left to right. Then encode GATE WEST.'},
+        {html: routeMessages(true), note: 'References take 3 × 2 = 6 bits per message. Add the shared dictionary size once.'}
       ]
     },
     {
       id: 'compression-by-medium', unit: 7, title: 'Lossless compression of vector graphics',
-      lines: ['Each seat is a blue circle of radius 4. All seats must remain individually editable.'],
+      lines: ['Repeated objects can share one shape definition. The decoder must restore the exact drawing and keep each object editable.'],
       frames: [
-        {html: grid(['Seat', 'A', 'B', 'C'], [['Centre', '(8, 6)', '(20, 6)', '(32, 6)']]), note: 'Store one shape S. What else must the file keep to recover all three seats?'},
-        {html: '<svg viewBox="0 0 360 86" role="img" aria-label="The seat plan reuses one blue circle of radius 4 at three centres on y = 6." style="display:block;max-width:510px;margin:auto"><g transform="translate(16 2) scale(8)"><path d="M0 6H40" fill="none" stroke="#83999c" stroke-width=".15"/><defs><circle id="reused-seat" r="4" fill="#4484a4" stroke="#254f67" stroke-width=".2"/></defs><use href="#reused-seat" x="8" y="6"/><use href="#reused-seat" x="20" y="6"/><use href="#reused-seat" x="32" y="6"/></g><g text-anchor="middle" font-family="system-ui" font-size="12" fill="white"><text x="80" y="54">S</text><text x="176" y="54">S</text><text x="272" y="54">S</text></g></svg>' + grid(['Seat centre', 'First instance', 'Second', 'Third'], [['(x, y)', '(8, 6)', '(20, 6)', '(32, 6)']]), note: 'Keep an ordered list of references to S with their positions. Each seat remains editable.'},
+        {html: grid(['Seat', 'A', 'B', 'C'], [['Centre', ...seatCentres.map(x => `(${x}, 6)`)]]), note: 'Each seat is a blue circle of radius 4. Store this shape once as S. What else must the file keep to recover all three seats?'},
+        {html: `<svg viewBox="0 0 40 15" role="img" aria-label="Three copies of seat S at (8, 6), (20, 6) and (32, 6)."
+            style="display:block;max-width:510px;margin:auto" text-anchor="middle" font-size="2.2">
+            <defs><circle id="reused-seat" r="4" fill="#326987" stroke="#254f67" stroke-width=".2"/></defs>
+            ${seatCentres.map(x => `<use href="#reused-seat" x="${x}" y="6"/>
+              <text x="${x}" y="6.8" fill="white">S</text>
+              <text x="${x}" y="13.5" fill="#172e28">(${x}, 6)</text>`).join('')}
+          </svg>`,
+          note: 'Keep one blue circle S of radius 4 and a list of references to S with their positions. Each seat remains editable.'},
         {html: '<svg viewBox="0 0 360 100" role="img" aria-label="Three identical trees on a map beside a winding path" style="display:block;max-width:520px;margin:auto"><path d="M5 70Q100 25 170 60T355 46" fill="none" stroke="#dbc395" stroke-width="10"/><defs><g id="map-tree"><path d="M0 15V26" stroke="#785433" stroke-width="6"/><path d="M0 -18L16 5H10L20 17H-20L-10 5H-16Z" fill="#30654d"/></g></defs><use href="#map-tree" x="42" y="24"/><use href="#map-tree" x="147" y="73"/><use href="#map-tree" x="276" y="31"/></svg>',
           note: 'On paper, describe a lossless way to store 80 identical tree symbols on a map. Show how to move just one tree.'},
-        {html: grid(['Shared definition', 'For each tree', 'Move one tree'], [['Shape and colours', 'Reference and coordinates', 'Edit only its coordinates']]),
+        {html: grid(['Shared', 'Per tree', 'Move one tree'], [['Shape and colours', 'Reference and (x, y)', 'Edit only its coordinates']]),
           note: 'The decoder restores every tree at its own position. The shared shape stays unchanged.'}
       ]
     },
     {
       id: 'photo-preview', unit: 7, title: 'Compression choices for photographs',
-      lines: ['The preview uses 16 levels per RGB channel. All insets show the same 24 × 16 pixels. The right image multiplies each colour difference by 30 to make it visible.'],
+      lines: ['Lossy preview with 16 levels per RGB channel. Each 24 × 16 inset marks pixel (96, 64). Absolute errors are magnified 30 times.'],
       visual: window.s1BitmapLab.preview, mount: window.s1BitmapLab.mountPreview,
       frames: [
-        {html: grid(['Separate grey example', 'Left', 'Middle', 'Right'], [['Original', '101', '102', '103'], ['Rounded', '102', '102', '102']]),
-          note: 'Each grey value rounds to the nearest allowed level. The nearby choices are 85, 102 and 119. Could a decoder tell which end was darker? Would this suit an archive?'},
-        {html: grid(['Example files', 'Size', 'Purpose'], [['Lossless master', '900 kB', 'Compare exact colours'], ['Lossy thumbnail', '110 kB', 'Browse a catalogue']]),
-          note: 'These sizes are illustrative. The leaf shows measured pixel changes, not file sizes.'}
+        {html: grid(['Greyscale', 'Left', 'Middle', 'Right'], [['Original', '101', '102', '103'], ['Rounded', '102', '102', '102']]),
+          note: 'In this separate example, round to the nearest of 85, 102 and 119. Can the decoder identify the darker end?'},
+        {html: grid(['File', 'Size', 'Purpose'], [['Lossless master', '900\u00a0kB', 'Keep exact colours'], ['Lossy thumbnail', '110\u00a0kB', 'Browse a catalogue']]),
+          note: 'The sizes are illustrative. The pixel changes are measured.'}
       ]
     },
     {
       id: 'fewer-audio-samples', unit: 7, title: 'Lossy compression of sound',
-      lines: ['The master must keep all four readings. Compare two ways of reducing the data for a listening copy.'],
+      lines: ['Start each trial with the same four 3-bit samples. Keep the duration fixed and count only sample data.'],
       frames: [
-        {html: grid(['Sample time', '1', '2', '3', '4'], [['Original', '2', '7', '2', '1'], ['Keep alternate samples', '2', '—', '2', '—']]), note: 'This halves the sampling rate. Can the decoder work out the two missing readings from the remaining pair?'},
-        {html: grid(['Clip', '1 · kept', '2 · discarded', '3 · kept', '4 · discarded'], [['A', '2', '7', '2', '1'], ['B', '2', '0', '2', '6']]), note: 'Both clips produce the same pair. Fewer samples per second take fewer bits, but the missing values cannot be reconstructed exactly.'},
-        {html: grid(['Another trial', 'Codes for 2, 7, 2, 1'], [['Original · 3 bits each', '010 · 111 · 010 · 001'], ['Keep only the top bit', '0 · 1 · 0 · 0']]), note: 'Fewer bits make different amplitudes share a code. Both trials lose data. A third method selects frequencies. A speech recording may also contain an inaudible high tone. Removing that tone saves bits but changes the recording.'}
+        {html: soundTrial([['Original', ...clipA], ['Stored', ...alternate]], '12 bits → 2 × 3 = 6 bits'),
+          note: 'Keeping alternate samples halves the sampling rate. A dash marks a discarded sample. Can you recover readings 2 and 4?'},
+        {html: soundTrial([['Clip A', ...clipA], ['Clip B', 2, 0, 2, 6], ['Stored for both', ...alternate]]),
+          note: 'Both clips store 2 followed by 2. The decoder cannot tell whether the second sample was 7 or 0.'},
+        {html: soundTrial([['Original', ...clipCodes], ['Top bit', ...clipCodes.map(code => code[0])]], '12 bits → 4 × 1 = 4 bits'),
+          note: 'Keeping only the top bit merges different amplitudes. Another lossy encoder can save bits by omitting an inaudible frequency from the stored data.'}
       ]
     },
     {
       id: 'lossy-lossless-summary', unit: 7, title: 'Lossy and lossless compression compared',
-      lines: ['Video calls need a steady flow of data. Lossy encoding can shrink video more than lossless. A lower picture resolution can keep callers on slow links in sync. Which details must remain clear?'],
+      lines: ['Lossy encoding can shrink video more than lossless. A lower picture resolution can keep callers on slow links in sync. Which details must stay clear?'],
       visual: grid(['Compare', 'Lossless', 'Lossy'], [
-        ['Method', 'Encodes the same information using fewer bits.', 'Permanently removes some detail to reduce the number of bits.'],
-        ['After decoding', 'The original data can be reconstructed exactly.', 'Once detail has been discarded, the original data cannot be reconstructed exactly.'],
-        ['When to choose', 'Use it when every value must be exact, as in a text file.', 'Use it when a smaller file matters and the remaining quality is sufficient, as in a thumbnail.']
+        ['Method', 'Encodes patterns. File size can grow.', 'Drops detail to save bits.'],
+        ['Decoded', 'An exact copy.', 'Lost detail cannot be restored.'],
+        ['Example', 'Text must match exactly.', 'A thumbnail can lose fine detail.']
       ])
     },
     {
       id: 'stream-on-a-budget', unit: 7, title: 'Audio compression for live streaming',
-      lines: ['A ferry receives live speech at up to 96 kbit/s. Its buffer holds audio ready to play.', 'The smaller copy drops sounds masked by louder speech. Every word is still clear.'],
-      visual: grid(['Trial', 'Bits needed for 1 s of speech'], [['Exact digital samples (lossless)', '120 kbit'], ['Listening copy (lossy)', '72 kbit']]),
+      lines: ['A ferry has a steady 96 kbit/s link. A buffer holds speech ready to play. The lossy stream omits sounds masked by louder speech. Every word stays clear.'],
+      visual: grid(['Stream', 'Bit rate'], [['Lossless', '120 kbit/s'], ['Lossy', '72 kbit/s']]),
       frames: [
-        {html: formula('Playback needs 120 kbit. The link delivers 96 kbit.'), note: 'How many bits does the exact stream lose from its buffer in one second? Which trial could keep playing?'},
-        {html: formula('120 − 96 = 24 kbit short each second'), note: 'The exact stream eventually runs out of buffered sound and pauses. The 72 kbit stream fits the link with enough detail for the passengers.'},
-        {html: formula('A 150 kbit/s link can carry either trial.'), note: 'For exact analysis choose lossless when the link can carry it. A low-resolution video might already fit too. What if the audience only needs a small preview?'}
+        {html: formula('120 − 96 = ? kbit/s'), note: 'How much data does the lossless stream drain from the buffer each second? Which stream could keep playing?'},
+        {html: formula('120 − 96 = 24 kbit/s'), note: 'Lossless playback drains 24 kbit each second and eventually pauses. The 72 kbit/s stream fits the link and passengers can hear every word.'},
+        {html: formula('150 kbit/s > 120 kbit/s'), note: 'A faster link can carry either stream. Choose lossless for analysis that needs every original sample.'}
       ]
     },
     {
       id: 'run-length-code', unit: 7, title: 'Run-length encoding (RLE)',
-      lines: ['A sensor log stores one character per reading, in time order. Run-length encoding (RLE) stores consecutive repeats as a count and one copy of the character.', 'Each count uses 3 bits and each letter 8 bits. All runs here fit the count field.'],
-      visual: codeStrip(rle.text),
+      lines: ['Read the sensor log from left to right. A run is a sequence of identical consecutive readings. Store each run as (count,\u00a0letter), counting the first letter too.',
+        'Here a 3-bit count holds 1 to 7 readings. Each letter uses 8 bits. There is no padding.'],
       frames: [
-        {html: formula('Where does each run end?'), note: 'Write the pairs before revealing them.'},
-        {html: formula(pairs(rle)), note: 'The final W begins a new run because K readings separate the two W runs.'},
-        {html: formula(`${rle.originalBits} bits → ${rle.encodedBits} bits`), note: 'Three pairs use 3 × (3 + 8) bits. Repeat each letter by its count to recover every reading.'}
+        {html: runDiagram(rle.text), note: 'Where does each run end? Write the pairs in order.'},
+        {html: runDiagram(rle.text, rle.runs), note: 'The last two Ws form a new run because three Ks separate them from the first six Ws.'},
+        {html: runDiagram(rle.text, rle.runs) + formula(`${rle.originalBits} bits → ${rle.encodedBits} bits`), note: 'Three pairs use 3 × (3 + 8) bits. To decode, repeat each letter by its count in the order shown.'}
       ]
     },
     {
       id: 'run-cost-test', unit: 7, title: 'Run lengths and encoded size',
-      lines: ['A log stores four eight-bit status letters. Its RLE format spends three additional bits on each run count.', 'Decode a different packet first. Then compare two four-letter logs using the same format.'],
+      lines: ['Each log contains four 8-bit letters. Each (count,\u00a0letter) pair uses 3 bits for the count and 8 for the letter.', 'Decode the first log. Then compare it with the second log.'],
       frames: [
         {html: formula(pairs(separated)), note: 'Expand the runs in order. Could the two A runs be joined?'},
         {html: logComparison(false), note: 'Each run costs 3 + 8 = 11 bits. Three counts cost more than the one letter saved. Predict the cost of the second log.'},
@@ -597,34 +772,35 @@
     },
     {
       id: 'bitmap-rle', unit: 7, title: 'Run-length encoding of bitmap pixels',
-      lines: ['An indicator strip stores one colour byte per pixel, from left to right. Each encoded pair uses two bytes: a pixel count and a colour code.'],
-      visual: pixels(['11110011'], 35, 'One row of eight pixels: four green, two white, then two green.'),
+      lines: ['Read the pixels from left to right. Each original pixel uses one byte. Each (count,\u00a0colour) pair uses one byte for the count and one for the colour code.'],
       frames: [
-        {html: formula('4 green · 2 white · ?'), note: 'Complete the last run. Why must the final green pixels start a new pair?'},
-        {html: formula('(4, green) · (2, white) · (2, green)'), note: 'Read each pair back into pixels. All eight colours return in order. Three pairs use 6 bytes instead of 8.'}
+        {html: runDiagram(pixelLog.text, pixelLog.runs, { bitmap: true, hideLast: true }), note: 'Complete the last pair. Why must the final green pixels start a new run?'},
+        {html: runDiagram(pixelLog.text, pixelLog.runs, { bitmap: true }) + formula(`${pixelLog.originalBits / 8} bytes → ${pixelLog.encodedBits / 8} bytes`),
+          note: 'The two white pixels separate the green runs. Decode the three pairs in order to recover all eight pixels.'}
       ]
     },
     {
       id: 'paper-run-length', unit: 7, paper: 'E010', title: 'Knowledge recall · Bitmap compression',
       points: ['Identify consecutive pixels of the same colour. [1]', 'Record the colour or pattern and the number of times it occurs in that run. [1]'],
-      sample: 'Find consecutive pixels of the same colour in the stored order. For each run, store the colour code once with the number of consecutive pixels of that colour.'
+      sample: 'Find consecutive pixels of the same colour in the stored order. For each run, store the number of pixels followed by one copy of their colour code.'
     },
     {
       id: 'restore-sample-run', unit: 7, title: 'Lossless compression of sound',
-      lines: ['A digital recording has a quiet stretch. Six consecutive eight-bit readings all have the value 12.', 'In this format a count takes one byte and a sample value takes one byte.'],
+      lines: ['Six consecutive samples in a digital recording all have the value 12. Each (count,\u00a0sample\u00a0value) pair uses one byte for each field.'],
       frames: [
-        {html: formula('12 · 12 · 12 · 12 · 12 · 12'), note: 'Pack the readings into one pair. How many bytes could you save?'},
-        {html: formula('(6, 12) → 12 · 12 · 12 · 12 · 12 · 12'), note: 'The pair uses 2 bytes instead of 6. The restored digital samples match exactly. Lossless decoding preserves what the recorder actually stored.'}
+        {html: runDiagram(sampleValues), note: 'Each sample uses one byte. Pack these readings into one pair. How many bytes could you save?'},
+        {html: runDiagram(sampleValues, [sampleRun]) + formula('6 bytes → 2 bytes'),
+          note: 'To decode (6,\u00a012), repeat the value 12 six times. Lossless decoding restores every stored sample exactly.'}
       ]
     },
     {
       id: 'compression-methods-summary', unit: 7, title: 'Compression methods by file type',
-      lines: ['Short runs can cost more in counts than they save. Try RLE on BBBBAAB. Researchers measure calls above human hearing. Would you remove those frequencies from a bat research archive? Why?'],
+      lines: ['Short runs can cost extra bits. Try RLE on BBBBAAB. Researchers measure ultrasonic calls. What must a bat research archive keep?'],
       visual: grid(['Data', 'One way to compress it'], [
-        ['Text', 'Use short dictionary references for repeated words. For consecutive identical characters, RLE stores one character and a count per run.'],
-        ['Bitmap', 'For each run of consecutive pixels of the same colour, store the colour once and the number of pixels.'],
-        ['Vector', 'Store a repeated shape once. Keep a reference and position for each copy so the drawing can be reconstructed.'],
-        ['Sound', 'Reduce the sample rate, use fewer bits per sample or omit inaudible frequencies. Each discards information permanently.']
+        ['Text', `Use dictionary references for repeated words. RLE stores ${pair('count', 'character')} per run.`],
+        ['Bitmap', `Store ${pair('count', 'colour code')} per run of adjacent pixels of the same colour.`],
+        ['Vector', 'Store a shape once. Keep a reference and position for each copy.'],
+        ['Sound', 'Reducing the sample rate or bit depth, or omitting inaudible frequencies, can permanently lose detail.']
       ])
     },
     {

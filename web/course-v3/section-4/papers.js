@@ -143,8 +143,8 @@
     '1. Second.\n2. First and second.\n3. First.\n4. First.',{recall:true});
   question('E4P04','addressing-summary','Relative addressing',1,
     'State what is meant by relative addressing.',
-    ['Give the whole relationship: the operand supplies an offset. Adding it to a base value forms the address from which the data is obtained.'],
-    'The operand is an offset added to a base value to form the address from which the value is loaded.',{recall:true});
+    ['Add the offset supplied by the operand to the base address. Load the contents of the resulting address into ACC.'],
+    'The processor adds the operand as an offset to the base value, then loads the word at that address into the accumulator.',{recall:true});
   question('E4D01','addressing-summary','Three loads from one memory',3,
     'IX contains 2. Give the value in ACC after each instruction: LDM #98, LDI 101 and LDX 100.',
     ['LDM uses 98 as its value.', 'LDI follows the pointer: M[101] = 98, then M[98] = 8.', 'LDX uses 100 + 2 = 102, then loads M[102] = 32. One mark per result.'],

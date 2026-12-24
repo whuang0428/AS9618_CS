@@ -72,9 +72,115 @@ export function presentationChecks(chapter) {
       const comparisons=[
         '.pf-pixels','.pf-schedule','.pf-bus','.pf-address','.pf-requests','.pf-clock',
         '.ar-bus-pair','.ar-program-pair','.ar-priorities table','.ar-context',
-        '.asm-runs table','.asm-fields table','.asm-subtract','.asm-lookup','.asm-operands',
-        '.bit-compare table','.operand-pair','.cover-open','.cover-closed'
+        '.asm-runs table','.asm-fields table','.asm-subtract','.asm-lookup','.asm-operands','.asm-path',
+        '.bit-routing','.bit-compare table','.mask-calc','.operand-pair','.cover-open','.cover-closed'
       ].join(',');
+      const ports={
+        pcMar:'PC MAR',incPC:'PC PC',clockCu:'CLOCK CU',mdrCir:'MDR CIR',cirCu:'CIR CU',cirMar:'CIR MAR',
+        mdrAcc:'MDR ACC',accMdr:'ACC MDR',mdrAlu:'MDR ALU',accAlu:'ACC ALU',aluAcc:'ALU ACC',aluSr:'ALU SR',
+        ixAlu:'IX ALU',cirAlu:'CIR ALU',aluMar:'ALU MAR',marAddress:'MAR IAS',cuControl:'CU IAS',dataMdr:'IAS MDR'
+      };
+      function shiftConnections(step) {
+        const svg=get('.bit-routing');
+        if(!svg) return;
+        const node=name=>svg.querySelector('[data-node="'+name+'"]');
+        const digit=name=>node(name).nextElementSibling.textContent;
+        const paths=svg.querySelectorAll('.bit-wire');
+        if(!step){
+          if(paths.length || svg.querySelector('circle') || Array.from({length:8},(_,i)=>digit('out'+i)).join('')!=='????????')
+            return 'shift revealed before prediction';
+          return;
+        }
+        const left=get('[data-bit-setting="direction"]').value==='left';
+        const cyclic=location.hash==='#cyclic-shifts', sign=location.hash==='#arithmetic-shifts' && !left;
+        const edge=left?7:0, entry=7-edge;
+        const routes=new Set();
+        for(let bit=0;bit<8;bit++){
+          const source=bit===entry?(cyclic?'in'+edge:sign?'in7':'fill'):'in'+(bit+(left?-1:1));
+          routes.add(source+'-out'+bit);
+        }
+        if(!cyclic) routes.add('in'+edge+'-out');
+        if(!cyclic && !sign && digit('fill')!=='0') return 'nonzero fill';
+        for(const path of paths){
+          const route=path.dataset.route;
+          if(!routes.delete(route)) return 'wrong shift route '+route;
+          const [from,to]=route.split('-');
+          const marker=svg.querySelector(path.getAttribute('marker-end')?.slice(4,-1) || 'missing');
+          if(!marker || marker.refX.baseVal.value!==marker.viewBox.baseVal.width ||
+             !node(from).isPointInStroke(path.getPointAtLength(0)) ||
+             !node(to).isPointInStroke(path.getPointAtLength(path.getTotalLength()))) return 'disconnected '+route;
+          if(digit(from)!==digit(to)) return 'wrong bit on '+route;
+          if(cyclic && from==='in'+edge){
+            const loop=path.getBBox(), row=node(to).getBBox();
+            if(loop.y+loop.height<=row.y+row.height) return 'wrap crosses the shift lanes';
+          }
+        }
+        if(routes.size) return 'missing '+[...routes].join(', ');
+      }
+      function maskConnections() {
+        for(const table of document.querySelectorAll('.mask-calc')){
+          for(let i=1;i<=8;i++){
+            const head=table.rows[0].cells[i];
+            if(head.textContent!=='b'+(8-i)) return 'wrong bit order';
+            for(const row of table.rows){
+              const bit=row.cells[i];
+              if(bit.className!==head.className || Math.abs(bit.getBoundingClientRect().x-head.getBoundingClientRect().x)>1)
+                return 'misaligned '+head.textContent;
+            }
+          }
+        }
+        const bus=get('.lamp-scenes [data-bus]');
+        if(bus && bus.querySelectorAll('path').length!==8) return 'incomplete data bus';
+        for(const wire of document.querySelectorAll('.lamp-scenes [data-bus] path,.safety-wiring [data-pin]')){
+          const svg=wire.ownerSVGElement;
+          const tip=bus?.dataset.bus==='Idle'?null:'url(#'+svg.querySelector('marker').id+')';
+          if(wire.getAttribute('marker-end')!==tip) return 'incorrect device arrow';
+          const ends=bus ? (bus.dataset.bus==='READ'?['port','acc']:['acc','port']).map(name=>
+            '[data-byte="'+name+'"] [data-bit="'+wire.dataset.bit+'"]') :
+            wire.dataset.pin==='4'?['circle:last-of-type','svg > rect']:['svg > rect','g rect'];
+          for(const [i,selector] of ends.entries()){
+            const shape=svg.querySelector(selector);
+            const point=wire.getPointAtLength(i?wire.getTotalLength():0);
+            if(!shape.isPointInStroke(point.matrixTransform(shape.getCTM().inverse().multiply(wire.getCTM()))))
+              return 'device wire misses '+selector;
+          }
+        }
+      }
+      function processorConnections() {
+        for(const path of document.querySelectorAll('.ar-chip [data-link],.ar-component-diagram [data-link]')){
+          const svg=path.ownerSVGElement, link=path.dataset.link;
+          const marker=svg.querySelector('marker');
+          if(path.getAttribute('marker-end')!=='url(#'+marker.id+')' || marker.refX.baseVal.value!==marker.viewBox.baseVal.width)
+            return link+' missing or displaced arrowhead';
+          for(const [i,part] of ports[link].split(' ').entries()){
+            const node=svg.querySelector('[data-part="'+part+'"]');
+            const shape=node.matches('g')?node.firstElementChild:node;
+            const point=path.getPointAtLength(i?path.getTotalLength():0);
+            const local=point.matrixTransform(shape.getCTM().inverse().multiply(path.getCTM()));
+            if(!shape.isPointInStroke(local)) return link+' misses '+part;
+          }
+        }
+        for(const line of document.querySelectorAll('.ar-lane i')){
+          const box=line.getBoundingClientRect(), group=line.parentElement.parentElement;
+          const from=(group.matches('.ar-cable')?get('.ar-transfer .ar-smallcpu'):group.previousElementSibling).getBoundingClientRect();
+          const to=group.nextElementSibling.getBoundingClientRect();
+          const gap=box.height>box.width?[box.top-from.bottom,to.top-box.bottom]:[box.left-from.right,to.left-box.right];
+          if(gap.some(d=>Math.abs(d)>1)) return 'disconnected bus '+gap;
+          for(const [tip,dir] of [['::before','in'],['::after','out']]){
+            const visible=getComputedStyle(line,tip).content!=='none';
+            if(visible!==(line.className===dir || line.className==='both')) return 'wrong arrowhead '+line.className;
+          }
+        }
+        for(const box of document.querySelectorAll('.asm-path > div + div')){
+          const line=box.querySelector('.asm-transfer');
+          if(!!line!==(box.querySelector('code').textContent!=='?')) return 'incorrect addressing step';
+          if(!line) continue;
+          const from=box.previousElementSibling.getBoundingClientRect(), to=box.getBoundingClientRect();
+          const edge=line.getBoundingClientRect(), tip=getComputedStyle(line,'::after');
+          if(Math.abs(edge.left-from.right)>1 || Math.abs(edge.right-to.left)>1 ||
+             tip.content==='none' || parseFloat(tip.borderLeftWidth)<=0) return 'disconnected addressing arrow';
+        }
+      }
       for(const values of variants){
         values.forEach((value,i)=>{
           const select=fields()[i];
@@ -93,6 +199,8 @@ export function presentationChecks(chapter) {
           const bottom=get('.controls').getBoundingClientRect().top;
           if(document.documentElement.scrollWidth>innerWidth+1) return position+' horizontal overflow';
           if(innerWidth===1280 && get('#stage article').getBoundingClientRect().bottom>bottom+2) return position+' below controls';
+          const connection=processorConnections() || shiftConnections(i) || maskConnections();
+          if(connection) return position+' '+connection;
           for(const node of document.querySelectorAll(comparisons)){
             const r=node.getBoundingClientRect();
             if(!r.width || !r.height || r.left<0 || r.right>innerWidth || r.top<top-1 || r.bottom>bottom+1)
@@ -237,7 +345,14 @@ export function presentationChecks(chapter) {
         if(i) await next();
         await visible('.pf-clock[data-ghz]',2);
         assert.deepEqual(await read('.pf-clock strong'),[i+' ns',i/2+' ns']);
-        for(const ghz of [1,2]) assert.equal(await page.locator('[data-ghz="'+ghz+'"] .pf-ticked').count(),i);
+        for(const ghz of [1,2]){
+          const pulses=page.locator('[data-ghz="'+ghz+'"] .pf-ticked');
+          assert.equal(await pulses.count(),i);
+          if(i) assert.deepEqual(await pulses.last().evaluate(p=>{
+            const {x,y}=p.getPointAtLength(p.getTotalLength());
+            return [x,y];
+          }),[100*i/ghz,17],'cycle ends on the next rising edge');
+        }
       }
       await go('cache-memory');
       const stream=page.locator('select[name="stream"]');
@@ -273,7 +388,10 @@ export function presentationChecks(chapter) {
       await back(); assert.deepEqual(await readings(),['Value','-105','-53','?']);
       await choose('direction','left'); assert.match(await frame(),/Predict/);
       await next(); assert.match(await frame(),/Overflow/);
+      await next(); assert.match(await frame(),/Overflow began on move 1.*46 × 2 = 92.*-105 × 4 = -420/s);
       await reset(); assert.equal(await page.locator('[data-bit-setting="direction"]').inputValue(),'right');
+      await choose('word',251); await choose('count',2); await next(); await next();
+      assert.deepEqual(await readings(),['Value','-5','-3','-2']);
       await go('cyclic-shifts'); await next();
       assert.match(await page.locator('.bit-routing').getAttribute('aria-label'),/Result 00101101/);
       await go('shift-comparison'); await next();
@@ -283,8 +401,23 @@ export function presentationChecks(chapter) {
       assert.deepEqual(await result(),Array(6).fill('????????'));
       await next();
       assert.deepEqual(await result(),['01011000','00100101','01011000','11100101','01011010','10100101']);
-      await go('build-mask'); await next(); await next(); await next();
-      assert.deepEqual(await result(),['10101001','10100001','10101001','00000000']);
+      assert.deepEqual(await page.locator('.bit-compare td:nth-child(3) mark').allTextContents(),['00','00','00','11','10','10']);
+      await go('build-mask');
+      const bytes=row=>page.locator('.mask-calc tbody tr:nth-child('+row+')').evaluateAll(rows=>
+        rows.map(r=>[...r.cells].slice(1).map(c=>c.textContent).join('')));
+      assert.deepEqual(await bytes(1),Array(4).fill('10100001'));
+      assert.deepEqual(await bytes(2),Array(4).fill('????????'));
+      await next();
+      assert.deepEqual(await bytes(2),['????1???','????0???','????1???','????1???']);
+      await next();
+      assert.deepEqual(await bytes(2),['00001000','11110111','00001000','00001000']);
+      assert.deepEqual(await bytes(3),Array(4).fill('????????'));
+      await next();
+      assert.deepEqual(await bytes(3),['10101001','10100001','10101001','00000000']);
+      await choose('bit',5); await next(); await next(); await next();
+      assert.deepEqual(await page.locator('.mask-calc thead .mask-target').allTextContents(),Array(4).fill('b5'));
+      assert.deepEqual(await bytes(3),['10100001','10000001','10000001','00100000']);
+      assert.match(await frame(),/AND #32 gives 32, so b5 was 1/);
       await go('device-lights'); await choose('control','toggle');
       const checkLights=async (acc,port,bus,desk)=>{
         const bits=async name=>(await page.locator('[data-byte="'+name+'"] text').allTextContents()).join('');
@@ -297,13 +430,22 @@ export function presentationChecks(chapter) {
       const one='00000001',three='00000011';
       await next(); await checkLights(one,one,'READ','OFF');
       await next(); await checkLights(three,one,'Idle','OFF');
+      assert.deepEqual(await bytes(2),['00000010']);
+      assert.deepEqual(await bytes(3),[three]);
       await next(); await checkLights(three,three,'WRITE','ON');
       await next(); await next(); await checkLights(one,three,'Idle','ON');
       await next(); await checkLights(one,one,'WRITE','OFF');
       await next(); await next(); await back(); await checkLights(one,one,'Idle','OFF');
       await back(); await back(); await checkLights(one,three,'Idle','ON');
       await reset(); await checkLights('————————',one,'Idle','OFF');
-      await go('interlock'); for(let i=0;i<7;i++) await next();
+      await go('interlock'); await next(); await next();
+      assert.deepEqual(await bytes(2),['00010000','00010000']);
+      assert.deepEqual(await bytes(3),['00010000','00000000']);
+      for(let i=0;i<4;i++) await next();
+      assert.deepEqual(await bytes(2),['11110111']);
+      assert.deepEqual(await bytes(3),['00010001']);
+      assert.match(await page.locator('.cover-open').textContent(),/Heater ON/);
+      await next();
       const open=await page.locator('.cover-open').textContent(),closed=await page.locator('.cover-closed').textContent();
       assert.match(open,/00010001/); assert.match(open,/Heater OFF/);
       assert.match(closed,/00001001/); assert.match(closed,/Heater ON/); assert.match(closed,/Finished/);
@@ -326,11 +468,25 @@ export function presentationChecks(chapter) {
         while(await button.isEnabled()) await button.click();
       }
       await go('fetch-cycle'); await page.locator('select[name="start"]').selectOption('1');
+      const stage=()=>page.locator('.ar-cycle').getAttribute('data-stage');
+      assert.equal(await stage(),'Fetch');
+      assert.equal(await page.locator('[data-part="IX"] .ar-value').textContent(),'0');
       await next(); await next(); assert.match(await frame(),/PC ← \[PC\] \+ 1/);
       await next(); assert.match(await frame(),/MDR ← \[\[MAR\]\]/);
       await back(); assert.match(await frame(),/PC ← \[PC\] \+ 1/);
       const read=selector=>page.locator(selector).allTextContents();
+      await go('cpu-components');
+      const links=()=>page.locator('.ar-component-diagram [data-link]').evaluateAll(a=>a.map(x=>x.dataset.link).sort());
+      assert.deepEqual(await links(),['cuControl','dataMdr','marAddress']);
+      assert.deepEqual(await page.locator('.ar-component-diagram [marker-start]').evaluateAll(a=>a.map(x=>x.dataset.link).sort()),['cuControl','dataMdr']);
+      await next();
+      assert.deepEqual(await links(),['cirCu','cirMar','clockCu','cuControl','dataMdr','marAddress','mdrAcc']);
+      await next();
+      assert.deepEqual(await links(),['accAlu','aluAcc','cirCu','cirMar','clockCu','cuControl','dataMdr','marAddress','mdrAlu']);
+      assert.deepEqual(await read('.ar-component-diagram [data-part="ACC"] text'),['ACC','18 → 42']);
       await go('system-buses');
+      assert.deepEqual(await read('[data-access="read"] .ar-bus-chip small'),['MAR','CU','MDR']);
+      assert.deepEqual(await page.locator('[data-access="read"] .ar-lane i').evaluateAll(a=>a.map(x=>x.className)),['out','both','both']);
       for(let i=0;i<3;i++) await next();
       assert.deepEqual(await read('.ar-lane:nth-child(2).ar-live b'),['READ','WRITE']);
       assert.deepEqual(await read('[data-access="write"] .ar-bus-store b'),['24','0']);
@@ -353,34 +509,136 @@ export function presentationChecks(chapter) {
       await go('execute-cycle');
       for(let i=1;i<=30;i++){
         if(i>1) await next();
+        const expected=i===30?'Return to OS':[5,14,23].includes(i)?'Check interrupts':
+          [1,10,19,28].includes(i)?'Decode':i>5 && (i-6)%9<4?'Fetch':'Execute';
+        assert.equal(await stage(),expected,'cycle stage '+i);
+        assert.deepEqual(await read('.step-jumps [aria-pressed="true"]'),[i<6?'LDD 4':i<15?'ADD 5':i<24?'STO 6':'END']);
         const registers=await page.locator('.ar-chip g').evaluateAll(a=>Object.fromEntries(a.map(g=>[...g.querySelectorAll('text')].map(t=>t.textContent))));
         if(i===2) assert.equal(registers.MAR,'4');
         if(i===3) assert.equal(registers.MDR,'18');
         if(i===4) assert.equal(registers.ACC,'18');
-        if(i===13) assert.equal(registers.ACC,'42');
+        if(i===13) assert.deepEqual([registers.ALU,registers.ACC],['18 + 24','42']);
         if(i===20) assert.equal(registers.MAR,'6');
         if(i===21) assert.equal(registers.MDR,'42');
         assert.equal(await page.locator('.ar-store tbody tr:last-child td:last-child').innerText(),i<22?'0':'42','store at frame '+i);
       }
       assert.ok(await page.locator('[data-action="advance"]').isDisabled());
+      await go('fetch-summary');
+      const flows=()=>page.locator('svg [data-flow]').evaluateAll(paths=>paths.map(path=>{
+        const svg=path.ownerSVGElement;
+        const marker=svg.querySelector('marker');
+        const [from,to]=path.dataset.flow.split('-');
+        const touches=(name,distance)=>svg.querySelector('[data-node="'+name+'"]').isPointInStroke(path.getPointAtLength(distance));
+        if(!touches(from,0) || !touches(to,path.getTotalLength()) || marker.refX.baseVal.value!==marker.viewBox.baseVal.width ||
+          path.getAttribute('marker-end')!=='url(#'+marker.id+')')
+          return 'disconnected '+path.dataset.flow;
+        return path.dataset.flow;
+      }));
+      assert.deepEqual((await flows()).sort(),['start-fetch','fetch-decode','decode-execute','execute-end','end-return',
+        'end-interrupt','interrupt-service','interrupt-fetch','service-fetch'].sort());
+      await go('interrupt-events');
+      await page.locator('select[name="event"]').selectOption('timer');
+      await next(); await next();
+      assert.match(await frame(),/saves A’s context before the timer handler runs/);
       await go('interrupt-priority'); await next(); await next();
       assert.deepEqual(await read('.ar-priorities tbody td:last-child'),['Alarm','Disk','Main task','Alarm']);
       await go('interrupt-context');
-      for(let i=0;i<6;i++) await next();
+      const stackTransfer=()=>page.locator('.ar-stack-transfer > path').evaluateAll(paths=>paths.map(path=>{
+        const boxes=path.closest('.ar-stack-pair').querySelectorAll('.ar-context');
+        const left=boxes[0].getBoundingClientRect().right, right=boxes[1].getBoundingClientRect().left;
+        const x=d=>path.getPointAtLength(d).matrixTransform(path.getScreenCTM()).x;
+        const start=x(0), end=x(path.getTotalLength());
+        if(Math.abs(Math.min(start,end)-left)>1 || Math.abs(Math.max(start,end)-right)>1 ||
+          path.getAttribute('marker-end')!=='url(#stack-head)') return 'disconnected';
+        return end>start?'save':'restore';
+      }));
+      for(let i=0;i<4;i++) await next();
+      assert.deepEqual(await read('.ar-status b'),['Pending','—','0']);
+      assert.deepEqual(await read('.ar-context dd'),['2','42','0','—','—','—']);
+      assert.deepEqual(await read('.ar-memory .ar-on'),[]);
+      await next();
+      assert.deepEqual(await stackTransfer(),['save']);
+      assert.deepEqual(await read('.ar-context dd'),['2','42','0','2','42','0']);
+      assert.deepEqual(await read('.ar-memory .ar-on'),[]);
+      await next();
       assert.deepEqual(await read('.ar-context dd'),['200','42','0','2','42','0']);
       await next(); assert.deepEqual(await read('.ar-context dd'),['201','0','1','2','42','0']);
-      await next(); assert.deepEqual(await read('.ar-context:first-child dd'),['2','42','0']);
+      assert.deepEqual(await stackTransfer(),[]);
+      assert.match(await frame(),/No higher-priority request is pending/);
+      await next();
+      assert.deepEqual(await stackTransfer(),['restore']);
+      assert.deepEqual(await read('.ar-context dd'),['2','42','0','—','—','—']);
+      assert.deepEqual(await read('.ar-memory .ar-on td'),['2','STO 6']);
       await finish(); assert.match(await frame(),/stores 42 at location 6/i);
+      await go('interrupt-summary');
+      assert.deepEqual((await flows()).sort(),['boundary-check','check-eligible','eligible-fetch','eligible-save',
+        'save-select','select-service','service-higher','higher-select','higher-restore','restore-enable','enable-fetch'].sort());
       await go('two-pass-assembler'); await page.getByLabel('First address').selectOption('10');
+      const activeSymbol=()=>read('.asm-lookup .asm-active td');
+      for(let i=0;i<5;i++) await next();
+      assert.deepEqual(await activeSymbol(),['FIRST','14']);
+      assert.deepEqual(await read('.asm-object'),Array(7).fill('—'));
+      for(let i=0;i<3;i++) await next();
+      assert.deepEqual(await activeSymbol(),[]);
+      for(const [label,address] of [['FIRST',14],['SECOND',15],['TOTAL',16]]) {
+        await next();
+        assert.deepEqual(await activeSymbol(),[label,String(address),String(address-10)]);
+      }
+      await next();
+      assert.deepEqual(await activeSymbol(),[]);
+      assert.match(await frame(),/END has no operand/);
       await finish(); const first=await page.locator('.asm-listing table').first().locator('tbody tr').first().innerText();
       assert.match(first,/00000001 00001110/); assert.match(await frame(),/FIRST\s+14/);
+      assert.deepEqual((await read('.asm-object')).slice(3),['11111111 00000000','00000000 00010010','00000000 00011000','00000000 00000000']);
+      await go('assembler-worked-figure');
+      const diagram=new URL(await page.locator('.asm-source').getAttribute('href'),entry).href;
+      assert.equal(await page.locator('.asm-original').isVisible(),viewport.width>760);
+      assert.deepEqual(await read('.asm-phone-figure .asm-active td'),['FIRST: 18','FIRST','4']);
+      await next();
+      assert.deepEqual(await read('.asm-phone-figure code'),['LDD FIRST → LDD 4','00000001','00000100']);
+      await go('two-pass-summary');
+      assert.ok(await page.locator('.ar-cycle-diagram').isVisible());
+      assert.equal(new URL(await page.locator('.ar-cycle-diagram image').getAttribute('href'),entry).href,diagram);
+      await page.goto(diagram);
+      assert.deepEqual((await flows()).sort(),['definition-symbol','input-lookup','lookup-output','original-moved',
+        'start-init','init-read1','read1-record','record-more1','more1-read1','more1-rewind',
+        'rewind-read2','read2-encode','encode-emit','emit-more2','more2-read2','more2-finish'].sort());
       await go('immediate-direct');
       await page.getByLabel('Operand pair').selectOption('3');
+      const pathValues=mode=>read('.asm-path[data-mode="'+mode+'"] code');
+      const reads=()=>read('.asm-memory .asm-active td:first-child');
       await next(); await next();
       const addressingRow=i=>page.locator('.asm-split table').first().locator('tbody tr').nth(i).locator('th,td').allTextContents();
       assert.deepEqual(await addressingRow(2),['Data read','None','24']);
       assert.deepEqual(await addressingRow(3),['ACC','—','—']);
+      assert.deepEqual(await reads(),['301']);
       await next(); assert.deepEqual(await addressingRow(3),['ACC','18','24']);
+      assert.deepEqual(await pathValues('immediate'),['LDM #18','18']);
+      assert.deepEqual(await pathValues('direct'),['LDD 301','24','24']);
+      assert.deepEqual(await reads(),[]);
+      await go('indirect-address');
+      await page.getByLabel('Pointer location').selectOption('2');
+      await next(); assert.deepEqual(await reads(),['312']);
+      assert.deepEqual(await pathValues('indirect'),['LDI 312','302','?','?']);
+      await next(); assert.deepEqual(await reads(),['302']);
+      await next(); assert.deepEqual(await reads(),[]);
+      assert.deepEqual(await pathValues('indirect'),['LDI 312','302','42','42']);
+      await go('indexed-address');
+      await page.getByLabel('IX · offset').selectOption('1');
+      await next(); assert.deepEqual(await reads(),[]);
+      await next(); assert.deepEqual(await reads(),['301']);
+      await next(); assert.deepEqual(await reads(),[]);
+      assert.deepEqual(await pathValues('indexed'),['LDX 298','298 + 3','24','24']);
+      await go('relative-address');
+      for(const [offset,addr,word,instruction] of [[-4,97,52,'LDD 8'],[3,104,16,'OUT'],[0,101,38,'ADD #1']]){
+        await page.getByLabel('Signed offset').selectOption(String(offset));
+        await next(); await next();
+        assert.deepEqual((await pathValues('relative-load')).slice(1),[String(word),'?']);
+        assert.deepEqual((await pathValues('relative-branch')).slice(1),[String(addr),'?']);
+        await next();
+        assert.deepEqual((await pathValues('relative-load')).slice(1),[String(word),String(word)]);
+        assert.deepEqual((await pathValues('relative-branch')).slice(1),[String(addr),instruction]);
+      }
       await go('indirect-compare'); await next(); await next();
       const runs=selector=>read('.asm-runs tbody tr:'+selector+' > *');
       assert.deepEqual(await runs('first-child'),['Just done','M[340] = 341','M[340] = 341']);
@@ -390,10 +648,13 @@ export function presentationChecks(chapter) {
       await next(); assert.deepEqual(await runs('nth-child(3)'),['Equal?','Yes','No']);
       await next(); assert.deepEqual(await runs('last-child'),['Next PC','183','186']);
       await go('indexed-register-flow');
-      const cpu=()=>page.locator('.ar-chip [data-part]').evaluateAll(nodes=>Object.fromEntries(
+      const cpu=()=>page.locator('.ar-chip [data-part]:has(.ar-value)').evaluateAll(nodes=>Object.fromEntries(
         nodes.map(g=>[g.dataset.part,g.querySelector('.ar-value').textContent])));
       for(let i=1;i<=15;i++) {
         if(i>1) await next();
+        assert.equal(await stage(),[6,14].includes(i)?'Decode':i<=5 || (i>=10 && i<=13)?'Fetch':'Execute');
+        if(i===3 || i===11) assert.equal(await page.locator('.ar-wire[data-link="clockCu"]').count(),1);
+        if(i===4 || i===8 || i===12) assert.equal(await page.locator('.ar-formula').innerText(),'MDR ← [[MAR]]');
         const {PC,MAR,MDR,CIR,IX,ACC,SR,ALU}=await cpu();
         assert.deepEqual([PC,MAR,MDR,CIR,IX,ACC,SR],[
           i<3?'0':i<11?'1':'2',i<2?'—':i<7?'0':i<10?'6':'1',i<4?'—':i<8?'LDX 4':i<12?'42':'CMP #42',

@@ -33,7 +33,14 @@
 }
 
 .hw-microphone .hw-picture svg, .hw-layout:has(.hw-legend) .hw-picture svg {max-height:clamp(245px,40vh,360px);}
+.hw-microphone .hw-schematic text:not(.hw-strong),.hw-playback .hw-schematic text:not(.hw-strong) {font-size:15px;}
+.hw-playback .hw-schematic {max-height:clamp(116px,18vh,180px);margin-bottom:.35em;}
+.hw-playback .hw-copy {font-size:.92em;}
+.hw-playback .hw-copy p {margin-block:.26em;}
 @media(max-width:580px){
+ .hw-layout:has(.hw-playback) .hw-picture svg {max-height:164px;}
+ .visual:has(.hw-playback,.hw-microphone) .frame-tools {margin-top:8px;padding-top:8px;}
+ .hw-layout:has(.hw-microphone) .hw-copy {font-size:16px;line-height:1.28;}
  .hw-layout:has(.hw-legend) .hw-picture svg {max-height:245px;}
  .hw-stack, .hw-stack tbody, .hw-stack tr {display:block;}
  .hw-stack thead {display:none;}
@@ -85,17 +92,27 @@
 }
 .hw-tank-compare .hw-summary { font-size:clamp(15px,1.15vw,20px); }
 .hw-tank-compare .hw-summary :is(td,th) { padding-block:.18em; }
+.hw-tank-compare tr:has(strong) > * { background:#deedc8; color:#154c3e; }
+.hw-tank-compare tr:has(strong) th { box-shadow:inset 4px 0 #19634f; }
+.visual:has([data-tank-node]) .hw-schematic text:not(.hw-strong) { font-size:15px; }
 .visual:has(.hw-tank-compare) .hw-schematic { max-height:200px; }
 @media(max-width:580px){
   .hw-tank-compare .hw-summary { width:100%;font-size:14px; }
   .hw-tank-compare .hw-summary :is(th,td) { padding:3px; }
+  .visual:has([data-tank-node]) { font-size:16px; line-height:1.28; }
+  .visual:has([data-tank-node]) .hw-summary :is(th,td) { padding:.22em .25em; }
+  .visual:has(.hw-tank-scene) .hw-controls { display:grid; grid-template-columns:repeat(3,1fr); align-items:stretch; margin-bottom:5px; }
+  .visual:has(.hw-tank-scene) .hw-controls span { display:none; }
+  .visual:has(.hw-tank-scene) .hw-controls button { font-size:15px; padding:4px; line-height:1.14; }
+  .hw-tank-scene .hw-copy p { margin:.25em 0 0; }
+  .hw-tank-scene .hw-copy h2 { margin-bottom:0; }
+  .visual:has(.hw-tank-scene) .frame-tools { margin-top:8px; padding-top:8px; }
 }
 
 .hw-sensors { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1em; margin-block:.4em 1em; }
 .hw-sensors .hw-caption { font-size:.88em; }
 .hw-schematic .hw-small { font-size:13px; }
 .hw-schematic .hw-white { font-size:15px; }
-.hw-tank-scene .hw-schematic text:not(.hw-strong) { font-size:14px; }
 .fl-page summary { color:var(--pine); cursor:pointer; font-weight:650; margin-block:.7em; }
 .fl-page details[open] .fl-array { max-width:360px; }
 .fl-page details[open] .fl-key { display:none; }

@@ -13,11 +13,11 @@
 .mc-wire,.mc-copper,.mc-switch,.mc-direction,.mc-ground,.mc-filament,.mc-threshold,.mc-charge-arrow { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .mc-wire,.mc-copper,.mc-switch { stroke: #718177; stroke-width: 2.7; }
 .mc-wire[data-level="1"],.mc-charge-arrow { stroke: #a44916; stroke-width: 4; }
-.mc-wire[data-level="?"] { stroke-dasharray: 4 4; }
 .mc-direction { stroke: #34483e; stroke-width: 2; }
 .mc-junction,.mc-pin { fill: #42574b; }
 .mc-ground,.mc-filament { stroke: #435549; stroke-width: 1.8; }
 .mc-gate-body,.mc-bubble,.mc-lamp { fill: #f5f7e9; stroke: #35594d; stroke-width: 2.4; }
+.mc-bubble { fill: white; }
 .mc-highlight .mc-gate-body { fill: #e1efd6; stroke: #197857; stroke-width: 3.3; }
 .mc-signal rect { fill: #f2f4ee; stroke: #aab6a9; stroke-width: 1; }
 .mc-signal[data-level="1"] rect { fill: #ffe5b9; stroke: #ab591e; }

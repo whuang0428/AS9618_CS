@@ -37,34 +37,46 @@
   }
   function stateDiagram(run, frame) {
     const last = frame.table?.rows.at(-1);
-    const makeTransition = marker => (from, event, to, d, label, x, y) => {
-      const hit = last && last[0] === from && last[3] === to && event.includes(last[1]);
-      return `<g class="${hit ? 'travelled' : ''}"><path d="${d}" marker-end="url(#${marker})"/><text x="${x}" y="${y}">${label}</text></g>`;
-    };
-    const transition = makeTransition('booking-arrow'), mobile = makeTransition('small-booking-arrow');
-    const nodes = run.nodes.map((name,i) => `<g transform="translate(${100+i*310} 88)" class="${frame.focus===name ? 'here' : ''}"><rect x="-80" y="-22" width="160" height="44" rx="22"/><text y="7">${name}</text></g>`);
-    return `<div class="s12-machine" tabindex="0" role="region" aria-label="Booking transition diagram"><svg viewBox="0 0 820 196" role="img" aria-label="A valid submit moves Draft to Pending. Pay confirms. Either cancellation returns to Draft. Other events keep the same state.">
-      <defs><marker id="booking-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><polygon points="0,0 10,5 0,10" fill="#155849"/></marker></defs>
-      ${transition('Draft',['submit'],'Pending','M180 88H330','valid submit',255,76)}
-      ${transition('Pending',['pay'],'Confirmed','M490 88H640','pay',565,76)}
-      ${transition('Pending',['cancel'],'Draft','M410 110V140H122V110','cancel',267,134)}
-      ${transition('Confirmed',['cancel'],'Draft','M720 110V180H80V110','cancel',435,173)}
-      ${run.nodes.map((name,i) => transition(name,['submit','pay','cancel'],name,'M'+(64+i*310)+' 66v-30h72v30',['other events','submit','submit, pay'][i],100+i*310,25)).join('')}
-      ${nodes.join('')}</svg>
-      <svg class="s12-mobile" viewBox="0 0 380 157" role="img" aria-label="Valid submit moves Draft to Pending. Pay confirms. Cancel returns either booking to Draft.">
-      <defs><marker id="small-booking-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><polygon points="0,0 10,5 0,10" fill="#155849"/></marker></defs>
-      ${mobile('Draft',['submit'],'Pending','M118 48L262 41','valid submit',191,31)}
-      ${mobile('Pending',['pay'],'Confirmed','M311 57V101','pay',333,82)}
-      ${mobile('Pending',['cancel'],'Draft','M266 51L126 66','cancel',190,76)}
-      ${mobile('Confirmed',['cancel'],'Draft','M239 121H65V78','cancel',151,114)}
-      ${mobile('Draft',['submit','pay','cancel'],'Draft','M45 48V24H85V48','other events',66,17)}
-      ${mobile('Pending',['submit'],'Pending','M280 25V3H351V25','submit',313,17)}
-      ${mobile('Confirmed',['pay','submit'],'Confirmed','M359 116h15v34H264v-14','submit, pay',181,148)}
-      ${run.nodes.map((name,i) => `<g transform="translate(${[65,313,300][i]} ${[62,41,119][i]})" class="${frame.focus===name ? 'here' : ''}"><rect x="${[-60,-51,-61][i]}" y="-16" width="${[120,102,122][i]}" height="32" rx="16"/><text y="5">${name}</text></g>`).join('')}</svg></div>`;
+    // Each transition has the same trigger and destination in both layouts.
+    const edges = [
+      ['Draft', ['submit'], 'Pending', 'submit [Valid]', ['M180 150H365',272,138], ['M126 85H279',202,73]],
+      ['Pending', ['pay'], 'Confirmed', 'pay', ['M485 150H670',577,138], ['M315 157V195',342,181]],
+      ['Pending', ['cancel'], 'Draft', 'cancel', ['M425 210V233Q425 246 412 246H169Q156 246 156 233V198',290,236], ['M279 139H126',202,158]],
+      ['Confirmed', ['cancel'], 'Draft', 'cancel', ['M730 210V271Q730 284 717 284H97Q84 284 84 271V198',577,274], ['M270 240H103Q90 240 90 227V157',180,229]],
+      ['Draft', ['submit','pay','cancel'], 'Draft', 'submit [NOT Valid],\npay, cancel', ['M84 102C34 48 206 48 156 102',120,23], ['M63 76C24 34 156 34 117 76',90,16]],
+      ['Pending', ['submit'], 'Pending', 'submit', ['M389 102C339 48 511 48 461 102',425,44], ['M288 76C249 34 381 34 342 76',315,33]],
+      ['Confirmed', ['submit','pay'], 'Confirmed', 'submit, pay', ['M694 102C644 48 816 48 766 102',730,44], ['M288 276C249 318 381 318 342 276',315,328]]
+    ];
+    function diagram(mobile) {
+      const marker = mobile ? 'small-booking-arrow' : 'booking-arrow';
+      const size = mobile ? 11 : 14;
+      const tip = (id, colour) => `<marker id="${id}" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="${size}" markerHeight="${size}" orient="auto"><polygon points="0,0 10,5 0,10" fill="${colour}"/></marker>`;
+      const nodes = run.nodes.map((name,i) => {
+        const x = mobile ? [90,315,315][i] : 120+i*305;
+        const y = mobile ? [112,112,240][i] : 150;
+        return `<g transform="translate(${x} ${y})" class="${frame.focus === name ? 'here' : ''}"><circle r="${mobile ? 45 : 60}"/><text y="${mobile ? 5 : 7}">${name}</text></g>`;
+      });
+      const paths = edges.map(([from, events, to, label, wide, narrow]) => {
+        const hit = last && last[0] === from && last[3] === to && events.includes(last[1]);
+        const [d,x,y] = mobile ? narrow : wide;
+        const lines = label.split('\n').map((line,i) => `<text x="${x}" y="${y+i*(mobile ? 18 : 23)}">${line}</text>`).join('');
+        return `<g class="${hit ? 'travelled' : ''}"><path d="${d}" marker-end="url(#${marker}${hit ? '-active' : ''})"/>${lines}</g>`;
+      });
+      return `<svg ${mobile ? 'class="s12-mobile" viewBox="0 0 380 338"' : 'viewBox="0 0 820 294"'} role="img" aria-label="Start in Draft. A valid submit enters Pending. Pay in Pending confirms the booking. Cancel returns either state to Draft. The other events loop back to their current state.">
+        <defs>${tip(marker,'#155849')}${tip(marker+'-active','#965613')}</defs>
+        <circle cx="12" cy="${mobile ? 112 : 150}" r="6" fill="#155849"/>
+        <path d="${mobile ? 'M18 112H45' : 'M18 150H60'}" marker-end="url(#${marker})"/>
+        ${nodes.join('')}${paths.join('')}</svg>`;
+    }
+    return `<div class="s12-machine" tabindex="0" role="region" aria-label="Booking transition diagram">${diagram(false)}${diagram(true)}</div>`;
   }
   function visual(run, frame) {
     const box = (node, index) => `<span class="s12-lab-node${frame.focus === node ? ' is-current' : ''}"${frame.focus === node ? ' aria-current="step"' : ''}><small>${run.key === 'structure' ? index ? 'Child module' : 'Main module' : 'Stage / state'}</small>${esc(node)}</span>`;
-    if (run.key === 'structure') return `<div class="s12-lab-tree"><div>${box(run.nodes[0], 0)}</div><svg class="s12-lab-tree-branches" viewBox="0 0 900 60" aria-hidden="true"><path d="M450 0V18M150 18H750M150 18V52M450 18V52M750 18V52M143 44L150 52L157 44M443 44L450 52L457 44M743 44L750 52L757 44" fill="none" stroke="currentColor" stroke-width="3"/></svg><div class="s12-lab-children">${run.nodes.slice(1).map((node, index) => box(node, index + 1)).join('')}</div><p class="s12-lab-tree-links">The main module calls a child. The child returns control to the main module.</p></div>`;
+    if (run.key === 'structure') return `<div class="s12-lab-tree"><div>${box(run.nodes[0], 0)}</div>
+      <svg class="s12-lab-tree-branches" viewBox="0 0 900 60" preserveAspectRatio="none" role="img" aria-label="Grey lines connect the controller to the three modules it calls.">
+        <path d="M450 0V60 M150 60V24H750V60" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <div class="s12-lab-children">${run.nodes.slice(1).map((node, index) => box(node, index + 1)).join('')}</div></div>`;
     if (run.key === 'states') return stateDiagram(run, frame);
     return `<div class="s12-lab-stages">${run.nodes.map(box).join('')}</div>`;
   }

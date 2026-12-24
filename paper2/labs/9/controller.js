@@ -115,24 +115,26 @@
   function graph(lab, run, current) {
     const variant = value(lab, 'variant');
     const marker = `s9-arrow-${labs.indexOf(lab)}`;
-    // ENDIF describes a join: no operation node is current until OUTPUT executes.
     const active = ({ waiting: 'first', collectEnd: 'collectTest' })[current] ?? current;
     const node = (id, x, y, lines, shape = 'box', width = 300, height = 66) => {
       const outline = shape === 'diamond' ? `<polygon points="${x},${y - height / 2} ${x + width / 2},${y} ${x},${y + height / 2} ${x - width / 2},${y}"/>`
         : shape === 'io' ? `<polygon points="${x - width / 2 + 20},${y - height / 2} ${x + width / 2},${y - height / 2} ${x + width / 2 - 20},${y + height / 2} ${x - width / 2},${y + height / 2}"/>`
-        : `<rect x="${x - width / 2}" y="${y - height / 2}" width="${width}" height="${height}" rx="${['start', 'end', 'finish'].includes(id) ? 28 : 3}"/>`;
+        : `<rect x="${x - width / 2}" y="${y - height / 2}" width="${width}" height="${height}" rx="${['start', 'end', 'finish'].includes(id) ? height / 2 : 0}"/>`;
       return `<g class="s9-flow-node" data-current="${id === active}" fill="${id === active ? '#fff2bf' : '#edf5f7'}" stroke="${id === active ? '#865700' : '#345b70'}" stroke-width="${id === active ? 4 : 2}">${outline}<text text-anchor="middle" fill="#153047" stroke="none" font-family="Arial, sans-serif" font-size="21">${lines.map((line, index) => `<tspan x="${x}" y="${y + 7 + (index - (lines.length - 1) / 2) * 26}">${esc(line)}</tspan>`).join('')}</text></g>`;
     };
     const edge = (path, label = '', x = 0, y = 0) => `<path d="${path}" fill="none" stroke="#345b70" stroke-width="3" marker-end="url(#${marker})"/>${label ? `<text x="${x}" y="${y}" fill="#153047" font-size="22" font-family="Arial, sans-serif">${label}</text>` : ''}`;
     let elements;
     if (variant === 'two-stage') elements = [
-      edge('M260 60V107'), edge('M260 173V215'), edge('M90 270H40V140H110', 'No', 43, 247), edge('M430 270H580V100H700', 'Yes', 478, 250),
-      edge('M840 133V187'), edge('M840 253V300'), edge('M840 410V437', 'Yes', 860, 432), edge('M840 503V552'), edge('M840 618H600V355H670'), edge('M1010 355H1110V437', 'No', 1053, 338), edge('M1110 503V590'),
+      edge('M260 60V107'), edge('M260 173V215'), edge('M90 270H40V140H120', 'No', 53, 247), edge('M430 270H580V100H700', 'Yes', 478, 250),
+      edge('M840 133V187'), edge('M840 253V300'), edge('M840 410V437', 'Yes', 860, 432), edge('M840 503V552'), edge('M710 585H600V355H670'), edge('M1010 355H1110V437', 'No', 1053, 338), edge('M1110 503V590'),
       node('start', 260, 40, ['START'], 'box', 180, 40), node('first', 260, 140, ['INPUT Value'], 'io'), node('gate', 260, 270, ['Value = 27?'], 'diamond', 340, 110),
       node('init', 840, 100, ['Total ← 0'], 'box', 280), node('collectInput', 840, 220, ['INPUT Value'], 'io', 280), node('collectTest', 840, 355, ['Value <> 0?'], 'diamond', 340, 110), node('add', 840, 470, ['Total ←', 'Total + Value'], 'box', 240), node('more', 840, 585, ['INPUT Value'], 'io', 280), node('output', 1110, 470, ['OUTPUT', 'Total'], 'io', 160), node('finish', 1110, 610, ['END'], 'box', 160, 40)
     ].join('');
     else if (variant === 'selection') elements = [
-      edge('M430 50V80'), edge('M430 130V160'), edge('M430 210V240'), edge('M430 290V315'), edge('M290 365H200V445', 'Yes', 221, 346), edge('M570 365H685V590H580', 'No', 607, 347), edge('M200 505V590H280'), edge('M430 620V660'),
+      edge('M430 50V80'), edge('M430 130V160'), edge('M430 210V240'), edge('M430 290V315'), edge('M290 365H200V445', 'Yes', 221, 346), edge('M570 365H685V530H560', 'No', 607, 347),
+      edge('M200 505V530H300'), '<path d="M300 530H560" stroke="#345b70" stroke-width="3"/>',
+      edge('M430 530V560'), edge('M430 620V660'),
+      `<circle class="s9-flow-node" data-current="${active === 'endif'}" cx="430" cy="530" r="${active === 'endif' ? 9 : 4}" stroke="#345b70" stroke-width="2" fill="${active === 'endif' ? '#fff2bf' : '#345b70'}"/>`,
       node('start', 430, 30, ['START'], 'box', 180, 40), node('input', 430, 105, ['INPUT Quantity'], 'io', 300, 50), node('cost', 430, 185, ['Total ← Quantity * 25.00'], 'box', 390, 50), node('student', 430, 265, ['INPUT Student'], 'io', 300, 50), node('test', 430, 365, ['Student?'], 'diamond', 280, 100), node('discount', 200, 475, ['Total ← Total * 0.90'], 'box', 340, 60), node('output', 430, 590, ['OUTPUT Total'], 'io', 300, 60), node('finish', 430, 680, ['END'], 'box', 180, 40)
     ].join('');
     else if (variant === 'quantity') elements = [

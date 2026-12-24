@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
 const root = (process.env.AS9618_SECTION8_TEST_ROOT ? pathToFileURL(join(process.env.AS9618_SECTION8_TEST_ROOT, '/')) : new URL('../../../web/course-v3/section-8/', import.meta.url));
-const archive = process.env.AS9618_PAST_PAPER_ROOT || join(homedir(),'Documents/Teaching/AS CS 9618/past-papers');
+const archive = process.env.AS9618_PAST_PAPER_ROOT || join(homedir(),'Documents/Teaching/AS CS 9618 exercise/past-papers');
 const hash = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 const sources = JSON.parse(readFileSync(new URL('papers/sources.json', root), 'utf8'));
 const data = {};

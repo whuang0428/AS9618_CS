@@ -111,21 +111,111 @@ export function presentationChecks(entry) {
       await walk(page,slides,{button:true,projected:false,inspect:true});
     });
   });
+  test('water tank: sensor readings, heater feedback, warning and return to a failed heater',options,async()=>{
+    for(const viewport of [{width:1280,height:720},{width:390,height:844}]) await withChapter(viewport,async page=>{
+      const modes=['Working heater','Failed heater','Warning only'];
+      const check=async(mode,step)=>{
+        const reading=mode===0 && step===3?'21 °C':'19 °C';
+        const water=mode===0 && step>=2?'21 °C':'19 °C';
+        const command=!step?'Waiting':mode===2?'LOW':reading==='19 °C'?'ON':'OFF';
+        const diagram=page.locator('.hw-picture svg');
+        const labels=await diagram.locator('text').allTextContents();
+        assert.ok(labels.includes('Sample '+reading) && labels.includes('Water '+water) && labels.includes(command));
+        assert.ok(labels.includes(step===0 || step===3?'New sample':'Sample held'));
+        assert.equal(labels.includes('Heater failed'),mode===1 && step>=2);
+        const links=['water probe','probe adc','adc controller'];
+        if(mode===2) links.push('controller display');
+        else links.push('controller switch','switch heater');
+        if(mode===0 && command==='ON') links.push('heater water');
+        const paths=await diagram.evaluate(svg=>{
+          const labels=[...svg.querySelectorAll('text')].map(t=>t.getBBox());
+          return [...svg.querySelectorAll('[data-tank-link]')].map(path=>{
+            const key=path.dataset.tankLink;
+            const tip=svg.querySelector('marker[id="'+path.getAttribute('marker-end')?.slice(5,-1)+'"]');
+            if(!tip || tip.refX.baseVal.value!==tip.viewBox.baseVal.width) return key+' missing arrowhead';
+            const length=path.getTotalLength();
+            for(const [i,name] of key.split(' ').entries()){
+              const node=svg.querySelector('[data-tank-node="'+name+'"] > rect');
+              if(!node?.isPointInStroke(path.getPointAtLength(i?length:0))) return key+' misses '+name;
+            }
+            for(let j=0;j<=length;j++){
+              const p=path.getPointAtLength(j);
+              if(labels.some(b=>p.x>b.x && p.x<b.x+b.width && p.y>b.y && p.y<b.y+b.height)) return key+' crosses text';
+            }
+            return key;
+          });
+        });
+        assert.deepEqual(paths.sort(),links.sort());
+        if(await page.locator('.hw-tank-compare').count()){
+          const row=page.locator('.hw-tank-compare tr:has(strong)');
+          assert.deepEqual(await row.locator('th,td').allTextContents(),[modes[mode],water,reading,command]);
+        }
+      };
+      await page.goto(entry.href+'#actuators');
+      await check(0,1);
+      await page.goto(entry.href+'#monitoring-control');
+      for(let step=0;step<4;step++){
+        if(step) await page.keyboard.press('ArrowRight');
+        for(const mode of [0,2,1]){
+          await page.locator('[data-hw-choice="'+mode+'"]').click();
+          await check(mode,step);
+        }
+      }
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('ArrowLeft');
+      await check(1,3);
+      await page.locator('[data-action="reset"]').click();
+      await check(0,0);
+    });
+  });
   test('offline hardware diagrams: sample a voltage, read back a mark and follow the state tables',options,async()=>{
     for(const viewport of [{width:1280,height:720},{width:390,height:844}]) await withChapter(viewport,async page=>{
       const go=id=>page.goto(entry.href+'#'+id);
       const next=()=>page.keyboard.press('ArrowRight');
       const graph=page.locator('.visual .hw-schematic');
+      const signalPath=async(svg,expected)=>{
+        const links=await svg.evaluate(root=>[...root.querySelectorAll('[data-signal]')].map(wire=>{
+          const link=wire.dataset.signal;
+          const marker=root.querySelector('marker');
+          if(wire.getAttribute('marker-end')!=='url(#'+marker.id+')' || marker.refX.baseVal.value!==marker.viewBox.baseVal.width)
+            return link+' missing arrowhead';
+          for(const [i,id] of link.split(' ').entries()){
+            const shape=root.querySelector('[data-audio="'+id+'"]').firstElementChild;
+            if(!shape.isPointInStroke(wire.getPointAtLength(i?wire.getTotalLength():0))) return link+' misses '+id;
+          }
+          return link;
+        }));
+        assert.deepEqual(links,expected);
+      };
       await go('microphone');
       await next(); await next();
       assert.equal(await graph.locator('circle').count(),0);
+      assert.deepEqual((await graph.locator('text').allTextContents()).slice(-4),Array(4).fill('?'));
       await next();
+      await signalPath(graph,['coil analogue','analogue adc','adc words']);
       const dots=await graph.locator('circle').evaluateAll(nodes=>nodes.map(c=>[c.cx.baseVal.value,c.cy.baseVal.value]));
-      assert.deepEqual((await graph.locator('text').allTextContents()).slice(-4),['01','11','10','00']);
+      const words=(await graph.locator('text').allTextContents()).slice(-4);
+      assert.deepEqual(words,['01','11','10','00']);
       // Equal sampling intervals. Higher values appear higher on the trace.
       assert.equal(dots.length,4);
       assert.ok(dots.slice(1).every(([x],i)=>x-dots[i][0]===dots[1][0]-dots[0][0] && x>dots[i][0]));
       assert.deepEqual(dots.map(([,y])=>dots.filter(([,other])=>other>y).length),[1,3,2,0]);
+      const levels=await graph.locator('[data-level]').evaluateAll(nodes=>nodes.map(n=>[+n.dataset.level,n.getBBox().y]));
+      assert.deepEqual(levels.map(([level])=>level),words.map(word=>parseInt(word,2)));
+      const spacing=(levels[3][1]-levels[1][1])/3;
+      assert.deepEqual(dots.map(([,y])=>+((levels[3][1]-y)/spacing).toFixed(1)),[0.6,2.7,1.6,0.3]);
+      await go('speakers');
+      const playback=page.locator('.hw-playback svg');
+      await signalPath(playback,['words dac','dac analogue','analogue amp','amp speaker']);
+      assert.deepEqual((await playback.locator('text').allTextContents()).slice(1,5),words);
+      const held=await playback.locator('[data-dac-hold]').evaluate(path=>{
+        const box=path.getBBox();
+        return [0,1,2,3].map(i=>{
+          const x=box.x+(i+.5)*box.width/4;
+          for(let n=0;n<=3;n++) if(path.isPointInStroke(new DOMPoint(x,box.y+(3-n)*box.height/3))) return n;
+        });
+      });
+      assert.deepEqual(held,[1,3,2,0]);
 
       await go('optical-disc');
       await page.locator('[data-hw-choice="1"]').click();

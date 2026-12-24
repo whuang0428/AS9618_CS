@@ -4,9 +4,8 @@
 .p2-lab.s12-lab .s12-lab-node.is-current { background:var(--honey); color:var(--ink); border-color:#a6640b }
 .p2-lab.s12-lab .s12-lab-tree { text-align:center }
 .p2-lab.s12-lab .s12-lab-tree .s12-lab-node { border:1px solid #90afb7; border-radius:6px }
-.p2-lab.s12-lab .s12-lab-tree-branches { display:block; width:100%; height:auto; max-height:44px; color:var(--teal) }
+.p2-lab.s12-lab .s12-lab-tree-branches { display:block; width:100%; height:auto; max-height:44px; color:#687d84 }
 .p2-lab.s12-lab .s12-lab-children { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); justify-items:center }
-.p2-lab.s12-lab .s12-lab-tree-links { display:none }
 .p2-lab.s12-lab .s12-lab-grid { grid-template-columns:minmax(0,1.64fr) minmax(0,1fr) }
 .p2-lab.s12-lab .s12-lab-grid>section>h4:first-child { display:none }
 .p2-lab.s12-lab .s12-lab-table { overflow:auto }
@@ -25,10 +24,10 @@
 }
 .p2-lab.s12-lab .s12-machine { overflow:auto; background:var(--paper); border-radius:6px }
 .p2-lab.s12-lab .s12-machine svg { display:block; margin:auto; width:100%; max-width:712px; min-width:570px; height:auto }
-.p2-lab.s12-lab .s12-machine svg :is(rect,path) { fill:white; stroke:#155849; stroke-width:2.5 }
+.p2-lab.s12-lab .s12-machine svg g circle { fill:white; stroke:#155849; stroke-width:2.5 }
 .p2-lab.s12-lab .s12-machine svg text { font:600 20px Arial; text-anchor:middle; fill:var(--ink) }
-.p2-lab.s12-lab .s12-machine svg path { fill:none }
-.p2-lab.s12-lab .s12-machine svg .here rect { fill:var(--honey); stroke:#965613; stroke-width:4 }
+.p2-lab.s12-lab .s12-machine svg path { fill:none; stroke:#155849; stroke-width:2.5 }
+.p2-lab.s12-lab .s12-machine svg .here circle { fill:var(--honey); stroke:#965613; stroke-width:4 }
 .p2-lab.s12-lab .s12-machine svg .travelled path { stroke:#965613; stroke-width:5 }
 .p2-lab.s12-lab .s12-machine svg .travelled text { fill:#824208; font-weight:800 }
 .p2-lab.s12-lab [data-s12-role=variables] table :is(th,td) { padding:.15em .3em }

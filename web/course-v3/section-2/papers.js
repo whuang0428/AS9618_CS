@@ -4,16 +4,17 @@
 
   function drawnNetwork() {
     const devices = [
-      ['Computer 1', 64, 36], ['Computer 2', 215, 36], ['Computer 3', 405, 36], ['Computer 4', 556, 36],
-      ['Server', 64, 210], ['Printer 1', 215, 210], ['Printer 2', 405, 210], ['Router', 556, 210]
+      ['Router', 65, 24, 'M105 44L185 84'], ['Server', 225, 24, 'M225 44V84'], ['Printer 2', 385, 24, 'M345 44L265 84'],
+      ['Printer 1', 65, 104, 'M126 104H164'], ['Computer 1', 385, 104, 'M324 104H286'],
+      ['Computer 4', 65, 184, 'M105 164L185 124'], ['Computer 3', 225, 184, 'M225 164V124'], ['Computer 2', 385, 184, 'M345 164L265 124']
     ];
     function node(name, x, y) {
-      return '<g><rect x="' + (x - 57) + '" y="' + (y - 16) + '" width="114" height="32" rx="5"/>' +
+      return '<g><rect x="' + (x - 61) + '" y="' + (y - 20) + '" width="122" height="40" rx="5"/>' +
         '<text x="' + x + '" y="' + y + '">' + name + '</text></g>';
     }
-    return '<svg class="sample-diagram" role="img" aria-label="Each of four computers, two printers, one server and one internet router has its own link to the switch." viewBox="0 0 620 244">' +
-      devices.map(([, x, y]) => '<path d="M310 118 L' + x + ' ' + y + '"/>').join('') +
-      devices.map(device => node(...device)).join('') + node('Switch', 310, 118) + '</svg>';
+    return '<svg class="sample-diagram" role="img" aria-label="Each of four computers, two printers, one server and one router has its own link to the switch." viewBox="0 0 450 208">' +
+      devices.map(([, , , wire]) => '<path d="' + wire + '"/>').join('') +
+      devices.map(([name, x, y]) => node(name, x, y)).join('') + node('Switch', 225, 104) + '</svg>';
   }
 
   function sheets(id, kind, indexes) {
@@ -110,7 +111,7 @@
       prompt: '(d) The main office for the company has four wired computers, one server, two printers, one central switch and a device providing a single point of access for the internet. The network is set up as a star topology. Draw the topology for the main office network. Label all devices. [4]\n(e) Describe the role of a switch in a network. [3]',
       points: ['(d) Draw the server directly linked to the switch. Draw all four labelled computers directly linked to the switch.', 'Show a direct connection for each printer to the switch, server or a computer. Connect a labelled router or modem directly to the switch or server.', '(e) Up to three points. A switch provides a central connection, stores MAC addresses, receives data and forwards it to the intended recipient.'],
       sampleDiagram: drawnNetwork(),
-      sample: '(e) The switch provides a central point of connection. It stores devices’ MAC addresses against ports and sends a received frame with a known destination to the corresponding port.',
+      sample: '(d) The router provides the office’s single point of internet access.\n(e) The switch provides a central point of connection. It stores devices’ MAC addresses against ports and sends a received frame with a known destination to the corresponding port.',
       qp: ['papers/s25draw-qp.png'], ms: ['papers/s25draw-ms.png']
     }
   };

@@ -91,7 +91,7 @@ test('the generated opening illustration retains its provenance and is used in t
 });
 
 test('local original QP and MS PDFs match the registered source identities for the 18 official questions', async t => {
-  const archive = process.env.AS9618_PAST_PAPER_ROOT ?? join(homedir(),'Documents/Teaching/AS CS 9618/past-papers');
+  const archive = process.env.AS9618_PAST_PAPER_ROOT ?? join(homedir(),'Documents/Teaching/AS CS 9618 exercise/past-papers');
   const candidates = existsSync(archive) ? readdirSync(archive, { recursive: true }).map(name => join(archive, String(name))) : [];
   const sources = new Map();
   for (const question of registered) for (const source of [question.qp, question.ms]) {

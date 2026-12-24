@@ -58,16 +58,16 @@
       </div>
       <div class="sound-views">
         <figure>
-          <figcaption><span class="sound-ref-key">Reference · 48 kHz, 16 bits</span><span class="sound-sample-key">Stored samples</span></figcaption>
+          <figcaption><span class="sound-ref-key">48 kHz reference</span><span class="sound-input-key">Input at 41.5 ms</span><span class="sound-sample-key">Stored</span></figcaption>
           <canvas data-sound-wave role="img" aria-label="Amplitude against time for the same four milliseconds of the chime"></canvas>
         </figure>
         <figure class="sound-probe" aria-live="polite">
           <figcaption>One sample at 41.5 ms</figcaption>
           <dl>
-            <div><dt>Input amplitude · <span data-sound-probe-rate></span></dt><dd data-sound-measured></dd></div>
+            <div><dt>Filtered input · <span data-sound-probe-rate></span></dt><dd data-sound-measured></dd></div>
             <div><dt>Stored amplitude · <span data-sound-probe-depth></span></dt><dd data-sound-stored></dd></div>
           </dl>
-          <div class="sound-error-value">Rounding error <b data-sound-difference></b></div>
+          <div class="sound-error-value">Absolute rounding error <b data-sound-difference></b></div>
           <div class="sound-error-track" aria-hidden="true"><i data-sound-error-bar></i></div>
           <div class="sound-error-scale"><span>0</span><span>Zoomed amplitude scale</span><span data-sound-scale-max></span></div>
         </figure>
@@ -81,7 +81,7 @@
       <p data-sound-error role="status" hidden></p>
     </section>`;
 
-  function drawPlot(canvas, reference, sampled, rate, depth) {
+  function drawPlot(canvas, reference, measured, sampled, rate, depth) {
     const width = canvas.clientWidth, height = canvas.clientHeight;
     if (!width || !height) return;
     const dpr = window.devicePixelRatio || 1;
@@ -89,7 +89,7 @@
     canvas.height = Math.round(height * dpr);
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);
-    const left = 34, right = width - 12, top = 14, bottom = height - 23;
+    const left = 38, right = width - 12, top = 12, bottom = height - 23;
     const x = fraction => left + fraction * (right - left);
     const y = amplitude => top + (1 - amplitude) * (bottom - top) / 2;
     const start = .040, span = .004;
@@ -98,14 +98,16 @@
       ctx.strokeStyle = colour;
       ctx.beginPath(); ctx.moveTo(left, y(amplitude)); ctx.lineTo(right, y(amplitude)); ctx.stroke();
     }
+    // Signed PCM includes −1. The upper axis limit +1 is not an extra level.
     if (depth <= 4) {
       const scale = 2 ** (depth - 1);
-      for (let code = -scale; code < scale; code++) lineAt(code / scale, '#e0e7da');
+      for (let code = -scale; code < scale; code++) lineAt(code / scale, code === 0 ? '#a1b5aa' : '#d0dbce');
+    } else {
+      lineAt(0, '#a1b5aa');
     }
     ctx.fillStyle = '#40584c';
     ctx.textAlign = 'right';
-    for (const amplitude of [1, 0, -1]) {
-      lineAt(amplitude, '#b0beb0');
+    for (const amplitude of (depth === 2 ? [1, .5, 0, -.5, -1] : [1, 0, -1])) {
       ctx.fillText(String(amplitude), left - 7, y(amplitude) + 4);
     }
     ctx.textAlign = 'left';
@@ -120,8 +122,8 @@
     ctx.setLineDash([]);
     ctx.textAlign = 'center';
     ctx.fillText('41.5 ms', probeX, height - 4);
-    ctx.strokeStyle = '#15675a';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#728b85';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
     const refStart = Math.round(start * referenceRate), refSpan = Math.round(span * referenceRate);
     for (let i = 0; i <= refSpan; i++) {
@@ -131,18 +133,24 @@
     }
     ctx.stroke();
     const sampleStart = Math.round(start * rate), sampleSpan = Math.round(span * rate);
-    const radius = Math.max(1.35, Math.min(4, (right - left) / sampleSpan / 3));
-    ctx.fillStyle = '#9c451c';
-    for (let i = 0; i <= sampleSpan; i++) {
-      ctx.beginPath();
-      ctx.arc(x(i / sampleSpan), y(sampled[sampleStart + i]), radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.strokeStyle = '#713415';
+    // Quantisation compares the filtered input and the stored value at the same instant.
+    const probe = Math.round(probeTime * rate);
+    const inputY = y(measured[probe]), storedY = y(sampled[probe]);
+    ctx.strokeStyle = '#9c451c';
+    ctx.beginPath(); ctx.moveTo(probeX, inputY); ctx.lineTo(probeX, storedY); ctx.stroke();
+    ctx.strokeStyle = '#15675a';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(probeX, y(sampled[Math.round(probeTime * rate)]), radius + 3, 0, Math.PI * 2);
+    ctx.arc(probeX, inputY, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'white';
+    ctx.fill();
     ctx.stroke();
+    // Plot [40 ms, 44 ms). The point at 44 ms belongs to the next window.
+    const markWidth = Math.min(9, (right - left) / sampleSpan * .72);
+    ctx.fillStyle = '#9c451c';
+    for (let i = 0; i < sampleSpan; i++) {
+      ctx.fillRect(x(i / sampleSpan) - markWidth / 2, y(sampled[sampleStart + i]) - 1, markWidth, 2);
+    }
   }
 
   function mount(root) {
@@ -207,7 +215,7 @@
         error.hidden = false;
       }
     }
-    function draw() { drawPlot(canvas, reference, sampled, Number(rate.value), Number(depth.value)); }
+    function draw() { drawPlot(canvas, reference, measured, sampled, Number(rate.value), Number(depth.value)); }
     function update() {
       const hz = Number(rate.value), bits = Number(depth.value);
       if (measuredRate !== hz) {
@@ -228,7 +236,7 @@
       root.querySelector('[data-sound-error-bar]').style.width = (difference / scaleMax * 100) + '%';
       const levels = 2 ** bits;
       summary.textContent = `${format(levels)} amplitude levels · 2 s mono · ${format(sampled.length)} samples × ${bits} bits ÷ 8 = ${format(sampled.length * bits / 8)} bytes`;
-      canvas.setAttribute('aria-label', `Amplitude from 40 to 44 milliseconds. The green reference is fixed. Brown dots lie ${1000 / hz} milliseconds apart on ${format(levels)} possible amplitude levels.`);
+      canvas.setAttribute('aria-label', `Amplitude from 40 ms up to but excluding 44 ms. ${hz * .004} stored samples, ${1000 / hz} ms apart on ${format(levels)} levels. At 41.5 ms the circle marks the filtered input ${measured[index].toFixed(8)} and the orange bar marks ${sampled[index].toFixed(8)}.`);
       draw();
       if (playingKind === 'sampled') play('sampled');
     }

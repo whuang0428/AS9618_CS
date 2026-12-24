@@ -6,6 +6,22 @@ export function logicChecks(entry) {
   const modulePath = process.env.AS9618_PLAYWRIGHT_MODULE;
   const options = {skip: modulePath ? false : 'Set AS9618_PLAYWRIGHT_MODULE to the installed Playwright package.'};
 
+  async function checkSymbols(page) {
+    const symbols = await page.locator('#stage .lg-gate').evaluateAll(gates => gates.map(gate => ({
+      name: gate.dataset.gate,
+      curves: gate.querySelectorAll('.lg-xor-curve').length,
+      bubbles: [...gate.querySelectorAll('circle')].map(circle => {
+        const {width,height} = circle.getBoundingClientRect();
+        return width > 0 && Math.abs(width - height) < 0.1;
+      })
+    })));
+    assert.ok(symbols.length);
+    for (const {name, curves, bubbles} of symbols) {
+      assert.equal(curves, name === 'XOR' ? 1 : 0, name);
+      assert.deepEqual(bubbles, ['NOT','NAND','NOR'].includes(name) ? [true] : [], name);
+    }
+  }
+
   async function setInputs(page, names, bits) {
     for (let i = 0; i < names.length; i++) {
       const button = page.locator('[data-lg-switch="' + names[i] + '"]');
@@ -20,6 +36,7 @@ export function logicChecks(entry) {
     for (const [name, column] of Object.entries(columns)) {
       const unary = name === 'NOT';
       await page.locator('[data-lg-gate]').selectOption(name);
+      await checkSymbols(page);
       assert.equal(await page.locator('[data-lg-switch="B"]').isVisible(), !unary);
       for (let row = 0; row < column.length; row++) {
         const input = row.toString(2).padStart(unary ? 1 : 2, '0');
@@ -73,6 +90,7 @@ export function logicChecks(entry) {
     assert.equal(await diagram.locator('.lg-gate').count(),8); // another inverter and two AND gates
     await page.keyboard.press('ArrowRight');
     assert.equal(await diagram.locator('.lg-gate').count(),9); // final OR
+    await checkSymbols(page);
     assert.equal(await diagram.locator('text').last().textContent(),'Q');
     if (narrow) {
       const box = await diagram.evaluate(el => ({visible:el.clientWidth, full:el.scrollWidth}));

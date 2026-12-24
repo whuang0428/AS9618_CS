@@ -31,16 +31,17 @@
       return '<div data-hw-frame="'+index+'">'+tabs+render(index,variant)+'</div>';
     };
     const slide = {id,unit,title,frames:Array.from({length:frames},(_,i)=>({get html(){return frameHtml(i);}})),
-      mount(root) {
+      mount(root,experiment={}) {
+        variant=experiment.variant??0;
         function update(event) {
           const choice=event.target.closest('[data-hw-choice]');
-          const reset=event.target.closest('[data-action="reset"]');
-          if(!choice && !reset) return;
-          variant=choice ? Number(choice.dataset.hwChoice) : 0;
+          if(!choice) return;
+          variant=Number(choice.dataset.hwChoice);
+          if(options.recallChoice) experiment.variant=variant;
           const frame=root.querySelector('.frame');
           const current=Number(frame.querySelector('[data-hw-frame]').dataset.hwFrame);
           frame.innerHTML=frameHtml(current);
-          if(choice) frame.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+          frame.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
         }
         root.addEventListener('click',update);
         return ()=>{root.removeEventListener('click',update); variant=0;};
@@ -49,52 +50,94 @@
     slides.push(slide);
   }
 
+  // The DAC replays the words produced by this example, in the same time order.
+  const audioReadings=[0.6,2.7,1.6,0.3];
+  const audioLevels=audioReadings.map(Math.round);
+  const audioWords=audioLevels.map(n=>n.toString(2).padStart(2,'0'));
+  const audioTip='<defs><marker id="audio-tip" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">'+
+    '<path d="M0 0L8 4L0 8Z" fill="'+green+'"/></marker></defs>';
+  const signalArrow=(d,signal)=>path(d,green,2.4,'none','data-signal="'+signal+'" marker-end="url(#audio-tip)"');
+  const audioBox=(id,x,y,w,h,fill=pale)=>'<g data-audio="'+id+'">'+rect(x,y,w,h,fill)+'</g>';
+
+  function recordingTrace(show) {
+    const y=value=>265-22*value;
+    const x=i=>44+42*i;
+    let d=audioBox('analogue',4,165,195,132,'#f3f8f4')+txt(101,184,'Analogue voltage','hw-strong');
+    for(let level=0;level<4;level++){
+      d+=path(`M29 ${y(level)}H190`,'#b2c6bd',1)+txt(17,y(level)+5,level);
+    }
+    d+=path('M29 192V275H190 M184 271L190 275L184 279',ink,1.6)+txt(105,292,'Time');
+    // Each segment ends on the actual reading, before rounding to the nearest level.
+    let curve='M29 261';
+    audioReadings.forEach((reading,i)=>{
+      const h=y(reading);
+      curve+=i===0?`Q36 259 ${x(i)} ${h}`:`C${x(i)-25} ${y(audioReadings[i-1])} ${x(i)-17} ${h} ${x(i)} ${h}`;
+      if(show) d+=path(`M${x(i)} 192V275`,'#789584',1.3,'none','stroke-dasharray="3 3"');
+    });
+    d+=path(curve+'Q181 259 190 248',green,2.5);
+    if(show) audioReadings.forEach((reading,i)=>{
+      const level=y(audioLevels[i]);
+      d+=circle(x(i),y(reading),3.3,'white',green)+
+        path(`M${x(i)-6} ${level}h12`,'#a24514',4,'none','data-level="'+audioLevels[i]+'"');
+    });
+    d+=audioBox('adc',219,207,57,54)+txt(247,228,'2-bit')+txt(247,249,'ADC','hw-strong');
+    d+=audioBox('words',296,190,96,105,'#edf3fa')+txt(320,181,'Level')+txt(368,181,'Bits');
+    d+=signalArrow('M199 234H219','analogue adc')+signalArrow('M276 234H296','adc words');
+    const column=(values,x)=>values.map((v,i)=>txt(x,211+25*i,show?v:'?','hw-strong')).join('');
+    return d+column(audioLevels,320)+column(audioWords,368);
+  }
   function microphone(stage) {
     const dx=stage>0?6:0;
-    let d = txt(70,32,'Sound wave')+txt(190,32,'Moving coil')+txt(318,32,'Fixed magnet');
+    let d = audioTip+txt(63,25,'Sound wave')+txt(169,25,'Moving coil')+txt(311,25,'Fixed magnet');
     d+=path('M78 60Q110 98 78 136 M60 66Q88 98 60 130 M43 75Q66 98 43 121',gold,3);
     d+=rect(202,51,86,24,dark,ink)+rect(202,123,86,24,dark,ink)+rect(270,60,18,80,dark,ink);
     d+=path(`M144 55L${153+dx} 98L144 140 M${153+dx} 98H${229+dx}`,green,4);
+    d+='<g data-audio="coil">';
     for(let n=0;n<6;n++) d+=rect(201+dx+n*4,77,3.5,43,'#ddaa64',gold,1);
-    d+=path(`M${218+dx} 120V157H317`,green,2)+txt(330,147,stage>=2?'Voltage':'Signal wire');
-    d+=path('M141 143L112 165')+txt(79,180,'Diaphragm')+path('M194 38L211 76')+path('M312 38L275 52');
+    d+='</g>';
+    d+=path('M144 140L108 151')+txt(64,156,'Diaphragm')+path(`M170 31L192 82H${201+dx}`)+path('M312 31L276 51');
     if(stage>0) d+=path('M110 99H133 M126 93L133 99L126 105',green,3);
-    if(stage>=2) {
-      // Four equally spaced readings on the same trace. The example uses four ADC levels.
-      d+=txt(58,214,'Voltage')+txt(58,233,stage===3?'2-bit ADC':'over time');
-      d+=path('M119 247V181 M119 247H371 M365 243L371 247L365 251',ink,1.5);
-      if(stage===3) {
-        for(let n=0;n<4;n++) {
-          const x=154+n*62;
-          d+=path(`M${x} 182V247`,'#809786',1.5,'none','stroke-dasharray="3 3"');
-        }
-      }
-      d+=path('M119 237Q136 237 154 223C175 203 194 192 216 193S255 197 278 208S319 238 340 238Q357 238 371 225',green,2.5);
-      if(stage===3) [1,3,2,0].forEach((level,n)=>{
-        const x=154+n*62;
-        d+=circle(x,238-level*15,4,'#ffcc79')+txt(x,265,level.toString(2).padStart(2,'0'),'hw-strong');
-      });
-    }
+    if(stage>=2) d+=signalArrow(`M${201+dx} 111H173V165`,'coil analogue')+recordingTrace(stage===3);
     return svg(d,'Moving-coil microphone. A diaphragm carries a coil between the poles of a fixed magnet.'+
-      (stage===3?' Four equally spaced samples give 01, 11, 10 and 00.':stage===2?' The output voltage varies with time.':''),'0 0 390 273');
+      (stage===3?' Four equally spaced readings '+audioReadings.join(', ')+' round to '+audioLevels.join(', ')+'. The ADC outputs '+audioWords.join(', ')+'.':
+        stage===2?' The analogue voltage varies over time. Predict the ADC output.':''),stage>=2?'0 0 396 302':'0 0 396 168');
   }
   demo('microphone',2,'Microphone and analogue-to-digital conversion',null,4,i=>{
     const s=[
       ['A sound arrives','Sound is a changing air pressure. Trace the sound wave towards the thin flexible diaphragm.','Which part can the air push?'],
       ['Sound moves a coil','The diaphragm vibrates. A coil attached to it moves through the field of the fixed magnet.','Point to the moving part and the fixed part.'],
-      ['Movement produces a signal','Motion of the coil in the magnetic field induces a changing voltage. The curve shows this analogue signal over time.','Where is the voltage highest? How could the computer store numbers for this curve?'],
-      ['A computer can store samples','An analogue-to-digital converter (ADC) measures the voltage at regular intervals. It rounds each reading to an available level and encodes it in binary.','This 2-bit example uses 00 for the lowest level and 11 for the highest. Which sample has the highest value?']
+      ['Movement produces a signal','Motion of the coil in the magnetic field induces a changing voltage. The curve shows this analogue signal over time.','This converter encodes four levels. Which level is nearest to 0.6?'],
+      ['Sampling and quantisation','The analogue-to-digital converter (ADC) samples at equal intervals. On this 0–3 scale the readings are '+audioReadings.join(', ')+'. It rounds each to the nearest level and outputs its binary code.',
+        'Read left to right on the graph and down the table. Why does 0.6 give 01? What does 2.7 give?']
     ][i];
-    return layout('<div class="hw-microphone">'+fig(microphone(i),'Moving-coil microphone · schematic')+'</div>',copy(...s));
+    return layout('<div class="hw-microphone">'+fig(microphone(i),i===3?'Circle = input · Orange bar = stored level':'Moving-coil microphone · schematic')+'</div>',copy(...s));
   });
+
+  function playbackTrace() {
+    let d=audioTip+audioBox('words',4,24,48,92,'#edf3fa')+txt(28,16,'Bits');
+    audioWords.forEach((word,i)=>{d+=txt(28,43+22*i,word,'hw-strong');});
+    d+=audioBox('dac',75,43,58,54)+txt(104,64,'2-bit')+txt(104,85,'DAC','hw-strong');
+    d+=audioBox('analogue',155,24,112,92,'#f3f8f4')+txt(211,16,'Voltage')+txt(211,110,'Time →');
+    d+=txt(165,40,'3')+txt(165,91,'0');
+    // A simple hold DAC keeps each output level until the next word arrives.
+    let trace='';
+    audioLevels.forEach((level,i)=>{trace+=(i?'V':'M176 ')+(86-17*level)+'h21';});
+    d+=path(trace,green,3,'none','data-dac-hold="true"');
+    d+='<g data-audio="amp">'+path('M289 43L333 70L289 97Z',ink,2,pale)+'</g>'+txt(307,116,'Amp');
+    d+='<g data-audio="speaker">'+path('M354 61H364L379 47V93L364 79H354Z',ink,2,grey)+'</g>'+
+      path('M385 58Q394 70 385 82',gold,2.5)+txt(364,116,'Speaker');
+    return svg(d+signalArrow('M52 70H75','words dac')+signalArrow('M133 70H155','dac analogue')+
+      signalArrow('M267 70H289','analogue amp')+signalArrow('M333 70H354','amp speaker'),
+      'DAC converts '+audioWords.join(', ')+' into held voltage levels '+audioLevels.join(', ')+'. The amplifier drives the speaker.','0 0 396 123');
+  }
   const speakerPicture=photo('speaker-cutaway',390,260,[[175,133,82,139,1],[242,127,224,66,2],[280,72,326,42,3]],'A speaker cutaway with numbered cone, voice coil and fixed magnet.','Moving-coil speaker · illustrative cutaway');
   demo('speakers',2,'Speakers and digital-to-analogue conversion',null,3,i=>{
     const s=[
-      ['From stored numbers to current','A digital-to-analogue converter (DAC) converts stored samples into a varying analogue signal. An amplifier provides current strong enough to drive the speaker.','Locate 1 cone, 2 voice coil and 3 fixed magnet.'],
+      ['Playing the four samples','The digital-to-analogue converter (DAC) turns each code into a voltage. Here it holds that level until the next code arrives. An amplifier drives the coil.','Locate 1 cone, 2 voice coil and 3 fixed magnet.'],
       ['Current moves the coil','Current in the coil creates a magnetic field that interacts with the fixed magnet’s field. Reversing the current reverses the force on the coil.','The coil first pushes the cone forwards. Which way will it push when the current reverses?'],
       ['The cone moves the air','The coil moves backwards and forwards with the changing force. The attached cone moves too, making pressure waves in the surrounding air.','If the cone detaches, which link from electrical signal to sound is broken?']
     ][i];
-    return layout(speakerPicture,copy(...s));
+    return layout(speakerPicture,i===0?'<div class="hw-playback">'+playbackTrace()+copy(...s)+'</div>':copy(...s));
   });
   function speakerPulseDiagram(step,reverse) {
     const dx=step===2?(reverse?16:-16):0;
@@ -670,13 +713,14 @@
       ['Light sensor','Visible light intensity','Switch on lamps below a daylight threshold.']])+
     model('Check.','A gallery logs fading daylight and counts visitors. Choose two sensors. Sample the entrance beam repeatedly. Clear → blocked → blocked → clear → blocked. Count only each change from clear to blocked. How many visitors, assuming a gap between them?'));
   add('actuators','Sensors, actuators and a controller',
-    layout(fig(loopDiagram(1,0),'Water tank · just switched on'),
+    layout(fig(loopDiagram(1,0),'Heater just switched on · sample held'),
       table(['Part','Input','Output'],[
-        ['Sensor','Water at 19&nbsp;°C','Signal for 19&nbsp;°C'],
-        ['Controller','19&nbsp;°C, target 20&nbsp;°C','Heater ON command'],
-        ['Actuator','Power on','Heat enters the water.']]))+
-    '<p>An ADC digitises the probe signal. An actuator turns a control command into a physical change, here heating the water.</p>'+
-    model('Predict.','Replace the heater with a motorised hot-water valve. If the valve jams, does OPEN prove the water warmed?'),4);
+        ['Sensor','Water at 19&nbsp;°C','Analogue signal'],
+        ['ADC','Probe signal','Digital reading'],
+        ['Controller','19&nbsp;°C, target 20&nbsp;°C','ON command'],
+        ['Actuator','Switched power','Heat enters water']]))+
+    '<p>The probe senses the water temperature. The ADC digitises its signal. The controller switches power to the heater, which acts as the actuator.</p>'+
+    model('Predict.','If a motorised valve replaces the heater and jams, does an OPEN command prove the water warmed?'),4);
   function tankReadings(step,mode) {
     const water = step>=2 && mode===0 ? 21 : 19;
     const sample = step>=3 ? water : 19;
@@ -685,43 +729,63 @@
   }
   function loopDiagram(step,mode) {
     const {water,sample,command}=tankReadings(step,mode);
-    const monitor=mode===2, failed=mode===1, heating=mode===0 && command==='ON';
-    const cable=(d,active)=>path(d,active?green:'#889c92',active?3:2);
-    // The probe and element enter the same vessel. Separate the physical
-    // temperature from the last sampled value at the controller.
-    let d=path('M16 75V166Q16 180 31 180H188Q201 180 201 166V75',ink,3);
-    d+=path('M18 98Q40 93 61 98T104 98T147 98T199 98V165Q199 178 187 178H31Q18 178 18 165Z','#6d98a5',1,'#d6eaf0');
-    d+=path('M52 50V128Q58 137 64 128V50Z',ink,2,'#dbe2d6')+txt(29,44,'Probe');
-    d+=cable('M58 50V20H249V44',true);
-    d+=txt(152,15,'Sensor signal','hw-small')+txt(309,34,'Controller');
-    d+=rect(224,44,158,53,pale)+txt(303,65,'Target 20 °C')+txt(303,86,'Sample '+sample+' °C','hw-strong');
-    d+=txt(114,125,'Water '+water+' °C','hw-strong');
+    const monitor=mode===2, failed=mode===1 && step>=2;
+    const sampling=step===0 || step===3, powered=command==='ON', heating=powered && mode===0;
+    const colours={sense:green,drive:'#315d86',heat:'#a64b17',idle:'#697e76'};
+    const node=(id,shape)=>'<g data-tank-node="'+id+'">'+shape+'</g>';
+    const arrow=(from,to,d,kind)=>path(d,colours[kind],2.5,'none',
+      'data-tank-link="'+from+' '+to+'" marker-end="url(#tank-'+kind+')"'+(kind==='idle'?' stroke-dasharray="5 4"':''));
+    let d='<defs>'+Object.entries(colours).map(([kind,colour])=>
+      `<marker id="tank-${kind}" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${colour}"/></marker>`
+    ).join('')+'</defs>';
+
+    // The probe senses the water continuously. Only a fresh sample updates the controller.
+    d+=path('M8 64V173Q8 187 23 187H207Q222 187 222 173V64',ink,3);
+    d+=path('M10 77Q36 72 63 77T116 77T169 77T220 77V172Q220 185 206 185H23Q10 185 10 172Z','#6d98a5',1,'#d6eaf0');
+    d+=node('water',rect(80,87,126,31,'#effaff','#53818b'))+txt(143,108,'Water '+water+' °C','hw-strong');
+    d+=node('probe',rect(31,54,16,77,'#dbe2d6',ink,8))+txt(48,51,'Probe','','start');
+    d+=node('adc',rect(118,10,53,32,pale))+txt(144,31,'ADC');
+    d+=node('controller',rect(248,6,146,82,pale))+txt(321,26,'Controller','hw-strong')+
+      txt(321,51,(monitor?'Limit':'Target')+' 20 °C')+txt(321,76,'Sample '+sample+' °C','hw-strong');
+    d+=arrow('water','probe','M80 103H47','sense')+arrow('probe','adc','M39 54V26H118','sense')+
+      txt(78,18,'Analogue')+arrow('adc','controller','M171 26H248',sampling?'sense':'idle')+txt(209,18,'Digital');
+    d+=txt(153,63,sampling?'New sample':'Sample held');
+
     if(monitor) {
-      d+=cable('M310 97V120',step>0)+rect(262,120,98,37,command==='LOW'?'#ffe2a5':'#edf1e8');
-      d+=txt(311,143,command,'hw-strong')+txt(310,178,'Warning display');
+      d+=node('display',rect(257,144,128,37,command==='LOW'?'#ffe2a5':'#edf1e8'))+
+        txt(321,168,step?command:'—','hw-strong')+txt(321,204,'Warning display');
+      d+=arrow('controller','display','M321 88V144',step?'drive':'idle')+txt(330,120,step?'Alert':'Waiting','','start');
     } else {
-      d+=cable('M310 97V145H240',step>0)+txt(316,124,command==='ON'?'Heat ON':command==='OFF'?'Heat OFF':'Waiting','hw-small','start');
-      d+=path('M240 145H181L173 136L163 155L153 136L143 155L133 136L123 155L115 145H101',
-              heating?'#ab4a1c':failed && step>=2?'#965031':'#70857d',4);
-      if(failed && step>=2) d+=path('M219 138l12 14m0 -14l-12 14','#963826',3);
-      if(heating) d+=path('M164 130q-4 -6 0 -11m13 10q-4 -6 0 -11','#ba632b',1.7);
-      d+=txt(124,200,failed && step>=2?'Failed element':'Immersion heater');
+      d+=node('switch',rect(257,144,128,37,'#e6eef5','#315d86'))+txt(321,168,'Power switch');
+      d+=arrow('controller','switch','M321 88V144',step?'drive':'idle')+txt(330,120,command,'hw-strong','start');
+      d+=node('heater',rect(91,148,104,30,heating?'#fff0cb':'#f1f4f4',ink,5));
+      d+=path('M98 163H109L116 155L127 171L138 155L149 171L160 155L171 171L178 163H188',heating?colours.heat:dark,3);
+      d+=arrow('switch','heater','M257 163H195',powered?'drive':'idle');
+      if(heating) d+=arrow('heater','water','M143 148V118','heat')+txt(154,138,'Heat','','start');
+      if(failed) d+=circle(143,163,13,'white','#973b30')+path('M137 157L149 169M149 157L137 169','#973b30',3);
+      d+=txt(143,205,failed?'Heater failed':'Heater')+txt(321,205,powered?'Power on':'Power off');
     }
-    return svg(d,'Tank with an immersed probe. Water '+water+' degrees Celsius; most recent sample '+sample+'; '+(monitor?'warning display ':'heater command ')+command+'.');
+    const output=monitor?'Warning display '+command:'Heater command '+command+'. '+
+      (failed?'Failed heater, no heat':heating?'Heater supplies heat':'No heat');
+    return svg(d,'Water '+water+' °C. Probe to ADC to controller. '+(monitor?'Limit':'Target')+' 20 °C. '+
+      (sampling?'New':'Held')+' sample '+sample+' °C. '+output+'.','0 0 400 212');
   }
-  function tankComparison(step) {
-    const readings=[0,1,2].map(mode=>tankReadings(step,mode));
-    return '<div class="hw-tank-compare">'+table(['Same instant','Water','Last sample','Output'],readings.map((r,i)=>
-      [['Working heater','Failed heater','Warning only'][i],r.water+' °C',r.sample+' °C',r.command]),false)+'</div>';
+  const tankModes=['Working heater','Failed heater','Warning only'];
+  function tankComparison(step,mode) {
+    const rows=tankModes.map((name,i)=>{
+      const r=tankReadings(step,i);
+      return [i===mode?'<strong>'+name+'</strong>':name,r.water+' °C',r.sample+' °C',r.command];
+    });
+    return '<div class="hw-tank-compare">'+table(['System','Water','Last sample','Output'],rows,false)+'</div>';
   }
-  demo('monitoring-control',4,'Monitoring, control and feedback',{label:'Tank system',values:['Working heater','Failed heater','Warning only']},4,(i,v)=>{
+  demo('monitoring-control',4,'Monitoring, control and feedback',{label:'Tank system',values:tankModes,recallChoice:true},4,(i,v)=>{
     const s=[
-      ['Measure the water','The water starts at 19 °C. The sensor reports it. The target, or set point, is 20 °C.','Compare the reading with the target. What should the controller request?'],
-      ['Apply the rule',v===2?'If the reading is below 20 °C, show LOW. The display alerts a person. There is no electrical output here that corrects the water temperature.':'Switch on below 20 °C, off at or above 20 °C. The controller sends ON. No new sample yet.','Read the output and the water temperature separately. Will the water warm under the selected condition?'],
-      ['Observe the result',v===0?'The heater warms the water to 21 °C. The display still holds the last sample.':v===1?'A failed heater receives an ON command but delivers no heat. In this interval the water stays at 19 °C.':'The LOW display warns someone. With no corrective action in this interval the water stays at 19 °C.','Predict the next reading and the next output before moving on.'],
-      ['Use the next reading',v===0?'The new sample is 21 °C. The controller uses this feedback to switch the heater off.':v===1?'The working sensor again reports 19 °C. The controller keeps requesting heat. Measuring the actual outcome distinguishes a failed action from a successful one.':'The sensor again reports 19 °C and the display still shows LOW. The system monitors and warns. A person would have to change the water temperature.','Compare all three water readings. Which output actually changed the next measurement?']
+      ['Measure the water','The probe senses 19 °C. The ADC sends the controller a digital reading.',v===2?'Below 20 °C, what should the display show?':'The target is 20 °C. Should the heater switch on?'],
+      ['Apply the rule',v===2?'Below 20 °C the display shows LOW. A person decides whether to act.':'Below 20 °C the controller sends ON. At 20 °C or above it sends OFF.','Will this output change the water temperature?'],
+      ['Observe the result',v===0?'The heater warms the water to 21 °C. The controller still holds the 19 °C sample.':v===1?'The heater receives power but produces no heat. The water stays at 19 °C.':'The warning stays on. No one acts, so the water stays at 19 °C.','Predict the next sample and output.'],
+      ['Use the next reading',v===0?'The probe now reports 21 °C. This feedback makes the controller switch the heater off.':v===1?'The probe still reports 19 °C. The controller keeps requesting heat. An ON command cannot prove the heater worked.':'The probe still reports 19 °C. The display warns again. The system monitors the water without heating it.','Which output changed the next reading?']
     ][i];
-    return '<div class="hw-layout hw-tank-scene">'+fig(loopDiagram(i,v),'Tank section · one sampling interval · no external heat change')+tankComparison(i)+copy(...s)+'</div>';
+    return '<div class="hw-layout hw-tank-scene">'+fig(loopDiagram(i,v),'Water tank · dashed arrows are inactive')+tankComparison(i,v)+copy(...s)+'</div>';
   });
   demo('feedback-rule',4,'Feedback with two temperature thresholds',null,5,step=>{
     let heater='OFF';

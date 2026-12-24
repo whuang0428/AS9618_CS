@@ -88,7 +88,7 @@ const section4Models = (() => {
     transfer('Advance PC', 'PC advances to 1 while MAR retains address 0.', 'PC → increment → PC', ['PC', 'CLOCK'], { pc: 1 }, '', ['clockCu', 'incPC'], 1);
     transfer('Fetch the instruction', 'The word LDX 4 returns from IAS to MDR on the data bus.', 'IAS[0] → MDR', ['MDR', 'CU'], { mdr: 'LDX 4' }, 'READ; data: memory → CPU', ['cuControl', 'dataMdr'], 2);
     transfer('Decode the word', 'Copy the instruction into CIR. The CU identifies an indexed load and reads its base address 4.', 'MDR → CIR → CU', ['MDR', 'CIR', 'CU'], { cir: 'LDX 4' }, '', ['mdrCir', 'cirCu'], 3);
-    transfer('Use the index', 'The base 4 plus IX = 2 selects address 6. The register IX retains its offset.', 'CIR operand + IX → MAR', ['IX', 'ALU', 'MAR'], { mar: 6, address: 6 }, 'Address: CPU → memory', ['ixAlu', 'cirAlu', 'aluMar', 'marAddress']);
+    transfer('Use the index', 'IX holds 2. The ALU adds 4 + 2 and puts address 6 in MAR. IX keeps its offset.', 'CIR operand + IX → MAR', ['CIR', 'IX', 'ALU', 'MAR'], { mar: 6, address: 6 }, 'Address: CPU → memory', ['ixAlu', 'cirAlu', 'aluMar', 'marAddress']);
     transfer('Read the selected word', 'IAS supplies 42 on the data bus. CIR continues to hold the instruction.', 'IAS[6] → MDR', ['MDR'], { mdr: 42 }, 'READ; data: memory → CPU', ['dataMdr', 'cuControl']);
     transfer('Copy the result into ACC', 'MDR transfers 42 into ACC. LDX has completed; IX remains 2.', 'MDR → ACC', ['MDR', 'ACC'], { acc: 42 }, '', ['mdrAcc']);
     transfer('Observe the following compare', 'After fetching the next instruction, CMP #42 compares ACC with 42. The equality condition is recorded in the status register (shown here by the zero flag). ACC retains 42.', 'ACC → ALU → status register', ['ACC', 'ALU', 'SR'], { pc: 2, mar: 1, mdr: 'CMP #42', cir: 'CMP #42', address: null, flags: { zero: true } }, '', ['accAlu', 'aluSr']);
@@ -136,7 +136,7 @@ const section4Models = (() => {
       frames: [
         ['Run task A', 'Task A is calculating grades during its short turn, called a time slice. A hardware timer counts toward the end of that turn.', 'Task A running'],
         ['Timer expires', 'Timer hardware raises a request. The processor finishes its current instruction.', 'Timer pending'],
-        ['Save task A', 'The timer routine records the event. The OS saves A’s context: the register values and other state needed to continue later. Its scheduler chooses which task runs next.', 'Context A saved'],
+        ['Save task A', 'The CPU saves the register values needed to resume task A. The timer routine records the event. The OS scheduler chooses which task runs next.', 'Context A saved'],
         ['Run task B', 'Suppose the scheduler chooses B, a music player. The OS restores B’s saved state. A later turn can restore A’s own PC and registers so the grade calculation continues where it stopped.', 'Task B running'],
       ],
     },

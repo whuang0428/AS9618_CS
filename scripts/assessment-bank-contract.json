@@ -968,11 +968,14 @@
           ],
           "answerPoints": [
             "A single Volunteer row holds the phone number, so an update need not be repeated across visit files that could otherwise disagree.",
-            "Show Volunteer 1 — many Visit, with the identifiers marking the respective entity keys.",
+            "Draw a single line at Volunteer and three branches at Visit. VolunteerID is the primary key of Volunteer and a foreign key in Visit. VisitID identifies each visit.",
             "Every non-null Visit.VolunteerID must match an existing Volunteer.VolunteerID. This service also requires a volunteer for every visit, so the field cannot be null."
           ],
           "guidance": "Award one mark for each requested element. Accept a clearly labelled equivalent E-R notation.",
-          "semanticFingerprint": "authored|A-S8-1|20260906"
+          "semanticFingerprint": "authored|A-S8-1|20260906",
+          "answerDiagram": "/assessments/figures/er-sectionCheck.svg",
+          "answerDiagramAlt": "One Volunteer can make many Visits. Each Visit belongs to one Volunteer. Visit.VolunteerID references Volunteer.VolunteerID.",
+          "answerDiagramLabel": "Volunteer and Visit entity–relationship diagram"
         },
         {
           "id": "A-S8-2",

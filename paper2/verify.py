@@ -18,7 +18,7 @@ SRC, DIST = ROOT/'paper2', ROOT/'dist'
 OUT, QA = DIST/'paper2-preview', DIST/'paper2-qa'
 CHAPTERS = [9, 10, 11, 12, 93]
 COURSE = ROOT/'scripts/curriculum'
-EXTERNAL = Path(os.environ.get('AS9618_PAST_PAPER_ROOT', Path.home()/'Documents/Teaching/AS CS 9618/past-papers'))
+EXTERNAL = Path(os.environ.get('AS9618_PAST_PAPER_ROOT', Path.home()/'Documents/Teaching/AS CS 9618 exercise/past-papers'))
 
 
 def read(path):

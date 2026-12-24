@@ -25,7 +25,7 @@ const ids = slides.map(s => s.id);
 const summaries = slides.filter(s => s.summary);
 const exams = slides.filter(s => s.paper || s.task);
 const hash = file => createHash('sha256').update(readFileSync(file)).digest('hex');
-const archive = process.env.AS9618_PAST_PAPER_ROOT || join(homedir(),'Documents/Teaching/AS CS 9618/past-papers');
+const archive = process.env.AS9618_PAST_PAPER_ROOT || join(homedir(),'Documents/Teaching/AS CS 9618 exercise/past-papers');
 const sources = JSON.parse(read('papers/sources.json'));
 
 test('one route for every lesson, paper, summary and practice task', () => {

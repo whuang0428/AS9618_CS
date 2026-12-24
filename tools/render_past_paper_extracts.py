@@ -12,7 +12,7 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('--source-dir',type=Path,default=Path('/Users/kw/Documents/Teaching/AS CS 9618/past-papers'))
+ parser.add_argument('--source-dir',type=Path,default=Path('/Users/kw/Documents/Teaching/AS CS 9618 exercise/past-papers'))
  args=parser.parse_args()
  selections=json.loads((ARCHIVE/'选题登记.json').read_text())
  extracts=json.loads((ROOT/'scripts/past-paper-extracts.json').read_text())

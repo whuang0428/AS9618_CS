@@ -264,7 +264,7 @@ export function section8DeckAssets() {
     name === 'workbench/LICENSE').sort().map(name => prefix+name);
 }
 
-const plain = html => html.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ')
+const plain = html => html.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g, ' ').replaceAll('<wbr>', '').replace(/<[^>]+>/g, ' ')
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 function explanation(slide) {

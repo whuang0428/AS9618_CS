@@ -16,7 +16,7 @@ Official qualification page: <https://www.cambridgeinternational.org/programmes-
 | 查术语、易错点和考纲 | [学习参考](docs/学习参考/) · [知识点与课号对照](docs/knowledge-coverage.tsv) · [真题来源与插页](docs/真题来源/) |
 | 编写章节 | [编写指南](CHAPTER_AUTHORING_GUIDE.md) · [第 1 章示例](docs/section-1-classroom-review.md) · [Paper 2 制作说明](paper2/README.md) |
 
-**本机备课资料**放在 `教学资料/`，依次为参考教材、专项练习与答案、Paper 2 历年真题、分章真题裁图和补充教学资料。个人资料不纳入 Git，也不随网站发布。
+**本机备课资料**放在 `教学资料/`，依次为参考教材、专项练习与答案、Paper 2 历年真题、分章真题裁图、补充练习与教学参考、章节小测与评分标准。个人资料不纳入 Git，也不随网站发布。
 
 **项目维护**时，`web/` 是学生站，`teacher/` 是教师站，`docs/` 存放课程文档与教学资源。第 1–8 章的课件源文件在 `web/course-v3/`，第 9–12 章与第 093 课在 `paper2/`。课程生成与测试见 `scripts/`，真题提取工具见 `tools/`。离线包和预览输出到 `dist/`。
 
@@ -106,7 +106,7 @@ See the [media register](teacher/media.md) for the sources, classroom use and li
 - `scripts/past-paper-frequency-contract.json`: frequency metadata for 36 papers and 36 mark schemes.
 - `docs/真题来源/选题登记.json` and the ten PDFs in `docs/真题来源/原卷插页/`: verified selection identities and original insert inputs required for past-paper generation.
 - `scripts/course-v2-migration.json`: compatibility-route mapping.
-- `教学资料/` holds local worksheets, answers, past papers, saved extracts and supplementary teaching materials. Git ignores this directory. Keep it outside `dist/` and `web/`.
+- `教学资料/` holds local textbooks, worksheets and answers, past papers, saved extracts, supplementary teaching materials, and chapter quizzes with mark schemes. Git ignores this directory. Keep it outside `dist/` and `web/`.
 - `dist/` holds generated packages, previews and test outputs. Git ignores this directory.
 
 ## Syllabus and marking evidence
@@ -138,7 +138,7 @@ Paper 2 draws on 45 question groups across 46 classroom uses, including the inte
 Regenerate extracts only when a source region changes, using an environment with `pdfplumber`:
 
 ```bash
-python3 tools/render_past_paper_extracts.py --source-dir "/Users/kw/Documents/Teaching/AS CS 9618/past-papers"
+python3 tools/render_past_paper_extracts.py --source-dir "/Users/kw/Documents/Teaching/AS CS 9618 exercise/past-papers"
 # Visually review changed extracts and record their current crop-spec hash before rendering pages.
 node scripts/render-course-v3.mjs
 ```
@@ -177,7 +177,7 @@ This optional extraction step requires `pdfplumber` in the Python environment ru
 
 ```bash
 python3 tools/extract_past_paper_frequency.py \
-  --source-dir "/Users/kw/Documents/Teaching/AS CS 9618/past-papers" \
+  --source-dir "/Users/kw/Documents/Teaching/AS CS 9618 exercise/past-papers" \
   --syllabus-contract scripts/syllabus-coverage-contract.json \
   --output scripts/past-paper-frequency-contract.json
 ```

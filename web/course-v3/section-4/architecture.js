@@ -9,8 +9,10 @@
   const callout = text => '<p class="ar-prompt">' + text + '</p>';
   const formula = text => '<div class="ar-formula">' + text + '</div>';
   const plain = (unit,id,title,visual) => slides.push({unit,id,title,visual});
-  function summary(unit,id,title,headers,rows,example) {
-    slides.push({unit,id,title,summary:true,kicker:'Answer writing',visual:table(headers,rows) + callout(example)});
+  function summary(unit,id,title,headers,rows,example,diagram) {
+    const answer=table(headers,rows)+callout(example);
+    const visual=diagram?'<div class="ar-summary-pair">'+diagram+'<div>'+answer+'</div></div>':answer;
+    slides.push({unit,id,title,summary:true,kicker:'Answer writing',visual});
   }
   function exercise(unit,id,title,marks,prompt,points,sample) {
     slides.push({unit,id,title,task:{marks,prompt,points,sample}});
@@ -73,9 +75,9 @@
     const memory=pairedReadings('Main memory',['Address','Run A','Run B'],
       Object.keys(a).map(address=>[address,a[address],b[address]]),[null,1,5,null][step]);
     const cpu=pairedReadings('Inside the CPU',['Register','Run A','Run B'],[
-      ['Instruction',step?a[1]:null,step?b[1]:null],
-      ['Operand read',step>=2?a[5]:null,step>=2?b[5]:null],
-      ['Accumulator',step===3?a[4]+a[5]:a[4],step===3?b[4]-b[5]:b[4]]
+      ['CIR · instruction',step?a[1]:null,step?b[1]:null],
+      ['MDR · word',step>=2?a[5]:step?a[1]:null,step>=2?b[5]:step?b[1]:null],
+      ['ACC · accumulator',step===3?a[4]+a[5]:a[4],step===3?b[4]-b[5]:b[4]]
     ],step-1);
     const details=[
       ['One memory for instructions and data','Both runs use data at addresses 4 and 5 and store the result at 6. Instructions are at 0–3. LDD 4 → read the word at 4 (18). Which instruction makes A add and B subtract?'],
@@ -135,86 +137,136 @@
       ['Compare the roles','A program can use a general-purpose register for different temporary values. A special-purpose register has an assigned job and is used by specific operations.']
     ],'“MAR holds 5, the address being read. MDR receives 24, the contents of that address.” Giving the purpose explains what each number represents.');
 
-  const loc = {PC:[10,8],CIR:[161,8],CU:[312,8],MAR:[10,87],MDR:[161,87],ALU:[312,87],CLOCK:[10,166],SR:[161,166],ACC:[312,166]};
-  function chip(frame,indexed) {
-    const active = frame.active || [];
+  const loc = {PC:[10,8],CIR:[161,8],CU:[312,8],MAR:[10,87],MDR:[161,87],ALU:[312,87],CLOCK:[10,166,68],IX:[88,166,42],SR:[161,166],ACC:[312,166]};
+  function controlSignal(frame) {
+    if (frame.links.includes('dataMdr')) return 'READ';
+    if (frame.links.includes('mdrData')) return 'WRITE';
+    return frame.links.includes('cuControl') ? frame.bus : null;
+  }
+  function arrowHead(id,colour) {
+    return '<defs><marker id="'+id+'" viewBox="0 0 8 8" refX="8" refY="4" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8Z" fill="'+colour+'"/></marker></defs>';
+  }
+  function chip(frame) {
+    const active = new Set(frame.active);
     const {links,cir}=frame;
+    const signal=controlSignal(frame);
+    if (signal || links.includes('clockCu')) active.add('CU');
     const operand=String(cir).split(' ')[1]?.replace('#','');
     const operation=links.includes('ixAlu')?operand+' + '+frame.ix:
-      links.includes('cirAlu')?frame.acc+' − '+operand:links.includes('mdrAlu')?(cir.startsWith('ADD')?'Add':'Subtract'):'—';
-    const val={PC:frame.pc,CIR:cir,CU:links.includes('cirCu')?cir.split(' ')[0]:'—',MAR:frame.mar,MDR:frame.mdr,ALU:operation,IX:frame.ix,SR:frame.flags?.zero == null?'—':'Z = '+Number(frame.flags.zero),ACC:frame.acc};
+      links.includes('cirAlu')?frame.acc+' − '+operand:
+      links.includes('mdrAlu')?frame.previousAcc+(cir.startsWith('ADD')?' + ':' − ')+frame.mdr:'—';
+    const val={PC:frame.pc,CIR:cir,CU:links.includes('cirCu')?cir.split(' ')[0]:signal,MAR:frame.mar,MDR:frame.mdr,ALU:operation,IX:frame.ix,SR:frame.flags?.zero == null?'—':'Z = '+Number(frame.flags.zero),ACC:frame.acc};
+    // End each path on its destination. The ALU takes inputs above and returns results below.
     const routes = {
-      pcMar:'M69 61 V83', mdrCir:'M220 87 V65', cirCu:'M282 34 H308', cirMar:'M192 61 V73 H95 V83',
-      mdrAcc:'M248 140 V152 H342 V162', accMdr:'M342 166 V152 H248 V144', mdrAlu:'M282 113 H308',
-      accAlu:'M352 166 V144', aluAcc:'M389 140 V162', aluSr:'M331 139 L277 165',
-      clockCu:'M35 166 V155 H146 V74 H404 V65', incPC:'M44 8 V0 H100 V7',
-      ixAlu:'M130 192 H146 V154 H441 V107 H433', cirAlu:'M282 47 H298 V108 H311',
-      aluMar:'M404 139 V146 H64 V140'
+      pcMar:'M70 60 V87', mdrCir:'M221 87 V60', cirCu:'M281 34 H312', cirMar:'M192 60 V73 H95 V87',
+      mdrAcc:'M248 139 V152 H342 V166', accMdr:'M342 166 V152 H248 V139', mdrAlu:'M252 87 V73 H342 V87',
+      accAlu:'M432 192 H445 V73 H402 V87', aluAcc:'M389 139 V166', aluSr:'M343 139 V152 H263 V166',
+      clockCu:'M35 166 V155 H146 V74 H404 V60', incPC:'M44 8 V-3 H100 V8',
+      ixAlu:'M130 192 H146 V158 H445 V73 H402 V87', cirAlu:'M252 60 V73 H342 V87',
+      aluMar:'M372 139 V149 H64 V139'
     };
     const paths=links.filter(name=>routes[name]).map(name=>'<path data-link="'+name+'" d="'+routes[name]+'" class="ar-wire" marker-end="url(#arch-head)"/>').join('');
-    const parts=Object.entries(loc).map(([slot,[x,y]])=>{
-      const key=indexed && slot==='CLOCK'?'IX':slot;
+    const parts=Object.entries(loc).map(([key,[x,y,width=120]])=>{
       const shape=key==='ALU'?'<path class="ar-unit" d="M0 0H50L60 8L70 0H120V30L102 52H18L0 30Z"/>':
-        '<rect width="120" height="52" rx="'+(key==='CU'?14:3)+'"/>';
-      const reading=key==='CLOCK'?'<path class="ar-pulse" d="M13 43H25V29H41V43H57V29H73V43H89V29H105"/>':
-        '<text class="ar-value" x="60" y="43">'+display(val[key])+'</text>';
-      return '<g transform="translate('+x+' '+y+')" data-part="'+key+'" class="'+(active.includes(key)?'ar-active':'')+'">'+shape+
-        '<text x="60" y="21">'+(key==='CLOCK'?'Clock':key)+'</text>'+reading+'</g>';
+        '<rect width="'+width+'" height="52" rx="'+(key==='CU'?14:3)+'"/>';
+      const reading=key==='CLOCK'?'<path class="ar-pulse" d="M8 43H16V29H28V43H40V29H52V43H60"/>':
+        '<text class="ar-value" x="'+width/2+'" y="43">'+display(val[key])+'</text>';
+      return '<g transform="translate('+x+' '+y+')" data-part="'+key+'" class="'+(active.has(key)?'ar-active':'')+'">'+shape+
+        '<text x="'+width/2+'" y="21">'+(key==='CLOCK'?'Clock':key)+'</text>'+reading+'</g>';
     }).join('');
-    return '<svg class="ar-chip" viewBox="0 -5 444 230" aria-label="CPU register values and active connections" role="img"><defs><marker id="arch-head" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#8a421a"/></marker></defs>'+parts+paths+'</svg>';
+    return '<svg class="ar-chip" viewBox="0 -8 452 233" aria-label="CPU register values and active connections" role="img">'+arrowHead('arch-head','#8a421a')+parts+paths+'</svg>';
   }
   function selectedAddress(frame) {
     // Keep the selected address visible while PC advances or MDR gets the word to write.
     return frame.links.some(link=>['marAddress','incPC','accMdr','cuControl','dataMdr','mdrData'].includes(link)) ? frame.mar : null;
   }
-  function buses(frame) {
-    const links=frame.links || [];
-    const read=links.includes('dataMdr'), write=links.includes('mdrData');
-    const control=links.includes('cuControl') || read || write;
-    const address=selectedAddress(frame);
-    const writing=write || (frame.cir==='STO 6' && frame.address===6 && !read);
-    const lane=(name,active,direction,value)=>'<div class="ar-lane '+(active?'ar-live':'')+'"><small>'+name+'</small><b>'+value+
-      '</b><i class="'+direction+'"></i></div>';
-    return '<div class="ar-buses">'+
-      lane('Address',address!=null,'out',display(address))+
-      lane('Control',control,'out',control ? (writing?'WRITE':'READ'):'—')+
-      lane('Data',read || write,read?'in':'out',read || write?display(frame.mdr):'—')+'</div>';
+  function busLines(address,signal,word) {
+    const labels={out:'From CPU',in:'To CPU',both:'Either direction'};
+    function lane(name,value,short) {
+      const live=value!=null;
+      const direction=!live && name!=='Address'?'both':
+        name==='Data' && signal==='READ'?'in':'out';
+      const label=short?'<span>'+name+'</span><abbr title="'+name+'">'+short+'</abbr>':name;
+      return '<div class="ar-lane'+(live?' ar-live':'')+'"><small>'+label+'</small><b>'+display(value)+
+        '</b><i class="'+direction+'" role="img" aria-label="'+labels[direction]+'"></i></div>';
+    }
+    return lane('Address',address,'Addr')+lane('Control',signal,'Ctrl')+lane('Data',word);
   }
-  function machine(frame,indexed=false) {
-    return '<div class="ar-machine"><div class="ar-cpu"><h3>Central processing unit</h3>'+chip(frame,indexed)+'</div>'+buses(frame)+
+  function buses(frame) {
+    const transferring=frame.links.includes('dataMdr') || frame.links.includes('mdrData');
+    return '<div class="ar-buses">'+busLines(selectedAddress(frame),controlSignal(frame),transferring?frame.mdr:null)+'</div>';
+  }
+  function cycleStage(frame) {
+    // The same memory read occurs during fetch and execution. Only fetch has numbered RTN steps.
+    if (frame.notation!=null) return 'Fetch';
+    if (frame.links.includes('cirCu')) return 'Decode';
+    if (frame.boundary) return frame.halted?'Return to OS':'Check interrupts';
+    return 'Execute';
+  }
+  function cycleHeading(phase) {
+    const stages=['Fetch','Decode','Execute'];
+    const label=stages.includes(phase)?stages.map(name=>name===phase?
+      '<strong aria-current="step">'+name+'</strong>':name).join(' → '):phase;
+    return '<h3 class="ar-cycle" data-stage="'+phase+'">CPU · '+label+'</h3>';
+  }
+  function machine(frame,phase=cycleStage(frame)) {
+    return '<div class="ar-machine"><div class="ar-cpu">'+cycleHeading(phase)+chip(frame)+'</div>'+buses(frame)+
       '<div class="ar-store"><h3>IAS <small>main memory</small></h3>'+words(frame.memory,selectedAddress(frame))+'</div></div>';
   }
   function componentDiagram(step) {
-    const full = step === 2;
-    const reading = step === 1;
-    const alt = ['Main memory sits outside the CPU. The accumulator and arithmetic unit are inside.',
-      'Read the word 18 from memory location 4 into ACC.',
-      'The CU decodes ADD 5 and requests location 5. The ALU adds 24 to 18 and returns 42 to ACC.'][step];
-    return `<svg class="ar-component-diagram" viewBox="0 0 400 284" role="img" aria-label="${alt}">
-    <g fill="none" stroke="#687f71" stroke-width="2">
-      <rect x="5" y="21" width="249" height="252" rx="10" fill="#f0f4ea"/>
-      <path d="M46 12v9m22-9v9m22-9v9m22-9v9m22-9v9m22-9v9m22-9v9m22-9v9 M46 273v8m22-8v8m22-8v8m22-8v8m22-8v8m22-8v8m22-8v8m22-8v8"/>
-      <rect x="287" y="90" width="109" height="81" fill="#fffdf5"/>
-      <path d="M287 116h109m-109 26h109m-62-52v81"/>
-      ${full ? '<path d="M23 91h12V75h16v16h16V75h16v16h13" stroke="#356f61"/><rect x="124" y="67" width="105" height="51" fill="#fffdf5"/>' : ''}
-      <rect x="25" y="141" width="75" height="46" fill="#fffdf5"/>
-      <path d="M42 203h42l11 12 12-12h43l-25 44H66Z" fill="#d7e9cd"/>
-      ${full ? '<path d="M97 91h27 M229 92h29v59h29 M364 171v20H127v12 M62 187v16 M53 223H13V165H25" stroke="#286b52"/>' : ''}
-      ${reading ? '<path d="M287 129H137V165H100" stroke="#286b52" stroke-width="4"/>' : ''}
-    </g>
-    ${full ? '<g fill="#286b52"><path d="m121 87 5 4-5 4z M284 147l5 4-5 4z M123 200l4 6 4-6z M58 200l4 6 4-6z M20 160l6 5-6 5z"/></g>' : ''}
-    ${reading ? '<path fill="#286b52" d="M110 157l-12 8 12 8z"/>' : ''}
-    <g text-anchor="middle" fill="#213d34" font-family="system-ui" font-size="15" font-weight="600">
-      <text x="130" y="45">CPU</text>
-      ${full ? '<text x="59" y="111">Clock</text><text x="177" y="87">CU</text><text x="177" y="107">ADD 5</text>' : ''}
-      <text x="62" y="161">ACC</text><text x="62" y="180">${reading ? '18' : full ? '42' : '—'}</text>
-      <text x="95" y="235">ALU</text><text x="342" y="71">IAS · RAM</text>
-      <text x="311" y="109">Addr.</text><text x="364" y="109">Word</text>
-      <text x="311" y="135">4</text><text x="364" y="135">18</text>
-      <text x="311" y="161">5</text><text x="364" y="161">24</text>
-      ${reading ? '<text x="195" y="118">Read 18</text>' : ''}
-      ${full ? '<text x="191" y="162">Operand 24</text><text x="198" y="235">18 + 24</text>' : ''}
-    </g></svg>`;
+    const memory=models.programMemory({operation:'ADD'});
+    const address=[null,4,5][step], word=step?memory[address]:null;
+    const acc=['—',memory[4],memory[4]+' → '+(memory[4]+memory[5])][step];
+    const alt = [
+      'The CPU sends addresses to main memory outside the CPU. Instructions and data share this memory. Control and data can travel in either direction.',
+      'MAR selects address 4. The CU sends READ. The word 18 travels from memory to MDR and then ACC.',
+      'The CU decodes ADD 5 from CIR. MAR selects address 5. The word 24 enters MDR. The ALU adds 18 and 24 and returns 42 to ACC.'
+    ][step];
+    const colour=step?'#8a421a':'#687f71';
+    const wire=(link,path,both=false)=>`<path data-link="${link}" d="${path}" marker-end="url(#component-head)"${both?' marker-start="url(#component-head)"':''}/>`;
+    const register=(x,y,name,value)=>`<g transform="translate(${x} ${y})" data-part="${name}">
+      <rect width="76" height="44" fill="#fffdf5" stroke="#687f71" stroke-width="2"/>
+      <text x="38" y="18">${name}</text><text x="38" y="37">${display(value)}</text></g>`;
+    const rows=[0,1,4,5].map((addr,i)=>`<g transform="translate(310 ${91+28*i})">
+      ${address===addr?'<rect x="1" y="1" width="116" height="26" fill="#deeea4"/>':''}
+      <text x="23" y="20">${addr}</text><text x="82" y="20">${memory[addr]}</text></g>`).join('');
+    return `<svg class="ar-component-diagram" viewBox="0 0 442 292" role="img" aria-label="${alt}"
+        text-anchor="middle" fill="#213d34" font-family="system-ui" font-size="16" font-weight="600">
+      ${arrowHead('component-head',colour)}
+      <g fill="#fffdf5" stroke="#687f71" stroke-width="2">
+        <rect x="4" y="4" width="214" height="284" rx="10" fill="#f0f4ea"/>
+        <rect data-part="IAS" x="300" y="27" width="138" height="186" rx="10" fill="#f0f4ea"/>
+        <rect x="310" y="63" width="118" height="140"/>
+        <path d="M310 91H428 M310 119H428 M310 147H428 M310 175H428 M356 63V203" fill="none"/>
+        <path data-part="ALU" d="M43 216H100L112 226L124 216H181L154 265H70Z" fill="#d7e9cd"/>
+        <path data-part="CLOCK" d="M26 112H38V96H54V112H70V96H86V112H100" stroke="#356f61" stroke-linecap="round" fill="none"/>
+      </g>
+      <text x="111" y="26">CPU</text>
+      ${register(24,35,'CIR',step?memory[step-1]:null)}
+      ${register(128,35,'MAR',address)}
+      <text x="63" y="133">Clock</text>
+      ${register(128,92,'CU',step?'READ':null)}
+      ${register(24,151,'ACC',acc)}
+      ${register(128,151,'MDR',word)}
+      <text x="112" y="245">ALU</text>
+      ${step===2?'<text x="112" y="261">18 + 24</text>':''}
+      <text x="369" y="55">IAS · RAM</text>
+      <text x="333" y="83">Addr.</text><text x="392" y="83">Word</text>
+      ${rows}
+      <text x="259" y="48">Address</text>
+      <text x="259" y="105">Control</text>
+      <text x="259" y="164">Data</text>
+      ${step?`<g fill="${colour}"><text x="259" y="77">${address}</text><text x="259" y="134">READ</text>
+        <text x="259" y="193">Read ${word}</text></g>`:''}
+      <g fill="none" stroke="${colour}" stroke-width="2.5" stroke-linejoin="round">
+        ${wire('marAddress','M204 57H300')}
+        ${wire('cuControl','M204 114H300',!step)}
+        ${wire('dataMdr','M300 173H204',!step)}
+        ${step?wire('cirMar','M100 51H128')+wire('cirCu','M100 68H114V102H128')+wire('clockCu','M100 112H108V123H128'):''}
+        ${step===1?wire('mdrAcc','M128 173H100'):''}
+        ${step===2?wire('accAlu','M62 195V216')+wire('mdrAlu','M161 195V216')+wire('aluAcc','M112 265V276H14V173H24'):''}
+      </g>
+    </svg>`;
   }
   experiment(1,'cpu-components','Control unit, ALU, clock and immediate access store',3,[],step=>{
     const overview=table(['Part','Role in ADD 5'],[
@@ -225,7 +277,7 @@
     ]);
     const notes=[
       '<h2>Storage or calculation?</h2><p>The accumulator (ACC) holds a working value. The arithmetic and logic unit (ALU) processes it.</p>'+callout('Find the CPU boundary. Is main memory inside or outside it?'),
-      '<h2>LDD 4 · load a word</h2><p>Address 4 in the immediate access store (IAS) holds 18. A copy goes to ACC. RAM keeps the original while powered.</p>'+callout('ADD 5 comes next. Which number will be added to 18?'),
+      '<h2>LDD 4 · load a word</h2><p>MAR selects address 4 in the immediate access store (IAS). The data bus carries 18 to MDR. ACC takes a copy from MDR. RAM keeps the original.</p>'+callout('ADD 5 comes next. Which number will be added to 18?'),
       overview
     ];
     return '<div class="ar-component-layout">'+componentDiagram(step)+'<div>'+notes[step]+'</div></div>';
@@ -233,17 +285,17 @@
 
   function busTransaction(kind,frame) {
     const record=(label,value)=>'<div><small>'+label+'</small><b>'+display(value)+'</b></div>';
-    const registers=record('MAR',frame.mar)+record('MDR',frame.mdr)+record('ACC',frame.acc);
+    const ports=record('MAR',frame.mar)+record('CU',controlSignal(frame))+record('MDR',frame.mdr);
     const memory=Object.entries(frame.memory).map(([address,value])=>record('IAS['+address+']',value)).join('');
-    return '<div class="ar-transaction" data-access="'+kind+'"><div class="ar-bus-chip"><h3>CPU · '+frame.cir+'</h3>'+
-      '<div>'+registers+'</div></div>'+buses(frame)+'<div class="ar-bus-store"><h3>Main memory</h3><div>'+memory+'</div></div></div>';
+    return '<div class="ar-transaction" data-access="'+kind+'"><div class="ar-bus-chip"><h3>CPU · '+frame.cir+' · ACC '+frame.acc+'</h3>'+
+      '<div>'+ports+'</div></div>'+buses(frame)+'<div class="ar-bus-store"><h3>Main memory</h3><div>'+memory+'</div></div></div>';
   }
   experiment(1,'system-buses','Address, data and control buses',6,[],step=>{
     const reads=modelFrames('busCycle',{access:'read'}), writes=modelFrames('busCycle',{access:'write'});
     const read=reads[step<2?step:step-1];
     const write=step===5 ? {...writes[4],links:[]} : writes[step];
     const notes=[
-      'A bus is a group of signal lines. Compare two separate transactions, a read and a write. Which address will each instruction select?',
+      'A bus is a group of signal lines. Grey arrows show possible directions. Brown arrows show the current transfer. Which address will each instruction select?',
       'Each MAR selects a location over the address bus. The write also needs a word to send. Where is that word now?',
       'For STO, ACC copies 42 to MDR. Check that location 6 still holds 0. Which control signal will each operation need?',
       'The control unit sends READ or WRITE. Point to the source of the data in each example. Which way will the word travel?',
@@ -261,12 +313,8 @@
   experiment(1,'peripheral-transfer','System buses in a peripheral transfer',7,[],step=>{
     const read=step>0 && step<=3,write=step>=4;
     const memory={40:65,41:66},copy=step>=3?memory[40]:'—',buffer=step===6?copy:'—';
-    const pins=(selected,address,control,received)=>{
-      const signals=[['Address',selected?address:null],['Control',selected && step%3!==1?control:null],['Data',received?copy:null]];
-      return '<div class="ar-cable">'+signals.map(([label,value])=>
-        '<div'+(value==null?'':' class="ar-live"')+'><i class="'+(label==='Data' && control==='READ'?'in':'out')+'"></i>'+
-        '<small>'+label+'</small><b>'+display(value)+'</b></div>').join('')+'</div>';
-    };
+    const pins=(selected,address,control,received)=>'<div class="ar-cable">'+
+      busLines(selected?address:null,selected && step%3!==1?control:null,received?copy:null)+'</div>';
     const printer='<svg viewBox="0 0 98 86" class="ar-printer" aria-hidden="true">'+
       '<g fill="#fffef8" stroke="#305744" stroke-width="2.5"><path d="M20 32V3H78V32"/>'+
       '<rect x="4" y="25" width="90" height="40" rx="6" fill="#9ebdaa"/><path d="M14 53H84V64H14Z" fill="#234737"/>'+
@@ -415,15 +463,17 @@
     const cycleWidth = 100/ghz;
     const time = cycles/ghz;
     const ticks = Array.from({length:7},(_,i)=>'<path d="M'+(100*i)+' 4v51"/>').join('');
+    // Each completed cycle includes its closing rising edge.
     const pulses = Array.from({length:6*ghz},(_,i)=>
-      '<path class="'+(i<cycles?'pf-ticked':'pf-future')+'" d="M'+(i*cycleWidth)+' 48v-31h'+(cycleWidth/2)+'v31h'+(cycleWidth/2)+'"/>').join('');
+      '<path class="'+(i<cycles?'pf-ticked':'pf-future')+'" d="M'+(i*cycleWidth)+' 17h'+(cycleWidth/2)+'v31h'+(cycleWidth/2)+'v-31"/>').join('');
     return '<div class="pf-clock" data-ghz="'+ghz+'"><b>'+ghz+' GHz</b>' +
       '<svg viewBox="-3 0 606 61" role="img" aria-label="'+cycles+' cycles in '+time+' nanoseconds"><g class="pf-grid">'+ticks+'</g>'+
-      pulses + '<path class="pf-elapsed" d="M0 7H'+(time*100)+'"/></svg><strong>'+time+' ns</strong></div>';
+      '<path d="M0 48V17" stroke="'+(cycles?'#20523c':'#96a39a')+'"/>'+pulses+
+      '<path class="pf-elapsed" d="M0 7H'+(time*100)+'"/></svg><strong>'+time+' ns</strong></div>';
   }
   experiment(2,'clock-speed','System clock frequency and elapsed time',7,[],step=>{
     const note = step === 0 ? 'One cycle runs from one rising edge to the next. How many cycles fit in one nanosecond on each row?' :
-      step === 6 ? 'Six cycles take 6 ns at 1 GHz and 3 ns at 2 GHz. With fixed cycles per instruction and no other delays, twice the clock speed allows twice as many fetch–execute cycles per second.' :
+      step === 6 ? 'Six clock cycles take 6 ns at 1 GHz and 3 ns at 2 GHz. One instruction can take several clock cycles. With fixed cycles per instruction and no other delays, doubling the clock speed doubles the instruction rate.' :
       'One cycle takes 1 ns at 1 GHz and 0.5 ns at 2 GHz. Predict the next two elapsed times.';
     return '<div class="pf-demo"><h2>Run the same six cycles · ' + step + ' of 6 complete</h2>' +
       '<p>1 GHz means a billion cycles per second. One nanosecond (ns) is a billionth of a second.</p>' +
@@ -529,7 +579,7 @@
         'The instruction is safe in CIR. A later operand read can reuse MDR.',
         'The CU identifies the operation and the address in the instruction. Execution will use these fields.'
       ];
-      return machine(f)+formula(fetchRtn[step])+'<p>'+details[step]+'</p>';
+      return machine(f,step===0?'Fetch':cycleStage(f))+formula(fetchRtn[step])+'<p>'+details[step]+'</p>';
     },'processor-cycle');
   function executionReading(f) {
     const [opcode,operand]=f.cir.split(' ');
@@ -570,18 +620,76 @@
       const f=trace[decode+step];
       const [rtn,detail]=executionReading(f);
       const entry=state.start==null ? 'Replay from address 0' : 'Continue from address '+state.start;
-      return machine(f)+formula(step ? rtn : entry+' · '+rtn)+'<p>'+detail+'</p>';
+      return machine({...f,previousAcc:trace[decode+step-1].acc})+formula(step ? rtn : entry+' · '+rtn)+'<p>'+detail+'</p>';
     },'processor-cycle');
   slides.at(-1).checkpoints = state => {
     const {trace,decode}=programTrace(state);
-    return trace.slice(decode).flatMap((f,i)=>f.links.includes('cirCu') ? [[i, f.cir]] : []);
+    // Select the new instruction at fetch, but keep the jump target at its decoded state.
+    let first=0;
+    return trace.slice(decode).flatMap((f,i)=>{
+      if(f.notation===0) first=i;
+      return f.links.includes('cirCu') ? [[i,f.cir,first]] : [];
+    });
   };
+  function flowArrows(marker) {
+    return (from,to,d)=>`<path data-flow="${from}-${to}" d="${d}" marker-end="url(#${marker})"/>`;
+  }
+  function cycleDiagram() {
+    const flow=flowArrows('cycle-head');
+    return `<svg class="ar-cycle-diagram" viewBox="0 0 468 454" role="img"
+        aria-label="Fetch, decode and execute. END returns control to the operating system. Otherwise check for an eligible interrupt. In this example, handle any accepted interrupt before fetching the next instruction of the same program.">
+      ${arrowHead('cycle-head','#305744')}
+      <g stroke="#507561" stroke-width="2">
+        <g fill="#e3efbc">
+          <rect data-node="start" x="60" y="4" width="138" height="34" rx="17"/>
+          <rect data-node="return" x="284" y="239" width="156" height="42" rx="21"/>
+        </g>
+        <g fill="#eef4ec">
+          <rect data-node="fetch" x="43" y="55" width="172" height="38"/>
+          <rect data-node="decode" x="43" y="112" width="172" height="38"/>
+          <rect data-node="execute" x="43" y="169" width="172" height="38"/>
+          <rect data-node="service" x="284" y="325" width="156" height="92"/>
+          <path d="M294 325V417 M430 325V417"/>
+        </g>
+        <g fill="#fcf0d5">
+          <path data-node="end" d="M129 224L235 260L129 296L23 260Z"/>
+          <path data-node="interrupt" d="M129 327L237 371L129 415L21 371Z"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#305744" stroke-width="2.5" stroke-linejoin="round">
+        ${flow('start','fetch','M129 38V55')}
+        ${flow('fetch','decode','M129 93V112')}
+        ${flow('decode','execute','M129 150V169')}
+        ${flow('execute','end','M129 207V224')}
+        ${flow('end','return','M235 260H284')}
+        ${flow('end','interrupt','M129 296V327')}
+        ${flow('interrupt','service','M237 371H284')}
+        ${flow('interrupt','fetch','M129 415V444H7V74H43')}
+        ${flow('service','fetch','M440 371H460V74H215')}
+      </g>
+      <g text-anchor="middle" fill="#213d34" font-family="system-ui" font-size="20" font-weight="650">
+        <text x="129" y="28">Start</text>
+        <text x="129" y="81">Fetch</text>
+        <text x="129" y="138">Decode</text>
+        <text x="129" y="195">Execute</text>
+        <text x="129" y="256">END</text><text x="129" y="277">executed?</text>
+        <text x="362" y="267">Return to OS</text>
+        <text x="129" y="367">Interrupt</text><text x="129" y="389">accepted?</text>
+        <text x="362" y="365">Handle</text><text x="362" y="390">interrupt</text>
+        <g font-size="18" fill="#854219">
+          <text x="258" y="251">Yes</text><text x="153" y="318">No</text>
+          <text x="259" y="362">Yes</text><text x="153" y="436">No</text>
+        </g>
+      </g>
+    </svg>`;
+  }
   summary(3,'fetch-summary','Writing a fetch–execute answer',
     ['Stage','Register transfer or action'],[
-      ['Select and advance','MAR ← [PC] and PC ← [PC] + 1. MAR keeps the current address while PC moves to the following one.'],
-      ['Read and retain','MDR ← [[MAR]], then CIR ← [MDR]. The address selects the memory word. CIR holds the instruction during decoding and execution.'],
-      ['Decode and execute','The CU decodes the instruction in CIR and sends control signals. State the actual action, for example an operand read followed by an ALU addition into ACC.']
-    ],'For a register question, name both ends: “The instruction at the address held in MAR is copied into MDR and then into CIR for decoding.”');
+      ['Fetch','MAR ← [PC], then PC ← [PC] + 1. MAR keeps the current address.<br>MDR ← [[MAR]], then CIR ← [MDR].'],
+      ['Decode','The control unit decodes the opcode in CIR and identifies any operand.'],
+      ['Execute','The CU sends control signals. For ADD 5, read location 5 into MDR. The ALU performs the addition. ACC ← [ACC] + [MDR].'],
+      ['Next fetch','END returns control to the operating system (OS). Otherwise check for interrupts before fetching from the address in PC.']
+    ],'The double lines mark a predefined process. Here the CPU saves the registers, runs one interrupt service routine (ISR) and restores the program. No other request is pending.',cycleDiagram());
   exercise(3,'lab-cycle','A program starting at 70',4,'PC holds 70. Location 70 holds LDD 16 and location 16 holds 9. After fetch, give PC, CIR and the contents of MDR. Then say how MDR and ACC change when the load executes.',
     ['PC becomes 71.','CIR holds LDD 16.','MDR holds the fetched instruction LDD 16 at the end of fetch.','Executing the load reads 9 into MDR and copies 9 into ACC.'],
     'After fetch, PC is 71, CIR is LDD 16 and MDR still holds LDD 16. Execution reads location 16 into MDR, replacing the instruction there with 9. ACC receives 9.');
@@ -609,7 +717,7 @@
           'The interrupted calculation can resume. The viewer can use its photo buffer when it next receives CPU time.'],
         timer:['Task A is running for its allocated time slice. The timer measures the interval.',
           'The timer raises a request when the slice expires. The current instruction finishes.',
-          'The timer handler records the event. The operating system saves A’s context. Its scheduler selects the next task.',
+          'The CPU saves A’s context before the timer handler runs. The handler records the event and the OS scheduler selects the next task.',
           'The OS restores B’s context for this slice. A keeps its own saved state for a later turn.'],
         keyboard:['An editor runs while the USB controller monitors its ports.',
           'An attached keyboard triggers an electrical change. Its controller signals the event to the CPU.',
@@ -641,15 +749,21 @@
       '</tbody></table></div>'+callout([
         'Each row is independent. Row 1 has two pending, enabled requests. Check both conditions before comparing priorities. Masked means disabled.',
         'Compare the two middle rows. Which change prevents the disk from being served? Predict the highest-priority eligible request in each row.',
-        'If both qualify, serve the alarm first. The disk stays pending. If neither qualifies, continue the main task.'
+        'Serve the alarm first if both qualify. Masking the disk leaves its request pending. If neither qualifies, continue the main task.'
       ][step]);
   });
   function contextView(frame,step) {
     const reg=(title,s)=>'<div class="ar-context"><h3>'+title+'</h3><dl><dt>PC</dt><dd>'+display(s?.pc)+'</dd><dt>ACC</dt><dd>'+display(s?.acc)+'</dd><dt>Zero flag</dt><dd>'+
       (s?Number(s.flags.zero):'—')+'</dd></dl></div>';
-    const selected=step===1||step===2 ? 1 : step===3 ? 5 : step===9 ? 6 : frame.pc;
+    // PC holds the return address during the check and save. No instruction is fetched then.
+    const selected=step<3?frame.current:step===3?5:step>=6 && step<=8?frame.pc:step===9?6:null;
     const request=frame.pending?'Pending':step===5||step===6?'Accepted':step>=7?'Serviced':'—';
-    return '<div class="ar-context-grid">'+reg('CPU now',frame)+reg('Saved on stack',frame.saved)+
+    const previous=interruptSnapshots[step-1];
+    const saving=frame.saved && !previous?.saved, restoring=previous?.saved && !frame.saved;
+    const transfer=saving || restoring?
+      '<svg class="ar-stack-transfer" viewBox="0 0 36 12" role="img" aria-label="'+(saving?'Save CPU registers on the stack':'Restore CPU registers from the stack')+'">'+
+      arrowHead('stack-head','#8a421a')+'<path d="'+(saving?'M0 6H36':'M36 6H0')+'" stroke="#8a421a" stroke-width="2" marker-end="url(#stack-head)"/></svg>':'';
+    return '<div class="ar-context-grid"><div class="ar-stack-pair">'+reg('CPU now',frame)+transfer+reg('Stack now',frame.saved)+'</div>'+
       '<div class="ar-store"><h3>Main memory</h3>'+words({1:'ADD 5',2:'STO 6',3:'END',5:frame.memory[5],6:frame.memory[6],200:'ISR entry',201:'ISR return'},selected)+'</div></div>'+
       '<div class="ar-status"><span>Disk request <b>'+request+'</b></span><span>Operand read <b>'+(step===3?frame.memory[5]:'—')+'</b></span>'+
       '<span>Result in memory[6] <b>'+frame.memory[6]+'</b></span></div>';
@@ -664,26 +778,94 @@
       'The CPU has fetched ADD 5. PC points to address 2. The disk has yet to request service.',
       'The disk raises a request during ADD 5. Which instruction must finish before the CPU can accept it?',
       'The operand is 24. Predict ACC after adding it to 18. The device request remains pending.',
-      'The disk interrupt is enabled and has priority over the main program. No other request is pending. Which values must the CPU save to resume?',
-      'The CPU saves PC, ACC and the flag on the stack, a last-in, first-out store. Lower-priority requests can be masked.',
+      'The CPU checks the interrupt register. The disk request is enabled and outranks the main program. Which values must be saved?',
+      'The CPU saves PC, ACC and the flag on the stack, a last-in, first-out store. PC = 2 is the return address. Lower priorities are masked.',
       'PC holds the start address of the disk interrupt service routine (ISR). Find the saved return address on the stack.',
-      'The handler acknowledges the disk event. Compare live ACC and the zero flag with the saved values. Which copy must be restored?',
-      'The CPU restores the saved state and re-enables lower priorities. Predict which instruction will now execute.',
+      'The ISR acknowledges the disk event. The CPU checks again. No higher-priority request is pending. Which ACC and flag values must it restore?',
+      'The CPU pops the saved values off the stack to restore PC, ACC and the flag. It re-enables lower priorities. What will it fetch at address 2?',
       'The resumed program stores 42 at location 6. PC now selects END. Which value will remain in memory?',
       'The program stops after END. It stores 42 at location 6 even though the handler used ACC for its own work.'
     ];
     const title=step===2?'Disk request arrives':f.title;
     return contextView(f,step)+'<h2>'+title+'</h2><p>'+notes[step]+'</p>';
   });
+  function interruptDiagram() {
+    const flow=flowArrows('interrupt-head');
+    return `<svg class="ar-cycle-diagram" viewBox="0 0 500 462" role="img"
+        aria-label="After the instruction, check the interrupt register. If no request qualifies, fetch the next instruction. Otherwise save the context once. Select and run the appropriate ISR, then check again. Service any eligible higher-priority request before restoring the context, re-enabling lower priorities and fetching the next instruction.">
+      ${arrowHead('interrupt-head','#305744')}
+      <g stroke="#507561" stroke-width="2">
+        <g fill="#e3efbc">
+          <rect data-node="boundary" x="9" y="4" width="214" height="40" rx="20"/>
+          <rect data-node="fetch" x="294" y="4" width="180" height="40" rx="20"/>
+        </g>
+        <g fill="#eef4ec">
+          <rect data-node="check" x="9" y="63" width="214" height="58"/>
+          <rect data-node="save" x="9" y="262" width="214" height="40"/>
+          <rect data-node="select" x="9" y="321" width="214" height="58"/>
+          <rect data-node="service" x="9" y="398" width="214" height="58"/>
+          <rect data-node="restore" x="277" y="160" width="214" height="52"/>
+          <rect data-node="enable" x="277" y="63" width="214" height="58"/>
+        </g>
+        <g fill="#fcf0d5">
+          <path data-node="eligible" d="M116 140L226 186L116 232L6 186Z"/>
+          <path data-node="higher" d="M384 302L494 350L384 398L274 350Z"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#305744" stroke-width="2.5" stroke-linejoin="round">
+        ${flow('boundary','check','M116 44V63')}
+        ${flow('check','eligible','M116 121V140')}
+        ${flow('eligible','fetch','M226 186H250V24H294')}
+        ${flow('eligible','save','M116 232V262')}
+        ${flow('save','select','M116 302V321')}
+        ${flow('select','service','M116 379V398')}
+        ${flow('service','higher','M223 427H384V398')}
+        ${flow('higher','select','M274 350H223')}
+        ${flow('higher','restore','M384 302V212')}
+        ${flow('restore','enable','M384 160V121')}
+        ${flow('enable','fetch','M384 63V44')}
+      </g>
+      <g text-anchor="middle" fill="#213d34" font-family="system-ui" font-size="20" font-weight="650">
+        <text x="116" y="31">Instruction ends</text>
+        <text x="116" y="88">Check interrupt</text><text x="116" y="110">register</text>
+        <text x="116" y="182">Eligible</text><text x="116" y="204">request?</text>
+        <text x="116" y="289">Push state to stack</text>
+        <text x="116" y="346">Select ISR</text><text x="116" y="368">PC ← ISR address</text>
+        <text x="116" y="423">Run ISR</text><text x="116" y="445">Clear request</text>
+        <text x="384" y="346" font-size="18">Higher-priority</text><text x="384" y="368">request?</text>
+        <text x="384" y="193">Restore state</text>
+        <text x="384" y="88">Re-enable lower</text><text x="384" y="110">priorities</text>
+        <text x="384" y="31">Next fetch</text>
+        <g font-size="18" fill="#854219">
+          <text x="142" y="253">Yes</text><text x="230" y="172">No</text>
+          <text x="249" y="340">Yes</text><text x="407" y="264">No</text>
+        </g>
+      </g>
+    </svg>`;
+  }
   summary(4,'interrupt-summary','Explaining interrupt handling and resumption',
-    ['When','What to say'],[
-      ['During the instruction','An event sets a flag. At the instruction boundary the processor checks the interrupt register for pending, enabled requests.'],
-      ['On acceptance','Identify the source and compare priority. Save the return address and required register state on the stack. Load PC with the appropriate ISR entry address.'],
-      ['When service ends','Clear the serviced request if still pending. Check for eligible higher-priority requests. Restore the context, re-enable lower priorities as appropriate and resume.']
-    ],'For a disk completion: “The calculation can run while the disk is busy. The controller requests service when data are ready, so repeated polling is unnecessary.”');
+    ['Stage','Device interrupt in a running program'],[
+      ['Check','Finish the instruction. Check pending requests in the interrupt register for source, enable bit and priority. Masked requests stay pending.'],
+      ['Accept','Choose the highest-priority eligible request. Save PC, ACC and flags on the stack. Load PC with the address of the interrupt service routine (ISR).'],
+      ['Recheck','After the ISR acknowledges the device, check for an eligible higher-priority request. If one exists, service it and check again.'],
+      ['Resume','Otherwise restore the saved state, re-enable the lower priorities masked during service and fetch from the restored PC.']
+    ],'A printer can signal completion while the CPU does other work. The CPU need not keep polling the printer.',interruptDiagram());
   exercise(4,'lab-interrupt','A temperature logger',4,'A keyboard request arrives while the logger executes at address 50. The next instruction is at 51. After the instruction, ACC holds 7. An eligible keyboard handler changes ACC to 32. Explain when the CPU can accept the request, what must be saved, and what it resumes with.',
     ['Finish the current instruction and check the eligible request at the boundary.','Save the return PC of 51 and the required register state, including ACC = 7.','Run the keyboard service routine.','Restore the state, including ACC = 7, and resume at address 51.'],
     'The CPU finishes the instruction at 50 and accepts the eligible request at the boundary. It saves PC 51, ACC 7 and the other required state, then runs the keyboard ISR. After service it restores that state, so the logger continues at 51 with ACC equal to 7.');
-  window.ProcessorMachine=machine;
+  function indexedReading(frame) {
+    if (frame.notation!=null) return fetchRtn[frame.notation+1];
+    if (frame.links.includes('cirCu')) return 'Decode · '+frame.cir;
+    const operand=frame.cir.split(' ')[1]?.replace('#','');
+    if (frame.links.includes('ixAlu')) return 'MAR ← '+operand+' + [IX]';
+    if (frame.links.includes('dataMdr')) return 'MDR ← [[MAR]]';
+    if (frame.links.includes('mdrAcc')) return 'ACC ← [MDR]';
+    if (frame.links.includes('aluSr')) return 'Compare [ACC] with '+operand;
+    return 'PC = '+frame.pc+' · IX = '+frame.ix;
+  }
+  window.ProcessorMachine=(frame,indexed=false)=>{
+    if (!indexed) return machine(frame);
+    return machine(frame,frame.links.length?cycleStage(frame):'Fetch')+formula(indexedReading(frame));
+  };
   window.ArchitectureSlides=slides;
 })();

@@ -1,1 +1,139 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A worked example: follow FIRST through both passes" viewBox="0 0 820 716" style="display:block;max-width:100%;height:auto"><title>A worked example: follow FIRST through both passes</title><desc>Fixed example using the default data (18 and 24). Each instruction or data declaration occupies one location. Green numbers are addresses; brown text describes stored data. The 8-bit opcode + 8-bit address encoding belongs to this illustrative machine.</desc><text x="24" y="29" text-anchor="start" font-family="system-ui,sans-serif" font-size="22" fill="#173944">1 · Pass 1: assign addresses and build the symbol table</text><rect x="16" y="44" width="788" height="40" rx="8" fill="#f2f5f6"/><text x="34" y="70" xml:space="preserve" font-family="ui-monospace,monospace" font-size="19" fill="#173944">FIRST:    18</text><path d="M208 64 L259 64 M251 58.8 L259 64 L251 69.2" fill="none" stroke="#27766b" stroke-width="3"/><text x="278" y="70" text-anchor="start" font-family="system-ui,sans-serif" font-size="19" fill="#173944">FIRST: 18</text><text x="483" y="70" text-anchor="start" font-family="system-ui,sans-serif" font-size="17" fill="#173944">Remove unnecessary white space</text><rect x="16" y="98" width="348" height="250" rx="10" fill="#f2f5f6" stroke="#9cabb0"/><text x="34" y="125" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">Source · origin 0</text><text x="34" y="151" text-anchor="start" font-family="system-ui,sans-serif" font-size="16" fill="#173944">Address</text><text x="130" y="151" text-anchor="start" font-family="system-ui,sans-serif" font-size="16" fill="#173944">Source statement</text><text x="60" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#176b60">0</text><text x="130" y="179" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">START: LDD FIRST</text><text x="60" y="204" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#176b60">1</text><text x="130" y="204" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">ADD SECOND</text><text x="60" y="229" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#176b60">2</text><text x="130" y="229" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">STO TOTAL</text><text x="60" y="254" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#176b60">3</text><text x="130" y="254" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">END</text><rect x="25" y="260" width="330" height="25" rx="4" fill="#e3f2eb" stroke="#247461"/><text x="60" y="279" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#176b60">4</text><text x="130" y="279" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#176b60">FIRST:</text><text x="201" y="279" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#93521b">18</text><text x="60" y="304" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#176b60">5</text><text x="130" y="304" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">SECOND: 24</text><text x="60" y="329" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#176b60">6</text><text x="130" y="329" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">TOTAL: 0</text><rect x="470" y="98" width="334" height="250" rx="10" fill="#f2f5f6" stroke="#9cabb0"/><text x="488" y="125" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">Completed symbol table</text><text x="494" y="151" text-anchor="start" font-family="system-ui,sans-serif" font-size="16" fill="#173944">Label</text><text x="720" y="151" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#173944">Address</text><text x="494" y="179" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">START</text><text x="720" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" fill="#176b60">0</text><rect x="479" y="198" width="316" height="30" rx="4" fill="#e3f2eb" stroke="#247461"/><text x="494" y="219" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">FIRST</text><text x="720" y="219" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" fill="#176b60">4</text><text x="494" y="259" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">SECOND</text><text x="720" y="259" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" fill="#176b60">5</text><text x="494" y="299" text-anchor="start" font-family="system-ui,sans-serif" font-size="20" fill="#173944">TOTAL</text><text x="720" y="299" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" fill="#176b60">6</text><path d="M369 273 L465 214 M455.4615655835149 213.75861051718607 L465 214 L460.90702832817 222.6190244745909" fill="none" stroke="#27766b" stroke-width="3"/><text x="637" y="332" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#173944">Records addresses, not data values</text><text x="24" y="386" text-anchor="start" font-family="system-ui,sans-serif" font-size="22" fill="#173944">2 · Pass 2: look up FIRST, then generate object code</text><rect x="16" y="404" width="210" height="100" rx="10" fill="#f2f5f6" stroke="#9cabb0" stroke-width="2"/><text x="121" y="435" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" fill="#173944">Read source again</text><text x="121" y="466" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#173944">LDD FIRST</text><path d="M230 455 L264 455 M256 449.8 L264 455 L256 460.2" fill="none" stroke="#27766b" stroke-width="3"/><rect x="270" y="404" width="200" height="100" rx="10" fill="#e3f2eb" stroke="#247461" stroke-width="2"/><text x="370" y="435" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" fill="#173944">FIRST → 4</text><text x="370" y="466" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#173944">LDD 4</text><path d="M474 455 L508 455 M500 449.8 L508 455 L500 460.2" fill="none" stroke="#27766b" stroke-width="3"/><rect x="514" y="404" width="290" height="100" rx="10" fill="#f2f5f6" stroke="#9cabb0" stroke-width="2"/><text x="659" y="434" text-anchor="middle" font-family="system-ui,sans-serif" font-size="19" fill="#173944">Object code at address 0</text><text x="588" y="464" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" fill="#173944">00000001</text><text x="733" y="464" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" fill="#176b60">00000100</text><text x="588" y="490" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#173944">opcode: LDD</text><text x="733" y="490" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#176b60">address: 4</text><text x="24" y="533" text-anchor="start" font-family="system-ui,sans-serif" font-size="19" fill="#93521b">At data address 4, FIRST: 18 generates the data word for value 18.</text><text x="24" y="576" text-anchor="start" font-family="system-ui,sans-serif" font-size="22" fill="#173944">3 · Change the origin: the address moves; the value stays</text><rect x="16" y="594" width="346" height="106" rx="10" fill="#f2f5f6" stroke="#9cabb0" stroke-width="2"/><text x="189" y="625" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" fill="#173944">Origin 0</text><text x="189" y="656" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#173944">FIRST = 0 + 4 = 4 · LDD 4</text><path d="M370 644 L450 644 M442 638.8 L450 644 L442 649.2" fill="none" stroke="#27766b" stroke-width="3"/><text x="410" y="629" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#173944">+10</text><rect x="458" y="594" width="346" height="106" rx="10" fill="#e3f2eb" stroke="#247461" stroke-width="2"/><text x="631" y="625" text-anchor="middle" font-family="system-ui,sans-serif" font-size="21" fill="#173944">Origin 10</text><text x="631" y="656" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#173944">FIRST = 10 + 4 = 14 · LDD 14</text><text x="189" y="683" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#93521b">Memory[4] contains 18</text><text x="631" y="683" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" fill="#93521b">Memory[14] contains 18</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 820 1400" style="display:block;max-width:100%;height:auto" font-family="system-ui,sans-serif" font-size="20" fill="#173944">
+  <title id="title">Follow FIRST through both passes of the assembler</title>
+  <desc id="desc">Each line in this example occupies one word. Pass 1 records FIRST at address 4. Pass 2 reads the source again and encodes LDD 4 at address 0. Moving the origin to 10 changes the operand to 14. The stored value stays 18. The flowchart below traces both scans through the last data word.</desc>
+  <defs>
+    <marker id="asm-head" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#27766b"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="29" font-size="22" font-weight="650">Pass 1 · Assign addresses and build the symbol table</text>
+  <rect x="16" y="44" width="788" height="40" rx="8" fill="#f2f5f6"/>
+  <text x="34" y="70" xml:space="preserve" font-family="ui-monospace,monospace" font-size="19">FIRST:    18   →   FIRST: 18</text>
+  <text x="483" y="70" font-size="17">Remove unnecessary white space</text>
+  <g fill="#f2f5f6" stroke="#9cabb0">
+    <rect x="16" y="98" width="348" height="250" rx="10"/>
+    <rect x="470" y="98" width="334" height="250" rx="10"/>
+  </g>
+  <g fill="#e3f2eb" stroke="#247461">
+    <rect data-node="definition" x="25" y="260" width="330" height="25" rx="4"/>
+    <rect data-node="symbol" x="479" y="198" width="316" height="30" rx="4"/>
+  </g>
+  <text x="34" y="125" font-weight="650">Source · origin 0</text>
+  <text x="488" y="125" font-weight="650">Completed symbol table</text>
+  <g font-size="16">
+    <text x="34" y="151">Address</text><text x="130" y="151">Source statement</text>
+    <text x="494" y="151">Label</text><text x="720" y="151" text-anchor="middle">Address</text>
+  </g>
+  <g text-anchor="middle" fill="#176b60">
+    <text x="60" y="179">0</text><text x="60" y="204">1</text><text x="60" y="229">2</text>
+    <text x="60" y="254">3</text><text x="60" y="279">4</text><text x="60" y="304">5</text><text x="60" y="329">6</text>
+    <text x="720" y="179">0</text><text x="720" y="219">4</text><text x="720" y="259">5</text><text x="720" y="299">6</text>
+  </g>
+  <text x="130" y="179">START: LDD FIRST</text>
+  <text x="130" y="204">ADD SECOND</text>
+  <text x="130" y="229">STO TOTAL</text>
+  <text x="130" y="254">END</text>
+  <text x="130" y="279" fill="#176b60">FIRST: <tspan fill="#93521b">18</tspan></text>
+  <text x="130" y="304">SECOND: <tspan fill="#93521b">24</tspan></text>
+  <text x="130" y="329">TOTAL: <tspan fill="#93521b">0</tspan></text>
+  <text x="494" y="179">START</text><text x="494" y="219">FIRST</text>
+  <text x="494" y="259">SECOND</text><text x="494" y="299">TOTAL</text>
+  <text x="637" y="332" text-anchor="middle" font-size="17">Each label names an address.</text>
+  <path data-flow="definition-symbol" d="M355 272.5H405V213H479" stroke="#27766b" stroke-width="3" fill="none" marker-end="url(#asm-head)"/>
+
+  <text x="24" y="386" font-size="22" font-weight="650">Pass 2 · Resolve the forward reference and emit the word</text>
+  <g fill="#f2f5f6" stroke="#718d95" stroke-width="2">
+    <path data-node="input" d="M34 404H236L216 504H14Z"/>
+    <rect data-node="lookup" x="260" y="404" width="218" height="100" fill="#e3f2eb" stroke="#247461"/>
+    <path data-node="output" d="M523 404H814L794 504H503Z"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="125" y="443">Reread source</text>
+    <text x="125" y="476" font-weight="650">LDD FIRST</text>
+    <text x="369" y="433" font-size="18">LDD opcode = 1</text>
+    <text x="369" y="459" font-size="18" fill="#176b60">FIRST address = 4</text>
+    <text x="369" y="488" font-weight="650">LDD 4</text>
+    <text x="659" y="434" font-size="19">Object code at address 0</text>
+    <g font-family="ui-monospace,monospace" font-size="21">
+      <text x="588" y="464">00000001</text><text x="725" y="464" fill="#176b60">00000100</text>
+    </g>
+    <text x="588" y="490" font-size="16">Opcode</text><text x="725" y="490" font-size="16" fill="#176b60">Address</text>
+  </g>
+  <g fill="none" stroke="#27766b" stroke-width="3">
+    <path data-flow="input-lookup" d="M226 454H260" marker-end="url(#asm-head)"/>
+    <path data-flow="lookup-output" d="M478 454H513" marker-end="url(#asm-head)"/>
+  </g>
+  <text x="24" y="533" font-size="19" fill="#93521b">At address 4, FIRST: 18 emits the 16-bit data word for 18.</text>
+
+  <text x="24" y="576" font-size="22" font-weight="650">Relocation · Change the origin and assemble again</text>
+  <g stroke-width="2">
+    <rect data-node="original" x="16" y="594" width="346" height="106" rx="10" fill="#f2f5f6" stroke="#718d95"/>
+    <rect data-node="moved" x="458" y="594" width="346" height="106" rx="10" fill="#e3f2eb" stroke="#247461"/>
+  </g>
+  <path data-flow="original-moved" d="M362 647H458" fill="none" stroke="#27766b" stroke-width="3" marker-end="url(#asm-head)"/>
+  <g text-anchor="middle">
+    <text x="410" y="633" font-size="18">+10</text>
+    <text x="189" y="625" font-weight="650">Origin 0</text><text x="631" y="625" font-weight="650">Origin 10</text>
+    <text x="189" y="656" font-size="18">FIRST = 0 + 4 = 4 · LDD 4</text>
+    <text x="631" y="656" font-size="18">FIRST = 10 + 4 = 14 · LDD 14</text>
+    <text x="189" y="683" font-size="18" fill="#93521b">Memory[4] contains 18</text>
+    <text x="631" y="683" font-size="18" fill="#93521b">Memory[14] contains 18</text>
+  </g>
+  <path d="M16 711H804" stroke="#bdcbbd"/>
+
+  <g transform="translate(5 720) scale(1.5)">
+    <g stroke="#507561" stroke-width="2">
+      <g fill="#e3efbc">
+        <rect data-node="start" x="62" y="5" width="150" height="38" rx="19"/>
+        <rect data-node="finish" x="328" y="405" width="150" height="38" rx="19"/>
+      </g>
+      <g fill="#eef4ec">
+        <rect data-node="init" x="36" y="62" width="202" height="56"/>
+        <rect data-node="record" x="36" y="202" width="202" height="62"/>
+        <rect data-node="rewind" x="302" y="5" width="202" height="56"/>
+        <rect data-node="encode" x="302" y="145" width="202" height="60"/>
+      </g>
+      <g fill="#e5f1f6">
+        <path data-node="read1" d="M54 137H238L220 183H36Z"/>
+        <path data-node="read2" d="M320 80H504L486 126H302Z"/>
+        <path data-node="emit" d="M320 224H504L486 270H302Z"/>
+      </g>
+      <g fill="#fcf0d5">
+        <path data-node="more1" d="M137 289L243 329L137 369L31 329Z"/>
+        <path data-node="more2" d="M403 289L509 329L403 369L297 329Z"/>
+      </g>
+    </g>
+    <g fill="none" stroke="#27766b" stroke-width="2.5" stroke-linejoin="round">
+      <path data-flow="start-init" d="M137 43V62" marker-end="url(#asm-head)"/>
+      <path data-flow="init-read1" d="M137 118V137" marker-end="url(#asm-head)"/>
+      <path data-flow="read1-record" d="M137 183V202" marker-end="url(#asm-head)"/>
+      <path data-flow="record-more1" d="M137 264V289" marker-end="url(#asm-head)"/>
+      <path data-flow="more1-read1" d="M31 329H7V160H45" marker-end="url(#asm-head)"/>
+      <path data-flow="more1-rewind" d="M137 369V424H270V33H302" marker-end="url(#asm-head)"/>
+      <path data-flow="rewind-read2" d="M403 61V80" marker-end="url(#asm-head)"/>
+      <path data-flow="read2-encode" d="M403 126V145" marker-end="url(#asm-head)"/>
+      <path data-flow="encode-emit" d="M403 205V224" marker-end="url(#asm-head)"/>
+      <path data-flow="emit-more2" d="M403 270V289" marker-end="url(#asm-head)"/>
+      <path data-flow="more2-read2" d="M509 329H533V103H495" marker-end="url(#asm-head)"/>
+      <path data-flow="more2-finish" d="M403 369V405" marker-end="url(#asm-head)"/>
+    </g>
+    <g text-anchor="middle" fill="#213d34" font-weight="600">
+      <text x="137" y="31">Start</text>
+      <text x="137" y="85">Pass 1</text><text x="137" y="108">Set start address</text>
+      <text x="137" y="167">Read next line</text>
+      <text x="137" y="228">Record any label</text><text x="137" y="252">Advance address</text>
+      <text x="137" y="336">More lines?</text>
+      <text x="403" y="28">Pass 2</text><text x="403" y="51">Rewind source</text>
+      <text x="403" y="110">Read next line</text>
+      <text x="403" y="170">Resolve symbols</text><text x="403" y="193">Encode word</text>
+      <text x="403" y="254">Emit object word</text>
+      <text x="403" y="336">More lines?</text>
+      <text x="403" y="431">End</text>
+      <g fill="#854219" font-size="19">
+        <text x="36" y="310">Yes</text><text x="163" y="397">No</text>
+        <text x="504" y="310">Yes</text><text x="429" y="394">No</text>
+      </g>
+    </g>
+  </g>
+</svg>

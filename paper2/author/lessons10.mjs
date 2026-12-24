@@ -26,22 +26,30 @@ function seatMap(){
 // Draw the second loop on its own so the reset at the join remains visible.
 function flowPart(reverse){
   const start=reverse?5:1, test=reverse?'I ≥ 1':'I ≤ 5', io=reverse?'OUTPUT':'INPUT', op=reverse?'−':'+';
-  const label=reverse?'End':'Continue to output';
-  return `<figure class="drawing"><svg viewBox="0 0 445 404" role="img" aria-label="Initialise I to ${start}. While ${test}, ${io} A[I] and change I by ${op} 1. On No, ${label}.">
-    <g stroke="#154c3e" stroke-width="2.6" fill="none">
-      <path d="M188 4V291 M24 313V88H188 M300 144H389V353H188V399"/>
-      <rect x="97" y="30" width="182" height="48" fill="#e2edda"/>
-      <path d="M188 97L300 144L188 191L76 144Z" fill="#f4e7b5"/>
-      <path d="M84 219H312L292 269H64Z" fill="#e2edda"/>
-      <rect x="90" y="291" width="196" height="45" fill="#e2edda"/>
-      <path d="M90 313H24" fill="none"/>
+  const tip=reverse?'s10-output-tip':'s10-input-tip';
+  const entry=reverse?'Continue from the input loop at connector A':'Start';
+  const exit=reverse?'end':'follow connector A to the output loop';
+  return `<figure class="drawing"><svg viewBox="0 0 460 384" role="img" aria-label="${entry}. Initialise I to ${start}. While ${test}, ${io} A[I] and change I by ${op} 1. On No, ${exit}.">
+    <defs><marker id="${tip}" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#154c3e" d="M0 0L10 5L0 10Z"/></marker></defs>
+    <g stroke="#154c3e" stroke-width="2.6" fill="#e2edda">
+      ${reverse?'<circle cx="160" cy="27" r="21"/>':'<rect x="94" y="6" width="132" height="42" rx="21"/>'}
+      <rect x="69" y="74" width="182" height="42"/>
+      <path d="M160 146L264 188L160 230L56 188Z" fill="#f4e7b5"/>
+      <path d="M62 258H278L258 302H42Z"/>
+      <rect x="67" y="330" width="186" height="44"/>
+      ${reverse?'<rect x="309" y="167" width="132" height="42" rx="21"/>':'<circle cx="375" cy="188" r="21"/>'}
     </g>
-    <g fill="#154c3e"><path d="M181 88h14l-7 10z M181 204h14l-7 10z M181 277h14l-7 10z M16 180h16l-8-11z M381 222h16l-8 11z M181 389h14l-7 10z"/></g>
+    <g stroke="#154c3e" stroke-width="2.6" fill="none" marker-end="url(#${tip})">
+      <path d="M160 48V74"/><path d="M160 116V146"/>
+      <path d="M160 230V258"/><path d="M160 302V330"/>
+      <path d="M67 352H18V188H56"/><path d="M264 188H${reverse?309:354}"/>
+    </g>
     <g text-anchor="middle" font-size="21" fill="#153b35">
-      <text x="188" y="62">I ← ${start}</text><text x="188" y="151">${test}</text>
-      <text x="224" y="211">Yes</text><text x="348" y="132">No</text>
-      <text x="188" y="252">${io} A[I]</text><text x="188" y="321">I ← I ${op} 1</text>
-      <text x="310" y="383" font-size="18">${label}</text>
+      <text x="160" y="34">${reverse?'A':'START'}</text><text x="375" y="195">${reverse?'END':'A'}</text>
+      ${reverse?'<text x="272" y="34" font-size="18">From input loop</text>':'<text x="375" y="236" font-size="18">To output loop</text>'}
+      <text x="160" y="102">I ← ${start}</text><text x="160" y="195">${test}</text>
+      <text x="198" y="251">Yes</text><text x="286" y="176">No</text>
+      <text x="160" y="287">${io} A[I]</text><text x="160" y="359">I ← I ${op} 1</text>
     </g></svg><button class="enlarge">Enlarge loop ⤢</button></figure>`;
 }
 

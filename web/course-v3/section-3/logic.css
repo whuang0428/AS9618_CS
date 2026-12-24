@@ -19,9 +19,10 @@
   stroke: #254f45; stroke-width: 2.6; fill: none; stroke-linecap: round; stroke-linejoin: round;
 }
 .lg-gate > * { fill: #e3efdb; }
+.lg-gate > circle { fill: white; }
 .lg-gate > .lg-xor-curve { fill: none; }
 .lg-junction { fill: #254f45; }
-.lg-wire.lg-pending { stroke: #89938d; stroke-dasharray: 4 4; }
+.lg-wire.lg-pending { stroke: #89938d; }
 .lg-wire.lg-bit-1 { stroke: #077457; stroke-width: 3.4; }
 .lg-wire.lg-bit-0 { stroke: #485c55; }
 .lg-formula { overflow-wrap: anywhere; font: 600 1em/1.4 ui-monospace, Menlo, Consolas, monospace; color: #18563e; }

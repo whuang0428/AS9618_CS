@@ -203,7 +203,7 @@ window.teacherSegments.push(
   [11, 'bridge-hardware', '按处理对象区分网桥、中继器与路由器',
     '区分再生信号、过滤帧和按目的 IP 选下一跳，能读一条路由记录。', '沿用 MAC 表，另画西侧 W 和东侧 E 两个接口。',
     '如果需求只是在远处恢复衰弱的信号，需要知道收件人地址吗？',
-    '#bridge-hardware 找网桥两端，#bridge-repeater 区分本段帧与跨段帧。#repeater-signal 看波形被再生。#router-hardware 找 LAN/WAN 插口。先写帧上下一跳接口的 MAC，再写包内最终目的地的 IP。路由器按目的 IP 选择出口。地址租约与 NAT 到第 014 课再展开。#router-next-hop 目的为 10.2.0.x 时选 E，回复发往 10.1.0.9 时先遮住出口再查表。换成西网经 R1、R2 到远端网，让学生指出 R1 查出的下一跳。自测 011.2 让学生画同一交换机下的笔记本和打印机，再加通往外网的路由器，分别标 MAC 和 IP 的用途。',
+    '#bridge-hardware 找网桥两端，#bridge-repeater 区分本段帧与跨段帧。#repeater-signal 看波形被再生。#router-hardware 找 LAN/WAN 插口。先写帧上下一跳接口的 MAC，再写包内最终目的地的 IP。路由器按目的 IP 选择出口。地址租约与 NAT 到第 014 课再展开。#router-next-hop 目的地址 10.2.0.7 匹配 10.2.0.0/24 时选 E，回复发往 10.1.0.9 时先遮住出口再查表。换成西网经 R1、R2 到远端网，让学生指出 R1 查出的下一跳。自测 011.2 让学生画同一交换机下的笔记本和打印机，再加通往外网的路由器，分别标 MAC 和 IP 的用途。',
     'What information lets the router choose W for the reply?', 'The destination IP address matches the route to the western network through W.', 'Which device can regenerate a signal without inspecting either address?',
     '不能把三种设备都写成传数据。必须写明读了什么，以及作出什么决定。',
     'A school needs to keep local frames on their own LAN segment and send packets to another IP network. Name a device and decision for each job.', 'A bridge filters frames using destination MAC locations. A router uses the destination IP and a routing table to choose the next hop.',

@@ -10,13 +10,16 @@ export const hierarchy=`<div class="split">
  <button class="enlarge">Enlarge diagram ⤢</button></figure></div>
  <div class="feedback"><details class="answer"><summary>Check the call</summary><div>Change DisplayCharge. BookingController calls it with a total. CalculateCharge still works out the price.</div></details></div>`;
 
+// Fixed-size heads keep highlighted transitions clear of the state labels.
+const stateTip=(id,colour='#154c3e')=>`<marker id="${id}" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${colour}"/></marker>`;
+
 export const lamp=`<div class="s12-switch"><div>
  <p>A <b>state</b> describes the system now. An <b>event</b> can cause a change called a <b>transition</b>.</p>
  <p>Start with the lamp off. Predict the result of <b>Press, Press, Reset</b>. Which event leaves the state unchanged?</p>
  <div class="s12-tools"><button data-event="Press" class="primary">Press</button><button data-event="Reset">Reset</button><button data-event="Clear">Start again</button></div>
  <p role="status">Start in Off.</p></div>
  <div><svg viewBox="0 0 500 340" role="img" aria-label="Off and On are the states. Press toggles the lamp. Reset always ends in Off.">
- <defs><marker id="s12-lamp-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#195043"/></marker></defs>
+ <defs>${stateTip('s12-lamp-tip')}${stateTip('s12-lamp-active','#bb5322')}</defs>
  <g stroke="#174c3e" stroke-width="4" stroke-linejoin="round">
  <path class="bulb" d="M224 99C224 82 205 77 205 51A45 45 0 1 1 295 51C295 77 276 82 276 99Z"/>
  <path d="M226 107H274M229 115H271M236 123H264" fill="none"/>
@@ -24,10 +27,10 @@ export const lamp=`<div class="s12-switch"><div>
  <circle cx="19" cy="225" r="7" fill="#195043"/>
  <circle class="off" cx="124" cy="225" r="53"/><circle class="on" cx="386" cy="225" r="53"/>
  <g fill="none" marker-end="url(#s12-lamp-tip)">
- <path d="M29 225H70"/><path data-arc="OffPress" d="M157 183Q255 132 353 183"/>
- <path data-arc="OnPress" d="M353 267Q255 320 157 267"/>
- <path data-arc="OnReset" d="M332 225H178"/>
- <path data-arc="OffReset" d="M94 181C26 80 220 80 151 179"/></g></g>
+ <path d="M26 225H71"/><path data-arc="OffPress" d="M166.4 193.2Q255 121 343.6 193.2"/>
+ <path data-arc="OnPress" d="M343.6 256.8Q255 330 166.4 256.8"/>
+ <path data-arc="OnReset" d="M333 225H177"/>
+ <path data-arc="OffReset" d="M96 180C26 83 222 83 152 180"/></g></g>
  <g text-anchor="middle" font-size="22" fill="#173e35"><text x="124" y="233">Off</text><text x="386" y="233">On</text>
  <text x="255" y="149">Press</text><text x="255" y="321">Press</text><text x="255" y="215">Reset</text><text x="124" y="95">Reset</text></g></svg>
  <small>Filled dot · start &nbsp;&nbsp; Ring · state &nbsp;&nbsp; Arrow · transition</small></div></div>`;
@@ -81,9 +84,9 @@ FUNCTION IsFree(
 
 // Each row of a table describes one transition, not necessarily the next event in a trace.
 const transitions=[
-  ['Idle','Start','Ready','Busy','M174 172Q264 78 354 172',264,117],
-  ['Busy','Start','Wait','Busy','M362 164C282 29 542 29 462 164',412,47],
-  ['Busy','Finish','Done','Idle','M354 232Q264 326 174 232',264,306]
+  ['Idle','Start','Ready','Busy','M170 172Q265 78 360 172',265,111],
+  ['Busy','Start','Wait','Busy','M376 154C285 37 539 37 448 154',412,47],
+  ['Busy','Finish','Done','Idle','M360 232Q265 326 170 232',265,311]
 ];
 export const arrows=`<div class="s12-arrows split"><div>
   <p>Draw one arrow per row. Label it <b>event | output</b>. The dot marks the initial state.</p>
@@ -92,9 +95,9 @@ export const arrows=`<div class="s12-arrows split"><div>
   <div class="s12-tools"><button data-prev-row disabled>Back</button><button data-next-row class="primary">Draw next</button><button data-clear-rows>Reset</button></div>
   <p role="status">0 / 3 · Predict the destination of Start from Idle.</p></div>
   <div><svg viewBox="0 0 530 330" role="img" aria-label="Two machine states. Add the three labelled transitions from the table.">
-  <defs><marker id="s12-row-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#154c3e"/></marker></defs>
+  <defs>${stateTip('s12-row-tip')}</defs>
   <g text-anchor="middle" font-size="23" fill="#154c3e">
-  <circle cx="12" cy="202" r="8"/><path d="M20 202H57" stroke="#154c3e" stroke-width="3" marker-end="url(#s12-row-tip)"/>
+  <circle cx="12" cy="202" r="8"/><path d="M20 202H58" fill="none" stroke="#154c3e" stroke-width="3" marker-end="url(#s12-row-tip)"/>
   <circle cx="118" cy="202" r="60" fill="#e4f0dd" stroke="#154c3e" stroke-width="3"/><text x="118" y="210">Idle</text>
   <circle cx="412" cy="202" r="60" fill="#e4f0dd" stroke="#154c3e" stroke-width="3"/><text x="412" y="210">Busy</text>
   ${transitions.map(([,event,out,,path,x,y])=>`<g data-edge><path d="${path}" marker-end="url(#s12-row-tip)" fill="none" stroke="#154c3e" stroke-width="3"/><text x="${x}" y="${y}">${event} | ${out}</text></g>`).join('')}
@@ -102,23 +105,23 @@ export const arrows=`<div class="s12-arrows split"><div>
 
 // These five events form one trace through the larger upload model.
 const uploadEdges=[
-  ['Ready','Start','Uploading','M165 130 H382',270,115],
-  ['Uploading','Progress','Uploading','M434 81 C388 19 548 19 500 81',468,26],
-  ['Uploading','Complete [invalid]','Error','M515 196 V319',398,255],
-  ['Error','Retry','Uploading','M564 319 V196',603,247],
-  ['Uploading','Complete [valid]','Ready','M382 160 H165',270,191]
+  ['Ready','Start','Uploading','M182 123H406',294,108],
+  ['Uploading','Progress','Uploading','M434 84C362 26 602 26 530 84',482,25],
+  ['Uploading','Complete [invalid]','Error','M457 224V310',338,275],
+  ['Error','Retry','Uploading','M507 310V224',558,275],
+  ['Uploading','Complete [valid]','Ready','M406 173H182',294,205]
 ];
 export const uploadRows=uploadEdges.map(([from,event,to])=>[from,event,to]);
-export const uploadDiagram=`<svg viewBox="0 0 650 405" role="img" aria-label="Start in Ready. Start enters Uploading, Progress keeps it there. Invalid completion enters Error. Retry returns to Uploading. Valid completion returns to Ready.">
-  <defs><marker id="s12-upload-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#154c3e"/></marker></defs>
+export const uploadDiagram=`<svg viewBox="0 0 610 445" role="img" aria-label="Start in Ready. Start enters Uploading, Progress keeps it there. Invalid completion enters Error. Retry returns to Uploading. Valid completion returns to Ready.">
+  <defs>${stateTip('s12-upload-tip')}</defs>
   <g text-anchor="middle" font-size="23" fill="#154c3e">
-  <circle cx="13" cy="145" r="8"/><path d="M21 145H48" marker-end="url(#s12-upload-tip)" stroke="#154c3e" stroke-width="3"/>
+  <circle cx="13" cy="148" r="8"/><path d="M21 148H57" fill="none" marker-end="url(#s12-upload-tip)" stroke="#154c3e" stroke-width="3"/>
   <g stroke="#154c3e" fill="#e4f0dd" stroke-width="3">
-  <rect x="50" y="109" width="115" height="72" rx="26"/>
-  <rect x="382" y="81" width="211" height="115" rx="35"/>
-  <rect x="455" y="319" width="154" height="72" rx="26"/>
+  <circle cx="122" cy="148" r="65"/>
+  <circle cx="482" cy="148" r="80"/>
+  <circle cx="482" cy="370" r="65"/>
   </g>
-  <text x="108" y="153">Ready</text><text x="488" y="149">Uploading</text><text x="532" y="364">Error</text>
+  <text x="122" y="156">Ready</text><text x="482" y="156">Uploading</text><text x="482" y="378">Error</text>
   ${uploadEdges.map(([,event,,path,x,y])=>`<path d="${path}" marker-end="url(#s12-upload-tip)" fill="none" stroke="#154c3e" stroke-width="3"/><text x="${x}" y="${y}">${event}</text>`).join('')}
   </g></svg>`;
 

@@ -44,6 +44,7 @@ const sourceCss = readFileSync(join(root, "scripts", "shared", "course.css"), "u
 const sourceJs = readFileSync(join(root, "scripts", "shared", "course.js"), "utf8") + "\n" + readFileSync(join(root, "scripts/course-v3-classroom.js"), "utf8") + "\n" + readFileSync(join(root, "scripts/course-v3-past-paper.js"), "utf8");
 const legacyMigration = JSON.parse(readFileSync(join(root, "scripts", "course-v2-migration.json"), "utf8"));
 const assessmentBank = JSON.parse(readFileSync(join(root, "scripts", "assessment-bank-contract.json"), "utf8"));
+const erAssessmentFigure = "/assessments/figures/er-sectionCheck.svg";
 assessmentBank.sets = assessmentBank.sets.map(set => set.id === section4Assessment.id ? section4Assessment : set);
 for (const replacement of [section4MockQuestion]) {
   let matches = 0;
@@ -151,7 +152,9 @@ function imageSizeAttributes(material, section) {
   if (!dimensions) throw new Error(`Missing intrinsic dimensions for S${section} image ${material.asset}`);
   const readableDiagram = material.asset.endsWith(".svg") && ([4, 5].includes(section) || material.asset.startsWith("/assessments/figures/") || (section === 3 && material.asset.includes("/section-3/")));
   const minimumWidth = readableDiagram ? Math.round(dimensions.width * 0.8) : section === 7 && material.asset.endsWith(".png") ? 960 : null;
-  return ` width="${dimensions.width}" height="${dimensions.height}"${minimumWidth ? ` style="min-width:${minimumWidth}px"` : ""}`;
+  const sizing = material.asset === erAssessmentFigure ? `display:block;max-width:${dimensions.width}px;margin-inline:auto` :
+    minimumWidth ? `min-width:${minimumWidth}px` : "";
+  return ` width="${dimensions.width}" height="${dimensions.height}"${sizing ? ` style="${sizing}"` : ""}`;
 }
 
 function renderReviewedVisual(material, section) {
@@ -618,6 +621,7 @@ if (selectedSection) {
     || (section12Only && asset.path.startsWith('web/course-v3/lesson-093/'))
     || (section1Only && (asset.path.startsWith('web/course-v3/section-1/') || retiredSection1Extracts.has(asset.path)))
     || (section3Only && asset.path === 'web/assessments/figures/logic-sectionCheck.svg')
+    || (section8Only && asset.path === 'web' + erAssessmentFigure)
     || (section2Only && (asset.path.startsWith('web/course-v3/section-2/') || retiredSection2Assets.has(asset.path)))
     || ((section3Only || section4Only || section5Only || section6Only || section7Only || section8Only) && (asset.path.startsWith(`web/course-v3/section-${scopedSection}/`) || retiredDeckPaths.has(asset.path)));
   const ownAssets = contract.assets.filter(belongsToSection);

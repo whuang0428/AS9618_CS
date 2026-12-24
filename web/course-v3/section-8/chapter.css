@@ -107,7 +107,7 @@ pre:last-child { margin-bottom:0; }
   .notes { font-size:16px; line-height:1.32; }
   [data-slide="order"] .split { grid-template-columns:repeat(2,minmax(0,1fr)); }
   [data-slide="order"] .split h2 { min-height:2.4em; }
-  [data-slide="library-er"] .er text { font-size:23px; }
+  [data-slide="library-er"] .er text { font-size:22px; }
   .exam[data-exam^="paper-"] { display:flex; flex-direction:column; max-height:calc(100svh - 140px); }
   .exam[data-exam^="paper-"] .question-box { overflow-y:auto; overscroll-behavior:contain; min-height:80px; }
   .exam-tools { margin-top:9px; gap:6px; }

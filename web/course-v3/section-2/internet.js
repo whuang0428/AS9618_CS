@@ -38,28 +38,35 @@
   const computer = (x, y) => `<g transform="translate(${x} ${y})">
     <rect class="machine" x="-20" y="-15" width="40" height="28" rx="2"/>
     <path class="device-line" d="M-7 20h14m-7-7v7"/></g>`;
-  const router = (x, y) => `<g transform="translate(${x} ${y})">
-    <rect class="machine" x="-24" y="-10" width="48" height="20" rx="4"/>
-    <path class="device-line" d="M-14 0h6m6 0h3m6 0h3"/></g>`;
+  const router = (x, y) => window.NetworkDiagrams.symbol('router', x, y, {size:24/22});
   const server = (x, y) => `<g transform="translate(${x} ${y})">
     <rect class="machine" x="-17" y="-20" width="34" height="40" rx="3"/>
     <path class="device-line" d="M-11-10h22m-22 9h22m-22 11h4"/></g>`;
 
   function internetServices(step) {
     const web = step >= 1, mail = step === 2;
-    const lines = wire('M94 100H223L302 74L372 100H438L505 66') +
-      wire('M223 100L300 126L372 100M438 100L505 134') +
-      (web ? wire('M94 100H223L302 74L372 100H438L505 66', 'active') : '') +
-      (mail ? wire('M94 100H223L300 126L372 100H438L505 134', 'second') : '');
-    return diagram('Two services using interconnected networks. The same school laptop connects through provider routers to museum web and mail servers.', 195,
-      panel(5,8,142,174) + panel(154,8,268,174) + panel(429,8,165,174) +
-      word(76,36,'School LAN') + word(287,36,'Provider networks') + word(510,36,'Museum LAN') + lines +
-      computer(77,100) + router(223,100) + router(301,74) + router(301,126) + router(372,100) +
-      server(518,69) + server(518,132) + word(77,151,'Laptop') + word(288,164,'Routers and links') +
-      word(518,105,'Web server','small') + word(518,168,'Mail server','small'),
-      !web ? 'One laptop can reach both servers through the connected networks.' :
-        mail ? 'Solid line: web page via HTTPS. Dashed line: email from a native mail app via SMTP. The paths shown are examples.' :
-          'Highlighted path: the browser requests a page or image from the web server using HTTPS.');
+    const laptop = [76,100], entry = [192,100], upper = [278,62], lower = [278,139], exit = [364,100];
+    const site = [452,65], inbox = [452,137];
+    function hop([x1,y1], [x2,y2], flow) {
+      const angle = Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+      const tip = flow ? `<path class="net-direction" transform="translate(${(x1+x2)/2} ${(y1+y2)/2}) rotate(${angle})" d="M-7-8L10 0-7 8Z"/>` : '';
+      return `<g class="packet-hop ${flow}">` + wire(`M${x1} ${y1}L${x2} ${y2}`) + tip + '</g>';
+    }
+    // The two outbound flows share one access link. They diverge only at a router.
+    const first = hop(laptop,entry,mail ? 'shared' : web ? 'web' : '');
+    const route = (via, destination, flow) => hop(entry,via,flow) + hop(via,exit,flow) + hop(exit,destination,flow);
+    const lines = first + route(upper,site,web ? 'web' : '') + route(lower,inbox,mail ? 'mail' : '');
+    const caption = [
+      'One laptop can reach both servers through the connected networks.',
+      'The laptop sends an HTTPS request. Follow the solid arrows as routers forward its packets to the web server.',
+      'Both services share the first link. In this example the HTTPS request takes the upper route and SMTP mail follows the dashed lower route.'
+    ][step];
+    return diagram('School laptop, provider routers and two museum servers. ' + caption, 195,
+      panel(5,6,143,183) + panel(155,6,265,183) + panel(427,6,168,183) +
+      word(76,32,'School LAN') + word(287,32,'Provider networks') + word(511,32,'Museum LAN') + lines +
+      window.NetworkDiagrams.symbol('laptop',...laptop) + router(...entry) + router(...upper) + router(...lower) + router(...exit) +
+      server(...site) + server(...inbox) + word(76,151,'Laptop') + word(287,178,'Routers and links') +
+      word(532,71,'Web server','small') + word(532,143,'Mail server','small'), caption);
   }
 
   function signal(bits, showBits) {
@@ -98,19 +105,23 @@
     ];
     const ways = links.map(([name, d, active]) =>
       `<path data-line="${name}" class="pstn-wire${active ? ' in-call' : ''}" d="${d}"/>`).join('');
-    const socket = (x, y) => `<circle class="pstn-socket" cx="${x}" cy="${y}" r="3.4"/>`;
-    const selection = d => `<path class="pstn-crosspoint" d="${d}"/>`;
-    const homeExchange = (voice ? selection('M138 97L167 116') : dialUp ? selection('M138 97V141') : '') +
-      socket(138,97) + socket(167,116) + socket(138,141);
-    const farExchange = (dialUp ? selection('M138 206L167 224') : '') + socket(138,206) + socket(167,224);
+    const junction = '<circle class="pstn-junction" cx="138" cy="38" r="4.5"/>';
+    // Each selected pair closes one connection inside its exchange.
+    const ports = { home:[138,97], clinic:[167,116], trunkOut:[138,141], trunkIn:[138,206], isp:[167,224] };
+    const pairs = voice ? [['home','clinic']] : dialUp ? [['home','trunkOut'],['trunkIn','isp']] : [];
+    const selected = new Set(pairs.flat());
+    const connections = pairs.map(([a,b]) =>
+      `<path class="pstn-crosspoint" d="M${ports[a]}L${ports[b]}"/>`).join('');
+    const sockets = Object.entries(ports).map(([name,[x,y]]) =>
+      `<circle class="pstn-socket${selected.has(name) ? ' selected' : ''}" cx="${x}" cy="${y}" r="4"/>`).join('');
     const phone = (x, y) => `<g transform="translate(${x} ${y})"><path class="pstn-handset"
       d="M-15 3q0-12 15-12T15 3l-7 2-2-6q-6-3-12 0l-2 6z"/></g>`;
     return panel(14,2,270,69,'pstn-home') + panel(115,90,62,57,'pstn-exchange') +
-      panel(115,198,62,51,'pstn-exchange') + ways + homeExchange + farExchange +
+      panel(115,198,62,51,'pstn-exchange') + ways + junction + connections + sockets +
       phone(57,38) + lineUnit(218,38) + phone(300,116) + lineUnit(300,224) +
       word(138,19,'Home') + word(57,63,'Phone') + word(218,63,'Modem') +
-      word(205,86,'Local line') + word(58,114,'Local') + word(58,133,'exchange') +
-      word(198,179,'Trunk link') + word(58,217,'Distant') + word(58,236,'exchange') +
+      word(205,86,'Local line') + word(58,114,'Local') + word(58,136,'exchange') +
+      word(198,179,'Trunk link') + word(58,217,'Distant') + word(58,239,'exchange') +
       word(300,145,'Clinic phone') + word(300,166,'210','pstn-number') +
       word(300,253,'ISP modem') + word(300,274,'730','pstn-number');
   }
@@ -118,7 +129,8 @@
   function telephoneMap(call, heading, explanation) {
     return `<figure class="pstn-call" data-call="${call}"><svg role="img" aria-label="${heading}. ${explanation}"
       viewBox="0 0 366 284">${telephoneNetwork(call)}</svg><figcaption><h2>${heading}</h2><p>${explanation}</p>
-      <p class="pstn-legend"><span><i></i>Installed line</span><span><i></i>Connected call</span></p></figcaption></figure>`;
+      <p class="pstn-legend"><span><i></i>Installed line</span><span><i class="reserved"></i>Connected call</span>
+        <span><i class="port"></i>Free port</span><span><i class="port selected"></i>Selected port</span></p></figcaption></figure>`;
   }
 
   function leasedNetwork() {
@@ -146,8 +158,8 @@
   function circuitComparison([phase, heading, switchedText, leasedText]) {
     const callOpen = phase === 'connected' || phase === 'silent';
     const digits = phase === 'dialling'
-      ? '<g class="dial-digits" data-signal="digits"><rect x="117" y="71" width="42" height="19" rx="4"/>' +
-        word(138,85,'730','pstn-number')+'</g>' : '';
+      ? '<g class="dial-digits" data-signal="digits"><rect x="63" y="75" width="46" height="21" rx="4"/>' +
+        word(86,91,'730','pstn-number') + '<path d="M122 74h4v8h4l-6 8-6-8h4z"/></g>' : '';
     const data = phase === 'connected'
       ? '<g data-signal="payload" class="circuit-data"><path d="M138 151l5 5-5 5-5-5z M138 165l5 5-5 5-5-5z M138 179l5 5-5 5-5-5z"/></g>' : '';
     function side(service, title, allocated, drawing, detail) {
@@ -156,59 +168,119 @@
         <figcaption>${detail}</figcaption></figure>`;
     }
     return `<section class="circuit-comparison" data-phase-label="${phase}"><h2>${heading}</h2>
-      <div class="circuit-legend"><span><i></i>Reserved channel</span><span><b>◆</b> User data</span></div>
+      <div class="circuit-legend"><span><i></i>Installed line</span><span><i class="reserved"></i>Reserved channel</span><span><b>◆</b> User data</span></div>
       <div class="circuit-pair">${side('pstn','PSTN dial-up',callOpen,telephoneNetwork(callOpen ? 'isp' : 'idle') + digits,switchedText)}
       ${side('leased','Dedicated (leased) line',true,leasedNetwork(),leasedText)}</div></section>`;
   }
 
-  function cellular(phoneX, serving) {
-    const station = serving === 'A' ? 157 : 420;
-    const tower = x => `<g transform="translate(${x} 98)"><path class="device-line" d="M0 0l-9 28 9-7 9 7zM-7 15H7"/>
-      <circle class="antenna" r="4"/></g>`;
-    return diagram('A phone moves between overlapping coverage areas. The dashed link joins it to base station ' + serving + '.', 234,
-      '<ellipse class="coverage" cx="169" cy="143" rx="139" ry="75"/><ellipse class="coverage other" cx="410" cy="143" rx="139" ry="75"/>' +
-      wire('M157 98V31H239M420 98V31H364') + panel(239,15,125,32,'machine') + word(301,37,'Operator','small') +
-      wire('M364 31H486') + word(529,38,'Internet') + tower(157) + tower(420) +
-      word(157,150,'Station A') + word(420,150,'Station B') +
-      word(104,76,'Cell A','small') + word(483,76,'Cell B','small') +
-      wire(`M${station} 98L${phoneX} 174`, 'radio') +
-      `<g class="cell-phone" transform="translate(${phoneX} 174)"><rect class="phone" x="-9" y="-15" width="18" height="30" rx="4"/>
-      <path d="M-3 10h6" class="phone-detail"/></g>` + word(phoneX, 215, 'Phone', 'small'),
-      'Dashed: active radio link. Solid: connections to the operator. Overlapping shapes represent approximate coverage.');
+  function cellular(location, serving) {
+    // The phone stays in the overlap while its serving station changes.
+    const phoneX = { A: 95, overlap: 287, B: 478 }[location];
+    const stationX = { A: 157, B: 420 };
+    const tower = id => `<g data-station="${id}" transform="translate(${stationX[id]} 115)">
+      <path class="device-line" d="M0 0l-11 32 11-8 11 8zM-6 17H6"/><circle class="antenna" r="5"/></g>`;
+    const area = location === 'overlap' ? 'the overlap of cells A and B' : 'cell ' + location + ' only';
+    const label = `The phone is in ${area}. Its radio link is to base station ${serving}. Both stations connect to the same operator network.`;
+    return diagram(label, 280,
+      '<ellipse class="coverage" cx="175" cy="161" rx="164" ry="84"/><ellipse class="coverage other" cx="400" cy="161" rx="164" ry="84"/>' +
+      wire(`M${stationX.A} 115V61H226V46`, 'cell-link') + wire(`M${stationX.B} 115V61H348V46`, 'cell-link') +
+      wire('M409 26H459', 'cell-link') + panel(165,6,244,40,'machine') + word(287,33,'Operator network') +
+      panel(459,6,132,40,'machine') + word(525,33,'Internet') +
+      wire(`M${stationX[serving]} 115L${phoneX} 183`, 'radio') + tower('A') + tower('B') +
+      word(175,178,'Station A') + word(400,178,'Station B') + word(95,127,'Cell A') + word(478,127,'Cell B') +
+      `<g class="cell-phone" transform="translate(${phoneX} 183) scale(.7)">` +
+      window.TransportDiagrams.device('phone',0,0) + '</g>' + word(phoneX,270,'Phone'),
+      `<span class="ns-legend cell-legend"><span><i class="cell-radio-key"></i>Active radio link to <b>${serving}</b></span>
+        <span><i class="ns-cable-key"></i>Network links</span><span><i class="cell-area-key"></i>Approximate coverage</span></span>`);
+  }
+
+  // Each path ends horizontally. Stop the shaft inside the arrowhead at the interface.
+  function frameArrow(path, x, y, reverse = false) {
+    const direction = reverse ? -1 : 1;
+    return `<path class="wire active" d="${path}H${x}" pathLength="100" stroke-dasharray="${reverse ? '93 7' : '96 4'}"/>` +
+      `<path class="arrow-tip" transform="translate(${x} ${y}) scale(${direction} 1)" d="M0 0l-13-7v14z"/>`;
   }
 
   function packetHop(stage) {
     const reply = stage === 2;
-    return diagram('Two LANs meet at a router. The highlighted link carries the current frame.', 135,
+    const tabletIp = '192.0.2.20', serverIp = '198.51.100.34';
+    const [from,to] = [[95,275],[323,501],[501,323]][stage];
+    const hop = ['Tablet to router','Router to server','Server to router'][stage];
+    return diagram(`Tablet ${tabletIp} and server ${serverIp} on separate LANs. Current frame: ${hop}.`, 135,
       panel(7,7,225,119) + panel(365,7,227,119) +
-      word(110,32,'Tablet LAN') + word(478,32,'Server LAN') +
-      wire('M83 69H299H512') +
-      wire(stage === 0 ? 'M83 69H299' : 'M299 69H512','active') +
-      (stage === 2 ? '<path class="arrow-tip" d="M356 62l-12 7 12 7z"/>' :
-        stage === 0 ? '<path class="arrow-tip" d="M249 62l12 7-12 7z"/>' : '<path class="arrow-tip" d="M451 62l12 7-12 7z"/>') +
-      computer(80,68) + router(299,69) + server(518,69) +
-      word(110,111,'Tablet 192.0.2.20','small') + word(299,111,'Router') + word(478,111,'Server 198.51.100.34','small')) +
+      word(119,32,'Tablet LAN') + word(478,32,'Server LAN') +
+      wire('M95 69H275') + wire('M323 69H501') + frameArrow(`M${from} 69`,to,69,reply) +
+      window.TransportDiagrams.device('tablet',80,69) + router(299,69) + server(518,69) +
+      word(119,117,tabletIp,'ip-address') + word(299,111,'Router') + word(478,117,serverIp,'ip-address')) +
       '<dl class="internet-packet">' + [
-        ['Frame on this link', stage === 0 ? 'Tablet to router' : reply ? 'Server to router' : 'Router to server'],
-        ['Source IP', reply ? '198.51.100.34' : '192.0.2.20'],
-        ['Destination IP', reply ? '192.0.2.20' : '198.51.100.34']
+        ['Frame on this link', hop],
+        ['Source IP', reply ? serverIp : tabletIp],
+        ['Destination IP', reply ? tabletIp : serverIp]
       ].map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('') + '</dl>';
   }
 
   function subnetScene(mode) {
     const broadcast = mode === 'broadcast', fault = mode === 'fault';
-    const stop = '<g class="net-stop"><circle cx="329" cy="85" r="11"/><path d="m324 80 10 10m0-10-10 10"/></g>';
-    return diagram('The visitor and accounts segments are separate subnets linked by one router.', 165,
-      panel(6,7,209,150) + panel(379,7,212,150) + word(111,35,'Visitor subnet') + word(486,35,'Accounts subnet') +
-      wire('M55 94H162V71H298H440V94H544M454 94V114H488') +
-      wire(broadcast ? 'M55 94H162V71H274' : fault ? 'M440 71V94H544M454 94V114H488' : 'M55 94H162V71H298L324 82', fault ? 'fault' : 'active') +
-      (broadcast ? wire('M161 94V113H107','active') : wire('M161 94V113H107')) +
+    const stop = '<g class="net-stop"><path d="M322 56v30"/>' + word(298,40,'Blocked') + '</g>';
+    const visitor = 'M74 94H162V71';
+    const branch = 'M162 94V116';
+    const accounts = 'M440 71V94H523 M454 94V114H468';
+    const description = broadcast ? 'A visitor broadcasts to the other visitor and the router only.' :
+      fault ? 'A fault is reported on the accounts segment.' : 'The router blocks a visitor request to accounts.';
+    return diagram(description, 178,
+      panel(6,7,209,164) + panel(379,7,212,164) + word(111,35,'Visitor subnet') + word(486,35,'Accounts subnet') +
+      wire(visitor+'H274') + wire(branch+'H125') + wire('M322 71H440') + wire(accounts) +
+      (fault ? wire(accounts,'fault') : word(54,68,'Sender','small') + frameArrow(visitor,274,71)) +
+      (broadcast ? frameArrow(branch,125,116,true) : '') +
+      '<circle cx="162" cy="94" r="4" fill="var(--pine)"/><circle cx="454" cy="94" r="4" fill="var(--pine)"/>' +
       router(298,71) + computer(54,94) + computer(105,116) + computer(543,94) + computer(488,114) +
       (mode === 'filter' ? stop : '') + word(298,119,'Router') +
-      word(485,147,fault ? 'Fault reported' : 'Accounts hosts','small'),
+      word(485,159,fault ? 'Fault reported' : 'Accounts hosts','small'),
       broadcast ? 'Visitor broadcast: other hosts on the visitor segment receive it. The router keeps it inside that segment.' :
         fault ? 'Only accounts devices report a fault. Begin tests on their shared local segment and gateway interface.' :
           'Visitor request to accounts: the router checks its rule and blocks this traffic at the boundary.');
+  }
+
+  const v4Example = models.ipv4('192.0.2.45');
+  function ipv4Octets(ip, prefix) {
+    return '<ol class="ip-octets" aria-label="Octets in order">' + ip.octets.map((octet, i) => {
+      const bits = ip.bits.slice(i*8, i*8+8);
+      const value = prefix === undefined ? bits : octetBits(bits, prefix - i*8);
+      return `<li><b>${octet}</b><code>${value}</code></li>`;
+    }).join('') + '</ol>';
+  }
+  function expandedIPv6(address) {
+    const groups = models.ipv6(address).expanded.split(':');
+    return example('<span class="ip-groups">' + groups.slice(0,4).join(':') + ':<wbr>' + groups.slice(4).join(':') + '</span>');
+  }
+
+  const sourceIP = '192.168.8.70';
+  const originalLan = models.subnetModel(sourceIP,24);
+  const smallerLan = models.subnetModel(sourceIP,26);
+  function octetBits(bits, prefixBits) {
+    const split = Math.max(0, Math.min(8, prefixBits));
+    const prefix = split ? '<mark>' + bits.slice(0,split) + '</mark>' : '';
+    const host = split < 8 ? '<span>' + bits.slice(split) + '</span>' : '';
+    return '<span class="internet-bits">' + prefix + host + '</span>';
+  }
+  function prefixKey({prefix, hostBits}) {
+    return '<div class="ip-key"><span>Network prefix · ' + prefix + ' bits</span><span>Host ID · ' + hostBits + ' bits</span></div>';
+  }
+  function prefixView(item) {
+    return example(item.address+'/'+item.prefix) + prefixKey(item) + ipv4Octets(item,item.prefix);
+  }
+  function subnetBoundary(address) {
+    return address + '<br>Final octet ' + octetBits(models.ipv4(address).bits.slice(-8),smallerLan.prefix-24);
+  }
+  function subnetView(client, target) {
+    const {prefix} = client;
+    const rows = [['Source',client],['Destination',target]];
+    return prefixKey(client) +
+      '<div class="ip-comparison">' + rows.map(([name,item]) =>
+        `<dl><div><dt>${name}</dt><dd>${item.address}/${prefix}</dd></div>
+          <div><dt>Final octet</dt><dd>${octetBits(item.bits.slice(-8),prefix-24)}</dd></div>
+          <div><dt>Subnet</dt><dd>${item.network}/${prefix}</dd></div></dl>`
+      ).join('') + '</div>';
   }
 
   const subnetControls = '<div class="internet-controls"><label>Destination<select data-destination>' +
@@ -221,17 +293,11 @@
     const prefix = root.querySelector('[data-prefix]');
     const result = root.querySelector('.internet-result');
     function predict() {
-      result.textContent = 'Source 192.168.8.70. If both prefixes match, send directly to the destination. Otherwise send to the gateway first. Predict the first hop.';
+      result.textContent = `Source ${sourceIP}/${prefix.value}. If both prefixes match, send directly to the destination. Otherwise send to the gateway first. Predict the first hop.`;
     }
     function check() {
-      const { client, target, sameNetwork, delivery } = models.subnetComparison('192.168.8.70', destination.value, Number(prefix.value));
-      const bitRow = item => {
-        const tail = item.bits.slice(-8);
-        const split = item.prefix - 24;
-        return '<span class="internet-bits"><mark>' + tail.slice(0, split) + '</mark>' + tail.slice(split) + '</span>';
-      };
-      result.innerHTML = table(['Interface', 'Final eight bits', 'Subnet'], [client, target].map(item =>
-        [item.address, bitRow(item), item.network + '/' + item.prefix])) + '<p><b>' + delivery + '.</b> ' +
+      const { client, target, sameNetwork, delivery } = models.subnetComparison(sourceIP, destination.value, Number(prefix.value));
+      result.innerHTML = subnetView(client,target) + '<p><b>' + delivery + '.</b> ' +
         (sameNetwork ? 'Send the local frame towards the destination interface.' : 'Send the local frame to the router. Keep the remote IP destination in the packet.') + '</p>';
     }
     for (const control of [destination, prefix]) control.onchange = predict;
@@ -240,19 +306,37 @@
     predict();
   }
 
-  const atlas = { host: 'atlas.example', address: '192.0.2.40', path: '/maps/coast' };
-  const courses = { host: 'courses.example', address: '203.0.113.20', path: '/lesson' };
+  const atlas = { host: 'atlas.example', address: '192.0.2.40', path: '/maps/coast', response: 'Map data' };
+  const courses = { host: 'courses.example', address: '203.0.113.20', path: '/lesson', response: 'Page data' };
+
+  function mapUrl(path, compare = false) {
+    const start = path.lastIndexOf('/') + 1;
+    const value = compare ? path.slice(0,start) + '<mark>' + path.slice(start) + '</mark>' : path;
+    return '<code class="url-address"><span class="url-origin"><span class="url-scheme">https</span>://' +
+      '<span class="url-host">' + atlas.host + '</span></span><wbr><span class="url-path">' + value + '</span></code>';
+  }
+
+  function urlParts() {
+    const parts = [
+      ['scheme', 'Scheme', 'https', 'Use a secure HTTPS connection.'],
+      ['host', 'Host name', atlas.host, 'Look up this domain’s IP address.'],
+      ['path', 'Path', atlas.path, 'Ask the server for the coast map.']
+    ];
+    return mapUrl(atlas.path) + '<dl class="url-parts">' + parts.map(([key,name,value,use]) =>
+      `<div><dt>${name} <code class="url-${key}">${value}</code></dt><dd>${use}</dd></div>`
+    ).join('') + '</dl>';
+  }
 
   function dnsMessages(records, resource) {
     // Derive the visible exchanges from the same trace that decides cache use and failures.
     return records.map(state => {
       if (state.failed === 1) return ['failure', 'No DNS reply'];
       if (state.failed === 3) return ['failure', 'No page returned'];
-      if (state.active.length === 1) return ['local', state.addressKnown ? 'Cached IP: ' + resource.address : 'Read host and path'];
-      if (state.delivered) return ['web-reply', 'Page data'];
-      if (state.active[0] === 1) return ['dns-reply', resource.address];
-      if (state.active.includes(3)) return ['web-request', 'HTTPS: ' + resource.path];
-      return ['dns-query', resource.host + '?'];
+      if (state.active.length === 1) return ['local', state.addressKnown ? 'Cached IP: ' + resource.address : 'Parse URL'];
+      if (state.delivered) return ['web-reply', resource.response];
+      if (state.active[0] === 1) return ['dns-reply', 'A record · ' + resource.address];
+      if (state.active.includes(3)) return ['web-request', 'HTTPS GET ' + resource.path];
+      return ['dns-query', 'A query · ' + resource.host];
     });
   }
 
@@ -261,9 +345,10 @@
       'web-request': 'Browser to web server', 'web-reply': 'Web server to browser',
       local: 'Browser action', failure: 'Browser observes an unavailable service' };
     return '<div class="internet-sequence"><div class="sequence-head"><b>Browser</b><b>DNS resolver</b><b>Web server</b></div>' +
-      '<ol class="exchange-log" aria-label="Events from earliest to latest">' + messages.map(([kind, label]) =>
-        `<li class="exchange ${kind}" aria-label="${origins[kind]}: ${label}"><span class="exchange-line" aria-hidden="true"></span><span class="exchange-label">${label}</span></li>`
-      ).join('') + '</ol></div>';
+      '<ol class="exchange-log" aria-label="Events from earliest to latest">' + messages.map(([kind, label]) => {
+        const arrow = kind === 'local' || kind === 'failure' ? '' : '<span class="exchange-line" aria-hidden="true"></span>';
+        return `<li class="exchange ${kind}" aria-label="${origins[kind]}: ${label}"><span class="exchange-label">${label}</span>${arrow}</li>`;
+      }).join('') + '</ol></div>';
   }
 
   const normalLookup = models.dnsTrace();
@@ -284,10 +369,9 @@
     let events, messages, cursor;
     function draw() {
       const item = events[cursor];
+      const detail = item.failed === 1 ? 'No usable address. The browser cannot start the web connection.' : item.line;
       result.innerHTML = messageChart(messages.slice(0, cursor + 1)) +
-        '<p class="dns-status"><b>' + item.title + '.</b> ' + item.line + '</p>';
-      if (item.failed === 1) result.innerHTML += '<p class="dns-outcome">No usable address. The browser cannot start the web connection.</p>';
-      if (item.failed === 3) result.innerHTML += '<p class="dns-outcome">The address is known. The web service is unavailable.</p>';
+        '<p class="dns-status"><b>' + item.title + '.</b> ' + detail + '</p>';
       next.disabled = cursor === events.length - 1;
       previous.disabled = cursor === 0;
     }
@@ -308,7 +392,7 @@
     {
       unit: 6, id: 'internet-and-web', title: 'The internet and the World Wide Web',
       frames: [
-        { html: internetServices(0), note: 'Trace a route from the school to the museum. The internet is a global system of interconnected networks that carry packets using shared protocols.' },
+        { html: internetServices(0), note: 'The internet is a global system of interconnected networks that carry packets using shared protocols. Each router uses the destination IP address to choose the next hop. Trace a possible route from the school to the museum.' },
         { html: internetServices(1), note: 'The World Wide Web (WWW) is a collection of linked resources. Browsers fetch these resources from web servers using HTTP or HTTPS.' },
         { html: internetServices(2), note: 'The mail app sends a message without requesting a web page. If the same student opens webmail in a browser, which server provides the webmail page?' }
       ]
@@ -342,7 +426,7 @@
       frames: [
         { html: telephoneMap('idle', 'Before a call', 'Trace the home line to the local telephone exchange. Which outgoing line would the exchange need for a call to the clinic on 210?') },
         { html: telephoneMap('clinic', 'The home phone dials 210', 'The clinic answers. Follow the connection inside the local exchange to the clinic line. The circuit stays connected throughout the call.') },
-        { html: telephoneMap('released', 'The caller hangs up', 'The exchange releases the circuit. The cables stay in place. The home modem now dials 730. Trace the path you expect it to use.') },
+        { html: telephoneMap('released', 'The caller hangs up', 'The exchange releases the circuit. The cables stay in place. Which path will the modem use when it dials 730?') },
         { html: telephoneMap('isp', 'The home modem dials 730', 'The internet service provider (ISP) answers. The exchanges reserve one channel on the link between them, called a trunk. The two modems can now send and receive data at the same time. The ISP connects the user to the internet.') }
       ]
     },
@@ -370,10 +454,10 @@
     {
       unit: 6, id: 'cell-phone-network', title: 'Cell phone networks and handover',
       frames: [
-        { html: cellular(95, 'A'), note: 'A cell is an area covered by a base station. The phone exchanges low-power radio signals with station A. The station passes data to the operator. Many phones share one station.' },
-        { html: cellular(287, 'A'), note: 'The phone enters the overlapping coverage area and is still using A. Point to the link that will change if the network hands the connection to B.' },
-        { html: cellular(287, 'B'), note: 'The phone has stayed in the same place for this comparison. Its active radio link now ends at B. Both stations connect to the same operator network.' },
-        { html: cellular(478, 'B'), note: 'The phone continues moving using station B. The remote destination can stay the same while the station changes. Real coverage depends on terrain and buildings.' }
+        { html: cellular('A', 'A'), note: 'A cell is an area covered by a base station. The phone exchanges low-power radio signals with station A. The station passes data to the operator. Many phones share one station.' },
+        { html: cellular('overlap', 'A'), note: 'The phone enters the overlapping coverage area and is still using A. Point to the link that will change if the network hands the connection to B.' },
+        { html: cellular('overlap', 'B'), note: 'The phone has stayed in the same place for this comparison. Its active radio link now ends at B. Both stations connect to the same operator network.' },
+        { html: cellular('B', 'B'), note: 'The phone continues moving using station B. The remote destination can stay the same while the station changes. Real coverage depends on terrain and buildings.' }
       ]
     },
     {
@@ -402,9 +486,9 @@
     },
     {
       unit: 7, id: 'ipv4-format', title: 'IPv4 address format',
-      visual: example('192 . 0 . 2 . 45'),
+      visual: example(v4Example.address),
       frames: [
-        { html: table(['192', '0', '2', '45'], [['11000000', '00000000', '00000010', '00101101']]),
+        { html: ipv4Octets(v4Example),
           note: 'The dots separate four eight-bit groups called octets. Write each group as a denary number. The address contains 4 × 8 = 32 bits.' },
         { html: pair('Smallest octet', '00000000 = 0', 'Largest octet', '11111111 = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255'),
           note: 'A dotted-decimal IPv4 address requires four integer groups in this range. Could a final group of 300 fit?' },
@@ -414,19 +498,19 @@
     {
       unit: 7, id: 'ipv6-format', title: 'IPv6 address format and abbreviation',
       frames: [
-        { html: example('2001:0db8:0000:0000:0000:0000:000a:002f'), note: 'Count eight groups of four hexadecimal digits. Each digit encodes four bits: 8 × 4 × 4 = 128 bits. Colons separate the groups.' },
+        { html: expandedIPv6('2001:db8::a:2f'), note: 'Count eight groups of four hexadecimal digits. Each digit encodes four bits: 8 × 4 × 4 = 128 bits. Colons separate the groups.' },
         { html: example('2001:db8:<mark>0:0:0:0</mark>:a:2f'), note: 'Leading zeros in a group may be omitted. A whole zero group still needs one zero in this form.' },
         { html: example('2001:db8<mark>::</mark>a:2f'), note: 'One double colon can stand for consecutive all-zero groups. Four groups are visible; insert four zero groups to restore eight. The stored address still has 128 bits.' },
         { html: example('2001:db8:4:6::8'), note: 'Expand this different address. How many all-zero groups does its double colon represent?' },
-        { html: example(models.ipv6('2001:db8:4:6::8').expanded), note: 'Eight minus five visible groups leaves three all-zero groups. A second double colon would leave their positions ambiguous.' }
+        { html: expandedIPv6('2001:db8:4:6::8'), note: 'Eight minus five visible groups leaves three all-zero groups. A second double colon would leave their positions ambiguous.' }
       ]
     },
     {
       unit: 7, id: 'ip-format-summary', title: 'IPv4 and IPv6 compared',
       visual: table(['Check', 'IPv4', 'IPv6'], [
         ['Address size', '32 bits = 4 × 8', '128 bits = 8 × 16'],
-        ['Standard written form', 'Four denary octets (0–255), separated by dots.', 'Eight hexadecimal groups in full, separated by colons. Each group represents 16 bits.'],
-        ['Check a candidate', 'Check the range as well as the number of groups.', 'Leading zeros may be omitted. Expand one :: to recover the missing zero groups.']
+        ['Full form', 'Four denary octets (0–255), separated by dots.', 'Eight hexadecimal groups separated by colons. Each group represents 16 bits.'],
+        ['Validity', 'Check the range as well as the number of groups.', 'Leading zeros may be omitted. Expand one :: to recover the missing zero groups.']
       ]),
       lines: ['For a justification, point to a specific group or separator in the supplied address and state the rule it meets or breaks.']
     },
@@ -435,16 +519,16 @@
     {
       unit: 7, id: 'subnet-prefix', title: 'Subnetting and the network prefix',
       frames: [
-        { html: example('192.168.8.70/24'), note: 'A subnet is a logical part of a network. Here the first 24 bits form the network ID shared by its devices. The last eight bits form the host ID. This interface has host ID 70.' },
-        { html: example('192.168.8.<mark>01</mark>000110'), note: 'The administrator splits this LAN into smaller subnets. Keep .70, but use /26. In 70 = 01000110, the first two bits (01) now join the network prefix. Six host bits remain.' },
-        { html: pair('First address in the block', '01 000000 = 64', 'Last address in the block', '01 111111 = 127'), note: 'Try all zeros and all ones for the host bits. In 192.168.8.64/26, .64 names the network. The broadcast address .127 reaches all hosts on this subnet. Neither can name one host.' },
-        { html: example('Network mask  255.255.255.192'), note: 'A mask marks prefix bits with ones. Its last octet here is 11000000 (= 192). Would .90 and .140 have the same prefix as .70?' }
+        { html: prefixView(originalLan), note: 'A subnet is a logical part of a network. Here the first 24 bits form the network ID shared by its devices. The last eight bits form the host ID. This interface has host ID 70.' },
+        { html: prefixView(smallerLan), note: 'The administrator splits this LAN into smaller subnets. Keep .70, but use /26. In 70 = 01000110, the first two bits (01) now join the network prefix. Six host bits remain.' },
+        { html: prefixKey(smallerLan) + pair('Network address', subnetBoundary(smallerLan.network), 'Broadcast address', subnetBoundary(smallerLan.broadcast)), note: 'Try all zeros and all ones for the host bits. In 192.168.8.64/26, .64 names the network. The broadcast address .127 reaches all hosts on this subnet. Neither can name one host.' },
+        { html: example('Mask ' + smallerLan.mask) + ipv4Octets(models.ipv4(smallerLan.mask),smallerLan.prefix), note: 'A mask marks prefix bits with ones. Its last octet here is 11000000 (= 192). Would .90 and .140 have the same prefix as .70?' }
       ]
     },
     {
       unit: 7, id: 'subnet-next-hop', title: 'Subnetting and the first hop',
       visual: subnetControls, mount: mountSubnet,
-      lines: ['Keep the source at .70. Compare .90 and .140 with /26. Then keep .140 and change only the prefix to /24.', 'The first 24 bits match in every trial. The highlighted bits in the final octet also belong to the prefix.']
+      lines: ['Keep the source at .70. Compare .90 and .140 with /26. Then keep .140 and change only the prefix to /24.', 'The first 24 bits match in every trial. With /26, compare two more bits. With /24, all eight bits of the final octet identify the host.']
     },
     {
       unit: 7, id: 'why-subnet', title: 'Why use subnetting?',
@@ -504,21 +588,17 @@
     },
     {
       unit: 7, id: 'url-parts', title: 'Uniform Resource Locators (URLs)',
-      visual: example('https://atlas.example/maps/coast'),
       frames: [
-        { html: table(['Part', 'Value', 'Browser’s use'], [
-          ['Scheme', 'https', 'Use HTTPS for web communication.'],
-          ['Host name', 'atlas.example', 'Find an IP address for this named service.'],
-          ['Path', '/maps/coast', 'Ask the service for this resource.']
-        ]), note: 'A Uniform Resource Locator describes how to access a resource. A resource can be a page, picture or other content.' },
-        { html: example('https://atlas.example/maps/<mark>rivers</mark>'), note: 'Only the path changed. The browser can use the same host address and request a different map.' }
+        { html: urlParts(), note: 'A URL identifies a resource. Here :// separates the scheme from the host name. The next slash starts the path.' },
+        { html: '<div class="url-compare">' + mapUrl(atlas.path,true) + mapUrl('/maps/rivers',true) + '</div>',
+          note: 'Only the last part of the path changes from coast to rivers. The protocol and host name stay the same. The browser can reuse a valid cached IP address to request the other map.' }
       ]
     },
     {
       unit: 7, id: 'dns-resolution', title: 'Domain Name Service (DNS) and web requests',
       frames: [
-        { html: messageChart(teachingMessages.slice(0, 2)), note: 'The browser has no saved address. It sends the host name atlas.example to the DNS resolver and asks for its IP address. The path /maps/coast stays with the browser.' },
-        { html: messageChart(teachingMessages.slice(0, 3)), note: 'The resolver uses its cache or other DNS servers. The browser can cache the returned address 192.0.2.40 until it expires. Where should it send the map request?' },
+        { html: messageChart(teachingMessages.slice(0, 2)), note: 'Read from top to bottom. The browser has no cached address. It asks the resolver for the A record of atlas.example, which gives its IPv4 address. The browser keeps /maps/coast for the web request.' },
+        { html: messageChart(teachingMessages.slice(0, 3)), note: 'The resolver checks its cache or asks other DNS servers. The dashed arrow shows its reply. The browser can cache the returned address 192.0.2.40 until it expires.' },
         { html: messageChart(teachingMessages.slice(0, 4)), note: 'Routers carry the packets to the resolved address. The browser establishes an HTTPS connection and requests /maps/coast from the named web service.' },
         { html: messageChart(teachingMessages), note: 'The web server returns the map data. The browser interprets and displays it. Locate the two replies and identify what each one supplies.' }
       ]
@@ -526,7 +606,7 @@
     {
       unit: 7, id: 'dns-cache-lab', title: 'DNS cache and service availability',
       visual: dnsControls, mount: mountDns,
-      lines: ['Trace one request with both services available. Then make DNS unavailable and predict the last event.', 'Keep DNS unavailable. Change only the local address cache to a valid entry. Can the web request proceed?']
+      lines: ['Solid arrows show requests. Dashed arrows show replies. With DNS unavailable, which cache setting lets you fetch the page?']
     },
     {
       unit: 7, id: 'url-dns-summary', title: 'URL, DNS and web server roles',

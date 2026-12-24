@@ -31,7 +31,7 @@
       alt: 'A blue powerline adapter plugs into a mains socket, with an Ethernet cable plugged into the top of the adapter.',
       features: [
         { point: [60.6, 36], badge: [78, 33], name: 'Ethernet segment', detail: 'The cable connects the local Ethernet segment to one side of the bridge.' },
-        { point: [37.8, 65], badge: [22, 70], name: 'Powerline segment', detail: 'The adapter plugs into a wall socket. Frames cross the building wiring to a compatible adapter at the other end.' }
+        { point: [35, 65], badge: [22, 70], name: 'Powerline segment', detail: 'The adapter plugs into a wall socket. Frames cross the building wiring to a compatible adapter at the other end.' }
       ], author: 'Redeemer', file: 'Devolo.JPG', license: 'CC BY-SA 2.5', licensePath: 'by-sa/2.5'
     },
     repeater: {
@@ -52,7 +52,7 @@
     }
   };
 
-  function figure(key) {
+  function figure(key, connections = '') {
     const p = photos[key];
     const lines = p.features.map(({ point: [x, y], badge: [bx, by] }) =>
       '<line x1="' + x + '" y1="' + y + '" x2="' + bx + '" y2="' + by + '"/>').join('');
@@ -67,7 +67,7 @@
     return '<figure class="hardware-photo" data-hardware="' + key + '"><div class="hw-image-col"><div class="hw-image" style="--hw-ratio:' +
       (p.size[0] / p.size[1]) + '"><img src="media/' + key + '-hardware.webp" width="' + p.size[0] + '" height="' + p.size[1] + '" alt="' + p.alt + '">' +
       '<div class="hw-overlay" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">' +
-      '<g class="hw-line-outline">' + lines + '</g><g class="hw-line">' + lines + '</g></svg>' + markers + '</div></div></div>' +
+      '<g class="hw-line-outline">' + lines + '</g><g class="hw-line">' + lines + '</g></svg>' + markers + '</div></div>' + connections + '</div>' +
       '<figcaption><strong class="hw-model">' + p.model + '</strong><ol>' + keyList + '</ol>' +
       '<small class="hw-credit">Photo · ' + credit + ' · ' + (key === 'router' ? 'Cropped rear view, numbered labels' : 'Resized, numbered labels') + '</small></figcaption></figure>';
   }

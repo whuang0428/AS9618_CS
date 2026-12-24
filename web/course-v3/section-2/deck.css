@@ -160,7 +160,7 @@ dialog::backdrop { background: #10251db3; }
 
 .cover-figure figcaption { display: block; text-align: left; line-height: 1.4; }
 .cover-figure img { object-fit: contain; }
-.sample-diagram { display:block; width:min(100%,610px); margin:0 auto 8px; }
+.sample-diagram { display:block; width:min(100%,610px); max-height:30vh; margin:0 auto 8px; }
 .sample-diagram text { text-anchor:middle; dominant-baseline:central; fill:var(--ink); font: 18px system-ui,sans-serif; }
 .sample-diagram rect { fill:#edf3e6; stroke:var(--line); }
 .sample-diagram path { stroke:var(--pine); stroke-width:2; }

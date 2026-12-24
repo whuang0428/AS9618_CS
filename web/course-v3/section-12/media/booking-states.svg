@@ -1,1 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="675" viewBox="0 0 1280 675" role="img" aria-labelledby="title desc"><title id="title">A booking changes state after an event</title><desc id="desc">Initial state Draft. Submit with a valid request enters Pending; an invalid submit stays Draft. Pay in Pending enters Confirmed. Cancel in Pending or Confirmed returns to Draft. All other state-event pairs remain unchanged in this teaching model.</desc><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#176877"/></marker></defs><style>text{font-family:Arial,sans-serif;fill:#18323d}.title{font-size:32px;font-weight:700}.label{font-size:26px;font-weight:700}.body{font-size:24px}.note{font-size:22px;fill:#405c65}.box{fill:#edf5f5;stroke:#477784;stroke-width:2}.call{fill:none;stroke:#687d84;stroke-width:3}.data{fill:none;stroke:#176877;stroke-width:3;marker-end:url(#tip)}.state{fill:#fff;stroke:#176877;stroke-width:3}</style><rect width="1280" height="675" fill="#fbfcfc"/><text x="40" y="48" class="title" text-anchor="start">A booking changes state after an event</text><text x="40" y="87" class="note" text-anchor="start">Valid means (Seats >= 1) AND (Seats &lt;= Available). Available is fixed during this trace.</text><circle cx="40" cy="280" r="9" fill="#18323d"/><path class="data" d="M55 280 H110"/><rect x="115" y="235" width="230" height="95" rx="8" class="state"/><text x="230" y="291" class="label" text-anchor="middle">Draft</text><rect x="530" y="235" width="230" height="95" rx="8" class="state"/><text x="645" y="291" class="label" text-anchor="middle">Pending</text><rect x="960" y="235" width="230" height="95" rx="8" class="state"/><text x="1075" y="291" class="label" text-anchor="middle">Confirmed</text><path class="data" d="M345 270 H530"/><text x="437" y="217" class="body" text-anchor="middle">submit [Valid]</text><path class="data" d="M760 270 H960"/><text x="860" y="247" class="body" text-anchor="middle">pay</text><path class="data" d="M170 235 C65 115 395 115 290 235"/><text x="230" y="132" class="body" text-anchor="middle">submit [NOT Valid]</text><path class="data" d="M645 330 V415 H260 V330"/><text x="450" y="404" class="body" text-anchor="middle">cancel</text><path class="data" d="M1075 330 V520 H180 V330"/><text x="810" y="508" class="body" text-anchor="middle">cancel</text><text x="40" y="591" class="note" text-anchor="start">Begin at the filled dot. Use only a transition that leaves the current state.</text><text x="40" y="629" class="note" text-anchor="start">Model rule: every other state/event pair leaves the state unchanged.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="675" viewBox="0 0 1280 675" role="img" aria-labelledby="title desc">
+  <title id="title">A booking changes state after an event</title>
+  <desc id="desc">Start in Draft. A valid submit enters Pending. An invalid submit, pay or cancel keeps Draft. In Pending, pay enters Confirmed and submit keeps Pending. In Confirmed, submit and pay keep Confirmed. Cancel returns Pending or Confirmed to Draft.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#176877"/>
+    </marker>
+  </defs>
+  <style>
+    text{font:26px Arial,sans-serif;fill:#18323d;text-anchor:middle}
+    .title{font-size:32px;font-weight:700;text-anchor:start}
+    .note{font-size:23px;fill:#405c65;text-anchor:start}
+    .state{fill:#edf5f5;stroke:#176877;stroke-width:3}
+    .name{font-size:29px;font-weight:700}
+    .edges path{fill:none;stroke:#176877;stroke-width:3.5;marker-end:url(#tip)}
+  </style>
+  <rect width="1280" height="675" fill="#fbfcfc"/>
+  <text x="40" y="45" class="title">A booking changes state after an event</text>
+  <text x="40" y="83" class="note">Valid means Seats is a whole number from 1 to Available inclusive. Available stays fixed.</text>
+  <circle cx="50" cy="332" r="10" fill="#18323d"/>
+  <circle class="state" cx="235" cy="332" r="100"/>
+  <circle class="state" cx="645" cy="332" r="100"/>
+  <circle class="state" cx="1055" cy="332" r="100"/>
+  <text class="name" x="235" y="342">Draft</text>
+  <text class="name" x="645" y="342">Pending</text>
+  <text class="name" x="1055" y="342">Confirmed</text>
+  <g class="edges">
+    <path d="M60 332H135"/>
+    <path d="M335 332H545"/>
+    <text x="440" y="314">submit [Valid]</text>
+    <path d="M745 332H955"/>
+    <text x="850" y="314">pay</text>
+    <path d="M175 252C95 149 375 149 295 252"/>
+    <text x="235" y="124">submit [NOT Valid],</text>
+    <text x="235" y="155">pay, cancel</text>
+    <path d="M585 252C505 149 785 149 705 252"/>
+    <text x="645" y="155">submit</text>
+    <path d="M995 252C915 149 1195 149 1115 252"/>
+    <text x="1055" y="155">submit, pay</text>
+    <path d="M645 432V477Q645 500 622 500H318Q295 500 295 477V412"/>
+    <text x="470" y="483">cancel</text>
+    <path d="M1055 432V543Q1055 566 1032 566H198Q175 566 175 543V412"/>
+    <text x="850" y="549">cancel</text>
+  </g>
+  <text class="note" x="40" y="619">Start at the filled dot. Follow the arrow for the current state and event.</text>
+  <text class="note" x="40" y="653">A loop returns to the same state. Each comma separates alternative events.</text>
+</svg>

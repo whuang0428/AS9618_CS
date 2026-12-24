@@ -54,25 +54,25 @@ const countdown = svg('countdown',435,358,'Set X to 10. While positive, output X
   line('213 154H296'),label(253,138,'No'),box(342,154,92,'End','terminal'),
   line('137 188V214'),label(110,199,'Yes'),
   test(137,248,152,'X < 6'),
-  line('213 248H281'),label(246,232,'Yes'),box(354,248,146,'OUTPUT X','io'),
-  line('354 265V291H137',false),label(116,298,'No'),
+  line('213 248H287'),label(246,232,'Yes'),box(354,248,146,'OUTPUT X','io'),
+  line('354 265V331H215.5'),label(116,298,'No'),
   line('137 282V314'),box(137,331,157,'X ← X − 3'),
-  line('58.5 331H16V104H137')
+  line('58.5 331H16V154H61')
 ]);
 
 const outside = svg('outside',435,390,'Set Count and I to zero. While I is below three, read T and increment Count only outside the interval 15 to 25. Increment I for every reading and display the final count.',line=>[
   box(137,21,100,'Start','terminal'),line('137 38V53'),
   box(137,70,196,'Count ← 0,  I ← 0'),line('137 87V118'),
   test(137,152,139,'I < 3'),
-  line('206.5 152H249'),label(228,135,'No'),
+  line('206.5 152H255'),label(228,135,'No'),
   box(339,152,180,'OUTPUT Count','io'),line('339 169V188'),box(339,205,100,'End','terminal'),
   line('137 186V203'),label(111,195,'Yes'),box(137,220,135,'INPUT T','io'),line('137 237V254'),
   test(137,288,229,'T < 15 OR T > 25'),
   line('251.5 288H293'),label(271,270,'Yes'),
   box(360,288,134,'Count ←\nCount + 1'),
-  line('360 315V334H137',false),label(113,337,'No'),
+  line('360 315V365H205'),label(113,337,'No'),
   line('137 322V348'),box(137,365,136,'I ← I + 1'),
-  line('69 365H8V102H137')
+  line('69 365H8V152H67.5')
 ]);
 
 export const surveyFlow = svg('survey-replies',468,544,
@@ -84,7 +84,7 @@ export const surveyFlow = svg('survey-replies',468,544,
     test(176,286,202,'Reply = "Yes"'),
     line('277 286H316'),label(296,269,'Yes'),
     box(389,286,146,'YesCount ←\nYesCount + 1'),
-    line('389 313V343H176',false),label(149,336,'No'),
+    line('389 313V391H288.5'),label(149,336,'No'),
     line('176 320V357'),test(176,391,225,'YesCount = 3'),
     line('63.5 391H14V129H176'),label(39,375,'No'),
     line('176 425V450'),label(204,435,'Yes'),
@@ -102,11 +102,11 @@ export const parcelFlow = svg('five-masses',1024,475,
     line('222 261V278'),test(222,312,385,'Mass >= 2 AND Mass <= 5'),
     line('222 346V362'),label(193,353,'Yes'),
     box(222,389,361,'AcceptedCount ← AcceptedCount + 1\nTotalMass ← TotalMass + Mass'),
-    line('414.5 312H450V426H222',false),label(432,291,'No'),
+    line('414.5 312H450V453H320'),label(432,291,'No'),
     line('222 416V436'),box(222,453,196,'Index ← Index + 1'),
-    line('124 453H10V124H222'),
+    line('124 453H10V173H117'),
 
-    line('327 173H522'),label(407,157,'No'),
+    line('327 173H528'),label(407,157,'No'),
     box(664,173,284,'OUTPUT AcceptedCount','io'),
     line('664 190V208'),test(664,242,322,'AcceptedCount > 0'),
     line('664 276V296'),label(638,285,'Yes'),
