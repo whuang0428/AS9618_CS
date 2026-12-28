@@ -47,7 +47,7 @@
       '<h1>Security, privacy<br> and data integrity</h1>' +
       '<p>A clerk unlocks a records room. Who may read a file, and how can the clerk tell whether a copied entry is correct?</p></div>' +
       '<figure class="workstation"><img src="media/records-office.png" alt="A visitor presents an ID at a records office while staff work inside the archive.">' +
-      '<figcaption><strong>The records office</strong><span>Classroom illustration</span></figcaption></figure></article>';
+      '<figcaption><strong>The records office</strong></figcaption></figure></article>';
   }
   function updateFrame(slide, index) {
     const frames = slide.frames;

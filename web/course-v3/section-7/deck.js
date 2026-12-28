@@ -72,7 +72,7 @@
       '<h1>Ethics and<br> ownership</h1>' +
       '<p>Leo cannot read school signs clearly. His teacher usually helps. Tomorrow he hopes to use a tablet that reads signs aloud. Omar tests the app for its maker. Is it safe for Leo to use alone?</p></div>' +
       '<figure class="workstation"><img src="media/reading-assistant-scene.png" alt="Leo listens to his tablet through headphones as a teacher looks on and a developer checks a printed warning.">' +
-      '<figcaption><strong>The reading assistant</strong><span>ImageGen illustration</span></figcaption></figure></article>';
+      '<figcaption><strong>The reading assistant</strong></figcaption></figure></article>';
   }
   function updateFrame(slide, index) {
     const frames = slide.frames;

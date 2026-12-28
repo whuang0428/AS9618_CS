@@ -23,11 +23,11 @@
 | `repeater-hardware.webp` | Zac67 · CC BY-SA 4.0 | 以集线器说明多端口中继。端口形状不足以判断转发机制，配信号再生演示。 |
 | `router-hardware.webp` | Paowee · CC BY-SA 4.0 | 蓝色 WAN、黄色 LAN 仅对照片中型号成立。让学生结合标记和功能辨认。 |
 
-教室登记 (归档 `scripts/course-v3-section2-classroom-images.json`)和网络插画登记 (归档 `scripts/course-v3-section2-imagegen-assets.json`)覆盖其余六张课程插画。两个 PNG 与登记哈希一致，其余四张为与源图内容相符的转码图，正式版哈希不同。
+教室登记 (归档 `scripts/course-v3-section2-classroom-images.json`)和网络插画登记 (归档 `scripts/course-v3-section2-imagegen-assets.json`)覆盖其余六张课程插画的原图。两个 PNG 与登记哈希一致，三张 WebP 为转码图。封面按原图重绘，正式版哈希见[课程资源清单](../scripts/course-v3-contract.json)。
 
 | 文件 | 可观察对象和局限 |
 |---|---|
-| `school-network.jpg` | 电脑、打印机、机柜可见，顶部设备不够醒目。需标点定位，不能据图推断布线。 |
+| `school-network.jpg` | 台式机和笔记本上可见同一主题的出游通知。让学生找出共享打印机、机柜和天花板上的无线接入点，不能据图推断布线。 |
 | `network-purpose-lan-wan-analogy.png` | 从教室到远方站点的范围示意。用实际管理边界和链路解释 LAN、WAN，避开按楼数分类。 |
 | `public-private-cloud-analogy.png` | 两组机房大小差异容易误导。补服务对象及资源是否专用的对照，不能按机柜大小分类。 |
 | `transmission-media-analogy.webp` | 上下留白已裁。金属、光纤、天线三者清楚。左侧画面呈同轴结构，讲双绞线时另配实物剖面。 |
@@ -62,11 +62,11 @@
 
 ## 5　系统软件 · 4 项
 
-四张均为课程插画 (归档 `scripts/course-v3-section5-classroom-images.json`)，正式文件哈希与登记一致。[放大图](../web/course-v3/section-5/deck.js#L36)还列有 JetBrains 技术参考。
+四张均为课程插画 (归档 `scripts/course-v3-section5-classroom-images.json`)。封面按原图重绘，其余三张的哈希与登记一致。[放大图](../web/course-v3/section-5/deck.js#L36)还列有 JetBrains 技术参考。
 
 | 文件 | 可观察对象和局限 |
 |---|---|
-| `classroom-workstation.png` | 屏幕和打印件可对照。让学生指出应用程序提出的请求，不推断真实接口或布线。 |
+| `classroom-workstation.png` | 逐行核对屏幕上的周一课表和打印件。让学生指出应用程序提出的请求，不推断真实接口或布线。 |
 | `os-purpose.png` | 四格同时讲界面、平台、驱动和资源，缩小时小字偏密。分区放大，驱动部分回到真实打印队列演示。 |
 | `backup-devices.png` | 同一彩色文档和独立外置盘便于定位副本。补备份时间和恢复后的记录数，连线不代表已经备份成功。 |
 | `intellij-debug-controls.png` | 简化的 IntelliJ IDEA 插画。先读第 5 行前的 3 与 4，预测单步后 cost 为 12。避免称为软件截图或混用旁边伪代码的行号。 |
@@ -87,7 +87,7 @@
 | `zenmap-network-scan.png` | Gordon Lyon / Nmap project · GPL 2 或更高版本 | 历史服务清单。不能据此断定有人成功进入系统，建议搭配虚构授权记录作证据判断。 |
 | `phishing-apple-email.png` | Chris Lappas / Wikimedia Commons · CC BY-SA 4.0，原图未改 | 高窄邮件须放大，只辨认冒用身份和紧急请求。图中品牌未背书。 |
 | `dns-hijack-record.png` | CCPSupporter / Wikimedia Commons · CC BY-SA 4.0，原图未改 | 终端截图展示异常查询结果，未显示假网站。先给域名与地址的简短对照再看原图。 |
-| `records-office.png` | [课程插画，章节登记](../scripts/course-v3-section-anchor-assets.json#L50) | 接待处与内部档案区清晰。适合提问谁能进入，场景不能证明数字权限已经配置。 |
+| `records-office.png` | 按[原课程插画](../scripts/course-v3-section-anchor-assets.json#L50)重绘 | 访客向职员递交证件，内部人员取放档案。适合提问谁能进入，场景不能证明数字权限已经配置。 |
 | `signature-complete.svg` | 项目签名图源 (归档 `scripts/course-v3-section6-materials.mjs`)，未见独立许可 | 高密度教学流程图。主讲先沿用码头通知对照，第二轮再分区看成绩单案例，强调考试简化模型。 |
 
 ## 7　伦理和所有权 · 4 项
@@ -99,7 +99,7 @@
 
 ## 8　数据库 · 25 项
 
-`library-desk.png` 是课程插画 (归档 `scripts/course-v3-section8-classroom-images.json`)。会员、柜台与图书形成情境，不能据图判断主外键。其余 24 张均与审核预览同字节，按工作台截图记录 (归档 `previews/section-8/TEACHING_REVIEW.md`)和[正式用图位置](../web/course-v3/section-8/dbms.js)核对。仓库未单列截图作者或独立许可。所有截图代表某一时刻的示例，无法反映当前浏览器保存的状态。
+`library-desk.png` 按原课程插画重绘 (原图登记归档于 `scripts/course-v3-section8-classroom-images.json`)。会员出示借书证和《Atlas》，馆员在登记簿上记录借阅，不能据图判断主外键。其余 24 张均与审核预览同字节，按工作台截图记录 (归档 `previews/section-8/TEACHING_REVIEW.md`)和[正式用图位置](../web/course-v3/section-8/dbms.js)核对。仓库未单列截图作者或独立许可。所有截图代表某一时刻的示例，无法反映当前浏览器保存的状态。
 
 | 文件 | 教学用途与验收 |
 |---|---|

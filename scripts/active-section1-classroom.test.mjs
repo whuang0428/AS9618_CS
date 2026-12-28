@@ -86,7 +86,9 @@ test('the generated opening illustration retains its provenance and is used in t
     const markup = readFileSync(join(directory, 'deck.js'), 'utf8');
     assert.ok(markup.includes('src="' + asset.chapterPath + '"'), 'The opening uses the chapter copy.');
     assert.ok(markup.includes('href="' + asset.chapterPath + '"'), 'The full-size link opens the same image.');
-    assert.match(markup, /Course illustration · ImageGen/);
+    const caption = markup.match(/<figcaption>.*?<\/figcaption>/s)?.[0] ?? '';
+    assert.match(caption, /<a class="cover-original"[^>]*>Open full size ↗<\/a>/);
+    assert.doesNotMatch(caption, /ImageGen/i);
   }
 });
 

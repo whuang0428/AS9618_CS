@@ -47486,7 +47486,7 @@
     },
     {
       "path": "web/course-v3/section-2/media/school-network.jpg",
-      "sha256": "2f334676ab0ce9386449f01a30b58fec6f3ee5e2e9165094bd7a4d227b160022"
+      "sha256": "6171348921b2c451a2136b84c202ec767ec1c9698c9939ad8354435e127a124c"
     },
     {
       "path": "web/course-v3/section-2/media/transmission-media-analogy.webp",
@@ -48454,11 +48454,11 @@
     },
     {
       "path": "web/course-v3/section-5/deck.css",
-      "sha256": "80451e978719524087f02ec9857683f995b0f4755c2dacadeb20477242ab4534"
+      "sha256": "e559fe3b94348ffa7edfefa40e9ce2b599adba4ea72b2a379fc4dd68165add78"
     },
     {
       "path": "web/course-v3/section-5/deck.js",
-      "sha256": "18b95f8c7d3a1ce89fe685d0052c703c80bbe172d6406ed2f4c567e9c2f6fe55"
+      "sha256": "ff060148febd7de3df666540c4731a5abf398253536cf9af8a22bb7fea105588"
     },
     {
       "path": "web/course-v3/section-5/development.css",
@@ -48482,7 +48482,7 @@
     },
     {
       "path": "web/course-v3/section-5/media/classroom-workstation.png",
-      "sha256": "401632e3d2e0d52abc876d3a47e9f90610ff08cd9ec7fb94bd3cee90ee1d756e"
+      "sha256": "82019876fbb089a977f0b6305f0b2fed109f3d4e66e6c20e42e4b93431aa615a"
     },
     {
       "path": "web/course-v3/section-5/media/intellij-debug-controls.png",
@@ -48690,11 +48690,11 @@
     },
     {
       "path": "web/course-v3/section-6/deck.css",
-      "sha256": "847c3901220f4af673c5961d272f7bbfd90cdc07c53c1a2fe739f1bde83ee3c2"
+      "sha256": "cd3efd80fa806e87103fdcb100aa91fa965379601eebe802ab50bd324cf8cfd2"
     },
     {
       "path": "web/course-v3/section-6/deck.js",
-      "sha256": "75754c55e40e4c8a3c44dd0667fff60f14d147114bc7a23cc673fa1b6c62464a"
+      "sha256": "eccb1345a5e78121e6491aeb6e1a6de74c982365f4f9361b81d5218eb64a4d06"
     },
     {
       "path": "web/course-v3/section-6/identity-scenes.css",
@@ -48742,7 +48742,7 @@
     },
     {
       "path": "web/course-v3/section-6/media/records-office.png",
-      "sha256": "d0b9586ceab10dd01723b0f51ae23915d70d8856c32a7b169da89a4f092c417c"
+      "sha256": "05d08641d1a760684b2b46f9675e17b8406c0b5afce75ab585348d25fb45f2b3"
     },
     {
       "path": "web/course-v3/section-6/media/signature-complete.svg",
@@ -48990,11 +48990,11 @@
     },
     {
       "path": "web/course-v3/section-7/deck.css",
-      "sha256": "847c3901220f4af673c5961d272f7bbfd90cdc07c53c1a2fe739f1bde83ee3c2"
+      "sha256": "cd3efd80fa806e87103fdcb100aa91fa965379601eebe802ab50bd324cf8cfd2"
     },
     {
       "path": "web/course-v3/section-7/deck.js",
-      "sha256": "5c73f696b26be51c92802b96e2cce4ed68b9bdcd08c1f52cff6064a41284ae94"
+      "sha256": "82d3ea97f16a210defd33893d7dd9e5095249367f5c991a4471fac2fbd9b0afc"
     },
     {
       "path": "web/course-v3/section-7/ethics.js",
@@ -49010,7 +49010,7 @@
     },
     {
       "path": "web/course-v3/section-7/media/reading-assistant-scene.png",
-      "sha256": "609c04eaf7cf272a0fc5220b3df9c9f92f07b75a4946f4b55e49790ac3f7edbb"
+      "sha256": "a39defa519f174d7ed13b57fc4b02af31207270f820053d93b4ae862c9bd7ec8"
     },
     {
       "path": "web/course-v3/section-7/media/type.wav",
@@ -49238,11 +49238,11 @@
     },
     {
       "path": "web/course-v3/section-8/deck.css",
-      "sha256": "847c3901220f4af673c5961d272f7bbfd90cdc07c53c1a2fe739f1bde83ee3c2"
+      "sha256": "a0a15ff073b183ec6c2b472223fb86c890eba29773b2a50403c27bcb3da95e36"
     },
     {
       "path": "web/course-v3/section-8/deck.js",
-      "sha256": "c1f60c68ef4dc504de15075f97d56c35fe1fe0698b812222ea091bb53cbef90b"
+      "sha256": "6f93355c29b25cab1a096a5491d131fa25d2ebfb946409b327d0809ab77bcbc6"
     },
     {
       "path": "web/course-v3/section-8/definitions.js",
@@ -49350,7 +49350,7 @@
     },
     {
       "path": "web/course-v3/section-8/media/library-desk.png",
-      "sha256": "f4947ff6c9f75ea0df77085028bb7d9f464a5ef2bc5367951bfe6f43f90982ae"
+      "sha256": "72c976f96df1a4f361fa42e111b98899d8ddd75336a8120b567685023d7d0ac9"
     },
     {
       "path": "web/course-v3/section-8/normalisation.js",

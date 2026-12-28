@@ -150,7 +150,13 @@ export function presentationChecks(entryFile) {
         assert.ok(await image.evaluate(img=>img.getBoundingClientRect().width>=100));
         await picture.click();
         await page.locator('#source[open] .sheet').evaluate(img=>img.decode());
-        assert.match(await page.locator('#source-sheets').innerText(),/Course illustration/);
+        const caption = await page.locator('#source-sheets').innerText();
+        if (id === 'opening') {
+          assert.match(caption, /Find the file on the screen and its printed copy/);
+          assert.doesNotMatch(caption, /ImageGen|Course illustration/);
+        } else {
+          assert.match(caption, /Course illustration/);
+        }
         await page.locator('#sheet-zoom').click();
         assert.equal(await page.locator('#sheet-zoom').getAttribute('aria-pressed'),'true');
         await page.keyboard.press('Escape');

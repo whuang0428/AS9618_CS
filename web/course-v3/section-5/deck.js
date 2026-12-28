@@ -70,8 +70,9 @@
     $('#source-heading').textContent = picture.title;
     $('#source-sheets').classList.remove('enlarged');
     $('#source-sheets').innerHTML = '<img class="sheet" src="media/' + picture.file + '" alt="' + escape(picture.alt) +
-      '"><p class="teaching-credit">' + picture.caption + '</p><p class="teaching-credit">Course illustration · ImageGen' +
-      (picture.source ? ' · ' + picture.source : '') + '</p>';
+      '"><p class="teaching-credit">' + picture.caption + '</p>' +
+      (picture === teachingImages.opening ? '' : '<p class="teaching-credit">Course illustration · ImageGen' +
+        (picture.source ? ' · ' + picture.source : '') + '</p>');
     $('#sheet-zoom').setAttribute('aria-pressed', 'false');
     $('#sheet-zoom').textContent = 'Enlarge';
     sourceDialog.showModal();
@@ -85,7 +86,7 @@
       '<div class="eyebrow"><i></i>Section 05 <span>/</span> AS Level · 2027–2029</div>' +
       '<h1>System<br> Software</h1><p>You click Print. Which software turns the timetable on your screen into a page you can hold?</p></div>' +
       '<figure class="workstation">' + pictureButton(teachingImages.opening) +
-      '<figcaption><strong>From screen to paper</strong><span>Workstation illustration</span></figcaption></figure></article>';
+      '<figcaption><strong>From screen to paper</strong></figcaption></figure></article>';
   }
   function updateFrame(slide, index) {
     const frames = slide.frames;

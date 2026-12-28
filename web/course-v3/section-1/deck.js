@@ -44,7 +44,7 @@
       '<figure class="cover-figure"><img src="media/information-sources.png" ' +
       'alt="A printed A, a photograph of a leaf and a tuning fork beside a microphone.">' +
       '<figcaption><span>Text</span><span>Image</span><span>Sound</span>' +
-      '<a class="cover-original" href="media/information-sources.png" target="_blank" rel="noopener">Course illustration · ImageGen · Open full size ↗</a></figcaption></figure></article>';
+      '<a class="cover-original" href="media/information-sources.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure></article>';
   }
   function updateFrame(slide, index) {
     const frames = slide.frames;

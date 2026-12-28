@@ -48,7 +48,7 @@
       '<h1>Databases</h1>' +
       '<p>Asha borrows two copies of <em>Atlas</em> a month apart. Which copy is still out? Where should the librarian change her email address?</p></div>' +
       '<figure class="workstation"><a href="media/library-desk.png" target="_blank" rel="noopener"><img src="media/library-desk.png" alt="At the desk a member presents a book and a card. The librarian records a loan."></a>' +
-      '<figcaption><strong>One member, two loans</strong><span>Classroom illustration · Open full size ↗</span></figcaption></figure></article>';
+      '<figcaption><strong>One member, two loans</strong><a href="media/library-desk.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure></article>';
   }
   function linkWorkbench(slide) {
     for (const link of document.querySelectorAll('a[href^="workbench/"]')) {
