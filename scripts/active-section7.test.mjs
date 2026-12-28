@@ -9,7 +9,7 @@ const entry = new URL('../web/course-v3/section-7/index.html', import.meta.url).
 for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
   test('Section 7 · diagnosis before answers, OCR and speech direction · '+viewport.width, {skip}, async t => {
     const {chromium} = createRequire(import.meta.url)(runtime);
-    const browser = await chromium.launch({channel:'chrome',headless:true});
+    const browser = await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
     t.after(() => browser.close());
     const page = await browser.newPage({viewport,offline:true,reducedMotion:'reduce'});
     const errors = [];
@@ -24,16 +24,26 @@ for (const viewport of [{width:1280,height:720}, {width:390,height:844}]) {
       for (let i=0; i<count; i++) await stage.locator('[data-action="advance"]').click();
     };
     await go('opening');
-    assert.match(await read(),/Leo.*signs.*teacher.*Omar.*tests.*alone/s);
+    assert.match(await read(),/Leo.*exam notices.*teacher.*Omar tests.*leave out a failed test/s);
+    await stage.locator('img').evaluate(image => image.decode());
     // The lesson link can skip the chapter opening.
-    await go('professional-ethics');
-    assert.match(await read(),/Leo.*signs.*Omar tests.*boss.*Do not enter.*Do enter/s);
-    assert.doesNotMatch(await read(),/Failed|Wait for a fix/);
+    await page.goto(new URL('../lesson-038/index.html',entry).href,{waitUntil:'commit'});
+    await page.locator('#stage[data-slide="professional-ethics"]').waitFor();
+    assert.match(await read(),/Leo.*Omar tests.*school.*report.*teacher.*Room 12.*Monday.*Tuesday.*Only report.*passed.*what would you write/is);
+    assert.doesNotMatch(await read(),/miss his exam|Omar reports|retest|duty to report/);
     await step();
-    assert.match(await read(),/Failed.*not.*missing/);
-    assert.doesNotMatch(await read(),/Wait for a fix/);
+    assert.match(await read(),/stop checking dates.*miss his exam.*true.*mislead the school/s);
+    assert.doesNotMatch(await read(),/Omar reports|retest|duty to report/);
     await step();
-    assert.match(await read(),/Wait for a fix.*teacher will read the signs/s);
+    assert.match(await read(),/Omar reports the error.*teacher checks dates.*retest.*Professional ethics.*honestly/s);
+    await stage.locator('[data-action="previous"]').click();
+    assert.doesNotMatch(await read(),/Omar reports|retest|duty to report/);
+    await stage.locator('[data-action="reset"]').click();
+    assert.doesNotMatch(await read(),/miss his exam|Omar reports|retest|duty to report/);
+    await go('bcs');
+    assert.match(await read(),/Public interest.*wrong date.*Leo/s);
+    await go('ieee');
+    assert.match(await read(),/Honest claims.*room number correctly.*day wrong/s);
     await go('professional-duties');
     assert.doesNotMatch(await read(),/Confidentiality/);
     await step();

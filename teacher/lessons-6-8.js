@@ -92,16 +92,16 @@ window.teacherSegments.push(
 );
 
 window.teacherSegments.push(
-  [38,'professional-ethics','一条漏读的警告应当怎样上报',
-    '用受影响的人和可核实的后果解释一项职业责任。','先读开场。学生 Leo 看不清校内标牌，平时由老师读给他听，明天想自己用平板听标牌内容。Omar 是应用开发公司的测试员。','老师明天能放心让 Leo 自己用这款应用吗？她能看到哪些测试证据？',
-    '#professional-ethics 经理要赶明天发布，请 Omar 今天写通过。老师只能看报告。让一人背对屏幕听 Do enter，说出会怎么做，再亮出标牌 Do not enter。问谁能逐字核对两者。停在 Test report 空白处，学生先写实测结果和风险。揭示 Failed 后问明天怎么办，确认老师仍帮 Leo 读标牌。#professional-duties 比较核对一句话与认证嘈杂环境下的音质。再切到两个假设。Leo 为内部测试录了一段声音，供应商来索取。采购另设一个独立情境，假设学校请 Omar 帮忙选供应商，其中一家送礼。这次他为学校提供建议，不是代表开发公司测试。分别问哪些人获准听录音、礼物怎样影响选择，最后回到经理催签。',
-    'Why should Omar report this failure now?','Only Omar checked both versions. Without “not”, the app tells Leo to enter a forbidden area. His teacher needs the report to decide how to help him tomorrow.','What could the school do while the developer retests the app?',
-    '只写 be honest。让学生引用漏掉的词并说明谁会据此采取什么行动。','A school calendar app omits the word cancelled from a class notice. The team promises a fix next week. What should the tester report today and why?',
+  [38,'professional-ethics','只报通过的测试算诚实吗？',
+    '解释省略一次失败的测试怎样误导学校并影响学生。','Leo 看不清考试通知，平时由老师帮他核对日期。学校会根据测试员 Omar 的报告决定是否还需要老师核对。','如果你是 Omar，你会在报告里写什么？为什么？',
+    '#professional-ethics 通知写着周一考试，朗读助手却读成周二。经理为了今天按时发布，要 Omar 只报通过的测试。先让学生独立写下报告内容和理由。第一次揭示后追问，每条记录都属实，学校为什么仍可能受误导？如果老师不再核对，Leo 可能周二才来，错过考试。第二次揭示后，比较 Omar 如实报告带来的变化。老师继续核对日期，直到应用修复并通过复测。请学生用这两种结果解释职业诚信和公众利益。#professional-duties 比较核对一句话与认证嘈杂环境下的音质。再切到两个假设。Leo 为内部测试录了一段声音，供应商来索取。采购另设一个独立情境，假设学校请 Omar 帮忙选供应商，其中一家送礼。这次他为学校提供建议，不是代表开发公司测试。分别问哪些人获准听录音、礼物怎样影响选择，最后回到经理催签。',
+    'Why could a report that lists only successful tests mislead the school?','The app read Monday as Tuesday. If Omar leaves that out, the school may decide Leo no longer needs a teacher to check the date. Leo could miss his exam.','What should the school do until the app is fixed and passes a retest?',
+    '只写 be honest。追问报告少了哪条证据，学校的决定会怎样影响 Leo。','A school calendar app omits the word cancelled from a class notice. The team promises a fix next week. What should the tester report today and why?',
     'Report the missing word and flag the current notice as unreliable. Pupils may otherwise travel to a cancelled class.','报告中能找到证据、受影响者及可行的临时措施。','必做英文测试记录。选做投标人赠礼情境，下一段用职业准则支持决定。'],
 
   [38,'bcs','职业协会提供哪些帮助',
-    '写出 BCS 与 IEEE 全称，并结合工作解释准则和会员服务的作用。','沿用漏读警告，遮住机构全称做回忆。','测试员有会员证，学校还需要看测试记录吗？',
-    '#bcs 读 BCS 的 public interest 和 IEEE 的 honest claims，分别用警告案例解释。到 #membership-example，先问嘈杂环境带来什么能力缺口，揭示培训建议后要求说出一次可观察的复测。',
+    '写出 BCS 与 IEEE 全称，并结合工作解释准则和会员服务的作用。','沿用考试日期读错的情境，遮住机构全称做回忆。','测试员有会员证，学校还需要看测试记录吗？',
+    '#bcs 读 BCS 的 public interest，问如实报告保护了谁。转到 #ieee 的 honest claims，请学生说明只报通过的测试会让学校误以为什么。到 #membership-example，先问嘈杂环境带来什么能力缺口，揭示培训建议后要求说出一次可观察的复测。',
     'How could membership help a tester with a new task?','A training course can teach the tester how to assess speech in background noise.','What evidence would still be needed before release?',
     '会员身份不能替代产品检测。区分准则规定的行为与组织可能提供的服务。','A developer has never checked whether colour-coded charts are accessible. Name a computing professional body in full and explain one way it could help.',
     'The British Computer Society could provide training on accessibility so the developer can test whether charts remain understandable without colour.','能默写 British Computer Society 和 Institute of Electrical and Electronics Engineers，并给出一个具体收益。','必做会员帮助解释。选做独立评审。章测中可请学生找出水位超线却未报警的记录，解释删去记录会怎样影响市政部门决定。'],

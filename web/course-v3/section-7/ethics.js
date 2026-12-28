@@ -4,47 +4,47 @@
   section('7.1.1 · Professional ethical bodies');
 
   demo('professional-ethics', 'Why computing professionals need ethics',
-    lead('Leo struggles to read signs. Omar tests an app that reads them aloud. Omar’s boss wants it approved today.'), 2,
+    lead('Leo cannot see exam notices clearly. Omar tests an app that reads them aloud. The school will use his report to decide if a teacher still needs to check dates with Leo.'), 2,
     n => ({
-      html: '<section class="record"><header>Reading assistant <span>Release test · 04</span></header>' +
-        pairs(['Test log', 'What Omar can check'], [
-          ['Printed sign', '<b>Do not enter</b>'],
-          ['Headphones', '“Do enter”'],
-          ['Test report', at(n, 1, 'Failed · the word “not” is missing')],
-          ['School decision', at(n, 2, 'Wait for a fix before using the app.')],
-        ]) + '</section>',
+      html: pairs(['Reading assistant', 'What Omar knows'], [
+        ['Exam room', 'The app reads “Room 12” correctly.'],
+        ['Exam day', 'The notice says <b>Monday</b>. The app says <b>Tuesday</b>.'],
+        ['Manager', '“We need to release the app today. Only report the tests that passed.”'],
+        ['Risk to Leo', at(n, 1, 'His teacher might stop checking dates. Leo could miss his exam.')],
+        ['Omar’s decision', at(n, 2, 'Omar reports the error. The teacher checks dates until the fix passes a retest.')]
+      ]),
       note: [
-        'Compare the sign with what Leo would hear. Which word is missing?',
-        'Omar reports the failure. What would Leo do if he followed the spoken instruction?',
-        'Leo might enter a forbidden area. Tomorrow his teacher will read the signs.'
+        'Imagine you are Omar. What would you write in the report to the school, and why?',
+        '“The app read Room 12 correctly.” This is true. Why could it still mislead the school?',
+        'Professional ethics helps us judge right and wrong at work. Omar has a duty to report the risk honestly, even under pressure.'
       ][n]
-    }), [], ['Ethics guides right and wrong conduct. Leo’s teacher sees only Omar’s report. She trusts him to say if Leo can use the app alone.']);
+    }));
 
   demo('professional-duties', 'Professional duties and legal compliance',
-    lead('Omar checks words. He has no training in sound testing. Should he sign?'),4,
+    lead('Omar checked the exam date. He has no training in sound testing. Should he sign this report?'),4,
     n=>({html:n?pairs(['Pressure','A responsible response'],[
       ['Manager: certify sound quality.','Competence. Refer the test to an audio expert.'],
       ['Leo made a private voice sample. A supplier wants it.','Confidentiality. Share only with authorised reviewers.'],
       ['Separate case: Omar helps a school choose a supplier. One offers him a gift.','Conflict of interest. Report the gift. It could bias his choice.'],
       ['Back at the app company, the manager insists that Omar sign.','Accountability. Justify the report and correct errors.']
     ].map(([request,reply],i)=>[request,at(n,i+1,reply)])):
-      '<section class="record"><header>Release review <span>Manager · today</span></header><blockquote>“Certify the sound quality in noisy rooms so we can release tomorrow.”</blockquote></section>',
+      '<section class="record"><header>Release review <span>Manager · today</span></header><blockquote>“Certify the sound quality in noisy rooms so we can release today.”</blockquote></section>',
       note:n===4?'The law sets enforceable rules. How might a lawful choice still harm Leo?':'Write a response before revealing the evidence.'}));
   page('bcs', 'BCS · British Computer Society',
     lead('A professional body is an organisation that supports people in a profession and sets standards for their work. BCS serves computing professionals.') +
     pairs(['BCS Code of Conduct', 'How Omar can apply it'], [
-      ['Public interest', 'Protect Leo’s welfare by reporting the reversed instruction.'],
+      ['Public interest', 'Tell the school the app gave the wrong date so Leo can get to his exam on time.'],
       ['Competence and integrity', 'Say which tests he can perform honestly and ask a specialist to check the rest.'],
       ['Duty to the client', 'Give the school accurate results while protecting private recordings.'],
-      ['Duty to the profession', 'Help the next tester learn how to check missing words.']
+      ['Duty to the profession', 'Show other testers how to check spoken dates against the original notices.']
     ]), 'A code of conduct is a written standard for behaviour. It gives Omar a reason he can cite when asked to hide the test.');
 
   page('ieee', 'IEEE · Institute of Electrical and Electronics Engineers',
     lead('IEEE brings together engineers and technology professionals, including people who work in computing. Its Code of Ethics applies to decisions in their work.') +
-    pairs(['A colleague finds the missing word', 'What an IEEE member can do'], [
-      ['Public safety', 'Tell the school promptly about the risk of following a wrong instruction.'],
-      ['Honest claims', 'Replace “every sign is read correctly” with the actual test results.'],
-      ['Fair treatment', 'Credit the tester who found the fault and listen to her criticism.']
+    pairs(['Duty', 'How an IEEE member can review Omar’s report'], [
+      ['Public welfare', 'Warn the school promptly that pupils could miss an exam.'],
+      ['Honest claims', 'Include both results. The app read the room number correctly but got the day wrong.'],
+      ['Fair treatment', 'Credit Omar for finding the fault and listen to his concerns.']
     ]) + prompt('A supplier points to the developer’s IEEE membership. Which piece of evidence about the app is still missing?'),
     'Omar still needs a passing retest. Membership alone cannot establish that this version works.');
 

@@ -70,8 +70,8 @@
     stage.innerHTML = '<article class="cover"><div class="cover-copy">' +
       '<div class="eyebrow"><i></i>Section 07 <span>/</span> Cambridge AS Level · 2027–2029</div>' +
       '<h1>Ethics and<br> ownership</h1>' +
-      '<p>Leo cannot read school signs clearly. His teacher usually helps. Tomorrow he hopes to use a tablet that reads signs aloud. Omar tests the app for its maker. Is it safe for Leo to use alone?</p></div>' +
-      '<figure class="workstation"><img src="media/reading-assistant-scene.png" alt="Leo listens to his tablet through headphones as a teacher looks on and a developer checks a printed warning.">' +
+      '<p>Leo needs help reading exam notices. His teacher checks the dates with him. Omar tests an app that reads notices aloud. His manager wants him to leave out a failed test. Should Omar agree?</p></div>' +
+      '<figure class="workstation"><img src="media/reading-assistant-scene.png?v=a39defa5" alt="Leo listens through headphones beside his teacher. A tablet highlights a notice that exams begin on Monday. Omar checks a printout.">' +
       '<figcaption><strong>The reading assistant</strong></figcaption></figure></article>';
   }
   function updateFrame(slide, index) {

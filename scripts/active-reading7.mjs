@@ -4,13 +4,13 @@ import {routesFor} from './course-v3-section7-redirects.mjs';
 import {escapeHtml as esc} from './shared/escape-html.mjs';
 import workbook from './curriculum/written-practice.json' with {type:'json'};
 const chapters = {
-  38:['Professional conduct','职业规范','先核对原文和测试记录。区分技术人员的责任、专业组织的行为准则以及违规后果。'],
+  38:['Professional conduct','职业规范','学校会根据测试报告作什么决定？先替测试员写下报告内容和理由，再看职业行为准则如何指导他的选择。'],
   39:['Ethical decisions','伦理决策','找出受影响的人，区分已证实的事实与可能的后果。用案例中的一条证据支持决定，再说明谁可能承担代价。'],
   40:['Copyright and licensing','版权与许可','先看作者授予了哪些权利，再决定能否复制、修改或分发。价格与源代码是否开放是两个不同的问题。'],
   41:['Artificial intelligence','人工智能','从输入追踪到输出，定位第一个出错的环节。对照各方利益，分别说明社会、经济和环境影响。']
 };
 const supports={
-  'professional-ethics':'职业伦理判断要从可核查的证据出发。漏读否定词会改变整句话的含义。',
+  'professional-ethics':'朗读助手读对了考场号，却把周一读成了周二。只写考场号这一项，记录虽然属实，却可能让老师停止核对日期，导致 Leo 错过考试。职业诚信要求 Omar 如实说明会影响学校决定的风险。',
   'professional-duties':'面对发布压力，说明需要保留的证据和必须上报的风险。不要把个人利益置于公众安全之上。',
   bcs:'BCS 提供职业规范、专业发展和交流机会。加入组织并不保证每次判断都正确。',
   ieee:'IEEE 涉及技术标准和职业伦理。先识别当前争议属于哪一类。',
