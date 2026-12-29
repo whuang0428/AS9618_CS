@@ -91,7 +91,7 @@
     const previous=prev?'上一段<br>'+link(prev):courseRoot?'<a href="../index.html#lesson/48">上一课 · 048 Paper 1 综合复习</a>':'';
     const heading=mode==='section'?chapter(n).title:pad(first.lesson)+' · '+lessons[first.lesson].title;
     const papers=selected.flatMap(s=>s.exams);
-    const cover={9:'第九章封面',11:'第十一章封面',12:'第十二章封面'}[n];
+    const cover={9:'第九章封面',10:'第十章封面',11:'第十一章封面',12:'第十二章封面'}[n];
     main.innerHTML=`<div class="intro"><a href="#home">备课室</a> / ${sectionLink(n)} ${current?' / '+lessonLink(first.lesson):''}<h1>${esc(heading)}</h1></div>
       <div class="actions"><button class="btn solid" data-print="all">A4 打印${mode==='section'?'整章':current?'本段':'本课'}</button>
       ${papers.length?'<label class="answers"><input type="checkbox" id="appendix">加印逐题讲评</label>':''}

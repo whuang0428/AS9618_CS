@@ -29,12 +29,20 @@ try{
     const metrics=await page.evaluate(()=>{
       const D=window.paper2Teacher;
       const errors=[],links=new Set();
-      const go=hash=>{
+      const go=(hash,chapter)=>{
         history.replaceState(null,'','#'+hash);
         window.dispatchEvent(new HashChangeEvent('hashchange'));
         if(document.documentElement.scrollWidth>innerWidth+1)errors.push('overflow '+hash);
         if(/undefined|\[object Object\]/.test(document.querySelector('main').innerText))errors.push('empty field '+hash);
         for(const a of document.querySelectorAll('main a[target="_blank"]'))links.add(a.href);
+        if(chapter!==undefined){
+          const covers=document.querySelectorAll('main a[href$="#opening"]');
+          if(chapter===93){
+            if(covers.length)errors.push('unexpected cover '+hash);
+          }else if(covers.length!==1||covers[0].target!=='_blank'||!covers[0].href.endsWith('/section-'+chapter+'/index.html#opening')){
+            errors.push('cover '+hash);
+          }
+        }
       };
       go('home');
       if(document.querySelectorAll('.lesson-row').length!==45)errors.push('lessons');
@@ -49,16 +57,16 @@ try{
         go(key+'/'+encodeURIComponent(entry));
         if(document.querySelector('.record[open] b')?.textContent!==entry)errors.push('record '+entry);
       }
-      for(const c of D.sections) go('section/'+c.n);
+      for(const c of D.sections) go('section/'+c.n,c.n);
       for(const key of Object.keys(D.lessons)){
-        go('lesson/'+key);
+        go('lesson/'+key,D.lessons[key].n);
         document.querySelectorAll('.question,.route').forEach(el=>el.open=true);
         if(document.documentElement.scrollWidth>innerWidth+1)errors.push('exam overflow '+key);
       }
       const counts=Object.fromEntries([9,10,11,12].map(n=>[n,{pauses:0,fullLabs:0,extraLabs:0}]));
       for(const s of D.segments){
         for(const u of s.units){
-          go('segment/'+u.id);
+          go('segment/'+u.id,s.n);
           if(document.querySelectorAll('.segment').length!==1||document.querySelector('.segment h2')?.textContent!==s.intro)errors.push(u.id);
           if(document.querySelector('.board pre')?.textContent!==s.board)errors.push('board '+u.id);
         }
