@@ -43,12 +43,24 @@
     return slide.frameCount?.(stage.querySelector('.visual')) ?? slide.frames?.length ?? 0;
   }
   function opening() {
-    stage.innerHTML = '<article class="cover"><div class="cover-copy">' +
-      '<div class="eyebrow"><i></i>Section 08 <span>/</span> Cambridge AS Level · 2027–2029</div>' +
-      '<h1>Databases</h1>' +
-      '<p>Asha borrows two copies of <em>Atlas</em> a month apart. Which copy is still out? Where should the librarian change her email address?</p></div>' +
-      '<figure class="workstation"><a href="media/library-desk.png" target="_blank" rel="noopener"><img src="media/library-desk.png" alt="At the desk a member presents a book and a card. The librarian records a loan."></a>' +
-      '<figcaption><strong>One member, two loans</strong><a href="media/library-desk.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption></figure></article>';
+    stage.innerHTML = `<article class="cover">
+      <div class="cover-copy">
+        <div class="eyebrow"><i></i>Section 08 · Lessons 042–047</div>
+        <h1>Databases</h1>
+        <p>Asha borrowed two copies of <em>Atlas</em> a month apart. Which copy is still out?</p>
+        <nav class="starts" aria-label="Start a lesson">
+          <a href="#flat-file"><b>042</b>Files, keys and relationships</a>
+          <a href="#first-nf"><b>043</b>Normalisation to 3NF</a>
+          <a href="#dbms-tour"><b>044</b>Database management systems</a>
+          <a href="#languages"><b>045</b>Reading SQL statements</a>
+          <a href="#create-database"><b>046</b>Defining a database</a>
+          <a href="#select"><b>047</b>Querying and changing data</a>
+        </nav>
+      </div>
+      <figure class="workstation">
+        <a href="media/library-desk.png" target="_blank" rel="noopener"><img src="media/library-desk.png" alt="At the library counter a member presents a book and card to record a loan."></a>
+        <figcaption><strong>Library desk</strong><span>One member · two loans</span></figcaption>
+      </figure></article>`;
   }
   function linkWorkbench(slide) {
     for (const link of document.querySelectorAll('a[href^="workbench/"]')) {
@@ -66,11 +78,6 @@
     const frame = slide.draw ? slide.draw(index, experiments.get(slide.id)) : frames[index];
     stage.querySelector('.frame').innerHTML = frame.html +
       (frame.note ? '<p class="frame-note">' + escape(frame.note) + '</p>' : '');
-    const tools = stage.querySelector('.frame-tools');
-    tools.querySelector('.step-count').textContent = slide.draw ? index + ' / ' + (count - 1) + ' done' : 'Step ' + (index + 1) + ' / ' + count;
-    tools.querySelector('[data-action="previous"]').disabled = index === 0;
-    tools.querySelector('[data-action="advance"]').disabled = index === count - 1;
-    tools.querySelector('[data-action="reset"]').disabled = index === 0 && !slide.mount;
     linkWorkbench(slide);
     updateNavigation();
   }
@@ -78,29 +85,25 @@
     const frames = slide.frames || [];
     stage.innerHTML = '<article class="lesson">' + heading(slide, slide.kicker || topics[slide.unit]) +
       '<div class="lesson-body"><div class="visual">' + (slide.visual || '') +
-      (frames.length ? '<div class="frame" aria-live="polite"></div><div class="frame-tools"></div>' : '') +
+      (frames.length ? '<div class="frame" aria-live="polite"></div>' : '') +
       '</div><div class="notes">' + (slide.lines || []).map(line => '<p>' + escape(line) + '</p>').join('') +
       '</div></div></article>';
     const visual = stage.querySelector('.visual');
     visual.addEventListener('restart-frames', () => updateFrame(slide, 0));
-    if (slide.draw || slide.mount) {
+    if (slide.draw || slide.mount || frames.length) {
       if (!experiments.has(slide.id)) experiments.set(slide.id, {});
       leaveSlide = slide.mount?.(stage.querySelector('.visual'), experiments.get(slide.id));
     }
     if (frames.length) {
-      const tools = stage.querySelector('.frame-tools');
-      tools.innerHTML = '<button data-action="previous" aria-label="Previous step">←</button>' +
-        '<span class="step-count"></span><button data-action="advance">Next step →</button>' +
-        '<button data-action="reset">Reset</button>';
-      tools.addEventListener('click', event => {
-        const action = event.target.closest('button')?.dataset.action;
-        if (!action) return;
-        if (action === 'reset') {
-          render(0);
-          stage.querySelector('[data-action="advance"]')?.focus({preventScroll:true});
-          return;
-        }
-        updateFrame(slide, action === 'advance' ? frameIndex + 1 : frameIndex - 1);
+      visual.addEventListener('click',event=>{
+        const button=event.target.closest('[data-pick], [data-go]');
+        if (!button || button.disabled) return;
+        const {pick,value,go}=button.dataset;
+        if (pick) experiments.get(slide.id)[pick]=value;
+        updateFrame(slide,go===undefined ? frameIndex : Number(go));
+        const focus=[...visual.querySelectorAll('[data-pick],[data-go]')].find(b=>
+          pick ? b.dataset.pick===pick && b.dataset.value===value : !b.dataset.pick && b.dataset.go===go);
+        (focus || stage).focus({preventScroll:true});
       });
       updateFrame(slide, Math.min(frameIndex, slide.frames.length - 1));
     }
@@ -197,15 +200,20 @@
   function updateNavigation() {
     const slide = slides[position];
     const frames = frameCount(slide);
+    $('#step').textContent = frames ? (frameIndex+1)+' / '+frames : '';
+    $('#reset').hidden = !frames;
     const previousLabel = frames && frameIndex > 0 ? 'Previous step' : 'Previous slide';
     $('#prev').disabled = position === 0;
     $('#prev').setAttribute('aria-label', previousLabel);
     $('#prev').title = previousLabel;
     let nextLabel = 'Next slide';
-    if (frameIndex + 1 < frames) nextLabel = 'Next step';
+    if (frameIndex + 1 < frames) {
+      const action = slide.frames[frameIndex+1];
+      nextLabel = typeof action === 'string' ? action : 'Next step';
+    }
     else if (position === 0) nextLabel = 'Begin chapter';
     else if (position === slides.length - 1) nextLabel = 'Contents';
-    $('#next').innerHTML = nextLabel + ' <span aria-hidden="true">→</span>';
+    $('#next').innerHTML = escape(nextLabel) + ' <span aria-hidden="true">→</span>';
   }
   function render(initialFrame = 0, keepExperiment = false) {
     leaveSlide?.();
@@ -224,8 +232,9 @@
     linkWorkbench(slide);
     document.title = slide.title + ' · Section 8 · AS 9618';
     updateNavigation();
-    $('#counter').textContent = String(position + 1).padStart(2, '0') + ' / ' + slides.length;
+    $('#counter').textContent = String(position + 1).padStart(3, '0') + ' / ' + slides.length;
     $('#unit-name').textContent = topics[slide.unit];
+    $('#unit-name').title = topics[slide.unit];
     $('#progress').innerHTML = topics.slice(1).map((_, i) => '<i class="' +
       (i + 1 < slide.unit ? 'done' : i + 1 === slide.unit ? 'current' : '') + '"></i>').join('');
     window.scrollTo(0, 0);
@@ -233,13 +242,13 @@
   }
   function openContents() {
     const list = $('#outline-list');
-    list.innerHTML = '<a class="opening-link" href="#opening">' + escape(slides[0].title) + '</a>' +
+    list.innerHTML = '<a data-page="001" class="opening-link" href="#opening">' + escape(slides[0].title) + '</a>' +
       topics.slice(1).map((topic, i) => {
         const group = slides.filter(slide => slide.unit === i + 1);
         return '<details' + (slides[position].unit === i + 1 ? ' open' : '') +
           '><summary>' + escape(topic) + '</summary><div>' +
           group.map(slide => '<a href="#' + slide.id + '"' + (slide.summary || slide.id.endsWith('-summary') || slide.kicker === 'Chapter recap' ? ' data-summary' : '') + (slide.id === slides[position].id ? ' aria-current="page"' : '') +
-            '>' + escape(slide.title) + (slide.paper ? ' <small>' + escape(papers[slide.paper].source) + '</small>' : '') +
+            ' data-page="' + String(slides.indexOf(slide)+1).padStart(3, '0') + '">' + escape(slide.title) + (slide.paper ? ' <small>' + escape(papers[slide.paper].source) + '</small>' : '') +
             '</a>').join('') + '</div></details>';
       }).join('');
     list.querySelectorAll('a').forEach(link => link.onclick = event => {
@@ -251,9 +260,15 @@
     });
     $('#summary-filter').setAttribute('aria-pressed', 'false');
     list.classList.remove('summaries-only');
+    $('#find-page').value = '';
+    list.insertAdjacentHTML('beforeend', '<p id="empty-search" hidden>No matching pages.</p>');
     outline.showModal();
     outline.scrollTop = 0;
+    const current = list.querySelector('[aria-current]');
+    if (current && current.getBoundingClientRect().bottom > outline.getBoundingClientRect().bottom)
+      current.scrollIntoView({block:'center'});
   }
+  $('#reset').onclick = () => render();
   $('#prev').onclick = () => move(-1);
   $('#next').onclick = () => move(1);
   $('#contents').onclick = openContents;
@@ -261,9 +276,29 @@
     const list = $('#outline-list');
     const filtered = list.classList.toggle('summaries-only');
     event.currentTarget.setAttribute('aria-pressed', String(filtered));
-    for (const group of list.querySelectorAll('details')) {
-      group.open = filtered || Boolean(group.querySelector('[aria-current]'));
+    matchTopics();
+  };
+  function matchTopics() {
+    const list = $('#outline-list');
+    const query = $('#find-page').value.trim().toLowerCase();
+    const summaries = list.classList.contains('summaries-only');
+    let matches = 0;
+    for (const link of list.querySelectorAll('a')) {
+      const group = link.closest('details')?.querySelector('summary').textContent || '';
+      const hit = /^\d{1,3}$/.test(query) ? Number(link.dataset.page || 1) === Number(query)
+        : (group + ' ' + link.textContent + ' ' + link.hash).toLowerCase().includes(query);
+      link.hidden = !hit || (summaries && !link.hasAttribute('data-summary'));
+      if (!link.hidden) matches++;
     }
+    for (const group of list.querySelectorAll('details')) {
+      group.hidden = !group.querySelector('a:not([hidden])');
+      group.open = !group.hidden && (!!query || summaries || !!group.querySelector('[aria-current]'));
+    }
+    $('#empty-search').hidden = matches > 0;
+  }
+  $('#find-page').oninput = matchTopics;
+  $('#find-page').onkeydown = event => {
+    if (event.key === 'Enter' && event.target.value.trim()) $('#outline-list a:not([hidden])')?.click();
   };
   for (const dialog of [outline, sourceDialog]) {
     dialog.querySelector('.close').onclick = () => dialog.close();
@@ -285,6 +320,13 @@
   });
   reader.querySelector('.close').onclick = () => reader.close();
   reader.addEventListener('close', () => $('#reader-page').removeAttribute('src'));
+  // Full-size evidence stays available without losing the current decision.
+  document.addEventListener('click', event => {
+    const a=event.target.closest('a[href^="media/"]');
+    if (!a || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    showOriginal([{src:a.getAttribute('href'),alt:a.querySelector('img')?.alt}],slides[position].title);
+  });
   const fullscreen = $('#fullscreen');
   fullscreen.hidden = !document.fullscreenEnabled;
   fullscreen.onclick = async () => {
@@ -303,6 +345,7 @@
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || outline.open || sourceDialog.open || reader.open ||
       event.target.closest('input, select, textarea, [contenteditable="true"], [role="slider"]')) return;
+    if (event.key.toLowerCase()==='c') { event.preventDefault(); openContents(); return; }
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
       move(event.key === 'ArrowRight' ? 1 : -1);
@@ -316,6 +359,9 @@
     'lesson-042':'flat-file','lesson-043':'first-nf','lesson-044':'dbms-tour',
     'lesson-045':'languages','lesson-046':'create-database','lesson-047':'select'
   }));
+  for (const [key, id] of chapterBookmarks) {
+    if (key.startsWith('s8-')) chapterBookmarks.set(key.slice(1).replaceAll('-', '.'), id);
+  }
   for (const slide of slides) if (slide.paper) chapterBookmarks.set(slide.paper.toLowerCase(), slide.id);
   function openBookmark() {
     const url = new URL(location.href);

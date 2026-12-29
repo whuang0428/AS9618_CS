@@ -51,6 +51,7 @@ try{
         document.querySelectorAll('.question,.route').forEach(el=>el.open=true);
         if(document.documentElement.scrollWidth>innerWidth+1)errors.push('exam overflow '+key);
       }
+      let pauses=0,fullLabs=0,extraLabs=0;
       for(const s of D.segments){
         for(const u of s.units){
           go('segment/'+u.id);
@@ -59,7 +60,20 @@ try{
         }
         const anchors=[...document.querySelectorAll('.segment > .pagelinks a')];
         if(anchors.length!==s.endPage-s.page+1||anchors.some((a,i)=>a.hash!=='#'+s.slides[i].id))errors.push('range '+s.id);
+        if(s.n===9){
+          const stops=[...document.querySelectorAll('.segment .script a')];
+          const walks=s.slides.filter(p=>p.kind==='walk');
+          if(!walks.every(p=>stops.some(a=>a.hash.startsWith('#'+p.id+'-')&&a.hash.replace(/-\d+$/,'')==='#'+p.id)))errors.push('pause '+s.id);
+          pauses+=stops.length;
+          const links=[...document.querySelectorAll('.route .pagelinks a')].map(a=>a.hash);
+          for(const p of walks.filter(p=>p.id.endsWith('--experiment'))){
+            if(!links.includes('#'+p.id+'--lab'))errors.push('lab '+p.id);
+          }
+          fullLabs+=links.filter(h=>h.endsWith('--experiment--lab')).length;
+          extraLabs+=links.filter(h=>h.endsWith('--experiment')).length;
+        }
       }
+      if(pauses!==41||fullLabs!==11||extraLabs!==7)errors.push('section 9 links '+[pauses,fullLabs,extraLabs]);
       return {links:[...links],errors};
     });
     failures.push(...metrics.errors);
@@ -117,9 +131,13 @@ try{
   }
 }finally{await browser.close();}
 const docs=new Map();
+const walks=new Map(JSON.parse(await readFile(join(root,formal?'web/course-v3':'','section-9/pages.json'),'utf8'))
+  .filter(p=>p.kind==='walk').map(p=>[p.id,p.steps]));
 for(const href of links){
   const p=fileURLToPath(href),id=new URL(href).hash.slice(1);
   if(!docs.has(p))docs.set(p,await readFile(p,'utf8'));
+  const stop=id.match(/^(s9-u\d+[^/]*?)-(\d+)$/);
+  if(stop&&Number(stop[2])>1&&Number(stop[2])<=walks.get(stop[1])&&docs.get(p).includes('id="'+stop[1]+'"'))continue;
   if(!docs.get(p).includes('id="'+id+'"'))failures.push('missing '+href);
 }
 console.log(JSON.stringify({output,links:links.size,results,failures:failures.slice(0,8)}));

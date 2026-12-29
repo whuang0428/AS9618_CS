@@ -787,5 +787,126 @@
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
+  },
+  {
+    "id": "s9-u04--experiment--lab",
+    "group": "s9-u04",
+    "lesson": 52,
+    "phase": "Try it",
+    "title": "Input, assignment and output",
+    "kind": "experiment",
+    "from": "s9-u04--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u06--experiment--lab",
+    "group": "s9-u06",
+    "lesson": 53,
+    "phase": "Try it",
+    "title": "Selection with IF and ELSE",
+    "kind": "experiment",
+    "from": "s9-u06--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u08--experiment--lab",
+    "group": "s9-u08",
+    "lesson": 56,
+    "phase": "Try it",
+    "title": "AND, OR and NOT in compound conditions",
+    "kind": "experiment",
+    "from": "s9-u08--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u10--experiment--lab",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Try it",
+    "title": "FOR loops and running totals",
+    "kind": "experiment",
+    "from": "s9-u10--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u11--experiment--lab",
+    "group": "s9-u10",
+    "lesson": 53,
+    "phase": "Try it",
+    "title": "Conditional accumulation",
+    "kind": "experiment",
+    "from": "s9-u11--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u12--experiment--lab",
+    "group": "s9-u12",
+    "lesson": 53,
+    "phase": "Try it",
+    "title": "WHILE and sentinel values",
+    "kind": "experiment",
+    "from": "s9-u12--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u13--experiment--lab",
+    "group": "s9-u12",
+    "lesson": 53,
+    "phase": "Try it",
+    "title": "REPEAT and the stopping condition",
+    "kind": "experiment",
+    "from": "s9-u13--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u14--experiment--lab",
+    "group": "s9-u14",
+    "lesson": 54,
+    "phase": "Try it",
+    "title": "Translating between algorithm representations",
+    "kind": "experiment",
+    "from": "s9-u14--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u16--experiment--lab",
+    "group": "s9-u16",
+    "lesson": 50,
+    "phase": "Try it",
+    "title": "Decomposition into program modules",
+    "kind": "experiment",
+    "from": "s9-u16--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u17--experiment--lab",
+    "group": "s9-u17",
+    "lesson": 55,
+    "phase": "Try it",
+    "title": "Stepwise refinement",
+    "kind": "experiment",
+    "from": "s9-u17--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "s9-u18--experiment--lab",
+    "group": "s9-u18",
+    "lesson": 57,
+    "phase": "Try it",
+    "title": "Tracing a complete transaction",
+    "kind": "experiment",
+    "from": "s9-u18--experiment",
+    "steps": 1,
+    "originalSteps": []
   }
 ]

@@ -11,9 +11,9 @@ test('Published trace controls stay in step with deck navigation, replay, edits 
   skip: !driver && 'Set AS9618_PLAYWRIGHT_MODULE to test offline Chrome.',
   timeout:120000
 }, async () => {
-  const browser = await createRequire(import.meta.url)(driver).chromium.launch({channel:'chrome'});
   const report = process.env.AS9618_LAB_REPORT ? await mkdtemp(join(tmpdir(),'p2-views-')) : null;
   if (report) console.log('Layout evidence',report);
+  const browser = await createRequire(import.meta.url)(driver).chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
   try {
     for (const [width,height] of [[1280,720],[390,844]]) {
       const page = await browser.newPage({viewport:{width,height},offline:true});
@@ -24,7 +24,15 @@ test('Published trace controls stay in step with deck navigation, replay, edits 
         const base = new URL(root+'/section-'+n+'/index.html', import.meta.url);
         const id = group+'--experiment';
         await page.goto(base.href+'#'+id);
-        const panel = page.locator('#'+id+'.active .p2-lab');
+        const labId = n===9 ? id+'--lab' : id;
+        if(n===9) {
+          const walk=page.locator('#'+id+'.walk.active');
+          await walk.waitFor({state:'visible'});
+          await page.locator('#next').click();
+          assert.equal(await walk.locator('.step select').inputValue(),'1');
+          await walk.locator('.labLink[href="#'+labId+'"]').click();
+        }
+        const panel = page.locator('#'+labId+'.active .p2-lab');
         await panel.waitFor({state:'visible'});
         return panel;
       };
@@ -50,11 +58,22 @@ test('Published trace controls stay in step with deck navigation, replay, edits 
       await panel.locator('.s9-lab-flow svg').waitFor({state:'visible'});
       await page.keyboard.press('ArrowRight');
       assert.match(await panel.locator('[role=status]').innerText(),/Step 4 /);
+      await page.locator('#return').click();
+      assert.equal(await page.locator('#s9-u14--experiment.active .step select').inputValue(),'1');
+      await page.locator('.active .labLink').click();
+      assert.match(await panel.locator('[role=status]').innerText(),/Step 4 /);
+      // When Return is visible on phones, the lab itself owns the reset button.
+      const reset=width===390?panel.locator('[data-s9-action=reset]'):page.locator('#reset');
+      await reset.click();
+      assert.equal(await panel.locator('[data-s9-role=output]').isVisible(),false);
+      assert.ok(await panel.locator('[data-s9-action=previous]').isDisabled());
       panel = await open(9,'s9-u18');
       await panel.locator('[data-s9-action=payment-less]').click();
       await panel.evaluate(el => {while (window.p2LabStep(1)) {}});
       assert.match(await panel.locator('.s9-output-console').innerText(),/insufficient/i);
       await shot('ticket');
+      await page.locator('#next').click();
+      assert.equal(await page.locator('#s9-u18--experiment.active .step select').inputValue(),'1');
       const step10 = async count => panel.evaluate((_,count)=>{
         for(let i=0;i<count;i++) if(!window.p2LabStep(1)) throw Error('Trace stopped at '+i);
       },count);

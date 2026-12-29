@@ -1,0 +1,115 @@
+/* Shared stage for the library, the order book and the SQL demonstrations. */
+:root { --mono:ui-monospace,"SFMono-Regular",Menlo,monospace; --rust:#a44824; --teal:#176964; --rule:#b0c4bc; }
+#stage { max-width:1580px; padding-block:clamp(15px,2.6vh,40px); }
+#stage:focus {outline:none}
+.cover {grid-template-columns: .92fr 1.3fr;gap:4.5vw}
+.cover-copy {padding:0}
+.cover-copy h1 {font-size:clamp(56px,min(6.6vw,11.6vh),108px); margin:.18em 0 .24em;}
+.cover-copy p {font-size:clamp(18px,1.6vw,25px);line-height:1.36;max-width:31ch}
+.starts {margin-top:1.15em;font-size:clamp(16px,min(1.5vw,2.75vh),24px)}
+.starts a { display:flex;align-items:center;gap:1em;padding:.56em .1em;border-top:1px solid var(--line);color:var(--pine);font-weight:600;text-decoration:none }
+.starts a:after { content:'↗'; margin-left:auto;font-weight:400 }
+.starts a:hover {color:var(--rust);background:#ecf0e5}
+.starts b {color:var(--rust);font:600 .79em var(--mono)}
+.workstation img {max-height:60vh;object-fit:cover;object-position:50% 46%;border:0}
+.workstation figcaption {font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--teal)}
+.workstation figcaption strong {color:var(--rust)}
+.controls {gap:12px}
+.controls .nav-buttons,.controls .position {flex:none}
+#unit-name {max-width:27vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.progress {flex:1 1 auto;max-width:355px;min-width:0}
+.progress i {flex:1 1 auto;width:auto;min-width:0}
+#step {color:var(--teal);font:600 14px var(--mono);white-space:nowrap}
+#step:empty, .controls [hidden], #outline-list [hidden] {display:none!important}
+#reset {padding:8px 12px;font-size:15px;min-height:40px}
+#outline {width:min(840px,96vw);max-height:91svh}
+#outline .dialog-head {padding-block:10px}
+#outline .dialog-head h2 {font:500 1.78rem Georgia,serif}
+#find-page {border-radius:5px;padding:10px 12px;flex:1 1 220px;min-width:0;color:var(--ink);background:#fffef8;border:1px solid var(--line)}
+#find-page::placeholder {color:#57665e}
+.outline-tools,.books {display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 22px}
+.outline-tools button,.books a {padding:9px 12px}
+.books {border-bottom:1px solid var(--line);padding-top:0}
+.books b {margin-right:auto}
+.books a {text-decoration:none;color:var(--pine);font:600 15px var(--mono);border-bottom:1px solid var(--rule)}
+.books a:hover {background:#e5eed7}
+#outline-list details summary {color:var(--pine)}
+#outline-list a[data-page] {padding-left:3.7em;position:relative}
+#outline-list a[data-page]::before {content:attr(data-page);position:absolute;left:10px;top:11px;font:500 .82em var(--mono);color:var(--muted)}
+#outline-list small {font-size:.85em}
+#empty-search {padding:1em 0}
+.course-links {display:flex;flex-wrap:wrap;gap:.8em 1.7em;padding:1em 1.5em;color:var(--pine);border-top:1px solid var(--line)}
+#source {width:min(1140px,95vw);max-height:94svh}
+#source .sheet {margin:auto;width:auto;max-width:100%}
+#source-sheets.enlarged .sheet {width:max(1450px,100%);max-width:none}
+#source-sheets img+img {margin-top:14px}
+#reader .dialog-head {min-height:50px}
+.lesson h1 {margin:.22em 0 .52em}
+.lesson-body {display:block}
+.visual {background:none;border:0;padding:0;overflow:visible;font-size:clamp(18px,min(1.6vw,2.8vh),26px)}
+.visual .frame {min-width:0}
+.visual .pick {display:flex;gap:.33em;align-items:center;flex-wrap:wrap;margin:.4em 0}
+.visual .pick b {font-size:.85em;color:var(--pine);margin-right:.44em}
+.visual .pick button {min-height:35px;padding:.36em .76em;font-size:max(.84em,15px);font-weight:600}
+.visual .pick button[aria-pressed=true] {color:white;border-color:var(--pine);background:var(--pine)}
+.visual .pick button[aria-pressed=false]:hover {background:#e4eed9}
+.visual table {font-variant-numeric:tabular-nums}
+.visual tbody tr:last-child > * {border-bottom-color:var(--rule)}
+.visual :is(td,th) {line-height:1.25}
+.visual .frame-note,.visual .ask {line-height:1.32}
+.notes {margin-top:.65em;color:var(--pine);font-size:clamp(17px,1.48vw,23px);line-height:1.32}
+.notes p {padding-left:0;border:0}
+.exam .question-box {border-radius:2px;border-width:0 0 1px;border-top:3px solid var(--pine)}
+#reader .close {min-height:36px}
+@media(min-width:761px) and (max-height:810px) {
+  .visual {font-size:20px}
+  .lesson h1 {font-size:clamp(33px,3.12vw,41px);margin:7px 0 18px}
+  .mast {min-height:54px}
+  .controls {min-height:58px}
+  .starts {margin-top:.85em}
+}
+@media(max-width:990px) {.cover-copy p {max-width:none}.cover {gap:3vw;grid-template-columns:1fr 1.1fr}}
+@media(max-width:760px) {
+  .cover {grid-template-columns:1fr;gap:.8em}
+  .cover-copy {display:contents}
+  .cover-copy h1 {margin:0;font-size:clamp(45px,11vw,72px)}
+  .cover-copy p {font-size:17px;max-width:38ch}
+  .workstation {grid-row:3}
+  .workstation img {max-height:25svh;object-position:50% 45%}
+  .workstation figcaption {font-size:11px;padding:6px 0 0}
+  .starts {margin:0}
+  .starts a {padding:.62em .08em}
+  .starts b {font-size:.82em}
+  .visual,.notes {font-size:17px}
+  .visual .pick button {font-size:15px}
+  .visual .pick {gap:5px}
+  .visual .split {grid-template-columns:minmax(0,1fr)}
+  .visual table {overflow-wrap:anywhere}
+  #stage {padding-block:14px}
+  .controls {padding-inline:12px;gap:4px}
+  .nav-buttons {gap:6px;flex-shrink:1!important}
+  #unit-name,#reset span {display:none}
+  #counter,#step {font-size:12px;letter-spacing:-.04em}
+  #next,#prev,#reset {font-size:14px;min-width:36px;padding:7px;min-height:38px}
+  #prev {width:36px}
+  #next {max-width:36vw;gap:5px;line-height:1.12}
+  #reset {font-size:17px}
+  .mast .identity {gap:6px}
+  #outline .dialog-head h2 {font-size:1.38rem}
+  .outline-tools,.books {gap:5px;padding:9px 12px}
+  .books {padding-top:0}
+  .books a,.outline-tools button {font-size:14px;padding:7px}
+  .books b {font-size:13px}
+  #outline-list details > div {padding-left:0}
+  #outline-list summary {font-size:16px}
+  #outline-list a[data-page] {padding-left:3em;font-size:15px}
+  #outline-list a[data-page]::before {left:5px}
+  .course-links {font-size:14px;gap:10px}
+  .visual .pick b {margin-right:.15em}
+  .visual :is(td,th) {overflow-wrap:anywhere}
+}
+@media(max-width:365px) {
+  .controls {padding-inline:6px}
+  .nav-buttons {gap:4px}
+  #next {max-width:33vw}
+}

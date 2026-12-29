@@ -1,0 +1,100 @@
+/* 044–046. The live workbench runs in its own tab. These are paper predictions. */
+.st-tag { font:650 .77em/1.35 ui-monospace,Menlo,monospace; letter-spacing:.055em; color:var(--pine); text-transform:uppercase; margin-bottom:.55em; }
+.st-body,.st-q,.st-hint { margin:0; }
+.visual .st-q { font:1.2em/1.23 Georgia,serif; color:var(--pine); letter-spacing:-.012em; }
+.visual .st-hint { color:var(--muted); font-size:.88em; }
+.visual :is(.st-q,.st-body,.st-hint,.st-tag):not(:first-child) { margin-top:.57em; }
+.visual .st-notes { margin:.1em 0; padding:0; list-style:none; }
+.st-notes li { border-top:1px solid var(--line); padding:.48em 0; }
+.st-notes li:first-child { border-top:2px solid var(--pine); }
+.st-notes b,.st-pass { color:var(--pine); }
+.st-stop { color:#933717; }
+.st-choices { display:flex; gap:.12em 1.9em; flex-wrap:wrap; }
+.visual .st-grid { font-size:.94em; margin:0; }
+.visual .st-grid :is(th,td) { vertical-align:middle; overflow-wrap:anywhere; }
+.visual .st-grid i { color:#4e675a; }
+.visual .st-grid :is(td,th) mark { font-weight:650; }
+.visual .st-review th:first-child { width:18%; }
+.visual .st-grants th:first-child { width:40%; }
+.visual .st-grid + .pick { margin-top:.8em; }
+.visual .st-types :is(th,td) { padding:.36em; }
+
+/* Original workbench photographs stay accessible at their full resolution. */
+.st-crop { position:relative; width:100%; max-width:100%; }
+.st-crop > i { position:absolute; box-shadow:inset 0 0 0 3px #a95129; background:#ffcc541f; pointer-events:none; }
+.st-crop a.db-photo { width:100%; max-width:100%; }
+[data-slide=model] .st-crop { max-width:19em; }
+[data-slide=model] section + section .st-crop { max-width:13em; }
+[data-slide=schema-instance] .st-crop { max-width:19em; }
+[data-slide=schema-instance] section + section .st-crop { max-width:16em; }
+[data-slide=dictionary] .st-crop { margin-top:.15em; }
+[data-slide=dictionary-keys] .db-photo + .db-photo,[data-slide=dictionary-keys] .st-crop + .db-photo { margin-top:.45em; }
+[data-slide=constraints] .db-photo { max-width:13em; }
+[data-slide=rights] .db-photo:last-of-type { max-width:19em; }
+[data-slide=rights-results] .db-compare { margin-top:.35em; }
+[data-slide=rights-results] .st-hint { display:inline-block; }
+[data-slide=tools] .db-photo { max-width:14em; }
+[data-slide=structure-summary] .db-schema { font-size:.86em; }
+[data-slide=logical-schema] .db-schema { max-width:32em; }
+[data-slide=interface] .st-editor .capture img { width:100%; max-height:none; }
+@media(min-width:900px) {
+  [data-slide=interface] .split { grid-template-columns:minmax(0,1.95fr) minmax(0,1fr); align-items:center; }
+  [data-slide=interface] .st-editor .capture { width:100%; }
+}
+
+/* Shared clock for the live record and the independent teaching backup. */
+.st-time { font-variant-numeric:tabular-nums; font-size:.93em; }
+.st-tick { display:grid; grid-template-columns:.66fr 1.48fr 1.1fr 1fr; align-items:stretch; }
+.st-tick > * { display:flex; align-items:center; padding:.53em .32em; border-bottom:1px solid var(--line); }
+.st-tick:first-child { color:var(--pine); border-bottom:2px solid var(--pine); }
+.st-tick time { position:relative; font-family:ui-monospace,Menlo,monospace; font-size:.87em; padding-right:.65em; border-right:2px solid #a4b9a3; }
+.st-tick time::after { content:""; position:absolute; top:50%; right:-.34em; transform:translateY(-50%); background:#2c6456; width:.58em; height:.58em; border-radius:50%; }
+.st-tick span { padding-left:.75em; }
+.st-tick:not(:first-child) b:last-child { color:#714422; background:#f5ead3; }
+.st-tick.st-now > * { background:#dfedb6; }
+.st-tick.st-now time::after { background:#a74123; outline:2px solid white; }
+.st-tick.st-wait { color:#596a61; }
+.st-tick.st-wait time::after { background:var(--paper); border:1px solid #648073; }
+.st-time + .run { margin-top:.75em; }
+
+/* The menu, form and printed output illustrate three distinct developer tasks. */
+.st-menu { list-style:none; padding:0; margin:0; }
+.st-menu li { border-bottom:1px solid var(--line); display:flex; justify-content:space-between; font:1.4em/1.3 Georgia,serif; padding:.73em 0; color:var(--pine); }
+.st-form { margin:0; }
+.st-form div { display:grid; grid-template-columns:1fr 1.3fr; margin:.4em 0; align-items:center; }
+.st-form dd { background:white; margin:0; padding:.42em; border:1px solid #88a69b; }
+.st-save { display:block; padding:.38em .77em; background:var(--lime); color:var(--pine); width:fit-content; margin-left:auto; }
+.st-report { border-top:3px solid var(--pine); font:1.25em Georgia,serif; padding:.6em 0; }
+.st-report small { display:block; font:600 .7em system-ui,sans-serif; margin-top:.55em; }
+.st-card { max-width:16em; background:#e8efe4; padding:.75em 1.3em; border-radius:.62em; border-top:.53em solid var(--pine); margin:.8em 0; box-shadow:0 3px 6px #16392c1c; }
+.st-card b { display:block; font:1.35em Georgia,serif; }
+.st-card small { display:block; border-top:1px solid #a6b8a6; padding-top:.8em; margin:.9em 0 .35em; text-align:center; }
+.st-card span { display:block; letter-spacing:.13em; text-align:center; font:600 1.42em ui-monospace,Menlo,monospace; }
+.visual pre.sql.st-sql { border-radius:2px; font-size:.885em; line-height:1.43; max-width:100%; padding:.76em .84em; white-space:pre-wrap; overflow-wrap:anywhere; }
+.st-sql b { color:#d9ee90; }
+.st-sql .st-focus { background:#ffe2a7; color:#183e35; font-weight:650; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.st-sql .st-focus b { color:#783411; }
+.st-dual .split { align-items:stretch; }
+.st-dual pre.st-sql { height:100%; margin-bottom:0; }
+.st-dual + .split { margin-top:.77em; }
+
+@media(max-width:760px) {
+  .visual .st-q { font-size:1.13em; }
+  .visual .st-grid { font-size:15px; }
+  .visual .st-types { font-size:14px; }
+  .visual .st-types :is(th,td) { padding:.31em .2em; }
+  .visual pre.sql.st-sql { font-size:14px; padding:.66em; }
+  .st-tick { grid-template-columns:.76fr 1.25fr 1.07fr 1fr; font-size:14px; }
+  .st-tick > * { padding:.55em .22em; overflow-wrap:anywhere; }
+  .st-tick time { font-size:13px; }
+  .st-tick span { padding-left:.5em; }
+  .st-tick b { font-size:13px; }
+  .st-choices { gap:0; }
+  [data-slide=model] .st-crop { max-width:13.5em; }
+  [data-slide=model] section + section .st-crop { max-width:10.5em; }
+  [data-slide=schema-instance] .st-crop { max-width:16em; }
+  [data-slide=schema-instance] section + section .st-crop { max-width:12em; }
+  [data-slide=interface] .st-editor .capture { max-width:17em; }
+  [data-slide=structure-summary] .db-schema { font-size:clamp(12px,3.65vw,16px); }
+  .st-card { font-size:.9em; }
+}

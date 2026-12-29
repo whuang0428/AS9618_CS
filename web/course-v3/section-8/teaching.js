@@ -66,5 +66,17 @@ window.S8 = (() => {
   const caption = (name, body) => '<h2>' + name + '</h2>' + body;
   const hit = (x, active) => active ? '<mark>' + x + '</mark>' : x;
   const {rows,sql,order1NF,orderRelations} = S8Records;
-  return { checkpoint, lab, load, read, code, split, caption, hit, rows, sql, order1NF, orderRelations, slides, section, page, summary, paper, task, table, pairs, prompt, lead, prior, at, demo, worked };
+  // One navigation sequence for predictions, evidence and decisions. An input
+  // changes the local example only. No live SQL is run while presenting.
+  function walk(id, title, labels, render) {
+    add({id, title, frames: labels, draw: (n, state = {}) => ({html:render(n,state)})});
+  }
+  function pick(key, current, options, label = '', go = 0) {
+    const buttons = Object.entries(options).map(([value,text]) =>
+      '<button type="button" data-pick="'+key+'" data-value="'+value+'" aria-pressed="'+(value===String(current))+'"'+
+      (go===null?'':' data-go="'+go+'"')+'>'+text+'</button>');
+    return '<div class="pick" role="group" aria-label="'+(label||key)+'">'+
+      (label?'<b>'+label+'</b>':'')+buttons.join('')+'</div>';
+  }
+  return { walk, pick, checkpoint, lab, load, read, code, split, caption, hit, rows, sql, order1NF, orderRelations, slides, section, page, summary, paper, task, table, pairs, prompt, lead, prior, at, demo, worked };
 })();

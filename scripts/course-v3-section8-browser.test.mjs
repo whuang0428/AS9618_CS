@@ -19,7 +19,7 @@ before(async () => {
     cpSync(new URL('../web/course-v3/' + dir, import.meta.url), join(copy, dir), { recursive: true });
   }
   const { chromium } = createRequire(import.meta.url)(browserModule);
-  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  browser = await chromium.launch({ channel: 'chrome', headless: true, chromiumSandbox: true });
 });
 after(async () => {
   await browser?.close();
@@ -73,7 +73,17 @@ async function openWorkbench(page, lesson, id, slide, tab, example) {
 
 offlineTest('vocabulary and ER controls keep their highlighting, handlers and state when enlarged and restored', async page => {
   await bookmark(page, 42, 's8-entities-and-rows', 'entities');
+  const stage = page.locator('#stage');
+  await stage.locator('[data-pick="member"][data-value="3"]').click();
+  await stage.locator('[data-pick="field"][data-value="2"]').click();
+  assert.equal(await stage.locator('.cx-focus').count(), 0);
+  for (let i=0; i<3; i++) await page.keyboard.press('ArrowRight');
+  assert.equal(await stage.locator('.cx-focus').textContent(), 'chen@school.example');
   await bookmark(page, 42, 's8-library-er', 'library-er');
+  for (let i=0; i<4; i++) await page.locator('#next').click();
+  await stage.locator('[data-pick="edge"][data-value="3"]').click();
+  assert.match(await stage.innerText(), /Copy.BookID may repeat. Fork at Copy/);
+  assert.deepEqual(await stage.locator('.cx-matches tbody td:last-child').allTextContents(), ['101','102']);
   await page.locator('#stage a[href$="#s8-library-er"]').click();
   await page.frameLocator('#reader-page').locator('#s8-library-er').waitFor();
   const reading = page.frames().find(frame => frame.url().endsWith('/reading/lesson-042/index.html#s8-library-er'));
@@ -123,6 +133,8 @@ offlineTest('vocabulary and ER controls keep their highlighting, handlers and st
   }
   await page.locator('#reader .close').click();
   assert.equal(await page.locator('#stage').getAttribute('data-slide'), 'library-er');
+  assert.equal(await stage.getAttribute('data-frame'), '4');
+  assert.equal(await stage.locator('[data-pick="edge"][aria-pressed="true"]').getAttribute('data-value'), '3');
 });
 
 offlineTest('the schema form and its supplied SQL refer to the same Note attribute', async page => {

@@ -11,6 +11,11 @@
   <link rel="stylesheet" href="flat-file.css">
   <link rel="stylesheet" href="dbms-lesson.css">
   <link rel="stylesheet" href="papers.css">
+  <link rel="stylesheet" href="classroom.css">
+  <link rel="stylesheet" href="concepts.css">
+  <link rel="stylesheet" href="normalisation.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="queries.css">
   <noscript><style>
     .mast nav, #stage, .controls { display: none; }
     .fallback { padding: var(--pad); font-size: 1.2rem; line-height: 1.5; }
@@ -50,16 +55,22 @@
     <div class="position"><span id="counter"></span><span id="unit-name"></span></div>
     <div class="progress" id="progress" aria-hidden="true"></div>
     <div class="nav-buttons">
+      <span id="step" aria-live="polite"></span>
+      <button id="reset" hidden title="Reset activity" aria-label="Reset activity">↺ <span>Reset</span></button>
       <button id="prev" class="icon-button" aria-label="Previous slide" title="Previous slide">←</button>
       <button id="next" class="primary">Next slide <span aria-hidden="true">→</span></button>
     </div>
   </footer>
   <dialog id="outline" aria-labelledby="outline-heading">
     <header class="dialog-head"><h2 id="outline-heading">Chapter contents</h2><button class="close" aria-label="Close contents">×</button></header>
-    <div class="outline-tools"><a class="reading" href="reading/lesson-042/index.html">Full reading &amp; practice</a> <a href="checks.html" target="_blank" rel="noopener">Independent checks ↗</a>　<button id="summary-filter" aria-pressed="false" aria-controls="outline-list">Summaries only</button></div>
+    <div class="outline-tools">
+      <input id="find-page" type="search" aria-label="Search pages" placeholder="Find a topic, page number or paper">
+      <button id="summary-filter" aria-pressed="false" aria-controls="outline-list">Summaries only</button>
+    </div>
+    <nav class="books" aria-label="Read and print"><b>Read &amp; print</b><a href="reading/lesson-042/index.html?view=reading">042</a><a href="reading/lesson-043/index.html?view=reading">043</a><a href="reading/lesson-044/index.html?view=reading">044</a><a href="reading/lesson-045/index.html?view=reading">045</a><a href="reading/lesson-046/index.html?view=reading">046</a><a href="reading/lesson-047/index.html?view=reading">047</a></nav>
     <div id="outline-list"></div>
     <nav class="course-links" aria-label="Additional chapter materials">
-      <a href="reading/labs.html">Eight paper models</a> <a href="reading/lesson-047/index.html#practice">SQL homework</a><a href="media/library-desk.png" target="_blank" rel="noopener">Library illustration ↗</a>
+      <a href="reading/labs.html">Eight experiments</a><a href="checks.html" target="_blank" rel="noopener">Independent checks ↗</a><a href="reading/lesson-047/index.html#practice">SQL homework</a>
     </nav>
   </dialog>
   <dialog id="source" aria-labelledby="source-heading">

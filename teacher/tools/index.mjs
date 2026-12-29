@@ -10,7 +10,12 @@ const require=createRequire(import.meta.url);
 global.window=global;
 global.teacherSegments=[];
 global.teacherFindings=[];
-for (const file of ['course-data','lessons-1-3','lessons-4-5','lessons-6-8','lesson-48','checks','model']) require('../'+file+'.js');
+global.teacherNotes={};
+const noteSections=[1,2,3,4,5,6,7,8,48];
+const html=readFileSync(path('index.html'),'utf8');
+const noteFiles=[...html.split('src="model.js"')[0].matchAll(/src="(notes-\d+)\.js"/g)].map(m=>m[1]);
+assert.deepEqual(noteFiles,noteSections.map(s=>'notes-'+s));
+for (const file of ['course-data','lessons-1-3','lessons-4-5','lessons-6-8','lesson-48','checks',...noteFiles,'model']) require('../'+file+'.js');
 const {pages,goals,segments,bySlide,findings,lessons,review}=global.guide;
 const {hash}=global.teacherCourse;
 assert.equal(createHash('sha256').update(readFileSync(path('../scripts/course-v3-contract.json'))).digest('hex'),hash);
@@ -23,8 +28,34 @@ assert.equal(goals.length,328);
 assert.equal(goals.filter(g=>g.check).length,45);
 assert.equal(pages.filter(p=>p.summary).length,130);
 assert.equal(pages.filter(p=>p.question).length,255);
-assert.equal(pages.reduce((n,p)=>n+p.steps.length+(p.question?2:0),0),2353);
+assert.equal(pages.reduce((n,p)=>n+p.steps.length+(p.question?2:0),0),2524);
+assert.equal(pages.filter(p=>p.s===8).reduce((n,p)=>n+p.steps.length,0),409);
 assert.equal(review.length,36);
+// Validate handwritten notes against the original teaching pages, independently of the UI.
+const bodies=new Set();
+const reviewPage=readFileSync(path('../'+lessons[48].entry),'utf8');
+const reviewHeadings=[...reviewPage.split('id="summary"')[1].matchAll(/<article><h3>([^<]+)<\/h3>/g)].map(m=>m[1]);
+assert.deepEqual(reviewHeadings,lessons[48].segments.map(seg=>seg.notes[1].page.title));
+for(const s of noteSections){
+  const isReview=s===48;
+  const ids=isReview?['unit-','summary-'].flatMap(prefix=>lessons[48].segments.map(seg=>prefix+seg.part)):
+    pages.filter(p=>p.s===s&&p.n!==1&&!p.question).map(p=>p.id);
+  const file=readFileSync(path('notes-'+s+'.js'),'utf8');
+  const keys=[...file.matchAll(/^\s*['"]([\w-]+)['"]\s*:/gm)].map(m=>m[1]);
+  assert.deepEqual(keys,ids,'Missing, duplicate or misplaced page in notes-'+s);
+  assert.deepEqual(Object.keys(teacherNotes[s]),ids);
+  const entries=segments.filter(seg=>isReview?seg.l===48:seg.s===s).flatMap(seg=>seg.notes);
+  assert.deepEqual(entries.map(e=>e.page.id).sort(),[...ids].sort());
+  for(const {page,note} of entries){
+    const key=s+'/'+page.id;
+    if(isReview)assert.ok(reviewPage.includes('id="'+page.href.split('#')[1]+'"'),key);
+    assert.ok(Array.isArray(note)&&note.length===4&&note.every(v=>typeof v==='string'&&/\p{Script=Han}/u.test(v)),key);
+    const body=note.slice(1).join('\n');
+    assert.ok(!bodies.has(body),'Repeated teaching notes at '+key);
+    bodies.add(body);
+  }
+}
+console.log('Paper 1 verified',bodies.size,'Chinese notes including 8 review units and 8 summaries.');
 assert.equal(goals.filter(g=>g.tasks.length).length,285);
 const checks=JSON.parse(readFileSync(path('../scripts/curriculum/independent-checks.json')));
 assert.equal(checks.length,68);

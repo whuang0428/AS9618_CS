@@ -134,15 +134,19 @@ window.guide = (() => {
     "7/translation": "可切换词语局部与完整站牌。核对 OCR 漏字后再试听输出。",
     "7/speech": "语音命令的结果显示车站平面图。区分识别文字、执行命令和显示地图。",
     "7/faces": "同一示意人物先定位再比较特征，允许找不到匹配。简化规则仅用于说明概念。",
-    "8/flat-file": "先比较借阅单 201、202，再展开纸面八行。区分纸面扩充样本与五行起始库。",
-    "8/library-er": "关系线逐条高亮，配对实际字段和值，最后用外键解释连接。",
+    "8/flat-file": "先比较 201、202，再展开八行，切换 Asha 与 Ben 追踪邮箱。带星号的三行不在起始库中。",
+    "8/library-er": "按业务规则逐条画线，核对实际主外键和值。画完选 Card，用 MemberID 同时作主键、外键解释两端单线。",
+    "8/second-nf": "先移走商品和现价，再移走订单的顾客资料。用两张订单买同一款笔的数量差异检查 Qty 为什么留下。",
     "8/nf-journey": "固定订单 501 逐步核对拆分前后值，可用 Whole journey 回顾全过程。",
-    "8/judge-3nf": "给出关系和业务规则，先写首个不满足条件的依赖，再逐行核对。",
-    "8/rights-lab": "先看初始权限与练习副本提示。已有操作进度时先在纸上分析，避免覆盖。",
-    "8/build": "进入实验前核实库和表的初始行数，先检查状态再运行语句。",
-    "8/null-aggregate": "逐行判断取值是否参与平均。分开计数所有行、非空项和数值零。",
-    "8/combine-trace": "结果保留 MemberID、MemberName、LoanCount、TotalFee。两组筛选查实库，同额样例单独在纸上按编号升序。",
-    "8/review": "按课号和主题直达选做题，原有课件顺序与锚点保留。",
+    "8/judge-3nf": "每次给一张表和业务规则。先选首个违反的范式或 None，再展开理由。",
+    "8/rights-lab": "第 73 页先在纸上预测。用第 75 页已恢复的练习库测试权限，完成后再从同一备份恢复，核对原始授权与借阅 203。",
+    "8/build": "对照 librarybuild 的三个阶段，先检查空库，再建五张空表，最后载入并运行初始记录。已有进度时只走纸面。",
+    "8/aggregates": "逐行更新和、计数与平均。停在 204 的费用 0，比较金额不变时分母如何从 3 变成 4。",
+    "8/null-aggregate": "在单独的 Task 纸表试 NULL 和 0。三行不变，有值记录由两项变三项，均值由 3 变 2。",
+    "8/combine-trace": "切换 FALSE、TRUE，分别追到四列输出。选 Equal totals 只改纸面费用，合计相同再按会员号升序。",
+    "8/comma": "在配对表逐项核对会员号，再筛选 8A。省略匹配条件后，请学生数出多出的六对错误组合。",
+    "8/join-summary": "先核对 ON 和 WHERE 中的会员号，再看借阅清单。Chen 被组别条件排除，Dara 没有配对行。",
+    "8/review": "先用起始数据解释 Asha 的未还借阅，再写双表查询。分两步核对记录与 SQL，按课号选练习或回看末尾四组题。",
     "4/indexed-register-flow": "保留逐寄存器传送，在阶段跳转处预测下一个读数。",
     "5/interpreter-loop": "保留两条循环路径，对照三个 Test 跳转点，先填执行次数。",
     "6/block-parity-build": "每次只看一行或一列。跳到列校验前，先算出最后的奇偶校验字节。",
@@ -172,6 +176,17 @@ window.guide = (() => {
       if(p.question) current.questions.push(p);
       p.seg=current;
     }
+  }
+  // Keep the handwritten notes separate from the generated English slide snapshot.
+  for (const seg of segments) {
+    const {l,s,part}=seg;
+    const chapter=window.teacherNotes[l===48?48:s];
+    // Lesson 048 is one continuous document with eight units and a shared summary.
+    const entries=l===48 ? [
+      {id:'unit-'+part, title:chapters[part][1], label:'单元 '+part, type:'复习讲解', href:'../'+lessons[l].entry+'#unit-'+part},
+      {id:'summary-'+part, title:chapters[part][1], label:'小结 '+part, type:'全课总结', href:'../'+lessons[l].entry+'#summary', summary:true}
+    ] : seg.pages.filter(p=>!p.question && p.n>1);
+    seg.notes=entries.map(page=>({page, note:chapter?.[page.id]}));
   }
   // Keep the project's original evidence distinct from supplemental teacher evidence.
   const goals=Object.entries(objectives).map(([id,description])=>{

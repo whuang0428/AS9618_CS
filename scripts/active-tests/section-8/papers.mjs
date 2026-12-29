@@ -91,7 +91,7 @@ test('the eight complete SQL answers run in an isolated in-memory copy of the of
   for (const name of files) cpSync(new URL(name,root),join(copy,name));
   const entry = join(copy,'answers.html');
   writeFileSync(entry,files.map(file => '<script src="' + file + '"></script>').join(''));
-  const browser = await chromium.launch({ channel:'chrome', headless:true });
+  const browser = await chromium.launch({ channel:'chrome', headless:true, chromiumSandbox:true });
   try {
     const page = await browser.newPage({ offline:true });
     await page.goto(pathToFileURL(entry).href);

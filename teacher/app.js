@@ -16,13 +16,14 @@
   const chapterOptions=(s,includeReview=false)=>options([['','全部章节'],...chapters.slice(1,includeReview?10:9).map(([name],i)=>[i+1,(i===8?'':pad(i+1)+' ')+name])],s);
   const match=(v,t)=>String(v).toLowerCase().includes(String(t).trim().toLowerCase());
   const printButton=(type,key,title)=>`<button class="btn print" data-print="${type}" data-key="${key}">${title}</button>`;
-  const expandPrint=`<label class="answers"><input type="checkbox" id="print-questions"> 加印逐题讲评</label>`;
+  const expandPrint=`<label class="answers"><input type="checkbox" id="print-notes"> 加印逐页详解</label>
+    <label class="answers"><input type="checkbox" id="print-questions"> 加印逐题讲评</label>`;
   const search=(label,placeholder)=>`<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="${label}" placeholder="${placeholder}" id="query" autocomplete="off"></label>`;
   const intro=(kind,name,text)=>`<header class="intro"><div class="eyebrow">${kind}</div><h1>${name}</h1><p>${text}</p></header>`;
   const empty=`<p class="empty">没有符合条件的记录。请缩短关键词或调整筛选条件。</p>`;
   const types=['讲解','分步演示','知识总结','真题','自拟题','章首页'];
   const indexText=lessons.map(item=>item&&[num(item.l),item.name,sectionName(item.s),'第'+item.s+'章',chapters[item.s].join(' '),
-    ...item.segments.flatMap(x=>[x.title,x.goal,x.ask]),...item.pages.flatMap(p=>[p.title,p.id,...p.goals,p.question?.code,p.question?.source]),
+    ...item.segments.flatMap(x=>[x.title,x.goal,x.ask,...x.notes.map(n=>n.note?.[0])]),...item.pages.flatMap(p=>[p.title,p.id,...p.goals,p.question?.code,p.question?.source]),
     ...goals.filter(g=>g.teaching.some(p=>p.l===item.l)).map(g=>g.description),...(item.l===48?review.map(q=>q.id):[])].join(' '));
 
   // The drawing is inline so a teacher can work without a network or a font service.
@@ -102,6 +103,34 @@
       ${q.diagram?`<p>含图示，请在英文页打开完整范答。${outside(href,'回原页')}</p>`:''}</div>`;
   };
   const definition=(key,value)=>`<div class="fact"><dt>${key}</dt><dd>${esc(value)}</dd></div>`;
+  function slideNote({page,note},print=false) {
+    const number=page.label||'p.'+page.n;
+    const title=`<span class="note-number">${number}</span><span lang="en">${esc(page.title)}</span>`;
+    if(!Array.isArray(note))return print?'':`<div class="note-link">${toPage(page,number+' '+page.title)} <small>${esc(note?.skip||'暂无中文详解')}</small></div>`;
+    const [topic,concept,walkthrough,coaching]=note;
+    const body=`<dl class="note-body">${definition('原理与讲法',concept)}${definition(page.summary?'归纳与辨析':'课堂演示',walkthrough)}${definition('教学提示',coaching)}</dl>`;
+    if(print)return `<article class="printed-note" data-note="${esc(page.id)}"><h3>${title}</h3><h4>${esc(topic)}</h4>${body}</article>`;
+    const steps=page.steps?.length>1?`<details class="note-steps"><summary>对照英文演示摘录 · ${page.steps.length} 步</summary>
+      <ol class="extract">${page.steps.map(step=>`<li lang="en">${esc(step||'本步请对照原图。')}</li>`).join('')}</ol></details>`:'';
+    return `<div class="note-row"><details class="slide-note" data-note="${esc(page.id)}">
+      <summary><span class="note-heading">${title}</span><span class="note-topic">${esc(topic)}</span></summary>
+      ${body}${steps}</details><a class="note-open" href="${esc(page.href)}" target="_blank" rel="noopener"
+        aria-label="英文课件 ${number} ${esc(page.title)}">英文课件 <span aria-hidden="true">↗</span></a></div>`;
+  }
+  function noteAppendix(scope) {
+    const summaries=[];
+    const html=scope.map(seg=>{
+      const items=seg.notes.map(entry=>{
+        const item=slideNote(entry,true);
+        if(seg.l!==48||!entry.page.summary)return item;
+        summaries.push(item);
+        return '';
+      }).join('');
+      return items?`<h2>${num(seg.l)} · ${pad(seg.part)}　${esc(seg.title)}</h2>${items}`:'';
+    }).join('');
+    const end=summaries.length?'<h2>048 · 全课总结</h2>'+summaries.join(''):'';
+    return html?`<section class="appendix note-appendix"><h1>逐页详解 · ${sectionName(scope[0].s)}</h1>${html}${end}</section>`:'';
+  }
   function questions(seg,print=false) {
     return seg.questions.map(p=>{
       if(print)return marking(p);
@@ -112,14 +141,13 @@
   function plan(seg,print=false) {
     const {l,s,part}=seg, lesson=lessons[l];
     const direct=seg.pages.find(p=>p.id===seg.id);
-    const entry=direct?.href||'../'+lesson.entry+'#visual-and-core';
+    const entry=direct?.href||seg.notes[0].page.href;
     const label=direct?'p.'+ranges(seg.pages):'复习单元 '+part;
 
     const next=segments[seg.index+1];
     const handoff=next?
       `<div class="fact"><dt>下次衔接</dt><dd><a href="${route(next)}">${num(next.l)} · ${esc(next.title)}</a>　${esc(next.lead)}</dd></div>`:
       '<div class="fact"><dt>复习安排</dt><dd>按失分题回到“目标核对”，隔次换数据独立重做。先对照评分要点，再核对英文表达。</dd></div>';
-    const starters=seg.pages.filter(p=>!p.question&&p.n>1);
     const extras=goals.filter(g=>g.check&&g.teaching.at(-1).seg===seg);
     const head=`<div class="segment-top"><span>第 ${num(l)} 课　/　${pad(part)}　·　${label}</span>
       ${print?`<span>${lesson.name}</span>`:printButton('part',seg.index,'打印本段')}</div>
@@ -134,7 +162,8 @@
       ${print?'':`<div class="actions">${outside(entry,direct?'打开 p.'+direct.n+' 英文课件':'打开综合复习','btn solid')}
         ${direct?`<a href="#audit/${s}/${direct.id}">本页审查</a>
           ${outside('../web/course-v3/section-'+s+'/checks.html#lesson-'+num(l),'本课英文检查单')}`:outside('../'+lesson.entry+'#practice','打开复习题')}</div>
-        ${starters.length?`<details class="compact"><summary>逐页入口 · ${starters.length} 张讲解与总结</summary><div class="pagelinks">${starters.map(p=>toPage(p)).join('')}</div></details>`:''}`}
+        <section class="note-list"><h3>逐页详解 <small>点击标题展开中文讲解</small></h3>
+          ${seg.notes.map(entry=>slideNote(entry)).join('')}</section>`}
       <div class="talk"><h3>师生问答</h3><dl>${definition('提问',seg.ask)}${definition('预期回答',seg.expect)}${definition('追问',seg.follow)}</dl></div>
       <dl>${definition('纠正常错',seg.trap)}</dl>
       <div class="test"><h3>独立检查 <small>教师自拟 · 先纸笔作答</small></h3><p lang="en">${esc(seg.test)}</p>
@@ -338,7 +367,8 @@
           ${extras.map(g=>`<div class="marking"><b>${g.id} · ${esc(g.description)}</b>${checkHTML(g)}</div>`).join('')}`;
       }).join('');
     }
-    $('#sheets').innerHTML=scope.map(seg=>plan(seg,true)).join('')+(appendix?
+    const notes=$('#print-notes').checked?noteAppendix(scope):'';
+    $('#sheets').innerHTML=scope.map(seg=>plan(seg,true)).join('')+notes+(appendix?
       `<section class="appendix"><h1>逐题讲评 · 教师用</h1><p>请配合英文课件中的原题、表格与图示使用。分值依原页标记，教师自拟题单独计分。</p>${appendix}</section>`:'');
     document.body.classList.add('printing');
     window.print();

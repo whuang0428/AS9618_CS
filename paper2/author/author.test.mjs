@@ -135,8 +135,10 @@ test('Sections 9 and 10 keep one cell per heading in classroom examples',async()
 
 test('The flowchart key shows examples inside the symbols before the temperature trace', async()=>{
   const {html}=prepareChapter(await load(9));
-  const key=html.split('id="s9-u07"')[1].split('</section>')[0];
-  const graphic=key.split('<svg')[1].split('</svg>')[0];
+  const key=html.split('id="s9-u07"')[1].split('<section class="slide ')[0];
+  const symbols=key.match(/<svg class="c9-flow"[\s\S]*?<\/svg>/g);
+  assert.equal(symbols.length,5);
+  const graphic=symbols.join('');
   for(const text of ['START','INPUT Temperature','Cm ← Metres * 100','Temperature &lt; 0']){
     assert.ok(graphic.includes('>'+text+'</text>'),text);
   }

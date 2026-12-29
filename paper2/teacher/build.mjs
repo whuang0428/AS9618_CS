@@ -1,4 +1,5 @@
 import {scoring} from '../author/construction.mjs';
+import section9 from '../player/section9/lesson.js';
 // The classroom and the teacher site share stable slide ids. Nothing here is
 // requested at runtime by a student page, including the Chinese answer keys.
 import {readFile, writeFile, mkdir, copyFile} from 'node:fs/promises';
@@ -29,6 +30,20 @@ async function notes() {
     }
   }
   return {lessons,topics};
+}
+// The page links start a demonstration. A stop in the teaching script opens
+// the stated step with the default inputs, just like the classroom selector.
+function teachingStops(c,s,teach){
+  const links={};
+  const seen=new Set();
+  for(const [label,p,k] of teach.matchAll(/第 (\d+) 页第 (\d+) 步/g)){
+    const slide=s.slides[Number(p)-s.page],page=c.pages[Number(p)-1];
+    requireRow(page?.kind==='walk'&&slide?.id===page.id&&Number(k)>1&&Number(k)<=page.steps,s.id+' · '+label);
+    links[label]=section9.stepId(page.id,Number(k));
+    seen.add(page.id);
+  }
+  requireRow(s.slides.every(p=>p.kind!=='walk'||seen.has(p.id)),s.id+' · 演示暂停点');
+  return links;
 }
 export async function buildTeacher({root,out,chapters,formal=false}) {
   const {lessons,topics}=await notes();
@@ -76,7 +91,16 @@ export async function buildTeacher({root,out,chapters,formal=false}) {
       requireRow(note?.lesson===lesson&&page>0&&endPage===page+slides.length-1&&slides[0]?.id===id,id);
       const exams=s.papers.map(key=>papers.get(key));
       requireRow(exams.every(Boolean)&&groups.every(g=>g.lesson===lesson&&g.summary?.title),id);
-      const units=groups.map(g=>({id:g.id,title:g.summary.title,extras:g.extras}));
+      if(n===9)note.stops=teachingStops(c,s,note.teach);
+      const units=groups.map(g=>{
+        const extras=[...g.extras];
+        const origin=g.id+'--experiment';
+        if(n===9&&slides.some(p=>p.kind==='walk'&&p.id===origin)){
+          requireRow(c.support.some(p=>p.id===origin+'--lab'&&p.kind==='experiment'&&p.from===origin),origin+' · 完整实验');
+          extras.push('experiment--lab');
+        }
+        return {id:g.id,title:g.summary.title,extras};
+      });
       const goals=[...new Set(groups.flatMap(g=>g.objectiveIds||[]))];
       segments.push({...note,id,n,page,endPage,title,slides,units,exams,goals});
     }

@@ -3,6 +3,7 @@ import {after, test as nodeTest} from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {cpSync, rmSync, mkdtempSync, readFileSync, existsSync} from 'node:fs';
+import {createContext,runInContext} from 'node:vm';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -19,7 +20,7 @@ console.log('Offline copy and screenshots',folder);
 const sizes=[{width:1280,height:720},{width:390,height:844}];
 function chromeTest(name,fn) {
   for(const viewport of sizes) test(name+' · '+viewport.width,async()=>{
-    const browser=await chromium.launch({channel:'chrome',headless:true});
+    const browser=await chromium.launch({channel:'chrome',headless:true, chromiumSandbox:true});
     try {
       const context=await browser.newContext({viewport,offline:true,reducedMotion:'reduce',hasTouch:viewport.width===390});
       const errors=[];
@@ -35,319 +36,554 @@ function chromeTest(name,fn) {
     } finally {await browser.close();}
   });
 }
-const positions=page=>page.evaluate(()=>['opening',...S8.slides.map(x=>x.id)]);
 const shot=(page,w,id)=>page.screenshot({path:join(folder,w+'-'+id+'.png'),fullPage:true});
-chromeTest('Every slide, step and two-stage response',async(page,width)=>{
-  const ids=await positions(page);
-  for(const key of ['interface','designer','opening']){
-    await page.goto(url+'#'+key);
-    await page.locator('img').first().evaluate(img=>img.decode());
-    await shot(page,width,key);
-    assert.ok(await page.locator('body').evaluate(e=>e.scrollHeight<=innerHeight),key+' with image');
-    const [photo]=await Promise.all([
-      page.context().waitForEvent('page'),
-      page.locator('#stage img').first().click()
-    ]);
-    const file=({interface:'editor',designer:'designer',opening:'library-desk'})[key];
-    await photo.waitForURL(new URL('media/'+file+'.png',url).href);
-    await photo.locator('img').first().evaluate(img=>img.decode());
-    await photo.close();
-  }
-  await page.goto(url);
-  assert.equal(ids.length,new Set(ids).size);
-  const states=await page.evaluate(()=>{
-    const frames=[];
-    const breaks = new Set();
+const hash = async (page,id,n=0) => {
+  await page.goto(url+'#'+id+'~step='+n);
+  await page.locator('#stage[data-slide="'+id+'"][data-frame="'+n+'"]').waitFor();
+};
+const state = page=>page.evaluate(()=>{
+  const stage=document.querySelector('#stage');
+  return {id:stage.dataset.slide,step:Number(stage.dataset.frame),phase:stage.querySelector('.exam')?.dataset.phaseCurrent,
+    paths:stage.querySelectorAll('svg path').length};
+});
 
-    const current=(id,n,phase=0)=>{
-      const stage=document.querySelector('#stage');
-      const pos=stage.dataset;
-      if(pos.slide!==id||+pos.frame!==n) throw Error(id+' · wrong step '+JSON.stringify(pos));
-      const phaseNow=stage.querySelector('.exam')?.dataset.phaseCurrent;
-      if(phaseNow!==undefined&&+phaseNow!==phase) throw Error('Unexpected reveal '+id);
-      if((phase===0&&stage.querySelector('.sample'))||(phase===1&&stage.querySelector('.sample'))||
-         (phase===2&&!stage.querySelector('.sample'))) throw Error('Wrong sample '+id);
-      const bad=[...stage.querySelectorAll('.visual,pre,table,th,td,.question-box,.frame,.sample,.split section,svg')].filter(el=>
-        el.scrollWidth>el.clientWidth+2 && el.clientWidth>0 && el.tagName!=='TABLE');
-      if(!n && !phase && innerWidth<500){
-        for(const cell of stage.querySelectorAll('.visual th, .visual td')){
-          const walker=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT);
-          for(let node=walker.nextNode();node;node=walker.nextNode()){
-            for(const m of node.textContent.matchAll(/[A-Za-z0-9]+/g)){
-              const range = new Range();
-              range.setStart(node,m.index);
-              range.setEnd(node,m.index+m[0].length);
-              const boxes=range.getClientRects();
-              if(boxes.length>1 && boxes[0].top!==boxes[1].top) breaks.add(id+' '+m[0]);
-            }
-          }
-        }
-      }
-      frames.push({id,n,phase,h:document.body.scrollHeight,w:document.documentElement.scrollWidth,overflow:bad.map(el=>el.tagName+'.'+el.className+':'+el.scrollWidth+'>'+el.clientWidth).join()});
-    };
-    current('opening',0);
-    for(const s of S8.slides){
-      for(let n=0;n<(s.frames?.length||1);n++){
-        document.querySelector('#next').click();
-        current(s.id,n);
-      }
-      if(s.paper||s.task){
-        for(const phase of [1,2]){
-          document.querySelector('[data-phase="'+phase+'"]').click();
-          current(s.id,0,phase);
-        }
+// This check also runs without a browser. Exercise the distributed scripts, not the authoring sources.
+nodeTest('Published assets, all 149 bookmarks and the complete set of classroom choices',()=>{
+  const html=readFileSync(join(copy,'index.html'),'utf8');
+  assert.match(html,/href="classroom\.css"/);
+  assert.doesNotMatch(html,/href="preview\.css"|\bPreview\b/);
+  const sandbox=createContext({});
+  sandbox.window=sandbox;
+  for(const [,file] of html.matchAll(/<script defer src="([^"?]+\.js)(?:\?[^"]*)?"><\/script>/g)){
+    if(file!=='deck.js')runInContext(readFileSync(join(copy,file),'utf8'),sandbox,{filename:file});
+  }
+  const {slides}=sandbox.S8;
+  const count=f=>slides.filter(f).length;
+  assert.equal(new Set(['opening',...slides.map(s=>s.id)]).size,149);
+  assert.deepEqual([slides.length,count(s=>s.summary),count(s=>s.paper),count(s=>s.task)],[148,18,20,13]);
+  assert.equal(slides.reduce((total,s)=>total+(s.task?.marks||0),0),53);
+  const before=JSON.stringify(sandbox.S8Records);
+  let states=1, buttons=0;
+  for(const s of slides){
+    states+=s.frames?.length||1;
+    if(!s.frames)continue;
+    assert.ok(s.frames.every(label=>typeof label==='string'&&label.trim()),s.id);
+    const branches=new Map();
+    for(let n=0;n<s.frames.length;n++){
+      const rendered=s.draw(n,{}).html;
+      for(const [attrs] of rendered.matchAll(/<button\b[^>]*data-(?:pick|go)="[^"]+"[^>]*>/g)){
+        buttons++;
+        const [,key]=attrs.match(/data-pick="([^"]+)"/)||[];
+        const [,value]=attrs.match(/data-value="([^"]+)"/)||[];
+        const go=attrs.match(/data-go="([^"]+)"/)?.[1];
+        if(go!==undefined)assert.ok(/^\d+$/.test(go)&&Number(go)<s.frames.length,s.id+' '+attrs);
+        if(!key)continue;
+        assert.ok(value,s.id+' '+attrs);
+        if(!branches.has(key))branches.set(key,new Set());
+        branches.get(key).add(value);
       }
     }
-    if(breaks.size) frames[0].breaks=[...breaks];
-    return frames;
-  });
-  const tooHigh=new Map(),overflow=new Map();
-  for(const f of states){
-    if(f.h>(width===1280?720:844)) tooHigh.set(f.id+'-'+f.phase,Math.max(tooHigh.get(f.id+'-'+f.phase)||0,f.h));
-    if(f.overflow||f.w>width) overflow.set(f.id+'-'+f.phase,[f.w,f.overflow]);
+    // Check combinations as well as individual options, including choices introduced on later steps.
+    const choices=[...branches].reduce((states,[key,values])=>
+      states.flatMap(state=>[...values].map(v=>({...state,[key]:v}))),[{}]);
+    for(const choice of choices)for(let n=0;n<s.frames.length;n++){
+      const rendered=s.draw(n,choice).html;
+      assert.ok(rendered.trim().length>0,s.id);
+      assert.doesNotMatch(rendered,/undefined|NaN\b|\[object Object\]/,s.id+' '+JSON.stringify(choice));
+    }
   }
-  assert.deepEqual(states[0].breaks || [], [], 'A word splits across table lines');
-  assert.deepEqual([ids.length,states.length],[149,346]);
-  console.log(width,ids.length,states.length,'incl. reveals, tall pages',Object.fromEntries(tooHigh),'overflow',Object.fromEntries(overflow));
-  for(const [id,step] of Object.entries({opening:0,lookup:2,'library-er':4,'er-answer':2,'format':1,'rights':0,'order':3,'files-summary':0,'split-2nf':0,'nf-summary':0,grants:3,'interface':0,'member-definition':0,filter:3,groups:4,join:4,'combine-trace':5,'paper-e062':0,'paper-e065a':0,'paper-e8n04':0})){
-    await page.goto(url+'#'+id+'~step='+step);
-    await page.locator('#stage[data-slide="'+id+'"]').waitFor();
+  assert.deepEqual([states,buttons],[409,578]);
+  assert.equal(JSON.stringify(sandbox.S8Records),before,'Paper variants must not change the starting records');
+});
+
+chromeTest('Every slide, step, choice and two-stage response',async(page,width)=>{
+  const stats=await page.evaluate(async()=>{
+    const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+    const items=[{id:'opening'},...S8.slides],stage=one('#stage');
+    const fail=(ok,detail)=>{if(!ok)throw Error(stage.dataset.slide+' step '+stage.dataset.frame+' · '+detail);};
+    const controls=()=>all('#stage [data-pick],#stage [data-go]');
+    const go=async(id,n)=>{
+      const changed=new Promise(resolve=>addEventListener('hashchange',resolve,{once:true}));
+      location.hash=id+'~step='+n;
+      await changed;
+    };
+    const actions=[], photos=new Set();
+    let views=0, frames=0, exams=0;
+    const inspect=async(s,n,phase=null)=>{
+      views++;
+      for(const image of all('#stage img')){
+        await image.decode();
+        if(image.getClientRects().length){
+          const anchor=image.closest('a');
+          fail(image.alt&&image.naturalWidth>0&&anchor?.href===image.src,'Unlinked or unreadable evidence '+image.src);
+          photos.add(anchor.getAttribute('href'));
+        }
+      }
+      fail(stage.dataset.slide===s.id&&Number(stage.dataset.frame)===n,'Expected '+s.id+' '+n);
+      fail((one('#stage .exam')?.dataset.phaseCurrent??null)===(phase===null?null:String(phase)),'Incorrect reveal');
+      if(phase===0)fail(!one('#stage .sample,#stage [data-phase="2"],.question-box h2'),'Early answer');
+      if(phase===1)fail(one('.question-box li')&&!one('#stage .sample'),'Marking points');
+      if(phase===2)fail(one('#stage .sample')?.textContent.trim()||one('#stage .sample svg'),'Sample answer');
+      const steps=s.frames?.length;
+      fail(one('#step').textContent===(steps?(n+1)+' / '+steps:''),'Step count');
+      fail(one('#reset').hidden===!steps,'Reset state');
+      if(n+1<steps)fail(one('#next').textContent.trim().startsWith(s.frames[n+1]),'Wrong action label');
+      fail(!/undefined|NaN\b|\[object Object\]|[\u4e00-\u9fff]/.test(stage.innerText),'Placeholder or non-English text');
+      const ids=all('[id]').map(el=>el.id);
+      fail(ids.length===new Set(ids).size,'Duplicate ID');
+      fail(document.documentElement.scrollWidth<=innerWidth+1,'Page too wide');
+      if(innerWidth>=1280)fail(document.documentElement.scrollHeight<=innerHeight+1,'Page too tall');
+      for(const el of all('#stage *,#next,#step,.controls,.mast')){
+        if(el instanceof SVGTextElement&&el.getClientRects().length){
+          const b=el.getBoundingClientRect(),r=el.ownerSVGElement.getBoundingClientRect(),matrix=el.getScreenCTM();
+          if(!r.width||!b.width)continue;
+          fail(b.left>=r.left-2&&b.right<=r.right+2&&b.top>=r.top-2&&b.bottom<=r.bottom+2,'SVG edge · '+el.textContent);
+          fail(parseFloat(getComputedStyle(el).fontSize)*Math.hypot(matrix.c,matrix.d)>=11.9,'SVG too small · '+el.textContent);
+        }
+        if(!(el instanceof HTMLElement)||!el.clientWidth)continue;
+        const dx=el.scrollWidth-el.clientWidth,dy=el.scrollHeight-el.clientHeight;
+        if(dx<=2&&dy<=2)continue;
+        const css=getComputedStyle(el);
+        if(dx>2)fail(!/hidden|clip/.test(css.overflowX)&&!el.matches('.visual,pre,th,td,.question-box,.frame,.sample,.split section'),'Horizontal clipping · '+el.className);
+        if(dy>2)fail(!/hidden|clip/.test(css.overflowY),'Vertical clipping · '+el.className);
+      }
+    };
+    for(const [i,s] of items.entries()){
+      const exam=s.paper||s.task;
+      for(let n=0;n<(s.frames?.length||1);n++){
+        if(i)one('#next').click();
+        frames++;
+        await inspect(s,n,exam?0:null);
+        for(const [j,button] of controls().entries()){
+          if(button.disabled||!button.getClientRects().length)continue;
+          const {pick,value,go}=button.dataset;
+          actions.push({s,n,j,pick,value,step:go===undefined?n:Number(go)});
+        }
+      }
+      if(exam){
+        exams++;
+        for(const phase of [1,2]){
+          one('#stage [data-phase="'+phase+'"]').click();
+          await inspect(s,0,phase);
+        }
+        one('#stage [data-phase="0"]').click();
+      }
+    }
+    for(const {s,n,j,pick,value,step} of actions){
+      await go(s.id,n);
+      const button=controls()[j];
+      fail(button.dataset.pick===pick&&button.dataset.value===value,'Choice order');
+      button.click();
+      await inspect(s,step);
+      if(pick){
+        const selected=controls().find(b=>b.dataset.pick===pick&&b.dataset.value===value);
+        if(selected?.hasAttribute('aria-pressed'))fail(selected.ariaPressed==='true','Lost selection '+pick+'='+value);
+      }
+      if(step+1<s.frames.length){
+        one('#next').click();
+        await inspect(s,step+1);
+      }
+    }
+    for(const slide of items.filter(s=>s.frames)){
+      await go(slide.id,0);
+      const initial=one('#stage .visual').innerHTML;
+      await go(slide.id,slide.frames.length-1);
+      one('#reset').click();
+      fail(stage.dataset.frame==='0'&&one('#stage .visual').innerHTML===initial,'Reset changed the initial example');
+    }
+    return {frames,exams,views,choices:actions.length,photos:[...photos]};
+  });
+  assert.deepEqual([stats.frames,stats.exams,stats.choices,stats.views],[409,33,578,1586]);
+  for(const file of ['members','loans','member-design','new-field','nulls','groups','denied','allowed','error','correct'])
+    assert.ok(stats.photos.includes('media/dbms-'+file+'.png'),file);
+  console.log(width,stats.views,'states checked with',stats.choices,'choices');
+  for(const [id,step] of Object.entries({opening:0,lookup:2,'library-er':4,'er-answer':2,format:1,rights:0,order:3,'files-summary':0,'split-2nf':0,'nf-summary':0,grants:3,interface:0,'member-definition':0,filter:3,groups:4,join:4,'combine-trace':5,'paper-e062':0,'paper-e065a':0,'paper-e8n04':0})){
+    await hash(page,id,step);
     await shot(page,width,id);
   }
-  assert.equal(overflow.size,0);
-  assert.equal(tooHigh.size,0);
 });
 
-const hash = async(page,id) => {
-  await page.goto(url+'#'+id);
-  await page.waitForFunction(key=>document.getElementById('stage').dataset.slide===key,id);
-};
-chromeTest('Paper-only loans and the actual workbench illustrations',async(page,width)=>{
-  await hash(page,'flat-file');
-  assert.deepEqual(await page.locator('.ff-list tbody tr > :first-child').allTextContents(),['201','202']);
-  await page.locator('[data-action="advance"]').click();
-  const loans=await page.locator('.ff-list tbody tr').evaluateAll(list=>list.map(r=>[...r.cells].map(c=>c.textContent)));
-  assert.deepEqual(loans.map(r=>r[0]),['198*','199*','200*','201','202','203','204','205']);
-  assert.deepEqual(loans.map(r=>r[5]),['asha','ben','asha','asha','asha','ben','chen','ben'].map(n=>n+'@school.example'));
-  assert.deepEqual(await page.evaluate(()=>S8Records.rows.Loan.map(r=>r[0])),[201,202,203,204,205]);
-  await hash(page,'flat-count');
-  assert.deepEqual(await page.locator('.ff-totals tbody tr').evaluateAll(list=>list.map(r=>[...r.cells].slice(2).map(c=>Number(c.textContent)))),[[4,1,3],[3,1,2],[1,1,0]]);
-  const illustrated=await page.evaluate(()=>S8.slides.filter(s=>s.visual?.includes('db-photo')).map(s=>s.id));
-  const shown=new Set();
-  for(const key of illustrated){
-    await hash(page,key);
-    const links=page.locator('#stage .db-photo:visible');
-    for(const link of await links.all()){
-      await link.locator('img').evaluate(img=>img.decode());
-      assert.ok(await link.evaluate(el=>{
-        const rect=el.getBoundingClientRect();
-        return rect.width>0 && rect.top>=0 && rect.bottom<=innerHeight && el.href===el.querySelector('img').src;
-      }),key);
-      shown.add(await link.getAttribute('href'));
-    }
-    if(['schema-instance','dictionary','rights-results'].includes(key))await shot(page,width,key);
-    assert.equal(await page.evaluate(()=>document.body.scrollHeight<=innerHeight),true,key);
+chromeTest('Open full-size workbench evidence without losing the current decision',async(page,width)=>{
+  for(const [key,file,n] of [['opening','library-desk',0],['interface','editor',1],['designer','designer',1],
+    ['schema-instance','member-design',1],['rights-results','allowed',2],['dictionary',width<760?'fields':'metadata',2]]){
+    await hash(page,key,n);
+    const href='media/'+(n&& !['interface','designer'].includes(key)?'dbms-':'')+file+'.png';
+    const link=page.locator('#stage a[href="'+href+'"]:visible').first();
+    await link.locator('img').evaluate(img=>img.decode());
+    await link.click();
+    const image=page.locator('#source[open] img').first();
+    await image.evaluate(img=>img.decode());
+    assert.equal(await image.getAttribute('src'),href);
+    await page.click('#sheet-zoom');
+    assert.equal(await page.locator('#sheet-zoom').getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Escape');
+    await page.locator('#source').waitFor({state:'hidden'});
+    const current=await state(page);
+    assert.deepEqual([current.id,current.step],[key,n]);
+    await shot(page,width,key+'-evidence');
   }
-  for(const file of ['members','loans','member-design','new-field','nulls','groups','denied','allowed','error','correct'])assert.ok(shown.has('media/dbms-'+file+'.png'),file);
 });
-const state = page=>page.evaluate(()=>{
-  const stage=document.getElementById('stage');
-  const text=el=>el.textContent.trim().replace(/\s+/g,' ');
-  return {
-    id:stage.dataset.slide,step:Number(stage.dataset.frame),text:stage.innerText,phase:stage.querySelector('.exam')?.dataset.phaseCurrent,
-    rows:[...stage.querySelectorAll('tbody tr,tfoot tr')].filter(r=>getComputedStyle(r).visibility!=='hidden').map(r=>[...r.cells].map(text)),
-    marks:[...stage.querySelectorAll('mark')].map(text),
-    paths:stage.querySelectorAll('svg path').length,
-    count:stage.querySelector('.step-count')?.innerText,
-    value:stage.querySelector('select')?.value,
-    tie:stage.querySelector('select[name=data]')?.value === 'tie'
-  };
+
+chromeTest('Real arrow keys go through all steps in both directions without revealing answers',async page=>{
+  const route=await page.evaluate(()=>[{id:'opening'},...S8.slides].flatMap(s=>
+    Array.from({length:s.frames?.length||1},(_,n)=>[s.id,n,s.paper||s.task?'0':undefined])));
+  assert.equal(route.length,409);
+  for(const [key,steps] of [['ArrowRight',route.slice(1)],['ArrowLeft',route.slice(0,-1).reverse()]]){
+    for(const [id,n,phase] of steps){
+      await page.keyboard.press(key);
+      const actual=await state(page);
+      assert.deepEqual([actual.id,actual.step,actual.phase],[id,n,phase],key+' '+id+' '+n);
+    }
+  }
 });
-function trace(s) {
-  const {step:n,id,value:v,rows,marks}=s;
-  const loanIDs=['201','202','203','204','205'];
-  const people=['Asha','Asha','Ben','Chen','Ben'];
-  const items=[['501','C7','Amina','P1','Pen','2','3'],['501','C7','Amina','P2','Pad','5','1'],['502','C7','Amina','P1','Pen','2','2']];
-  const sales=[['501','C7','Amina'],['502','C7','Amina']];
-  const products=[['P1','Pen','2'],['P2','Pad','5']];
-  const orderLines=[['501','P1','3'],['501','P2','1'],['502','P1','2']];
-  const customer=[['C7','Amina']];
-  const orders=[['501','C7'],['502','C7']];
-  const reveal=(records,step)=>records.map(r=>step<=n?r:r.map(()=>'—'));
-  const expected=(actual,answer)=>assert.deepEqual(actual,answer,id+' · '+v+' · '+n);
-  const results=(i,j)=>rows.slice(i,j).map(r=>r.at(-1));
-  const shown=(items,limit=n)=>items.map((v,i)=>i<limit?v:'—');
-  const text=part=>assert.ok(s.text.includes(part),id+' '+n+' missing '+part+' in '+s.text);
-  switch(id){
-    case 'flat-file':expected(rows.map(row=>row[0]),n?['198*','199*','200*',...loanIDs]:['201','202']);break;
-    case 'repeat': {
-      const email=updated=>updated?'asha.new@school.example':'asha@school.example';
-      expected(rows,[...['198','200','201','202'].map((loan,i)=>[loan,'1',email(i<n)]),['1',email(n>0)]]);
-      text(n+' of 4 edited');text(Math.min(1,n)+' of 1 edited');break;
-    }
-    case 'isolation':
-      if(n===0)text('both read 5');
-      else {
-        text('B waits.');
-        expected(rows[1].slice(1),n>=2?['Writes 6.','Writes 6 and releases the lock.']:['—','—']);
-        expected(rows[2].slice(1),n===3?['Writes 6. One update is lost.','Locks the record, reads 6 and writes 7.']:['—','—']);
+
+// Compare the visible rows with independent calculations on the original library and order data.
+chromeTest('Library, normalisation, access, DDL and SQL decisions replay in either direction',async(page,width)=>{
+  const checks=await page.evaluate(async()=>{
+    const stage=document.querySelector('#stage');
+    const $=sel=>document.querySelector(sel),all=sel=>[...document.querySelectorAll(sel)];
+    const values=selector=>all(selector).map(e=>e.textContent.trim());
+    const body=()=>stage.innerText.replace(/\s+/g,' ');
+    const marks=()=>values('#stage mark');
+    const grid=(index=-1)=>[...all('#stage table').at(index).tBodies[0].rows].map(r=>[...r.cells].map(c=>c.textContent.trim()));
+    const click=selector=>$(selector).click();
+    const choose=(value,key='')=>click('#stage '+(key?'[data-pick="'+key+'"]':'')+'[data-value="'+value+'"]');
+    const next=()=>click('#next'),back=()=>click('#prev');
+    let checks=0;
+    function eq(actual,expected){
+      checks++;
+      if(JSON.stringify(actual)!==JSON.stringify(expected)){
+        throw Error(stage.dataset.slide+' '+stage.dataset.frame+' · '+JSON.stringify({actual,expected}));
       }
-      break;
-    case 'lookup':{
-      const i=loanIDs.indexOf(v);
-      expected(marks,n===0?[]:[v,['1','1','2','3','2'][i],['101','102','102','103','103'][i],
-        ...(n===2?[['1','1','2','3','2'][i],people[i],i===3?'8B':'8A']:[])]);
-      break;
     }
-    case 'format':expected(marks,n===1?['asha@school.example','8A']:n===2?['asha@school.example']:[]);break;
-    case 'entities':expected(marks,[[],['1','Asha','8A'],['MemberName','Asha','Ben','Chen','Dara'],['Asha']][n]);break;
-    case 'keys':expected(marks.length,[0,8,4,2][n]);break;
-    case 'association':expected(marks,[[],['1','102'],['1','102','1'],['1','102','1','102']][n]);break;
-    case 'library-er':{
-      expected(s.paths,n);
-      expected(rows,[[],[['1','1','Loan 201'],['1','1','Loan 202']],
-        [['102','102','Loan 202'],['102','102','Loan 203']],
-        [['1','1','Copy 101'],['1','1','Copy 102']],
-        [['1','1','CARD01'],['2','2','CARD02']]][n]);break;
+    const contains=text=>eq(body().includes(text),true);
+    const go=async(id,n=0)=>{
+      const changed=new Promise(resolve=>addEventListener('hashchange',resolve,{once:true}));
+      location.hash=id+'~step='+n;
+      await changed;
+      eq([stage.dataset.slide,+stage.dataset.frame],[id,n]);
+    };
+    // Returning through an adjacent slide must preserve the trial, including its final frame.
+    function walk(last,verify){
+      const id=stage.dataset.slide;
+      const check=n=>{eq([stage.dataset.slide,+stage.dataset.frame],[id,n]);verify(n);};
+      for(let n=0;n<=last;n++){if(n)next();check(n);}
+      const final=$('#stage .visual').innerHTML;
+      next();back();
+      eq($('#stage .visual').innerHTML,final);
+      for(let n=last-1;n>=0;n--){back();check(n);}
     }
-    case 'index':expected(marks,[[],['8B','3, 4'],['8B','3, 4','3','Chen','8B'],['8B','3, 4','3','Chen','8B','4','Dara','8B']][n]);break;
-    case 'scan':{
-      const start=v==='8B'?2:0;
-      const names=start?['Chen','Dara']:['Asha','Ben'];
-      const found=k=>names.slice(0,Math.max(0,k)).join(', ')||'—';
-      expected(rows.slice(4),[['Rows read',String(n),String(Math.min(n,2))],['Names found',found(n-start),found(n)]]);
-      expected(rows.slice(0,4).map(r=>r.at(-2)),shown(start?['1 · Skip','2 · Skip','3 · Keep','4 · Keep']:['1 · Keep','2 · Keep','3 · Skip','4 · Skip']));
-      const skip=['Not read','Not read'],kept=shown(['1 · Keep','2 · Keep']);
-      expected(results(0,4),start?[...skip,...kept]:[...kept,...skip]);break;
-    }
-    case 'index-update':expected(results(0,4),['1, 2','3, 4',n?'1':'1, 2',n===2?'2, 3, 4':'3, 4']);break;
-    case 'atomic':{
-      if(n<3) expected(rows[0].slice(0,3),items[n].slice(0,3));
-      expected(rows.slice(n===3?0:1),items.map((r,i)=>i<n?r:r.map(()=>'—')));
-      if(n<3) expected(marks[0],items[n].slice(3).join(', '));
-      break;
-    }
-    case 'second-nf':expected(rows,[items,[...items,...products],[...items,...sales],[...products,...sales,...orderLines]][n]);break;
-    case 'third-nf':expected(rows,[...sales,...reveal(customer,1),...reveal(orders,2),...products,...orderLines]);break;
-    case 'nf-journey':{
-      if(v==='all'){
-        expected(rows.map(r=>r[0]),['UNF','1NF','2NF','3NF']);
-        expected(marks,rows[n]);
-        expected(rows[3][2],'Customer (C7, Amina)');
-      }else{
-        if(n<2) expected(rows[0].slice(0,3),sales[0]);
-        const normalised=[[],items.slice(0,2),[['Product','P1, Pen, 2'],['OrderLine','501, P1, 3'],['SalesOrder','501, C7, Amina']],
-          [['SalesOrder','501, C7'],['Customer','C7, Amina']]];
-        expected(rows.slice(n<2?1:0),normalised.slice(Math.max(0,n-1),n+1).flat());
-      }
-      break;
-    }
-    case 'judge-3nf':expected(results(0,4).map(t=>t.split('.')[0]),shown(['Fails 1NF','Fails 2NF','Fails 3NF','In 3NF']));break;
-    case 'null-aggregate':{
-      expected(results(0,3),shown(['Yes','No','Yes']));
-      expected(rows.map(r=>r[1]),['0','NULL','6']);
-      if(n===4) text('COUNT(Estimate) = 2');
-      break;
-    }
-    case 'name-change':expected(results(0,3),shown(['C7 → Amina Khan','Amina Khan','Amina Khan']));expected(rows[2][1],n===3?'Amina':'—');break;
-    case 'rebuild':expected(results(0,3),shown(['2','5','2']));expected(rows.map(r=>r[3]),shown(Array(3).fill('C7 · Amina')));break;
-    case 'constraints':if(n) text(['no matching member','must be unique','negative fee','still needs this parent'][Number(v)]);break;
-    case 'grants':expected(results(0,5),shown(['No','Yes','Yes','Yes','No'],n+1));break;
-    case 'backup':{
-      const old='FALSE · 6',next='TRUE · 0',early=v==='before';
-      expected(rows.map(r=>r[1]),shown([old,early?old:next,next,'Unavailable',early?old:next],n+1));
-      expected(results(0,5),shown(early?['None',old,old,old,old]:['None','None',next,next,next],n+1));break;
-    }
-    case 'processor':case 'interpret':expected(rows.filter(r=>r[1]!=='—').length,n);break;
-    case 'create-table':text(['ExampleMember','MemberID INTEGER','MemberName VARCHAR(40)','PRIMARY KEY (MemberID)'][n]);break;
-    case 'build':expected(results(0,3),shown(['0','0','5'],n+1));break;
-    case 'filter':{
-      const [both,either]={'3':['203 205','201 202 203 205'],'4':['203','201 202 203 205'],'6':['203','201 203 205']}[v];
-      for(const [i,set] of [both,either].entries())expected(rows.map(r=>r[3+i]),shown(loanIDs.map(id=>set.includes(id)?'Keep':'Skip')));
-      break;
-    }
-    case 'order': expected(rows.slice(5).map(r=>r[0]),shown(v==='two'?['203','202','201','205','204']:['203','202','205','201','204']));expected(results(5),shown(['6','4',v==='two'?'2':v,'2','0']));break;
-    case 'aggregates':expected(rows.map(r=>r[2]),shown(['2','6','12','12','15']));expected(results(0,5),shown(['2 ÷ 1 = 2','6 ÷ 2 = 3','12 ÷ 3 = 4','12 ÷ 4 = 3','15 ÷ 5 = 3']));break;
-    case 'groups':expected(rows.slice(5).map(r=>r.join('/')),[
-      ['—/—/—'],['1/1/2'],['1/2/6'],['1/2/6','2/1/6'],['1/2/6','2/1/6','3/1/0'],['1/2/6','2/2/9','3/1/0']][n]);break;
-    case 'join':expected(results(4),shown(people));break;
-    case 'combine-trace':{
-      const fees=s.tie?['9','4','6','4','3']:['2','4','6','0','3'];
-      const members=['1','1','2','3','2'];
-      const returned=['FALSE','TRUE','FALSE','TRUE','FALSE'];
-      const joined=loanIDs.map((id,i)=>[id,members[i],people[i],fees[i],returned[i]]);
-      const kept=joined.filter(row=>row[4]===v);
-      const groups=v==='FALSE'?[['1','Asha',fees[0]],['2','Ben','6, 3']]:
-        [['1','Asha','4'],['3','Chen',fees[3]]];
-      if (s.tie) groups.reverse();
-      const totals=groups.map(([id,name,values])=>{
-        const amounts=values.split(', ').map(Number);
-        return [id,name,String(amounts.length),String(amounts.reduce((a,b)=>a+b,0))];
+    const loans=['201','202','203','204','205'];
+    const people=['Asha','Asha','Ben','Chen','Ben'];
+    const copies=['101','102','102','103','103'];
+    const ids=['1','1','2','3','2'];
+    const fees=[2,4,6,0,3],returned=[false,true,false,true,false];
+    const original=[['501','C7','Amina','P1','Pen','2','3'],['501','C7','Amina','P2','Pad','5','1'],['502','C7','Amina','P1','Pen','2','2']];
+    const sales=[['501','C7','Amina'],['502','C7','Amina']];
+    const products=[['P1','Pen','2'],['P2','Pad','5']];
+    const orderLines=[['501','P1','3'],['501','P2','1'],['502','P1','2']];
+    const email=fresh=>fresh?'asha.new@school.example':'asha@school.example';
+    await go('flat-file');
+    walk(2,n=>{
+      eq(grid().map(r=>r[0]),n?['198*','199*','200*',...loans]:loans.slice(0,2));
+      if(n)eq(grid().map(r=>r.at(-1)),['asha','ben','asha','asha','asha','ben','chen','ben'].map(v=>v+'@school.example'));
+    });
+    eq(S8Records.rows.Loan.map(r=>String(r[0])),loans);
+    await go('flat-count',2);
+    eq(all('.cx-mails > div').map(row=>[row.querySelectorAll('svg').length,row.querySelectorAll('.cx-extra').length]),[[4,3],[3,2],[1,0]]);
+    contains('8 stored − 3 needed = 5');
+    await go('repeat');
+    walk(4,n=>{
+      eq(grid(0),['198','200','201','202'].map((id,i)=>[id,'1',email(i<n)]));
+      eq(grid(1),[['1',email(n>0)]]);
+    });
+    await go('lookup');
+    for(const [i,id] of loans.entries()){
+      choose(id);
+      walk(2,n=>{
+        eq(marks(),[id,...(n?[ids[i]]:[]),...(n===2?[ids[i],people[i],ids[i]==='1'?email(true):people[i].toLowerCase()+'@school.example']:[])]);
+        if(n===2)contains(people[i]+' borrowed copy '+copies[i]);
       });
-      const ordered=totals.slice().sort((a,b)=>b[3]-a[3] || a[0]-b[0]);
-      expected(rows,[joined.map(([id,m,,fee,flag])=>[id,m,fee,flag]),joined,kept,groups,totals,ordered][n]);
-      break;
     }
-    case 'correct':text(n>=1?'SELECT Member.MemberName, Loan.Fee':'SELECT Member.MemberName, Loan.LoanID');text(n>=2?'= Loan.MemberID':'= Loan.LoanID');text(n>=3?'Returned = FALSE':'Returned = TRUE');text(n===4?'Fee DESC':'Fee ASC');break;
-    case 'insert':expected(rows.map(r=>r[1]),shown(['4','5','5'],n+1));break;
-    case 'update':expected(results(0,2),n===2?['TRUE, 0','FALSE, 3']:['—','—']);break;
-    case 'delete':expected(rows.map(r=>r[1]),shown(['201, 202, 203, 204, 205','204 only','201, 202, 203, 205'],n+1));break;
-    default:assert.ok(id.endsWith('-answer'),id);expected(rows.length,n===0?0:2);
-  }
-}
-chromeTest('Real keys, reverse steps, experiments and reset',async(page,width)=>{
-  const slides=await page.evaluate(()=>S8.slides.map(s=>[s.id,s.frames?.length||1,Boolean(s.paper||s.task)]));
-  let seen=1;
-  for(const [key,count,exam] of slides){
-    for(let n=0;n<count;n++){
-      await page.keyboard.press('ArrowRight');
-      const s=await state(page);
-      assert.deepEqual([s.id,s.step],[key,n]);seen++;
-      if(exam)assert.equal(s.phase,'0');
-      if(count>1){
-        assert.equal(s.count,n+' / '+(count-1)+' done');
-        trace(s);
+    await go('copies');
+    for(const [id,title,shelf] of [[101,'Atlas','A1'],[102,'Atlas','A1'],[103,'Orbit','B1'],[104,'River','B2']]){
+      choose(id);next();contains('Shelf '+shelf);next();contains('Return slip · '+title+' · Copy '+id);
+    }
+    await go('cards');
+    for(const id of [1,2,3,4]){
+      choose(id);next();next();
+      eq(marks().filter((_,i)=>i%4===0),loans.filter((_,i)=>+ids[i]===id&&!returned[i]));
+    }
+    await go('format');
+    walk(2,n=>eq(marks(),[[],[email(false),'8A'],[email(false),email(false)]][n]));
+    await go('isolation');
+    walk(4,n=>{
+      if(n<2)eq(marks(),n?['1','1']:[]);
+      else for(const locked of [0,1]){
+        const rows=grid(locked);
+        eq(rows[0][2],locked?'Wait':'Read 5');
+        eq(rows.map(r=>r.at(-1)),['5',n>=3?'6':'—',n===4?'6':'—',n===4?String(6+locked):'?']);
+      }
+    });
+    await go('entities');
+    for(const name of [1,2,3,4])for(const field of [1,2,3]){
+      choose(name,'member');choose(field,'field');
+      walk(3,n=>{
+        eq(values('#stage tbody .cx-axis').length,[0,4,4,6][n]);
+        eq(values('#stage .cx-focus'),n===3?[String(S8Records.rows.Member[name-1][field])]:[]);
+      });
+    }
+    await go('keys');
+    for(const key of ['id','group','pair','email']){
+      choose(key);
+      walk(3,n=>eq(marks().length,n===3?4:n===2?4:key==='pair'?8:4));
+    }
+    await go('foreign');
+    for(const v of ['1','4','99','nil']){
+      choose(v);next();next();contains(['1','4'].includes(v)?'Accept 207':'Reject 207');
+    }
+    await go('delete-parent');
+    for(const [v,answer] of Object.entries({restrict:'Change blocked',cascade:'Four rows deleted',update:'Four rows updated',nil:'Change blocked'})){
+      choose(v);next();next();contains(answer);
+    }
+    await go('association');
+    walk(4,n=>eq(marks(),[[],['202'],['1','201','1'],['1','102','1','203','102'],['1','102','1','102']][n]));
+    await go('library-er');
+    const matches=[[],[['1','1','201'],['1','1','202']],[['102','102','202'],['102','102','203']],
+      [['1','1','101'],['1','1','102']],[['1','1','CARD01'],['2','2','CARD02']]];
+    walk(4,n=>{
+      eq(all('.cx-model path,.cx-narrow path').filter(p=>p.getClientRects().length).length,n);
+      if(n)eq(grid(),matches[n]);
+    });
+    await go('library-er',4);
+    for(const id of [1,2,3,4]){choose(id);eq(grid(),matches[id]);}
+    await go('index');
+    walk(3,n=>{eq(all('.cx-index .cx-on').length,Math.max(0,n-1));contains('Found · '+['—','—','Chen','Chen, Dara'][n]);});
+    await go('scan');
+    for(const group of ['8B','8A']){
+      choose(group);
+      walk(4,n=>{
+        const start=group==='8B'?2:0, names=start?['Chen','Dara']:['Asha','Ben'];
+        eq(values('.cx-meter b'),[n+' / 4',Math.min(n,2)+' / 4']);
+        eq(values('.cx-meter strong'),[names.slice(0,Math.max(0,n-start)).join(', ')||'—',names.slice(0,n).join(', ')||'—']);
+        eq(grid().map(r=>r.slice(-2)),S8Records.rows.Member.map((_,i)=>{
+          const keep=i>=start&&i<start+2;
+          return [i>=n?'—':(i+1)+' · '+(keep?'Keep':'Skip'),!keep?'Not read':i-start>=n?'—':(i-start+1)+' · Keep'];
+        }));
+      });
+    }
+    click('#reset');eq($('[data-value="8B"]').ariaPressed,'true');
+    await go('index-update');
+    for(const [member,names] of [[2,'Ben, Chen, Dara'],[3,'Asha, Ben, Chen']]){
+      choose(member);
+      walk(3,n=>{
+        eq(all('.cx-index .cx-wire').length,n===1?3:4);
+        if(n===3)contains(names);
+      });
+    }
+    await go('atomic');
+    walk(3,n=>eq(grid(),original.map((r,i)=>i<n?r:r.map(()=>'·'))));
+    await go('second-nf');
+    walk(3,n=>{
+      eq(grid(0),original);
+      if(n>0)eq(grid(1),products);
+      if(n>1)eq(grid(2),sales);
+      if(n>2)eq(grid(3),orderLines);
+    });
+    await go('third-nf');
+    walk(3,n=>{
+      eq(grid(0),sales);
+      if(n>=2)eq(grid(1),[['C7','Amina']]);
+      if(n===3)eq(grid(2),sales.map(row=>row.slice(0,2)));
+    });
+    await go('nf-journey');
+    choose('all');
+    walk(3,n=>{
+      eq(grid().map(r=>r[0]),['UNF','1NF','2NF','3NF']);
+      eq(grid()[3][2],'SalesOrder (501, C7) · Customer (C7, Amina)');
+      eq(marks(),grid()[n]);
+    });
+    await go('name-change');
+    for(const id of [501,502]){
+      choose(id);
+      walk(3,n=>eq(grid(),sales.map(([key],i)=>[key,n>i+1?(+key===id?'Amina Khan':'Amina'):'—',n>i+1?'Amina Khan':'—'])));
+    }
+    await go('rebuild');
+    for(let i=0;i<=2;i++){
+      choose(i);
+      walk(3,n=>eq(grid(),original.map((r,j)=>r.map((x,k)=>n===3?x:i!==j?'·':([0,3,6].includes(k)||n>=(k<3?1:2))?x:'—'))));
+    }
+    await go('judge-3nf');
+    walk(7,n=>{
+      const answer=['Fails 1NF','Fails 2NF','Fails 3NF','in 3NF'][Math.floor(n/2)];
+      eq(body().includes(answer),n%2===1);
+    });
+
+    await go('constraints');
+    for(const [k,part] of ['No parent with ID 99','Asha already has ID 1','negative fee','still reference Asha'].entries()){
+      choose(k);
+      walk(2,n=>eq(body().includes(part),n===2));
+    }
+    await go('grants');
+    for(const rev of ['direct','group']){
+      choose(rev);
+      walk(4,n=>eq(grid().map(row=>row.slice(1).join(' ')),
+        ['No No No','Yes No Yes','Yes Yes Yes',rev==='direct'?'No Yes Yes':'Yes No Yes','No No No'].map((s,i)=>i<=n?s:'· · ·')));
+    }
+    await go('backup');
+    for(const v of ['before','after']){
+      choose(v);
+      const a='FALSE · 6',b='TRUE · 0',copy=v==='before'?a:b;
+      walk(4,n=>eq(all('.st-tick').slice(1).map(el=>[...el.querySelectorAll('b')].map(b=>b.textContent)),
+        [[a,'None'],v==='before'?[a,a]:[b,'None'],[b,copy],['Unavailable',copy],[copy,copy]].map((r,i)=>i<=n?r:['—','—'])));
+    }
+    await go('processor');
+    for(const v of ['up','down']){
+      choose(v);
+      walk(5,n=>eq(grid().map(r=>r[0]),n===5&&v==='down'?['4','3','2','1']:['1','2','3','4']));
+    }
+    await go('interpret',3);
+    for(const [group,v,names] of [['8A','stay','Asha, Ben'],['8B','stay','Chen, Dara'],['8B','move','Ben, Chen, Dara'],['8A','move','Asha']]){
+      choose(group);choose(v);contains('· '+names);
+    }
+    await go('create-table');
+    walk(3,n=>{
+      if(n)eq(grid(),[['MemberID','INTEGER',n===3?'PK':'—'],...(n>=2?[['MemberName','VARCHAR(40)','—']]:[])]);
+    });
+    await go('build');
+    walk(2,n=>{
+      if(n)eq(grid().map(r=>Number(r.at(-1))),n===1?[0,0,0,0,0]:[4,4,3,4,5]);
+    });
+    await go('alter-pk',2);
+    for(const [v,ok] of [['valid',true],['missing',false],['repeat',false]]){
+      choose(v);eq(body().includes('Key added'),ok);
+    }
+    await go('filter');
+    for(const cut of [3,4,6]){
+      choose(cut);
+      walk(5,n=>eq(grid().map(r=>r.slice(3)),fees.map((fee,i)=>{
+        const out=!returned[i],high=fee>=cut;
+        return i<n?[out?'Yes':'No',high?'Yes':'No',out&&high?'Keep':'Skip',out||high?'Keep':'Skip']:Array(4).fill('—');
+      })));
+    }
+    await go('order');
+    for(const choice of ['3','4','two']){
+      choose(choice);
+      const sorted=loans.map((id,i)=>[id,i===4?(choice==='two'?'2':choice):String(fees[i])]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+      walk(5,n=>eq(grid(),sorted.map((r,i)=>i<n?r:['—','—'])));
+    }
+    await go('aggregates');
+    walk(5,n=>{
+      eq(grid(0).map(r=>r.slice(2)),fees.map((_,i)=>{
+        const sum=fees.slice(0,i+1).reduce((a,b)=>a+b,0);
+        return i<n?[String(sum),String(i+1),sum+' ÷ '+(i+1)+' = '+sum/(i+1)]:['—','—','—'];
+      }));
+      if(n===5)eq(grid(),[['15','5','3']]);
+    });
+    await go('null-aggregate');
+    for(const v of ['missing','zero']){
+      choose(v);
+      walk(4,n=>{
+        eq(grid(0).map(r=>r.at(-1)),['Yes',v==='missing'?'No':'Yes','Yes'].map((r,i)=>i<n?r:'—'));
+        if(n===4)eq(grid(),[['3',...(v==='missing'?['2','3']:['3','2'])]]);
+      });
+    }
+    await go('groups');
+    walk(5,n=>{
+      const sums=new Map();
+      for(let i=0;i<n;i++){
+        if(!sums.has(ids[i]))sums.set(ids[i],[]);
+        sums.get(ids[i]).push(fees[i]);
+      }
+      eq(grid(),n?[...sums].map(([id,f])=>[id,f.join(' + '),String(f.length),String(f.reduce((a,b)=>a+b,0))]):[Array(4).fill('—')]);
+    });
+    await go('join');
+    walk(5,n=>{
+      eq(grid().map(r=>r[2]),people.map((name,i)=>i<n?name:'—'));
+      const links=all('.q8-links path');
+      eq(links.length,n);
+      const centre=e=>{const b=e.getBoundingClientRect();return (b.top+b.bottom)/2;};
+      for(const [j,path] of links.entries()){
+        const src=all('.q8-links table:first-of-type tbody tr')[Number(ids[j])-1],end=all('.q8-links table:last-of-type tbody tr')[j];
+        const y=k=>path.getPointAtLength(k).matrixTransform(path.getScreenCTM()).y;
+        eq(Math.abs(centre(src)-y(0))<2&&Math.abs(centre(end)-y(path.getTotalLength()))<2,true);
+      }
+    });
+    await go('combine-trace');
+    for(const flag of ['FALSE','TRUE'])for(const variant of ['original','tie']){
+      choose(flag);choose(variant);
+      const trial=variant==='tie'?[9,4,6,4,3]:fees;
+      const records=loans.map((id,i)=>[id,ids[i],people[i],String(trial[i]),String(returned[i]).toUpperCase()]);
+      const kept=records.filter(r=>r.at(-1)===flag);
+      const groups=[...new Set(kept.map(r=>r[1]))].map(id=>{
+        const selected=kept.filter(r=>r[1]===id);
+        return [id,selected[0][2],selected.map(r=>r[3]).join(' + ')];
+      });
+      const totals=groups.map(([id,name,amounts])=>{
+        const nums=amounts.split(' + ').map(Number);
+        return [id,name,String(nums.length),String(nums.reduce((sum,v)=>sum+v,0))];
+      });
+      const byID=(a,b)=>a[0]-b[0];
+      const sorted=totals.slice().sort((a,b)=>b[3]-a[3]||byID(a,b));
+      walk(5,n=>{
+        const actual=grid();
+        // An intermediate GROUP BY has no guaranteed order, the final ORDER BY does.
+        if(n===3||n===4)actual.sort(byID);
+        eq(actual,[records.map(([id,m,,fee,flag])=>[id,m,fee,flag]),records,kept,groups,totals,sorted][n]);
+      });
+    }
+    await go('correct');
+    walk(4,n=>{
+      if(n===1)contains('0 rows');
+      if(n>1)eq(grid(),[[['Chen','0'],['Asha','4']],[['Asha','2'],['Ben','3'],['Ben','6']],[['Ben','6'],['Ben','3'],['Asha','2']]][n-2]);
+    });
+    await go('insert');
+    for(const variant of ['same','email']){
+      choose(variant);
+      walk(2,n=>{
+        eq(grid().length,n?5:4);
+        if(n)eq(grid().at(-1),['5','Elena','elena@school.example','8B','TRUE']);
+      });
+    }
+    for(const id of ['update','delete']){
+      await go(id);
+      for(const [k,targets] of [['one',id==='update'?[203]:[204]],['broad',id==='update'?[203,205]:[202,203,204]],['missing',[]],['all',[201,202,203,204,205]]]){
+        choose(k);
+        walk(2,n=>{
+          if(n===1)contains('Loan IDs · '+(targets.join(', ')||'none'));
+          if(n===2){
+            const selected=r=>targets.includes(Number(r[0]));
+            const prior=grid(0);
+            eq(grid(),id==='update'?prior.map(r=>selected(r)?[r[0],r[1],'0','TRUE']:r):prior.filter(r=>!selected(r)));
+          }
+        });
       }
     }
-  }
-  assert.equal(seen,280);
-  const click=sel=>page.locator(sel).click();
-  for(const [key,count] of slides.filter(s=>s[1]>1)){
-    await hash(page,key);
-    const original=await state(page);
-    const options=await page.locator('#stage select').evaluateAll(selects =>
-      selects.map(select=>Array.from(select.options, option=>option.value)));
-    const combinations=options.reduce((sets,values)=>sets.flatMap(set=>values.map(v=>[...set,v])),[[]]);
-    for(const choice of combinations){
-      for(const [i,value] of choice.entries()) await page.locator('#stage select').nth(i).selectOption(value);
-      const stopped=await state(page);
-      assert.equal(stopped.step,0);
-      for(let n=1;n<count;n++){
-        await click('[data-action=advance]');
-        const s=await state(page);
-        assert.equal(s.step,n);trace(s);
-        assert.equal(await page.evaluate(()=>document.body.scrollHeight<=innerHeight && document.querySelector('.visual').scrollWidth<=document.querySelector('.visual').clientWidth+1),true,key+' '+n+' '+choice);
-      }
-      const final=await state(page);
-      assert.ok(await page.locator('[data-action=advance]').isDisabled());
-      await click('#next');await click('#prev');
-      assert.deepEqual(await state(page),final);
-      for(let n=count-2;n>=0;n--){
-        if(n%2)await page.keyboard.press('ArrowLeft');else await click('#prev');
-        const s=await state(page);
-        assert.equal(s.step,n);trace(s);
-      }
-      assert.deepEqual(await state(page),stopped);
-      await click('[data-action=advance]');
-      await click('[data-action=reset]');
-      assert.deepEqual(await state(page),original);
+    for(const id of ['paper-e058','paper-e062','paper-e8n04']){
+      await go(id);
+      click('.paper-views button:last-child');
+      eq($('.paper-split').dataset.part,'1');eq($('.exam').dataset.phaseCurrent,'0');
+      click('.paper-views button:first-child');eq($('.paper-split').dataset.part,'0');
     }
-  }
-  console.log('Full route by keyboard',width,seen);
+    eq(S8Records.rows.Loan.map(r=>r[5]),fees);
+    eq(S8Records.rows.Loan.map(r=>r[6]),returned);
+    return checks;
+  });
+  console.log(width,checks,'visible stage assertions');
 });
 
 chromeTest('Contents, summary links, material dialogs and browser history',async(page,width)=>{
   const ids=await page.evaluate(()=>S8.slides.filter(s=>s.summary).map(s=>s.id));
+  for(const [term,id] of [['41','name-change'],['referential','reference-summary'],['why use','files-summary'],['SQL, DDL','language-summary']]){
+    await page.click('#contents');
+    await page.fill('#find-page',term);
+    const link=page.locator('#outline-list a[href="#'+id+'"]');
+    assert.ok(await link.isVisible(),term);
+    if(term==='41')await page.press('#find-page','Enter');
+    else await link.click();
+    await page.locator('#stage[data-slide="'+id+'"]').waitFor();
+  }
   assert.equal(ids.length,18);
   for(const key of ids){
     await page.click('#contents');
@@ -358,13 +594,13 @@ chromeTest('Contents, summary links, material dialogs and browser history',async
     const title=await anchor.innerText();
     await anchor.click();
     assert.equal(await page.locator('h1').innerText(),title);
-    assert.equal(await page.evaluate(()=>document.body.scrollHeight<=innerHeight),true,key);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1 && (innerWidth<760||document.documentElement.scrollHeight<=innerHeight+1)),key);
   }
   const attachments=await page.evaluate(()=>{
     const list=[];
     for(const page of S8.slides){
       const group=document.createElement('div');
-      group.innerHTML=(page.visual||'')+(page.draw?page.draw(0,{id:'201',group:'8A',case:'0',cut:'3',time:'before',fee:'3',returned:'FALSE'}).html:'');
+      group.innerHTML=(page.visual||'')+(page.draw?page.draw(0,{}).html:'');
       for (const a of group.querySelectorAll('a')) list.push([page.id,a.getAttribute('href')]);
     }
     return list;
@@ -376,6 +612,7 @@ chromeTest('Contents, summary links, material dialogs and browser history',async
   assert.deepEqual({...scripts,combined:align(scripts.combined)},
     Object.fromEntries(Object.entries(config.examples).map(([k,v])=>[k,k==='combined'?align(v.sql):v.sql])));
   for(const [id,path] of attachments){
+    if(path.startsWith('#')){assert.ok(await page.evaluate(key=>S8.slides.some(s=>s.id===key),path.slice(1)),path);continue;}
     const target=new URL(path,url);
     assert.equal(target.protocol,'file:');
     const local=path.split(/[?#]/)[0];
@@ -388,7 +625,7 @@ chromeTest('Contents, summary links, material dialogs and browser history',async
     if(!local.startsWith('reading')) continue;
     const node=target.hash.slice(1);
     await hash(page,id);
-    await page.locator('#stage a[href="'+path+'"]').click();
+    await page.locator('#stage a[href="'+path+'"]').first().click();
     const frame=page.frameLocator('#reader-page');
     await frame.locator('#'+node).waitFor({state:'attached'});
     await frame.locator('#'+node).waitFor({state:'visible'});
@@ -397,7 +634,7 @@ chromeTest('Contents, summary links, material dialogs and browser history',async
     assert.equal((await state(page)).id,id);
   }
   await page.click('#contents');
-  await page.click('a[href="reading/lesson-042/index.html"]');
+  await page.click('#outline a[href="reading/lesson-042/index.html?view=reading"]');
   await page.frameLocator('#reader-page').locator('#s8-flat-file').waitFor();
   assert.equal(await page.locator('#reader .close').textContent(),'Return to contents ×');
   await page.locator('#reader .close').click();
@@ -492,7 +729,7 @@ chromeTest('Slide to offline PostgreSQL and back',async(page,width)=>{
     return child;
   };
   await hash(page,'constraints');
-  await page.click('[data-action=advance]');
+  await page.click('#next');
   const first=await launch('#stage a.run:first-of-type');
   assert.equal(await first.inputValue('[data-dbms-field=example]'),'integrity-orphan');
   assert.ok((await first.locator('[data-dbms-field=example-note]').innerText()).includes('not executed'));

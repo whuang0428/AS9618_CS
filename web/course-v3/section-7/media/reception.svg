@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="340" viewBox="0 0 570 340" role="img" aria-labelledby="title desc">
+  <title id="title">At the clinic reception desk</title>
+  <desc id="desc">A receptionist and a visitor can both see the appointments screen. It shows patient 24, Lee. The visitor holds a ticket for patient 42, Dev.</desc>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Sunlit window and the clinic wall -->
+    <path fill="#efe8d7" d="M0 0h570v340H0z"/>
+    <path fill="#f8f8f1" d="M238 0h274L352 213H78Z"/>
+    <path fill="#dfd8c6" d="M408 0h162v216H408z"/>
+    <path fill="#f7f3e9" d="M420 0h150v216H420z"/>
+    <path fill="#bdd6cd" d="M0 0h232v164H0z"/>
+    <path fill="#e1f0e8" d="M0 0h221v154H0z"/>
+    <circle cx="164" cy="44" r="22" fill="#fcf4d9"/>
+    <path fill="#cadfd5" d="M0 61h35v32h44v18h41V87h36v29h27V65h38v90H0Z"/>
+    <path fill="#accbc0" d="M0 77c21-2 35 16 34 34 26-9 43 7 46 26h54c7-23 25-33 46-29 4-17 21-28 41-26v75H0Z"/>
+    <path fill="#fffdf6" d="M38 0h9v155h-9zm105 0h9v155h-9zM0 18h221v7H0zm0 133h224v10H0z"/>
+    <path fill="#c9c7b5" d="M0 162h235l-9 8H0z"/>
+    <path fill="#fffbef" d="M0 157h239v7H0z"/>
+    <path fill="#d5ddd0" d="M0 200h570v37H0z"/>
+    <path fill="#b3c6b9" d="M0 197h570v5H0z"/>
+    <path fill="#eadfca" d="M261 0h63v58q0 6-6 6h-51q-6 0-6-6Z"/>
+    <path fill="#327e79" d="M257 0h63v54q0 6-6 6h-51q-6 0-6-6Z"/>
+    <path fill="#f8f8f1" d="M282 12h13v12h12v13h-12v12h-13V37h-12V24h12Z"/>
+    <path fill="#dad8c9" d="M439 16h142v89H439z"/>
+    <path fill="#c9d7c9" d="M448 23h122v72H448z"/>
+    <path fill="#f8f8f1" d="M448 23h122v24c-50-17-60 12-122 18z"/>
+    <path fill="#b1c6b8" d="M449 95c38-41 70-47 121-32v32Z"/>
+    <path fill="#789e8e" d="M490 95c33-6 48-21 80-22v22z"/>
+    <circle cx="537" cy="42" r="11" fill="#efbc68"/>
+
+    <!-- Receptionist, facing right -->
+    <path fill="#203e37" d="M48 73c-19 0-27-11-25-23 2-11 14-24 29-20 14 3 21 19 15 32Z"/>
+    <path fill="none" stroke="#3c5a4f" stroke-width="3" d="M29 53c0-10 7-17 17-18m-11 24c0-6 4-13 8-15"/>
+    <path fill="none" stroke="#efbc68" stroke-width="5" d="M42 67q0-15 13-22"/>
+    <path fill="#183b34" d="M51 103C39 90 39 64 53 48c16-19 45-23 65-9 16 11 16 29 5 46l-23 38-40-3Z"/>
+    <path fill="#a65d43" d="m72 93 36 20-1 22 12 15-31 36-31-39 13-21Z"/>
+    <path fill="#813f33" d="M74 104c6 14 16 24 33 29l1-24Z"/>
+    <path fill="#c67b56" d="M69 83c5-22 19-29 49-30l4 12 3 16 9 12c2 3-1 5-7 6-1 14-4 23-13 24-14 1-27-5-36-15l-9-6Z"/>
+    <path fill="#183b34" d="M47 79c-1-24 16-44 41-44 21-1 37 8 39 23-4 2-8 1-12-2-5 9-14 16-29 19-7 3-8 15-9 22l-11-4Z"/>
+    <path fill="#c67b56" d="M76 86c-9-12-19 2-10 12 4 5 8 5 13 3Z"/>
+    <path fill="none" stroke="#96503a" stroke-width="2" d="M68 90q4-2 6 4m42 12q6 2 9-1"/>
+    <path fill="none" stroke="#406055" stroke-width="3" d="M57 62c7-15 20-21 33-21m-23 20c9-4 16-5 20-11"/>
+    <path fill="none" stroke="#183b34" stroke-width="2.6" d="M105 74q6-4 11-1"/>
+    <ellipse fill="#183b34" cx="115" cy="84" rx="2.3" ry="3.3"/>
+    <path fill="none" stroke="#173b35" stroke-width="2.1" d="m78 84 25-4m0 0q11-3 21-1l-1 8q-2 7-11 6t-9-13Zm21 0 5 1"/>
+    <circle cx="72" cy="103" r="4.2" fill="#efbc68"/>
+    <path fill="#21615a" d="M18 240c3-26 4-68 11-83 6-12 22-19 38-24l29 29 17-26q21 4 32 24l16 54 15 25Z"/>
+    <path fill="#327e79" d="M28 240q-6-58 0-79c5-13 15-19 35-25l37 29 15-25c14 4 20 11 23 25l7 75Z"/>
+    <path fill="#f6efdc" d="m59 136 9-12 30 31 11-26 11 12-19 39Z"/>
+    <path fill="#4e988d" d="m57 132-13 12 16 9-4 9 46 25-5-27Zm59 1 12 10-5 8 5 7-26 29-5-27Z"/>
+    <path fill="none" stroke="#163f38" stroke-width="3.6" d="m59 137 50 54 6-53"/>
+    <g transform="rotate(-8 111 200)">
+      <rect x="95" y="187" width="32" height="25" rx="3" fill="#f8f8f1"/>
+      <rect x="95" y="187" width="32" height="6" rx="2" fill="#efbc68"/>
+      <circle cx="103" cy="199" r="3" fill="#327e79"/>
+      <path fill="#327e79" d="M98 207q5-10 10 0Z"/>
+      <path stroke="#8cb1a5" stroke-width="2" d="M112 199h10m-10 5h7"/>
+    </g>
+
+    <!-- Desk and keyboard -->
+    <path fill="#327e79" d="M0 261h510v79H0z"/>
+    <g stroke-linecap="butt" stroke-width="60">
+      <path stroke="#246863" stroke-dasharray="2 11" d="M0 310h510"/>
+      <path stroke="#57968c" stroke-dasharray="1 12" d="M2 310h508"/>
+    </g>
+    <path fill="#154c3e" opacity=".55" d="M0 275h491v16H0z"/>
+    <path fill="#d69859" d="M0 254h474v28H0Z"/>
+    <path fill="#efbc68" d="M0 267h470v10H0z"/>
+    <path fill="#efd5a4" d="m0 223 425-12 71 57H0Z"/>
+    <path fill="#f8e5bf" d="m0 225 422-11 57 51H0Z"/>
+    <ellipse cx="218" cy="244" rx="133" ry="8" fill="#d4b888" opacity=".66"/>
+    <path fill="#9caea2" d="m112 225 102-1 11 18-109 3Z"/>
+    <path fill="#f8f8f1" d="m110 222 103-2 11 18-109 3Z"/>
+    <path fill="none" stroke="#75978c" stroke-width="3" stroke-dasharray="5 4" d="m133 226 76-2m-67 7 70-2m-60 7 63-2"/>
+    <path fill="#ba6c47" d="m105 218 28 2 21-5c9-3 20 1 30 6 4 2 2 5-1 5l-15-4 15 7c2 2 0 5-3 5l-26-7-20 6-27 1Z"/>
+    <path fill="#d58c66" d="M130 220q24-9 33-5l16 5c4 2 3 5-1 5l-15-4-14 4-18 3Z"/>
+    <path fill="#21615a" d="M45 157q22 0 22 26l-3 27 48 5 1 23-52 3q-38 1-36-21l2-36q2-25 18-27Z"/>
+    <path fill="#418c81" d="M44 156c13-1 21 9 19 23l-5 35 49 2-3 16-51 1q-31 1-27-19l3-36q1-19 15-22Z"/>
+    <path fill="none" stroke="#21615a" stroke-width="3" d="m58 214-13 7m13-7-7-3"/>
+    <path fill="#ecf0df" d="m106 213 16 3-2 21-17 1Z"/>
+    <path fill="#c0d5c6" d="m103 231 17-1v7l-17 1Z"/>
+    <path fill="#578d76" d="M8 224c-9-18-13-29-9-39 13 5 16 20 12 34-2-14 6-26 18-33-2 15-7 23-15 34 8-11 16-14 24-13-5 12-15 17-30 17Z"/>
+    <path fill="#bb5039" d="M-7 224h38l-5 30H-7Z"/>
+    <path fill="#d77b57" d="M-7 220h40v7H-7Z"/>
+
+    <!-- The shared screen -->
+    <ellipse cx="280" cy="237" rx="63" ry="7" fill="#c3ac80"/>
+    <path fill="#2d5e55" d="M253 186h43v41l23 5q7 4-2 6h-84q-7-4 1-6l19-5Z"/>
+    <path fill="#6c9a8d" d="M260 198h36v27l22 7h-83l25-7Z"/>
+    <path fill="#18473e" d="M253 203h43v11h-43Z"/>
+    <rect x="164" y="70" width="211" height="136" rx="10" fill="#6c9a8d"/>
+    <rect x="169" y="70" width="212" height="136" rx="10" fill="#143f37"/>
+    <rect x="178" y="79" width="194" height="112" rx="4" fill="#fcfdf8"/>
+    <path fill="#327e79" d="M178 84q0-5 5-5h184q5 0 5 5v27H178Z"/>
+    <g fill="none" stroke="#fff" stroke-width="1.8">
+      <rect x="192" y="88" width="17" height="15" rx="2"/>
+      <path d="M196 86v5m9-5v5m-13 1h16"/>
+    </g>
+    <circle cx="197" cy="97" r="1.5" fill="#efbc68"/>
+    <circle cx="275" cy="198.5" r="2.2" fill="#a0d5b6"/>
+    <path d="M276 126v48" stroke="#ceddd4" stroke-width="2"/>
+    <g font-family="Helvetica, Arial, sans-serif" font-weight="bold">
+      <text x="218" y="101" font-size="19" fill="#fff">Appointments</text>
+      <text x="191" y="172" font-size="62" fill="#154c3e">24</text>
+      <text x="287" y="164" font-size="39" fill="#154c3e">Lee</text>
+    </g>
+
+    <!-- Visitor with a backpack -->
+    <path fill="#164c42" d="M503 151q12-25 29-12l7 13q36-2 41 42v146h-73l-16-146Z"/>
+    <path fill="none" stroke="#7eab97" stroke-width="4" d="M512 153c2-10 13-17 18 0"/>
+    <path fill="#327e79" d="M505 170q16-23 39-16c23 8 32 37 32 78v108h-71Z"/>
+    <path fill="none" stroke="#154c3e" stroke-width="3.5" d="M524 162q35 2 33 73"/>
+    <path fill="none" stroke="#79a794" stroke-width="2.5" d="M523 160q39 0 37 71"/>
+    <path fill="#efbc68" d="m553 200 6-1 3 15-8 2Z"/>
+    <path fill="#245b50" d="m523 247 47-11v104h-46Z"/>
+    <path fill="#3e897c" d="m530 253 40-11v98h-40Z"/>
+    <path fill="none" stroke="#164c42" stroke-width="4" d="m532 276 38-10"/>
+    <path fill="#f3aa79" d="M436 109h46l12 49-28 29-38-25 14-15Z"/>
+    <path fill="#c97550" d="M436 109h46l2 10q-15 20-44 25Z"/>
+    <path fill="#f3aa79" d="m415 68 12-18 54 9 11 37q-7 15-19 20c-14 12-34 16-47 13-9-2-12-13-11-26-6 0-12-1-10-6l9-14Z"/>
+    <path fill="#143c36" d="M417 78c-12 0-19-10-12-22-9 1-7-11 8-18 14-7 29-6 35-17 9 0 12 6 14 10 13-4 28 1 28 12 17 2 21 23 13 36 1 14-8 29-21 36-5 1-11-5-13-11l-3-10-9-2c-4-6-3-15-10-20-8 1-13-2-15-6-4 6-9 11-15 12Z"/>
+    <path fill="#f3aa79" d="M462 92c8-18 26-7 17 6-4 6-9 8-15 7Z"/>
+    <path fill="none" stroke="#bd6d4e" stroke-width="2.2" d="M475 91q-6-3-8 5m-49 15q4-3 10-1"/>
+    <path fill="none" stroke="#30574c" stroke-width="4" d="M412 53q27-6 34-16m-31 25q8 0 13-5m46-17q8 0 10 7"/>
+    <path fill="none" stroke="#173e37" stroke-width="2.8" d="M421 80q5-4 12-2"/>
+    <ellipse fill="#183d36" cx="422" cy="89" rx="2.4" ry="3.4"/>
+    <ellipse fill="#e7956d" cx="437" cy="101" rx="8" ry="4"/>
+    <path fill="#c47339" d="M422 158q28-9 41-25c16-7 42-7 52 6l13 26-26 29-60 6Z"/>
+    <path fill="#efbc68" d="M420 157q8-12 29-18l36-10q26-2 33 14l11 22-33 17-6 27-57 22Z"/>
+    <path fill="#dea14b" d="M415 340q-1-26 1-53l-2-66-3-19q7-21 25-33c23-8 53-16 68 2 27 35 21 90 27 169Z"/>
+    <path fill="#efbc68" d="m410 340 6-60-3-64q-5-24 13-35l19-12c32-6 51 10 53 49l-6 122Z"/>
+    <path fill="none" stroke="#fff1c6" stroke-width="3.3" d="M427 182q-4 14-2 26m10-33 2 24"/>
+    <path fill="none" stroke="#ba783c" stroke-width="3.4" d="m425 208 1 4m11-13v4"/>
+    <path fill="#164c42" d="M491 147c-24-4-42 8-52 34l13 9q15-25 42-19l35 22-1-26q-19-18-37-20Z"/>
+    <path fill="#327e79" d="M494 143q-35-3-54 33l8 6q20-35 52-19l24 16-1-13Z"/>
+    <path fill="#154c3e" d="m516 231-13 38 11 25 17-40-3-27Z"/>
+    <path fill="#de9745" d="M456 174q36-23 55 28c7 20 7 38 8 61 0 37-11 53-30 57-19 5-51-10-84-35l-21-19 19-32 48 24Z"/>
+    <path fill="#f2c372" d="M454 172c32-18 51 12 55 47l1 50q1 31-21 36c-18 4-53-13-90-41l7-29 47 22q-7-36-7-53t8-32Z"/>
+    <path fill="none" stroke="#ce823e" stroke-width="3.2" d="M453 257q7 3 14 12m-14-12 12-2m-56 3-9 21m5-26-9 21"/>
+
+    <!-- Appointment ticket and the hand holding it -->
+    <path fill="#c7754b" d="m391 269-28-14q-13-7-12-19l35-20 31 34Z"/>
+    <g transform="rotate(-9 358 234)">
+      <rect x="310" y="186" width="98" height="104" rx="5" fill="#855433" opacity=".25"/>
+      <path fill="#fffdf5" stroke="#cf9f65" stroke-width="1.6" d="M310 183h91q4 0 4 4v68a5 5 0 0 0 0 10v17q0 4-4 4h-91q-4 0-4-4v-17a5 5 0 0 0 0-10v-68q0-4 4-4Z"/>
+      <path fill="#bb5039" d="M310 183h91q4 0 4 4v5h-99v-5q0-4 4-4Z"/>
+      <path d="M317 260h77" stroke="#cbab82" stroke-width="1.8" stroke-dasharray="3 4"/>
+      <g font-family="Helvetica, Arial, sans-serif" font-weight="bold" fill="#923b2d">
+        <text x="325" y="234" font-size="54">42</text>
+        <text x="336" y="255" font-size="21">Dev</text>
+      </g>
+      <g stroke="#635a4e" stroke-linecap="butt">
+        <path stroke-width="2" d="M319 267v11m4-11v11m8-11v11m6-11v11m4-11v11m11-11v11m9-11v11m13-11v11m5-11v11m10-11v11"/>
+        <path stroke-width="3.5" d="M327 267v11m20-11v11m10-11v11m11-11v11m15-11v11"/>
+        <path d="M334 267v11m10-11v11m20-11v11m7-11v11m15-11v11"/>
+      </g>
+    </g>
+    <path fill="#f3aa79" d="M405 259q-12-3-14-15l-4-9c-3-6 3-10 8-6l8 9 1-14q4-2 7 6l9 16-4 13Z"/>
+    <path fill="#d6875e" d="M403 238q-2 7 5 11-3-4-2-12l-2-13Z"/>
+    <path fill="#d69244" d="m417 239 14 10-21 36-17-11Z"/>
+    <path fill="#f5cf8a" d="m415 236 14 11-22 34-13-10Z"/>
+    <path stroke="#d89248" stroke-width="2" d="m417 244-15 24m20-21-15 25"/>
+  </g>
+</svg>

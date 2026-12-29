@@ -47,7 +47,7 @@
 
   paper('E7D03B', 'A personal computer on the school network', '9618/11 · Oct/Nov 2025 · Q8(b) · QP p14 · MS p13',
     3, 'Knowledge recall', 's7-e7d03b', [14, 14], [13],
-    '<p>8. One ethical consideration for a student connecting their personal computer to the school network is the risk of spreading malware on the network.</p><p>(b) Give <strong>three</strong> other ethical considerations for a student using their personal computer to connect to the school network. [3]</p>',
+    '<p>8. One ethical consideration for a student connecting their personal computer to the school network is the risk of spreading malware on the network.</p><p>(b) Give <strong>three other</strong> ethical considerations for a student using their personal computer to connect to the school network. [3]</p>',
     ['One mark per distinct consideration, up to three. The question already gives spreading malware.',
      'Respect privacy, avoid cyberbullying and do not copy other people’s work.',
      'Follow the school’s network rules, use the network for legitimate purposes and avoid unauthorised access to other computers.'],

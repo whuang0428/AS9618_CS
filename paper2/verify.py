@@ -140,7 +140,13 @@ def verify_supplements(n,path,ids,extra):
             assert key in redirects,key
         else:
             assert action in ('精修','保留') and key==target and key in extra,key
-    assert extra=={r[3] for r in rows if r[6] in ('精修','保留')}
+    labs={}
+    if n==9:
+        labs={key+'--lab':key for key in ids if key.endswith('--experiment')}
+        support=read(path/'support.json')
+        assert len(labs)==11
+        assert labs=={p['id']:p['from'] for p in support if p.get('from') and p['kind']=='experiment'}
+    assert extra=={r[3] for r in rows if r[6] in ('精修','保留')} | labs.keys()
     return redirects
 
 

@@ -10,7 +10,7 @@ const target=(g,k)=>g.id+(k?'--'+k:'');
 export function mapping(c,l){
   const n=l.sequenceIndex,gs=c.groups.filter(g=>g.lesson===n);
   const first=gs[0],intro=pathFor(c.n,first.id);
-  const resolve=id=>pathFor(c.n,c.redirects.get(id)||id);
+  const resolve=id=>pathFor(c.n,c.support.find(p=>p.from===id)?.id||c.redirects.get(id)||id);
   const summary=resolve(target(first,'summary'));
   const tasks=folder(c.n)+'/checks.html#';
   const questions=gs.flatMap(g=>g.papers);

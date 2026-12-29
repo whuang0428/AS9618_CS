@@ -268,13 +268,18 @@ def compare_archives(baseline, cleaned, blocked):
     chapter7 = "web/course-v3/section-7"
     full.update(f"{chapter7}/lessons/lesson-{n:03}/index.html" for n in range(38, 42))
     full.update(f"{chapter7}/{file}" for file in (
+        "book.js", "ethics.css", "ownership.css", "recognition.css", "impacts.css", "reading/lesson.css",
         "reading/index.html", "reading/reading.css", "reading/reading.js", "papers/sources.json",
-        "media/reading-assistant-scene.png", "media/waves.js", "media/command.wav", "media/exit.wav", "media/type.wav"))
+        "media/reading-assistant-scene.png", "media/reception.svg", "media/notice.wav",
+        "media/waves.js", "media/command.wav", "media/exit.wav", "media/type.wav"))
     chapter8 = "web/course-v3/section-8"
     full.update(f"{chapter8}/reading/lesson-{n:03}/index.html" for n in range(42, 48))
     full.update(f"{chapter8}/{file}" for file in (
         "reading/labs.html", "reading/labs.js", "reading/models.js", "papers/sources.json",
         "workbench/index.html", "workbench/LICENSE", "workbench/pglite.js", "workbench/engine.js"))
+    full.update(f"web/course-v3/section-9/{file}" for file in (
+        "classroom.css", "control.css", "design.css", "desk.css", "lesson.js", "control.js",
+        "desk.js", "bridge.js", "design.js", "viewer.js"))
     full.update(f"web/course-v3/section-{n}/papers/sources.json" for n in (4, 5))
     # Include images and scripts selected dynamically, even if an entry was
     # accidentally left out of both the source and the rebuilt contract.

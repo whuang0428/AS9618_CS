@@ -1,0 +1,44 @@
+<section class="slide intro active" id="opening" data-title="Algorithm design and problem-solving" data-group="s9-u01" data-lesson="049">
+<div class="canvas">
+  <div class="intro-copy"><p class="kicker">Paper 2 &nbsp; / &nbsp; Section 09</p>
+    <h1>Algorithm design<br><em>and problem-solving</em></h1>
+    <p>Three tickets. Eight seats left. Which details does a booking system actually need?</p>
+    <nav aria-label="Explore the chapter">
+      <a href="#s9-u01"><b>01</b> Model a booking</a><a href="#s9-u07"><b>15</b> Follow a decision</a>
+      <a href="#s9-u10"><b>21</b> Trace a loop</a><a href="#s9-u16"><b>38</b> Design a solution</a>
+    </nav>
+  </div>
+  <svg class="show" role="img" viewBox="0 0 550 495" aria-label="A school concert stage lit by two spotlights, with an order for three tickets in the foreground">
+   <defs>
+    <linearGradient id="backdrop" x2="0" y2="1"><stop stop-color="#123236"/><stop offset="1" stop-color="#367663"/></linearGradient>
+    <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffe5a7" stop-opacity=".86"/><stop offset="1" stop-color="#ffe3a0" stop-opacity=".07"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#d88a54"/><stop offset="1" stop-color="#b8643a"/></linearGradient>
+    <clipPath id="hall"><path d="M34 435V224A240 206 0 0 1 514 224V435Z"/></clipPath>
+    <g id="curtain"><path d="M30 10H244Q213 155 96 249Q101 283 143 349L25 365Z" fill="#a6492c"/><path fill="#773A2b" d="M65 12H204Q187 161 92 241Q156 150 157 46ZM43 56H127Q134 179 86 247Q93 174 91 68ZM40 323L87 252L81 363H36ZM97 268L113 354H131Z"/><path stroke="#e2a358" stroke-width="7" d="M29 235L98 247"/></g>
+    <g id="seat"><path d="M1 38V15Q1 1 16 1H28Q43 1 43 15V38Z" fill="currentColor" stroke="#15353a" stroke-width="2"/><path d="M7 18Q7 8 18 8H29" fill="none" stroke="#fbe7bc" stroke-opacity=".32" stroke-width="2"/></g>
+   </defs>
+   <g clip-path="url(#hall)">
+    <rect width="550" height="460" fill="url(#backdrop)"/>
+    <path fill="url(#beam)" d="M193 65L195 346L422 346Z M349 65L127 346L351 346Z"/>
+    <path fill="url(#floor)" d="M25 319H535V373H25Z"/>
+    <ellipse cx="270" cy="335" rx="119" ry="13" fill="#ffd691"/>
+    <use href="#curtain"/><use href="#curtain" transform="translate(548 0) scale(-1 1)"/>
+    <path d="M24 42H520" stroke="#f2b773" stroke-width="12"/>
+    <g fill="#fdde91"><circle cx="199" cy="73" r="8"/><circle cx="343" cy="73" r="8"/><path d="M278 132l4 15 15 5-15 4-4 16-5-16-16-4 16-5ZM220 190l3 8 8 3-8 3-3 8-3-8-8-3 8-3ZM329 112l3 7 6 2-6 2-3 7-2-7-7-2 7-2Z"/></g>
+    <path stroke="#15363a" d="M273 222V333M249 334H297" stroke-width="5"/>
+    <g transform="translate(273 220) rotate(20)"><rect x="-13" y="-32" width="26" height="43" rx="13" fill="#16383a"/><path d="M-7 -23H7M-7 -15H7M-7 -7H7M-7 1H7" stroke="#f1bd74" stroke-width="4"/><path d="M-19 -6V2A19 19 0 0 0 19 2V-6" fill="none" stroke="#16383a" stroke-width="4"/></g>
+    <path d="M34 355H514V445H34Z" fill="#123536"/>
+    <use href="#seat" x="15" y="357" color="#8c4c34"/><use href="#seat" x="63" y="357" color="#8c4c34"/><use href="#seat" x="111" y="357" color="#8c4c34"/><use href="#seat" x="159" y="357" color="#8c4c34"/><use href="#seat" x="207" y="357" color="#8c4c34"/><use href="#seat" x="255" y="357" color="#8c4c34"/><use href="#seat" x="303" y="357" color="#8c4c34"/><use href="#seat" x="351" y="357" color="#8c4c34"/><use href="#seat" x="399" y="357" color="#8c4c34"/><use href="#seat" x="447" y="357" color="#8c4c34"/><use href="#seat" x="495" y="357" color="#8c4c34"/><use href="#seat" x="39" y="385" color="#a6603e"/><use href="#seat" x="87" y="385" color="#a6603e"/><use href="#seat" x="135" y="385" color="#a6603e"/><use href="#seat" x="183" y="385" color="#a6603e"/><use href="#seat" x="231" y="385" color="#a6603e"/><use href="#seat" x="279" y="385" color="#a6603e"/><use href="#seat" x="327" y="385" color="#a6603e"/><use href="#seat" x="375" y="385" color="#a6603e"/><use href="#seat" x="423" y="385" color="#a6603e"/><use href="#seat" x="471" y="385" color="#a6603e"/><use href="#seat" x="519" y="385" color="#a6603e"/><use href="#seat" x="15" y="413" color="#346057"/><use href="#seat" x="63" y="413" color="#346057"/><use href="#seat" x="111" y="413" color="#346057"/><use href="#seat" x="159" y="413" color="#346057"/><use href="#seat" x="207" y="413" color="#346057"/><use href="#seat" x="255" y="413" color="#346057"/><use href="#seat" x="303" y="413" color="#346057"/><use href="#seat" x="351" y="413" color="#346057"/><use href="#seat" x="399" y="413" color="#346057"/><use href="#seat" x="447" y="413" color="#346057"/><use href="#seat" x="495" y="413" color="#346057"/>
+   </g>
+   <path d="M40 230A234 206 0 0 1 508 230" fill="none" stroke="#ffd58d" stroke-dasharray="1 15" stroke-linecap="round" stroke-width="5"/>
+   <g transform="translate(124 317) rotate(-8 190 70)">
+    <path d="M0 10H380V68a12 12 0 0 0 0 24V154H0V92a12 12 0 0 0 0-24Z" fill="#0c241f" opacity=".24"/>
+    <path d="M0 0H380V60a12 12 0 0 0 0 24V144H0V84a12 12 0 0 0 0-24Z" fill="#ffe6ad" stroke="#865434" stroke-width="1.3"/>
+    <path d="M18 17H247M18 125H247" stroke="#bf7947" stroke-width="2"/>
+    <path d="M267 0V144" stroke="#ba7949" stroke-width="2" stroke-dasharray="4 5"/>
+    <g fill="#162f2b"><text x="24" y="45" style="font:700 14px Arial;letter-spacing:3px">ORDER  /  014</text><text x="24" y="81" style="font:29px Georgia">School concert</text><text x="25" y="110" style="font:600 15px Menlo,monospace">3 × $25.00</text>
+    <text x="321" y="36" text-anchor="middle" style="font:600 13px Arial;letter-spacing:1px">TICKETS</text><text x="321" y="87" text-anchor="middle" style="font:52px Georgia">03</text></g>
+    <path d="M284 111H358" stroke="#162f2b" stroke-width="24" stroke-dasharray="2 3 1 3 3 1 5 1 2 1 1 4"/>
+   </g>
+  </svg>
+</div></section>

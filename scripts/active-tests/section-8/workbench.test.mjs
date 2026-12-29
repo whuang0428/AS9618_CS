@@ -76,17 +76,25 @@ function app(page) {
 }
 
 test('Recovery and rights exercises use the same tab and the same teaching backup', async () => {
-  const browser = await chromium.launch({channel:'chrome', headless:true});
+  const browser = await chromium.launch({channel:'chrome', headless:true, chromiumSandbox:true});
   try {
     const context = await browser.newContext({viewport:sizes[0], offline:true});
     const slides = await context.newPage();
     await slides.goto(new URL('../index.html#rights-lab',base).href);
     const stage = slides.locator('#stage');
-    assert.match(await stage.innerText(), /Predict on paper.*recovery on slide 75/s);
-    await slides.click('#next');
-    for(let i=0;i<5;i++) await slides.click('#next');
+    assert.match(await stage.innerText(), /Do this live only after slide 75.*Predict the result/s);
+    // Finish the prediction first. The hands-on link only appears after recovery.
+    const complete = async (id,count) => {
+      for(let i=0;i<count;i++) {
+        assert.equal(await stage.getAttribute('data-slide'),id);
+        assert.equal(await stage.getAttribute('data-frame'),String(i));
+        await slides.click('#next');
+      }
+    };
+    await complete('rights-lab',5);
+    await complete('backup',5);
     assert.equal(await stage.getAttribute('data-slide'),'restore');
-    assert.match(await stage.innerText(), /existing backup, stay on paper/);
+    assert.match(await stage.innerText(), /existing backup.*Stay on paper/);
     const [page] = await Promise.all([context.waitForEvent('page'), stage.locator('a.run').click()]);
     const {wait,text,panel,action,data,user,run,form} = app(page);
     const confirmations = [];
@@ -102,11 +110,15 @@ test('Recovery and rights exercises use the same tab and the same teaching backu
     assert.deepEqual(await loan203(), ['0','TRUE']);
     await panel('backup'); await action('outage'); await action('restore');
     assert.deepEqual(await loan203(), ['6','FALSE']);
+    await complete('restore',4);
     await stage.locator('a[href="#rights-lab"]').click();
-    await stage.locator('details.practice-copy summary').click();
-    assert.match(await stage.innerText(), /same tab.*restore that same backup/s);
-    assert.match(await stage.innerText(), /switch to Student. Click Try UPDATE as Student, then Run SQL/);
-    assert.equal(await stage.locator('a.run').count(),0);
+    await slides.locator('#stage[data-slide="rights-lab"]').waitFor();
+    assert.match(await stage.innerText(), /same practice tab/);
+    await complete('rights-lab',3);
+    assert.match(await stage.innerText(), /switch to Student.*Try UPDATE as Student and press Run SQL/);
+    await slides.click('#next');
+    assert.match(await stage.innerText(), /Restore that same teaching backup/);
+    assert.equal(await stage.locator('a[href^="workbench/"]').count(),0);
     await user('student_user'); await run('security-read'); await run('security-write',true);
     await user('librarian_user'); await run('security-write');
     assert.deepEqual(await loan203(), ['6','TRUE']);
@@ -128,7 +140,7 @@ test('Recovery and rights exercises use the same tab and the same teaching backu
 });
 
 for (const viewport of sizes) test('Offline Library DBMS · ' + viewport.width, async () => {
-  const browser = await chromium.launch({channel:'chrome', headless:true});
+  const browser = await chromium.launch({channel:'chrome', headless:true, chromiumSandbox:true});
   try {
     const context = await browser.newContext({viewport, offline:true});
     const errors = [];

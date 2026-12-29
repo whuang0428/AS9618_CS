@@ -14,7 +14,7 @@ const supports={
   'professional-duties':'面对发布压力，说明需要保留的证据和必须上报的风险。不要把个人利益置于公众安全之上。',
   bcs:'BCS 提供职业规范、专业发展和交流机会。加入组织并不保证每次判断都正确。',
   ieee:'IEEE 涉及技术标准和职业伦理。先识别当前争议属于哪一类。',
-  feedback:'反馈系统会影响被评价者。先说明评分依据，再考虑如何纠正不准确的记录。',
+  feedback:'先写出 Ben 发现的问题，再写清操作顺序、预期结果和实际结果。先打开 42 再打开 24 时，哪一项还没有测试？',
   access:'能够访问记录不代表有正当理由使用它。判断目的和授权范围。',
   copyright:'版权保护作品的表达。许可说明使用者在什么条件下可以做什么。',
   'open-source':'开放源代码许可可以附带署名或再分发条件。读清具体条款。',
@@ -28,30 +28,50 @@ const supports={
   energy:'比较相同任务和时间段内的总能耗。用电量变化不能单独证明整个生命周期的排放变化。'
 };
 const snapshots=readSection7Deck();
+const styles=['deck','ethics','ownership','recognition','impacts','chapter','reading/lesson'];
 const answer=(points,sample)=>`<details class="answer"><summary>Check your answer</summary><ol>${points.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${sample?`<p>${sample}</p>`:''}</details>`;
 function exercise(q) {
-  const sheets=(list,text)=>(list??[]).map((img,i)=>`<a href="../../${esc(img.src)}">${text} ${i+1}</a>`).join(' · ');
-  return `<p><b>${q.marks} marks</b> · ${esc(q.source||q.kind)} ${sheets(q.images,'Question')}</p>
-    ${q.question}${answer(q.points,q.sample)}${sheets(q.markImages,'Mark scheme')}`;
+  const sheets=(list,text)=>(list??[]).map((img,i)=>`<a href="../../${esc(img.src)}" target="_blank" rel="noopener">${text} ${i+1}</a>`).join(' · ');
+  return `<p class="ref"><b>${q.marks} marks</b> · ${esc(q.source||q.kind)} ${sheets(q.images,'Question')}</p>
+    <div class="question-text">${q.question}</div>
+    <details class="answer"><summary>Marking points</summary>
+      <ul>${q.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${sheets(q.markImages,'Mark scheme')}
+      <details><summary>Sample answer</summary><div class="sample">${q.sample}</div></details>
+    </details>`;
+}
+
+// The final view normally contains the whole result. Keep the evidence replaced
+// by later steps too, e.g. the separate cases in the four duties of the BCS.
+const intermediate={
+  'professional-ethics':[1], 'professional-duties':[1,3,5,7], bcs:[1,3,5],
+  'record-error':[1], feedback:[1], access:[1,3],
+  copyright:[1], source:[1,2], shareware:[1], commercial:[1], offers:[1,2],
+  training:[1], speech:[1], tracking:[2], fairness:[1], participation:[1,2],
+  costs:[1,2], resources:[1], energy:[1,2]
+};
+function printedControl(button,attrs,label) {
+  const track=attrs.match(/data-audio="([^"]+)"/)?.[1];
+  if(track){
+    const text=track==='notice'?'Reading assistant':label.replace(/<svg\b[\s\S]*?<\/svg>|<[^>]*>/g,'').trim();
+    return `<span class="printed-audio">${track==='notice'?'':label}<audio controls preload="none" aria-label="${esc(text)}" src="../../media/${track}.wav">${esc(text)}</audio></span>`;
+  }
+  return `<span class="paper-option${attrs.includes('aria-pressed="true"')?' selected':''}">${label}</span>`;
+}
+function frame(slide,index) {
+  const html=slide.draw?slide.draw(index,{}).html:slide.visual;
+  const prefix=slide.id+'-'+index+'-';
+  const scene=html.replace(/<button\b([^>]*)>([\s\S]*?)<\/button>/g,printedControl)
+    .replace(/<svg\b[\s\S]*?<\/svg>/g,svg=>svg.replaceAll(' id="',' id="'+prefix).replaceAll('url(#','url(#'+prefix))
+    .replaceAll('href="reading/index.html"','href="../../reading/index.html" data-book="reading"')
+    .replaceAll('src="media/','src="../../media/');
+  return `<div class="visual">${scene}</div>`;
 }
 function content(slide) {
   if(slide.task||slide.material)return exercise(slide.task||slide.material);
-  const choices=Object.fromEntries([...slide.visual.matchAll(/<select name="([^"]+)"><option value="([^"]+)"/g)].map(m=>m.slice(1)));
-  const sequence=Array.from(slide.frames??[],(_,i)=>{
-    const frame=slide.draw(i,choices);
-    return `<section class="step"><h3>Step ${i+1}</h3>${frame.html}<p>${esc(frame.note)}</p></section>`;
-  }).join('');
-  let diagram=0;
-  const scenes=(slide.visual+sequence)
-    .replace(/<svg\b[\s\S]*?<\/svg>/g,svg=>{
-      const prefix=slide.id+'-'+(++diagram)+'-';
-      return svg.replaceAll('id="','id="'+prefix).replaceAll('url(#','url(#'+prefix);
-    })
-    .replaceAll('href="reading/','href="../../reading/')
-    .replace(/<button data-audio="(command|exit|type)">(.*?)<\/button>/g,'<audio controls preload="none" src="../../media/$1.wav">$2</audio>')
-    .replace(/<button\b[^>]*>[\s\S]*?<\/button>|<label\b[^>]*>[\s\S]*?<\/label>/gi,'')
-    .replaceAll('src="media/','src="../../media/');
-  return `<div class="visual">${scenes}</div>${slide.lines.map(t=>`<p>${esc(t)}</p>`).join('')}
+  const last=(slide.frames?.length??1)-1;
+  const review=last?`<details class="review"><summary>Review the evidence</summary>
+    ${[...(intermediate[slide.id]??[]),last].map(i=>frame(slide,i)).join('')}</details>`:'';
+  return `${frame(slide,0)}${review}${(slide.lines??[]).map(t=>`<p>${esc(t)}</p>`).join('')}
     ${supports[slide.id]?`<details><summary>中文提示</summary><p lang="zh-CN">${supports[slide.id]}</p></details>`:''}`;
 }
 const exit = `<section id="s7-ai-exit-ticket"><h2>AI impacts exit ticket</h2>
@@ -72,19 +92,21 @@ export function renderSection7Reading({sequenceIndex:n}) {
     aliases.get(key).add(anchor);
     anchors.add(anchor);
   }
-  const html=slides.map(slide=>`<article>
+  const html=slides.map(slide=>`<article data-slide="${slide.id}" class="${slide.task||slide.material?'practice':'material'}">
     ${[...aliases.get(slide.id)].map(id=>`<span class="anchor" id="${esc(id)}"></span>`).join('')}
-    <h2><a href="../../index.html#${slide.id}">${esc(slide.title)}</a></h2>${content(slide)}</article>`).join('');
+    <h2><a href="../../index.html#${slide.id}" target="_top"><small>${String(snapshots.indexOf(slide)+2).padStart(2,'0')}</small> ${esc(slide.title)}</a></h2>${content(slide)}</article>`).join('');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>${title} · AS 9618</title><link rel="icon" href="data:,"><link rel="stylesheet" href="../../chapter.css">
-    <link rel="stylesheet" href="../../reading/lesson.css"></head><body><main data-s7-classroom data-mode="reading">
-    <nav><a href="../../index.html#${slides[0].id}">Interactive lesson</a><a href="#practice">Practice</a><a href="../../reading/index.html">AI extension</a><a href="../../../index.html">Course</a></nav>
-    <nav aria-label="Reading by lesson">${Object.keys(chapters).map(key=>Number(key)===n?'Lesson 0'+key:'<a href="../lesson-0'+key+'/index.html?view=reading">Lesson 0'+key+'</a>').join('')}</nav>
-    <p>AS 9618 · Section 7 · Lesson 0${n}</p><h1>${title}</h1><details><summary lang="zh-CN">${zh} · 阅读提示</summary><p lang="zh-CN">${context}</p></details>
+    <title>${title} · AS 9618</title><link rel="icon" href="data:,">
+    ${styles.map(name=>`<link rel="stylesheet" href="../../${name}.css">`).join('\n    ')}
+    </head><body class="handout"><main data-s7-classroom data-mode="reading">
+    <nav aria-label="Lesson links"><a href="../../index.html#${slides[0].id}" target="_top">Interactive lesson</a><a href="#practice">Practice</a><a href="../../reading/index.html" data-book="reading">AI extension</a><a href="../../../index.html" target="_top">Course</a></nav>
+    <nav aria-label="Reading by lesson">${Object.keys(chapters).map(key=>Number(key)===n?`<span aria-current="page">0${key}</span>`:`<a href="../lesson-0${key}/index.html?view=reading" data-book="0${key}">0${key}</a>`).join('')}<button type="button" onclick="window.print()">Print</button></nav>
+    <p class="ref">AS 9618 · Section 7 · Lesson 0${n}</p><h1>${title}</h1><details><summary lang="zh-CN">${zh} · 阅读提示</summary><p lang="zh-CN">${context}</p></details>
+    <p class="hint">Write your answer first, then open the review. Follow a page title to try the choices in the interactive lesson.</p>
     ${html}
     <details open id="practice"><summary>Additional written practice</summary>
       ${workbook[n].map(q=>`<article id="${q.id}" data-question-id="${q.id}"><h3>${q.id} · ${q.marks} marks</h3>
       <p>${esc(q.prompt)}</p>${answer(q.answerPoints,esc(q.commonError))}</article>`).join('')}
     </details>${n===41?exit:''}
-    </main></body></html>\n`;
+    </main><script src="../../book.js"></script></body></html>\n`.replace(/[ \t]+$/gm,'');
 }

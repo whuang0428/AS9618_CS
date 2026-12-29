@@ -1,4 +1,4 @@
-// AS9618_PLAYWRIGHT_MODULE=/path/to/playwright node teacher/tools/verify.mjs [unpacked-root]
+// AS9618_PLAYWRIGHT_MODULE=/path/to/playwright node teacher/tools/verify.mjs [unpacked-root] [--paper1-only]
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
 import {existsSync,mkdtempSync,readFileSync} from 'node:fs';
@@ -7,13 +7,14 @@ import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)(process.env.AS9618_PLAYWRIGHT_MODULE||'playwright');
-const root=process.argv[2]?pathToFileURL(resolve(process.argv[2])+'/'):new URL('../../',import.meta.url);
+const unpacked=process.argv.slice(2).find(arg=>arg!=='--paper1-only');
+const root=unpacked?pathToFileURL(resolve(unpacked)+'/'):new URL('../../',import.meta.url);
 const source=new URL('teacher/index.html',root);
 const tmp=mkdtempSync(join(tmpdir(),'as9618-qa-'));
 console.log(tmp);
 const failures=[];
 const links=new Set();
-const browser=await chromium.launch({channel:'chrome',headless:true});
+const browser=await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
 try {
   const context=await browser.newContext({offline:true,viewport:{width:1280,height:720}});
   const page=await context.newPage();
@@ -21,7 +22,7 @@ try {
   page.on('pageerror',e=>failures.push(String(e)));
   page.on('requestfailed',r=>failures.push(r.url()));
   page.on('request',r=>{if(/^https?:/.test(r.url()))failures.push(r.url())});
-  await page.goto(process.argv[2]?new URL('index.html',root).href:source.href);
+  await page.goto(unpacked?new URL('index.html',root).href:source.href);
   await page.waitForSelector('.lesson-row');
   assert.equal(await page.locator('.lesson-row').count(),48);
   const go=async hash=>{
@@ -36,7 +37,7 @@ try {
   const inspect=async()=>{
     const [extra,urls,errors]=await page.evaluate(()=>{
       const a=[...document.links].map(a=>a.href);
-      const sel='main .question, main .record, main .compact, .test details';
+      const sel='main .question, main .record, main .compact, .test details, .slide-note, .note-steps';
       document.querySelectorAll(sel).forEach(e=>e.open=true);
       return [document.documentElement.scrollWidth-innerWidth,a,document.body.innerText.match(/\bundefined\b|NaN 分/g)];
     });
@@ -49,7 +50,7 @@ try {
     await go('#home');
     await shot('home'+width);
     await inspect();
-    for(const k of ['047','SQL','二进制','E028','第8章']) {
+    for(const k of ['047','SQL','二进制','E028','第8章','沿博物馆终端的一次访问']) {
       await page.fill('#query',k);
       assert.ok(await page.locator('.lesson-row').count(),k);
     }
@@ -59,6 +60,27 @@ try {
     }
     for(let l=1;l<=48;l++){
       await go('#lesson/'+l);
+      const correct=await page.evaluate(l=>{
+        const expected=guide.lessons[l].segments.flatMap(seg=>seg.notes).filter(e=>Array.isArray(e.note));
+        const rows=[...document.querySelectorAll('main .slide-note')];
+        return rows.length===expected.length&&rows.every((el,i)=>{
+          const {page,note}=expected[i];
+          const fields=[...el.querySelectorAll('.note-topic, dd')].map(field=>field.textContent);
+          return !el.open&&el.dataset.note===page.id&&el.nextElementSibling.getAttribute('href')===page.href
+            &&JSON.stringify(fields)===JSON.stringify(note);
+        });
+      },l);
+      assert.ok(correct,'Chinese text, order or slide links in lesson '+l);
+      if(l===23||l===48){
+        const first=page.locator('.slide-note').first();
+        const summary=first.locator('summary').first();
+        await summary.click();
+        assert.ok(await first.locator('.note-body').isVisible());
+        assert.equal(await page.locator('.slide-note[open]').count(),1);
+        await shot('notes-'+l+'-'+width);
+        await summary.click();
+        assert.ok(await first.locator('.note-body').isHidden());
+      }
       if(l===47)await shot('sql'+width);
       await inspect();
     }
@@ -159,34 +181,56 @@ try {
   await page.setViewportSize({width:1280,height:720});
   await page.evaluate(()=>window.print=()=>{});
   await page.emulateMedia({media:'print'});
-  const print=async(type,index,label,extra=false)=>{
-    const size=await page.evaluate(({type,index,extra})=>{
+  const print=async(type,index,label,extra=false,notes=false)=>{
+    const size=await page.evaluate(({type,index,extra,notes})=>{
       document.querySelector('#print-questions').checked=extra;
-      document.querySelectorAll('[data-print="'+type+'"]')[index].click();
+      document.querySelector('#print-notes').checked=notes;
+      const button=document.querySelectorAll('[data-print="'+type+'"]')[index];
+      const key=Number(button.dataset.key);
+      const scope=type==='part'?[guide.segments[key]]:type==='lesson'?guide.lessons[key].segments:guide.segments.filter(seg=>seg.s===key);
+      const expected=notes?scope.flatMap(seg=>seg.notes.filter(e=>Array.isArray(e.note))):[];
+      if(scope[0].l===48)expected.sort((a,b)=>Number(!!a.page.summary)-Number(!!b.page.summary));
+      const questions=extra&&scope.some(seg=>seg.questions.length||guide.goals.some(g=>g.check&&g.teaching.at(-1).seg===seg));
+      button.click();
       const sheets=document.querySelector('#sheets');
       const sections=[...sheets.querySelectorAll('.core')];
+      const printed=[...sheets.querySelectorAll('.printed-note')];
+      if(sections.length!==scope.length||printed.length!==expected.length||printed.some((el,i)=>
+        el.dataset.note!==expected[i].page.id||!expected[i].note.every(t=>el.textContent.includes(t))))throw Error('Incorrect print scope');
+      if(!!sheets.querySelector('.appendix:not(.note-appendix)')!==questions)throw Error('Incorrect question appendix');
       const max=Math.max(...sections.map(el=>el.getBoundingClientRect().height));
-      return [sections.length,Math.round(max),sheets.scrollWidth>sheets.clientWidth+1];
-    },{type,index,extra});
+      return [sections.length,Math.round(max),sheets.scrollWidth>sheets.clientWidth+1,printed.length,questions];
+    },{type,index,extra,notes});
     const pdf=await page.pdf({path:join(tmp,label+'.pdf'),preferCSSPageSize:true,printBackground:false});
     const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
-    console.log(label,'segments',size[0],'pages',pages);
-    if(!size[0]||size[2]||(!extra&&pages!==size[0])||extra&&pages<=size[0])failures.push([label,pages,size]);
+    console.log(label,'segments',size[0],'notes',size[3],'pages',pages);
+    const appended=size[3]>0||size[4];
+    if(!size[0]||size[2]||(appended?pages<=size[0]:pages!==size[0]))failures.push([label,pages,size]);
     await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+    assert.equal(await page.locator('#sheets > *').count(),0);
   };
   await go('#lesson/47');
-  await print('part',4,'part');
-  await print('lesson',0,'lesson');
-  await print('lesson',0,'questions',true);
+  for(const [type,index] of [['part',4],['lesson',0]]){
+    await print(type,index,type);
+    await print(type,index,type+'-questions',true);
+    await print(type,index,type+'-notes',false,true);
+    await print(type,index,type+'-both',true,true);
+  }
+  await go('#lesson/23');
+  await print('part',0,'no-questions',true,true);
   await go('#lesson/48');
+  await print('part',3,'review-unit',false,true);
   await print('lesson',0,'review',true);
+  await print('lesson',0,'review-both',true,true);
   for(let s=1;s<=9;s++) {
     await go('#chapter/'+s);
     await print('chapter',0,'chapter-'+s);
+    await print('chapter',0,'with-notes-'+s,false,true);
+    if(s===4)await print('chapter',0,'chapter-both',true,true);
     if(s!==9)await print('chapter',0,'with-questions-'+s,true);
   }
   assert.deepEqual(failures,[]);
 }finally{await browser.close()}
-execFileSync(process.execPath,[fileURLToPath(new URL('../../paper2/teacher/verify.mjs',import.meta.url)),
+if(!process.argv.includes('--paper1-only'))execFileSync(process.execPath,[fileURLToPath(new URL('../../paper2/teacher/verify.mjs',import.meta.url)),
   '--formal',fileURLToPath(root),join(tmp,'paper2')],{stdio:'inherit'});
 

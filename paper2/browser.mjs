@@ -5,7 +5,6 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {folder} from './build.mjs';
 const {chromium}=createRequire(import.meta.url)(process.env.AS9618_PLAYWRIGHT_MODULE||'playwright');
-const browser=await chromium.launch({channel:'chrome'});
 const formal=process.argv.includes('--formal');
 const dir=dirname(fileURLToPath(import.meta.url));
 const out=join(dir,formal?'../web/course-v3':'../dist/paper2-preview');
@@ -13,6 +12,7 @@ const qa=join(dir,formal?'../dist/paper2-formal-qa':'../dist/paper2-qa');
 await mkdir(qa,{recursive:true});
 const report=[];
 const failures=[];
+const browser=await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
 try{
 for(const [width,height] of [[1280,720],[390,844]]){
   const page=await browser.newPage({viewport:{width,height},offline:true});
@@ -26,10 +26,46 @@ for(const [width,height] of [[1280,720],[390,844]]){
     const support=JSON.parse(await readFile(join(root,'support.json'),'utf8'));
     await page.screenshot({path:join(qa,`${n}-${width}.png`)});
     if(n===9){
-      await page.locator('#apply').click();
-      await page.locator('#apply[aria-pressed=true]').waitFor();
+      assert.deepEqual([list.length,support.length],[56,85]);
+      assert.equal(list.filter(p=>p.kind==='walk').length,41);
+      assert.equal(list.filter(p=>p.kind==='exam').length,9);
+      assert.equal(support.filter(p=>p.kind==='experiment').length,18);
+      assert.equal(support.filter(p=>p.kind==='summary').length,20);
+      await page.locator('#opening.intro.active').waitFor();
+      assert.equal(await page.locator('#counter').innerText(),'09');
+      assert.ok(await page.locator('#prev').isDisabled());
+      await page.locator('#next').click();
+      const ticket=page.locator('#s9-u01.active');
+      await ticket.waitFor();
+      assert.equal(await page.locator('#counter').innerText(),'1 / 56');
+      assert.equal(await ticket.locator('.dk-keep,.dk-result').count(),0);
+      assert.deepEqual(await ticket.locator('[data-pick=task]').allTextContents(),['Seats','Cost','Poster']);
+      for(const key of ['quantity','seats'])await ticket.locator('[data-pick="'+key+'"]').click();
+      await page.locator('#next').click();
+      assert.deepEqual(await ticket.locator('.dk-keep strong').allTextContents(),['3','8']);
+      assert.match(await ticket.innerText(),/exactly the facts/);
+      assert.equal(await ticket.locator('.dk-result').count(),0);
+      await page.locator('#next').click();
+      assert.match(await ticket.locator('.dk-result').innerText(),/3 ≤ 8/);
       await page.screenshot({path:join(qa,`model-${width}.png`),animations:'disabled'});
       await page.locator('#prev').click();
+      assert.equal(await ticket.locator('.dk-result').count(),0);
+      await page.locator('#prev').click();
+      assert.equal(await ticket.locator('.dk-keep').count(),0);
+      assert.equal(await ticket.locator('.dk-fact[aria-pressed=true]').count(),2);
+      await page.locator('#reset').click();
+      assert.equal(await ticket.locator('.dk-fact[aria-pressed=true]').count(),0);
+      for(const [task,fields] of [['Cost',['3','$25.00']],['Poster',['School concert','$25.00','Blue']]]){
+        await ticket.getByRole('button',{name:task,exact:true}).click();
+        assert.equal(await ticket.locator('.dk-keep').count(),0);
+        await page.locator('#next').click();
+        assert.deepEqual(await ticket.locator('.dk-keep strong').allTextContents(),fields);
+        await page.locator('#next').click();
+        if(task==='Cost')assert.equal(await ticket.locator('.dk-lineitem strong').textContent(),'$75.00');
+        else assert.equal(await ticket.locator('.dk-poster-title').textContent(),'School concert');
+      }
+      await page.locator('#reset').click();
+      assert.equal(await ticket.locator('[data-pick=task][aria-pressed=true]').textContent(),'Seats');
     }
     if(n===10){
       const key='booking-bubble-pass--bubble';
@@ -45,13 +81,26 @@ for(const [width,height] of [[1280,720],[390,844]]){
     }
     if(n===12)await checkLifeCycle(page,width);
     if(n!==93)await checkExamples(page,url,n,width);
-    const results=await page.evaluate(async ({list,support})=>{
+    const results=await page.evaluate(async ({list,support,n})=>{
       const pages=list.concat(support);
       const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
       const overflows=el=>el.scrollWidth>el.clientWidth+3;
       const go=id=>{history.replaceState(null,'','#'+id);window.dispatchEvent(new HashChangeEvent('hashchange'));};
       const wrong=[],long=[],wide=[],cuts=[],invalid=[],summaries=[],hidden=[];
       let steps=0,routes=0;
+      if(n===9){
+        const ids=selector=>all(selector).map(s=>s.id);
+        if(ids('#stage > .slide:not(.support)').join()!==['opening',...list.map(p=>p.id)].join())invalid.push('main order');
+        if(ids('#stage > .slide.support').join()!==support.map(p=>p.id).join())invalid.push('support order');
+        const experiments=list.filter(p=>p.id.endsWith('--experiment'));
+        if(experiments.length!==11)invalid.push('experiment count');
+        for(const p of experiments){
+          const link=$('#'+p.id+' .labLink');
+          if(link?.hash!=='#'+p.id+'--lab'||!$(link.hash+'.support.experiment .p2-lab'))invalid.push('full lab '+p.id);
+        }
+        go('opening');
+        if(!$('#opening.active h1')||overflows($('#opening')))invalid.push('cover');
+      }
       const images=all('img');
       await Promise.all(images.map(async img=>{img.loading='eager';try{await img.decode();}catch{wrong.push(img.src);}}));
       for(const p of pages){
@@ -61,6 +110,31 @@ for(const [width,height] of [[1280,720],[390,844]]){
         for(let i=0;i<p.steps;i++){
           if(i)$('#next').click();
           const frame=s.querySelector('.frame.current')||s;
+          if(n===9){
+            if($('.slide.active')!==s)invalid.push('early page exit '+p.id+' '+i);
+            if(p.kind==='walk'){
+              const selector=s.querySelector('.step select');
+              if(!s.matches('.walk')||selector?.options.length!==p.steps||selector.selectedIndex!==i||
+                !s.querySelector('.scene')?.innerText.trim())invalid.push('walk '+p.id+' '+i);
+            }
+            if(p.kind==='experiment'){
+              const action=name=>s.querySelector('[data-s9-action="'+name+'"]');
+              const output=()=>s.querySelector('[data-s9-role=output]');
+              if(!action('reset')||!output()?.hidden)invalid.push('lab start '+p.id);
+              else {
+                const reveal=action('reveal');
+                (reveal||$('#next')).click();
+                if(output().hidden||!output().innerText.trim())invalid.push('lab result '+p.id);
+                if(!reveal){
+                  $('#prev').click();
+                  if(!output().hidden||!action('previous').disabled)invalid.push('lab rewind '+p.id);
+                  $('#next').click();
+                }
+                $('#reset').click();
+                if(!output().hidden||$('.slide.active')!==s)invalid.push('lab reset '+p.id);
+              }
+            }
+          }
           steps++;
           if(frame.matches('.draft')){
             if(frame.querySelector('template')||!frame.innerText.includes('_____'))invalid.push('draft '+p.id);
@@ -71,13 +145,19 @@ for(const [width,height] of [[1280,720],[390,844]]){
           if(s.matches('.summary')&&s.scrollHeight>s.clientHeight+5)summaries.push(p.id);
           if(s.querySelector('details[open].answer,details[open].mark'))hidden.push(p.id);
           if(!frame.querySelector('h1')||/undefined|\[object Object\]/.test(frame.innerText))invalid.push(p.id+' '+i);
-          for(const el of frame.querySelectorAll('.scroll,.program pre,.sheets')){
+          for(const el of frame.querySelectorAll('.scroll,.program pre,.sheets,.scene,.s9-code,.s9-table')){
             if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)cuts.push([p.id,i+1,el.scrollWidth-el.clientWidth]);
           }
         }
       }
-      const extras=all('#outline .extras a').map(a=>a.hash.slice(1)).sort();
+      if(n===9)$('#contents').click();
+      const extras=all(n===9?'#outline ol details a':'#outline .extras a').map(a=>a.hash.slice(1)).sort();
       if(JSON.stringify(extras)!==JSON.stringify(support.map(p=>p.id).sort()))invalid.push('extra menu');
+      if(n===9){
+        const main=all('#outline li > a').map(a=>a.hash.slice(1));
+        if(main.join()!==list.map(p=>p.id).join())invalid.push('main menu');
+        $('#outline .close').click();
+      }
       for(const old of all('[data-redirect]')){
         const target=old.closest('.slide').id;
         for(const suffix of ['','-2']){
@@ -86,29 +166,22 @@ for(const [width,height] of [[1280,720],[390,844]]){
         }
       }
       for(const byKey of [false,true]){
-        go(list[0].id);
+        const advance=()=>byKey?document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true})):$('#next').click();
+        go(n===9?'opening':list[0].id);
+        if(n===9)advance();
         for(const [idx,p] of list.entries()){
           if($('.slide.active').id!==p.id){invalid.push('jump '+p.id);break;}
           if(p.id===p.group)routes++;
           if(idx===list.length-1)break;
           let safety=0;
           while($('.slide.active').id===p.id&&safety++<400){
-            if(byKey)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true,cancelable:true}));
-            else $('#next').click();
+            if(n===9&&p.kind==='walk'&&$('.active .step select').selectedIndex!==safety-1)invalid.push('missed step '+p.id);
+            advance();
           }
+          if(n===9&&safety!==p.steps)invalid.push('step count '+p.id);
           if(safety>=400)invalid.push('stuck '+p.id);
           if($('.slide.active details[open].answer'))hidden.push(p.id);
         }
-      }
-      if($('#apply')){
-        go('s9-u01');
-        if($('.result').offsetHeight)invalid.push('premature model');
-        $('#apply').click();
-        if(!$('.result').offsetHeight||all('.result strong').map(s=>s.textContent).join(',')!=='3,8')invalid.push('filter');
-        $('#prev').click();
-        if($('.result').offsetHeight)invalid.push('rewind');
-        $('#next').click();$('#next').click();
-        if(!$('#e067.active'))invalid.push('abstraction route');
       }
       for(const p of pages.filter(p=>p.kind==='exam')){
         go(p.id);
@@ -124,7 +197,7 @@ for(const [width,height] of [[1280,720],[390,844]]){
         if(a.open||m.open)invalid.push('close '+p.id);
       }
       return {steps,routes,images:images.length,wrong,invalid,wide,hidden,long,cuts,summaries};
-    },{list,support});
+    },{list,support,n});
     const {wrong,invalid,wide,hidden,long,cuts,summaries,steps,routes,images}=results;
     report.push({width,height,n,...results});
     failures.push(...wrong,...invalid,...wide,...hidden);
@@ -132,11 +205,12 @@ for(const [width,height] of [[1280,720],[390,844]]){
     await page.keyboard.press('Escape');
     await page.locator('#contents').click();
     await page.locator('#summaries').check();
-    await page.locator('.topic').first().click();
+    if(n===9)assert.equal(await page.locator('#outline ol a').count(),20);
+    await page.locator(n===9?'#outline ol a':'.topic').first().click();
     await page.locator('.active.summary').waitFor({timeout:3000});
     await page.screenshot({path:join(qa,`${n}-summary-${width}.png`)});
     if(n!==93){
-      await page.goto(url+'#'+list.find(s=>s.kind==='experiment').id);
+      await page.goto(url+'#'+(n===9?support:list).find(s=>s.kind==='experiment').id);
       await page.waitForSelector('.experiment.active',{timeout:3000});
       await page.screenshot({path:join(qa,`${n}-lab-${width}.png`)});
     }
@@ -151,8 +225,8 @@ for(const [width,height] of [[1280,720],[390,844]]){
   await page.close();
 }
 } finally {
-  await writeFile(join(qa,'report.json'),JSON.stringify({report,failures},null,2));
   await browser.close();
+  await writeFile(join(qa,'report.json'),JSON.stringify({report,failures},null,2));
 }
 assert.deepEqual(failures,[]);
 
@@ -244,18 +318,28 @@ async function checkExamples(page,url,n,width){
   const contains=async (sel,text)=>assert.ok((await by(sel).innerText()).includes(text),sel+' should show '+text);
   const snap=name=>page.screenshot({path:join(qa,`${name}-${width}.png`),animations:'disabled'});
   if(n===9){
+    const next=async (count=1)=>{
+      for(let i=0;i<count;i++)await page.locator('#next').click();
+    };
+    const pick=(key,value)=>click('button[data-pick="'+key+'"][data-value="'+value+'"]');
+    const reset=()=>page.locator('#reset').click();
+    const toStep=i=>by('.step select').selectOption(String(i));
     await visit('s9-u02');
-    await click('[data-seat=check]');
-    await contains('[role=status]','8 free. Accept');
-    await by('[name=show]').selectOption('B');
-    await click('[data-seat=check]');
-    await contains('[role=status]','0 free. Reject. Venue total: Accept');
+    await next(2);
+    const results=()=>by('.dk-result').allTextContents();
+    assert.deepEqual(await results(),['2 ≤ 8 ? TRUE · Accept','2 ≤ 8 ? TRUE · Accept']);
+    await pick('show','B');
+    assert.equal(await by('.step select').inputValue(),'0');
+    await next(2);
+    assert.deepEqual(await results(),['2 ≤ 8 ? TRUE · Accept','2 ≤ 0 ? FALSE · Reject']);
     await snap('show-model');
-    await by('[name=tickets]').selectOption('9');
-    await click('[data-seat=check]');
-    await contains('[role=status]','Venue total: Reject');
-    await click('[data-seat=reset]');
-    assert.equal(await by('[name=tickets]').inputValue(),'2');
+    await pick('tickets',9);
+    await next(2);
+    assert.deepEqual(await results(),['9 ≤ 8 ? FALSE · Reject','9 ≤ 0 ? FALSE · Reject']);
+    await reset();
+    for(const [key,value] of [['show','A'],['tickets','2']]){
+      assert.equal(await by('[data-pick="'+key+'"][aria-pressed=true]').getAttribute('data-value'),value);
+    }
     await visit('s9-u07--check');
     assert.equal(await by('.answer svg').isVisible(),false);
     await click('.answer summary');
@@ -263,23 +347,93 @@ async function checkExamples(page,url,n,width){
     assert.ok(await page.locator('#viewer svg').isVisible());
     await page.keyboard.press('Escape');
     await visit('s9-u08--gates');
-    await click('[data-gate=run]');
-    await contains('[role=status]','Stop');
-    await click('[data-gate=swap]');
-    await click('[data-gate=run]');
-    await contains('[role=status]','Adult');
-    await by('.s9-gates select').selectOption('140');
-    await click('[data-gate=run]');
-    await contains('[role=status]','Solo');
+    const route=()=>by('.c9-on text').textContent();
+    await next(3);
+    assert.equal(await route(),'OUTPUT "Stop"');
+    await click('.c9-row [data-go="4"]');
+    await next(3);
+    assert.equal(await route(),'OUTPUT "Adult"');
+    assert.deepEqual(await by('tbody tr').evaluateAll(rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent))),
+      [['99','Stop','Stop','Stop'],['100','Adult','Stop','Adult'],['120','Adult','Stop','Adult'],
+        ['139','Adult','Stop','Adult'],['140','Solo','Solo','Solo']]);
+    await pick('cm',140);
+    await next(3);
+    assert.equal(await route(),'OUTPUT "Solo"');
     await snap('gate');
-    await click('[data-gate=reset]');
+    await reset();
+    assert.equal(await by('[data-pick=cm][aria-pressed=true]').getAttribute('data-value'),'120');
+    await visit('s9-u10--experiment');
+    const totals=()=>by('.s9-split .c9-row > b').allTextContents();
+    await toStep(4);
+    assert.deepEqual(await totals(),['Total = 2','Total = 2']);
+    for(const pair of [[2,0],[2,0],[3,1]]){
+      await next();
+      assert.deepEqual(await totals(),pair.map(v=>'Total = '+v));
+    }
+    await toStep(14);
+    assert.deepEqual(await totals(),['Total = 8','Total = 2']);
+    await visit('s9-u10--accumulate');
+    await toStep(3);
+    const gap=()=>by('.s9-code code').evaluateAll(lines=>lines.slice(5,7).map(l=>l.textContent.trim()));
+    const blanks=await gap();
+    assert.ok(blanks.length===2&&blanks.every(l=>/^_+$/.test(l)));
+    await next();
+    assert.deepEqual(await gap(),['IF Size >= 4 THEN',blanks[1]]);
+    await next();
+    assert.deepEqual(await gap(),['IF Size >= 4 THEN','Total ← Total + Size']);
+    await toStep(10);
+    assert.deepEqual(await by('tbody td:last-child').allTextContents(),['0','4','10','10']);
+    for(const [old,now] of [[2,3],[3,4],[4,6],[5,11]]){
+      await page.goto(url+'#s9-u10--accumulate-'+old);
+      await page.waitForURL(url+'#s9-u10--accumulate-'+String(now).padStart(2,'0'),{timeout:4000});
+      assert.equal(await by('.step select').inputValue(),String(now-1));
+      await page.reload();
+      assert.equal(await by('.step select').inputValue(),String(now-1));
+    }
+    assert.deepEqual(await by('tbody td:last-child').allTextContents(),['0','4','10','10']);
+    await visit('s9-u11--experiment--lab');
+    // Same-segment navigation retains the current page. A fresh bookmark
+    // instead returns to the demonstration paired with the lab.
+    await page.locator('#return').click();
+    assert.equal(await here.getAttribute('id'),'s9-u10--accumulate');
+    await visit('s9-u11--experiment--lab');
+    await page.reload();
+    await page.goto(url+'#summary');
+    await page.locator('#s9-u11--summary.active').waitFor({timeout:4000});
+    await next();
+    assert.equal(await here.getAttribute('id'),'s9-u11--experiment');
+    await visit('s9-u14--check');
+    assert.equal(await by('.frame').count(),4);
+    for(let i=0;i<4;i++){
+      const frame=by('.frame.current');
+      const answer=frame.locator('.answer');
+      assert.equal(await answer.isVisible(),false);
+      assert.equal(await frame.locator('.mark summary').textContent(),'Check your reasoning');
+      await frame.locator('.mark summary').click();
+      assert.ok(await frame.locator('.mark[open] .copy').isVisible());
+      assert.equal(await answer.evaluate(el=>el.open),false);
+      assert.equal(await answer.locator('summary').textContent(),'Sample answer · '+'ABCD'[i]);
+      await answer.locator('summary').click();
+      assert.ok(await answer.locator('figure').isVisible());
+      await next();
+      assert.equal(await page.locator('#s9-u14--check .feedback details[open]').count(),0);
+    }
+    await visit('s9-u15--part2');
+    for(const [key,result] of [['early',1],['short',0],['again',2]]){
+      await pick('run',key);
+      await toStep(await by('.step option').count()-1);
+      await contains('.s9-tag','Count = '+result);
+    }
+    await reset();
     await visit('s9-u19');
-    await click('[data-bill=show]');
-    await contains('.s9-meter output','3 × 3 = 9');
-    await by('.s9-parking input').fill('3');
-    await click('[data-bill=show]');
-    await contains('.s9-meter output','3 × 2 = 6');
-    await click('[data-bill=reset]');
+    await next(3);
+    await contains('.d9-slip','3 × 3 = 9');
+    await by('.d9-range input').fill('3');
+    assert.equal(await by('.step select').inputValue(),'0');
+    await next(3);
+    await contains('.d9-slip','3 × 2 = 6');
+    await reset();
+    assert.equal(await by('.d9-range input').inputValue(),'3.5');
   }
   if(n===10){
     await visit('booking-one-dimensional-choice--lookup');

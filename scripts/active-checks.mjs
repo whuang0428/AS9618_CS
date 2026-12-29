@@ -24,8 +24,8 @@ section{margin-top:2rem;padding-top:1em;border-top:2px solid #235b52}article{pad
 section:target h2,article:target strong{background:#ffe59a}p{margin:.8em 0;overflow-wrap:anywhere}
 @page{size:A4;margin:15mm}
 @media print{body{max-width:none;color:black;font-size:12pt;padding:0;background:white}nav,a{display:none}h1{font-size:17pt}section{margin-top:1em;padding-top:.35em}h2{break-after:avoid}article{break-inside:avoid;padding-bottom:0}.lines{height:21mm;border-block:1px solid #aaa;position:relative}.lines:before{content:"";position:absolute;inset:7mm 0;border-block:1px solid #aaa}}
-</style></head><body><header><nav><a href="index.html">Back to section ${section}</a></nav>
+</style></head><body><header><nav><a href="index.html">Back to section ${section}</a>${section===7 ? '<button type="button" onclick="window.print()" style="color:#126052;background:none;border:1px solid;border-radius:4px;padding:.35em .6em;font:inherit;cursor:pointer">Print</button>' : ''}</nav>
 <h1>Independent checks · Section ${section}</h1><p>AS 9618　/　Work on paper. Show your reasoning in English. Use a separate sheet for larger diagrams or tables. Check the lesson only after your attempt.</p>
 <nav aria-label="Choose a lesson">${groups.map(l=>`<a href="#lesson-${code(l.sequenceIndex)}">${code(l.sequenceIndex)}</a>`).join('')}</nav></header>
-<main>${content}</main></body></html>\n`;
+<main>${content}</main>${section===7 ? '<script src="book.js"></script>' : ''}</body></html>\n`;
 }

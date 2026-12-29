@@ -14,7 +14,6 @@
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
   let position = 0;
   let frameIndex = 0;
-  let leaveSlide;
   const experiments = new Map();
 
   function heading(slide, eyebrow) {
@@ -40,8 +39,10 @@
     $('#sheet-zoom').textContent = enlarged ? 'Fit to width' : 'Enlarge';
   };
   function frameCount(slide) {
-    return slide.frameCount?.(stage.querySelector('.visual')) ?? slide.frames?.length ?? 0;
+    return slide.frames?.length ?? 0;
   }
+  const tracks = Object.fromEntries(
+    ['notice','command','exit','type'].map(name => [name, 'media/' + name + '.wav']));
   let audio;
   function stopAudio() {
     audio?.pause();
@@ -54,74 +55,67 @@
     const playing = button.hasAttribute('data-playing');
     stopAudio();
     if (playing) return;
-    const clip = new Audio('media/' + button.dataset.audio + '.wav');
+    const clip = new Audio(tracks[button.dataset.audio]);
     audio = clip;
     button.setAttribute('data-playing', '');
     clip.onended = () => { if (audio === clip) stopAudio(); };
     try { await clip.play(); } catch {
       if (audio === clip) {
         stopAudio();
-        button.textContent = 'Audio unavailable';
+        button.textContent = 'Replay unavailable. Read the transcript.';
       }
     }
   });
   window.addEventListener('pagehide', stopAudio);
   function opening() {
-    stage.innerHTML = '<article class="cover"><div class="cover-copy">' +
-      '<div class="eyebrow"><i></i>Section 07 <span>/</span> Cambridge AS Level · 2027–2029</div>' +
-      '<h1>Ethics and<br> ownership</h1>' +
-      '<p>Leo needs help reading exam notices. His teacher checks the dates with him. Omar tests an app that reads notices aloud. His manager wants him to leave out a failed test. Should Omar agree?</p></div>' +
-      '<figure class="workstation"><img src="media/reading-assistant-scene.png?v=a39defa5" alt="Leo listens through headphones beside his teacher. A tablet highlights a notice that exams begin on Monday. Omar checks a printout.">' +
-      '<figcaption><strong>The reading assistant</strong></figcaption></figure></article>';
+    stage.innerHTML = `
+      <article class="cover">
+        <div class="cover-copy">
+          <div class="eyebrow"><i></i>Section 07 · Lessons 038–041</div>
+          <h1>Ethics and<br> <em>ownership</em></h1>
+          <p>Leo relies on an app to read exam notices. Omar finds a mistake. What should he tell the school?</p>
+          <nav class="starts" aria-label="Start a lesson">
+            <a href="#professional-ethics"><b>038</b>Professional ethics</a>
+            <a href="#record-error"><b>039</b>Decisions and consequences</a>
+            <a href="#copyright"><b>040</b>Copyright and licensing</a>
+            <a href="#ai"><b>041</b>Artificial intelligence</a>
+          </nav>
+        </div>
+        <figure class="workstation">
+          <img src="media/reading-assistant-scene.png" alt="Leo listens while his teacher checks the exam notice and Omar studies the test results.">
+          <figcaption><span>01</span> Leo, his teacher and Omar, the software tester</figcaption>
+        </figure>
+      </article>`;
   }
   function updateFrame(slide, index) {
-    const frames = slide.frames;
     const count = frameCount(slide);
     index = Math.max(0, Math.min(index, count - 1));
     frameIndex = index;
     stage.dataset.frame = String(index);
-    const frame = slide.draw ? slide.draw(index, experiments.get(slide.id)) : frames[index];
+    const frame = slide.draw(index, experiments.get(slide.id));
     stopAudio();
-    stage.querySelector('.frame').innerHTML = frame.html +
-      (frame.note ? '<p class="frame-note">' + escape(frame.note) + '</p>' : '');
-    const tools = stage.querySelector('.frame-tools');
-    tools.querySelector('.step-count').textContent = slide.draw ? index + ' / ' + (count - 1) + ' done' : 'Step ' + (index + 1) + ' / ' + count;
-    tools.querySelector('[data-action="previous"]').disabled = index === 0;
-    tools.querySelector('[data-action="advance"]').disabled = index === count - 1;
-    tools.querySelector('[data-action="reset"]').disabled = index === 0 && !slide.mount;
-    slide.onFrame?.(stage.querySelector('.visual'), index);
+    stage.querySelector('.frame').innerHTML = frame.html;
     updateNavigation();
   }
   function teach(slide) {
-    const frames = slide.frames || [];
     stage.innerHTML = '<article class="lesson">' + heading(slide, slide.kicker || topics[slide.unit]) +
-      '<div class="lesson-body"><div class="visual">' + (slide.visual || '') +
-      (frames.length ? '<div class="frame" aria-live="polite"></div><div class="frame-tools"></div>' : '') +
-      '</div><div class="notes">' + (slide.lines || []).map(line => '<p>' + escape(line) + '</p>').join('') +
-      '</div></div></article>';
-    const visual = stage.querySelector('.visual');
-    visual.addEventListener('restart-frames', () => updateFrame(slide, 0));
-    if (slide.draw || slide.mount) {
-      if (!experiments.has(slide.id)) experiments.set(slide.id, {});
-      leaveSlide = slide.mount?.(stage.querySelector('.visual'), experiments.get(slide.id));
-    }
-    if (frames.length) {
-      const tools = stage.querySelector('.frame-tools');
-      tools.innerHTML = '<button data-action="previous" aria-label="Previous step">←</button>' +
-        '<span class="step-count"></span><button data-action="advance">Next step →</button>' +
-        '<button data-action="reset">Reset</button>';
-      tools.addEventListener('click', event => {
-        const action = event.target.closest('button')?.dataset.action;
-        if (!action) return;
-        if (action === 'reset') {
-          render(0);
-          stage.querySelector('[data-action="advance"]')?.focus({preventScroll:true});
-          return;
-        }
-        updateFrame(slide, action === 'advance' ? frameIndex + 1 : frameIndex - 1);
-      });
-      updateFrame(slide, Math.min(frameIndex, slide.frames.length - 1));
-    }
+      '<div class="visual">' + (slide.draw ? '<div class="frame" aria-live="polite"></div>' : slide.visual) +
+      '</div></article>';
+    if (!slide.draw) return;
+    if (!experiments.has(slide.id)) experiments.set(slide.id, {});
+    const state = experiments.get(slide.id);
+    const root = stage.querySelector('.visual');
+    root.addEventListener('click', event => {
+      const button = event.target.closest('[data-pick], [data-go]');
+      if (!button) return;
+      const {pick, value, go} = button.dataset;
+      if (pick) state[pick] = value;
+      updateFrame(slide, go === undefined ? frameIndex : Number(go));
+      const focus = [...root.querySelectorAll('[data-pick], [data-go]')].find(b =>
+        pick ? b.dataset.pick === pick && b.dataset.value === value : !b.dataset.pick && b.dataset.go === go);
+      (focus || stage).focus({preventScroll:true});
+    });
+    updateFrame(slide, frameIndex);
   }
 
   function assessment(slide) {
@@ -170,6 +164,7 @@
     const nextFrame = frameIndex + direction;
     if (nextFrame >= 0 && nextFrame < frameCount(slide)) {
       updateFrame(slide, nextFrame);
+      window.scrollTo(0, 0);
       return;
     }
     const index = position + direction;
@@ -184,20 +179,20 @@
   function updateNavigation() {
     const slide = slides[position];
     const frames = frameCount(slide);
+    $('#reset').hidden = !frames;
+    $('#step').textContent = frames ? (frameIndex + 1) + ' / ' + frames : '';
     const previousLabel = frames && frameIndex > 0 ? 'Previous step' : 'Previous slide';
     $('#prev').disabled = position === 0;
     $('#prev').setAttribute('aria-label', previousLabel);
     $('#prev').title = previousLabel;
     let nextLabel = 'Next slide';
-    if (frameIndex + 1 < frames) nextLabel = 'Next step';
-    else if (position === 0) nextLabel = 'Begin chapter';
+    if (frameIndex + 1 < frames) nextLabel = slide.frames[frameIndex + 1];
+    else if (position === 0) nextLabel = 'Begin';
     else if (position === slides.length - 1) nextLabel = 'Contents';
     $('#next').innerHTML = nextLabel + ' <span aria-hidden="true">→</span>';
   }
   function render(initialFrame = 0, keepExperiment = false) {
     stopAudio();
-    leaveSlide?.();
-    leaveSlide = undefined;
     const match = slides.findIndex(slide => slide.id === location.hash.slice(1));
     position = Math.max(0, match);
     const slide = slides[position];
@@ -213,8 +208,9 @@
     updateNavigation();
     $('#counter').textContent = String(position + 1).padStart(2, '0') + ' / ' + slides.length;
     $('#unit-name').textContent = topics[slide.unit];
-    $('#progress').innerHTML = topics.slice(1).map((_, i) => '<i class="' +
-      (i + 1 < slide.unit ? 'done' : i + 1 === slide.unit ? 'current' : '') + '"></i>').join('');
+    $('#progress').innerHTML = slides.map((s,i) => '<i class="' +
+      (i>0 && slides[i-1].unit!==s.unit ? 'start ' : '') +
+      (i < position ? 'done' : i === position ? 'current' : '') + '"></i>').join('');
     window.scrollTo(0, 0);
     if (match > -1) stage.focus({ preventScroll: true });
   }
@@ -227,7 +223,7 @@
         return '<details' + (slides[position].unit === i + 1 ? ' open' : '') +
           '><summary>' + escape(topic) + '</summary><div>' +
           group.map(slide => '<a href="#' + slide.id + '"' + (slide.summary || slide.id.endsWith('-summary') || slide.kicker === 'Chapter recap' ? ' data-summary' : '') + (slide.id === slides[position].id ? ' aria-current="page"' : '') +
-            '>' + escape(slide.title) + (slide.paper ? ' <small>' + escape(papers[slide.paper].source) + '</small>' : '') +
+            ' data-page="' + String(slides.indexOf(slide)+1).padStart(2, '0') + '">' + escape(slide.title) + (slide.paper ? ' <small>' + escape(papers[slide.paper].source) + '</small>' : '') +
             '</a>').join('') + '</div></details>';
       }).join('');
     list.querySelectorAll('a').forEach(link => link.onclick = event => {
@@ -239,9 +235,15 @@
     });
     $('#summary-filter').setAttribute('aria-pressed', 'false');
     list.classList.remove('summaries-only');
+    $('#find-page').value = '';
+    list.insertAdjacentHTML('beforeend', '<p id="empty-search" hidden>No matching pages.</p>');
     outline.showModal();
     outline.scrollTop = 0;
+    const current = list.querySelector('[aria-current]');
+    if (current && current.getBoundingClientRect().bottom > outline.getBoundingClientRect().bottom)
+      current.scrollIntoView({block:'center'});
   }
+  $('#reset').onclick = () => render();
   $('#prev').onclick = () => move(-1);
   $('#next').onclick = () => move(1);
   $('#contents').onclick = openContents;
@@ -249,9 +251,29 @@
     const list = $('#outline-list');
     const filtered = list.classList.toggle('summaries-only');
     event.currentTarget.setAttribute('aria-pressed', String(filtered));
-    for (const group of list.querySelectorAll('details')) {
-      group.open = filtered || Boolean(group.querySelector('[aria-current]'));
+    matchTopics();
+  };
+  function matchTopics() {
+    const list = $('#outline-list');
+    const query = $('#find-page').value.trim().toLowerCase();
+    const summaries = list.classList.contains('summaries-only');
+    let matches = 0;
+    for (const link of list.querySelectorAll('a')) {
+      const group = link.closest('details')?.querySelector('summary').textContent || '';
+      const hit = /^\d{1,2}$/.test(query) ? Number(link.dataset.page || 1) === Number(query)
+        : (group + ' ' + link.textContent + ' ' + link.hash).toLowerCase().includes(query);
+      link.hidden = !hit || (summaries && !link.hasAttribute('data-summary'));
+      if (!link.hidden) matches++;
     }
+    for (const group of list.querySelectorAll('details')) {
+      group.hidden = !group.querySelector('a:not([hidden])');
+      group.open = !group.hidden && (!!query || summaries || !!group.querySelector('[aria-current]'));
+    }
+    $('#empty-search').hidden = matches > 0;
+  }
+  $('#find-page').oninput = matchTopics;
+  $('#find-page').onkeydown = event => {
+    if (event.key === 'Enter' && event.target.value.trim()) $('#outline-list a:not([hidden])')?.click();
   };
   for (const dialog of [outline, sourceDialog]) {
     dialog.querySelector('.close').onclick = () => dialog.close();
@@ -261,18 +283,40 @@
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
     });
   }
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="reading/"]');
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const frame = $('#reader-page');
-    $('#reader-heading').textContent = link.getAttribute('aria-label') || link.textContent.trim().replace(' ↗', '');
+  const bookNames = {
+    checks: 'Independent checks · 038–041', reading: 'Optional reading · How AI models learn',
+    '038': '038 · Professional ethics', '039': '039 · Decisions and consequences',
+    '040': '040 · Copyright and licensing', '041': '041 · Artificial intelligence'
+  };
+  function openBook(id) {
+    if (!Object.hasOwn(bookNames,id)) return;
     stopAudio();
-    frame.src = link.href;
-    reader.showModal();
+    if (outline.open) outline.close();
+    const frame = $('#reader-page');
+    $('#reader-heading').textContent = bookNames[id];
+    frame.src = id === 'checks' ? 'checks.html' : id === 'reading' ? 'reading/index.html' : 'lessons/lesson-' + id + '/index.html';
+    if (!reader.open) reader.showModal();
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-book], a[href="reading/index.html"]');
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      openBook(link.dataset.book || 'reading');
+    }
   });
   reader.querySelector('.close').onclick = () => reader.close();
-  reader.addEventListener('close', () => $('#reader-page').removeAttribute('src'));
+  reader.addEventListener('close', () => {
+    $('#reader-page').removeAttribute('src');
+  });
+  window.addEventListener('message', event => {
+    if (!reader.open || event.source !== $('#reader-page').contentWindow) return;
+    const {slide, book} = event.data || {};
+    if (slides.some(item => item.id === slide)) {
+      reader.close();
+      if ('#' + slide !== location.hash) history.pushState(null, '', '#' + slide);
+      render();
+    } else if (book) openBook(book);
+  });
   const fullscreen = $('#fullscreen');
   fullscreen.hidden = !document.fullscreenEnabled;
   fullscreen.onclick = async () => {
@@ -289,14 +333,13 @@
     fullscreen.setAttribute('aria-label', label);
   });
   document.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || outline.open || sourceDialog.open || reader.open ||
+    if (event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]') ||
       event.target.closest('input, select, textarea, [contenteditable="true"], [role="slider"]')) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
       move(event.key === 'ArrowRight' ? 1 : -1);
     }
   });
-  // Lesson 040 spans copyright and licensing. Both old group numbers remain addressable.
   const chapterBookmarks = new Map();
   [38, 39, 40, null, 41].forEach((lesson, index) => {
     const first = slides.find(slide => slide.unit === index + 1);

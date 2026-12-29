@@ -23,7 +23,7 @@ const pages = readdirSync(copy,{recursive:true}).filter(name => name.endsWith('.
 const home = new URL('index.html',base).href;
 
 test('Every chapter link stays inside the renamed classroom folder', async () => {
-  const browser=await chromium.launch({channel:'chrome',headless:true});
+  const browser=await chromium.launch({channel:'chrome',headless:true, chromiumSandbox:true});
   const errors=[], targets=new Map(), links=new Set();
   try {
     const context=await browser.newContext({offline:true,viewport:{width:1280,height:720}});
@@ -60,16 +60,22 @@ test('Every chapter link stays inside the renamed classroom folder', async () =>
               document.querySelector('#next').click();
               collect(stage);
             }
+            // Discover links that only a non-default case exposes. Render into
+            // an inert template so this traversal cannot advance the live lesson.
             if(s.draw){
-              for(const select of stage.querySelectorAll('select')){
-                for(const option of select.options){
-                  select.value=option.value;
-                  select.dispatchEvent(new Event('change'));
-                  for(let n=0;n<s.frames.length;n++){
-                    if(n)stage.querySelector('[data-action="advance"]').click();
-                    collect(stage);
-                  }
+              const choices = new Map();
+              const template = document.createElement('template');
+              const inspect = (n,state) => {
+                template.innerHTML = s.draw(n,state).html;
+                collect(template.content);
+                for(const option of template.content.querySelectorAll('[data-pick]')){
+                  const {pick,value}=option.dataset;
+                  choices.set(pick+'='+value,{[pick]:value});
                 }
+              };
+              for(let n=0;n<s.frames.length;n++) inspect(n,{});
+              for(const state of choices.values()){
+                for(let n=0;n<s.frames.length;n++) inspect(n,state);
               }
             }
           }

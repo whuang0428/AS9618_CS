@@ -16,7 +16,7 @@ const lessons = JSON.parse(contract).lessons.slice(0, 48);
 const objectives = Object.fromEntries(lessons.slice(0,47).flatMap(l => l.objectives.map(o => [o.id, o.description])));
 const entries = lessons.slice(0,47).map(l => l.presentation);
 const pages = [], review = [], failures = [];
-const browser = await chromium.launch({ channel:'chrome', headless:true });
+const browser = await chromium.launch({ channel:'chrome', headless:true, chromiumSandbox:true });
 const sizes = [{width:1280,height:720},{width:390,height:844}];
 
 async function inspectChapter() {
@@ -53,14 +53,17 @@ async function inspectChapter() {
         const size = parseFloat(getComputedStyle(el).fontSize) * Math.hypot(m.c,m.d);
         if (size > 1 && (!row.small || size < row.small)) row.small = Math.round(size*10)/10;
       }
-      for (const [tag, name] of [['table','表格'],['img','图片'],['svg','矢量图'],['canvas','画布'],['pre','代码'],['select,input','可调参数'],['audio,[data-play],[data-audio],[data-sound-play]','音频']]) {
+      for (const [tag, name] of [['table','表格'],['img','图片'],['svg','矢量图'],['canvas','画布'],['pre','代码'],['select,input,[data-pick]','可调参数'],['audio,[data-play],[data-audio],[data-sound-play]','音频']]) {
         if ($(tag.split(',').map(t => '#stage '+t).join(','))) types.add(name);
       }
     };
     let preceding = [];
     do {
       await measure();
-      const note = clean($('.frame-note')) || clean($('.frame .prompt, .frame .ask, .frame p:last-of-type')) ||
+      // In the sorting trace, a result row already occurs in the input table.
+      // The text diff alone misses it. Read the growing result after the prediction.
+      const sorted = row.steps.length && clean($('.frame .q8-side > :last-child')).replace(/[\s·—]+$/, '');
+      const note = sorted || clean($('.frame-note, .frame .q8-ask')) || clean($('.frame .prompt, .frame .ask, .frame p:last-of-type')) ||
         clean($('.notes')) || clean($('.visual p:last-of-type')) || clean($('.visual')) || clean($('#stage p'));
       const now = clean($('.frame')).split('\n');
       const changes = now.filter(line => !preceding.includes(line) && line.length>1).join(' · ');

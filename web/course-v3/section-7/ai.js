@@ -1,136 +1,185 @@
 (() => {
   'use strict';
-  const { section, page, summary, paper, task, pairs, table, lead, demo, worked, at, prior } = window.S7;
+  const {section, walk, summary, table} = window.S7;
   section('7.1.5 · Artificial intelligence');
-  const models = section7Models;
-  const num = n => n.toLocaleString('en-GB');
-
-  function wave(name, label) {
-    const values = window.S7Waves[name];
-    const bars = values.map((v, i) => 'M' + i + ' ' + (32 - v * 53) + 'v' + (2 * v * 53)).join('');
-    return '<div class="clip"><button data-audio="' + name + '">' + label + '</button>' +
-      '<svg viewBox="0 0 162 64" role="img" aria-label="Peak amplitude over time, 0 to 0.88 seconds">' +
-      '<path d="M0 32H162" stroke="#b1c9b9"/><path d="' + bars + '" stroke="currentColor"/></svg></div>';
+  const tag = text => `<div class="rc-tag">${text}</div>`;
+  const ask = text => `<p class="rc-ask">${text}</p>`;
+  const pair = (left, right, cls = '') => `<div class="rc-pair ${cls}"><div>${left}</div><div>${right}</div></div>`;
+  function select(label, key, entries, current, go = 0) {
+    const buttons = Object.entries(entries).map(([value, text]) =>
+      `<button data-pick="${key}" data-value="${value}" aria-pressed="${value===current}"${go===null?'':` data-go="${go}"`}>${text}</button>`);
+    return `<div class="rc-select" role="group" aria-label="${label}"><b>${label}</b>${buttons.join('')}</div>`;
   }
 
-  const digits = {7: ['11111','00001','00010','00100','01000','01000','01000'],
+  // The same 35 positions are compared in every example.
+  const digits = {
     1: ['00100','01100','00100','00100','00100','00100','11111'],
+    7: ['11111','00001','00010','00100','01000','01000','01000'],
     test: ['11111','00001','00010','00100','01000','10000','10000'],
-    new: ['11111','00001','00010','01110','01000','01000','01000']};
-  function pixels(key, compare, label) {
-    const data = digits[key].join('');
-    const reference = digits.new.join('');
-    let different = 0;
-    const cells = [...data].map((value, i) => {
-      const diff = compare && value !== reference[i];
-      if (diff) different++;
-      return '<i class="' + (value === '1' ? 'dark' : '') + (diff ? ' diff' : '') + '"></i>';
+    new: ['11111','00001','00010','01110','01000','01000','01000'],
+    slant: ['00010','00110','00100','00100','00100','01000','11111']
+  };
+  function digit(key, label, reference, row = 0) {
+    const cells = digits[key].join('').split('').map((bit,i) => {
+      const mismatch = reference && reference[i]!==bit;
+      return `<i class="${bit==='1'?'rc-ink':''} ${mismatch?'rc-diff':''}"></i>`;
+    }).join('');
+    return `<figure class="rc-digit"><figcaption>${label}</figcaption>
+      <div class="rc-pixels" role="img" aria-label="Five by seven digit pattern">${cells}
+        ${row?`<span style="--row:${row}"></span>`:''}</div></figure>`;
+  }
+  walk('ai', 'Artificial intelligence (AI) · recognising a digit',
+    ['Scan','Compare','Predict'], (n,s) => {
+      const sample = s.sample || 'new';
+      const bits = digits[sample].join('');
+      const misses = key => [...digits[key].join('')].filter((v,i)=>v!==bits[i]).length;
+      const predicted = misses(1)<misses(7)?1:7;
+      const stored = key => `<div>${digit(key,'Stored '+key,n?bits:null,n?0:4)}
+        <strong>${n?misses(key)+' differ':'? / 35'}</strong></div>`;
+      return pair(`<div class="rc-digits"><div>${digit(sample,'New parcel',null,n?0:4)}
+          <strong>${n===2?'Read as '+predicted:'Digit ?'}</strong></div>${stored(1)}${stored(7)}</div>`,
+        tag('Parcel sorter · fixed patterns') +
+        `<p>AI lets computers perform tasks such as recognition and reasoning that normally need human intelligence.</p>` +
+        select('Parcel','sample',{new:'A',slant:'B'},sample) +
+        ask([
+          'The camera saves 35 pixels. The sorter needs a digit. Count the differences in row 4 first.',
+          'Orange rings mark unequal pixels. This rule chooses the fewest differences. Which digit wins?',
+          `The program predicts ${predicted}. Try parcel ${sample==='new'?'B':'A'}. How could unfamiliar handwriting fool this rule?`
+        ][n]));
     });
-    return '<figure class="glyph"><div class="bitmap" role="img" aria-label="' +
-      (label || (key === 'new' ? 'Unlabelled handwritten digit' : 'Stored digit ' + key)) + '">' + cells.join('') +
-      '</div><figcaption>' + (label || (key === 'new' ? 'New image' : 'Stored ' + key)) +
-      (compare ? '<br><b>' + different + ' differ</b>' : '') + '</figcaption></figure>';
+
+  walk('training','AI models · training, testing and use',
+    ['Train','Check label','Use model'], n => {
+      const examples = [
+        ['7','Training','Label 7'],
+        ['test','Test',n?'Label 7':'Label hidden'],
+        ['new','New parcel',n===2?'Guess 7':'No label']
+      ].map(([key,label,value],i)=>`<div class="${i===n?'rc-active':''}">
+        ${digit(key,label,null,i===0&&n===0?1:0)}<strong>${value}</strong></div>`);
+      return pair(`<div class="rc-digits">${examples.join('')}</div>`,
+        tag(['01 · Learn from a mistake','02 · Independent test','03 · A live prediction'][n]) +
+        `<p>${[
+          'A different model guessed 1 for the left image. A person labelled it 7. The error helps adjust how strongly each pixel affects future guesses.',
+          'The model predicted 7 for the middle image. Compare it with the label kept out of training. Record a correct answer and keep the model unchanged.',
+          'The sorter now reads an unseen parcel. It predicts 7, but nobody has checked the label. Staff can inspect uncertain results.'
+        ][n]}</p>` +
+        ask(['Look at the top row. Predict the test digit before revealing its label.',
+          'Why would testing on the training images give misleading results?',
+          'Can the sorter claim a correct result before someone checks the parcel?'][n]) +
+        '<a class="rc-reading" href="reading/index.html">How models learn</a>');
+    });
+
+  // A platform number competes with the destination sign for the OCR crop.
+  function station({region='', crop=false, blur=false}={}) {
+    const view = crop ? (region==='platform'?'31 26 77 71':'197 69 208 85') : '0 0 450 226';
+    return `<svg class="rc-station" viewBox="${view}" role="img" aria-label="Illustrated station wall, platform 4 and a ${blur?'blurred':'clear'} French exit sign">
+      <rect width="450" height="226" fill="#d6dfd8"/>
+      <path fill="#bfcfc7" d="M0 0H450V25H0zM0 174H450V226H0z"/>
+      <path stroke="#a2b6ae" stroke-width="1.5" d="M0 52H450M0 96H450M0 140H450M0 184H450M60 0V226M180 0V226M300 0V226M420 0V226"/>
+      <path fill="#324b52" d="M0 197H450V226H0zM0 0H450V10H0z"/>
+      <path d="M10 214H450" stroke="#ebc383" stroke-width="4" stroke-dasharray="26 8"/>
+      <rect x="38" y="31" width="63" height="63" rx="3" fill="#233f6d"/>
+      <text x="70" y="80" font-size="50" font-weight="650" text-anchor="middle" fill="white">4</text>
+      <rect x="116" y="56" width="306" height="111" rx="6" fill="#204a42" opacity=".2"/>
+      <rect x="112" y="51" width="304" height="111" rx="6" fill="#166048" stroke="white" stroke-width="4"/>
+      <path d="M128 109h57m-22-22 22 22-22 22" stroke="white" stroke-width="8" fill="none"/>
+      <text x="209" y="131" font-size="65" font-family="Arial" font-weight="bold" fill="white"
+        ${blur?'style="filter:blur(3px)"':''}>Sort<tspan opacity="${blur?'.4':'1'}">i</tspan>e</text>
+      ${region?`<rect ${region==='platform'?'x="34" y="27" width="71" height="71"':'x="201" y="72" width="199" height="77"'}
+         fill="none" stroke="#ffda71" stroke-width="4"/>`:''}</svg>`;
   }
-  demo('ai', 'Artificial intelligence (AI) · recognising a digit',
-    lead('A parcel camera stores pixels. The sorter needs a digit. Artificial intelligence uses computers to perform tasks such as recognition and reasoning that normally require human intelligence.'), 2,
-    n => ({
-      html: '<div class="glyphs">' + pixels('new') + pixels('1', n > 0) + pixels('7', n > 0) + '</div>',
-      note: ['Each image has 35 pixels. Which stored digit is closer? Count mismatches in the fourth row first.',
-        'Orange outlines mark unequal pixels. This simple recogniser chooses the fewest differences. Predict the output.',
-        'The program predicts 7. Saving the picture alone would leave the sorter without a digit. A different handwriting style could fool this rule.'][n]
-    }), [], ['Classroom model · the comparison uses fixed patterns. More flexible systems can learn from examples.']);
-
-  demo('training','AI models · training, testing and use',
-    lead('A different model guessed 1 for the left image. A person checked it and labelled it 7. <a class="reading" href="reading/index.html">How models learn</a>'),2,
-    n=>({html:'<div class="glyphs">'+pixels('7',false,'Training · 7')+
-      pixels('test',false,n?'Test · 7':'Test · hidden label')+pixels('new',false,'New parcel · ?')+'</div>'+
-      pairs(['Stage','How to use the evidence'],[
-        ['Training','Use the error to adjust how much each pixel affects future guesses.'],
-        ['Independent test',at(n,1,'Compare predictions with held-back labels. Count errors without changing the model.')],
-        ['In use',at(n,2,'Predict a digit for an unseen parcel. Ask staff to check uncertain results.')]
-      ]),note:['Predict the digit on the test image before revealing its label.','Why keep test images out of training?','A new parcel comes without a checked label. A confident prediction can still be wrong.'][n]}));
-  function sign(blur, region, wall = 'wall', crop = false) {
-    return '<div class="photo"><svg viewBox="'+(crop?'140 43 163 70':'0 0 330 146')+'" role="img" aria-label="Illustrated station wall with a green Sortie sign and a platform number">' +
-      '<defs><pattern id="' + wall + '" width="48" height="22" patternUnits="userSpaceOnUse"><path d="M0 22H48V0" fill="none" stroke="#aebead" stroke-width="2"/></pattern></defs>' +
-      '<rect width="330" height="146" fill="#dce2d5"/><rect width="330" height="146" fill="url(#' + wall + ')"/>' +
-      '<rect x="16" y="13" width="46" height="46" fill="#213858"/><text x="39" y="46" text-anchor="middle" font-size="34" fill="white">4</text>' +
-      '<rect x="84" y="38" width="223" height="78" rx="4" fill="#075940" stroke="white" stroke-width="3"/>' +
-      '<path d="M95 78h42m-17-16 17 16-17 16" stroke="white" stroke-width="6" fill="none"/>' +
-      '<text x="151" y="92" font-size="45" font-family="Arial" fill="white" font-weight="bold" ' +
-      (blur ? 'style="filter:blur(2.4px)"' : '') + '>Sortie</text>' +
-      (region ? '<rect x="147" y="51" width="133" height="51" stroke="#ffe082" stroke-width="3" fill="none"/>' : '') + '</svg></div>';
+  function letters(text) {
+    const aligned = text==='Sorte'?'Sort·e':text;
+    return `<span class="rc-letters" role="img" aria-label="${text}">${[...aligned].map(c=>
+      `<b aria-hidden="true" class="${c==='·'?'rc-missed':''}">${c}</b>`).join('')}</span>`;
   }
-  page('image-recognition', 'Image recognition and optical character recognition',
-    '<div class="scene">' + sign(false,true) + '<div>' +
-      lead('A traveller wants the exit. Which pixels should a reader use? The camera also picked up a platform number.') +
-      pairs(['Task','How the app solves it'], [
-        ['Locate', 'Store the image pixels. Match the expected shape, size and green colour of a sign.'],
-        ['Read', 'Inside the marked region, compare patterns of pixels with known character shapes.'],
-        ['Output', 'Optical character recognition (OCR) produces the text <code>Sortie</code>.']
-      ]) + '</div></div>',
-    'The blue 4 belongs to a different region. Locating the right object matters even if the app can read every character correctly.');
+  walk('image-recognition', 'Image recognition and optical character recognition',
+    ['Capture','Locate','Read text'], (n,s) => {
+      const region = s.region || 'sign', platform = region==='platform';
+      const target = n?region:'';
+      return pair(station({region:target}) + '<p class="rc-caption">Station camera · illustrated view</p>',
+        tag(['Camera pixels','Image recognition','Optical character recognition (OCR)'][n])+
+        `<p>${[
+          'Ana wants the exit. The camera stores pixels from the whole wall. Which region should her reader examine?',
+          'The reader locates objects by matching shape, size and colour. The yellow outline selects the pixels for the next step.',
+          'OCR compares patterns of pixels inside the selected region with known character shapes. The result is editable text.'
+        ][n]}</p>` +
+        select('Read','region',{sign:'Green sign',platform:'Blue sign'},n?region:null,1) +
+        (n===2?`<div class="rc-readout">${letters(platform?'4':'Sortie')}</div>`:'')+
+        ask(n===0?'What could go wrong even if every character is read correctly?':
+          n===1?'What text will OCR produce from the selected pixels?':
+            platform?'The 4 is correct, but it identifies a platform. Try the green sign.':
+              'Sortie means exit. Try the blue sign. Which step changes the answer?'));
+    });
 
-  demo('translation', 'OCR, translation and text-to-speech',
-    '', 5, (n, state) => {
-      const blurred = state.capture === 'blur';
-      const crop = state.view === 'word';
-      const align = text => '<span class="ocr-letters" aria-label="'+text+'">'+
-        [...(text==='Sorte'?'Sort·e':text)].map(c=>'<b aria-hidden="true">'+(c==='·'?'':c)+'</b>').join('')+'</span>';
-      const corrected = blurred && state.check === 'yes';
-      const raw = models.readingPipeline({blurred})[1].output;
-      const result = models.readingPipeline({blurred, corrected});
-      const spoken = result[3].output;
-      const word = result[1].output;
-      const detail = [
-        'A French sign points to the exit. Predict the first error if the camera blurs the thin letter i.',
-        'OCR turns the selected pixels into letters. Compare the letters with the sign.',
-        corrected ? 'A reader checked the original and restored the missing i before translation.' :
-          state.check === 'yes' ? 'The reader confirms all six letters. Which French word do they form?' :
-          'The letters pass through unchecked. Will the dictionary find a word?',
-        word === 'Sorte' ? 'Natural language processing matches Sorte in a French database. A valid word can hide an error.' :
-          'Natural language processing groups the letters and matches the word in a French database.',
-        'It finds a match in the English database. So far the result is text. What must change for a listener?',
-        spoken === 'Exit' ? 'Text-to-speech generates a sound wave. Play it, then test a blurred sign without a check.' :
-          'Text-to-speech turns Type into a sound wave. Listen, then switch on the human check.'
-      ];
-      return {
-        html: table(['Stage','Reference' + sign(false,n > 0,'ref-wall',crop),'Test' + sign(blurred,n > 0,'test-wall',crop)], [
-            ['OCR', at(n,1,align('Sortie')), at(n,1,align(raw))],
-            ['Check', at(n,2,'Sortie'), at(n,2, state.check === 'yes' ? word + ' · verified' : raw + ' · unchecked')],
-            ['French match', at(n,3,'Sortie · way out'), at(n,3, word === 'Sortie' ? 'Sortie · way out' : 'Sorte · kind')],
-            ['English text', at(n,4,'Exit'), at(n,4, spoken)],
-            ['Speech', n < 5 ? prior : wave('exit','Exit'), n < 5 ? prior : wave(spoken.toLowerCase(), spoken)]
-          ], 'reader-scene'), note: detail[n]
-      };
-    }, [['capture','Test photo',{blur:'Blurred',clear:'Clear'}], ['check','Human check',{no:'Off',yes:'On'}],['view','View',{word:'Word detail',wall:'Whole sign'}]],
-    ['Classroom simulation · the graphs show peaks in the recorded speech over time.']);
+  // Peak amplitudes share the same 120-sample windows and time axis in all three clips.
+  function wave(name, label) {
+    const data=window.S7Waves[name];
+    const bars=data.map((v,i)=>`M${i} ${(32-v*53).toFixed(2)}v${(v*106).toFixed(2)}`).join('');
+    return `<button class="rc-audio" data-audio="${name}" aria-label="Play or stop ${label}">
+      <span>${label}</span><svg viewBox="0 0 162 64" role="img" aria-label="Sound peaks over 0.88 seconds" preserveAspectRatio="none">
+      <path d="M0 32H162" stroke="currentColor" opacity=".4"/><path d="${bars}" stroke="currentColor"/></svg></button>`;
+  }
+  walk('translation', 'OCR, translation and text-to-speech',
+    ['Capture','Read letters','Check','Match','Translate','Listen'], (n,s) => {
+      const blurred=s.capture!=='clear', checked=s.check==='yes', crop=s.view!=='wall';
+      const raw=section7Models.readingPipeline({blurred})[1].output;
+      const pipeline=section7Models.readingPipeline({blurred,corrected:blurred&&checked});
+      const word=pipeline[1].output, spoken=pipeline[3].output;
+      const sign=blur=>station({region:n||crop?'sign':'',crop,blur});
+      const controls=select('Photo','capture',{blur:'Blur',clear:'Clear'},blurred?'blur':'clear')+
+        select('Check','check',{no:'Off',yes:'On'},checked?'yes':'no')+
+        select('View','view',{word:'Word',wall:'Wall'},crop?'word':'wall',null);
+      const evidence=[
+        ['OCR',letters('Sortie'),letters(raw)],
+        ['Check','Sortie',word+(checked?' ✓':'')],
+        ['French','Sortie · way out',word==='Sorte'?'Sorte · kind':'Sortie · way out'],
+        ['English','Exit',spoken],
+        ['Speech',wave('exit','Exit'),wave(spoken.toLowerCase(),spoken)]
+      ].map(([label,left,right],i)=>[label,n>i?left:'—',n>i?right:'—']);
+      const note=[
+        blurred?'Predict the effect of a blurred i. The reference image stays clear.':'Both images are clear. Predict the letters the reader will find.',
+        'OCR produces letters. Which position, if any, differs from the reference?',
+        checked?(blurred?'A reader checked the original sign and restored the missing i.':'The reader confirms all six letters.'):'The text is unchecked. Could a wrong spelling still form a real word?',
+        word==='Sorte'?'Language processing groups the letters into Sorte. It matches a real word in the French database, so the error survives.':'Natural language processing groups the letters and matches a word in a French database.',
+        'The app finds the English equivalent in a second database. How can someone hear this text?',
+        'Text-to-speech generates a sound wave. Play both outputs. Which earlier step explains what you hear?'
+      ][n];
+      return `<div class="rc-controls">${controls}</div>`+
+        table(['Stage', 'Reference'+sign(false), 'Test'+sign(blurred)],evidence,'rc-ocr')+
+        `<p class="rc-caption">Classroom simulation · recorded speech peaks over 0.88 s</p>${ask(note)}`;
+    });
 
-  const stationPlan = '<svg role="img" aria-label="Station plan. The kiosk is between Platform 4 and the exit." viewBox="0 0 430 88" class="station-plan">'+
-    '<rect x="1" y="1" width="428" height="86" rx="6" fill="#ecf3e7"/>'+
-    '<path d="M108 6V82M328 6V30M328 58V82" stroke="#48645e" stroke-width="5"/>'+
-    '<path d="M36 12V74M49 12V74" stroke="#213858" stroke-width="4"/>'+
-    '<path d="M28 17H57M28 30H57M28 43H57M28 56H57M28 69H57" stroke="#213858" stroke-width="3"/>'+
-    '<circle cx="210" cy="34" r="9" fill="#ae521f"/><path d="M219 34H298V44H392" stroke="#ae521f" stroke-width="4" stroke-dasharray="7 4" fill="none"/>'+
-    '<g font-size="19" font-weight="600" fill="#21413b"><text x="64" y="50">P4</text><text x="186" y="69">Kiosk</text><text x="350" y="28">Exit</text></g></svg>';
-  demo('speech', 'Speech recognition and language processing',
-    lead('Ana says a command at a station kiosk. What does the computer receive before it has any words?'), 3,
-    n => ({
-      html: '<section class="record"><header>Station kiosk <span>Example recognition log</span></header>' +
-        pairs(['Input or decision','Evidence'], [
-          ['Recording', wave('command','Listen')],
-          ['Sound matches', at(n,1,'show · 90% / slow · 10% &nbsp; &nbsp; map · 80% / mat · 20%')],
-          ['Most likely words', at(n,2,'show map')],
-          ['Matched request', n===3?stationPlan:prior]
-        ]) + '</section>',
-      note: ['The kiosk detects speech and records the changing sound signal. Play the recording.',
-        'The program compares the sound with stored speech patterns. Choose the most probable word in each pair.',
-        'Natural language processing compares the combined words with known requests.',
-        '“Show map” opens the station plan. Speech recognition takes sound as input. Text-to-speech produces sound.'][n]
-    }), [], ['The recording is local. The word probabilities are invented for this example.']);
+  const stationPlan = `<svg viewBox="0 0 430 136" class="rc-plan" role="img" aria-label="Station map, kiosk to exit">
+    <rect width="430" height="136" fill="#e1ede1"/>
+    <path d="M118 0V136M330 0V52M330 88V136" stroke="#456961" stroke-width="5"/>
+    <path d="M32 6V130M48 6V130" stroke="#314b57" stroke-width="5"/>
+    <path d="M24 11H56M24 28H56M24 45H56M24 62H56M24 79H56M24 96H56M24 113H56" stroke="#314b57" stroke-width="4"/>
+    <g font-size="21" font-weight="650" fill="#183e36"><text x="68" y="75">P4</text><text x="168" y="105">Kiosk</text><text x="351" y="48">Exit</text></g>
+    <path d="M195 52H281V70H395" stroke="#a44328" stroke-width="5" stroke-dasharray="8 4" fill="none"/>
+    <path d="M382 60L399 70L382 80" fill="#a44328"/><circle cx="195" cy="52" r="10" fill="#a44328"/></svg>`;
+  walk('speech','Speech recognition and language processing',
+    ['Record','Compare','Words','Request'], n => {
+      const score=(text,value)=>`<div class="rc-score"><b>${text}</b><span><i style="width:${value}%"></i></span>${value}%</div>`;
+      const matches=`<div class="rc-matches">${score('show',90)}${score('slow',10)}${score('map',80)}${score('mat',20)}</div>`;
+      return pair(tag('Station kiosk · microphone') + wave('command','Listen')+
+        '<p class="rc-caption">Recorded sound · 0.88 seconds</p>' +
+        (n?matches+'<p class="rc-caption">Illustrative word probabilities</p>':''),
+        tag(['Speech signal','Speech recognition','Recognised text','Matched request'][n]) +
+        (n>1?'<p class="rc-quote">“show map”</p>':'')+
+        (n===3?stationPlan:'')+
+        `<p>${[
+          'Ana speaks to the kiosk. It detects speech and records the changing signal from the microphone. Play the recording.',
+          'The program compares sounds with stored speech patterns. Choose the most likely word in each pair.',
+          'Natural language processing compares the combined words with known requests.',
+          'The kiosk opens the plan. Speech recognition takes sound as input. Text-to-speech produces sound.'
+        ][n]}</p>` +
+        (n<3?ask(['What must the computer find before it can follow the command?','Which two words should appear on screen?','What action fits these words?'][n]):''), 'rc-speech');
+    });
 
   function face(reference, measured) {
     const eye=reference?26:19;
-    const skin=reference?'sam-tone':'camera-tone';
+    const skin=reference?'rc-sam-tone':'rc-camera-tone';
     // Mirror the eyelids around each pupil. The later measurement uses the same centres.
     const eyes=[-1,1].map(side=>
       '<g transform="translate('+(80+side*eye)+' 75) scale('+side+' 1)">'+
@@ -142,7 +191,7 @@
       '<path fill="none" stroke="#393e3a" stroke-width="1.1" d="M-9 1Q-2 -6 10 -1"/>'+
       '<path fill="none" stroke="#756e62" stroke-width=".6" d="M-9 -2Q-1 -9 9 -4M-5 4Q3 7 8 3M-12 -9L-9 -12M-10 -9L-5 -13"/>'+
       '</g>').join('');
-    return '<svg class="portrait" viewBox="0 0 160 160" role="img" aria-label="'+
+    return '<svg class="rc-face" viewBox="0 0 160 160" role="img" aria-label="'+
       (reference?'Sam’s reference portrait':measured?'Detected face with eye and nose landmarks':'Fictional portrait with face detected')+'">'+
       '<defs><radialGradient id="'+skin+'" cx=".38" cy=".41" r=".64">'+
       '<stop stop-color="#fffdf4"/><stop offset=".64" stop-color="#e6dfcf"/><stop offset="1" stop-color="#938c81"/></radialGradient></defs>'+
@@ -171,92 +220,209 @@
         [80-eye,80+eye,80].map(x=>'<circle cx="'+x+'" cy="'+(x===80?92:75)+'" r="4" fill="#f4ff95" stroke="#123c36"/>').join(''):
         '<rect x="35" y="20" width="90" height="111" stroke="#00604a" stroke-width="3" stroke-dasharray="6 4" fill="none"/>')+'</svg>';
   }
-  demo('faces','Face detection and identification',
-    lead('The camera detects a face. Can a photo library identify Sam from this alone?'),2,
-    n=>({html:'<div class="face-pair"><figure>'+face(false,n>0)+'<figcaption>Camera'+(n?' · 38 units':' · face detected')+'</figcaption></figure>'+
-      (n?'<figure>'+face(true,true)+'<figcaption>Sam · 52 units</figcaption></figure>':'')+'</div>',
-      note:['In real time the camera compares each frame’s pixels with learned face patterns. A close match guides focus without identifying the person.',
-        'Enrolment stored Sam’s eye spacing in a database. Measure the new spacing at the same scale. Allow a difference of 3 units.',
-        'No match under this simplified rule. Leave the photo unlabelled. Real systems compare many features and can make mistakes.'][n]}));
-  demo('tracking','Image recognition and tracking across frames',
-    lead('A wildlife camera starts recording when it detects a fox. The next camera covers the area to the right. Read the horizontal position in each frame.'),3,
-    (n,s)=>{
-      const east=s.direction==='east';
-      return {html:table(['Frame','Image recognition','Position from left'],[
-        ['1',at(n,1,'Fox'),at(n,1,'50 pixels')],
-        ['2',at(n,2,'Same fox'),at(n,2,east?'80 pixels':'20 pixels')],
-        ['3',at(n,3,'Same fox'),at(n,3,east?'110 pixels':'5 pixels')]
-      ]),note:[
-        'A trained model compares patterns in the pixels with features learnt from labelled images. What should trigger recording?',
-        'A likely fox triggers recording to permanent storage. One position is insufficient to show direction. What should we compare?',
-        'Track the same animal across frames. Which way should a moving camera turn? Which fixed camera should start recording?',
-        east?'Increasing positions suggest movement to the right. Activate the next camera. Try movement in the opposite direction.':
-          'Decreasing positions suggest movement to the left. Keep the camera on the right idle.'
-      ][n]};
-    },[['direction','Sequence',{east:'Sequence A',west:'Sequence B'}]]);
-  summary('recognition-summary', 'AI applications · image, text and speech',
-    table(['Task','Input and processing','Output and use'], [
-      ['Image recognition','Store pixels. Locate likely objects by shape, colour, size or learnt features.','A region to focus on or compare with a known face.'],
-      ['OCR','Compare pixel patterns inside the region with known characters.','Letters or digits a program can search.'],
-      ['Speech recognition','Analyse recorded sound. Compare with stored patterns to find the most likely words.','Words to use in captions or a command.'],
-      ['Language processing','Group letters into words. Match a source language database. Context may fill gaps.','Find a match in the chosen language or act on a request.'],
-      ['Text-to-speech','Generate audio waveforms for the words.','A speaker plays the result aloud.']
-    ]));
 
-  summary('application-summary', 'AI applications · prediction and action',
-    table(['Application','Prediction','Action'], [
-      ['Medical imaging','Unusual scan pattern.','Review flagged region.'],
-      ['Payment checks','Unusual spending.','Check for fraud.'],
-      ['Maintenance','Vibration suggests a fault.','Plan inspection.'],
-      ['Recommendations','Likely book preference.','Rank book higher.'],
-      ['Driving assistance','Possible obstacle.','Warn driver.'],
-      ['Tracking','Motion across frames predicts direction.','Select next camera.']
-    ]), 'Recognition and reasoning support prediction. Storing data alone makes no prediction. A risk score prompts investigation.');
+  walk('faces','Face detection and identification',
+    ['Detect','Measure','Decide'], (n,s) => {
+      const limit = s.limit==='15'?15:3;
+      const photo=(reference,name,units)=>`<figure>${face(reference,n>0)}
+        <figcaption>${name} · ${n?units+' units':'face detected'}</figcaption></figure>`;
+      const pairView=`<div class="rc-portraits">${photo(false,'Camera',38)}${n?photo(true,'Sam',52):''}</div>`;
+      const result = limit===3?'No match. Leave the photo unlabelled.':'The rule suggests Sam. A wider limit can produce a false match.';
+      return pair(pairView, tag(['Live focus','Photo library · same scale','Simplified matching rule'][n])+
+        (n===0?`<p>The camera compares each frame with learned face patterns in real time. Detecting a face tells it where to focus.</p>
+          ${ask('Can it identify Sam from the detection alone?')}`:
+        `<p>Sam’s eye spacing is stored in a database. Compare it with the distance between the camera image’s pupils. A match allows a gap up to the chosen limit.</p>
+          ${select('Limit','limit',{3:'3 units',15:'15 units'},String(limit),null)}
+          ${n===1?ask('How far apart are the two measurements? Is the difference small enough?'):
+            ask(`52 − 38 = 14 units. ${result}`)+'<p class="rc-caption">Real systems compare many features and can still make mistakes.</p>'}`));
+    });
 
-  page('social-access', 'Social benefits of accessible information',
-    lead('Social effects change what people can do, learn or share. Three travellers face the same sign but need different help.') +
-    pairs(['Barrier', 'How the output changes access'], [
-      ['Limited vision', 'Leo cannot see the letters clearly. Spoken directions let him find the exit independently.'],
-      ['Unfamiliar language', 'Ana can see Sortie but cannot read French. Hearing Exit tells her which way to go.'],
-      ['Reading difficulty', 'Mo recognises words more easily by ear. Read-aloud output helps him follow written instructions.']
-    ]), 'Giving two names for the same barrier would describe only one benefit.');
+  // Camera coordinates share an origin and scale across the scene and all frame markers.
+  function wildlife(n,positions) {
+    const x=value=>75+value*4;
+    const location=x(positions[Math.max(0,n-1)]);
+    const trees=Array.from({length:14},(_,i)=>{
+      const height=57+((i*79)%76), cx=9+47*i;
+      return `<path transform="translate(${cx} 144) scale(${height/90})"
+        fill="${i%3===0?'#61816f':'#87a18c'}" d="M-4 0v-12h-26l16-23h-9l15-23h-7L0-90l15 32H8l15 23h-9l16 23H4V0Z"/>`;
+    }).join('');
+    const fox=`<g transform="translate(${location} 144) scale(${n>1&&positions[1]<positions[0]?-1:1} 1)">
+      <ellipse cx="0" cy="27" rx="45" ry="5" fill="#606d48" opacity=".24"/>
+      <path d="M-17-6C-40-17-50 6-70-3Q-55 28-20 8" fill="#b14c28"/>
+      <path d="M-70-3Q-61 13-48 13L-53 6L-47 1Q-57 3-70-3" fill="#fff3d2"/>
+      <path d="M-28 5L-24 23L-14 26L-19 7M13 4L19 26H28L20 19L24 1" fill="#4d382a"/>
+      <path d="M-28 4Q-28-17-7-14L10-12L21-22L31-8Q28 12 7 12L-17 8L-29 27H-39L-33 20Z" fill="#dc692e"/>
+      <path d="M6 6L1 25L10 27L9 22L18 6M-39 27L-33 20L-27 21L-29 27" fill="#503428"/>
+      <path d="M12-14L14-39L26-29L36-41L39-20L52-12L32-3L19-3L13-8Z" fill="#ce552a"/>
+      <path d="M16-18L18-32L23-25L27-27L34-34L36-25" fill="#623f31"/>
+      <path d="M13-8L29-15L49-11L27 1L20 9Z" fill="#fff3df"/>
+      <circle cx="34" cy="-20" r="2.5" fill="#172e28"/><circle cx="51" cy="-12" r="3.1" fill="#172e28"/>
+    </g>`;
+    const scale=[0,30,60,90,120].map(v=>`<path d="M${x(v)} 185v8" stroke="#375649" stroke-width="2"/>
+      <text x="${x(v)}" y="218" text-anchor="middle">${v}</text>`).join('');
+    const history=positions.slice(0,n).map((v,i)=>`<g transform="translate(${x(v)} ${240+i*25})">
+       <path stroke="#658876" stroke-dasharray="4 4" d="M0 0V${-(13+i*25)}"/>
+       <circle r="6" fill="#ac4225"/><text x="${v>92?-11:11}" y="6" text-anchor="${v>92?'end':'start'}">${v} px</text></g>`).join('');
+    return `<svg class="rc-forest" viewBox="0 0 630 309" role="img" aria-label="Wildlife camera. ${n?'Fox positions in pixels: '+positions.slice(0,n).join(', '):'Inspect the animal before recording.'}">
+      <rect width="630" height="185" fill="#d7e6e0"/><circle cx="502" cy="52" r="36" fill="#fff1c4"/>
+      <path fill="#aec6b6" d="M0 96L68 72L117 82L256 21L369 93L507 79L630 92V156H0Z"/>${trees}
+      <path fill="#b5c38a" d="M0 132Q180 119 356 135T630 130V185H0Z"/>
+      <path d="M0 183Q261 141 630 163V185H0Z" fill="#d6cd97"/>${fox}
+      ${n?`<path d="M${location} 112V186" stroke="white" stroke-width="4"/><path d="M${location} 112V186" stroke="#6e3020" stroke-width="2" stroke-dasharray="5 3"/>
+        <circle cx="${location}" cy="144" r="6" fill="#843a22" stroke="white" stroke-width="3"/>`:''}
+      <g font-size="20" fill="#1e4137"><path d="M75 185H555" stroke="#375649" stroke-width="2"/>${scale}
+      ${[1,2,3].map((i)=>`<text x="9" y="${221+25*i}">F${i}</text>`).join('')}${history}</g></svg>`;
+  }
+  walk('tracking','Image recognition and tracking across frames',
+    ['Observe','Detect','Track','Act'], (n,s)=>{
+      const west=s.direction==='west';
+      const positions=west?[50,20,5]:[50,80,110];
+      return pair(wildlife(n,positions)+
+        '<p class="rc-caption">Illustrated frames · horizontal position in pixels from the left of the scale</p>',
+        tag(n?'Recording · frame '+n:'Wildlife camera · standby')+
+        '<p>A wildlife camera records when it detects a fox. A second camera covers the area to the right.</p>'+
+        select('Sequence','direction',{east:'A',west:'B'},west?'west':'east')+
+        ask([
+          'The model learned features from labelled pictures. What should it look for in these pixels?',
+          'A likely fox triggers recording to permanent storage. Can one position tell us which way it is moving?',
+          'The model matches the same fox across two frames. Which way should the camera turn? Should the next camera start?',
+          west?'50, 20, 5. The fox moves left. Turn left and leave the right camera idle.':
+            '50, 80, 110. The fox moves right. Turn right and start the next camera. Try sequence B.'
+        ][n]),'rc-tracking');
+    });
 
-  demo('fairness', 'Social impact · unequal caption accuracy',
-    lead('Captions show a transcript, a written record of speech. A club checks one sentence per test for two accents.'), 2,
-    (n, state) => {
-      const result = models.fairnessSummary(state.sample);
-      const rate = value => '<div class="meter"><i style="width:' + value + '%"></i></div><b>' + value + '%</b>';
-      const rows = result.groups.map(g => [g.name, g.correct + ' / ' + g.total, n ? rate(g.rate) : prior]);
-      rows.push(['Overall', n === 2 ? result.correct + ' / ' + result.total : prior, n === 2 ? rate(result.rate) : prior]);
-      return {html: table(['Test group','Correct / total','Accuracy · 0 to 100%'], rows, 'rates'),
-        note: ['Accuracy = correct ÷ total × 100%. Which group has the higher error rate?',
-          'Add the correct counts and the sample sizes separately. Does either group dominate the total?',
-          'Higher rate minus lower rate gives a gap of ' + result.gap + ' percentage points. ' + ({uneven:'The larger group hides frequent errors for B.', balanced:'Only the group sizes changed. B gained nothing.', improved:'B now gets nine right. A larger independent test is still needed.'})[state.sample]][n]};
-    }, [['sample','Test data',{uneven:'90 A and 10 B',balanced:'10 A and 10 B',improved:'90 A and 10 B · B improved'}]],
-    ['Invented results. A gap calls for more checks on the recordings and test conditions. It cannot identify the cause by itself.']);
+  summary('recognition-summary','AI applications · image, text and speech',
+    table(['Task','How it uses the input','Result at the station'],[
+      ['Image recognition','Find a shape, size, colour or learned feature in stored pixels.','Locate the exit sign.'],
+      ['OCR','Match the selected pixels to character patterns.','Produce searchable letters in Sortie.'],
+      ['Speech recognition','Compare recorded sound with speech patterns.','Identify likely words such as “show map”.'],
+      ['Language processing','Match words to a database or request. Context can help fill gaps.','Translate Sortie to Exit or open the map.'],
+      ['Text-to-speech','Generate a waveform for the text.','A speaker says “Exit”.']
+    ],'rc-review')+ask('A clear voice can still speak the wrong word. Check the recognised letters first.'));
 
-  page('participation', 'AI and participation · interpreting a result',
-    lead('A reading tutor sees that Imani pauses for longer after lunch. The system flags a possible difficulty. What else could explain the pattern?') +
-    pairs(['Decision','Possible effect'], [
-      ['Check first', 'Imani may be sharing a device. Asking her can help the tutor choose a better time for support.'],
-      ['Share the log', 'Passing activity records to another company can expose private behaviour. Knowing every pause is logged may cause anxiety.'],
-      ['Check authorship', 'Separate case: Imani submits text written by a tool. Ask her to explain her reasoning and check reuse rights. Pauses alone cannot show who wrote it.']
-    ]), 'The system measured pauses. The tutor must check the cause before drawing a conclusion.');
+  summary('application-summary','AI applications · prediction and action',
+    table(['Application','What a pattern suggests','Possible action'],[
+      ['Medical imaging','An unusual area on a scan','Ask a specialist to review it.'],
+      ['Payment checks','Spending differs from past purchases','Check for fraud.'],
+      ['Maintenance','Vibration suggests a fault','Schedule an inspection.'],
+      ['Recommendations','A reader may like a book','Rank the book higher.'],
+      ['Driving assistance','An obstacle may be ahead','Warn the driver.'],
+      ['Tracking','Positions increase across frames','Start the camera on the right.']
+    ],'rc-review')+ask('Recognising a pattern supports a prediction. A stored record alone gives no prediction. A risk score needs checking.'));
+})();
 
-  summary('social-summary', 'Social and ethical impacts of AI',
-    pairs(['Effect on people', 'How it can happen'], [
-      ['Access', 'Speech can help people with sight, reading or language barriers. Unequal internet access widens the digital divide.'],
-      ['Learning', 'Spot difficulties early and adapt practice to each learner. Self-paced help can improve results and confidence.'],
-      ['Skills', 'Copying reduces reasoning practice. Errors can spread misinformation.'],
-      ['Teamwork', 'More screen time alone can reduce face-to-face teamwork and increase loneliness or anxiety.'],
-      ['Authorship', 'Unclear authorship can force schools to redesign assessments and check intellectual property rights.'],
-      ['Privacy', 'Constant observation can cause stress. Sharing recordings can expose private behaviour.']
-    ]), 'Unequal error rates can exclude a group. Let people challenge a decision.');
 
-  worked('application-example', 'AI applications · explain and state',
-    'Explain how a station kiosk responds to Ana’s voice. State a benefit for a traveller who struggles to read the menu.',
-    [['Explain how', 'Describe what the sound is compared with and what happens after a match.'], ['State a benefit', 'Name one change for this traveller.']],
-    'The kiosk compares the recording with stored speech patterns to find the most likely words. It matches “show map” to a request and opens the plan. The traveller can reach the map without reading the menu.');
+(() => {
+  'use strict';
+  const { walk, summary, paper, task } = window.S7;
+  const models = section7Models;
+  const num = x => x.toLocaleString('en-GB');
+  const pick = (name, selected, values, caption, reset = false) =>
+    `<div class="choices imp-pick" role="group" aria-label="${caption}">${Object.entries(values).map(([key,label]) =>
+      `<button class="choice" data-pick="${name}" data-value="${key}" aria-pressed="${key === selected}"${reset?' data-go="0"':''}>${label}</button>`).join('')}</div>`;
+  const pair = (left, right) => `<div class="split imp-pair"><div>${left}</div><div>${right}</div></div>`;
+  const note = text => `<p class="imp-note">${text}</p>`;
+  const heading = text => `<div class="tag">${text}</div>`;
+  const ask = text => `<p class="imp-ask">${text}</p>`;
+  const art = (h, title, body) => `<svg class="imp-art" viewBox="0 0 520 ${h}" role="img" aria-label="${title}">${body}</svg>`;
+  const repeat = (count, fn) => Array.from({length:count}, (_,i)=>fn(i)).join('');
+  const review = (prompt, points) => `<div class="imp-review">${ask(prompt)}<ul>${points.map(([title,text]) =>
+    `<li><strong>${title}</strong> ${text}</li>`).join('')}</ul></div>`;
+
+  walk('social-access', 'Social benefits of accessible information',
+    ['Meet a traveller','Read transcript','Explain access'], (n,s) => {
+      const who = s.traveller || 'leo';
+      const [barrier,words,benefit] = {
+        leo:['Leo understands French but cannot see the letters clearly.', 'Sortie, à droite.', 'Spoken directions let Leo find the exit independently, even from a distance.'],
+        ana:['Ana can see every letter. She speaks English and cannot read French.', 'Exit on the right.', 'Translation gives Ana the meaning. Reading the French aloud would leave the language barrier in place.'],
+        mo:['Mo speaks French but struggles to read the instructions.', 'Sortie, à droite.', 'Mo recognises the words by ear. Reading the instructions aloud helps him follow them.']
+      }[who];
+      const sign = art(254,'A French station sign says Sortie with a right arrow.',`
+        <path fill="#d9e7df" d="M0 0H520V254H0z"/>
+        <path stroke="#aac6bd" stroke-width="3" d="M0 208H520M0 40H520M0 95H520M0 150H520M55 40V208M165 40V208M275 40V208M385 40V208M495 40V208"/>
+        <path d="M118 0V62M398 0V62" stroke="#446457" stroke-width="9"/>
+        <path fill="#193934" d="M61 52H455V188H61z"/><path fill="#195646" d="M61 52H455V177H61z"/>
+        <text x="96" y="135" font-weight="700" font-size="63" fill="white">Sortie</text>
+        <path stroke="white" stroke-width="12" fill="none" d="M337 114h80m-30-32 32 32-32 32"/>
+        <path stroke="#fdfbf3" stroke-width="9" d="M0 225H520"/>`);
+      return pair(sign + pick('traveller',who,{leo:'Leo',ana:'Ana',mo:'Mo'},'Choose a traveller',true),
+        heading('One station · Three travellers') + `<p>${barrier}</p>` +
+        (n ? heading('Spoken output · Transcript') + ask(`“${words}”`) : ask('What help would let this traveller find the exit?')) +
+        note(n===2 ? benefit : n ? 'Which barrier has the system removed?' : 'A social impact changes what people can do, learn or share.'));
+    });
+
+  // Each square represents one sentence. The bars below instead use a common percentage scale.
+  walk('fairness', 'Social impact · unequal caption accuracy',
+    ['Count errors','Compare rates','Pool the tests'], (n,s) => {
+      const key = s.sample || 'uneven';
+      const r = key==='same' ? models.summariseGroups([
+        {name:'Accent A', correct:19, total:20}, {name:'Accent B', correct:76, total:80}
+      ]) : models.fairnessSummary(key);
+      const message = {
+        uneven:'A supplies 90 of 100 sentences. Half of B’s captions are wrong despite 95% overall.',
+        balanced:'B still gets half right. Changing the mix of accents alone brings the overall rate down to 75%.',
+        improved:'B now gets nine right. Test more speakers independently before relying on this improvement.',
+        same:'Both tests score 95% overall. B scored 5/10 (50%) in the first test and 76/80 (95%) here.'
+      }[key];
+      const transcript = `<div class="imp-caption"><div>Spoken <b>“Gate fifteen.”</b></div><div>Caption <b>Gate <mark>fifty</mark>.</b></div></div>`;
+      const dots = r.groups.map(g => `<div class="imp-dotline"><b>${g.name}</b><div class="imp-dots" aria-hidden="true">${repeat(g.total,i=>`<i${i>=g.correct?' class="imp-miss"':''}></i>`)}</div><span>${g.correct} / ${g.total}</span></div>`).join('');
+      const rates = [...r.groups,...(n===2 ? [{name:'Overall',...r}] : [])].map(g =>
+        `<div class="imp-rate"><div>${g.name} · ${g.correct} / ${g.total} correct <strong>${g.rate}%</strong></div><div><i style="width:${g.rate}%"></i></div></div>`).join('');
+      return pick('sample',key,{uneven:'90 A / 10 B',balanced:'10 A / 10 B',improved:'B improved',same:'20 A / 80 B'},'Illustrative caption tests') +
+        pair(heading(n ? 'Accuracy · 0 to 100%' : 'One square per sentence · Correct / total') +
+          (n ? rates : dots + `<div class="imp-key">Filled = correct · Cross = error</div>`),
+          heading('Club recording · Caption error') + transcript +
+          (n===0 ? note('Captions show a transcript, a written record of speech.') : '') +
+          (n===2 ? `<p><b>Gap = ${r.groups[0].rate} − ${r.groups[1].rate} = ${r.gap} percentage points.</b> ${message}</p>` :
+            ask(n ? 'How many captions were correct across both groups? Add the counts before dividing.' : 'Which accent has the higher error rate?') +
+            note(n ? 'Does either group dominate the combined test?' : 'Accuracy = correct sentences ÷ all sentences × 100%.'))) +
+        note('Invented tests. Check recordings and test conditions before explaining any gap.');
+    });
+
+  walk('participation', 'AI and participation · interpreting a result',
+    ['Read the log','Ask Imani','Share the log?','Check authorship'], n => {
+      const log = art(206,'Example pauses of 4, 6 and 5 seconds before lunch and 19, 22 and 17 seconds after lunch.',`
+        <g fill="#31574e" font-size="21"><text x="24" y="26">Before lunch</text><text x="300" y="26">After lunch</text></g>
+        <path d="M0 195H520M254 0V195" stroke="#a5b6a8" stroke-width="2"/>
+        ${[4,6,5,19,22,17].map((v,i)=>`<g transform="translate(${32+i*74+(i>2?53:0)} 195)">
+        <rect y="${-v*6}" width="43" height="${v*6}" fill="${i>2?'#ae502f':'#266258'}"/>
+        <text x="21" y="${-v*6-7}" text-anchor="middle" font-size="22" fill="#193934">${v}s</text></g>`).join('')}`);
+      const questions = ['A reading tutor flags a difficulty. What else could explain the longer pauses?',
+        '“My brother and I take turns on one tablet.”','Should the tutor pass this log to another company?',
+        'Can these pauses show who wrote the homework?'];
+      return pair(heading('Imani · Six pauses in reading · Example') + log,
+        heading(['Prediction','Imani’s explanation','Privacy','Separate homework check'][n]) + ask(questions[n]) + note([
+          'Separate what the tutor measured from what it inferred.',
+          'Ask about device access first. Offer reading support at a time when Imani has the tablet to herself.',
+          'Sharing exposes private routines. Knowing that every pause is recorded can also make Imani anxious.',
+          'No. If Imani submits text a tool wrote, ask her to explain her reasoning and check permission to reuse the text.'
+        ][n]));
+    });
+
+  summary('social-summary', 'Social and ethical impacts of AI', review('Who gains access, and who could be left out?', [
+    ['Access.', 'Speech helps with sight, reading or language barriers. Unequal internet access widens the digital divide.'],
+    ['Fairness.', 'Compare errors by group. Let people challenge decisions and ask for human review.'],
+    ['Learning.', 'Spot difficulties early and adapt practice. Learning at one’s own pace can improve results and confidence.'],
+    ['Skills.', 'Copying removes reasoning practice. Repeating errors spreads misinformation.'],
+    ['Teamwork.', 'Studying alone can reduce face-to-face practice and increase loneliness or anxiety.'],
+    ['Authorship.', 'Schools may need to redesign assessments and check intellectual property rights.'],
+    ['Privacy.', 'Constant observation can cause stress. Sharing recordings may expose personal behaviour.']
+  ]));
+
+  walk('application-example', 'AI applications · explain and state',
+    ['Listen','Match words','State a benefit'], n => {
+      const map = art(204,'Station map with a route from the kiosk to the exit.',`
+        <path fill="#e1eadb" d="M0 0H520V204H0z"/>
+        <path d="M0 62H520M181 0V204M360 0V204M0 155H520" stroke="#fffcf5" stroke-width="35"/>
+        <path d="M89 155H360V62H446" stroke="#1a6857" stroke-width="7" fill="none" stroke-linejoin="round" stroke-dasharray="12 6"/>
+        <circle cx="89" cy="155" r="12" fill="#a44328"/><circle cx="446" cy="62" r="12" fill="#154c3e"/>
+        <g font-size="24" fill="#154c3e"><text x="30" y="123">Kiosk</text><text x="414" y="35">Exit</text></g>`);
+      return pair(heading('Station kiosk · Ana says')+ask('“Show map.”') +
+        (n===2 ? map : `<div class="imp-caption">Recognised words <b>${n?'show map':'…'}</b></div>`),
+        `<p>Explain how a station kiosk responds to Ana’s voice. State a benefit for a traveller who struggles to read the menu.</p>` +
+        note(n ? 'The kiosk compares the recording with stored speech patterns to find the most likely words.' : 'What can the kiosk compare the sound with?') +
+        (n===2 ? note('It matches “show map” to a request and opens the plan. The traveller can find the map without reading the menu.') : n ? ask('What should the kiosk do with these words?') : ''));
+    });
 
   paper('E055', 'Reading product labels');
   paper('PLATE', 'A car park camera');
@@ -272,106 +438,179 @@
     'A club ranks applicants using automatic transcripts of interviews. In a test, the system transcribed 43 of 50 answers correctly for one group and 28 of 50 for another.<br><br>Explain one risk to applicants using the figures. [2]<br>Recommend a check before offers are made and explain what it can prevent. [2]',
     ['Compare the rates or error counts.', 'Link wrong words to unfair rankings.', 'Give a check against the original evidence.', 'Explain how it changes a decision before an offer.'],
     'The second group has 22 errors compared with 7 in the first. Good answers in that group may receive lower scores. Have a reviewer compare the transcript with the recording before ranking applicants so misheard words can be corrected.');
+  const money = value => '£' + num(value);
+  const difference = (v, cash = false) => v === 0 ? 'Both totals are equal.' :
+    'AI ' + (cash ? 'costs ' + money(Math.abs(v)) : 'uses ' + num(Math.abs(v)) + ' kWh') + (v>0 ? ' less.' : ' more.');
 
-  page('productivity', 'Economic impact · output, jobs and profit',
-    lead('Lena’s repair team has eight staff hours a day. An AI tool predicts which parts need checking. Assume enough orders and the same fee per job.') +
-    table(['Per day', 'Manual checks', 'AI-assisted checks'], [
-      ['Time per repair', '2 hours', '1 hour including review'],
-      ['Repairs completed', '8 ÷ 2 = 4', '8 ÷ 1 = 8'],
-      ['Income at £30 each', '£120', '£240']
-    ]), 'Income rises by £120. Profit is the money left after costs, so the increase depends on the tool’s costs. With only four orders, extra capacity brings no extra sales.',
-    'Some routine checking jobs may disappear. Others may change as staff learn to review predictions.');
-
-  const saving = (v, unit) => v === 0 ? 'Both totals are equal.' :
-    (unit === '£' ? 'AI costs ' : 'AI uses ') + (unit === '£' ? '£' + num(Math.abs(v)) : num(Math.abs(v)) + ' kWh') + (v > 0 ? ' less.' : ' more.');
-  demo('costs', 'Economic impact · total cost over time',
-    lead('A library pays for the same amount of captioning work each month. Compare both methods in pounds (£).'), 3,
-    (n, state) => {
-      const c = models.costSummary(state.plan, Number(state.months));
-      const period = c.months + (c.months === 1 ? ' month' : ' months');
-      return {
-        html: table(['Cost (£)','Manual','AI with review'], [
-          ['Monthly items','Staff ' + num(c.manual),'Service ' + c.service + ' + review ' + c.review + ' + upkeep ' + c.maintenance + ' + fixes ' + c.rework],
-          ['Per month', at(n,1,num(c.manual)),at(n,1,num(c.recurring))],
-          [period, at(n,2,num(c.baselineTotal)),at(n,2,num(c.recurring * c.months))],
-          ['Set-up once','0',num(c.setup)],
-          ['Total', at(n,3,num(c.baselineTotal)),at(n,3,num(c.aiTotal))]
-        ], 'ledger'),
-        note: ['Add the recurring items. Keep the one-off set-up charge separate.',
-          'Multiply both monthly amounts by ' + c.months + '.',
-          'Now include set-up just once. Predict the cheaper method.',
-          saving(c.saving,'£') + (c.breakEvenMonths ? ' Monthly saving: £' + num(c.manual) + ' − £' + num(c.recurring) + ' = £' + num(c.monthlySaving) + '. Set-up: £' + c.setup + ' ÷ £' + c.monthlySaving + ' = ' + c.breakEvenMonths + ' months to break even.' : ' Monthly costs are higher even before set-up.')][n]
+  walk('productivity', 'Economic impact · output, jobs and profit',
+    ['Schedule jobs','Count sales','Consider jobs'], (n,s) => {
+      const orders = s.orders || '8';
+      const lane = (name,hours) => {
+        const jobs = Math.min(Number(orders),8/hours);
+        return `<div class="imp-shift"><div>${name} · ${hours} h per job <b>${n?`${jobs} × £30 = ${money(jobs*30)}`:''}</b></div>
+          <div class="imp-jobs">${repeat(jobs,i=>`<span style="grid-column:span ${hours}">${i+1}</span>`)}</div></div>`;
       };
-    }, [['plan','Cost case',{planned:'Planned',highReview:'More checks and fixes',lowerFee:'Lower service fee'}],
-      ['months','Months',{1:'1',6:'6',12:'12'}]]);
+      return pair(heading('Lena’s workshop · 8 staff hours') +
+        `<div class="imp-clock">${repeat(9,i=>`<span>${i}</span>`)}</div>` +
+        lane('Manual',2)+lane('AI + review',1) + note('Each strip is one repair. Hatching shows unused time.'),
+        pick('orders',orders,{8:'8 orders',4:'4 orders'},'Orders today')+
+        `<p>AI predicts which parts to check. Lena charges £30 per repair.</p>` +
+        (n ? ask(orders==='8' ? 'Eight sales bring in £120 more.' : 'Four sales still bring in £120.') :
+          ask('How many orders can the team finish in one shift?')) +
+        note(n===2 ? 'Routine checking jobs may disappear. Staff may need training to review predictions.' :
+          n ? 'Profit is revenue minus costs. Deduct the tool’s cost and check whether wages changed.' :
+          'Manual capacity is 8 ÷ 2. AI-assisted capacity is 8 ÷ 1.'));
+    });
 
-  summary('economic-summary', 'Economic impacts of AI',
-    pairs(['Economic effect', 'Conditions that explain the effect'], [
-      ['Productivity', 'Faster diagnosis can cut labour per job. With enough customers, more jobs in the same shift can raise revenue and profit.'],
-      ['Employment', 'Automation may displace routine jobs. Reviewing results can create new roles and require paid retraining.'],
-      ['Costs', 'Include purchase and set-up, maintenance, upgrades, operation and human checks. Extra costs may reduce profit margins.'],
-      ['Net saving', 'Compare total costs over the same period for the same workload. Time saved may be spent on other work while wages stay the same.']
-    ]), 'A faster process alone cannot establish that total spending falls.');
+  // Fixed axes across all cost plans. The selected month changes only the reading guide.
+  function costPlot(c, includeSetup) {
+    const x = month => 76 + 35 * month;
+    const y = cost => 220 - cost / 100;
+    const line = (monthly, start, colour, manual) => {
+      const selected = y(start + monthly*c.months);
+      return `<path d="M76 ${y(start)}L496 ${y(start + 12*monthly)}" stroke="${colour}" stroke-width="5" ${manual?'stroke-dasharray="12 6"':''}/>
+        <g transform="translate(${x(c.months)},${selected})" fill="${colour}">
+          ${manual ? '<rect x="-8" y="-8" width="16" height="16"/>' : '<circle r="5.5" stroke="white" stroke-width="2"/>'}</g>`;
+    };
+    return art(264, `Cumulative cost in pounds over twelve months. ${includeSetup?'Includes':'Excludes'} set-up.`,`
+      <g font-size="20" fill="#355f56">
+        ${[0,5000,10000,15000,20000].map(v=>`<path stroke="#b2c5b8" d="M76 ${y(v)}H496"/>
+          <text text-anchor="end" x="66" y="${y(v)+7}">${v?'£'+v/1000+'k':'£0'}</text>`).join('')}
+        ${[0,1,3,6,9,12].map(v=>`<text x="${x(v)}" text-anchor="middle" y="250">${v}</text>`).join('')}
+      </g>
+      <path stroke="#526b61" stroke-dasharray="5 4" stroke-width="2" d="M${x(c.months)} 14V225"/>
+      ${line(c.manual,0,'#195646',true)}${line(c.recurring,includeSetup?c.setup:0,'#ad4629',false)}`);
+  }
+  const invoice = lines => `<dl class="imp-bill">${lines.map(([item,price])=>`<div><dt>${item}</dt><dd>${price}</dd></div>`).join('')}</dl>`;
+  walk('costs', 'Economic impact · total cost over time',
+    ['Read the bill','Add monthly fees','Plot costs','Add set-up'], (n,s) => {
+      const plan = s.plan || 'planned', months = s.months || '1';
+      const c = models.costSummary(plan,Number(months));
+      const upfront = n===3;
+      const manual = n<2 ? c.manual : c.baselineTotal;
+      const ai = n<2 ? c.recurring : c.recurring*c.months + (upfront ? c.setup : 0);
+      const totals = `<div class="imp-totals"><span>■ Manual <b>${money(manual)}</b></span><span>● AI <b>${n?money(ai):'?'}</b></span></div>`;
+      const bill = heading('AI · Monthly captioning bill') + invoice([
+        ['Service',money(c.service)],['Human review',money(c.review)],['Upkeep',money(c.maintenance)],['Corrections',money(c.rework)]
+      ]) + totals;
+      const plot = heading(`Cumulative cost · Months · ${upfront?'With':'Before'} set-up`) + costPlot(c,upfront) + totals;
+      const decision = c.breakEvenMonths ?
+        `Saving per month = ${money(c.manual)} − ${money(c.recurring)} = ${money(c.monthlySaving)}. Break-even takes ${money(c.setup)} ÷ ${money(c.monthlySaving)} = ${c.breakEvenMonths} months.` :
+        'Review and fixes push monthly costs above manual work. The set-up fee is never recovered.';
+      return `<div class="imp-tools">${pick('plan',plan,{planned:'Planned',highReview:'More checks',lowerFee:'Lower fee'},'Cost case')}
+        <div class="imp-control">Months ${pick('months',months,{1:'1',6:'6',12:'12'},'Months of captioning')}</div></div>` +
+        pair(n<2 ? bill : plot, heading('Library · Same captioning workload') +
+          (n<2 ? `<p>Manual work costs ${money(c.manual)} a month. Only the AI service charges ${money(c.setup)} for set-up, once.</p>` :
+            `<p>Manual &nbsp; ${months} × ${money(c.manual)}<br>AI &nbsp; ${months} × ${money(c.recurring)}${upfront?' + '+money(c.setup):''}</p>`) +
+          ask(['Which costs recur each month?',`What will each method cost over ${months} ${months==='1'?'month':'months'}?`,
+            `Will adding ${money(c.setup)} once change which method is cheaper?`,difference(c.saving,true)][n]) +
+          note(['Add the four monthly items first.','Multiply each monthly amount by the same number of months.',
+            'The chart currently excludes set-up. Manual work has no set-up charge.',decision][n]));
+    });
 
-  worked('profit-example', 'Economic impact · describe a consequence',
-    'The repair team has only four orders today. It pays an extra £50 for AI and sends no staff home. Describe one impact on today’s profit.',
-    [['Income', 'Four orders still earn £120.'], ['Costs', 'Wages stay the same. The extra fee is £50.']],
-    'Profit falls by £50 because the business pays for AI but finishes no extra paid jobs and saves no wages.');
+  summary('economic-summary', 'Economic impacts of AI',review('Does faster work mean a higher profit?', [
+    ['Demand.', 'Faster diagnosis reduces labour per repair. Extra capacity can increase sales only if customers need it.'],
+    ['Employment.', 'Automation can displace routine jobs. New review roles may require paid retraining.'],
+    ['Costs.', 'Count purchase, set-up, operation, checks, maintenance and upgrades. Extra costs can reduce profit margins.'],
+    ['Net saving.', 'Compare full costs over the same period for the same workload. Staff can switch tasks while wages stay the same.']
+  ]));
+
+  walk('profit-example', 'Economic impact · describe a consequence',
+    ['Read the order book','Check income','Explain profit'], n => pair(
+      heading('Workshop · Daily takings') + invoice([
+        ['Orders completed','4'],['Price per repair','£30'],['Revenue',n?'£120':'?'],['Change in wages','£0'],['Extra AI fee','£50'],['Change in profit',n===2?'−£50':'?']
+      ]), `<p>The repair team has only four orders today. It pays an extra £50 for AI and sends no staff home. Describe one impact on today’s profit.</p>` +
+      ask(['Does spare time earn more money?','The same four sales earn £120. Which costs change?','Profit falls by £50.'][n]) +
+      (n===2 ? note('The business pays the extra fee, completes no extra paid jobs and saves no wages.') : '')));
 
   task('economic-check', 'A parcel depot', 3,
     'A depot pays £900 a month to sort parcels. A new sorting system costs £500 to install, then £550 a month plus £200 a month for human checks. Parcel volume stays the same.<br><br>Compare the total costs over three months. [2]<br>Explain why the monthly price alone is misleading. [1]',
     ['Current method costs £2,700.', 'The new total is £500 + 3 × (£550 + £200) = £2,750.', 'The £450 operating saving has not yet covered installation.'],
     'The current method costs 3 × £900 = £2,700. The new one costs £500 + 3 × £750 = £2,750. It costs £50 more because the monthly saving has not yet covered installation.');
+  // The same installation is examined three times, following a different physical resource.
+  const farm = n => art(262, 'Irrigation pump, sprinkler, crops and control computer. Highlighted resource is '+['electricity','water','equipment'][n]+'.',`
+    <path fill="#deede6" d="M0 0H520V262H0z"/><path fill="#abc387" d="M0 165H520V262H0z"/>
+    <path fill="#90ac6e" d="M0 193L152 165H220L0 222ZM190 262L338 166H381L290 262Z"/>
+    ${repeat(6,i=>`<g fill="#32654c" transform="translate(${15+i*52} 224)"><path d="M0 5Q-4-21-19-20Q-15 2 0 5Q4-29 18-24Q22-6 0 5"/><path stroke="#32654c" stroke-width="4" d="M0 3V18"/></g>`)}
+    <path d="M0 169H191V112" stroke="#547571" stroke-width="13" fill="none"/><path stroke="#254840" stroke-width="12" d="M174 113H208"/>
+    <g stroke="#30594c" stroke-width="5" fill="#f6e1a2"><path d="M60 186V135H115L134 160V186Z"/><circle cx="89" cy="162" r="28"/><circle cx="89" cy="162" r="10" fill="#195646"/></g>
+    <rect x="347" y="58" width="123" height="140" rx="4" fill="#233f3b"/><rect x="360" y="72" width="95" height="110" fill="#51756a"/>
+    ${repeat(4,i=>`<path stroke="#dce7d8" stroke-width="5" d="M367 ${83+10*i}H447"/>`)}
+    <circle cx="409" cy="147" r="23" stroke="#fffdf6" stroke-width="3" fill="#244837"/>
+    ${repeat(4,i=>`<path transform="translate(409,147)rotate(${90*i})" d="M0 0Q4-23 16-9Q18-3 0 0" fill="#fffdf6"/>`)}
+    <g font-size="22" fill="#143e35" font-weight="600"><text x="55" y="114">Pump</text><text x="349" y="41">Computer</text></g>
+    <g stroke="#12678a" opacity="${n===1?1:.38}" stroke-width="5" fill="none" stroke-dasharray="7 5">
+    <path d="M191 111Q157-6 105 83M191 111Q243-40 311 139M191 111Q228 16 264 145"/>
+    ${n===1?'<path d="M520 212H417Q409 212 409 202V172"/>':''}</g>
+    ${n===0?'<path d="M520 235H98V190M386 235V198" fill="none" stroke="#a44328" stroke-width="7"/><path d="M323 195L300 224H313L304 247L335 213H319Z" fill="#fbdd69" stroke="#9c3b19" stroke-width="3"/>':''}
+    ${n===2?'<rect x="339" y="50" width="139" height="156" fill="none" stroke="#a44328" stroke-width="6" stroke-dasharray="11 6"/>':''}`);
+  walk('resources', 'Environmental impact · electricity, water and waste',
+    ['Trace power','Trace water','Inspect hardware'], n => pair(
+      farm(n)+note('The same crops need water for one year. AI predicts when to run the pump.'),
+      heading(['Electricity · kWh','Water · litres','Equipment · useful life'][n]) +
+      ask(['The pump runs less. Which other devices draw power?','Where else might the farm use water?','What happens if the computer fails after a year?'][n]) +
+      note(['Shorter pumping can save energy. Training and running the model and cooling the computer also use electricity. A kilowatt-hour measures energy.',
+        'Better timing may reduce wasted irrigation. Some cooling systems consume water too. Measure both supplies.',
+        'Manufacturing a replacement takes energy and raw materials. Discarding devices early can add electronic waste.'][n])));
 
-  page('resources', 'Environmental impact · electricity, water and waste',
-    lead('A farm uses a model to predict when crops need water. The pump runs for fewer hours. Has the farm reduced its environmental impact?') +
-    pairs(['What to measure', 'Where the effect comes from'], [
-      ['Electricity', 'Shorter pumping can save energy. Training and running the model and cooling the computers use electricity.'],
-      ['Water', 'Better timing may reduce irrigation waste. Some cooling systems also consume water.'],
-      ['Equipment', 'Making extra devices uses materials and energy. Early replacement can increase electronic waste.']
-    ]), 'Compare the same watering need over the same period. A kilowatt-hour (kWh) measures energy. Water use, waste and emissions need their own evidence.');
+  function energyBars(e,n) {
+    const annual = n>0, factor = annual ? 12 : 1;
+    const scale = 1200*factor;
+    const bar = (name,total,segments) => `<div class="imp-load"><div>${name}<b>${total===null?'?':num(total)} kWh</b></div>
+      <div class="imp-stack">${segments.map((v,i)=>`<i style="width:${100*v/scale}%" title="${['Pump','Computing and cooling','Manufacture'][i]} · ${num(v)} kWh"></i>`).join('')}</div></div>`;
+    return heading(`${annual?'Annual':'Monthly'} energy · 0 to ${num(scale)} kWh`) +
+      bar('Old pump',1000*factor,[1000*factor])+
+      bar(n===3?'AI including manufacture':'AI in use',n===3?e.comparisonTotal:n===0?null:e.operatingTotal,
+        [e.pump*factor,e.computing*factor,...(n===3?[e.manufacturingAllocation]:[])])+
+      `<div class="imp-key imp-legend"><span>Pump ${num(e.pump*factor)}</span><span>Computing + cooling ${num(e.computing*factor)}</span>${n>=2?`<span>Manufacture ${num(e.manufacturingAllocation)}</span>`:''}</div>`;
+  }
 
-  demo('energy', 'Environmental impact · a year of irrigation',
-    lead('Both systems water the same crops for 12 months. Making the extra computer used 1,200 kWh once. Spread that energy evenly over its useful life.'), 3,
-    (n, state) => {
-      const e = models.environmentSummary(state.load, state.life === 'long' ? 60 : 12);
-      return {html: table(['Energy (kWh)','Old system','With AI'], [
-        ['Per month','Pump 1,000','Pump 850 + computing and cooling ' + e.computing],
-        ['12 months in use',at(n,1,num(e.baselineTotal)), at(n,1,num(e.operatingTotal))],
-        ['Manufacture share','0 extra',at(n,2,'1,200 × 12 ÷ ' + e.lifetimeMonths + ' = ' + num(e.manufacturingAllocation))],
-        ['Annual total',at(n,3,num(e.baselineTotal)),at(n,3,num(e.comparisonTotal))]
-      ],'ledger'),
-      note: ['Add monthly loads before multiplying by 12. Predict the operating difference.',
-        'In operation alone, ' + saving(e.operatingSaving,'kWh') + ' How much manufacture belongs to this year?',
-        'Add the allocated share to the operating electricity. Will the result still favour the same system?',
-        saving(e.comparisonSaving,'kWh') + ' This measures electricity only. Compare a different lifetime with the same monthly load.'][n]};
-    }, [['load','AI load',{efficient:'80 kWh/month',intensive:'180 kWh/month'}],
-      ['life','Device life',{long:'60 months',short:'12 months'}]]);
+  walk('energy', 'Environmental impact · a year of irrigation',
+    ['Monthly loads','Count a year','Allocate','Compare totals'], (n,s) => {
+      const load = s.load || 'efficient', life = s.life || 'long';
+      const e = models.environmentSummary(load,life==='long'?60:12);
+      return `<div class="imp-tools"><div class="imp-control">AI per month ${pick('load',load,{efficient:'80 kWh',intensive:'180 kWh'},'Computing and cooling per month')}</div>
+        <div class="imp-control">Device life ${pick('life',life,{long:'60 months',short:'12 months'},'Device lifetime')}</div></div>` +
+        pair(energyBars(e,n),heading('Same crops · 12 months') +
+          `<p>${['The old pump uses 1,000 kWh each month. The new pump uses 850 kWh. Include the computer and cooling.',
+            `Old pump = 1,000 × 12<br>AI = (850 + ${e.computing}) × 12 = ${num(e.operatingTotal)} kWh`,
+            `Making the extra computer used 1,200 kWh once. Spread this evenly over ${e.lifetimeMonths} months.`,
+            `Operation + manufacture<br>${num(e.operatingTotal)} + ${num(e.manufacturingAllocation)} = ${num(e.comparisonTotal)} kWh`][n]}</p>` +
+          ask(['Which system uses less electricity in operation?',difference(e.operatingSaving),
+            `1,200 × 12 ÷ ${e.lifetimeMonths} = ${num(e.manufacturingAllocation)} kWh`,difference(e.comparisonSaving)][n]) +
+          note(['Add the monthly loads before multiplying by 12.',
+            'How much of the computer’s manufacturing energy belongs to this year?',
+            'Add this share to the operating total. Does the conclusion change?',
+            'Change the lifetime alone. Water use, waste and emissions need separate evidence.'][n]));
+    });
 
-  summary('environment-summary', 'Environmental impacts of AI',
-    pairs(['Effect', 'What to include in a comparison'], [
-      ['Potential savings', 'Optimised routes can cut fuel use. Better controls can reduce wasted heating, pumping or water.'],
-      ['Operation', 'Training and using models need electricity. Cooling may add electricity and water demand.'],
-      ['Hardware', 'Making devices requires energy and raw materials. Short lives can increase waste and the share of manufacture per year.'],
-      ['Overall judgement', 'Compare the same workload and time span. Include the AI system as well as the equipment it controls. Emissions depend on how energy is supplied.']
-    ]), 'State which quantity fell and which other impacts remain unknown.');
+  summary('environment-summary', 'Environmental impacts of AI',review('What belongs in a fair comparison?',[
+    ['Same work and period.', 'Compare the same crops over a year or the same journeys over a month.'],
+    ['Savings.', 'Optimised routes can save fuel. Better scheduling may cut wasted heating, pumping or water.'],
+    ['Operation.', 'Include energy for training and running models. Cooling may need electricity and water.'],
+    ['Equipment.', 'Manufacture uses energy and raw materials. Early replacement raises the annual share and can add waste.'],
+    ['Evidence.', 'Report what fell and what remains unknown. Emissions depend on the energy source.']
+  ]));
 
-  worked('energy-example', 'Environmental impact · evaluate a claim',
-    'The farm saves 600 kWh a year after including the new computer. The manager says, “This proves we use less water.” Evaluate that claim.',
-    [['Evidence', 'The meter measured electricity.'], ['Missing evidence', 'Water for the crops and the cooling system.']],
-    'The electricity saving is real in this example. We must compare total irrigation and cooling water for the same crop before claiming a water saving.');
+  walk('energy-example', 'Environmental impact · evaluate a claim',
+    ['Read the claim','Check the units','Evaluate'], n => pair(
+      heading('Same crops · Annual records') + invoice([['Old system','12,000 kWh'],['AI including manufacture','11,400 kWh'],
+        ...(n?[['Irrigation water','? litres'],['Cooling water','? litres']]:[])]),
+      `<p>The farm saves 600 kWh a year after including the new computer. The manager says, “This proves we use less water.” Evaluate that claim.</p>` +
+      ask(['What did the farm measure?','Which two water readings are missing?','The records establish an electricity saving only.'][n])+
+      (n===2 ? note('Compare total irrigation and cooling water for the same crops and year before claiming a water saving.') : '')));
 
   task('environment-check', 'A heated warehouse', 3,
     'For the same year and indoor temperature, AI controls save 720 kWh of heating electricity. The computer uses 460 kWh and its share of manufacture is 300 kWh.<br><br>Calculate the overall change in electricity use. [2]<br>Explain one further environmental issue to investigate. [1]',
     ['The extra electricity is 460 + 300 = 760 kWh.', '760 − 720 = 40 kWh more overall.', 'Link a distinct concern such as electronic waste to the extra hardware.'],
     'The extra 760 kWh exceeds the saving by 40 kWh. Electricity use therefore rises. Check how long the computer will last because frequent replacements can produce more electronic waste.');
 
-  summary('impacts-summary', 'AI · social, economic and environmental impacts',
-    table(['Perspective','Possible gain','What could change the judgement?'], [
-      ['Social','An accessible service lets more people participate.','Errors may exclude a group. Check results by group and offer human review.'],
-      ['Economic','Faster work can let the same staff serve more customers.','Demand may be low. Compare income and full costs including checks and retraining.'],
-      ['Environmental','Better scheduling may reduce fuel, electricity or water use.','Computing, cooling, equipment manufacture and disposal can offset savings.']
-    ]), 'Recommend an action, say which evidence supports it and state a condition that would make you reconsider.');
+  summary('impacts-summary', 'AI · social, economic and environmental impacts', review('Which evidence would change your recommendation?', [
+    ['Social.', 'Accessible services can widen participation. Check group errors and offer human review to people at risk of exclusion.'],
+    ['Economic.', 'Faster work can raise sales if demand is high. Compare revenue and full costs, including checks and retraining.'],
+    ['Environmental.', 'Scheduling can save fuel, electricity or water. Computing, cooling, manufacture and disposal may offset gains.'],
+    ['Decide.', 'Recommend one action. Cite evidence for it and explain when you would reconsider.']
+  ]));
 
   task('final-decision', 'A late bus service', 5,
     'An AI planner uses past ticket sales to predict demand. It drops the last bus to a village. The company saves £90 each night in fuel and wages but pays £65 each night for the service. One hospital worker depends on that bus.<br><br>Explain one social effect, the net financial effect and one environmental uncertainty. [3]<br>Recommend a change and say how to check it. [2]',

@@ -2,7 +2,7 @@
 
 **正式包已换用自制模拟扫描报告。** 旧截图已从工作区移除，保留在独立归档中。第 3 章在目录提供 Photo credits，明确 EPROM 原许可。第 7 章合成语音库和独立再分发许可仍须核实。第 5 章 IntelliJ 图为教学插画，第 8 章操作图是工作台实截。
 
-逐项查看了正式离线包 `web/course-v3/section-N/media/` 和 `photos/` 中的 **68 张图与 3 段音频**。共 40 PNG、17 WebP、8 JPG、3 SVG、3 WAV。另有一个波形数据脚本，目录合计 72 个文件。下表文件名默认位于对应章的 media 目录。题图、内嵌图形与工作台程序不计入本表。
+第 1–8 章 `web/course-v3/section-N/media/` 和 `photos/` 中有 **69 张图与 4 段音频**。共 40 PNG、17 WebP、8 JPG、4 SVG、4 WAV。另有一个波形数据脚本，目录合计 74 个文件。下表文件名默认位于对应章的 media 目录。题图、内嵌图形与工作台程序不计入本表。
 
 证据仅来自仓库。已对照登记文件的 SHA-256、图像内容和课件用法，逐项查阅缩略图、试听音频并复算波峰。来源与许可列只转述现有记录，不表示已从权利人取得新授权。下文“课程插画”均指项目登记的 ImageGen 教学图，登记未另列对外开放许可。清理旧目录前，应保留原始署名、来源、许可、改动说明与哈希，尤其是只在旧审核说明中出现的记录。
 
@@ -90,24 +90,26 @@
 | `records-office.png` | 按[原课程插画](../scripts/course-v3-section-anchor-assets.json#L50)重绘 | 访客向职员递交证件，内部人员取放档案。适合提问谁能进入，场景不能证明数字权限已经配置。 |
 | `signature-complete.svg` | 项目签名图源 (归档 `scripts/course-v3-section6-materials.mjs`)，未见独立许可 | 高密度教学流程图。主讲先沿用码头通知对照，第二轮再分区看成绩单案例，强调考试简化模型。 |
 
-## 7　伦理和所有权 · 4 项
+## 7　伦理和所有权 · 6 项
 
 - [阅读助手](../web/course-v3/section-7/media/reading-assistant-scene.png)由 ImageGen 根据原课程插画重绘。Leo 戴耳机听朗读，教师在旁观察，Omar 核对纸质材料。平板上高亮的通知说明考试从周一开始。下一页对照应用的朗读结果，讨论测试报告应写明哪些信息。
+- [预约柜台](../web/course-v3/section-7/media/reception.svg)是为教学绘制的虚构场景。先请学生对照 Dev 手里的 42 号票和屏幕上的 24 号 Lee，再问谁能看到这条记录、谁的隐私受到影响。
+- [考试通知](../web/course-v3/section-7/media/notice.wav)约 3.07 秒。纸面写 Monday，合成朗读说 Tuesday，考场号均为 12。可展开 Read transcript 逐字核对。[朗读播放器](../web/course-v3/section-7/ethics.js#L19)单独使用 72 段等时长的峰值显示录音。
 - `command.wav` 约 0.88 秒，读出“Show map”。`exit.wav` 约 0.73 秒，读出“Exit”。`type.wav` 约 0.54 秒，读出“Type”。三段均可辨，适合对照语音输入和文字转语音。保留文字替代，音量调大不能纠正 OCR 的漏字。
-- 教学记录 (归档 `previews/section-7/TEACHING_REVIEW.md`)称为本机英语合成样本，未见具体语音提供者和独立再分发许可。建议补齐语音库、版本及使用依据，或换成有明确许可的录音。
-- `waves.js` 仅存波峰数据。三个 WAV 均为 22050 Hz 单声道，按每 120 个样本取绝对峰值重算，与脚本的 162、135、100 个点分别吻合。[波形组件](../web/course-v3/section-7/ai.js#L8)共用 0–0.88 秒横轴，应标出各片段终点，避免把短音频后的留白误作实际录得的静音。
+- 归档的教学记录 `previews/section-7/TEACHING_REVIEW.md` 将车站的三段录音记为本机英语合成样本。四段录音的具体音色、版本及独立再分发许可仍缺完整记录。
+- 四段 WAV 均为 22050 Hz 单声道。`waves.js` 仅存车站三段录音的波峰。按每 120 个样本取绝对峰值重算，与脚本中 command、exit、type 的 162、135、100 个点分别吻合。[车站波形组件](../web/course-v3/section-7/ai.js#L116)共用 0–0.88 秒横轴，提醒学生区分短音频后的留白和录得的静音。
 
 ## 8　数据库 · 25 项
 
-`library-desk.png` 按原课程插画重绘 (原图登记归档于 `scripts/course-v3-section8-classroom-images.json`)。会员出示借书证和《Atlas》，馆员在登记簿上记录借阅，不能据图判断主外键。其余 24 张均与审核预览同字节，按工作台截图记录 (归档 `previews/section-8/TEACHING_REVIEW.md`)和[正式用图位置](../web/course-v3/section-8/dbms.js)核对。仓库未单列截图作者或独立许可。所有截图代表某一时刻的示例，无法反映当前浏览器保存的状态。
+`library-desk.png` 按原课程插画重绘 (原图登记归档于 `scripts/course-v3-section8-classroom-images.json`)。会员出示借书证和《Atlas》，馆员在登记簿上记录借阅，不能据图判断主外键。其余 24 张为工作台截图，可按[教师端第 044 课](index.html#lesson/44)和[DBMS 课堂入口](../web/course-v3/section-8/index.html#dbms-tour)核对。点截图可查看原图。高亮标记只帮助定位，试改数据时请看纸面推演的结果。仓库未单列截图作者或独立许可。所有截图代表某一时刻的示例，无法反映当前浏览器保存的状态。
 
 | 文件 | 教学用途与验收 |
 |---|---|
-| `dbms-members.png`、`dbms-loans.png`、`dbms-request.png` | 用 203 定位会员 2、Ben 和原始费用 6。前两张是节选，不能据此数全库行数。 |
-| `dbms-member-design.png`、`dbms-fields.png`、`dbms-metadata-heading.png`、`dbms-metadata.png` | 区分字段定义和实例值。桌面表头与数据分图存放，缩放保持相同列宽。窄屏用精简结果，NULL 与最大长度须对齐。 |
-| `dbms-reference.png`、`dbms-primary.png`、`dbms-foreign.png` | 指出 LoanID 主键和两条外键。后两图只有单行文字，优先显示可放大的等宽文本。 |
+| `dbms-members.png`、`dbms-loans.png`、`dbms-request.png` | 切换 Asha 和 Ben，先查 201、202 共同指向的 1，再用 203 定位会员 2 和费用 6。前两张是节选，Ben 的 205 在完整表中。 |
+| `dbms-member-design.png`、`dbms-fields.png`、`dbms-metadata-heading.png`、`dbms-metadata.png` | 对照改姓名与调长度。再用 41 个字符测试姓名和邮箱，核对上限 40、80。桌面表头与数据分图存放，窄屏用精简结果。 |
+| `dbms-reference.png`、`dbms-primary.png`、`dbms-foreign.png` | 指出 LoanID 主键和两条外键，点开原图核对，再给 203 提议会员号 1 和 99。通过引用检查仍可能记错人。 |
 | `designer.png`、`designer-mobile.png`、`dbms-new-field.png`、`dbms-nulls.png` | 对照新增 Note 前后。窄屏使用竖排设计器，逐行核对 4 个 NULL 与字典长度 80，避免把字段与输入值混淆。 |
-| `dbms-user.png`、`dbms-groups.png`、`dbms-grant.png`、`dbms-grant-mobile.png` | 识别当前用户和组。桌面授权图很宽，手机应展示竖版。先点明静态截图不能实际切换用户。 |
+| `dbms-user.png`、`dbms-groups.png`、`dbms-grant.png`、`dbms-grant-mobile.png` | 沿组成员关系查授权矩阵。第 72 页纸面切换 Subject，看影响一人还是整组。手机使用竖版授权图。切换示例不会提交授权。 |
 | `dbms-allowed.png`、`dbms-denied.png` | 对照权限拒绝和成功更新 1 行。成功图只展示 Returned 的变化，勿混用同时把费用清零的另一组演示。 |
 | `editor.png`、`editor-mobile.png`、`dbms-error.png`、`dbms-correct.png` | 先找运行键和结果，再对比拼错字段与四条姓名。单列姓名图对应独立查询，切勿当作第 125 页四列查询的正确输出。 |
 

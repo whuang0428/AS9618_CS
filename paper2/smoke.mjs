@@ -6,10 +6,16 @@ import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 const [root,edition]=process.argv.slice(2);
 const {chromium}=createRequire(import.meta.url)(process.env.AS9618_PLAYWRIGHT_MODULE);
-const chrome=await chromium.launch({channel:'chrome'});
 const base=pathToFileURL(root+'/').href;
 const routes=JSON.parse(await readFile(join(root,'routes.json'),'utf8')).lessons;
+const labs=JSON.parse(await readFile(join(root,'section-9/support.json'),'utf8')).filter(p=>p.kind==='experiment');
+assert.equal(labs.length,18);
+assert.equal(labs.filter(p=>p.from).length,11);
+for(const lab of labs){
+  assert.equal(routes[lab.lesson][lab.from||lab.id],'section-9/index.html#'+lab.id);
+}
 const failures=[];
+const chrome=await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
 try{
   for(const [width,height] of [[1280,720],[390,844]]){
     const page=await chrome.newPage({viewport:{width,height},offline:true});
@@ -20,21 +26,34 @@ try{
     assert.equal(await page.locator('section.row').count(),5);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.locator('.go').first().click();
-    await page.locator('#s9-u01.active').waitFor();
+    await page.locator('#opening.intro.active').waitFor();
     await page.keyboard.press('ArrowRight');
-    await page.locator('.filtered .result').waitFor();
+    await page.locator('#s9-u01.active').waitFor();
+    assert.equal(await page.locator('.active .dk-keep').count(),0);
+    await page.keyboard.press('ArrowRight');
+    assert.deepEqual(await page.locator('.active .dk-keep strong').allTextContents(),['3','8']);
+    await page.keyboard.press('ArrowRight');
+    assert.match(await page.locator('.active .dk-result').innerText(),/3 ≤ 8/);
     await page.keyboard.press('ArrowRight');
     await page.locator('#e067.active').waitFor();
     await page.locator('#extras').click();
-    await page.locator('#outline .summaryLink:visible').last().click();
-    await page.locator('.support.active').waitFor();
+    await page.locator('#outline a[href="#s9-u01--summary"]').click();
+    await page.locator('#s9-u01--summary.support.active').waitFor();
     await page.locator('#next').click();
     await page.locator('#e067.active').waitFor();
     await page.locator('#contents').click();
     await page.locator('#read').click();
     await page.locator('.reading').waitFor();
+    assert.equal(await page.locator('.walk:visible .scene:not(:empty)').count(),41);
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.slide:visible').count(),1);
+    const experiment='s9-u04--experiment';
+    await page.goto(base+'lesson-052/index.html#'+experiment);
+    await page.locator('#'+experiment+'--lab.active .p2-lab').waitFor();
+    await page.keyboard.press('ArrowRight');
+    assert.match(await page.locator('.active .s9-lab-status').innerText(),/Step 1 \//);
+    await page.locator('#return').click();
+    await page.locator('#'+experiment+'.active .labLink').waitFor();
     for(const [n,k] of [[49,'unit-1'],[49,'s9-u01--explain-8'],[54,'e071'],[60,'e077'],[69,'e083'],[78,'e092'],[82,'e096'],[92,'summary'],[58,'practice']]){
       await page.goto(base+'lesson-0'+n+'/index.html#'+k);
       const target=routes[n][k];
@@ -68,7 +87,11 @@ try{
   await fallback.locator('a').first().click();
   await fallback.locator('#s9-u01--summary').waitFor({timeout:3500});
   assert.ok(await fallback.locator('.slide:visible').count()>0);
-  await fallback.locator('.booking .result').waitFor();
+  assert.equal(await fallback.locator('.walk:visible .scene:not(:empty)').count(),41);
+  const ticket=fallback.locator('#s9-u01 .dk-ticket');
+  await ticket.waitFor();
+  assert.deepEqual(await ticket.locator('.dk-keep strong').allTextContents(),['3','8']);
+  assert.match(await fallback.locator('#s9-u01 .dk-result').innerText(),/3 ≤ 8/);
 }finally{await chrome.close();}
 assert.deepEqual(failures,[]);
 console.log('Extracted ZIP, both sizes and no-script fallback passed',edition);

@@ -155,7 +155,7 @@ test('offline Chrome follows chapter and lesson bookmarks, resets steps and keep
   skip: !process.env.AS9618_PLAYWRIGHT_MODULE && 'Set AS9618_PLAYWRIGHT_MODULE to run desktop Chrome.',
 }, async () => {
   const { chromium } = createRequire(import.meta.url)(process.env.AS9618_PLAYWRIGHT_MODULE);
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await chromium.launch({ channel: 'chrome', headless: true, chromiumSandbox: true });
   try {
     const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 720 } });
     const page = await context.newPage();
@@ -171,6 +171,10 @@ test('offline Chrome follows chapter and lesson bookmarks, resets steps and keep
     }
     await open(chapter, '?frame=999#s7-1-2');
     await stage('record-error', 3);
+    await open(chapter, '#professional-duties~step=8');
+    await stage('professional-duties', 8);
+    assert.match(await page.locator('#stage').innerText(), /Ethical judgement/i);
+    await page.waitForURL(chapter.href + '#professional-duties');
     await open(v3(41), '#page-to-speech~step=2');
     await stage('translation', 2);
     await page.waitForURL(chapter.href + '#translation');
@@ -178,8 +182,9 @@ test('offline Chrome follows chapter and lesson bookmarks, resets steps and keep
     await stage('translation', 1);
     await page.locator('#next').click();
     await stage('translation', 2);
-    await page.locator('[data-action="reset"]').click();
+    await page.locator('#reset').click();
     await stage('translation');
+    assert.equal(await page.locator('#stage [data-audio], #stage .rc-letters').count(), 0);
     await open(v2(37), '#materials-037-s7-05');
     await stage('source');
     await open(v3(40), '#lesson-menu');
@@ -187,6 +192,7 @@ test('offline Chrome follows chapter and lesson bookmarks, resets steps and keep
     await page.keyboard.press('Escape');
     await open(v3(40), '#E054~step=2');
     await page.locator('[data-exam="paper-e054a"][data-phase-current="0"]').waitFor();
+    assert.equal(await page.locator('#stage .sample, #stage [data-phase="2"]').count(), 0);
     await page.setViewportSize({ width: 390, height: 844 });
     await open(v3(41), '#s7-ai-neural-networks');
     await page.locator('details#s7-ai-neural-networks[open]').waitFor();

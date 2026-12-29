@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -211,14 +211,15 @@ test('V2 syllabus, materials and question numbers distinguish the two former SQL
 
 test('offline Chrome opens chapter, lesson, question, SQL and no-script links from an isolated copy', {
   skip: !process.env.AS9618_PLAYWRIGHT_MODULE && 'Set AS9618_PLAYWRIGHT_MODULE to run Chrome.',
-}, async () => {
+}, async t => {
   const { chromium } = createRequire(import.meta.url)(process.env.AS9618_PLAYWRIGHT_MODULE);
   const root = pathToFileURL(mkdtempSync(join(tmpdir(),'section8-links-')) + '/');
+  t.after(() => rmSync(root, {recursive:true, force:true}));
   const copy = source => new URL(source.href.slice(web.href.length),root);
   for (const file of [chapter,...numbers.map(lesson),...old.map(legacy)]) {
     cpSync(new URL('./',file),new URL('./',copy(file)),{recursive:true});
   }
-  const browser = await chromium.launch({channel:'chrome',headless:true});
+  const browser = await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
   try {
     const errors = [];
     const context = await browser.newContext({offline:true, viewport:{width:1280,height:720}});
@@ -245,8 +246,16 @@ test('offline Chrome opens chapter, lesson, question, SQL and no-script links fr
     await stage('index',1);
     await page.locator('#next').click();
     await stage('index',2);
-    await page.locator('[data-action=reset]').click();
+    assert.match(await page.locator('#stage').innerText(), /ID 3 is Chen/);
+    await page.locator('#reset').click();
     await stage('index');
+    assert.doesNotMatch(await page.locator('#stage').innerText(), /ID 3 is Chen/);
+    await open(chapter,'#judge-3nf~step=6');
+    await stage('judge-3nf',6);
+    assert.doesNotMatch(await page.locator('#stage').innerText(), /Passes all three/);
+    await page.keyboard.press('ArrowRight');
+    await stage('judge-3nf',7);
+    assert.match(await page.locator('#stage').innerText(), /Passes all three/);
     await open(lesson(43),'#s8-checkpoint-concepts--3~step=2');
     await page.locator('[data-exam=paper-e065a][data-phase-current="0"]').waitFor();
     await open(lesson(44),'#lesson-contents');

@@ -264,14 +264,21 @@ export function section8DeckAssets() {
     name === 'workbench/LICENSE').sort().map(name => prefix+name);
 }
 
-const plain = html => html.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g, ' ').replaceAll('<wbr>', '').replace(/<[^>]+>/g, ' ')
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+// Preserve visible SVG labels and inline SQL operators. The narrow library diagram
+// repeats the same five entities in a different layout.
+const plain = html => html.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g, svg =>
+    svg.includes('cx-narrow') ? ' ' : ' ' + [...svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)].map(m=>m[1]).join(' ') + ' ')
+  .replace(/<pre\b[^>]*>[\s\S]*?<\/pre>/g, code=>code.replace(/<\/?(?:b|i|span)\b[^>]*>/g, ''))
+  .replaceAll('<wbr>', '').replace(/<\/?[a-z][^>]*>/gi, ' ')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ')
+  .replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 function explanation(slide) {
-  // Include each intermediate record or SQL result using the same first options as the browser.
-  const defaults = Object.fromEntries([...slide.visual.matchAll(/<select name="([^"]+)"><option value="([^"]+)"/g)].map(m => m.slice(1)));
-  const frames = Array.from(slide.frames ?? [], (_, i) => slide.draw(i, defaults));
-  return [slide.visual, ...frames.flatMap(frame => [frame.html, frame.note]), ...slide.lines].filter(Boolean).map(plain).filter(Boolean);
+  // Walkthroughs render their own initial frame and choose defaults from an empty experiment.
+  const state = {};
+  const frames = Array.from(slide.frames ?? [], (_, i) => slide.draw(i, state));
+  return [slide.visual, ...frames.flatMap(frame => [frame.html, frame.note]), ...(slide.lines ?? [])]
+    .filter(Boolean).map(plain).filter(Boolean);
 }
 
 export function section8LessonContract(lesson, deck) {

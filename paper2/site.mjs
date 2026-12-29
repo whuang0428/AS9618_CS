@@ -98,7 +98,7 @@ function grid(headings,rows){
 const span=(a,b)=>a===b?String(a):a+'–'+b;
 const teacher=id=>'teacher/index.html#segment/'+id;
 const phase=p=>({
-  'sequence':'分步示范','focus abstraction':'抽象模型','focus':'任务讲解','construction':'从题干写代码','experiment':'互动实验',
+  'walk':'分步演示','sequence':'分步示范','focus abstraction':'抽象模型','focus':'任务讲解','construction':'从题干写代码','experiment':'互动实验',
   'exam':'真题作答与讲评','independent':'独立检查'
 }[p.kind]||p.phase);
 const selected=c=>c.lessons.flatMap(l=>l.pastPaperQuestions);
@@ -147,7 +147,8 @@ function detail(c,requirements,parts){
   const labs=c.groups.filter(g=>g.lab).map(g=>{
     const id=g.id+'--experiment',s=segments.find(s=>s.id===g.segment);
     const page=c.pages.findIndex(p=>p.id===id);
-    return [links(id,g.summary.title),page<0?'按需选用':'主线 p'+(page+1),links(s.id,s.title),jump(teacher(s.id),'教案')];
+    const complete=c.support.find(p=>p.from===id);
+    return [links(complete?.id||id,g.summary.title),page<0?'按需选用':(complete?'分步演示 p':'主线 p')+(page+1),links(s.id,s.title),jump(teacher(s.id),'教案')];
   });
   return `<section id="s${n}"><h2>${tag(n)} · ${zh[n]}</h2>
    <p>${notes[n]}</p><nav><a class="go" href="${file(c)}">英文预览</a>${jump('teacher/index.html#section/'+n,'中文教案')}${jump(folder(n)+'/checks.html','练习卷')}${jump('#top','回到总览')}</nav>

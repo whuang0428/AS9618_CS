@@ -321,7 +321,7 @@ async function pages(page, script) {
 }
 
 async function run(width, height, script, check) {
-  const browser = await chromium.launch({ channel:'chrome', headless:true });
+  const browser = await chromium.launch({ channel:'chrome', headless:true, chromiumSandbox:true });
   const errors = [];
   try {
     const context = await browser.newContext({viewport:{width,height},javaScriptEnabled:script,offline:true,reducedMotion:'reduce'});

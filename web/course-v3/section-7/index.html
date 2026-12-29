@@ -7,21 +7,25 @@
   <title>Ethics and ownership · AS Computer Science 9618</title>
   <link rel="stylesheet" href="deck.css">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="chapter.css">
+  <link rel="stylesheet" href="ethics.css?v=76514768">
+  <link rel="stylesheet" href="ownership.css?v=ef964501">
+  <link rel="stylesheet" href="recognition.css?v=b6346a29">
+  <link rel="stylesheet" href="impacts.css?v=bd673241">
+  <link rel="stylesheet" href="chapter.css?v=f1f7b837">
   <script defer src="models.js"></script>
   <script defer src="media/waves.js"></script>
-  <script defer src="teaching.js"></script>
-  <script defer src="ethics.js?v=5e60f7e9"></script>
-  <script defer src="ownership.js"></script>
-  <script defer src="ai.js"></script>
-  <script defer src="papers.js"></script>
-  <script defer src="deck.js?v=44b8b9f7"></script>
+  <script defer src="teaching.js?v=68f91182"></script>
+  <script defer src="ethics.js?v=635e60ea"></script>
+  <script defer src="ownership.js?v=e8d1bae6"></script>
+  <script defer src="ai.js?v=1dc79646"></script>
+  <script defer src="papers.js?v=404cd145"></script>
+  <script defer src="deck.js?v=1e176323"></script>
 </head>
 <body>
   <header class="mast">
     <a class="identity" href="#opening" aria-label="Chapter opening">
       <span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span>Computer Science <b>9618</b></span>
+      <span>Computer Science <b>9618</b></span><span class="section-tag">Section 07</span>
     </a>
     <nav aria-label="Presentation tools">
       <button class="tool" id="contents" aria-haspopup="dialog"><span aria-hidden="true">☰</span> Contents</button>
@@ -31,31 +35,37 @@
     </nav>
   </header>
   <main id="stage" tabindex="-1"></main>
-  <noscript>Enable JavaScript to use this offline presentation.</noscript>
+  <noscript>Enable JavaScript for the interactive presentation or read these printable lessons.
+    <a href="lessons/lesson-038/index.html">038</a> · <a href="lessons/lesson-039/index.html">039</a> ·
+    <a href="lessons/lesson-040/index.html">040</a> · <a href="lessons/lesson-041/index.html">041</a></noscript>
   <footer class="controls">
     <div class="position"><span id="counter"></span><span id="unit-name"></span></div>
     <div class="progress" id="progress" aria-hidden="true"></div>
     <div class="nav-buttons">
+      <span id="step" aria-live="polite"></span>
+      <button id="reset" hidden title="Reset activity" aria-label="Reset activity">↺ <span>Reset</span></button>
       <button id="prev" class="icon-button" aria-label="Previous slide" title="Previous slide">←</button>
       <button id="next" class="primary">Next slide <span aria-hidden="true">→</span></button>
     </div>
   </footer>
   <dialog id="outline" aria-labelledby="outline-heading">
-    <header class="dialog-head"><h2 id="outline-heading">Chapter contents</h2><button class="close" aria-label="Close contents">×</button></header>
-    <div class="outline-tools"><a href="checks.html" target="_blank" rel="noopener">Independent checks ↗</a>　<button id="summary-filter" aria-pressed="false" aria-controls="outline-list">Summaries only</button></div>
+    <header class="dialog-head"><h2 id="outline-heading">Section 07 · Contents</h2><button class="close" aria-label="Close contents">×</button></header>
+    <div class="outline-tools"><input id="find-page" type="search" aria-label="Find a page" placeholder="Find a topic, paper or page number" autocomplete="off"><a href="checks.html" data-book="checks">Independent checks</a>
+      <a href="reading/index.html" data-book="reading">How models learn</a>
+      <button id="summary-filter" aria-pressed="false" aria-controls="outline-list">Summaries only</button></div>
     <div id="outline-list"></div>
-    <nav class="course-links" aria-label="Additional chapter materials">
-      <a href="lessons/lesson-038/index.html?view=reading">Read &amp; print</a>
-      <a href="reading/index.html">Optional reading · How machines learn</a>
-    </nav>
+    <nav class="bookmarks" aria-label="Reading and printing"><strong>Read &amp; print</strong>
+      <button data-book="038">038</button><button data-book="039">039</button>
+      <button data-book="040">040</button><button data-book="041">041</button></nav>
   </dialog>
   <dialog id="source" aria-labelledby="source-heading">
     <header class="dialog-head"><h2 id="source-heading"></h2><button id="sheet-zoom" type="button" aria-pressed="false">Enlarge</button><button class="close" aria-label="Close original">×</button></header>
     <div id="source-sheets"></div>
   </dialog>
   <dialog id="reader" aria-labelledby="reader-heading">
-    <header class="dialog-head"><h2 id="reader-heading">Chapter material</h2><button class="close">Return to slide ×</button></header>
-    <iframe id="reader-page" title="Chapter reading and demonstrations" allowfullscreen></iframe>
+    <header class="dialog-head"><h2 id="reader-heading"></h2>
+      <button class="close" aria-label="Return to slide">Return to slide ×</button></header>
+    <iframe id="reader-page" title="Chapter reading and independent checks"></iframe>
   </dialog>
 </body>
 </html>

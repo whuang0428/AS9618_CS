@@ -1,0 +1,64 @@
+/* Lesson 040. Evidence is presented as licence excerpts, software and scope diagrams. */
+.own-pair { column-gap:clamp(26px,4.5vw,80px); }
+.own-art { display:block; width:100%; height:auto; margin:.45em 0; }
+.own-logo { width:3.6em; color:var(--rust); }
+.own-sign { display:flex; align-items:center; gap:.42em; color:var(--pine); font:1.25em Georgia,serif; padding:.25em 0 .6em; margin-bottom:.6em; border-bottom:1px dashed #96aea0; }
+.own-sign small { margin-left:auto; font:600 .62em var(--mono); white-space:nowrap; color:var(--teal); }
+.own-terms { padding:.75em 1.18em 1em; background:#fffef8; border-top:4px solid var(--teal); box-shadow:0 6px 14px #3525150d; }
+.own-terms p { font:1.2em/1.3 Georgia,serif; }
+.own-code { padding:.85em 1.25em; color:#fff8e9; background:#143c35; font:1em/1.4 var(--mono); }
+.own-code small { display:block; margin-bottom:.45em; font:600 .78em/1.3 var(--mono); color:#fdd99b; }
+.own-code+.own-code { border-top:1px dashed #7ca598; }
+.own-code mark,.own-extracts mark { color:var(--ink); background:#ffebbb; }
+.own-bell { display:flex; align-items:center; gap:.6em; font-size:.95em; padding:1.55em 1em; }
+.own-bell svg { width:2.5em; flex-shrink:0; }
+.own-bell strong { margin-left:auto; font:600 1.6em var(--mono); color:var(--teal); letter-spacing:-.06em; }
+.own-tabs,.own-toolbar,.own-controls { display:flex; gap:.4em; align-items:center; flex-wrap:wrap; }
+.own-tabs { padding:.65em; background:#ebefe9; }
+.visual .own-tabs button { padding:.55em .65em; font:600 max(.77em,15px) var(--mono); }
+.own-right b { color:var(--pine); margin-right:.45em; }
+.visual .own-right { border-bottom:1px solid #d6e0d8; margin:0; padding:.48em 0; }
+.visual .own-right:last-child { border-bottom:0; }
+.own-extracts { display:grid; grid-template-columns:1fr 1fr; column-gap:2em; border-block:2px solid var(--pine); background:#fffdf6; padding:1em 1.3em; }
+.own-extracts>div+div { padding-left:1.8em; border-left:1px solid var(--line); }
+.own-extracts p { font:1.1em/1.3 Georgia,serif; }
+.own-toolbar { padding:0 1em 1em; }
+.own-status { background:#eaf1e8; color:var(--pine); padding:1em; border-radius:0 0 10px 10px; font-size:.92em; }
+.own-history { list-style:none; margin:0; padding:0; }
+.own-history li { position:relative; padding:.28em 0 .5em 1.25em; border-left:2px solid var(--line); margin-left:.38em; }
+.own-history li::before { content:''; width:.7em; height:.7em; border-radius:100%; position:absolute; left:calc(-.35em - 1px); top:.62em; background:#447f6c; }
+.own-history li:last-child { font-weight:600; color:var(--pine); }
+.own-history li:last-child::before { background:var(--rust); }
+.own-controls { gap:.9em; margin-bottom:.75em; }
+.own-controls .choices { margin:0; }
+.visual .own-offers :is(td,th) { padding:.38em .6em; }
+.visual .own-offers td:last-child b { padding:.16em .55em; color:var(--pine); background:#d8edb8; }
+.visual .own-grid :is(td,th) { padding:.46em .68em; }
+.visual .own-grid th:first-child { width:18%; }
+@media (max-width:760px) {
+  .own-pair { gap:14px; }
+  .own-art { max-height:23svh; margin:0 auto; }
+  .own-terms { padding:.6em .85em .8em; }
+  .own-logo { width:3em; }
+  .own-code { font-size:.94em; padding:.78em 1em; }
+  .own-bell { padding:1em .8em; }
+  .own-bell strong { font-size:1.43em; }
+  .own-tabs { padding:.45em; gap:.3em; }
+  .visual .own-tabs button { font-size:14px; padding:.42em .55em; }
+  .own-extracts { gap:.75em; padding:.75em .55em; }
+  .own-extracts>div+div { padding-left:.75em; }
+  .own-extracts p { font-size:1em; }
+  .own-extracts .tag { letter-spacing:0; }
+  .own-controls { gap:.48em; font-size:14px; }
+  .own-controls .choices { gap:.35em; }
+  .visual .own-controls .choice { font-size:14px; padding:.4em .6em; }
+  .visual .own-grid :is(td,th),.visual .own-offers :is(td,th) { padding:.46em .27em; overflow-wrap:normal; hyphens:auto; }
+  .visual .own-grid th:first-child { width:24%; }
+  .visual .own-grid:has(th:nth-child(4)) { font-size:13px; }
+  .visual .own-offers { font-size:13px; }
+  .visual .own-offers th:first-child { width:21%; }
+  .visual .own-offers td:last-child b { padding:.15em .3em; }
+}
+@media (max-width:375px) {
+  .visual .own-grid :is(td,th),.visual .own-offers :is(td,th) { overflow-wrap:anywhere; }
+}

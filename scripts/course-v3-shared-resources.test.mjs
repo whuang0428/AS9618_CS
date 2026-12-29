@@ -18,10 +18,13 @@ test('Paper 2 and review 093 use the approved player and local experiments',asyn
   for(const page of overview) {
     const html=await readFile(join(web,page),'utf8');
     assert.doesNotMatch(html,retired,page);
-    for(const name of ['deck.css','deck.js','labs.css','labs.js']) {
+    const custom=page===overview[0]?['deck.js','classroom.css','desk.css','control.css','design.css',
+      'viewer.js','lesson.js','desk.js','control.js','bridge.js','design.js']:[];
+    for(const name of ['deck.css','labs.css','labs.js',...(custom.length?custom:['deck.js'])]) {
       assert.ok(html.includes('"'+name+'"'),page+' '+name);
       const bytes=await readFile(join(web,dirname(page),name));
-      if(name.startsWith('deck.')) assert.deepEqual(bytes,await readFile(join(repo,'paper2/player',name)));
+      if(custom.includes(name)) assert.deepEqual(bytes,await readFile(join(repo,'paper2/player/section9',name)));
+      else if(name.startsWith('deck.')) assert.deepEqual(bytes,await readFile(join(repo,'paper2/player',name)));
       else if(page!==overview.at(-1)) assert.ok(bytes.length,page+' '+name);
     }
     for(const name of ['pages.json','segments.json','support.json']){

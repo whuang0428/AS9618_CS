@@ -12,7 +12,7 @@
       {
         "id": "s9-u01",
         "title": "Abstraction",
-        "kind": "focus abstraction"
+        "kind": "walk"
       },
       {
         "id": "e067",
@@ -21,12 +21,12 @@
       },
       {
         "id": "s9-u02",
-        "title": "Can one total answer both requests?",
-        "kind": "focus"
+        "title": "Abstract models · venue or performance?",
+        "kind": "walk"
       },
       {
         "id": "s9-u02--check",
-        "title": "Your turn",
+        "title": "Model a device hire",
         "kind": "independent"
       }
     ],
@@ -48,12 +48,12 @@
       {
         "id": "s9-u03",
         "title": "Identifier tables",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u03--values",
-        "title": "Which values can change?",
-        "kind": "focus"
+        "title": "Variables and constants",
+        "kind": "walk"
       },
       {
         "id": "e069",
@@ -76,17 +76,17 @@
       {
         "id": "s9-u04",
         "title": "Sequence and assignment",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u04--experiment",
         "title": "Input, assignment and output",
-        "kind": "experiment"
+        "kind": "walk"
       },
       {
         "id": "s9-u04--output",
-        "title": "What will the customer actually see?",
-        "kind": "focus"
+        "title": "OUTPUT · text, variables and expressions",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -96,15 +96,15 @@
   {
     "id": "s9-u05",
     "lesson": 54,
-    "title": "From instructions to pseudocode",
+    "title": "Structured English to pseudocode",
     "papers": [],
     "page": 11,
     "endPage": 11,
     "slides": [
       {
         "id": "s9-u05",
-        "title": "From instructions to pseudocode",
-        "kind": "focus"
+        "title": "Structured English to pseudocode",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -122,17 +122,17 @@
       {
         "id": "s9-u06",
         "title": "Selection with IF",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u06--experiment",
-        "title": "Selection with IF and ELSE",
-        "kind": "experiment"
+        "title": "Selection · IF without ELSE",
+        "kind": "walk"
       },
       {
         "id": "s9-u06--equal",
-        "title": "Which branch includes equality?",
-        "kind": "focus"
+        "title": "Selection · testing equality",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -142,20 +142,20 @@
   {
     "id": "s9-u07",
     "lesson": 54,
-    "title": "Drawing a decision",
+    "title": "Flowchart symbols",
     "papers": [],
     "page": 15,
     "endPage": 16,
     "slides": [
       {
         "id": "s9-u07",
-        "title": "Drawing a decision",
-        "kind": "focus"
+        "title": "Flowchart symbols",
+        "kind": "walk"
       },
       {
         "id": "s9-u07--part2",
-        "title": "Trace both paths",
-        "kind": "focus"
+        "title": "Flowchart decisions · the zero boundary",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -174,18 +174,18 @@
     "slides": [
       {
         "id": "s9-u08",
-        "title": "Compound conditions",
-        "kind": "focus"
+        "title": "Compound conditions · AND, OR and NOT",
+        "kind": "walk"
       },
       {
         "id": "s9-u08--experiment",
-        "title": "AND, OR and NOT in compound conditions",
-        "kind": "experiment"
+        "title": "Compound conditions · testing the limits",
+        "kind": "walk"
       },
       {
         "id": "s9-u08--gates",
-        "title": "Can a test make the middle range unreachable?",
-        "kind": "focus"
+        "title": "Decision order · height limits",
+        "kind": "walk"
       },
       {
         "id": "e073",
@@ -211,23 +211,23 @@
     "slides": [
       {
         "id": "s9-u10",
-        "title": "Counting and totalling",
-        "kind": "focus"
+        "title": "FOR loops · running totals",
+        "kind": "walk"
       },
       {
         "id": "s9-u10--experiment",
-        "title": "FOR loops and running totals",
-        "kind": "experiment"
+        "title": "Initialising a running total",
+        "kind": "walk"
       },
       {
         "id": "s9-u11--experiment",
-        "title": "Conditional accumulation",
-        "kind": "experiment"
+        "title": "Counting and totalling positive inputs",
+        "kind": "walk"
       },
       {
         "id": "s9-u10--accumulate",
-        "title": "Add a value or count a visit?",
-        "kind": "construction"
+        "title": "Selection inside a FOR loop",
+        "kind": "walk"
       },
       {
         "id": "e070",
@@ -255,27 +255,27 @@
     "slides": [
       {
         "id": "s9-u12",
-        "title": "WHILE and REPEAT",
-        "kind": "focus"
+        "title": "WHILE · test before adding",
+        "kind": "walk"
       },
       {
         "id": "s9-u12--experiment",
-        "title": "WHILE and sentinel values",
-        "kind": "experiment"
+        "title": "WHILE · a sentinel as the first input",
+        "kind": "walk"
       },
       {
         "id": "s9-u12--part3",
-        "title": "REPEAT tests after the input",
-        "kind": "focus"
+        "title": "REPEAT · test after reading",
+        "kind": "walk"
       },
       {
         "id": "s9-u13--experiment",
-        "title": "REPEAT and the stopping condition",
-        "kind": "experiment"
+        "title": "REPEAT · the stopping condition",
+        "kind": "walk"
       },
       {
         "id": "s9-u13--check",
-        "title": "Your turn",
+        "title": "A positive integer with WHILE",
         "kind": "independent"
       }
     ],
@@ -294,13 +294,13 @@
     "slides": [
       {
         "id": "s9-u14",
-        "title": "Convert between representations",
-        "kind": "focus"
+        "title": "Structured English, flowcharts and pseudocode",
+        "kind": "walk"
       },
       {
         "id": "s9-u14--experiment",
-        "title": "Translating between algorithm representations",
-        "kind": "experiment"
+        "title": "FOR and WHILE · make the counter explicit",
+        "kind": "walk"
       },
       {
         "id": "s9-u14--check",
@@ -324,13 +324,13 @@
     "slides": [
       {
         "id": "s9-u15",
-        "title": "Two stopping conditions",
-        "kind": "focus"
+        "title": "Two sentinels, two different jobs",
+        "kind": "walk"
       },
       {
         "id": "s9-u15--part2",
-        "title": "Plan the two loops",
-        "kind": "focus"
+        "title": "Flowcharts · trace two return paths",
+        "kind": "walk"
       },
       {
         "id": "e071",
@@ -355,17 +355,17 @@
       {
         "id": "s9-u16",
         "title": "Decomposition",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u16--part2",
         "title": "Give each module one job",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u16--experiment",
-        "title": "Decomposition into program modules",
-        "kind": "experiment"
+        "title": "Modules · return or display?",
+        "kind": "walk"
       },
       {
         "id": "e068",
@@ -390,16 +390,16 @@
       {
         "id": "s9-u17",
         "title": "Stepwise refinement",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u17--experiment",
-        "title": "Stepwise refinement",
-        "kind": "experiment"
+        "title": "Stepwise refinement · complete the rules",
+        "kind": "walk"
       },
       {
         "id": "s9-u17--words",
-        "title": "Write a refinement in words",
+        "title": "Refine the donation count",
         "kind": "independent"
       },
       {
@@ -423,16 +423,16 @@
       {
         "id": "s9-u18",
         "title": "Test a complete transaction",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u18--experiment",
         "title": "Tracing a complete transaction",
-        "kind": "experiment"
+        "kind": "walk"
       },
       {
         "id": "s9-u18--check",
-        "title": "Your turn",
+        "title": "Write the ticket algorithm",
         "kind": "independent"
       }
     ],
@@ -443,7 +443,7 @@
   {
     "id": "s9-u19",
     "lesson": 57,
-    "title": "Refine a rule with bands",
+    "title": "Rate bands",
     "papers": [
       "E074"
     ],
@@ -453,12 +453,12 @@
       {
         "id": "s9-u19",
         "title": "Refine a rule with bands",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u19--units",
-        "title": "Why does 0.1 hour change the rate?",
-        "kind": "focus"
+        "title": "Rate bands · when to use INT",
+        "kind": "walk"
       },
       {
         "id": "e074",
@@ -481,26 +481,26 @@
       {
         "id": "s9-u20",
         "title": "Design an algorithm from a brief",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u20--part2",
         "title": "Place the loop and the stock check",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u20--part3",
         "title": "Track what survives each request",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "s9-u20--mean",
-        "title": "What if no readings qualify?",
-        "kind": "focus"
+        "title": "Conditional means · test the count",
+        "kind": "walk"
       },
       {
         "id": "s9-u20--check",
-        "title": "Your turn",
+        "title": "Design a parcel filter",
         "kind": "independent"
       }
     ],

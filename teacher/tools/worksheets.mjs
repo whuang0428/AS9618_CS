@@ -11,7 +11,7 @@ const root=process.argv[2]?pathToFileURL(resolve(process.argv[2])+'/'):new URL('
 const tmp=mkdtempSync(join(tmpdir(),'as9618-worksheets-'));
 console.log(tmp);
 const contract=JSON.parse(readFileSync(new URL('../../scripts/course-v3-contract.json',import.meta.url)));
-const browser=await chromium.launch({channel:'chrome',headless:true});
+const browser=await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
 try{
   const page=await browser.newPage({offline:true});
   const failures=[];

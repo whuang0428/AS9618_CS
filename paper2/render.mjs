@@ -1,6 +1,7 @@
 import {applyReview} from './author/supplements.mjs';
 import {cycleView} from './author/lifecycle.mjs';
 import {segments} from './segments.mjs';
+import * as nine from './author/walks9.mjs';
 import {constructions,scoring,writing,draft} from './author/construction.mjs';
 import {evidence as criteria} from './author/evidence.mjs';
 import {labHTML} from './labs/build.mjs';
@@ -45,7 +46,7 @@ function excerpts(step){
   return parts;
 }
 const table=t=>t?`<div class="scroll"><table class="grid ${t.headers.length>=5?'compact':''}">${(t.title||t.caption)?`<caption>${esc(t.title||t.caption)}</caption>`:''}<thead><tr>${t.headers.map(x=>`<th scope="col">${english(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((v,i)=>i?`<td>${english(v)}</td>`:`<th scope="row">${english(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
-const image=(pic,c)=>pic?.asset?`<figure class="pic"><a href="${c.files[pic.asset].file}" target="_blank" class="zoom"><img src="${c.files[pic.asset].file}" alt="${esc(pic.alt)}" loading="lazy"></a>${pic.caption?`<figcaption>${esc(pic.caption)}</figcaption>`:''}</figure>`:'';
+const image=(pic,c)=>pic?.asset?`<figure class="pic"><a href="${c.files[pic.asset].file}" target="_blank" class="zoom"><img src="${c.files[pic.asset].file}" alt="${esc(pic.alt)}"${c.n===9?'':' loading="lazy"'}></a>${pic.caption?`<figcaption>${esc(pic.caption)}</figcaption>`:''}</figure>`:'';
 const material=(s,c)=>image(s.image,c)+table(s.table)+code(s.code,s.codeLabel||s.label,s.offset,s.whole);
 const reference=(g,c)=>`<aside class="specimen"><h3>${esc(g.stimulus.title)}</h3>${material(g.stimulus,c)}${list(g.stimulus.items)}</aside>`;
 function answer(a,c) {
@@ -56,16 +57,17 @@ function answer(a,c) {
   if (a.type==='table')return table(a);
   return material(a,c);
 }
-function reveal(marks,solution,label='Sample answer') {
-  return `<div class="feedback">${marks?`<details class="mark"><summary>Marking points</summary><div>${marks}</div></details>`:''}<details class="answer"><summary>${esc(label)}</summary><div>${solution}</div></details></div>`;
+function reveal(marks,solution,label='Sample answer',heading='Marking points') {
+  return `<div class="feedback">${marks?`<details class="mark"><summary>${heading}</summary><div>${marks}</div></details>`:''}<details class="answer"><summary>${esc(label)}</summary><div>${solution}</div></details></div>`;
 }
 function drawing(svg){
   return `<figure class="drawing">${svg}<button class="enlarge">Enlarge diagram ⤢</button></figure>`;
 }
 function task(q,c,fig={}) {
   const prompt=fig.question?row(text(q.prompt),drawing(fig.question)):text(q.prompt)+material(q,c);
+  const check=fig.check?text(fig.check):'';
   const solution=fig.solution?drawing(fig.solution):fig.table?table(fig.table):pre(q.answer);
-  return `<div class="question">${prompt}${reveal('',solution+text(fig.note)+(q.solutions||[]).map(a=>answer(a,c)).join('')+(fig.extra||''))}</div>`;
+  return `<div class="question">${prompt}${reveal(check,solution+text(fig.note)+(q.solutions||[]).map(a=>answer(a,c)).join('')+(fig.extra||''),'Sample answer','Check your reasoning')}</div>`;
 }
 function evidence(p,c) {
   const render=(a,i,title)=>`<figure class="sheet"><a href="${c.files[a.asset].file}" class="zoom" target="_blank"><img loading="lazy" width="${a.width}" height="${a.height}" src="${c.files[a.asset].file}" alt="${esc(p.sourceRef)} · ${title} p${a.page}"></a><figcaption>${title} · p${a.page} · Enlarge ↗</figcaption></figure>`;
@@ -80,6 +82,7 @@ function evidence(p,c) {
     ${reveal(marks,solution,paired?'Sample answer & marks by line':'Sample answer')}
     </aside></div>`;
 }
+const viewer='<dialog id="viewer" aria-label="Enlarged material"><header><button id="bigger">Enlarge</button><button class="close">Return ×</button></header><div></div></dialog>';
 const logo='<span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 export const head=(title,links='')=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · AS Computer Science 9618</title><link rel="icon" href="data:,"><link rel="stylesheet" href="deck.css">${links}</head>`;
 function paperTask(t,c){
@@ -90,7 +93,7 @@ function paperTask(t,c){
 export function worksheet(c) {
   return head('Independent practice')+`<body class="printbook"><nav><a href="index.html">← Classroom</a><button onclick="window.print()">Print</button></nav><h1>${esc(c.title)}</h1><p>Teacher-written · Answer on paper. Check each solution after your attempt.</p>
   <div class="jump">${c.lessons.map(l=>`<a href="#lesson-${pad(l.sequenceIndex)}">${pad(l.sequenceIndex)}</a>`).join('')}</div>
-  ${c.lessons.map(l=>`<section id="lesson-${pad(l.sequenceIndex)}"><h2>${pad(l.sequenceIndex)} · ${esc(l.title)}</h2>${l.practice.map(q=>paperTask(q,c)).join('')}${l.optionalPractice.length?'<h2>Further practice</h2>'+l.optionalPractice.map(q=>paperTask(q,c)).join(''):''}${c.groups.filter(g=>g.lesson===l.sequenceIndex&&g.challenge).map(g=>`<article class="extension"><h3>${esc(g.challenge.title)}</h3>${text(g.challenge.prompt)}<details><summary>Check your work</summary>${pre(g.challenge.answer)}${g.challenge.answerFlow?`<div style="max-width:28em">${g.challenge.answerFlow}</div>`:''}</details></article>`).join('')}</section>`).join('')}</body></html>`;
+  ${c.lessons.map(l=>`<section id="lesson-${pad(l.sequenceIndex)}"><h2>${pad(l.sequenceIndex)} · ${esc(l.title)}</h2>${l.practice.map(q=>paperTask(q,c)).join('')}${l.optionalPractice.length?'<h2>Further practice</h2>'+l.optionalPractice.map(q=>paperTask(q,c)).join(''):''}${c.groups.filter(g=>g.lesson===l.sequenceIndex&&g.challenge).map(g=>`<article class="extension"><h3>${esc(g.challenge.title)}</h3>${text(g.challenge.prompt)}<details><summary>Check your work</summary>${pre(g.challenge.answer)}${g.challenge.answerFlow?`<div style="max-width:28em">${g.challenge.answerFlow}</div>`:''}</details></article>`).join('')}</section>`).join('')}${c.n===9?viewer+'<script src="viewer.js"></script>':''}</body></html>`;
 }
 const row=(a,b)=>`<div class="split"><div>${a}</div><div>${b}</div></div>`;
 function library(c) {
@@ -125,12 +128,15 @@ function library(c) {
     const tips=g.examTips??[...new Set(g.objectiveIds.map(o=>o.split('.').slice(0,2).join('.')))].flatMap(k=>criteria[k]||[]);
     const points=tips.length?'<details class="examTips"><summary>Exam technique</summary>'+tips.map(t=>text(t.en)+'<small>'+esc(t.ref||'Syllabus application')+'</small>').join('')+'</details>':'';
     add('summary','Summary',concept.title,`<div class="summaryBody">${table({headers:['Key idea','What to write'],rows:concept.rows})}<aside><strong>Model response</strong>${pre(concept.model)}${points}</aside></div>`,'summary');
+    const [taskTitle='Your turn',check]=nine.checkpoints[g.id+'--check']||[];
     if(g.id==='s9-u14'){
       const prompts=g.check.prompt.split('\n\n').slice(1);
       const tests=prompts.map((prompt,i)=>{
         const exhibit=i===1?image(g.check.image,c):i===3?code(g.check.code,g.check.codeLabel):'';
         const question=exhibit?row(text(prompt),exhibit):text(prompt);
-        const feedback=i===3?reveal('',text(g.check.answer)+g.check.solutions.map(a=>answer(a,c)).join('')):'';
+        const [hint,example]=nine.conversions[i];
+        const feedback=reveal(text(hint),answer(g.check.solutions[i],c)+text(example),
+          'Sample answer · '+'ABCD'[i],'Check your reasoning');
         return `<div class="frame"><h1>Representation ${i+1} of 4</h1>${question}${feedback}</div>`;
       });
       add('check','Teacher-written · Independent check','Four representations','','independent',tests);
@@ -143,8 +149,11 @@ function library(c) {
       const trace=table({headers:['Mass','Accept?','AcceptedCount','TotalMass'],rows:[
         ['1.9','No',0,0],[2,'Yes',1,2],[3.5,'Yes',2,5.5],[5,'Yes',3,10.5],[5.1,'No',3,10.5]
       ]});
-      add('check','Teacher-written · Independent check','Your turn',task(g.check,c,{extra:identifiers+drawing(parcelFlow)+trace}),'independent');
-    }else add('check',g.id==='s9-u15'?'Teacher-written · Guided trace':'Teacher-written · Independent check','Your turn',task(g.check,c),'independent');
+      const note='Only after the fifth input are both totals final. When no parcel qualifies, the divisor is zero, so take the message branch without calculating a mean.';
+      add('check','Teacher-written · Independent check',taskTitle,task(g.check,c,{
+        check,extra:table(nine.responsibilities)+text(note)+identifiers+drawing(parcelFlow)+trace
+      }),'independent');
+    }else add('check',g.id==='s9-u15'?'Teacher-written · Guided trace':'Teacher-written · Independent check',taskTitle,task(g.check,c,{check}),'independent');
     for (const id of g.papers) {
       const p=papers.get(id);
       pages.push({id:id.toLowerCase(),group:g.id,lesson:g.lesson,phase:'Cambridge · '+p.id,title:p.sourceRef,body:evidence(p,c),kind:'exam',frames:[]});
@@ -154,22 +163,6 @@ function library(c) {
   return pages;
 }
 
-function booking(){
-  const fields=[['Customer name','Mina'],['Email','mina@example.com'],['Tickets requested','3',true],['Ticket price','$25'],['Seats available','8',true],['Payment method','Card'],['Poster colour','Blue']];
-  const [definition,advantage]=criteria['S9.01'];
-  return `<p class="decision">One show. Can this group fit? They can sit apart and pay later.</p>
-  <div class="booking">
-    <section class="reservation"><header><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M1 1H45V10A5 5 0 0 0 45 20V29H1V20A5 5 0 0 0 1 10Z" fill="currentColor"/><path stroke="#154c3e" stroke-width="2" stroke-dasharray="3 3" d="M31 0V30"/></svg>Ticket desk <span>Booking 014</span></header>
-    <dl>${fields.map(([k,v,keep])=>`<div class="${keep?'retained':'irrelevant'}"><dt>${k}</dt><dd>${v==='Blue'?'<i></i>':''}${v}</dd></div>`).join('')}</dl>
-    <button type="button" id="apply" aria-pressed="false" class="primary">Apply abstraction</button></section>
-    <section class="model" aria-live="polite"><h2>Abstract model</h2>
-      <p>A module is one part of a program. This one only checks seat availability.</p>
-      <p class="predict">Which fields can change this decision?</p>
-      <div class="result">${fields.filter(f=>f[2]).map(([k,v])=>`<div class="quantity">${k}<strong>${v}</strong></div>`).join('')}
-      <p><b>3 ≤ 8</b> &nbsp; Accept</p><p>Compare the quantity with free seats. Payment can wait.</p></div>
-    </section><section class="definition"><h2>Abstraction</h2>${text(definition.en)}<small>9618/23 M/J 2023 Q7(a)(i) · 1 mark</small>
-    <h2>Advantage</h2>${text(advantage.en)}<small>9618/21 M/J 2024 Q7(a)(i) · 1 mark</small></section></div>`;
-}
 function exampleView(c,e){
   if(!e)return '';
   if(e.file)return image({asset:'/assets/course-v3/section-'+c.n+'/'+e.file,alt:e.alt},c);
@@ -205,9 +198,12 @@ function lessonPage(c,s,item,i){
   }
   if(item.html)return {...page,body:item.html};
   if(item.life)return {...page,id:item.id,phase:'Software development',body:cycleView(item,{code,table})};
-  if(item.paperTask)return {...page,kind:'independent',phase:'Teacher-written · Trace',body:task(item.paperTask,c)};
+  if(item.paperTask){
+    const [title,check]=nine.checkpoints[id]||[page.title];
+    return {...page,title,kind:'independent',phase:'Teacher-written · Trace',body:task(item.paperTask,c,{check})};
+  }
   if(item.write)return {...page,...buildSteps(item.write)};
-  if(item.special==='abstraction')return {...page,kind:'focus abstraction',body:booking()};
+  if(item.walk)return nine.demonstration(page);
   if(item.review){
     const g=s.groups[0];
     return {...page,body:row(text(g.observe)+text(g.question),reference(g,c))+reveal('',pre(g.summary.model)+table(g.reviewTable))};
@@ -220,7 +216,7 @@ function lessonPage(c,s,item,i){
 function route(c){
   const source=library(c);
   const available=new Map(source.filter(p=>p.kind!=='opening').map(p=>[p.id,p]));
-  const pages=[], segmentOf=new Map();
+  const pages=[], fullLabs=[], segmentOf=new Map();
   c.segments=segments(c);
   for(const s of c.segments){
     s.page=pages.length+1;
@@ -229,7 +225,12 @@ function route(c){
       if(!p)throw Error('Missing or reused slide '+id);
       if(prompt)p.body=p.body.replace(/<div class="lab-prompt">.*?<\/div>/s,`<div class="lab-prompt">${english(prompt)}</div>`);
       available.delete(id);
-      pages.push({...p,group:s.id});
+      const slide={...p,group:s.id};
+      if(c.n===9&&p.kind==='experiment'){
+        const lab=id+'--lab';
+        fullLabs.push({...slide,id:lab,from:id});
+        pages.push(nine.demonstration(slide,lab));
+      }else pages.push(slide);
     };
     const place=(item,i)=>{
       if(item.lab)take(c.groups[item.lab-1].id+'--experiment',item.prompt);
@@ -247,32 +248,37 @@ function route(c){
     }
   }
   const support=applyReview(c,source,available,pages,segmentOf);
+  support.push(...fullLabs);
   return {pages,support};
 }
 export function presentation(c) {
   const {pages,support}=route(c);
+  const interactive=c.n===9;
+  const styles=interactive?nine.styles.map(f=>`<link rel="stylesheet" href="${f}">`).join(''):'';
+  const scripts=interactive?nine.scripts.map(f=>`<script src="${f}"></script>`).join(''):'';
+  const renderBody=p=>p.kind==='walk'?p.body:`<div class="overline">${pad(p.lesson)} <span>${esc(p.phase)}</span>${p.frames.length?'<b class="step"></b>':''}</div>
+   ${p.frames.length?p.frames.join(''):`<h1>${esc(p.title)}</h1>${p.body}`}`;
   const label=c.n===93?'Review':'Section '+c.n;
   const labels={summary:'Summary',experiment:'Lab',worked:'Example',check:'Check',transfer:'Transfer',prepare:'Recall',explain:'Steps'};
-  const links=c.segments.map(s=>`<li data-lesson="${pad(s.lesson)}"><a class="topic" href="#${s.id}"><b>${pad(s.lesson)}</b> ${esc(s.title)}</a>
+  const links=interactive?'':c.segments.map(s=>`<li data-lesson="${pad(s.lesson)}"><a class="topic" href="#${s.id}"><b>${pad(s.lesson)}</b> ${esc(s.title)}</a>
     <span>${s.slides.slice(1).map(p=>`<a href="#${p.id}">${esc(p.kind==='experiment'?'Lab':p.kind==='construction'?'Write code':p.kind==='exam'?p.id.toUpperCase():p.title)}</a>`).join('')}</span>
     <details class="extras"><summary>Extra practice &amp; notes</summary>${s.groups.filter(g=>g.extras.length).map(g=>`<div><b>${esc(g.summary.title)}</b><span>${g.extras.map(k=>`<a${k==='summary'?' class="summaryLink"':''} href="#${g.id}--${k}">${labels[k]}</a>`).join('')}</span></div>`).join('')}</details></li>`).join('');
   const alias=new Map(c.segments.map(s=>[s.id,s.groups.map(g=>`<i data-unit="${g.id}" ${g.id===g.entry?'':`id="${g.id}"`}></i>`).join('')]));
   for(const [id,target] of c.redirects)alias.set(target,(alias.get(target)||'')+`<i id="${id}" data-redirect hidden></i>`);
-  const slides=[...pages,...support].map((p,i)=>`<section class="slide ${p.kind}${i?'':' active'}${i>=pages.length?' support':''}" id="${p.id}" data-lesson="${pad(p.lesson)}" data-group="${p.group}" data-title="${esc(p.title)}">
-   <div class="canvas">${alias.get(p.id)||''}<div class="overline">${pad(p.lesson)} <span>${esc(p.phase)}</span>${p.frames.length?'<b class="step"></b>':''}</div>
-   ${p.frames.length?p.frames.join(''):`<h1>${esc(p.title)}</h1>${p.body}`}</div></section>`).join('\n');
+  const slides=[...pages,...support].map((p,i)=>`<section class="slide ${p.kind}${i||interactive?'':' active'}${i>=pages.length?' support':''}" id="${p.id}" data-lesson="${pad(p.lesson)}" data-group="${p.group}" data-title="${esc(p.title)}">
+   <div class="canvas">${alias.get(p.id)||''}${renderBody(p)}</div></section>`).join('\n');
 
-  const html=head(c.title,'<link rel="stylesheet" href="labs.css">')+`<body class="deck">
-  <header class="mast"><a class="brand" href="../index.html">${logo}<span>Computer Science <b>9618</b></span></a><a href="#${pages[0].id}" class="chapter">${label}<span> · ${esc(c.title)}</span></a>
-    <nav><button id="extras">Extras</button><button id="contents" aria-haspopup="dialog">☰ Contents</button><button id="full" aria-label="Full screen" title="Full screen">⛶</button></nav></header>
+  const html=head(c.title,'<link rel="stylesheet" href="labs.css">'+styles)+`<body class="deck">
+  <header class="mast"><a class="brand" href="../index.html">${logo}<span>Computer Science <b>9618</b></span></a><a href="#${interactive?'opening':pages[0].id}" class="chapter">${label}<span> · ${esc(c.title)}</span></a>
+    <nav>${interactive?'<button id="resume" hidden>Resume</button>':''}<button id="extras">Extras</button><button id="contents" aria-haspopup="dialog">☰ Contents</button><button id="full" aria-label="Full screen" title="Full screen">⛶</button></nav></header>
   <noscript><style>.slide,.frame{display:block!important;overflow:visible!important}.deck{height:auto!important;display:block!important;overflow:visible!important}.mast nav,.controls,.p2-lab{display:none!important}</style><a href="checks.html">Independent practice</a></noscript>
-  <main tabindex="-1" id="stage">${slides}</main>
+  <main tabindex="-1" id="stage">${interactive?nine.opening:''}${slides}</main>
   <footer class="controls"><span id="counter" aria-live="polite"></span><span id="unit"></span><progress max="${pages.length}" value="1"></progress>
-    <nav><button id="prev" aria-label="Previous">←</button><button class="primary" id="next">Next →</button></nav></footer>
-  <dialog id="outline" aria-label="Contents"><header><h2>${esc(c.title)}</h2><button class="close" aria-label="Close">×</button></header><div class="filters"><input type="search" id="find" aria-label="Search topics" placeholder="Topic, lesson or paper"><label><input type="checkbox" id="summaries"> Summaries only</label><button id="read">Full reading</button><a href="checks.html">Practice</a></div><ol>${links}</ol></dialog>
-  <dialog id="viewer" aria-label="Enlarged material"><header><button id="bigger">Enlarge</button><button class="close">Return ×</button></header><div></div></dialog>
-  <script src="labs.js"></script><script src="deck.js"></script></body></html>`;
-  const meta=slides=>slides.map(({body,frames,...p})=>({...p,steps:frames.length||1,
+    <nav>${interactive?'<button id="return" hidden>Return</button><button id="reset">Reset</button>':''}<button id="prev" aria-label="Previous">←</button><button class="primary" id="next">Next →</button></nav></footer>
+  <dialog id="outline" aria-label="Contents"><header><h2>${esc(c.title)}</h2><button class="close" aria-label="Close">×</button></header><div class="filters"><input type="search" id="find" aria-label="Search topics" placeholder="${interactive?'Page, topic':'Topic'}, lesson or paper"><label><input type="checkbox" id="summaries"> Summaries only</label><button id="read">Full reading</button><a href="checks.html">Practice</a></div>${interactive?'<p id="found" role="status"></p>':''}<ol>${links}</ol></dialog>
+  ${viewer}
+  <script src="labs.js"></script>${scripts}<script src="deck.js"></script></body></html>`;
+  const meta=slides=>slides.map(({body,frames,...p})=>({...p,steps:p.labels?.length||frames.length||1,
     originalSteps:frames.map(f=>Number(f.match(/data-step="(\d+)"/)?.[1]||1))}));
   return {html,pages:meta(pages),support:meta(support)};
 }

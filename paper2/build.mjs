@@ -3,6 +3,7 @@ import {readFile, writeFile, mkdir, copyFile} from 'node:fs/promises';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {presentation,worksheet} from './render.mjs';
+import {styles,scripts} from './author/walks9.mjs';
 import {prepareReview} from './review.mjs';
 import {writeLabs} from './labs/build.mjs';
 import {folder,writeRoutes} from './routes.mjs';
@@ -46,7 +47,10 @@ export async function buildChapter(c,destination=out,content=prepareChapter(c),a
     await mkdir(join(dir,dirname(item.file)),{recursive:true});
     await write(dir,item.file,buf);
   }
-  await Promise.all(['deck.css','deck.js'].map(f=>copyFile(join(source,'player',f),join(dir,f))));
+  const player=join(source,'player');
+  const files=c.n===9?['deck.js',...styles,...scripts]:['deck.js'];
+  await copyFile(join(player,'deck.css'),join(dir,'deck.css'));
+  await Promise.all(files.map(f=>copyFile(join(c.n===9?join(player,'section9'):player,f),join(dir,f))));
   if(c.n===93){for(const f of ['labs.css','labs.js'])await write(dir,f,'');}
   else await writeLabs(c.n,dir);
   await write(dir,'index.html',html);

@@ -1,0 +1,150 @@
+/* Lessons 049–050. Keep the printed record, program store and public display distinct. */
+.dk-pair {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(22px,4vw,62px);
+}
+.dk-pair > div { min-width:0; display:grid; align-content:center; gap:12px }
+.dk-pair > div > * { min-width:0; margin:0 }
+.dk-pair .s9-code { white-space:pre-wrap; overflow-wrap:anywhere }
+.dk-run {grid-template-columns:minmax(0,1.09fr) minmax(0,.91fr)}
+.dk-choices {display:flex;flex-wrap:wrap;align-items:center;gap:7px 20px}
+.dk-choices > .s9-pick {margin:0}
+.dk-result {font:650 clamp(24px,2.25vw,34px)/1.2 var(--mono);color:var(--pine);letter-spacing:-.035em}
+.dk-label {font-weight:700;font-size:.86em;color:var(--teal)}
+.dk-rule {line-height:1.35;font-size:.96em}
+.dk-art {display:block;width:100%;max-width:465px;justify-self:center;font:600 17px system-ui,sans-serif;fill:var(--pine)}
+.dk-white {fill:white;letter-spacing:2px;font-size:16px}
+.dk-seat-id {font-size:15px}
+.dk-fee {font-size:27px;fill:#153e39}
+.dk-poster-title {font:600 32px Georgia,serif;fill:white}
+.dk-ticket-grid {grid-template-columns:minmax(0,1.01fr) minmax(0,.99fr);gap:clamp(25px,3vw,44px)}
+.dk-ticket {
+  background:#fffefa;
+  box-shadow:0 5px 10px #343a2810;
+  border:1px solid #ced9cd;
+  border-radius:9px;
+  padding-bottom:8px;
+  font-variant-numeric:tabular-nums;
+}
+.dk-ticket > header,.dk-stub {display:flex;align-items:center;gap:18px}
+.dk-ticket > header {
+  padding:12px 18px;
+  background:var(--pine);
+  color:#fffef7;
+  font-size:1.02em;
+  border-radius:8px 8px 0 0;
+  border-bottom:3px dashed #fffefa;
+}
+.dk-ticket > header span {font:600 .9em var(--mono)}
+.dk-bars {
+  display:block;
+  height:24px;
+  min-width:20px;
+  max-width:116px;
+  flex:1;
+  margin-left:auto;
+  background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 6px,transparent 6px 8px,currentColor 8px 13px,transparent 13px 15px,currentColor 15px 17px,transparent 17px 19px);
+}
+.dk-ticket button {
+  position:relative;
+  width:calc(100% - 20px);
+  margin:0 10px;
+  padding:7px 8px;
+  background:transparent;
+  color:var(--ink);
+  border:0;
+  border-bottom:1px solid #dbe0d9;
+  border-radius:0;
+  text-align:left;
+  font-size:.9em;
+  font-weight:500;
+  line-height:1.25;
+}
+.dk-ticket button:last-child {border-bottom:0}
+.dk-ticket .dk-fact {display:grid;grid-template-columns:20px 1fr auto auto;align-items:center;gap:9px;min-height:40px}
+.dk-ticket button strong {font-weight:670;overflow-wrap:anywhere}
+.dk-ticket .dk-item {display:flex;justify-content:space-between;align-items:center;min-height:52px}
+.dk-ticket .dk-item strong {font:650 1.1em var(--mono)}
+.dk-ticket button:hover {background:#fdf2cc}
+.dk-ticket button[aria-pressed=true],.dk-ticket .dk-keep {color:var(--pine);background:#def0db}
+.dk-ticket .dk-fact.dk-drop {color:#59665d;background:#f5f5ef}
+.dk-ticket .dk-fact.dk-drop[aria-pressed=true] {background:#fbe8d9;color:#863d1d}
+.dk-ticket i {
+  display:grid;
+  place-items:center;
+  width:19px;
+  height:19px;
+  color:var(--pine);
+  border:1.5px solid currentColor;
+  border-radius:4px;
+  font:700 16px/1 system-ui,sans-serif;
+}
+.dk-ticket [aria-pressed=true] i {background:var(--pine);color:white;border-color:var(--pine)}
+.dk-fact small {margin:0;font-size:.85em;font-weight:700;color:inherit}
+.dk-lineitem,.dk-sum {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-block:2px dashed var(--line)}
+.dk-lineitem strong {color:var(--teal);font:650 1.3em var(--mono)}
+.dk-house > div {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px}
+.dk-house .dk-theatre {min-width:0;flex:1}
+.dk-house b {font:650 1em var(--mono);color:var(--pine);white-space:nowrap}
+.dk-requested {background:#e1f0e2;box-shadow:inset 4px 0 var(--pine)}
+.dk-house .dk-sum {margin-top:10px;padding:13px 10px}
+.dk-ticket-grid .dk-art {max-width:404px}
+.dk-stubs {display:flex;gap:10px}
+.dk-stub {background:#fffef9;border-left:5px solid var(--teal);padding:10px;flex:1;gap:10px;font-size:.9em;box-shadow:0 1px 3px #172e2822}
+.dk-stub span:last-child {border-left:1px dashed var(--line);padding-left:10px}
+.dk-current {background:#ffe5aa;border-left-color:var(--rust)}
+.dk-ledger,.dk-tests,.dk-types {font-variant-numeric:tabular-nums}
+.dk-register {min-height:calc(2.36em + 36px)}
+.dk-register .dk-memory {margin:0}
+.dk-types td:nth-child(n+2),.dk-ledger td:not(:first-child) {font-family:var(--mono)}
+.dk-memory {font-variant-numeric:tabular-nums;border-top:2px solid var(--pine)}
+.dk-memory > div {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.dk-memory dt,.dk-memory dd {margin:0;font:550 1em/1.18 var(--mono);color:var(--pine)}
+.dk-memory dd {font-weight:700}
+.dk-memory dd span {font:500 .83em system-ui,sans-serif;color:#556c61}
+.dk-memory .dk-write {background:#ffe3a3;box-shadow:inset 4px 0 var(--rust)}
+.dk-terminal {background:#173b37;padding:9px 12px 12px;border-radius:10px;box-shadow:inset 0 -4px #0a2a24}
+.dk-bezel {display:flex;align-items:center;gap:9px;color:#d8e4dc;font:600 15px/1.2 system-ui,sans-serif;letter-spacing:.025em;padding:0 0 8px 3px}
+.dk-bezel i {width:8px;height:8px;background:#dbf9a4;box-shadow:0 0 5px #dbf9a47a;border-radius:50%}
+.dk-screen {
+  display:flex;
+  flex-direction:column;
+  padding:10px 15px;
+  font:600 clamp(25px,2.15vw,33px)/1.22 var(--mono);
+  color:#e4ffc5;
+  background:repeating-linear-gradient(#072823 0 3px,#0a2c26 3px 4px);
+  min-height:calc(1.22em + 20px);
+  box-shadow:inset 0 2px 3px #0004;
+  border-radius:4px;
+}
+.dk-screen.dk-tall {min-height:calc(3.66em + 20px)}
+.dk-cursor {height:1.15em;width:.63em;display:block;border-bottom:3px solid #b7dfb0}
+.dk-ruler {max-width:400px}
+.dk-ruler .dk-mark {font:700 20px system-ui,sans-serif;fill:var(--rust)}
+@media(max-width:1050px) {
+  .dk-ticket .dk-fact {font-size:.83em;gap:6px}
+  .dk-stub {flex-wrap:wrap}
+  .dk-house > div:not(.dk-sum) {flex-direction:column;gap:3px}
+  .dk-house .dk-theatre {flex:none}
+}
+@media(max-width:850px) {
+  .dk-pair {grid-template-columns:minmax(0,1fr);gap:20px}
+  .dk-pair > div {gap:10px}
+  .dk-pair .s9-code code {white-space:pre-wrap;overflow-wrap:anywhere}
+  .dk-ticket-grid > div:last-child {grid-row:1}
+  .dk-ticket > header {padding:10px 11px;gap:12px}
+  .dk-ticket button {width:calc(100% - 8px);margin:0 4px;padding:7px 4px}
+  .dk-ticket .dk-fact {grid-template-columns:19px 1fr minmax(0,auto) auto;min-height:44px;font-size:.88em}
+  .dk-fact strong {max-width:40vw;text-align:right}
+  .dk-fact small {font-size:.88em}
+  .dk-stub {padding:8px;gap:5px;flex-wrap:nowrap}
+  .dk-stub .dk-bars {display:none}
+  .dk-stub span:last-child {padding-left:5px}
+  .dk-ledger,.dk-tests,.dk-types {table-layout:fixed;width:100%}
+  .s9-table:is(.dk-types,.dk-ledger,.dk-tests) :is(th,td) {white-space:normal;overflow-wrap:anywhere;padding:8px 3px}
+  .dk-types :is(th,td):nth-child(2),.dk-ledger :is(th,td):last-child {width:29%}
+  .dk-ledger :is(th,td):first-child {width:19%}
+  .dk-lineitem {flex-wrap:wrap;padding:10px 2px}
+}

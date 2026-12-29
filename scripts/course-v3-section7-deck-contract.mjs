@@ -116,9 +116,9 @@ const plain = html => html.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/g,' ').replace(/
   .replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 function explanation(slide) {
   // Each demonstration draws its own steps. Use the same initial options as the browser.
-  const defaults = Object.fromEntries([...slide.visual.matchAll(/<select name="([^"]+)"><option value="([^"]+)"/g)].map(m=>m.slice(1)));
-  const frames = Array.from(slide.frames ?? [], (_,i)=>slide.draw(i,defaults));
-  return [slide.visual,...frames.flatMap(f=>[f.html,f.note]),...slide.lines].filter(Boolean).map(plain).filter(Boolean);
+  const state = {};
+  const steps = slide.frames ? Array.from(slide.frames, (_,i)=>slide.draw(i,state).html) : [slide.visual,...slide.lines];
+  return steps.map(plain).filter(Boolean);
 }
 export function section7LessonContract(lesson, deck) {
   const slides = deck.filter(s=>s.lesson === lesson.sequenceIndex);

@@ -5,8 +5,13 @@
     "lesson": 49,
     "title": "Abstraction",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus abstraction",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Choose",
+      "Check fields",
+      "Apply model"
+    ],
+    "steps": 3,
     "originalSteps": []
   },
   {
@@ -23,10 +28,15 @@
     "id": "s9-u02",
     "group": "s9-u01",
     "lesson": 49,
-    "title": "Can one total answer both requests?",
+    "title": "Abstract models · venue or performance?",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Choose",
+      "Use total",
+      "Check show"
+    ],
+    "steps": 3,
     "originalSteps": []
   },
   {
@@ -34,7 +44,7 @@
     "group": "s9-u01",
     "lesson": 49,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Model a device hire",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -45,18 +55,29 @@
     "lesson": 51,
     "title": "Identifier tables",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Inspect",
+      "Check type",
+      "Complete table"
+    ],
+    "steps": 3,
     "originalSteps": []
   },
   {
     "id": "s9-u03--values",
     "group": "s9-u03",
     "lesson": 51,
-    "title": "Which values can change?",
+    "title": "Variables and constants",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Declare",
+      "Initialise",
+      "First sale",
+      "Next sale"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -75,8 +96,16 @@
     "lesson": 52,
     "title": "Sequence and assignment",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Declare Quantity",
+      "Declare Total",
+      "Read",
+      "Assign",
+      "Display"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -85,28 +114,48 @@
     "lesson": 52,
     "phase": "Try it",
     "title": "Input, assignment and output",
-    "kind": "experiment",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Arrange",
+      "Read input",
+      "Run line 2",
+      "Check line 3"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
     "id": "s9-u04--output",
     "group": "s9-u04",
     "lesson": 52,
-    "title": "What will the customer actually see?",
+    "title": "OUTPUT · text, variables and expressions",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Read",
+      "Assign",
+      "Print text",
+      "Print both",
+      "Print product"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
     "id": "s9-u05",
     "group": "s9-u05",
     "lesson": 54,
-    "title": "From instructions to pseudocode",
+    "title": "Structured English to pseudocode",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Declare",
+      "Read",
+      "Convert",
+      "Display"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -115,8 +164,15 @@
     "lesson": 53,
     "title": "Selection with IF",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Test",
+      "Choose branch",
+      "Rejoin",
+      "Display"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -124,49 +180,86 @@
     "group": "s9-u06",
     "lesson": 53,
     "phase": "Try it",
-    "title": "Selection with IF and ELSE",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Selection · IF without ELSE",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Read",
+      "Set price",
+      "Read Student",
+      "Test",
+      "Trace path",
+      "Check Total",
+      "Display"
+    ],
+    "steps": 8,
     "originalSteps": []
   },
   {
     "id": "s9-u06--equal",
     "group": "s9-u06",
     "lesson": 53,
-    "title": "Which branch includes equality?",
+    "title": "Selection · testing equality",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Test",
+      "Display",
+      "Compare tests"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
     "id": "s9-u07",
     "group": "s9-u07",
     "lesson": 54,
-    "title": "Drawing a decision",
+    "title": "Flowchart symbols",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Sketch",
+      "Mark limits",
+      "Read and write",
+      "Test",
+      "Compare shapes"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "s9-u07--part2",
     "group": "s9-u07",
     "lesson": 54,
-    "title": "Trace both paths",
+    "title": "Flowchart decisions · the zero boundary",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Input",
+      "Test",
+      "Follow branch",
+      "Finish"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "s9-u08",
     "group": "s9-u08",
     "lesson": 56,
-    "title": "Compound conditions",
+    "title": "Compound conditions · AND, OR and NOT",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Lower limit",
+      "Upper limit",
+      "Find overlap",
+      "Find outside"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -174,19 +267,36 @@
     "group": "s9-u08",
     "lesson": 56,
     "phase": "Try it",
-    "title": "AND, OR and NOT in compound conditions",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Compound conditions · testing the limits",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Compare lower",
+      "Compare upper",
+      "Combine",
+      "Check rule"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "s9-u08--gates",
     "group": "s9-u08",
     "lesson": 56,
-    "title": "Can a test make the middle range unreachable?",
+    "title": "Decision order · height limits",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "First test",
+      "Follow exit",
+      "Check message",
+      "Swap tests",
+      "First test",
+      "Follow exit",
+      "Check repair"
+    ],
+    "steps": 8,
     "originalSteps": []
   },
   {
@@ -203,10 +313,32 @@
     "id": "s9-u10",
     "group": "s9-u10",
     "lesson": 53,
-    "title": "Counting and totalling",
+    "title": "FOR loops · running totals",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Set Total",
+      "Check limit",
+      "Read",
+      "Add value",
+      "Advance",
+      "Check limit",
+      "Read",
+      "Add value",
+      "Advance",
+      "Check limit",
+      "Read",
+      "Add value",
+      "Advance",
+      "Check limit",
+      "Read",
+      "Add value",
+      "Advance",
+      "Check limit",
+      "Output"
+    ],
+    "steps": 20,
     "originalSteps": []
   },
   {
@@ -214,9 +346,26 @@
     "group": "s9-u10",
     "lesson": 53,
     "phase": "Try it",
-    "title": "FOR loops and running totals",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Initialising a running total",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Initialise",
+      "Enter pass",
+      "Read",
+      "Add",
+      "Enter pass",
+      "Read",
+      "Add",
+      "Enter pass",
+      "Read",
+      "Add",
+      "Enter pass",
+      "Read",
+      "Add",
+      "Output"
+    ],
+    "steps": 15,
     "originalSteps": []
   },
   {
@@ -224,26 +373,59 @@
     "group": "s9-u10",
     "lesson": 53,
     "phase": "Try it",
-    "title": "Conditional accumulation",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Counting and totalling positive inputs",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Set Matches",
+      "Set Total",
+      "Check limit",
+      "Read",
+      "Test sign",
+      "Count one",
+      "Add value",
+      "Rejoin",
+      "Advance",
+      "Check limit",
+      "Read",
+      "Test sign",
+      "Rejoin",
+      "Advance",
+      "Check limit",
+      "Read",
+      "Test sign",
+      "Count one",
+      "Add value",
+      "Rejoin",
+      "Advance",
+      "Check limit",
+      "Output"
+    ],
+    "steps": 24,
     "originalSteps": []
   },
   {
     "id": "s9-u10--accumulate",
     "group": "s9-u10",
     "lesson": 53,
-    "title": "Add a value or count a visit?",
-    "phase": "From brief to code · Add a value or count a visit?",
-    "kind": "construction",
-    "steps": 5,
-    "originalSteps": [
-      1,
-      2,
-      3,
-      3,
-      4
-    ]
+    "title": "Selection inside a FOR loop",
+    "phase": "Paper 2 · Section 9",
+    "kind": "walk",
+    "labels": [
+      "Read",
+      "Plan",
+      "Build loop",
+      "Write on paper",
+      "Test",
+      "Add size",
+      "Group 1",
+      "Group 2",
+      "Group 3",
+      "Group 4",
+      "Display"
+    ],
+    "steps": 11,
+    "originalSteps": []
   },
   {
     "id": "e070",
@@ -269,10 +451,25 @@
     "id": "s9-u12",
     "group": "s9-u12",
     "lesson": 53,
-    "title": "WHILE and REPEAT",
+    "title": "WHILE · test before adding",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Set Total",
+      "Read",
+      "Test quantity",
+      "Add value",
+      "Read again",
+      "Go back",
+      "Test quantity",
+      "Add value",
+      "Read again",
+      "Go back",
+      "Test quantity",
+      "Output"
+    ],
+    "steps": 13,
     "originalSteps": []
   },
   {
@@ -280,19 +477,44 @@
     "group": "s9-u12",
     "lesson": 53,
     "phase": "Try it",
-    "title": "WHILE and sentinel values",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "WHILE · a sentinel as the first input",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Set Total",
+      "Read",
+      "Test quantity",
+      "Add value",
+      "Read again",
+      "Go back",
+      "Test quantity",
+      "Add value",
+      "Read again",
+      "Go back",
+      "Test quantity",
+      "Output"
+    ],
+    "steps": 13,
     "originalSteps": []
   },
   {
     "id": "s9-u12--part3",
     "group": "s9-u12",
     "lesson": 53,
-    "title": "REPEAT tests after the input",
+    "title": "REPEAT · test after reading",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Read",
+      "Test",
+      "Read again",
+      "Test",
+      "Read again",
+      "Test",
+      "Display"
+    ],
+    "steps": 8,
     "originalSteps": []
   },
   {
@@ -300,9 +522,25 @@
     "group": "s9-u12",
     "lesson": 53,
     "phase": "Try it",
-    "title": "REPEAT and the stopping condition",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "REPEAT · the stopping condition",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Enter loop",
+      "Prompt",
+      "Read",
+      "Test exit",
+      "Enter loop",
+      "Prompt",
+      "Read",
+      "Test exit",
+      "Enter loop",
+      "Prompt",
+      "Read",
+      "Test exit",
+      "Output"
+    ],
+    "steps": 14,
     "originalSteps": []
   },
   {
@@ -310,7 +548,7 @@
     "group": "s9-u12",
     "lesson": 53,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "A positive integer with WHILE",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -319,10 +557,17 @@
     "id": "s9-u14",
     "group": "s9-u14",
     "lesson": 54,
-    "title": "Convert between representations",
+    "title": "Structured English, flowcharts and pseudocode",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Initialise",
+      "Enter",
+      "Accumulate",
+      "Advance",
+      "Exit"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -330,9 +575,18 @@
     "group": "s9-u14",
     "lesson": 54,
     "phase": "Try it",
-    "title": "Translating between algorithm representations",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "FOR and WHILE · make the counter explicit",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Initialise",
+      "I = 1",
+      "I = 2",
+      "I = 3",
+      "I = 4",
+      "Output"
+    ],
+    "steps": 7,
     "originalSteps": []
   },
   {
@@ -354,20 +608,34 @@
     "id": "s9-u15",
     "group": "s9-u15",
     "lesson": 54,
-    "title": "Two stopping conditions",
+    "title": "Two sentinels, two different jobs",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Wait",
+      "Start",
+      "Count",
+      "Stop"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "s9-u15--part2",
     "group": "s9-u15",
     "lesson": 54,
-    "title": "Plan the two loops",
+    "title": "Flowcharts · trace two return paths",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Wait",
+      "Start",
+      "Count",
+      "Stop"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -386,8 +654,14 @@
     "lesson": 50,
     "title": "Decomposition",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Inspect",
+      "Split task",
+      "Test module",
+      "Change stock"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -396,8 +670,14 @@
     "lesson": 50,
     "title": "Give each module one job",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Order",
+      "Check seats",
+      "Calculate charge",
+      "Take payment"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -405,9 +685,16 @@
     "group": "s9-u16",
     "lesson": 50,
     "phase": "Try it",
-    "title": "Decomposition into program modules",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Modules · return or display?",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Call",
+      "Calculate",
+      "Finish module",
+      "Use charge"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -426,8 +713,15 @@
     "lesson": 55,
     "title": "Stepwise refinement",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Goal",
+      "Outline",
+      "Specify test",
+      "Refine success",
+      "Refine failure"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -435,16 +729,23 @@
     "group": "s9-u17",
     "lesson": 55,
     "phase": "Try it",
-    "title": "Stepwise refinement",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Stepwise refinement · complete the rules",
+    "kind": "walk",
+    "labels": [
+      "Inspect",
+      "Find gap",
+      "Repair",
+      "Run",
+      "Write in words"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "s9-u17--words",
     "group": "s9-u17",
     "lesson": 55,
-    "title": "Write a refinement in words",
+    "title": "Refine the donation count",
     "phase": "Teacher-written · Trace",
     "kind": "independent",
     "steps": 1,
@@ -466,8 +767,14 @@
     "lesson": 57,
     "title": "Test a complete transaction",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Exact payment",
+      "One cent short",
+      "Too many seats"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -476,8 +783,15 @@
     "lesson": 57,
     "phase": "Try it",
     "title": "Tracing a complete transaction",
-    "kind": "experiment",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Check seats",
+      "Price",
+      "Test payment",
+      "Audit"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -485,7 +799,7 @@
     "group": "s9-u18",
     "lesson": 57,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Write the ticket algorithm",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -496,18 +810,30 @@
     "lesson": 57,
     "title": "Refine a rule with bands",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Set hours",
+      "Select rate",
+      "Keep whole hours",
+      "Print bill"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
     "id": "s9-u19--units",
     "group": "s9-u19",
     "lesson": 57,
-    "title": "Why does 0.1 hour change the rate?",
+    "title": "Rate bands · when to use INT",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Compare",
+      "Count units",
+      "Calculate",
+      "Check order"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -526,8 +852,15 @@
     "lesson": 57,
     "title": "Design an algorithm from a brief",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Read brief",
+      "Initialise",
+      "Check request",
+      "Find charge",
+      "Record hire"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -536,8 +869,16 @@
     "lesson": 57,
     "title": "Place the loop and the stock check",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Start once",
+      "Request 1",
+      "Request 2",
+      "Request 3",
+      "Finish"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -546,18 +887,32 @@
     "lesson": 57,
     "title": "Track what survives each request",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Request 1",
+      "Request 2",
+      "Request 3",
+      "Output"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "s9-u20--mean",
     "group": "s9-u20",
     "lesson": 57,
-    "title": "What if no readings qualify?",
+    "title": "Conditional means · test the count",
     "phase": "Paper 2 · Section 9",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Inspect",
+      "Select",
+      "Accumulate",
+      "Check count",
+      "Output"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -565,7 +920,7 @@
     "group": "s9-u20",
     "lesson": 57,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Design a parcel filter",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []

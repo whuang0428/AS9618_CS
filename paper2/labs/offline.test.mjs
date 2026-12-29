@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readFile, mkdtemp, writeFile } from 'node:fs/promises';
+import { readFile, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -29,12 +29,13 @@ test('Every experiment has an offline view and isolated controls', async () => {
 
 test('Offline Chrome can replay and rewind the complete default trace at both display sizes', {
   skip: !modulePath && 'Set AS9618_PLAYWRIGHT_MODULE to run offline Chrome.',
-}, async () => {
-  const browser = await createRequire(import.meta.url)(modulePath).chromium.launch({channel:'chrome'});
+}, async t => {
+  const browser = await createRequire(import.meta.url)(modulePath).chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
   try {
     const diagnostics = [];
     for (const n of chapters) {
       const dir = await mkdtemp(join(tmpdir(), 'as9618-experiments-'));
+      t.after(()=>rm(dir,{recursive:true,force:true}));
       await writeLabs(n,dir);
       const html = (await groups(n)).map(g => `<section id="${g.id}" class="slide">${labHTML(n,g)}</section>`).join('\n');
       const file = join(dir, 'index.html');

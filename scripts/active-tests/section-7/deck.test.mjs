@@ -67,9 +67,10 @@ test('Tracking needs successive observations before choosing a camera', () => {
   const model=slides[ids.indexOf('tracking')];
   assert.ok(ids.indexOf('tracking') < ids.indexOf('application-summary'));
   assert.ok(ids.indexOf('application-summary') < ids.indexOf('tracking-transfer'));
-  assert.match(model.draw(1,{direction:'east'}).note,/insufficient/);
-  assert.match(model.draw(3,{direction:'east'}).note,/Activate the next camera/);
-  assert.match(model.draw(3,{direction:'west'}).note,/idle/);
+  assert.match(model.draw(1,{direction:'east'}).html,/Can one position tell us/);
+  assert.doesNotMatch(model.draw(2,{direction:'east'}).html,/The fox moves/);
+  assert.match(model.draw(3,{direction:'east'}).html,/50, 80, 110.*start the next camera/s);
+  assert.match(model.draw(3,{direction:'west'}).html,/50, 20, 5.*right camera idle/s);
   assert.match(slides[ids.indexOf('tracking-transfer')].task.sample,/matches that person/);
 });
 
@@ -122,7 +123,7 @@ test('amplitude envelopes come from the local 22050 Hz mono recordings', () => {
 const runtime = process.env.AS9618_PLAYWRIGHT_MODULE;
 const chrome = {skip:runtime ? false : 'Set AS9618_PLAYWRIGHT_MODULE to the local Playwright package.'};
 let browser;
-before(async()=>{ if (runtime) browser=await createRequire(import.meta.url)(runtime).chromium.launch({channel:'chrome'}); });
+before(async()=>{ if (runtime) browser=await createRequire(import.meta.url)(runtime).chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true}); });
 after(async()=>{ await browser?.close(); rmSync(copy,{recursive:true,force:true}); });
 
 async function open(viewport,run) {
@@ -154,21 +155,55 @@ async function check(page,id,frame=0,phase=null) {
   const state=await page.evaluate(()=>{
     const root=document.querySelector('#stage');
     const ids=[...document.querySelectorAll('[id]')].map(el=>el.id);
-    const wide=[document.documentElement,...root.querySelectorAll('*')].filter(el=>el.clientWidth && el.scrollWidth>el.clientWidth+2);
+    // SVG text uses the coordinate system of its drawing, not an HTML scroll box.
+    const wide=[document.documentElement,...root.querySelectorAll('*')].filter(el=>{
+      if(el instanceof SVGTextElement && el.getClientRects().length) {
+        const drawing=el.ownerSVGElement, box=el.getBoundingClientRect(), svg=drawing.getBoundingClientRect();
+        // A close-up of the sign excludes the platform number and vice versa.
+        if(drawing.matches('.rc-station')) {
+          const x=drawing.viewBox.baseVal.x;
+          if((x===197 && el.textContent==='4') || (x===31 && el.textContent==='Sortie')) return false;
+        }
+        return box.left<svg.left-2 || box.right>svg.right+2;
+      }
+      return el instanceof HTMLElement && el.clientWidth && el.scrollWidth>el.clientWidth+2;
+    });
     return [root.dataset.slide,+root.dataset.frame,root.querySelector('article').getAttribute('data-phase-current'),
       Math.max(0,document.documentElement.scrollHeight-innerHeight-1),wide.map(el=>el.outerHTML.slice(0,80)),
       /[\u4e00-\u9fff]/.test(document.body.innerText),ids.length===new Set(ids).size];
   });
   assert.deepEqual(state,[id,frame,phase,0,[],false,true],id+' · '+frame+' · '+phase);
 }
-const steps={
-  'professional-duties':4, 'free-software':1, training:2, faces:2, tracking:3,
-  'professional-ethics':2,'membership-example':2,'record-error':3,judgement:2,copyright:2,
-  'rights-example':2,shareware:2,offers:3,'licence-example':2,ai:2,translation:5,speech:3,fairness:2,
-  'application-example':2,costs:3,'profit-example':2,energy:3,'energy-example':2
-};
-const tableRows=page=>page.locator('.frame tbody tr').evaluateAll(rows=>rows.map(r=>[...r.cells].slice(1).map(c=>c.textContent.trim())));
-const advance='[data-action="advance"]', previous='[data-action="previous"]', reset='[data-action="reset"]';
+const steps = Object.fromEntries(slides.filter(s=>s.frames).map(s=>[s.id,s.frames.length-1]));
+test('all 36 demonstrations render their complete sequence and have valid choice targets', () => {
+  assert.equal(Object.keys(steps).length,36);
+  assert.equal(slides.length+Object.values(steps).reduce((sum,n)=>sum+n,0),176);
+  const clinic=read('media/reception.svg');
+  assert.match(clinic,/>24<.*>Lee</s);
+  assert.match(clinic,/>42<.*>Dev</s);
+  for(const s of slides.filter(s=>s.draw)) {
+    const seen=new Set();
+    for(let n=0;n<s.frames.length;n++) {
+      const html=s.draw(n,{}).html;
+      const label=s.id+' · '+n;
+      assert.ok(html && !seen.has(html),label);
+      seen.add(html);
+      for(const [button] of html.matchAll(/<button [^>]*>/g)) {
+        const next=button.match(/data-go="([^"]+)"/)?.[1];
+        if(next!==undefined) assert.ok(Number.isInteger(+next) && +next>=0 && +next<s.frames.length,label);
+        const pick=button.match(/data-pick="([^"]+)"/)?.[1];
+        if(!pick) continue;
+        const value=button.match(/data-value="([^"]+)"/)?.[1];
+        assert.ok(value,label);
+        assert.ok(s.draw(Number(next??n),{[pick]:value}).html,label);
+      }
+    }
+  }
+});
+const tableRows=page=>page.locator('.frame tbody tr').evaluateAll(rows=>rows.map(r=>[...r.cells].slice(1).map(c=>
+  c.querySelector('.rc-letters')?.getAttribute('aria-label') ?? c.textContent.trim())));
+const advance='#next', previous='#prev', reset='#reset';
+const pick=(page,name,value)=>click(page,'#stage [data-pick="'+name+'"][data-value="'+value+'"]');
 
 for (const viewport of [{width:1280,height:720},{width:390,height:844}]) {
   const tag=viewport.width+' · ';
@@ -249,7 +284,7 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844}]) {
     await page.goForward();
     await page.locator('[data-slide="'+summaries.at(-1).id+'"]').waitFor();
     await click(page,'#contents');
-    await click(page,'#outline .course-links a[href="reading/index.html"]');
+    await click(page,'#outline [data-book="reading"]');
     const frame=page.frameLocator('#reader-page');
     const topics=frame.locator('main > details');
     await topics.first().waitFor();
@@ -270,10 +305,20 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844}]) {
     await press(page,'Escape');
     await check(page,summaries.at(-1).id);
     await go(page,'training');
-    await click(page,'.reading');
+    await click(page,'#stage a[href="reading/index.html"]');
     await frame.locator('main > details').first().waitFor();
     await click(page,'#reader .close');
     await check(page,'training');
+    await click(page,'#contents');
+    await click(page,'#outline [data-book="checks"]');
+    await frame.locator('#lesson-038').waitFor();
+    assert.equal(await frame.locator('main section').count(),4);
+    await click(page,'#reader .close');
+    await check(page,'training');
+    await click(page,'#contents');
+    await page.locator('#find-page').fill('record-error');
+    await page.locator('#find-page').press('Enter');
+    await check(page,'record-error');
     for (const id of names) {
       await page.goto(new URL('reading/index.html#'+id,entry).href);
       await page.locator('#'+id+'[open]').waitFor();
@@ -283,55 +328,77 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844}]) {
   }));
 
   test(tag+'inputs, comparison values, reverse steps, resets and return from adjacent slides',chrome,()=>open(viewport,async page=>{
+    const frame=page.locator('#stage .frame');
+    const texts=selector=>frame.locator(selector).allTextContents();
     async function trace(id,inputs,expected) {
       await go(page,id);
       await click(page,reset);
-      const initial=await page.locator('select').evaluateAll(list=>list.map(s=>s.value));
+      const initial=await frame.innerHTML();
       for(const [name,value] of Object.entries(inputs)) {
-        await page.locator('[name="'+name+'"]').selectOption(value);
+        await pick(page,name,value);
         await check(page,id);
+        assert.equal(await frame.locator('[data-pick="'+name+'"][aria-pressed="true"]').getAttribute('data-value'),value);
       }
       const frames=[];
       for(let n=0;n<=steps[id];n++) {
         if(n) await click(page,advance);
         await check(page,id,n);
-        frames.push(await tableRows(page));
-        expected(frames[n],n);
-        assert.equal(await page.locator(advance).isDisabled(),n===steps[id]);
+        await expected(await tableRows(page),n);
+        frames.push(await frame.innerHTML());
+        assert.equal(await page.locator('#step').innerText(),(n+1)+' / '+(steps[id]+1));
+        assert.equal(await page.locator(previous).getAttribute('aria-label'),n?'Previous step':'Previous slide');
       }
       await press(page);
+      assert.equal(await page.locator('#stage').getAttribute('data-slide'),ids[ids.indexOf(id)+1]);
       await press(page,'ArrowLeft');
       for(let n=steps[id];n>=0;n--) {
         await check(page,id,n);
-        assert.deepEqual(await tableRows(page),frames[n]);
+        assert.equal(await frame.innerHTML(),frames[n],id+' · reverse '+n);
         if(n) await click(page,previous);
       }
-      assert.equal(await page.locator(previous).isDisabled(),true);
       await click(page,advance);
       await click(page,reset);
       await check(page,id);
-      assert.deepEqual(await page.locator('select').evaluateAll(list=>list.map(s=>s.value)),initial);
+      assert.equal(await frame.innerHTML(),initial,id+' · reset');
     }
     const masked=(rows,n)=>rows.map((row,i)=>i<n?row:row.map(()=>'—'));
-    await trace('professional-duties',{},(rows,n)=>{
-      assert.deepEqual(rows.map(row=>row[0].split('.')[0]),n?['Competence','Confidentiality','Conflict of interest','Accountability'].map((label,i)=>i<n?label:'—'):[]);
+    await trace('professional-duties',{},async(_,n)=>{
+      const labels=['Competence.','Confidentiality.','Conflict of interest.','Accountability.'];
+      assert.deepEqual(await texts('.line strong'),n%2?[labels[(n-1)/2]]:[]);
     });
-    await trace('free-software',{},(rows,n)=>assert.deepEqual(rows.map(row=>row[0]),n?['0 · Run','1 · Study and change','2 · Redistribute','3 · Share changes']:Array(4).fill('—')));
-    await trace('training',{},(rows,n)=>assert.deepEqual(rows.map(row=>row[0]!=='—'),[true,n>=1,n>=2]));
-    await go(page,'record-error');
-    assert.deepEqual(await page.locator('.visit-test strong').allTextContents(),['42 · Dev','24 · Lee']);
-    await trace('record-error',{},(rows,n)=>assert.deepEqual(rows.slice(1),!n?[]:masked([
-      ['Fail · Ben credited','Pass · report omitted'],['Old system stays in use','New version goes live'],
-      ['42 sees record 42','42 sees record 24']],n)));
-    for(const grant of ['single','club']) await trace('copyright',{grant},(rows,n)=>{
-      assert.match(rows[1][0],/£40/);
-      assert.deepEqual(rows.slice(3),masked(grant==='club'?[['Permitted for members'],['Limit distribution to members.']]:
-        [['Outside the permission granted'],['Ask Mina for wider permission first.']],n));
+    await trace('free-software',{},async(_,n)=>assert.deepEqual(await texts('.own-right b'),
+      n?['0 · Run','1 · Study and change','2 · Redistribute','3 · Share changes']:[]));
+    await trace('training',{},async(_,n)=>assert.deepEqual(await texts('.rc-digits strong'),
+      ['Label 7',n?'Label 7':'Label hidden',n===2?'Guess 7':'No label']));
+    await trace('record-error',{},(rows,n)=>assert.deepEqual(rows,!n?[]:masked([
+      ['42 selected, 24 shown','42 selected, 24 shown'],['Fail · Ben credited','Pass · fault omitted'],
+      ['Old system stays in use','New version goes live'],['Dev sees 42 · Dev','Dev sees 24 · Lee']],n+1)));
+    for(const grant of ['single','club']) await trace('copyright',{grant},async(_,n)=>{
+      const text=await frame.innerText();
+      assert.match(text,/£40/);
+      assert.equal(text.includes(grant==='club'?'Permitted for members':'Outside the permission granted'),n>=1);
+      assert.equal(text.includes(grant==='club'?'Limit distribution to members':'Ask Mina for wider permission'),n===2);
     });
-    await trace('shareware',{},(rows,n)=>assert.deepEqual(rows,[
-      ['£0',n?'£0':'—',n===2?'£25':'—'],['Available',n?'Locked':'—',n===2?'Available':'—'],
-      ['Locked',n?'Locked':'—',n===2?'Available':'—']]));
+    await trace('shareware',{},async(_,n)=>{
+      assert.match(await frame.locator('.windowbar').innerText(),[/Day 30 · £0/,/Day 31 · £0/,/Day 31 · £25/][n]);
+      await pick(page,'tool'+n,'edit');
+      assert.match(await frame.locator('.own-status').innerText(),n===1?/Editing locked/:/Edit available/);
+      await pick(page,'tool'+n,'export');
+      assert.match(await frame.locator('.own-status').innerText(),n===2?/Export available/:/Export locked/);
+    });
+    await go(page,'source');
+    await pick(page,'file','1');
+    assert.match(await frame.locator('.own-code').innerText(),/15:30/);
+    await pick(page,'file','2');
+    assert.match(await frame.innerText(),/keep the copyright notice/i);
+    await click(page,advance);
+    for(const [build,time] of [['old','15:30'],['new','16:00']]) {
+      await pick(page,'build',build);
+      assert.deepEqual(await texts('.own-bell strong'),[time]);
+      assert.deepEqual(await texts('.own-code mark'),['"'+time+'"']);
+    }
     for(const support of ['yes','no']) await trace('offers',{support},(rows,n)=>{
+      assert.equal(rows.length,4);
       for(const [i,row] of rows.entries()) assert.deepEqual(row,[
         ['£0/yr','£400/yr','£300/yr','30 days'][i],n>=1?(i<2?'Both':'Neither'):'—',
         n>=2?(i===1||i===2?'Yes':'No'):'—',n>=3?(i===1||(!i && support==='no')?'Fits':'Fails'):'—']);
@@ -340,37 +407,57 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844}]) {
       const raw=capture==='blur'?'Sorte':'Sortie',word=check==='yes'?'Sortie':raw;
       const output=word==='Sortie'?'Exit':'Type';
       for(const view of ['word','wall']) await trace('translation',{capture,check,view},(rows,n)=>assert.deepEqual(rows,masked([
-        ['Sortie',raw],['Sortie',word+' · '+(check==='yes'?'verified':'unchecked')],
+        ['Sortie',raw],['Sortie',word+(check==='yes'?' ✓':'')],
         ['Sortie · way out',word==='Sortie'?'Sortie · way out':'Sorte · kind'],['Exit',output],['Exit',output]],n)));
     }
-    await trace('speech',{},(rows,n)=>{
-      assert.equal(rows[0][0],'Listen');
-      assert.match(rows[1][0],n?/show · 90%.*map · 80%/:/^—$/);
-      assert.equal(rows[2][0],n>=2?'show map':'—');
-      assert.equal(rows[3][0],n===3?'P4KioskExit':'—');
+    await trace('speech',{},async(_,n)=>{
+      assert.deepEqual(await texts('[data-audio="command"] span'),['Listen']);
+      assert.deepEqual(await texts('.rc-score'),n?['show90%','slow10%','map80%','mat20%']:[]);
+      assert.deepEqual(await texts('.rc-quote'),n>=2?['“show map”']:[]);
+      assert.deepEqual((await texts('.rc-plan')).map(label=>label.replace(/\s/g,'')),n===3?['P4KioskExit']:[]);
     });
-    for(const [sample,a,b,total,rate] of [['uneven',90,5,100,95],['balanced',10,5,20,75],['improved',90,9,100,99]]) {
-      await trace('fairness',{sample},(rows,n)=>assert.deepEqual(rows,[
-        [a+' / '+a,n?'100%':'—'],[b+' / 10',n?10*b+'%':'—'],n===2?[(a+b)+' / '+total,rate+'%']:['—','—']]));
+    for(const [sample,a,ta,b,tb] of [['uneven',90,90,5,10],['balanced',10,10,5,10],['improved',90,90,9,10],['same',19,20,76,80]]) {
+      await trace('fairness',{sample},async(_,n)=>{
+        if(!n) {
+          assert.deepEqual(await texts('.imp-dotline span'),[a+' / '+ta,b+' / '+tb]);
+          assert.deepEqual(await frame.locator('.imp-dots').evaluateAll(groups=>groups.map(group=>
+            [group.children.length,group.querySelectorAll('.imp-miss').length])),[[ta,ta-a],[tb,tb-b]]);
+        }
+        const rates=[[a,ta],[b,tb],[a+b,ta+tb]].slice(0,n===0?0:n+1);
+        assert.deepEqual(await texts('.imp-rate strong'),rates.map(([correct,total])=>100*correct/total+'%'));
+        if(n===2) assert.match(await frame.innerText(),new RegExp('Overall · '+(a+b)+' / '+(ta+tb)+' correct'));
+      });
     }
     const num=v=>v.toLocaleString('en-GB');
     for (const [plan,per] of [['planned',1100],['lowerFee',900],['highReview',1550]]) for(const m of [1,6,12]) {
-      await trace('costs',{plan,months:String(m)},(rows,n)=>{
-        assert.deepEqual([rows[1],rows[2],rows[4]],masked([
-          ['1,200',num(per)],[num(1200*m),num(per*m)],[num(1200*m),num(per*m+600)]],n));
-        assert.deepEqual(rows[3],['0','600']);
+      await trace('costs',{plan,months:String(m)},async(_,n)=>{
+        const months=n>=2?m:1;
+        assert.deepEqual(await texts('.imp-totals b'),['£'+num(1200*months),n?'£'+num(per*months+(n===3?600:0)):'?']);
+        if(n<2) {
+          const bill=await texts('.imp-bill dd');
+          assert.equal(bill.length,4);
+          assert.equal(bill.reduce((sum,item)=>sum+Number(item.replace(/[£,]/g,'')),0),per);
+          assert.match(await frame.innerText(),/£600 for set-up, once/);
+        } else if(n===2) assert.match(await frame.innerText(),/no set-up charge/);
+        else assert.match(await frame.innerText(),/\+ £600/);
       });
     }
     for (const [load,use] of [['efficient',11160],['intensive',12360]]) for(const [life,m,allocation] of [['long',60,240],['short',12,1200]]) {
-      await trace('energy',{load,life},(rows,n)=>{
-        assert.deepEqual(rows[1],n?['12,000',num(use)]:['—','—']);
-        assert.deepEqual(rows[2],['0 extra',n>=2?'1,200 × 12 ÷ '+m+' = '+num(allocation):'—']);
-        assert.deepEqual(rows[3],n===3?['12,000',num(use+allocation)]:['—','—']);
+      await trace('energy',{load,life},async(_,n)=>{
+        assert.deepEqual(await texts('.imp-load b'),n?['12,000 kWh',num(use+(n===3?allocation:0))+' kWh']:['1,000 kWh','? kWh']);
+        const text=await frame.innerText();
+        assert.equal(text.includes('Manufacture '+num(allocation)),n>=2);
+        if(n===2) assert.ok(text.includes('1,200 × 12 ÷ '+m+' = '+num(allocation)));
+        if(n===3) assert.ok(text.includes(num(use)+' + '+num(allocation)+' = '+num(use+allocation)));
       });
     }
-    await go(page,'ai');
-    await press(page);
-    assert.deepEqual(await page.locator('.glyph').evaluateAll(gs=>gs.map(g=>[g.querySelectorAll('i').length,g.querySelectorAll('.diff').length])),[[35,0],[35,19],[35,2]]);
+    for(const [sample,a,b] of [['new',19,2],['slant',6,15]]) {
+      await go(page,'ai');
+      await pick(page,'sample',sample);
+      await press(page);
+      assert.deepEqual(await frame.locator('.rc-pixels').evaluateAll(gs=>gs.map(g=>
+        [g.querySelectorAll('i').length,g.querySelectorAll('.rc-diff').length])),[[35,0],[35,a],[35,b]]);
+    }
   }));
 
   test(tag+'real image state, audio playback, stop, changing input and leaving the slide',chrome,()=>open(viewport,async page=>{
@@ -380,12 +467,13 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844}]) {
     });
     await page.goto(entry+'#translation');
     await page.reload();
-    const photo=page.locator('.reader-scene thead th:last-child svg');
+    const photo=page.locator('.rc-ocr thead th:last-child svg');
     // Independent element captures can rasterise fractional SVG edges differently.
-    // Sample the same area of the whole screen, including the blurred lettering.
-    const bounds=await photo.boundingBox();
+    // The centred scene can move when the explanation changes height.
+    // Sample its current bounds in the whole screen, including the blurred lettering.
     async function imageBytes() {
-      assert.deepEqual(await photo.boundingBox(),bounds);
+      const bounds=await photo.boundingBox();
+      assert.ok(bounds?.width>0 && bounds?.height>0);
       const png=await page.screenshot({fullPage:true});
       const rgba=await page.evaluate(async({image,box})=>{
         const raw=Uint8Array.from(atob(image),c=>c.charCodeAt(0));
@@ -413,14 +501,14 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844}]) {
     await click(page,'[data-audio="exit"]');
     await silent();
     await play('type');
-    await page.locator('[name="check"]').selectOption('yes');
+    await pick(page,'check','yes');
     await silent();
     await check(page,'translation');
     assert.ok(first.equals(await imageBytes()));
     for(let i=0;i<5;i++)await press(page);
     assert.ok(blurred.equals(await imageBytes()));
     assert.deepEqual((await tableRows(page))[4],['Exit','Exit']);
-    await page.locator('[name="capture"]').selectOption('clear');
+    await pick(page,'capture','clear');
     assert.ok(!first.equals(await imageBytes()));
     await click(page,reset);
     assert.ok(first.equals(await imageBytes()));
@@ -431,6 +519,14 @@ for (const viewport of [{width:1280,height:720},{width:390,height:844}]) {
     await play('command');
     await press(page,'ArrowLeft');
     await press(page,'ArrowLeft');
+    await silent();
+    await go(page,'professional-ethics');
+    await play('notice');
+    await click(page,'#contents');
+    await silent();
+    await press(page,'Escape');
+    await play('notice');
+    await pick(page,'report','both');
     await silent();
   }));
 }

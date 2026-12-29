@@ -1,0 +1,63 @@
+/* 041. Marks, hours and resource quantities share a scale within each experiment. */
+.imp-art { width:100%; height:auto; max-height:38vh; display:block; }
+.imp-pair { column-gap:4vw; }
+.imp-pair p,.imp-review p,.imp-note { margin:0; }
+.imp-pair p + .tag,.imp-pair p + p,.imp-pair .imp-art + p,.imp-pair .imp-caption + p,.imp-pair + p { margin-top:.7em; }
+.imp-ask { color:var(--pine); font:1.38em/1.21 Georgia,serif; letter-spacing:-.016em; }
+.imp-note { color:#405c52; font-size:.94em; }
+.imp-key { color:#405c52; font-size:.84em; margin-top:.7em; }
+.imp-review ul { margin:.7em 0 0; padding:0; border-top:2px solid var(--pine); list-style:none; line-height:1.28; font-size:.94em; }
+.imp-review li { padding:.44em 0; border-bottom:1px solid var(--line); }
+.imp-review strong { color:var(--pine); margin-right:.27em; }
+.imp-pick { margin:0; }
+.imp-tools,.imp-control,.imp-totals,.imp-bill > div,.imp-rate > div,.imp-load > div,.imp-clock,.imp-shift > div:first-child { display:flex; justify-content:space-between; gap:.45em; align-items:center; }
+.imp-tools { flex-wrap:wrap; }
+.imp-pick + .imp-pair,.imp-tools + .imp-pair,.imp-art + .imp-pick,.imp-pick + p,.imp-pair .imp-ask + .imp-art,.imp-ask + .imp-caption { margin-top:.8em; }
+.imp-caption { color:white; background:#173e3b; padding:.65em .9em; }
+.imp-caption b { padding-left:.55em; font-weight:500; }
+.imp-caption > div + div { margin-top:.33em; }
+.imp-caption mark { background:#ffe4a7; padding:0 .15em; }
+.imp-dotline { display:grid; grid-template-columns:4.6em 1fr 4em; gap:.5em; align-items:center; margin:.75em 0; }
+.imp-dotline span { text-align:right; }
+.imp-dots { display:grid; grid-template-columns:repeat(20,1fr); gap:3px; }
+.imp-dots i { aspect-ratio:1; background:var(--pine); }
+.imp-dots i.imp-miss { background:linear-gradient(45deg,transparent 38%,var(--rust) 38% 62%,transparent 62%),linear-gradient(-45deg,transparent 38%,var(--rust) 38% 62%,transparent 62%); }
+.imp-rate+.imp-rate,.imp-load+.imp-load { margin-top:.69em; }
+.imp-rate > div + div,.imp-stack { background:#e9dfd0; margin-top:.25em; height:.86em; }
+.imp-rate i,.imp-stack i { background:var(--teal); height:100%; }
+.imp-rate:last-child:nth-child(4) { border-top:1px solid var(--rule); padding-top:.6em; }
+.imp-clock { color:var(--muted); font-family:var(--mono); font-size:.84em; margin:0; }
+.imp-shift { margin:.6em 0; }
+.imp-jobs { display:grid; grid-template-columns:repeat(8,1fr); background:repeating-linear-gradient(135deg,#e1e7de 0 6px,#faf9f2 6px 10px); margin-top:.33em; }
+.imp-jobs span { text-align:center; border-right:2px solid var(--paper); background:var(--pine); color:white; padding:.4em 0; }
+.imp-shift + .imp-shift .imp-jobs span { background:var(--rust); }
+.imp-bill { margin:.52em 0; border-block:2px solid var(--teal); }
+.imp-bill > div { padding:.38em 0; }
+.imp-bill > div + div { border-top:1px dashed #9aafa6; }
+.imp-bill dd { margin:0; font-family:var(--mono); white-space:nowrap; }
+.imp-totals { font-weight:600; color:var(--pine); margin-top:.35em; }
+.imp-totals span + span { color:var(--rust); }
+.imp-load .imp-stack { gap:0; height:1.7em; justify-content:flex-start; background:#dee5da; position:relative; }
+.imp-stack::after { content:""; position:absolute; inset:-.21em auto -.21em 83.33333%; border-left:2px dashed #152c26; }
+.imp-stack i + i,.imp-legend span + span::before { background:#ce723b; }
+.imp-stack i:nth-child(3),.imp-legend span:nth-child(3)::before { background:repeating-linear-gradient(135deg,#33496f 0 4px,#aab5ce 4px 6px); }
+.imp-legend { display:flex; flex-wrap:wrap; gap:.3em 1em; }
+.imp-legend span::before { content:""; display:inline-block; width:.8em; height:.8em; margin-right:.34em; background:var(--teal); }
+@media(max-width:760px) {
+  .imp-pair { row-gap:12px; }
+  .imp-tools,.imp-control,.imp-pick { gap:6px; }
+  .imp-tools { font-size:.93em; }
+  .imp-tools .imp-control { width:100%; }
+  .imp-tools .choice,.imp-pick .choice { padding:.43em .55em; font-size:14px; min-width:38px; }
+  .imp-pair p + p,.imp-pair p + .tag,.imp-pair .imp-caption + p,.imp-pair + p,.imp-tools + .imp-pair,.imp-pick + .imp-pair { margin-top:8px; }
+  .imp-ask { font-size:1.2em; }
+  .imp-art { max-height:23vh; }
+  .imp-review ul,.imp-totals,.imp-shift { font-size:.91em; }
+  .imp-review li,.imp-bill > div { padding:.32em 0; }
+  .imp-dotline { grid-template-columns:4.4em 1fr 3.7em; font-size:.92em; }
+  .imp-dots { gap:2px; }
+  .imp-rate + .imp-rate { margin-top:6px; }
+  .imp-rate > div + div { height:.68em; }
+  .imp-caption { padding:.5em .75em; }
+  .imp-load .imp-stack { height:1.35em; }
+}
