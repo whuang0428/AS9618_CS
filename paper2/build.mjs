@@ -2,8 +2,7 @@ import {createHash} from 'node:crypto';
 import {readFile, writeFile, mkdir, copyFile} from 'node:fs/promises';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {presentation,worksheet} from './render.mjs';
-import {styles,scripts} from './author/walks9.mjs';
+import {presentation,worksheet,walkthroughs} from './render.mjs';
 import {prepareReview} from './review.mjs';
 import {writeLabs} from './labs/build.mjs';
 import {folder,writeRoutes} from './routes.mjs';
@@ -48,9 +47,11 @@ export async function buildChapter(c,destination=out,content=prepareChapter(c),a
     await write(dir,item.file,buf);
   }
   const player=join(source,'player');
-  const files=c.n===9?['deck.js',...styles,...scripts]:['deck.js'];
+  const chapter=walkthroughs[c.n];
+  const files=chapter?['deck.js',...chapter.styles,...chapter.scripts]:['deck.js'];
+  const sourceDir=chapter?join(player,'section'+c.n):player;
   await copyFile(join(player,'deck.css'),join(dir,'deck.css'));
-  await Promise.all(files.map(f=>copyFile(join(c.n===9?join(player,'section9'):player,f),join(dir,f))));
+  await Promise.all(files.map(f=>copyFile((f==='viewer.js'?join(player,'section9',f):join(sourceDir,f)),join(dir,f))));
   if(c.n===93){for(const f of ['labs.css','labs.js'])await write(dir,f,'');}
   else await writeLabs(c.n,dir);
   await write(dir,'index.html',html);

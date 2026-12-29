@@ -1,0 +1,16 @@
+.a12-book{display:block;width:100%;max-height:32vh}
+.a12-screen{background:#e7eee3;color:#154c3e;border-left:4px solid #357060;display:flex;gap:22px;font-size:.94em;padding:.58em .8em;align-items:baseline}
+.a12-screen samp{font:650 1.06em/1.4 var(--mono);white-space:pre;overflow-wrap:anywhere}
+.a12-fields{display:flex;gap:1em}
+.a12-fields label{display:grid;gap:.3em;font-weight:600;min-width:0}
+.a12-fields input{font:500 1.1em var(--mono);color:var(--pine);background:white;border:1px solid #8fae9a;border-radius:4px;width:100%;padding:.42em .5em}
+.a12-tape{font:500 1.38em var(--mono);margin:0}
+.a12-tape figcaption,.a12-progress figcaption{color:var(--muted);font:600 17px/1.4 system-ui}
+.a12-tape div{margin:.4em 0;letter-spacing:.065em;white-space:pre-wrap;overflow-wrap:anywhere;font-variant-ligatures:none}
+.a12-tape .read{background:#dfebdc;color:#105746}
+.a12-tape .now{background:#ffdfa1;color:#722f15;box-shadow:0 2px #b05223}
+.a12-tape small{font:550 17px/1.2 system-ui}
+.a12-literal,.walk[id*="amend"] td{overflow-wrap:anywhere;white-space:pre-wrap}
+.a12-list button{font-size:17px;font-weight:620;color:#155746;text-decoration:underline;text-underline-offset:.2em;padding:0}
+.a12-progress progress{display:block;width:100%;height:16px;margin-top:8px}
+@media(max-width:810px){.a12-patch .x12-code{line-height:1.23}.a12-tape{font-size:1.22em}.a12-tape small{font-size:15px}.a12-fields input{font-size:1em}}

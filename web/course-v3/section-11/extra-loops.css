@@ -1,0 +1,15 @@
+.eLoop .el-log {display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:.22em .9em}
+.eLoop .el-log samp {font:inherit;grid-column:1}
+.eLoop .el-all samp:nth-child(even) {grid-column:2}
+.eLoop .lp11-flags {gap:2px}
+.eLoop .lp11-flags small {display:block}
+.eLoop .x11-code {font-size:clamp(15px,1.26vw,23px)}
+@media(max-width:950px){
+  .eLoop .x11-code {font-size:clamp(13px,1.54vw,15px);line-height:1.36}
+  .eLoop .x11-table td,.eLoop .x11-table th {padding:.29em .3em;font-size:.94em}
+}
+@media(max-width:810px){
+  .eLoop .lp11-flags {font-size:.9em}
+  .eLoop .lp11-paper {padding:.68em}
+  .eLoop .x11-code {font-size:13px;line-height:1.29}
+}

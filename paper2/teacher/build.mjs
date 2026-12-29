@@ -1,11 +1,15 @@
 import {scoring} from '../author/construction.mjs';
 import section9 from '../player/section9/lesson.js';
+import section10 from '../player/section10/lesson.js';
+import section11 from '../player/section11/lesson.js';
+import section12 from '../player/section12/lesson.js';
 // The classroom and the teacher site share stable slide ids. Nothing here is
 // requested at runtime by a student page, including the Chinese answer keys.
 import {readFile, writeFile, mkdir, copyFile} from 'node:fs/promises';
 import {join, relative} from 'node:path';
 
 const here = name => new URL(name, import.meta.url);
+const players = {9:section9,10:section10,11:section11,12:section12};
 const lines = async file => (await readFile(file, 'utf8')).trim().split(/\r?\n/);
 const titles = {9:'算法设计与问题解决',10:'数据类型与结构',11:'编程',12:'软件开发',93:'Paper 2 综合复习'};
 function requireRow(ok, message) {
@@ -39,7 +43,7 @@ function teachingStops(c,s,teach){
   for(const [label,p,k] of teach.matchAll(/第 (\d+) 页第 (\d+) 步/g)){
     const slide=s.slides[Number(p)-s.page],page=c.pages[Number(p)-1];
     requireRow(page?.kind==='walk'&&slide?.id===page.id&&Number(k)>1&&Number(k)<=page.steps,s.id+' · '+label);
-    links[label]=section9.stepId(page.id,Number(k));
+    links[label]=players[c.n].stepId(page.id,Number(k));
     seen.add(page.id);
   }
   requireRow(s.slides.every(p=>p.kind!=='walk'||seen.has(p.id)),s.id+' · 演示暂停点');
@@ -87,20 +91,25 @@ export async function buildTeacher({root,out,chapters,formal=false}) {
     for(const s of c.segments){
       const {lesson,id,page,endPage,title,groups}=s;
       const note=topics[id];
-      const slides=s.slides.map(({id,title,kind})=>({id,title,kind}));
+      const slides=s.slides.map(({id,title,kind})=>{
+        // Some original bookmarks open the full lab. The page link starts its walk.
+        const entry=kind==='walk'?players[n].stepId(id,1):id;
+        return entry===id?{id,title,kind}:{id,title,kind,entry};
+      });
       requireRow(note?.lesson===lesson&&page>0&&endPage===page+slides.length-1&&slides[0]?.id===id,id);
       const exams=s.papers.map(key=>papers.get(key));
       requireRow(exams.every(Boolean)&&groups.every(g=>g.lesson===lesson&&g.summary?.title),id);
-      if(n===9)note.stops=teachingStops(c,s,note.teach);
-      const units=groups.map(g=>{
-        const extras=[...g.extras];
-        const origin=g.id+'--experiment';
-        if(n===9&&slides.some(p=>p.kind==='walk'&&p.id===origin)){
-          requireRow(c.support.some(p=>p.id===origin+'--lab'&&p.kind==='experiment'&&p.from===origin),origin+' · 完整实验');
-          extras.push('experiment--lab');
-        }
-        return {id:g.id,title:g.summary.title,extras};
-      });
+      if(players[n])note.stops=teachingStops(c,s,note.teach);
+      const units=groups.map(g=>({id:g.id,title:g.summary.title,extras:[...g.extras]}));
+      // A demonstration can precede its home unit (e.g. BYVAL on page 56).
+      // Attach the lab to the lesson that uses it without moving the unit bookmark.
+      for(const slide of slides.filter(p=>p.kind==='walk'&&p.id.endsWith('--experiment'))){
+        const lab=c.support.find(p=>p.kind==='experiment'&&p.from===slide.id);
+        requireRow(lab?.id===slide.id+'--lab',slide.id+' · 完整实验');
+        const unit=units.find(g=>g.id+'--experiment'===slide.id);
+        if(unit)unit.extras.push('experiment--lab');
+        else (note.relatedLabs??=[]).push({id:lab.id,title:lab.title});
+      }
       const goals=[...new Set(groups.flatMap(g=>g.objectiveIds||[]))];
       segments.push({...note,id,n,page,endPage,title,slides,units,exams,goals});
     }

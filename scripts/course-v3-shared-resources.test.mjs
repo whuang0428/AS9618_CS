@@ -15,15 +15,24 @@ const retired=/["/]section5(?:-classroom\.js|\.css)|\/shared\/guided-classroom\.
 const circuit='assessments/figures/logic-sectionCheck.svg';
 
 test('Paper 2 and review 093 use the approved player and local experiments',async()=>{
+  const units=['foundations','algorithms','files','pointers','more-foundations','more-algorithms','more-structures'];
+  const programming=['expressions','loops','routines','calls','extra-start','extra-loops','extra-calls'];
+  const development=['lifecycle','charts','testing','amend'];
+  const players=new Map([
+    [overview[0],['section9',['desk.css','control.css','design.css','desk.js','control.js','bridge.js','design.js']]],
+    [overview[1],['section10',units.flatMap(name=>[name+'.css',name+'.js'])]],
+    [overview[2],['section11',programming.flatMap(name=>[name+'.css',name+'.js'])]],
+    [overview[3],['section12',development.flatMap(name=>[name+'.css',name+'.js'])]]
+  ]);
   for(const page of overview) {
     const html=await readFile(join(web,page),'utf8');
     assert.doesNotMatch(html,retired,page);
-    const custom=page===overview[0]?['deck.js','classroom.css','desk.css','control.css','design.css',
-      'viewer.js','lesson.js','desk.js','control.js','bridge.js','design.js']:[];
+    const [folder,assets]=players.get(page)||[];
+    const custom=folder?['deck.js','classroom.css','viewer.js','lesson.js',...assets]:[];
     for(const name of ['deck.css','labs.css','labs.js',...(custom.length?custom:['deck.js'])]) {
       assert.ok(html.includes('"'+name+'"'),page+' '+name);
       const bytes=await readFile(join(web,dirname(page),name));
-      if(custom.includes(name)) assert.deepEqual(bytes,await readFile(join(repo,'paper2/player/section9',name)));
+      if(custom.includes(name)) assert.deepEqual(bytes,await readFile(join(repo,'paper2/player',name==='viewer.js'?'section9':folder,name)));
       else if(name.startsWith('deck.')) assert.deepEqual(bytes,await readFile(join(repo,'paper2/player',name)));
       else if(page!==overview.at(-1)) assert.ok(bytes.length,page+' '+name);
     }

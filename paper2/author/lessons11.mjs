@@ -1,259 +1,80 @@
 import {evidence} from './evidence.mjs';
 
-// Keep a task on the same screen as its evidence. Explanations stay closed during a prediction.
-const check=(label,answer)=>`<div class="feedback"><details class="answer"><summary>${label}</summary><div>${answer}</div></details></div>`;
-const scale=`<div class="split s11-time">
-  <div><p>A screening lasts 125 minutes. Each complete hour uses 60 minutes. Drag the slider across 59 and 60. What resets?</p>
-  <div class="s11-duration"><label>Minutes <output>125</output><input aria-label="Minutes" type="range" min="0" max="180" value="125"></label>
-    <div class="s11-bars" aria-hidden="true"><i style="--fill:100%"></i><i style="--fill:100%"></i><i style="--fill:8.33%"></i></div>
-    <div class="s11-ticks"><span>0</span><span>60</span><span>120</span><span>180</span></div>
-    <div class="s11-time-picks">${[59,60,125].map(n=>`<button data-minutes="${n}">${n} min</button>`).join('')}</div>
-  </div></div>
-  <div><p>DIV counts complete groups. MOD gives the amount left over.</p>
-    <div class="s11-results" aria-live="polite"><code>125 DIV 60 = 2</code><code>125 MOD 60 = 5</code><strong>125 = 2 × 60 + 5</strong></div>
-    <p>Check the order of operations. Multiplication comes before addition unless brackets change the order.</p>
-    ${check('Compare 2 + 3 * 4 with (2 + 3) * 4','2 + 12 gives 14. Doing the addition first gives 5 × 4, or 20.')}
-  </div></div>`;
-// The six pairs are visited in loop order. Multiple pairs may set the same flag.
-const pairs=`<div class="split s11-pairs">
-  <div><p>A parcel can include zero, one or two 2 kg packs and at most one extra pack. A is the mass from the 2 kg packs (0, 2 or 4 kg). B is the extra mass (0 or one pack). Find all possible totals.</p>
-    <p class="copy"><strong>Reachable[0:8]</strong> starts entirely FALSE. The array index is a total mass in kilograms.</p>
-    <figure class="program"><figcaption>Set a flag for each pair</figcaption><pre>FOR A ← 0 TO 4 STEP 2
-    FOR B ← 0 TO <span data-b>4</span> STEP <span data-b>4</span>
-        Reachable[A + B] ← TRUE
-    NEXT B
-NEXT A</pre></figure>
-  </div>
-  <div><label>Extra pack <select aria-label="Extra pack"><option value="4">4 kg</option><option value="3">3 kg</option></select></label>
-    <table class="grid"><thead><tr><th>A + B</th><th>B = 0</th><th>B = <span data-b>4</span></th></tr></thead>
-      <tbody>${[0,2,4].map(n=>`<tr><th scope="row">A = ${n}</th><td>·</td><td>·</td></tr>`).join('')}</tbody></table>
-    <div class="s11-flags" aria-label="Reachable array">${Array.from({length:9},(_,i)=>`<span>${i}<b>F</b></span>`).join('')}</div>
-    <p role="status">Which index will the first pair set?</p>
-    <div class="s11-controls"><button data-pair="back" disabled>Back</button><button class="primary" data-pair="next">Next pair</button><button data-pair="reset">Reset</button></div>
-    <noscript>With the 4 kg pack, the six sums are 0, 4, 2, 6, 4 and 8. Index 4 receives TRUE twice.</noscript>
-  </div></div>`;
-
-// Both programs consume one value per click. The first WHILE read is outside its body.
-const twins=`<div class="s11-twins">
-  <div class="s11-inputs"><label>Input stream <select>
-    <option value="0,7,3,5">0, 7, 3, 5</option><option value="6,2">6, 2</option>
-    <option value="8,1,6">8, 1, 6</option></select></label>
-    <span>Accept the first integer from 1 to 6. Which reads count as loop passes?</span>
-  </div>
-  <div class="split">
-    <section><figure class="program"><figcaption>Continue while invalid</figcaption><pre><span>INPUT N</span>
-<span>WHILE (N &lt; 1) OR (N &gt; 6)</span>
-<span>    INPUT N</span>
-ENDWHILE</pre></figure>
-      <p>Body reads <b data-count="while">0</b> <output>Test pending</output></p></section>
-    <section><figure class="program"><figcaption>Stop when valid</figcaption><pre>REPEAT
-<span>    INPUT N</span>
-<span>UNTIL (N &gt;= 1) AND (N &lt;= 6)</span>
- </pre></figure>
-      <p>Body reads <b data-count="repeat">0</b> <output>Test pending</output></p></section>
-  </div>
-  <div class="s11-inputs"><button data-twin="back" disabled>Back</button>
-    <button data-twin="next" class="primary">Read next</button><button data-twin="reset">Reset</button>
-    <span role="status">No values read yet.</span></div>
-  <noscript>With 0, 7, 3 both accept 3. WHILE reads 0 before entering its body. REPEAT reads all three values inside.</noscript>
-</div>`;
-
-const stopChart=`<div class="split s11-stop">
-  <div><p>Draw one exit for a zero and another for full storage. Both tests must guard the next input.</p>
-    <p class="copy">Trace <b>2, 0, 5</b> and <b>2, 3, 4, 9</b>. Stop your pencil at the decision that ends each run.</p>
-    ${check('Check the two paths','The first run takes the Yes path at Value = 0, leaving 5 unread. The second takes the Yes path at Count = 3, leaving 9 unread. Neither run writes outside A[1:3].')}
-  </div>
-  <figure class="drawing">
-    <svg viewBox="0 0 580 494" role="img" aria-label="Start at count zero. Read a value and exit on zero. Otherwise increment Count, store the value and end if three values have been stored. Only the No path loops to input.">
-      <defs><marker id="s11-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#144c3d" d="M0 0L10 5L0 10Z"/></marker></defs>
-      <g fill="#e6efd5" stroke="#144c3d" stroke-width="2.2">
-        <rect x="170" y="4" width="150" height="38" rx="19"/>
-        <rect x="141" y="65" width="208" height="38"/>
-        <path d="M145 128H365L345 168H125Z"/>
-        <path d="M245 192L367 230L245 268L123 230Z" fill="#ffefc2"/>
-        <rect x="112" y="293" width="266" height="65"/>
-        <path d="M245 388L367 426L245 464L123 426Z" fill="#ffefc2"/>
-        <rect x="456" y="307" width="112" height="38" rx="19"/>
-      </g>
-      <g stroke="#144c3d" stroke-width="2.8" fill="none" marker-end="url(#s11-tip)">
-        <path d="M245 42V64"/><path d="M245 103V127"/><path d="M245 168V191"/>
-        <path d="M245 268V292"/><path d="M245 358V387"/>
-        <path d="M367 230H512V306"/><path d="M367 426H512V346"/>
-        <path d="M123 426H35V148H134"/>
-      </g>
-      <g font-size="21" fill="#142e26" text-anchor="middle">
-        <text x="245" y="30">START</text><text x="245" y="91">Count ← 0</text>
-        <text x="245" y="155">INPUT Value</text><text x="245" y="237">Value = 0</text>
-        <text x="245" y="319">Count ← Count + 1</text><text x="245" y="345">A[Count] ← Value</text>
-        <text x="245" y="433">Count = 3</text><text x="512" y="333">END</text>
-        <text x="283" y="283">No</text><text x="78" y="416">No</text>
-        <text x="420" y="220">Yes</text><text x="420" y="416">Yes</text>
-      </g>
-    </svg>
-    <button class="enlarge">Enlarge diagram ⤢</button>
-  </figure></div>`;
-
-const draw=`<div class="split s11-random">
-  <div><p>For this question <code>RAND(6)</code> gives a real number from 0 up to, but never including, 6. <code>INT</code> drops the fractional part of a non-negative number.</p>
-    <figure class="program"><figcaption>Choose one of six desks</figcaption><pre>Desk ← INT(RAND(6)) + 1</pre></figure>
-    <p class="copy">Predict the desk for 0.00, 2.75 and 5.99.</p>
-  </div>
-  <div class="s11-range">
-    <b>RAND(6) · possible intervals</b>
-    <div class="s11-intervals">${Array.from({length:6},(_,i)=>`<span>${i}</span>`).join('')}<i>6</i></div>
-    <b>After INT</b><div>${[0,1,2,3,4,5].map(i=>`<span>${i}</span>`).join('')}</div>
-    <b>After adding 1</b><div>${[1,2,3,4,5,6].map(i=>`<span>${i}</span>`).join('')}</div>
-    ${check('Check the three calls','0.00 gives desk 1. 2.75 gives desk 3. 5.99 gives desk 6. The result cannot reach 7 because RAND(6) never gives 6.')}
-  </div></div>`;
-
-
-export default function lessons({S,table,note,compare,trace,lab,write,task,graphic,show}){
-  const stages=(title,...panels)=>({title,panels});
+export default function lessons({S,lab,task}){
+  const walk=(suffix='')=>({walk:true,suffix});
   return [
-    S(2,'Variables and constants',trace('A variable can change during a run. DECLARE gives it a name and type, with no starting value. A constant keeps its value. Define it with = and a literal, a value written directly in the program.',
-      'CONSTANT Rate = 12.50\nDECLARE Code : STRING\nDECLARE Seats : INTEGER\nDECLARE Total : REAL\nCode ← "0072"\nSeats ← 3\nTotal ← Seats * Rate',
-      table(['Name','Before line 5','After line 7'],['Rate','12.50','12.50'],['Code','Unassigned','"0072"'],['Seats','Unassigned','3'],['Total','Unassigned','37.50'])),
-      trace('Sell two tickets at the counter and three online, all at the same rate. Rebuild with Rate = 14.00. Why change just one definition?',
-        'CONSTANT Rate = 12.50\nCounterCost ← 2 * Rate\nWebCost ← 3 * Rate',
-        table(['Example','Old build','New build'],['Counter','25.00','28.00'],['Web','37.50','42.00']),'One price used in two calculations'),
+    S(2,'Variables and constants',walk(),
+      walk('part2'),
       task(2,'check')),
-    S(4,'Input, assignment and output',trace('OUTPUT displays the prompt. INPUT stores the reply. The assignment on line 4 reads the old value of Seats before replacing it. What does line 5 display?',
-      'OUTPUT "Enter seats"\nINPUT Seats\nSavedSeats ← Seats\nSeats ← Seats + 1\nOUTPUT Seats, " ", SavedSeats',
-      table(['After line','Seats','SavedSeats'],['2','3','—'],['3','3','3'],['4','4','3'])),lab(3,'The prepared run sets Seats directly. Change the starting value to 6. Predict both outputs and check which variable changes.'),
+    S(4,'Input, assignment and output',walk(),
+      lab(3,'The prepared run sets Seats directly. Change the starting value to 6. Predict both outputs and check which variable changes.'),
       task(4)),
-    S(6,'Expressions, DIV and MOD',{html:scale},
-      {...compare('Three tickets cost 12.50 each. Read the fee rule before placing the brackets. Which rule adds the fee three times? Use / for a share that can include a fraction. Never divide by zero.',
-        ['Rule','Calculation','Result'],['One fee per booking','3 * 12.50 + 2.00','39.50'],['One fee per ticket','3 * (12.50 + 2.00)','43.50'],['Share the first bill equally','39.50 / 2','19.75']),title:'Charge one fee or three?'}),
-    S(8,'Boolean expressions',stages('Boolean expressions',
-      compare('Read each row as a test on the number of seats. The arrow in Fits ← N <= 6 stores the result of the comparison. Which tests change at exactly 6?',
-        ['Test','Meaning','N = 5','N = 6','N = 7'],['N < 6','Fewer than six','TRUE','FALSE','FALSE'],['N <= 6','At most six','TRUE','TRUE','FALSE'],['N = 6','Exactly six','FALSE','TRUE','FALSE'],['N <> 6','Anything except six','TRUE','FALSE','TRUE']),
-      trace('Each comparison gives TRUE or FALSE. AND needs both tests to pass. OR needs at least one. Write each side of a range test in full. When is Outside TRUE?',
-      'Fits ← (Seats >= 1) AND (Seats <= 6)\nConfirm ← Fits AND Paid\nOutside ← (Seats < 1) OR (Seats > 6)',
-      table(['Seats','Paid','Fits','Confirm'],['0','TRUE','FALSE','FALSE'],['6','TRUE','TRUE','TRUE'],['3','FALSE','TRUE','FALSE']),'Combine two complete comparisons')),
+    S(6,'Expressions, DIV and MOD',walk(),
+      walk('part2')),
+    S(8,'Boolean expressions',walk(),
       lab(8,'Available now sets the upper bound. Change Paid only. Then try Available + 1 seats. Is Attention always the opposite of Confirm?'),
-      trace('Is the booking fee waived? Member means the buyer belongs to the club. FreeDay makes bookings free of fees for everyone. Can a flag and its opposite both be TRUE?',
-        'Waived ← (Member AND NOT Member) OR FreeDay',
-        table(['Member','NOT Member','Both true?','Waived if FreeDay','Waived otherwise'],['FALSE','TRUE','FALSE','TRUE','FALSE'],['TRUE','FALSE','FALSE','TRUE','FALSE']),'Simplify for every possible input'),
-      {id:'program-logic-simplify',paperTask:{prompt:'A gate opens if (Busy AND NOT Busy) OR HasPass. Write a simpler expression. Give its result if Busy is TRUE and HasPass is FALSE.',answer:'HasPass. Busy AND NOT Busy is always FALSE. FALSE OR HasPass has the same value as HasPass. With this input the result is FALSE.'},title:'Use the expression, then simplify it'}),
-    S(11,'IF, nested IF and CASE',stages('IF, nested IF and CASE',
-      trace('For a positive request, choose one message. After ENDIF both paths continue. If ELSE and its message are removed, what does a request for 5 seats display?',
-        'IF Seats <= 4 THEN\n    OUTPUT "Seats available"\nELSE\n    OUTPUT "Not enough seats"\nENDIF\nOUTPUT "Check complete"',
-        table(['Seats','Inside IF','After ENDIF'],[3,'Seats available','Check complete'],[5,'Not enough seats','Check complete']),'Which lines always run?'),
-      trace('If the request is below 1, the outer test handles it immediately. When can the inner comparison be skipped?',
-      'IF Seats < 1 THEN\n    OUTPUT "Invalid request"\nELSE\n    IF Seats <= Available THEN\n        OUTPUT "Booking accepted"\n    ELSE\n        OUTPUT "Not enough seats"\n    ENDIF\nENDIF',
-      table(['Seats','Available','Inner test'],['0','3','Skipped'],['3','3','TRUE'],['4','3','FALSE']),'A second decision inside ELSE')),
+      walk('part3'),
+      {id:'program-logic-simplify',paperTask:{prompt:'A gate opens if (Busy AND NOT Busy) OR HasPass. Write a simpler expression. Give its result if Busy is TRUE and HasPass is FALSE.',answer:'HasPass. Busy AND NOT Busy is always FALSE. FALSE OR HasPass has the same value as HasPass. With this input the result is FALSE.'}}),
+    S(11,'IF, nested IF and CASE',walk(),
       lab(10,'Try 0, the available quantity and one more. Locate the ELSE that belongs to each IF.'),
-      {...trace('CASE checks one expression against the labels in order. Only the first match runs. A broad range can hide a narrower one. Both ends are included. OTHERWISE handles any remaining values.',
-        'CASE OF Choice\n    1 : OUTPUT "Book"\n    2 TO 3 : OUTPUT "Edit"\n    OTHERWISE : OUTPUT "Invalid"\nENDCASE',table(['Choice','Output'],['1','Book'],['3','Edit'],['0','Invalid']),'Read CASE labels in order'),id:'program-booking-if--part2'},
-      {id:'program-case-overlap',title:'Can every branch run?',paperTask:{prompt:'Trace choices 1, 2, 3 and 4. Which output is unreachable? Explain how moving one label could repair the menu.',
+      walk('part2'),
+      {id:'program-case-overlap',paperTask:{prompt:'Trace choices 1, 2, 3 and 4. Which output is unreachable? Explain how moving one label could repair the menu.',
         code:'CASE OF Choice\n    1 TO 3 : OUTPUT "A"\n    2 : OUTPUT "B"\n    OTHERWISE : OUTPUT "C"\nENDCASE',
         answer:'The outputs are A, A, A and C. Choice 2 matches 1 TO 3 first, so B cannot be displayed. Test 2 first or make the labels disjoint.'}},
-      {id:'program-case-domain',title:'Can OTHERWISE ever run?',paperTask:{prompt:'Mode is guaranteed to be an integer from 1 to 4. Give every input that can reach each output. Now allow 0 as well. Which answer changes?',
+      {id:'program-case-domain',paperTask:{prompt:'Mode is guaranteed to be an integer from 1 to 4. Give every input that can reach each output. Now allow 0 as well. Which answer changes?',
         code:'CASE OF Mode\n    1 TO 2 : OUTPUT "Read"\n    3 TO 4 : OUTPUT "Write"\n    OTHERWISE : OUTPUT "Error"\nENDCASE',
         answer:'Read has 1 and 2. Write has 3 and 4. These cover every permitted value, so Error is unreachable. After the change, 0 reaches Error.'}}),
-    S(14,'FOR bounds and STEP',trace('The control variable starts at the first bound. By default NEXT adds 1. The body runs while the value is still in range, including the last bound if reached.',
-      'Total ← 0\nFOR I ← 1 TO 3\n    Total ← Total + I\nNEXT I\nOUTPUT Total',
-      table(['I','Before addition','After'],['1','0','1'],['2','1','3'],['3','3','6'],['4','Stop','—'])),
-      trace('STEP -2 subtracts two after each pass. A descending loop continues while I is at least the lower end. Is 1 ever added?',
-        'Total ← 0\nFOR I ← 6 TO 1 STEP -2\n    Total ← Total + I\nNEXT I\nOUTPUT Total',
-        table(['I','Total'],[6,6],[4,10],[2,12],[0,'Stop']),'Count down without overshooting'),
+    S(14,'FOR bounds and STEP',walk(),
+      walk('part2'),
       lab(14,'Start at 6 with step −2. Compare end values 0 and 1. Record the body visits separately from the sum in the previous example.'),
-      {...trace('For N = 3, read 3, 2, 4. For the last column, move line 1 inside FOR before INPUT. With N = 0, which version assigns Total before OUTPUT?',
-        'Total ← 0\nFOR I ← 1 TO N\n    INPUT Seats\n    Total ← Total + Seats\nNEXT I\nOUTPUT Total',
-        table(['Read','Reset once','Reset each pass'],[3,3,3],[2,5,2],[4,9,4]),'Where does a running total start?'),id:'program-running-total'},task(12,'check')),
-    S(15,'Nested loops',trace('A cinema has two rows of three seats. Clear every booking flag. Each new row starts at column 1. Which seat follows [1, 3]?',
-      'FOR R ← 1 TO 2\n    FOR C ← 1 TO 3\n        Taken[R, C] ← FALSE\n    NEXT C\nNEXT R',
-      table(['Visit order','C = 1','C = 2','C = 3'],['R = 1','1st','2nd','3rd'],['R = 2','4th','5th','6th'])),
+      {walk:true,id:'program-running-total'},
+      task(12,'check')),
+    S(15,'Nested loops',walk(),
       lab(15,'Now output each coordinate. Pause on the first seat of the second row. How many visits are complete just before this output?'),
-      trace('A parcel can include two 2 kg packs and one 4 kg pack. A possible total is an index. The flag stored there tells us whether that total can be made.',
-        'DECLARE Reachable : ARRAY[0:8] OF BOOLEAN\nDECLARE I : INTEGER\nFOR I ← 0 TO 8\n    Reachable[I] ← FALSE\nNEXT I',
-        table(['Index','Mass to check'],[0,'No packs'],[1,'One kilogram'],[8,'All packs']),'Set up a Boolean lookup table'),
-      {id:'program-pair-sums',title:'Which totals can the two loops make?',html:pairs}),
-    S(18,'Writing condition-controlled loops',trace('Zero signals the end of the input. WHILE tests before each pass. Read once before the test and again inside the loop. Which read lets the loop stop?',
-      'Total ← 0\nINPUT Seats\nWHILE Seats <> 0\n    Total ← Total + Seats\n    INPUT Seats\nENDWHILE\nOUTPUT Total',
-      table(['Read','Test','Total'],[3,'TRUE',3],[2,'TRUE',5],[4,'TRUE',9],[0,'FALSE',9])),
+      walk('part3'),
+      {walk:true,id:'program-pair-sums'}),
+    S(18,'Writing condition-controlled loops',walk(),
       lab(16,'Compare 3, 2, 4, 0 with 0 alone. Count the reads separately from the additions. What would happen if the read inside the loop were missing?'),
-      {...trace('One booking now needs 1–6 seats. Zero means retry. REPEAT runs the body first. UNTIL stops on TRUE. Why must the first input always run?',
-        'REPEAT\n    INPUT Seats\nUNTIL (Seats >= 1) AND (Seats <= 6)',table(['Input','UNTIL test','Action'],[0,'FALSE','Repeat'],[7,'FALSE','Repeat'],[3,'TRUE','Stop']),'REPEAT tests for exit'),id:'program-booking-while--part2'},
+      walk('part2'),
       lab(17,'Start with 6 alone. Try 0, 7, 3 next. At a TRUE test, how does UNTIL differ from WHILE?'),
-      {id:'program-loop-equivalence',title:'Which loop runs more often?',html:twins}),
-    S(19,'Justifying a loop choice',compare('Is the count fixed? If a condition controls the loop, decide whether to test it before or after the first pass.',
-      ['Requirement','Loop','Reason'],['Process all 12 slots','FOR','The count is fixed.'],['Read a file that may be empty','WHILE','Test EOF before the first read.'],['Ask until an entry is valid','REPEAT','One attempt is always needed.'])),
-    S(21,'Stop at the sentinel or capacity',trace('The stream supplies only positive integers and the end marker 0. Store up to three positive integers in A[1:3]. Stop on zero or when full. Count is the number already stored. Increase it before writing to the next position.',
-      'Count ← 0\nREPEAT\n    INPUT Value\n    IF Value <> 0 THEN\n        Count ← Count + 1\n        A[Count] ← Value\n    ENDIF\nUNTIL (Count = 3) OR (Value = 0)',
-      table(['Stream','Stored','Unread'],['0, 4','None','4'],['2, 0, 5','2','5'],['2, 3, 4, 9','2, 3, 4','9'])),
-      {id:'program-capacity-flow',title:'Turn two exits into a flowchart',html:stopChart},
-      {...compare('Count is how many readings we have stored. NextFree starts at 1 and names the next destination. Both describe the same array. Can NextFree be 4 even though A[4] does not exist?',
-        ['A[1:3]','Count','NextFree','Read another?'],['·   ·   ·',0,1,'Yes'],['2   ·   ·',1,2,'Yes'],['2   3   ·',2,3,'Yes'],['2   3   4',3,4,'No. Stop before reading.']),id:'program-next-free',title:'Count stored or track the next space?'}),
-    S(23,'Translate a design into code',note('Mark the repeated action and the decision in this design. For inputs 2, −1 and 3, should the final result be 2 or 5? Draft the loop before checking the next page.',show(22)),
-      trace('The flowchart reads Value. FOR starts Index at 1, tests it against 3 and NEXT advances it on both paths. What would change to sum positive inputs?',
-        'DECLARE Count, Index, Value : INTEGER\nCount ← 0\nFOR Index ← 1 TO 3\n    INPUT Value\n    IF Value > 0 THEN\n        Count ← Count + 1\n    ENDIF\nNEXT Index\nOUTPUT Count',
-        graphic('count-positive.svg','Flowchart for counting positive requests among three inputs.'),'Preserve the input, branch and exit'),
-      {...trace('Find the start, test and update of Index. Does a negative input still advance it?',
-        'Count ← 0\nIndex ← 1\nWHILE Index <= 3\n    INPUT Value\n    IF Value > 0 THEN\n        Count ← Count + 1\n    ENDIF\n    Index ← Index + 1\nENDWHILE\nOUTPUT Count',
-        graphic('count-positive.svg','Both branches rejoin before advancing the input index.'),'Follow the return path explicitly'),id:'program-flow-while'}),
-    S(24,'Numeric functions and ranges',stages('Numeric functions and ranges',
-      trace('Assign a student to desk 1–6 at random. The argument 6 tells RAND to return a REAL from 0 up to but excluding 6. INT drops the fraction. Why add 1?',
-        'Roll ← RAND(6)\nWhole ← INT(Roll)\nDesk ← Whole + 1',
-        table(['If Roll is 2.75','Value','Type'],['Roll','2.75','REAL'],['Whole',2,'INTEGER'],['Desk',3,'INTEGER']),'Read a function from the inside out'),
-      {html:draw,title:'Where do the six intervals go?'},
-      compare('To choose an integer from Low to High inclusive, count High − Low + 1 choices. INT produces a position starting at zero. Add Low to shift the result. Check both ends.',
-        ['Required','Choices','Expression','First and last'],['4 to 9','9 − 4 + 1 = 6','INT(RAND(6)) + 4','0 + 4, 5 + 4'],['−4 to 4','4 − (−4) + 1 = 9','INT(RAND(9)) − 4','0 − 4, 8 − 4'])),task(24)),
-    S(27,'String routines',trace('Positions start at 1 here. MID takes a starting position and a character count. RIGHT takes characters from the end. & joins strings. Keep digits as text to preserve leading zeroes.',
-      'Code ← "ART0072"\nPart ← MID(Code, 4, 2)\nLabel ← "ID-" & RIGHT(Code, 4)\nOUTPUT LENGTH(Code), Part, Label',show(25)),
+      {walk:true,id:'program-loop-equivalence'}),
+    S(19,'Justifying a loop choice',walk()),
+    S(21,'Stop at the sentinel or capacity',walk(),
+      {walk:true,id:'program-capacity-flow'},
+      {walk:true,id:'program-next-free'}),
+    S(23,'Translate a design into code',walk(),
+      walk('part2'),
+      {walk:true,id:'program-flow-while'}),
+    S(24,'Numeric functions and ranges',walk(),
+      task(24)),
+    S(27,'String routines',walk(),
       lab(25,'Predict the result for start 4 and count 4. Reduce only the count to 2. Try mixed-case text and compare Part with TO_UPPER(Code).'),
-      write('strings'),
-      stages('Read a supplied interface',
-        compare('Built-in functions come with the language. A library provides reusable routines. Using a tested library can save coding time. Read its interface to see what to supply and what comes back.',
-          ['Routine','Input','Result'],['UCASE or LCASE','One CHAR', "UCASE('q') gives 'Q'"],['Library DAYINDEX(Date)','A DATE. Here Sunday is 1.','INTEGER from 1 to 7. Monday gives 2.']),
-        compare('Check argument order, position numbering and result type. Work from the innermost call outwards. Here TAKE and LOW are defined by the question.',
-          ['Rule','Call','Value'],['Convert a single CHAR.',"LCASE('Q'), UCASE('q')","'q', 'Q'"],['TAKE(Text, Count) gives the first Count characters.','TAKE("RED7", 2)','"RE"'],['LOW(Text) returns the text in lower case.','LOW(TAKE("RED7", 2))','"re"'])),
+      walk('strings'),
+      walk('part4'),
       task(27)),
-    S(29,'Define and call a procedure',trace('A procedure is a named action. Defining it does not run it. Start in the main program, follow CALL, then resume immediately after the call.',
-      'PROCEDURE Heading()\n    OUTPUT "School bookings"\nENDPROCEDURE\nCALL Heading()\nOUTPUT "Ready"',
-      table(['Execution','Line','Display'],['Call','4','—'],['Inside','2','School bookings'],['Resume','5','Ready'])),
-      trace('A parameter is a name in the header. An argument is the value or variable supplied by the caller. Match them by position and type. BYVAL supplies a copy.',
-        'PROCEDURE Show(BYVAL Code : STRING, BYVAL N : INTEGER)\n    OUTPUT Code, " ", N\nENDPROCEDURE\nCALL Show("A4", 3)',
-        table(['Parameter','Argument'],['Code : STRING','"A4"'],['N : INTEGER','3']),'Match the arguments to the header'),
+    S(29,'Define and call a procedure',walk(),
+      walk('part2'),
       lab(30,'Trace the one-parameter procedure. Identify the value copied from Seats into Quantity, the output inside the procedure and the next output in the caller.'),
-      {...trace('Each call creates a local Line. Line 3 clears it. To display AB on the second call, the caller can keep a shared string. When should it clear that string?',
-        'PROCEDURE Append(BYVAL Part : STRING)\n    DECLARE Line : STRING\n    Line ← ""\n    Line ← Line & Part\n    OUTPUT Line\nENDPROCEDURE\nCALL Append("A")\nCALL Append("B")',
-        table(['Call','Line at line 3','Displayed'],[1,'""','A'],[2,'""','B']),'How long does a local value last?'),id:'program-local-scope'}),
-    S(31,'BYVAL and BYREF',compare('Add 3 to RunningTotal. BYVAL creates a local copy. BYREF makes RunningTotal another name for the caller’s Total. Which value will the caller display if it starts at 7?',
-      ['Caller starts at 5','Inside after adding','Caller afterwards'],['BYVAL','8','5'],['BYREF','8','8']),
+      {walk:true,id:'program-local-scope'}),
+    S(31,'BYVAL and BYREF',walk(),
       lab(31,'Both runs use the same inputs. Pause after the addition. Which mode changes Total immediately? Could this affect a later loop test, even when the syntax is valid?'),
-      {...trace('Keep Line in the caller. BYREF needs a writable variable. BYVAL can take an expression or a literal. Which argument can be replaced with "C"?',
-        'PROCEDURE Append(BYREF Line : STRING,\n    BYVAL Part : STRING)\n    Line ← Line & Part\nENDPROCEDURE\nDECLARE Buffer : STRING\nBuffer ← ""\nCALL Append(Buffer, "A")\nCALL Append(Buffer, "B")\nOUTPUT Buffer',
-        table(['Call','Buffer before','Buffer after'],[1,'""','"A"'],[2,'"A"','"AB"']),'Keep earlier text across calls'),id:'program-caller-storage'}),
-    S(33,'Functions and return values',trace('The function header names the parameter N and the result type. Charge(3) supplies the argument 3. What does line 2 return? What does line 4 add before line 5 displays Due?',
-      'FUNCTION Charge(N : INTEGER) RETURNS REAL\n    RETURN N * 12.50\nENDFUNCTION\nDue ← Charge(3) + 2.00\nOUTPUT Due',
-      table(['Expression','Value'],['Charge(3)','37.50'],['Due','39.50'])),
+      {walk:true,id:'program-caller-storage'}),
+    S(33,'Functions and return values',walk(),
       lab(32,'The price is now a second argument and there is no extra fee. Pause at RETURN, at the assignment and at OUTPUT. When does the screen change?'),
-      write('func'),
-      {...trace('Count every character except a lowercase a. Here MID returns one character as a STRING. The caller supplies "a" as the excluded text. When can you safely return the count?',
-        'FUNCTION CountKept(Text, Skip : STRING)\n    RETURNS INTEGER\n    DECLARE I, Count : INTEGER\n    Count ← 0\n    FOR I ← 1 TO LENGTH(Text)\n        IF MID(Text, I, 1) <> Skip THEN\n            Count ← Count + 1\n        ENDIF\n    NEXT I\n    RETURN Count\nENDFUNCTION',
-        table(['Text','a','b','A','a','b'],['Count',0,1,2,2,3]),'Change a string builder to a counter'),id:'program-count-kept'}),
-    S(34,'Return at the right time',trace('Return TRUE as soon as one free place is found. One occupied place does not prove that all are occupied. Return FALSE after the last failed test.',
-      'FUNCTION HasSpace() RETURNS BOOLEAN\n    DECLARE I : INTEGER\n    FOR I ← 1 TO 3\n        IF NOT Taken[I] THEN\n            RETURN TRUE\n        ENDIF\n    NEXT I\n    RETURN FALSE\nENDFUNCTION',
-      table(['Taken[1:3]','Tests','Result'],['T, F, T','2','TRUE'],['T, T, T','3','FALSE'])),
-      trace('Now use an array of booking records. A row has an empty Name exactly when Seats is zero. Testing Name alone finds unused rows. Store Jo’s two seats in the first free row, leaving later rows untouched. Put this fragment inside the search.',
-        'IF Orders[I].Name = "" THEN\n    Orders[I].Name ← "Jo"\n    Orders[I].Seats ← 2\n    RETURN TRUE\nENDIF',
-        table(['I','Name before','Name after','Seats after'],[1,'Mina','Mina',1],[2,'""','Jo',2],[3,'""','""',0]),'Update the selected record before returning')),
-    S(37,'Efficient pseudocode',trace('Two actions use a repeated test. Combine them only if the first action leaves the condition unchanged. Could they still share a test if the first action reduced Seats?',
-      'IF Seats >= 3 THEN\n    Groups ← Groups + 1\n    OUTPUT "Group booking"\nENDIF',
-      table(['Earlier version','Condition'],['Count the group','Seats >= 3'],['Print the label','Seats >= 3'])),
+      walk('func'),
+      {walk:true,id:'program-count-kept'}),
+    S(34,'Return at the right time',walk(),
+      walk('part2')),
+    S(37,'Efficient pseudocode',walk(),
       lab(36,'Compare 0, 1 and 3 copies. Count multiplications and outputs. What stops the improved version doing extra work for zero copies?'),
-      trace('Use one pass for two independent calculations. With values 3, 1, 4, both the total and the maximum can be updated as each item is visited.',
-        'Total ← 0\nLargest ← A[1]\nFOR I ← 1 TO 3\n    Total ← Total + A[I]\n    IF A[I] > Largest THEN\n        Largest ← A[I]\n    ENDIF\nNEXT I',
-        table(['I','Total','Largest'],[1,3,3],[2,4,3],[3,8,4]),'Combine two array traversals'),
-      {...compare('Which readings exceed the final mean? Try comparing immediately after each input. The second reading, 3, seems above average at first. What does the third value change?',
-        ['Reading','Running mean','Above it?','Above final mean?'],['1st · 1',1,'No','No'],['2nd · 3',2,'Yes','No'],['3rd · 8',4,'Yes','Yes']),id:'program-final-mean',title:'When a second pass matters'}),
-    S(40,'Building a complete program',note('Accept three orders of 1–6 seats. Invalid entries retry. Start Total and Groups at 0. Groups counts orders of at least three seats. Which values must survive a call?',show(40)),write('booking'),
+      walk('part3'),
+      {walk:true,id:'program-final-mean'}),
+    S(40,'Building a complete program',walk(),
+      walk('booking'),
       lab(40,'Return to a fixed limit of 6. Use the Seat inputs shown below. With inputs prepared, the program omits prompts. Which attempts trigger RecordBooking and NEXT? Predict both totals.'))
   ];
 }
 
-// Keep the original source step numbers for deep links. Standalone practice must supply its own inputs.
 export function refine(c){
   const group=key=>c.groups.find(g=>g.id==='program-booking-'+key);
   // A shared objective can span different tasks. Keep each hint on its own task.

@@ -21,9 +21,15 @@
 
 按 C 打开目录，用左右方向键逐步前进或返回。课号沿用历史书签，主线按前置知识排序。Extras 只显示当前教学段的补讲、练习和实验。选用材料结束后按 Return 回到课堂。Full reading 连续阅读主线，Esc 返回投屏。真题先独立作答，展开 Marking points 后再看英文范答和对应代码行。
 
-第九章的分步演示由 `author/walks9.mjs` 和 `player/section9/` 共同生成。页序与实验配对见 `author/lessons9.mjs`。主线演示中的 Full lab 打开完整实验，原课号下的实验书签也直接进入完整实验。
+第九至十二章的分步演示由各章的 `author/walksN.mjs` 和 `player/sectionN/` 共同生成，N 为章号。页序与实验配对见 `author/lessonsN.mjs`。主线演示中的 Full lab 打开完整实验，原课号下的实验书签也直接进入完整实验。
 
-联合审核可以先看第 049 课和第 064 课。第 049 课在 Seats 任务中选出两个数量，逐步查看 Check fields 和 Apply model，再前进到 E067。讲评后切换 A、B 两场，比较总余位与分场余位的判断，再独立建立设备租借模型。第 064 课先追踪配对交换，再按题干读代码骨架，停在留空行让学生写完，继续一步对照答案。最后独立完成 E079B。
+第十章共 71 页，覆盖第 058–071 课。第 56 页可在[循环队列演示](../web/course-v3/section-10/index.html#booking-queue-circular-array--experiment-01)和[完整实验](../web/course-v3/section-10/index.html#booking-queue-circular-array--experiment--lab)之间往返。教师讲稿中的页码和步号可直接投屏。新增分步链接时用 `player/section10/lesson.js` 中的 `stepId`，保留旧版步号与实验入口的含义。
+
+第十一章共 77 页，覆盖第 072–083 课。第 76 页的[分步演示](../web/course-v3/section-11/index.html#program-booking-complete-interfaces--experiment-26)可暂停在第二笔预订开始时，[完整实验](../web/course-v3/section-11/index.html#program-booking-complete-interfaces--experiment--lab)可以更换输入。13 个配对实验使用 `-01` 进入主线首步，另一个 [DIV 与 MOD 实验](../web/course-v3/section-11/index.html#program-booking-div-mod--experiment)沿用独立入口。生成投屏链接时使用 `player/section11/lesson.js` 中的 `stepId`。
+
+第十二章共 61 页，覆盖第 084–092 课。6 组配对实验的[分步演示](../web/course-v3/section-12/index.html#develop-state-events--experiment-01)与[完整实验](../web/course-v3/section-12/index.html#develop-state-events--experiment--lab)分别保留定位。[需求分析实验](../web/course-v3/section-12/index.html#develop-booking-requirement--experiment)沿用独立入口。投屏链接使用 `player/section12/lesson.js` 的 `stepId`，旧书签中的面板序号由 `stepNumber` 和播放器映射到相应内容。
+
+联合审核可以先看第 049 课和第 064 课。第 049 课在 Seats 任务中选出两个数量，逐步查看 Check fields 和 Apply model，再前进到 E067。讲评后切换 A、B 两场，比较总余位与分场余位的判断，再独立建立设备租借模型。第 064 课在第 40 页第 6 步检查临时变量保存的成绩，第 10 步核对成绩与号码是否仍配对，第 17 步检查同成绩选手的顺序。最后独立完成 E079B。
 
 ## 来源与维护
 

@@ -24,8 +24,14 @@ test('Published trace controls stay in step with deck navigation, replay, edits 
         const base = new URL(root+'/section-'+n+'/index.html', import.meta.url);
         const id = group+'--experiment';
         await page.goto(base.href+'#'+id);
-        const labId = n===9 ? id+'--lab' : id;
-        if(n===9) {
+        const paired = n===9||n===10||(n===11&&group!=='program-booking-div-mod')||
+          (n===12&&group!=='develop-booking-requirement');
+        const labId = paired ? id+'--lab' : id;
+        if(paired&&n!==9) {
+          await page.locator('#'+labId+'.experiment.active').waitFor();
+          await page.goto(base.href+'#'+id+'-01');
+        }
+        if(paired) {
           const walk=page.locator('#'+id+'.walk.active');
           await walk.waitFor({state:'visible'});
           await page.locator('#next').click();
@@ -77,7 +83,7 @@ test('Published trace controls stay in step with deck navigation, replay, edits 
       const step10 = async count => panel.evaluate((_,count)=>{
         for(let i=0;i<count;i++) if(!window.p2LabStep(1)) throw Error('Trace stopped at '+i);
       },count);
-      const finish10 = async () => panel.evaluate(()=>{
+      const finishTrace = async () => panel.evaluate(()=>{
         let steps=0;
         while(window.p2LabStep(1)) if(++steps>300)throw Error('Trace did not finish');
       });
@@ -90,17 +96,17 @@ test('Published trace controls stay in step with deck navigation, replay, edits 
       assert.match(await metrics(),/Row = 1\s*Column = 3\s*GrandTotal = 7/);
       await step10(1);
       assert.match(await metrics(),/Row = 2\s*Column = 1\s*GrandTotal = 7/);
-      await finish10();
+      await finishTrace();
       assert.deepEqual(await panel.locator('tbody td:last-child').allTextContents(),['7','8','15']);
 
       panel = await open(10,'booking-linear-search-code');
       assert.equal(await role10('target').inputValue(),'3');
-      await finish10();
+      await finishTrace();
       assert.match(await metrics(),/Position = 2/);
       await panel.locator('.s10-setup summary').click();
       await role10('target').fill('9');
       await click10('prepare');
-      await finish10();
+      await finishTrace();
       assert.match(await metrics(),/Index = 6\s*Found = FALSE\s*Position = -1/);
       assert.equal(await panel.locator('.s10-cell').count(),5);
 
@@ -119,14 +125,14 @@ test('Published trace controls stay in step with deck navigation, replay, edits 
       assert.match(await metrics(),/Pass = 1[\s\S]*Last = 3[\s\S]*Swapped = TRUE/);
       assert.equal(await panel.locator('.s10-cell.is-settled').count(),1);
       await shot('pair');
-      await finish10();
+      await finishTrace();
       assert.deepEqual(await runners(),['D1','B2','A6','C6']);
       assert.match(await metrics(),/Pass = 3[\s\S]*Last = 1/);
       await panel.locator('.s10-setup summary').click();
       await role10('order').selectOption('descending');
       await role10('values').fill('6,6,2,1');
       await click10('prepare');
-      await finish10();
+      await finishTrace();
       assert.deepEqual(await runners(),['A6','B6','C2','D1']);
       assert.match(await metrics(),/Pass = 1[\s\S]*Swapped = FALSE/);
       await click10('reset');
@@ -161,6 +167,25 @@ test('Published trace controls stay in step with deck navigation, replay, edits 
       assert.deepEqual(await totals.allTextContents(), ['5','5']);
       await panel.locator('[data-s11-action=reset]').click();
       assert.deepEqual(await totals.allTextContents(), ['—','—']);
+      await page.locator('#return').click();
+      await page.locator('#program-booking-by-reference--experiment.active').waitFor();
+      assert.equal(await page.locator('.active .step select').inputValue(),'1');
+      panel = await open(11,'program-booking-div-mod');
+      await panel.locator('.s11-lab-setup summary').click();
+      const minutes=panel.locator('[data-s11-input=minutes]');
+      await minutes.fill('60');
+      assert.ok(await panel.locator('[data-s11-action=next]').isDisabled());
+      await panel.locator('[data-s11-action=prepare]').click();
+      await finishTrace();
+      assert.match(await panel.locator('[data-s11-role=progress]').innerText(),/^Complete/);
+      assert.equal(await panel.locator('[data-s11-role=output] li').last().innerText(),'1, 0');
+      await page.locator('#next').click();
+      await page.locator('#program-booking-arithmetic.active').waitFor();
+      panel = await open(12,'develop-booking-requirement');
+      await page.locator('#next').click();
+      assert.match(await panel.locator('[data-s12-role=progress]').innerText(),/^Step 1 \//);
+      await page.locator('#return').click();
+      await page.locator('#develop-booking-requirement.active').waitFor();
       panel = await open(12,'develop-state-events');
       await panel.locator('.s12-lab-setup summary').click();
       await panel.locator('[data-s12-input=seats]').fill('7');
@@ -173,6 +198,8 @@ test('Published trace controls stay in step with deck navigation, replay, edits 
       await panel.locator('[data-s12-action=reset]').click();
       await page.keyboard.press('ArrowRight');
       assert.equal(await panel.locator('.s12-machine svg:visible .here text').textContent(),'Pending');
+      await page.locator('#return').click();
+      assert.equal(await page.locator('#develop-state-events--experiment.active .step select').inputValue(),'1');
       panel = await open(12,'develop-integration-stubs');
       await panel.evaluate(el => {while (window.p2LabStep(1)) {}});
       await shot('testing');

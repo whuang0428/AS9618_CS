@@ -1,0 +1,21 @@
+.ch12-fig{display:block;width:100%;max-height:19.6em;margin-inline:auto;overflow:visible}
+.ch12-fig text{font-variant-numeric:tabular-nums}
+.ch12 .ch12-console {display:flex;gap:1.35em;align-items:baseline;background:#e5eee4;color:var(--pine);padding:.42em .7em;border-left:3px solid var(--pine)}
+.ch12 .ch12-console span{font-size:.89em;font-weight:600}
+.ch12 .ch12-console samp {font:550 1.06em/1.2 var(--mono)}
+.ch12 .ch12-editor code:nth-child(2)::after {position:absolute;top:.48em;left:.37em;content:"";background:#f36c4d;border:1px solid #762308;width:.5em;height:.5em;border-radius:50%}
+.ch12 .ch12-mem{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:.9em;gap:3px;color:var(--muted)}
+.ch12-mem b{display:block;color:var(--pine);border:2px solid #649782;font:650 1.3em/2.6 var(--mono);margin-bottom:.25em}
+.ch12-mem .outside b{border-style:dashed;border-color:var(--rust);color:var(--rust);font-size:.93em;line-height:3.637}
+.ch12-mem .now b{background:#fbe1a9;color:#7c310d;border-color:var(--rust)}
+.ch12 .x12-table td,.ch12 .x12-table th{padding:.39em .46em}
+.ch12 .x12-table {overflow-wrap:normal}
+.ch12 .x12-code {padding-block:.47em}
+.ch12 .ch12-list button {font:600 .83em/1.3 system-ui;color:var(--pine);text-decoration:underline;text-underline-offset:.22em;background:transparent;border:none;padding:0}
+@media(max-width:810px){
+  .ch12-fig{max-height:14em}
+  .ch12 .x12-table{font-size:clamp(13px,3.72vw,16px);overflow-wrap:anywhere}
+  .ch12 .x12-table td,.ch12 .x12-table th{padding:.39em .31em}
+  .ch12 .x12-pick button{padding-inline:.56em}
+  .ch12 .ch12-console{padding-block:.28em}
+}

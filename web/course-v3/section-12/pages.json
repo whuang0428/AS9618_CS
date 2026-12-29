@@ -3,90 +3,151 @@
     "id": "develop-booking-requirement",
     "group": "develop-booking-requirement",
     "lesson": 84,
-    "title": "Program development life cycle",
-    "phase": "Software development",
-    "kind": "focus",
-    "steps": 1,
+    "title": "Program development life cycle · Analysis",
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Count the chairs",
+      "Ask the manager",
+      "Write a rule",
+      "Check the request"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
     "id": "develop-booking-requirement--design",
     "group": "develop-booking-requirement",
     "lesson": 84,
-    "title": "Design the booking rule",
-    "phase": "Software development",
-    "kind": "focus",
-    "steps": 1,
+    "title": "Design · Plan the input and the decision",
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Sketch the form",
+      "Place the limits",
+      "Predict the result"
+    ],
+    "steps": 3,
     "originalSteps": []
   },
   {
     "id": "develop-booking-requirement--coding",
     "group": "develop-booking-requirement",
     "lesson": 84,
-    "title": "Code the decision",
-    "phase": "Software development",
-    "kind": "focus",
-    "steps": 1,
+    "title": "Coding · Trace the first build",
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Lower limit",
+      "Upper limit",
+      "Run the branch",
+      "Compare"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "develop-booking-requirement--testing",
     "group": "develop-booking-requirement",
     "lesson": 84,
-    "title": "Test the boundaries",
-    "phase": "Software development",
-    "kind": "focus",
-    "steps": 1,
+    "title": "Testing · Find the first mismatch",
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Set expectations",
+      "Test 0 and 1",
+      "Test 6",
+      "Test 7",
+      "Repair",
+      "Retest"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
     "id": "develop-booking-requirement--maintenance",
     "group": "develop-booking-requirement",
     "lesson": 84,
-    "title": "Maintain the released program",
-    "phase": "Software development",
-    "kind": "focus",
-    "steps": 1,
+    "title": "Maintenance · Compare two releases",
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Read the change",
+      "Check the old release",
+      "Run the update",
+      "Check both limits"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
     "id": "develop-booking-requirement--evidence",
     "group": "develop-booking-requirement",
     "lesson": 84,
-    "title": "What did the team produce?",
+    "title": "Development stages · A reminder service",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Interview",
+      "File layout",
+      "Routine",
+      "Message log",
+      "New service"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "develop-booking-requirement--match",
     "group": "develop-booking-requirement",
     "lesson": 84,
-    "title": "Which stage is it?",
-    "phase": "Software development",
-    "kind": "focus",
-    "steps": 1,
+    "title": "Development stages · Identify the work",
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Action 1",
+      "Action 2",
+      "Action 3",
+      "Action 4",
+      "Action 5",
+      "Check stages"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
     "id": "develop-waterfall",
     "group": "develop-booking-requirement",
     "lesson": 84,
-    "title": "Waterfall",
-    "phase": "Software development",
-    "kind": "focus",
-    "steps": 1,
+    "title": "Waterfall · Follow one approved specification",
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Week 1",
+      "Week 2",
+      "Week 5",
+      "Week 6",
+      "Assess the impact"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "develop-iterations",
     "group": "develop-booking-requirement",
     "lesson": 84,
-    "title": "Iterative development",
-    "phase": "Software development",
-    "kind": "focus",
-    "steps": 1,
+    "title": "Iterative development · Revise a working version",
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Version 1",
+      "Feedback",
+      "Version 2",
+      "Retest",
+      "Version 3"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -94,19 +155,32 @@
     "group": "develop-booking-requirement",
     "lesson": 84,
     "title": "Rapid application development (RAD)",
-    "phase": "Software development",
-    "kind": "focus",
-    "steps": 1,
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Prototype",
+      "Staff trial",
+      "Reuse a control",
+      "Review",
+      "Before release"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "develop-booking-requirement--compare",
     "group": "develop-booking-requirement",
     "lesson": 84,
-    "title": "Choose a development model",
-    "phase": "Software development",
-    "kind": "focus",
-    "steps": 1,
+    "title": "Development models · Justify a choice",
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Compare trials",
+      "Choose",
+      "Explain",
+      "Check the risk"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -123,57 +197,93 @@
     "id": "develop-module-responsibilities",
     "group": "develop-module-responsibilities",
     "lesson": 85,
-    "title": "Reading a structure chart",
+    "title": "Structure charts and data transfers",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 3,
-    "originalSteps": [
-      1,
-      2,
-      3
-    ]
+    "kind": "walk",
+    "labels": [
+      "Find one responsibility",
+      "Identify the caller",
+      "Read the inputs",
+      "Pass copies",
+      "Follow the return",
+      "Print a receipt"
+    ],
+    "steps": 6,
+    "originalSteps": []
   },
   {
     "id": "develop-module-responsibilities--headers",
     "group": "develop-module-responsibilities",
     "lesson": 85,
-    "title": "Turn headers into a chart",
+    "title": "Structure charts from module headers",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Inspect the headers",
+      "Add a reference",
+      "Supply the seat",
+      "Return a flag",
+      "Check the update"
+    ],
+    "steps": 5,
+    "originalSteps": []
   },
   {
     "id": "develop-module-code",
     "group": "develop-module-code",
     "lesson": 85,
-    "title": "From a structure chart to pseudocode",
+    "title": "Structure chart to pseudocode",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Recognise the jobs",
+      "Declare the storage",
+      "Call the reader",
+      "Use a function",
+      "Pass the result",
+      "Start the controller"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
     "id": "develop-module-code--part2",
     "group": "develop-module-code",
     "lesson": 85,
-    "title": "Selection and iteration on a structure chart",
+    "title": "Repetition and selection of calls",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Two orders",
+      "Mark the loop",
+      "Read the diamond",
+      "First price",
+      "Second price",
+      "Check both calls"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
     "id": "develop-module-code--orders",
     "group": "develop-module-code",
     "lesson": 85,
-    "title": "Check which module repeats",
+    "title": "Pseudocode for repeated module calls",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Check the count",
+      "Call 1",
+      "Select a price",
+      "Display cost",
+      "Advance Index",
+      "Call 2",
+      "Select a price",
+      "Display cost",
+      "Advance Index",
+      "End the batch"
+    ],
+    "steps": 10,
     "originalSteps": []
   },
   {
@@ -181,9 +291,18 @@
     "group": "develop-module-code",
     "lesson": 85,
     "phase": "Try it",
-    "title": "Structure chart to pseudocode",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Procedure calls and function returns",
+    "kind": "walk",
+    "labels": [
+      "Read one booking",
+      "Call CalculateCharge",
+      "Return",
+      "Store Total",
+      "Display copy 1",
+      "Display copy 2",
+      "Exit the loop"
+    ],
+    "steps": 7,
     "originalSteps": []
   },
   {
@@ -191,7 +310,7 @@
     "group": "develop-module-code",
     "lesson": 85,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "A controller for circle areas",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -201,7 +320,7 @@
     "group": "develop-module-code",
     "lesson": 85,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "A square on the screen",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -222,32 +341,50 @@
     "lesson": 86,
     "title": "State-transition diagrams",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 3,
-    "originalSteps": [
-      1,
-      2,
-      3
-    ]
+    "kind": "walk",
+    "labels": [
+      "Begin in Off",
+      "First event",
+      "Second event",
+      "Third event",
+      "Read the path"
+    ],
+    "steps": 5,
+    "originalSteps": []
   },
   {
     "id": "develop-state-events--experiment",
     "group": "develop-state-events",
     "lesson": 86,
     "phase": "Try it",
-    "title": "State-transition diagrams and events",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Guard conditions and event histories",
+    "kind": "walk",
+    "labels": [
+      "Read the guard",
+      "Event 1 · submit",
+      "Event 2 · pay",
+      "Event 3 · pay",
+      "Event 4 · cancel",
+      "Check the record"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
     "id": "develop-state-events--arrows",
     "group": "develop-state-events",
     "lesson": 86,
-    "title": "From a table to a state diagram",
+    "title": "State diagrams from transition tables",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Identify states",
+      "First row",
+      "Add a self-loop",
+      "Complete the chart",
+      "Try the same event"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -255,7 +392,7 @@
     "group": "develop-state-events",
     "lesson": 86,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "The station turnstile",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -274,24 +411,42 @@
     "id": "develop-error-types",
     "group": "develop-error-types",
     "lesson": 87,
-    "title": "Locate and correct an error",
+    "title": "Syntax, run-time and logic errors",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 3,
-    "originalSteps": [
-      1,
-      2,
-      3
-    ]
+    "kind": "walk",
+    "labels": [
+      "Check a block",
+      "Read a diagnostic",
+      "Inspect the array",
+      "Attempt input",
+      "Write cell 1",
+      "Write cell 2",
+      "Write cell 3",
+      "Trace a branch",
+      "Inspect three paths",
+      "Retest the change"
+    ],
+    "steps": 10,
+    "originalSteps": []
   },
   {
     "id": "develop-error-types--watch",
     "group": "develop-error-types",
     "lesson": 87,
-    "title": "Watch a loop at a breakpoint",
+    "title": "Breakpoints and a variable watch",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Pause before line 2",
+      "Test 1",
+      "Write 1",
+      "Update N",
+      "Test 2",
+      "Write 1",
+      "Update N",
+      "Pause the run"
+    ],
+    "steps": 8,
     "originalSteps": []
   },
   {
@@ -299,24 +454,39 @@
     "group": "develop-error-types",
     "lesson": 87,
     "phase": "Try it",
-    "title": "Locating the cause of an error",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Locating and retesting a logic error",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Lower bound",
+      "Upper bound",
+      "Combine tests",
+      "Compare output",
+      "Repair",
+      "Rerun"
+    ],
+    "steps": 7,
     "originalSteps": []
   },
   {
     "id": "develop-error-types--repair",
     "group": "develop-error-types",
     "lesson": 87,
-    "title": "Check a proposed repair",
+    "title": "Type checks, division, precision and MOD",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 3,
-    "originalSteps": [
-      1,
-      2,
-      3
-    ]
+    "kind": "walk",
+    "labels": [
+      "Check types",
+      "Convert text",
+      "Test empty input",
+      "Guard division",
+      "Retest both",
+      "Compare real values",
+      "Apply the requirement",
+      "Check a remainder"
+    ],
+    "steps": 8,
+    "originalSteps": []
   },
   {
     "id": "e101",
@@ -334,12 +504,20 @@
     "lesson": 88,
     "title": "Dry runs and walkthroughs",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Expected sum",
+      "Reviewer’s question",
+      "Initialise",
+      "Read first",
+      "Add first",
+      "Next pass",
+      "Read second",
+      "Add second",
+      "Output"
+    ],
+    "steps": 9,
+    "originalSteps": []
   },
   {
     "id": "develop-manual-review--paths",
@@ -347,18 +525,35 @@
     "lesson": 88,
     "title": "Black-box and white-box testing",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Use the rule",
+      "Predict two cases",
+      "Run 3",
+      "Run 7",
+      "Inspect paths",
+      "Predict a probe",
+      "Run the probe"
+    ],
+    "steps": 7,
     "originalSteps": []
   },
   {
     "id": "develop-manual-review--stub",
     "group": "develop-manual-review",
     "lesson": 88,
-    "title": "Test the caller with a stub",
+    "title": "Testing a caller with a stub",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Missing function",
+      "Bind N",
+      "Return",
+      "Take branch",
+      "Try opposite",
+      "Check evidence"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -367,18 +562,37 @@
     "lesson": 88,
     "phase": "Try it",
     "title": "Integration testing and stubs",
-    "kind": "experiment",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Choose cases",
+      "Predict 0",
+      "Test 0",
+      "Predict 3",
+      "Test 3",
+      "Predict 6",
+      "Test 6",
+      "Predict 7",
+      "Test 7",
+      "Weigh evidence"
+    ],
+    "steps": 10,
     "originalSteps": []
   },
   {
     "id": "develop-manual-review--connect",
     "group": "develop-manual-review",
     "lesson": 88,
-    "title": "When two working modules fail together",
+    "title": "Integration testing and argument order",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Receipt",
+      "Inspect the call",
+      "Bind by position",
+      "Compute",
+      "Repair and retest"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -395,30 +609,58 @@
     "id": "develop-test-data",
     "group": "develop-test-data",
     "lesson": 90,
-    "title": "Choosing test data",
+    "title": "Normal, abnormal, extreme and boundary data",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Find the limits",
+      "Normal",
+      "Extreme",
+      "Abnormal",
+      "Boundary neighbours",
+      "Input type"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
     "id": "develop-test-data--precision",
     "group": "develop-test-data",
     "lesson": 90,
-    "title": "How close is the next possible input?",
+    "title": "Boundary values and input precision",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Identify the step",
+      "Whole seats",
+      "Tenths of a degree",
+      "Text length",
+      "Compare neighbours"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "develop-test-data--stream",
     "group": "develop-test-data",
     "lesson": 90,
-    "title": "Design a complete test sequence",
+    "title": "Complete test sequences and termination",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Initialise",
+      "Read 4",
+      "Test and update",
+      "Read 5",
+      "Test and update",
+      "Read 2",
+      "Test and update",
+      "Read 0",
+      "Check stop",
+      "Output",
+      "Compare paths"
+    ],
+    "steps": 11,
     "originalSteps": []
   },
   {
@@ -426,7 +668,7 @@
     "group": "develop-test-data",
     "lesson": 90,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Temperature readings",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -445,34 +687,62 @@
     "id": "develop-test-strategy",
     "group": "develop-test-strategy",
     "lesson": 89,
-    "title": "Complete a test plan",
+    "title": "Test strategies, plans and retests",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 3,
-    "originalSteps": [
-      1,
-      2,
-      3
-    ]
+    "kind": "walk",
+    "labels": [
+      "Choose priorities",
+      "Assign work",
+      "Define completion",
+      "Plan B06",
+      "Record predictions",
+      "Run 3",
+      "Run 6",
+      "Retest 6",
+      "Check 7",
+      "New code rule",
+      "Calculate",
+      "Run set A",
+      "Run set B"
+    ],
+    "steps": 13,
+    "originalSteps": []
   },
   {
     "id": "develop-test-data--experiment",
     "group": "develop-test-strategy",
     "lesson": 90,
     "phase": "Try it",
-    "title": "Normal, abnormal, extreme and boundary data",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Boundary tests on two program versions",
+    "kind": "walk",
+    "labels": [
+      "Plan probes",
+      "Set expectations",
+      "Test below",
+      "Test minimum",
+      "Test inside",
+      "Test near top",
+      "Test maximum",
+      "Test above",
+      "Assess evidence"
+    ],
+    "steps": 9,
     "originalSteps": []
   },
   {
     "id": "develop-test-strategy--scale",
     "group": "develop-test-strategy",
     "lesson": 89,
-    "title": "Which inputs can the device send?",
+    "title": "Attainable test inputs",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Choose a reading",
+      "Check the device",
+      "Apply the rule",
+      "Build a plan"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -491,8 +761,17 @@
     "lesson": 88,
     "title": "Alpha, beta and acceptance testing",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Set the requirement",
+      "Development site",
+      "Real cinema",
+      "Fix and retest",
+      "Customer decision",
+      "Compare purposes",
+      "Check a second use"
+    ],
+    "steps": 7,
     "originalSteps": []
   },
   {
@@ -500,7 +779,7 @@
     "group": "develop-alpha-beta",
     "lesson": 88,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "The last theatre seat",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -519,10 +798,17 @@
     "id": "develop-maintenance-need",
     "group": "develop-maintenance-need",
     "lesson": 91,
-    "title": "Types of maintenance",
+    "title": "Corrective, adaptive and perfective maintenance",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Original agreement",
+      "Correct a fault",
+      "Change of equipment",
+      "Improve speed",
+      "Compare causes"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -530,19 +816,32 @@
     "group": "develop-maintenance-need",
     "lesson": 91,
     "phase": "Try it",
-    "title": "Why maintenance is needed",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Maintenance · Trace a changed requirement",
+    "kind": "walk",
+    "labels": [
+      "New agreement",
+      "Edit the form",
+      "Edit validation",
+      "Revise tests",
+      "Check the release"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
     "id": "develop-maintenance-need--cause",
     "group": "develop-maintenance-need",
     "lesson": 91,
-    "title": "What triggered the change?",
+    "title": "Maintenance · What triggered the change?",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Same code",
+      "Check the old agreement",
+      "Compare receipts",
+      "Classify both"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -559,10 +858,16 @@
     "id": "develop-amend-baseline",
     "group": "develop-amend-baseline",
     "lesson": 92,
-    "title": "Amend a working program",
+    "title": "Amendments · two different counts",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Read the brief",
+      "Count seats",
+      "Test each booking",
+      "Keep both results"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -570,9 +875,17 @@
     "group": "develop-amend-baseline",
     "lesson": 92,
     "phase": "Worked example",
-    "title": "Establish a baseline for the amendment",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Baseline · trace the original program",
+    "kind": "walk",
+    "labels": [
+      "Agree the old rule",
+      "Read booking 1",
+      "Read booking 2",
+      "Read booking 3",
+      "Leave the loop",
+      "Set the target"
+    ],
+    "steps": 6,
     "originalSteps": [
       1,
       2,
@@ -583,25 +896,29 @@
     "id": "develop-amend-baseline--patch",
     "group": "develop-amend-baseline",
     "lesson": 92,
-    "title": "Amend a report without losing its total",
-    "phase": "From brief to code · Amend a report without losing its total",
-    "kind": "construction",
-    "steps": 6,
-    "originalSteps": [
-      1,
-      2,
-      2,
-      3,
-      4,
-      5
-    ]
+    "title": "Amendments · preserve the seat total",
+    "phase": "Paper 2 · Section 12",
+    "kind": "walk",
+    "labels": [
+      "Locate the original work",
+      "Fill the gaps",
+      "Initialise once",
+      "Test each request",
+      "Print after NEXT",
+      "Run both versions",
+      "Add a log",
+      "Write the length",
+      "Read back and retest"
+    ],
+    "steps": 9,
+    "originalSteps": []
   },
   {
     "id": "develop-amend-count--transfer",
     "group": "develop-amend-baseline",
     "lesson": 92,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Counting large orders",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -610,33 +927,54 @@
     "id": "develop-amend-interface",
     "group": "develop-amend-interface",
     "lesson": 92,
-    "title": "Change an interface and its callers",
+    "title": "Interfaces · change a function and its callers",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Find the fixed rule",
+      "Bind the arguments",
+      "Change the body",
+      "Detect a stale limit",
+      "Reverse the arguments",
+      "Agree a file format"
+    ],
+    "steps": 6,
+    "originalSteps": []
   },
   {
     "id": "develop-amend-interface--decode",
     "group": "develop-amend-interface",
     "lesson": 92,
-    "title": "Read two fields from one record",
+    "title": "File formats · read by length",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Find the ambiguity",
+      "Read length 1",
+      "Take field 1",
+      "Read length 2",
+      "Take field 2",
+      "Check the round trip"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
     "id": "develop-amend-interface--join",
     "group": "develop-amend-interface",
     "lesson": 92,
-    "title": "Join the new fields to an existing record",
+    "title": "File formats · extend an existing record",
     "phase": "Paper 2 · Section 12",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Read the old record",
+      "Find the new boundary",
+      "Measure both notes",
+      "Write the new line",
+      "Read the first note",
+      "Verify both notes"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {

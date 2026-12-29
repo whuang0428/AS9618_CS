@@ -141,11 +141,15 @@ def verify_supplements(n,path,ids,extra):
         else:
             assert action in ('精修','保留') and key==target and key in extra,key
     labs={}
-    if n==9:
+    if n in (9,10,11,12):
         labs={key+'--lab':key for key in ids if key.endswith('--experiment')}
         support=read(path/'support.json')
-        assert len(labs)==11
+        assert len(labs)=={9:11,10:12,11:13,12:6}[n]
         assert labs=={p['id']:p['from'] for p in support if p.get('from') and p['kind']=='experiment'}
+        if n==11:
+            assert {p['id'] for p in support if p['kind']=='experiment' and not p.get('from')}=={'program-booking-div-mod--experiment'}
+        if n==12:
+            assert {p['id'] for p in support if p['kind']=='experiment' and not p.get('from')}=={'develop-booking-requirement--experiment'}
     assert extra=={r[3] for r in rows if r[6] in ('精修','保留')} | labs.keys()
     return redirects
 
@@ -186,13 +190,24 @@ def verify_evidence():
             assert ids[:2]==['s9-u01','e067']
         if n==10:
             at=ids.index('e079b')
-            assert [p['kind'] for p in deck[at-3:at]]==['focus','experiment','construction']
+            assert ids[at-3:at]==['booking-bubble-pass--flags','booking-bubble-complete--experiment','booking-bubble-pass--bubble']
+            assert [p['steps'] for p in deck[at-3:at]]==[5,20,18]
+            assert sum(p['kind']=='walk' for p in deck)==52
+            assert sum(p['kind']=='walk' for p in support)==24
+        if n==11:
+            assert Counter(p['kind'] for p in deck)=={'walk':57,'independent':8,'exam':12}
+            assert sum(p['kind']=='walk' for p in support)==21
+            assert sum(p['steps'] for p in deck)==630
+            assert ids[-2:]==['program-booking-complete-interfaces--experiment','e097']
+        if n==12:
+            assert Counter(p['kind'] for p in deck)=={'walk':45,'independent':6,'exam':10}
+            assert Counter(p['kind'] for p in support)=={'walk':29,'independent':41,'summary':28,'recall':10,'experiment':7}
+            assert sum(p['steps'] for p in deck)==300
+            assert sum(p['steps'] for p in support)==282
+            assert ids[-2:]==['develop-amend-interface--join','e107']
         for p in deck:
-            assert p['kind'] not in ('opening','recall','summary')
-            if p['kind']=='sequence':
-                assert p['id']=='develop-amend-baseline--worked' and p['steps']>=2
+            assert p['kind'] not in ('opening','recall','summary','sequence')
         totals['segments']+=len(segments)
-        totals['mainLabs']+=sum(s['kind']=='experiment' for s in deck)
         totals['support']+=len(support)
         tasks={t['id']:t for l in c['lessons'] for t in l['pastPaperQuestions']}
         totals['pages']+=len(ids)
@@ -342,7 +357,7 @@ if __name__=='__main__':
     checks=[
         ('独立构建',f'排除旧版网页和渲染器，在临时目录只保留新版制作源、三份共用考纲和真题登记以及教师站公共样式。生成的 {count} 个文件与预览逐字节一致。'),
         ('初学者逐页审查',f'第 9–12 章原 {stats["reviewed"]} 页主线与本轮 {stats["supplements"]} 页补充材料各有审查记录。已比对整改前补充页书签序列和调整后的实际去向。检查课件入口、原书签和新页码的映射。第 093 课保留在全套回归验证中。'),
-        ('逐页重排',f'已核验 {stats["original"]} 条首轮页面去向。{stats["segments"]} 个教学段共 {stats["pages"]} 页，{stats["mainLabs"]} 个实验在主线，其他实验从 Extras 进入。另有 {stats["support"]} 个可选页面，包含书签兼容的补讲步骤。'),
+        ('逐页重排',f'已核验 {stats["original"]} 条首轮页面去向。{stats["segments"]} 个教学段共 {stats["pages"]} 页。另有 {stats["support"]} 个可选页面，包含兼容旧书签的补讲步骤和 {stats["labs"]} 个完整实验。可通过 Extras 或主线演示的 Full lab 进入实验。'),
         ('教学与题源',f'37 项考纲要求、103 个细分目标均有主线和配套练习。384 条评分记录与题卷登记对应。{stats["unique"]} 个不同的入选小问合计 209 分，逐项检查首次使用前的教学位置。已比对 {stats["sourceFiles"]} 份选用原 PDF 与 {stats["extracts"]} 处题图、评分图及插页的 SHA-256。'),
         ('入口与书签',f'检查 {references} 处本地静态链接及资源引用。原课号下 {bookmarks} 个书签、{aliases} 个早期课号入口均有有效目标。教师教案只进入教师审核包。')]
     if '--all' in sys.argv:

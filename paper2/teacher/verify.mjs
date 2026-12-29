@@ -4,6 +4,10 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
+import section9 from '../player/section9/lesson.js';
+import section10 from '../player/section10/lesson.js';
+import section11 from '../player/section11/lesson.js';
+import section12 from '../player/section12/lesson.js';
 const {chromium}=createRequire(import.meta.url)(process.env.AS9618_PLAYWRIGHT_MODULE||'playwright');
 const formal=process.argv[2]==='--formal';
 const root=formal?resolve(process.argv[3]||fileURLToPath(new URL('../../',import.meta.url))):
@@ -11,7 +15,7 @@ const root=formal?resolve(process.argv[3]||fileURLToPath(new URL('../../',import
 const base=pathToFileURL(join(root,formal?'teacher/paper2/index.html':'teacher/index.html')).href;
 const output=formal?(process.argv[4]||await mkdtemp(join(tmpdir(),'as9618-paper2-qa-'))):resolve(root,'../paper2-qa/teacher');
 await mkdir(output,{recursive:true});
-const browser=await chromium.launch({channel:'chrome'});
+const browser=await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
 const failures=[],links=new Set(),results=[];
 try{
   for(const [width,height] of [[1280,720],[390,844]]){
@@ -51,7 +55,7 @@ try{
         document.querySelectorAll('.question,.route').forEach(el=>el.open=true);
         if(document.documentElement.scrollWidth>innerWidth+1)errors.push('exam overflow '+key);
       }
-      let pauses=0,fullLabs=0,extraLabs=0;
+      const counts=Object.fromEntries([9,10,11,12].map(n=>[n,{pauses:0,fullLabs:0,extraLabs:0}]));
       for(const s of D.segments){
         for(const u of s.units){
           go('segment/'+u.id);
@@ -59,21 +63,31 @@ try{
           if(document.querySelector('.board pre')?.textContent!==s.board)errors.push('board '+u.id);
         }
         const anchors=[...document.querySelectorAll('.segment > .pagelinks a')];
-        if(anchors.length!==s.endPage-s.page+1||anchors.some((a,i)=>a.hash!=='#'+s.slides[i].id))errors.push('range '+s.id);
-        if(s.n===9){
+        if(anchors.length!==s.endPage-s.page+1||anchors.some((a,i)=>a.hash!=='#'+(s.slides[i].entry||s.slides[i].id)))errors.push('range '+s.id);
+        const stats=counts[s.n];
+        if(stats){
           const stops=[...document.querySelectorAll('.segment .script a')];
           const walks=s.slides.filter(p=>p.kind==='walk');
           if(!walks.every(p=>stops.some(a=>a.hash.startsWith('#'+p.id+'-')&&a.hash.replace(/-\d+$/,'')==='#'+p.id)))errors.push('pause '+s.id);
-          pauses+=stops.length;
+          for(const a of stops){
+            const [,number,step]=a.textContent.match(/^第 (\d+) 页第 (\d+) 步 ↗$/)||[];
+            const page=s.slides[Number(number)-s.page];
+            if(page?.kind!=='walk'||a.hash.replace(/-\d+$/,'')!=='#'+page.id||Number(a.hash.split('-').at(-1))!==Number(step))errors.push('stop '+a.hash);
+          }
+          stats.pauses+=stops.length;
           const links=[...document.querySelectorAll('.route .pagelinks a')].map(a=>a.hash);
           for(const p of walks.filter(p=>p.id.endsWith('--experiment'))){
             if(!links.includes('#'+p.id+'--lab'))errors.push('lab '+p.id);
+            if(s.n!==9&&p.entry!==p.id+'-01')errors.push('lab walk '+p.id);
           }
-          fullLabs+=links.filter(h=>h.endsWith('--experiment--lab')).length;
-          extraLabs+=links.filter(h=>h.endsWith('--experiment')).length;
+          stats.fullLabs+=links.filter(h=>h.endsWith('--experiment--lab')).length;
+          stats.extraLabs+=links.filter(h=>h.endsWith('--experiment')).length;
         }
       }
-      if(pauses!==41||fullLabs!==11||extraLabs!==7)errors.push('section 9 links '+[pauses,fullLabs,extraLabs]);
+      for(const [n,pauses,fullLabs,extraLabs] of [[9,41,11,7],[10,52,12,0],[11,57,13,1],[12,45,6,1]]){
+        const stats=counts[n];
+        if(stats.pauses!==pauses||stats.fullLabs!==fullLabs||stats.extraLabs!==extraLabs)errors.push('section '+n+' links '+JSON.stringify(stats));
+      }
       return {links:[...links],errors};
     });
     failures.push(...metrics.errors);
@@ -131,14 +145,21 @@ try{
   }
 }finally{await browser.close();}
 const docs=new Map();
-const walks=new Map(JSON.parse(await readFile(join(root,formal?'web/course-v3':'','section-9/pages.json'),'utf8'))
-  .filter(p=>p.kind==='walk').map(p=>[p.id,p.steps]));
+const walks=new Map();
+for(const [n,player] of [[9,section9],[10,section10],[11,section11],[12,section12]]){
+  const dir=join(root,formal?'web/course-v3':'','section-'+n);
+  const pages=JSON.parse(await readFile(join(dir,'pages.json'),'utf8'));
+  const byStep=new Map();
+  for(const page of pages.filter(p=>p.kind==='walk')){
+    for(let k=1;k<=page.steps;k++)byStep.set(player.stepId(page.id,k),page.id);
+  }
+  walks.set(join(dir,'index.html'),byStep);
+}
 for(const href of links){
   const p=fileURLToPath(href),id=new URL(href).hash.slice(1);
   if(!docs.has(p))docs.set(p,await readFile(p,'utf8'));
-  const stop=id.match(/^(s9-u\d+[^/]*?)-(\d+)$/);
-  if(stop&&Number(stop[2])>1&&Number(stop[2])<=walks.get(stop[1])&&docs.get(p).includes('id="'+stop[1]+'"'))continue;
-  if(!docs.get(p).includes('id="'+id+'"'))failures.push('missing '+href);
+  const anchor=walks.get(p)?.get(id)||id;
+  if(!docs.get(p).includes('id="'+anchor+'"'))failures.push('missing '+href);
 }
 console.log(JSON.stringify({output,links:links.size,results,failures:failures.slice(0,8)}));
 assert.equal(failures.length,0);

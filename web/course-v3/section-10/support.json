@@ -5,8 +5,14 @@
     "lesson": 58,
     "phase": "Worked example",
     "title": "Choose a type from the requirement",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Compare",
+      "Tomorrow",
+      "Check −2",
+      "Check 2.5"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -28,7 +34,7 @@
     "group": "booking-number-types",
     "lesson": 58,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · INTEGER and REAL",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -38,7 +44,7 @@
     "group": "booking-number-types",
     "lesson": 58,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · INTEGER and REAL",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -49,8 +55,16 @@
     "lesson": 58,
     "phase": "Worked example",
     "title": "Read the values without changing their types",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Compare",
+      "Character",
+      "String",
+      "Number",
+      "Empty",
+      "One space"
+    ],
+    "steps": 6,
     "originalSteps": [
       1,
       2,
@@ -72,7 +86,7 @@
     "group": "booking-number-types",
     "lesson": 58,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · CHAR and STRING",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -82,7 +96,7 @@
     "group": "booking-number-types",
     "lesson": 58,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · CHAR and STRING",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -116,7 +130,7 @@
     "group": "booking-number-types",
     "lesson": 58,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · BOOLEAN values and conditions",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -126,7 +140,7 @@
     "group": "booking-number-types",
     "lesson": 58,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · BOOLEAN values and conditions",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -153,7 +167,12 @@
     "lesson": 58,
     "phase": "Worked example",
     "title": "Read and check a booking day",
-    "kind": "sequence",
+    "kind": "walk",
+    "labels": [
+      "Read",
+      "Find the day",
+      "Try 31"
+    ],
     "steps": 3,
     "originalSteps": [
       1,
@@ -176,7 +195,7 @@
     "group": "booking-number-types",
     "lesson": 58,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · DATE values and calendar checks",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -196,7 +215,7 @@
     "group": "booking-declare-and-update",
     "lesson": 58,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Declaration, initialisation and update",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -216,7 +235,7 @@
     "group": "booking-declare-and-update",
     "lesson": 58,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Single values, arrays and files",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -226,7 +245,7 @@
     "group": "booking-declare-and-update",
     "lesson": 58,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Single values, arrays and files",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -237,8 +256,14 @@
     "lesson": 59,
     "phase": "Worked example",
     "title": "Extend a booking card with a price",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Choose",
+      "Define",
+      "Fill the field",
+      "Compare records"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -285,7 +310,7 @@
     "group": "booking-record-definition",
     "lesson": 59,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Reading and changing record fields",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -296,8 +321,15 @@
     "lesson": 60,
     "phase": "Worked example",
     "title": "Evaluate two accesses",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Locate",
+      "Read",
+      "Change index",
+      "Change value",
+      "Compare"
+    ],
+    "steps": 5,
     "originalSteps": [
       1,
       2,
@@ -319,7 +351,7 @@
     "group": "booking-array-elements",
     "lesson": 60,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Array indices and stored values",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -353,7 +385,7 @@
     "group": "booking-array-elements",
     "lesson": 60,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Inclusive array bounds",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -363,7 +395,7 @@
     "group": "booking-array-elements",
     "lesson": 60,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Inclusive array bounds",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -374,8 +406,17 @@
     "lesson": 61,
     "phase": "Worked example",
     "title": "Compare two requirements",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Input 1",
+      "Input 2",
+      "Input 3",
+      "Input 4",
+      "Input 5",
+      "Output"
+    ],
+    "steps": 7,
     "originalSteps": [
       1,
       2,
@@ -397,7 +438,7 @@
     "group": "booking-one-dimensional-choice",
     "lesson": 61,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · One-dimensional arrays and lookups",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -407,7 +448,7 @@
     "group": "booking-one-dimensional-choice",
     "lesson": 61,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · One-dimensional arrays and lookups",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -427,7 +468,7 @@
     "group": "booking-one-dimensional-choice",
     "lesson": 61,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Forward and reverse traversal",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -437,7 +478,7 @@
     "group": "booking-one-dimensional-choice",
     "lesson": 61,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Forward and reverse traversal",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -457,7 +498,7 @@
     "group": "booking-count-matches",
     "lesson": 61,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Counting matches in an array",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -467,7 +508,7 @@
     "group": "booking-count-matches",
     "lesson": 61,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Counting matches in an array",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -487,7 +528,7 @@
     "group": "booking-count-matches",
     "lesson": 61,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Finding a maximum or minimum",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -498,8 +539,15 @@
     "lesson": 62,
     "phase": "Worked example",
     "title": "Count a grid with zero-based bounds",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Declare",
+      "Count rows",
+      "Count columns",
+      "Last cell",
+      "Reverse"
+    ],
+    "steps": 5,
     "originalSteps": [
       1,
       2,
@@ -521,7 +569,7 @@
     "group": "booking-two-dimensional-choice",
     "lesson": 62,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Two-dimensional arrays",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -531,7 +579,7 @@
     "group": "booking-two-dimensional-choice",
     "lesson": 62,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Two-dimensional arrays",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -551,7 +599,7 @@
     "group": "booking-two-dimensional-choice",
     "lesson": 62,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Nested loops through a grid",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -561,7 +609,7 @@
     "group": "booking-two-dimensional-choice",
     "lesson": 62,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Nested loops through a grid",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -572,8 +620,15 @@
     "lesson": 62,
     "phase": "Worked example",
     "title": "Evaluate one complete row condition",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Set the rule",
+      "Row 3",
+      "Count row 3",
+      "Row 4",
+      "Check count"
+    ],
+    "steps": 5,
     "originalSteps": [
       1,
       2,
@@ -595,7 +650,7 @@
     "group": "booking-two-dimensional-choice",
     "lesson": 62,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Row totals and whole-grid totals",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -632,7 +687,7 @@
     "group": "booking-linear-search-method",
     "lesson": 63,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Linear search and first matches",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -643,8 +698,19 @@
     "lesson": 63,
     "phase": "Worked example",
     "title": "Trace the final legal comparison",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Set up",
+      "Index 1",
+      "Index 2",
+      "Index 3",
+      "Index 4",
+      "Read last",
+      "Update",
+      "Test",
+      "Output"
+    ],
+    "steps": 9,
     "originalSteps": [
       1,
       2,
@@ -666,7 +732,7 @@
     "group": "booking-linear-search-method",
     "lesson": 63,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Writing a bounded linear search",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -677,8 +743,18 @@
     "lesson": 64,
     "phase": "Worked example",
     "title": "Complete the first ascending pass",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "Test 1–2",
+      "Swap",
+      "Test 2–3",
+      "Swap",
+      "Test 3–4",
+      "Swap",
+      "End pass 1"
+    ],
+    "steps": 8,
     "originalSteps": [
       1,
       2,
@@ -700,7 +776,7 @@
     "group": "booking-bubble-pass",
     "lesson": 64,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · One bubble sort pass",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -710,7 +786,7 @@
     "group": "booking-bubble-pass",
     "lesson": 64,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · One bubble sort pass",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -721,8 +797,26 @@
     "lesson": 64,
     "phase": "Worked example",
     "title": "Finish sorting [8, 3, 5, 1]",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "Test 1–2",
+      "Swap",
+      "Test 2–3",
+      "Swap",
+      "Test 3–4",
+      "Swap",
+      "End pass 1",
+      "Test 1–2",
+      "Keep",
+      "Test 2–3",
+      "Swap",
+      "End pass 2",
+      "Test 1–2",
+      "Swap",
+      "End pass 3"
+    ],
+    "steps": 16,
     "originalSteps": [
       1,
       2,
@@ -744,7 +838,7 @@
     "group": "booking-bubble-pass",
     "lesson": 64,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Bubble sort bounds and early exit",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -754,7 +848,7 @@
     "group": "booking-bubble-pass",
     "lesson": 64,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Bubble sort bounds and early exit",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -765,8 +859,21 @@
     "lesson": 64,
     "phase": "Worked example",
     "title": "Preserve each sensor’s recorded speed",
-    "kind": "sequence",
-    "steps": 6,
+    "kind": "walk",
+    "labels": [
+      "Arrival order",
+      "Compare 1–2",
+      "Swap rows",
+      "Compare 2–3",
+      "Swap rows",
+      "Shorten",
+      "Check 1–2",
+      "Stop",
+      "Outer loop",
+      "Swap columns",
+      "Finish"
+    ],
+    "steps": 11,
     "originalSteps": [
       1,
       2,
@@ -791,7 +898,7 @@
     "group": "booking-bubble-pass",
     "lesson": 64,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Keeping paired data together when sorting",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -801,7 +908,7 @@
     "group": "booking-bubble-pass",
     "lesson": 64,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Keeping paired data together when sorting",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -838,7 +945,7 @@
     "group": "booking-file-persistence",
     "lesson": 65,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Why use a text file?",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -848,7 +955,7 @@
     "group": "booking-file-persistence",
     "lesson": 65,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Why use a text file?",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -886,7 +993,7 @@
     "group": "booking-file-persistence",
     "lesson": 65,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · WRITE and APPEND modes",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -896,7 +1003,7 @@
     "group": "booking-file-persistence",
     "lesson": 65,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · WRITE and APPEND modes",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -934,7 +1041,7 @@
     "group": "booking-file-read-eof",
     "lesson": 65,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Reading lines until EOF",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -944,7 +1051,7 @@
     "group": "booking-file-read-eof",
     "lesson": 65,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Reading lines until EOF",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -974,8 +1081,20 @@
     "lesson": 65,
     "phase": "Worked example",
     "title": "Locate a destructive mode mistake",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Before",
+      "Reopen",
+      "Write Cy",
+      "Close",
+      "Read mode",
+      "Read 1",
+      "Read 2",
+      "Read 3",
+      "Read 4",
+      "Close and report"
+    ],
+    "steps": 10,
     "originalSteps": [
       1,
       2,
@@ -997,7 +1116,7 @@
     "group": "booking-file-read-eof",
     "lesson": 65,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Verifying saved data",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1032,8 +1151,23 @@
     "lesson": 65,
     "phase": "Worked example",
     "title": "Trace six input lines into two output lines",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Open",
+      "Check EOF",
+      "Name",
+      "Subject",
+      "Room",
+      "Write",
+      "Check EOF",
+      "Name",
+      "Subject",
+      "Room",
+      "Write",
+      "EOF",
+      "Close"
+    ],
+    "steps": 13,
     "originalSteps": [
       1,
       2,
@@ -1055,7 +1189,7 @@
     "group": "booking-file-read-eof",
     "lesson": 65,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Reading records and writing a new format",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1065,9 +1199,20 @@
     "group": "booking-adt-contract",
     "lesson": 66,
     "phase": "Explore",
-    "title": "Specify data and permitted operations",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "One set of data, two rules",
+    "kind": "walk",
+    "labels": [
+      "Define",
+      "Add A",
+      "Add B",
+      "Add C",
+      "Try D",
+      "Remove",
+      "Remove",
+      "Remove",
+      "Try again"
+    ],
+    "steps": 9,
     "originalSteps": [
       1,
       2,
@@ -1089,7 +1234,7 @@
     "group": "booking-adt-contract",
     "lesson": 66,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Abstract data types",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1109,7 +1254,7 @@
     "group": "booking-adt-contract",
     "lesson": 66,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · ADT behaviour and array implementation",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1134,8 +1279,19 @@
     "lesson": 67,
     "phase": "Worked example",
     "title": "Push, pop and add another action",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Empty",
+      "Push A",
+      "Push B",
+      "Push C",
+      "Pop",
+      "Push D",
+      "Pop",
+      "Pop",
+      "Pop"
+    ],
+    "steps": 9,
     "originalSteps": [
       1,
       2,
@@ -1157,7 +1313,7 @@
     "group": "booking-stack-behaviour",
     "lesson": 67,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Stack operations and LIFO",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1167,7 +1323,7 @@
     "group": "booking-stack-behaviour",
     "lesson": 67,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Stack operations and LIFO",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1196,7 +1352,7 @@
     "group": "booking-stack-behaviour",
     "lesson": 67,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · An array-backed stack and Top",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1232,7 +1388,7 @@
     "group": "booking-queue-behaviour",
     "lesson": 68,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Queue operations and FIFO",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1242,7 +1398,7 @@
     "group": "booking-queue-behaviour",
     "lesson": 68,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Queue operations and FIFO",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1262,7 +1418,7 @@
     "group": "booking-queue-behaviour",
     "lesson": 68,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Circular queues and wrap-around",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1272,7 +1428,7 @@
     "group": "booking-queue-behaviour",
     "lesson": 68,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Circular queues and wrap-around",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1296,9 +1452,17 @@
     "group": "booking-queue-behaviour",
     "lesson": 68,
     "phase": "Worked example",
-    "title": "Read a wrapped queue with old values",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Follow a queue across index zero",
+    "kind": "walk",
+    "labels": [
+      "Inspect",
+      "Read 4",
+      "Read 0",
+      "Read 1",
+      "Edit",
+      "Dequeue"
+    ],
+    "steps": 6,
     "originalSteps": [
       1,
       2,
@@ -1320,7 +1484,7 @@
     "group": "booking-queue-behaviour",
     "lesson": 68,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Queue edits and failed operations",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1345,8 +1509,14 @@
     "lesson": 69,
     "phase": "Worked example",
     "title": "Read the programme in logical order",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "First node",
+      "Second node",
+      "Third node"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -1368,7 +1538,7 @@
     "group": "booking-linked-nodes",
     "lesson": 69,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Linked list nodes and traversal",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1378,7 +1548,7 @@
     "group": "booking-linked-nodes",
     "lesson": 69,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Linked list nodes and traversal",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1404,8 +1574,14 @@
     "lesson": 69,
     "phase": "Worked example",
     "title": "Preserve the successor during insertion",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Before",
+      "Store",
+      "Save successor",
+      "Connect"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -1427,7 +1603,7 @@
     "group": "booking-linked-nodes",
     "lesson": 69,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Editing, inserting and deleting linked nodes",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1437,7 +1613,7 @@
     "group": "booking-linked-nodes",
     "lesson": 69,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Editing, inserting and deleting linked nodes",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1457,7 +1633,7 @@
     "group": "booking-linked-nodes",
     "lesson": 69,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Head, tail and empty-list cases",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1467,7 +1643,7 @@
     "group": "booking-linked-nodes",
     "lesson": 69,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Head, tail and empty-list cases",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1491,9 +1667,24 @@
     "group": "booking-implementation-guards",
     "lesson": 70,
     "phase": "Worked example",
-    "title": "Test the two boundaries of a five-cell stack",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Test both boundaries of a stack",
+    "kind": "walk",
+    "labels": [
+      "Empty",
+      "Push A",
+      "Push B",
+      "Push C",
+      "Push D",
+      "Push E",
+      "Push F",
+      "Pop",
+      "Pop",
+      "Pop",
+      "Pop",
+      "Pop",
+      "Pop"
+    ],
+    "steps": 13,
     "originalSteps": [
       1,
       2,
@@ -1515,7 +1706,7 @@
     "group": "booking-implementation-guards",
     "lesson": 70,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Overflow, underflow and safe updates",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1525,7 +1716,7 @@
     "group": "booking-implementation-guards",
     "lesson": 70,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Overflow, underflow and safe updates",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1535,9 +1726,20 @@
     "group": "booking-implementation-guards",
     "lesson": 70,
     "phase": "Worked example",
-    "title": "Insert Break after Workshop and then remove it",
-    "kind": "sequence",
-    "steps": 4,
+    "title": "Insert Break and return its slot",
+    "kind": "walk",
+    "labels": [
+      "Before",
+      "Reserve",
+      "Advance",
+      "Store",
+      "Save successor",
+      "Connect",
+      "Bypass",
+      "Restore link",
+      "Release"
+    ],
+    "steps": 9,
     "originalSteps": [
       1,
       2,
@@ -1560,7 +1762,7 @@
     "group": "booking-implementation-guards",
     "lesson": 70,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Active and free lists in one array",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1570,7 +1772,7 @@
     "group": "booking-implementation-guards",
     "lesson": 70,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Active and free lists in one array",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1600,8 +1802,20 @@
     "lesson": 71,
     "phase": "Worked example",
     "title": "Interpret one updated field",
-    "kind": "sequence",
-    "steps": 3,
+    "kind": "walk",
+    "labels": [
+      "Empty",
+      "Read Mina",
+      "Set Paid",
+      "Read Jo",
+      "Set Paid",
+      "Payment",
+      "Output 1",
+      "Output 2",
+      "Output 3",
+      "Output 4"
+    ],
+    "steps": 10,
     "originalSteps": [
       1,
       2,
@@ -1623,7 +1837,7 @@
     "group": "booking-combine-indexed",
     "lesson": 71,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Arrays of records and grids",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1633,7 +1847,7 @@
     "group": "booking-combine-indexed",
     "lesson": 71,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Arrays of records and grids",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1643,9 +1857,24 @@
     "group": "booking-combine-indexed",
     "lesson": 71,
     "phase": "Explore",
-    "title": "Choose and combine FIFO, LIFO and linked order",
-    "kind": "sequence",
-    "steps": 5,
+    "title": "Choose and combine access rules",
+    "kind": "walk",
+    "labels": [
+      "Rules",
+      "Pop",
+      "Enqueue",
+      "Pop",
+      "Enqueue",
+      "Pop",
+      "Enqueue",
+      "Dequeue",
+      "Push",
+      "Dequeue",
+      "Push",
+      "Dequeue",
+      "Push"
+    ],
+    "steps": 13,
     "originalSteps": [
       1,
       2,
@@ -1669,7 +1898,7 @@
     "group": "booking-combine-indexed",
     "lesson": 71,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Choosing an ADT by access order",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1679,7 +1908,7 @@
     "group": "booking-combine-indexed",
     "lesson": 71,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Choosing an ADT by access order",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1705,8 +1934,16 @@
     "lesson": 71,
     "phase": "Worked example",
     "title": "Undo two different successful changes",
-    "kind": "sequence",
-    "steps": 4,
+    "kind": "walk",
+    "labels": [
+      "Seats",
+      "Book Mina",
+      "Queue Jo",
+      "Repeat Jo",
+      "Undo once",
+      "Undo twice"
+    ],
+    "steps": 6,
     "originalSteps": [
       1,
       2,
@@ -1729,7 +1966,7 @@
     "group": "booking-combine-indexed",
     "lesson": 71,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Consistent updates across structures",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1739,8 +1976,140 @@
     "group": "booking-combine-indexed",
     "lesson": 71,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Consistent updates across structures",
     "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-record-fields--experiment--lab",
+    "group": "booking-record-definition",
+    "lesson": 59,
+    "phase": "Try it",
+    "title": "Reading and changing record fields",
+    "kind": "experiment",
+    "from": "booking-record-fields--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-array-bounds--experiment--lab",
+    "group": "booking-array-elements",
+    "lesson": 60,
+    "phase": "Try it",
+    "title": "Inclusive array bounds",
+    "kind": "experiment",
+    "from": "booking-array-bounds--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-array-traversal--experiment--lab",
+    "group": "booking-one-dimensional-choice",
+    "lesson": 61,
+    "phase": "Try it",
+    "title": "Forward and reverse traversal",
+    "kind": "experiment",
+    "from": "booking-array-traversal--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-nested-traversal--experiment--lab",
+    "group": "booking-two-dimensional-choice",
+    "lesson": 62,
+    "phase": "Try it",
+    "title": "Nested loops through a grid",
+    "kind": "experiment",
+    "from": "booking-nested-traversal--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-linear-search-code--experiment--lab",
+    "group": "booking-linear-search-method",
+    "lesson": 63,
+    "phase": "Try it",
+    "title": "Writing a bounded linear search",
+    "kind": "experiment",
+    "from": "booking-linear-search-code--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-bubble-complete--experiment--lab",
+    "group": "booking-bubble-pass",
+    "lesson": 64,
+    "phase": "Try it",
+    "title": "Bubble sort bounds and early exit",
+    "kind": "experiment",
+    "from": "booking-bubble-complete--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-file-round-trip--experiment--lab",
+    "group": "booking-file-read-eof",
+    "lesson": 65,
+    "phase": "Try it",
+    "title": "Verifying saved data",
+    "kind": "experiment",
+    "from": "booking-file-round-trip--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-stack-array--experiment--lab",
+    "group": "booking-stack-behaviour",
+    "lesson": 67,
+    "phase": "Try it",
+    "title": "An array-backed stack and Top",
+    "kind": "experiment",
+    "from": "booking-stack-array--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-queue-circular-array--experiment--lab",
+    "group": "booking-queue-behaviour",
+    "lesson": 68,
+    "phase": "Try it",
+    "title": "Circular queues and wrap-around",
+    "kind": "experiment",
+    "from": "booking-queue-circular-array--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-linked-middle-operations--experiment--lab",
+    "group": "booking-linked-nodes",
+    "lesson": 69,
+    "phase": "Try it",
+    "title": "Editing, inserting and deleting linked nodes",
+    "kind": "experiment",
+    "from": "booking-linked-middle-operations--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-linked-free-list--experiment--lab",
+    "group": "booking-implementation-guards",
+    "lesson": 70,
+    "phase": "Try it",
+    "title": "Active and free lists in one array",
+    "kind": "experiment",
+    "from": "booking-linked-free-list--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "booking-complete-outcome--experiment--lab",
+    "group": "booking-combine-indexed",
+    "lesson": 71,
+    "phase": "Try it",
+    "title": "Consistent updates across structures",
+    "kind": "experiment",
+    "from": "booking-complete-outcome--experiment",
     "steps": 1,
     "originalSteps": []
   }

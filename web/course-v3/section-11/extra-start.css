@@ -1,0 +1,11 @@
+.xs11-stub{position:relative;display:grid;grid-template-columns:auto auto;align-items:center;gap:.65em;padding:1.2em;background:#f0e5c0;color:#45391e;font-family:var(--mono);box-shadow:1px 3px 7px #41311915}
+.xs11-stub strong{font-size:1.8em;letter-spacing:.08em}
+.xs11-stub :nth-child(2n){border-left:2px dashed #b8a67d;padding-left:12px}
+.xs11-time,.xs11-dots span{display:flex;gap:.7em}
+.xs11-dial{flex:1;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ink) var(--fill),#dce3d7 0);display:grid;place-items:center}
+.xs11-dial b{width:76%;aspect-ratio:1;display:grid;place-items:center;background:var(--paper);border-radius:50%;font:600 1.4em var(--mono)}
+.xs11-dots{display:grid;gap:.5em}
+.xs11-dots span{border-bottom:1px dashed var(--line);padding:.2em 0 .6em}
+.xs11-dots i{width:1.25em;aspect-ratio:1;background:var(--teal);border-radius:50%}
+.xs11-dots span:last-child i{background:var(--rust)}
+@media(max-width:810px){.xs11 .x11-code{font-size:14px}.xs11-stub{padding:.75em}.xs11-stub strong{font-size:1.45em}}

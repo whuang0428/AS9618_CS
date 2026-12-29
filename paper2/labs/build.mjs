@@ -31,8 +31,8 @@ export function labHTML(n, {lab, labConfig = {}}) {
 const source = name => readFile(new URL(name, import.meta.url), 'utf8');
 export async function writeLabs(n, dir) {
   if (![9,10,11,12].includes(Number(n))) throw new RangeError('Invalid lab chapter ' + n);
-  const scripts = await Promise.all([n + '/models.js', n + '/controller.js', ...(n===12?['12/lifecycle.js','12/workshop.js']:[]), 'navigation.js'].map(source));
-  const styles = await Promise.all(['common.css', n + '/view.css', ...(n===12?['12/lifecycle.css','12/workshop.css']:[])].map(source));
+  const scripts = await Promise.all([n + '/models.js', n + '/controller.js', 'navigation.js'].map(source));
+  const styles = await Promise.all(['common.css', n + '/view.css'].map(source));
   await Promise.all([
     writeFile(join(dir, 'labs.js'), scripts.join('\n;\n')),
     writeFile(join(dir, 'labs.css'), styles.join('\n'))

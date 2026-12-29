@@ -1,0 +1,76 @@
+.lp11>section,.lp11 .x11-table {min-width:0}
+.lp11 .x11-pick button {padding-inline:.62em}
+.lp11 .x11-table {font-variant-numeric:tabular-nums}
+.lp11 .x11-table td,.lp11 .x11-table th {padding:.38em .56em}
+.lp11 .x11-table td {font-family:var(--mono)}
+.lp11 .lp11-read {display:flex;align-items:baseline;justify-content:space-between;gap:.7em;border-bottom:1px solid #abc1b9;padding:.23em 0;line-height:1.28}
+.lp11 .lp11-read small,.lp11 .lp11-stream b {font-size:.86em;color:var(--muted);font-weight:560;margin:0}
+.lp11 .lp11-read samp {font:680 1.14em/1.3 var(--mono);color:var(--pine);white-space:pre-wrap;text-align:right}
+.lp11 .lp11-stream {display:flex;gap:.36em;align-items:center}
+.lp11 .lp11-stream b {margin-right:auto}
+.lp11 .lp11-stream span {font:630 1.04em/1.8 var(--mono);text-align:center;min-width:2em;padding:0 .24em;border-bottom:2px solid #bdc9bf}
+.lp11 .lp11-stream .past {color:#65776e;text-decoration:line-through}
+.lp11 .lp11-stream .here {background:#fbe1a9;border-color:var(--rust)}
+.lp11 .lp11-graphic {display:block;width:100%;max-height:32vh;height:auto;font-family:Arial,sans-serif}
+.lp11 .lp11-flow {max-height:min(61vh,44vw);margin-inline:auto}
+.lp11 .lp11-theatre {display:block;width:min(100%,22em);margin-inline:auto}
+.lp11 .lp11-theatre figcaption {position:relative;font-size:.75em;color:var(--muted);font-weight:640;letter-spacing:.24em;border-top:4px double #557669;text-align:center;margin:0 0 .56em 2.65em;padding:7px 0 0}
+.lp11 .lp11-theatre>div {display:grid;align-items:center;justify-items:center;gap:.6em .5em}
+.lp11 .lp11-theatre b {font:620 .86em var(--mono);color:var(--muted)}
+.lp11-chair {display:grid;place-items:center;position:relative;width:3.3em;height:2.5em;border:2px solid #7e978b;border-radius:28% 28% 7px 7px;background:#edf1e7;color:#385e55;font:600 1.07em var(--mono);box-shadow:inset 0 -5px #cedacf,0 .07em .08em #57736222}
+/* The armrests are painted outside the seat without extending its layout bounds. */
+.lp11-chair::before,.lp11-chair::after {content:"";position:absolute;bottom:calc(.06em + 1.5px);height:1.21em;width:.36em;border-radius:3.5px;box-shadow:var(--arm) 0 #e0eadf,var(--arm) 0 0 1.5px #739587}
+.lp11-chair::before {left:1.5px;--arm:-.27em}
+.lp11-chair::after {right:1.5px;--arm:.27em}
+.lp11-chair.done {background:var(--pine);color:white;border-color:var(--pine);box-shadow:inset 0 -5px #437163}
+.lp11-chair.here {background:#fbe1a9;color:#532c13;border-color:var(--rust);box-shadow:inset 0 -5px #ecbe7b}
+.lp11 .lp11-flags,.lp11 .lp11-array {display:flex;align-items:stretch;font-family:var(--mono);text-align:center;gap:.18em}
+.lp11 .lp11-flags>div,.lp11 .lp11-array>div {flex:1}
+.lp11 .lp11-flags small,.lp11 .lp11-array small {color:var(--muted);margin:0 auto .22em;font-size:.87em;font-weight:580}
+.lp11 .lp11-flags b,.lp11 .lp11-array b {display:block;background:#e3ece3;border:1px solid #a3bcb1;padding:.3em 0;font-weight:650}
+.lp11 .lp11-array b {padding:.55em 0;font-size:1.16em}
+.lp11 .lp11-flags .yes b {background:var(--pine);color:white}
+.lp11 .lp11-flags .here b,.lp11 .lp11-array .here b {background:#fbe1a9;color:#4d2a0c;border-color:var(--rust);box-shadow:inset 0 -3px var(--rust)}
+.lp11 .lp11-rack {display:grid;grid-template-columns:repeat(6,1fr);gap:.3em}
+.lp11 .lp11-rack span {border:1px solid #91aea0;color:#395f54;background:#f1f3ea;border-radius:5px;padding:.8em .12em;text-align:center;font:580 1em var(--mono);box-shadow:inset 0 4px #cbdacc}
+.lp11 .lp11-rack .used {background:var(--pine);color:white;box-shadow:inset 0 4px #54796f}
+.lp11 .lp11-paper {background:white;border:1px solid #b7ccc0;border-radius:4px;box-shadow:4px 5px 0 #e3e9dd;padding:1em;min-height:7em;color:var(--muted);font:500 .92em var(--mono)}
+.lp11 .lp11-paper figcaption {font-weight:640;color:var(--pine);border-bottom:1px solid #b7ccc0;padding-bottom:.5em;margin-bottom:.44em}
+.lp11 .lp11-plan {list-style:none;padding:0;margin-inline:0}
+.lp11 .lp11-plan li {padding:.34em .52em;border-left:3px solid transparent}
+.lp11 .lp11-plan li:nth-child(3) {margin-left:1.4em;border-color:#aac2b7}
+.lp11 .lp11-plan li:nth-child(4) {margin-left:2.8em;border-color:#aac2b7}
+.lp11 .lp11-plan li.now {background:#fbe1a9;border-color:var(--rust)}
+@media(min-width:811px) and (max-width:1024px) {
+  .lp11 {gap:18px}
+  .lp11 .x11-code {font-size:14px}
+  .lp11 .x11-pick button {font-size:15px;padding-inline:.49em}
+  .lp11 .lp11-read samp {font-size:1em}
+  .lp11 .x11-table td,.lp11 .x11-table th {padding:.35em .32em}
+}
+@media(max-width:810px) {
+  .lp11 {gap:10px}
+  .lp11 .lp11-read {padding:.19em 0}
+  .lp11 .lp11-read samp {font-size:.99em}
+  .lp11 .x11-table td,.lp11 .x11-table th {padding:.3em .42em}
+  .lp11 .x11-pick button {font-size:14px;padding-inline:.52em}
+  .lp11 .lp11-theatre {max-width:300px;font-size:.89em}
+  .lp11 .lp11-theatre>div {gap:.38em .48em}
+  .lp11 .lp11-theatre figcaption {margin-bottom:.24em}
+  .lp11 .lp11-chair {height:2.18em;width:2.84em}
+  .lp11 .lp11-flow {max-height:35vh}
+  .lp11-design .lp11-flow {max-height:29.5vh}
+  .lp11-design .x11-code {font-size:13px;line-height:1.25}
+  .lp11-design .x11-code code {padding-block:0}
+  .lp11 .x11-ask,.lp11 .x11-lead {font-size:.96em}
+  .lp11 .x11-note {font-size:.89em}
+  .lp11 .lp11-plan li {padding-block:.2em}
+  .lp11-twins .x11-table td {font:550 14px/1.15 system-ui,sans-serif}
+}
+@media(max-height:750px) and (max-width:810px){
+  .lp11-design .lp11-flow {max-height:26vh}
+}
+@media print {
+ .lp11 .lp11-flow {max-height:12cm}
+ .lp11 .lp11-chair,.lp11 .lp11-flags b {print-color-adjust:exact}
+}

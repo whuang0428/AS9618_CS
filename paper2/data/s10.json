@@ -5641,7 +5641,7 @@
             "3(b): The separator is suitable because it does not appear in the information items in this file design."
           ],
           "marking": [
-            "Part (a) has six marks for the missing operations, not one mark for each of nine steps. The given READ steps and closing step still matter to the complete algorithm. Part (b) gives one mark for distinguishing the separator from the data."
+            "Part (a) has six marks for the missing operations, not one mark for each of nine steps. Complete all three reads for one mark. Step 9 already closes both files. Part (b) gives one mark for distinguishing the separator from the data."
           ],
           "mistakes": [
             "Opening NewFile.txt in WRITE inside the loop can overwrite earlier records. This question assumes valid records; a production implementation would also check EOF before attempting to read the first record of an empty file."

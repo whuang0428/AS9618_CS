@@ -5,28 +5,54 @@
     "lesson": 58,
     "title": "Choosing a data type",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Read the ticket",
+      "Seats",
+      "Unit price",
+      "Row",
+      "Booking ID",
+      "Paid",
+      "Show date"
+    ],
+    "steps": 7,
     "originalSteps": []
   },
   {
     "id": "booking-number-types--literals",
     "group": "booking-number-types",
     "lesson": 58,
-    "title": "Choosing a data type",
+    "title": "Read the quotes before calculating",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Inspect",
+      "'7'",
+      "\"7\"",
+      "6 / 2",
+      "6 > 2",
+      "\"6 > 2\"",
+      "\"09/04/2027\""
+    ],
+    "steps": 7,
     "originalSteps": []
   },
   {
     "id": "booking-declare-and-update",
     "group": "booking-declare-and-update",
     "lesson": 58,
-    "title": "Declarations and storage",
+    "title": "A variable changes in place",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Read",
+      "Declare",
+      "Set",
+      "Evaluate",
+      "Replace",
+      "Display"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -35,18 +61,40 @@
     "lesson": 58,
     "title": "Which variables change?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Declare",
+      "Seats",
+      "Copy",
+      "Increase",
+      "Price",
+      "Multiply",
+      "Compare",
+      "Display"
+    ],
+    "steps": 8,
     "originalSteps": []
   },
   {
     "id": "booking-declare-and-update--save",
     "group": "booking-declare-and-update",
     "lesson": 58,
-    "title": "What should still be available tomorrow?",
+    "title": "What survives shutdown?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "Mina",
+      "Jo",
+      "Sam",
+      "First name",
+      "Second name",
+      "Third name",
+      "Finish",
+      "Shut down",
+      "Reopen"
+    ],
+    "steps": 10,
     "originalSteps": []
   },
   {
@@ -63,24 +111,37 @@
     "id": "booking-record-definition",
     "group": "booking-record-definition",
     "lesson": 59,
-    "title": "Records and fields",
+    "title": "One record, three fields",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 3,
-    "originalSteps": [
-      1,
-      2,
-      3
-    ]
+    "kind": "walk",
+    "labels": [
+      "Layout",
+      "Declare",
+      "Code",
+      "Seats",
+      "Flag",
+      "Paid",
+      "Copy",
+      "Edit",
+      "Read"
+    ],
+    "steps": 9,
+    "originalSteps": []
   },
   {
     "id": "booking-record-fields--experiment",
     "group": "booking-record-definition",
     "lesson": 59,
     "phase": "Try it",
-    "title": "Reading and changing record fields",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Check the type before changing a field",
+    "kind": "walk",
+    "labels": [
+      "Choose",
+      "Read",
+      "Test",
+      "Result"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -88,7 +149,7 @@
     "group": "booking-record-definition",
     "lesson": 59,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "A roof sensor",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -98,7 +159,7 @@
     "group": "booking-record-definition",
     "lesson": 59,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Watering log",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -117,46 +178,77 @@
     "id": "booking-array-elements",
     "group": "booking-array-elements",
     "lesson": 60,
-    "title": "Array bounds and indices",
+    "title": "Indices, bounds and elements",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Count",
+      "Index",
+      "Read",
+      "Records",
+      "Select",
+      "Write",
+      "Read code"
+    ],
+    "steps": 7,
+    "originalSteps": []
   },
   {
     "id": "booking-array-elements--indirect",
     "group": "booking-array-elements",
     "lesson": 60,
-    "title": "Which element changes?",
+    "title": "Read an index before writing",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Set I",
+      "Read",
+      "Replace I",
+      "Locate",
+      "Write"
+    ],
+    "steps": 5,
+    "originalSteps": []
   },
   {
     "id": "booking-array-bounds--experiment",
     "group": "booking-array-elements",
     "lesson": 60,
     "phase": "Try it",
-    "title": "Inclusive array bounds",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Check the index before access",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Guard",
+      "Read?",
+      "Write?"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
     "id": "booking-one-dimensional-choice",
     "group": "booking-one-dimensional-choice",
     "lesson": 61,
-    "title": "Traverse an array",
+    "title": "Store once, display in reverse",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Read the task",
+      "Input 1",
+      "Input 2",
+      "Input 3",
+      "Input 4",
+      "Input 5",
+      "Reset I",
+      "Output 1",
+      "Output 2",
+      "Output 3",
+      "Output 4",
+      "Output 5",
+      "Finish"
+    ],
+    "steps": 13,
     "originalSteps": []
   },
   {
@@ -165,31 +257,87 @@
     "lesson": 61,
     "title": "From FOR to a flowchart",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Draw on paper",
+      "1 · Start",
+      "1 · Set I",
+      "1 · Test 1",
+      "1 · Input 1",
+      "1 · Update I",
+      "1 · Test 2",
+      "1 · Input 2",
+      "1 · Update I",
+      "1 · Test 3",
+      "1 · Input 3",
+      "1 · Update I",
+      "1 · Test 4",
+      "1 · Input 4",
+      "1 · Update I",
+      "1 · Test 5",
+      "1 · Input 5",
+      "1 · Update I",
+      "1 · Exit test",
+      "1 · Join A",
+      "2 · From A",
+      "2 · Set I",
+      "2 · Test 5",
+      "2 · Output 5",
+      "2 · Update I",
+      "2 · Test 4",
+      "2 · Output 4",
+      "2 · Update I",
+      "2 · Test 3",
+      "2 · Output 3",
+      "2 · Update I",
+      "2 · Test 2",
+      "2 · Output 2",
+      "2 · Update I",
+      "2 · Test 1",
+      "2 · Output 1",
+      "2 · Update I",
+      "2 · Exit test",
+      "2 · End"
+    ],
+    "steps": 39,
+    "originalSteps": []
   },
   {
     "id": "booking-array-traversal--experiment",
     "group": "booking-one-dimensional-choice",
     "lesson": 61,
     "phase": "Try it",
-    "title": "Forward and reverse traversal",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "The same total in either direction",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Visit 1",
+      "Visit 2",
+      "Visit 3",
+      "Visit 4",
+      "Visit 5"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
     "id": "booking-one-dimensional-choice--lookup",
     "group": "booking-one-dimensional-choice",
     "lesson": 61,
-    "title": "Use a value as an index",
+    "title": "Use a score as an index",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Clear flags",
+      "Allow 0",
+      "Allow 2",
+      "Allow 3",
+      "Allow 5",
+      "Input",
+      "Range check",
+      "Result"
+    ],
+    "steps": 8,
     "originalSteps": []
   },
   {
@@ -206,23 +354,42 @@
     "id": "booking-count-matches",
     "group": "booking-count-matches",
     "lesson": 61,
-    "title": "Counting matches and finding a maximum",
+    "title": "Count items, add values or keep an index",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Visit 1",
+      "Visit 2",
+      "Visit 3",
+      "Visit 4",
+      "Visit 5",
+      "Change task",
+      "Set Best",
+      "Compare 2",
+      "Compare 3",
+      "Compare 4",
+      "Display"
+    ],
+    "steps": 12,
+    "originalSteps": []
   },
   {
     "id": "booking-count-matches--conditions",
     "group": "booking-count-matches",
     "lesson": 61,
-    "title": "Test the position and the value",
+    "title": "Test both position and value",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Visit 1",
+      "Visit 2",
+      "Visit 3",
+      "Visit 4",
+      "Visit 5"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -231,8 +398,15 @@
     "lesson": 61,
     "title": "First or last minimum?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Set Best",
+      "Compare 2",
+      "Compare 3",
+      "Compare rules"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -240,7 +414,7 @@
     "group": "booking-count-matches",
     "lesson": 61,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "The fastest time",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -251,8 +425,15 @@
     "lesson": 62,
     "title": "Two-dimensional arrays",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Choose a seat",
+      "Row",
+      "Column",
+      "Reserve",
+      "Reverse indices"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -261,8 +442,24 @@
     "lesson": 62,
     "phase": "Try it",
     "title": "Nested loops through a grid",
-    "kind": "experiment",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "Read [1, 1]",
+      "Add [1, 1]",
+      "Read [1, 2]",
+      "Add [1, 2]",
+      "Read [1, 3]",
+      "Add [1, 3]",
+      "Read [2, 1]",
+      "Add [2, 1]",
+      "Read [2, 2]",
+      "Add [2, 2]",
+      "Read [2, 3]",
+      "Add [2, 3]",
+      "Check totals"
+    ],
+    "steps": 14,
     "originalSteps": []
   },
   {
@@ -271,8 +468,15 @@
     "lesson": 62,
     "title": "Count cells from the bounds",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Two ranges",
+      "Rows",
+      "Columns",
+      "Multiply",
+      "Declare"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -280,17 +484,22 @@
     "group": "booking-two-dimensional-choice",
     "lesson": 62,
     "title": "Two indices, two totals",
-    "phase": "From brief to code · Two indices, two totals",
-    "kind": "construction",
-    "steps": 6,
-    "originalSteps": [
-      1,
-      2,
-      3,
-      3,
-      4,
-      5
-    ]
+    "phase": "Paper 2 · Section 10",
+    "kind": "walk",
+    "labels": [
+      "Read",
+      "Write on paper",
+      "Reset",
+      "Add",
+      "Row 1",
+      "Start row 2",
+      "First cell",
+      "Finish",
+      "Extra rule",
+      "Test the rule"
+    ],
+    "steps": 10,
+    "originalSteps": []
   },
   {
     "id": "booking-two-dimensional-choice--row",
@@ -298,12 +507,25 @@
     "lesson": 62,
     "title": "Count rows or count cells?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Rows",
+      "Row 1",
+      "Row 2",
+      "Row 3",
+      "Columns",
+      "Test 6",
+      "Test 13",
+      "Test 18",
+      "Mean",
+      "Reset",
+      "Test 2",
+      "Test 6",
+      "Test 8",
+      "Guard"
+    ],
+    "steps": 14,
+    "originalSteps": []
   },
   {
     "id": "e077",
@@ -331,8 +553,16 @@
     "lesson": 63,
     "title": "Linear search",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Target",
+      "Compare 1",
+      "Compare 2",
+      "Return",
+      "Sorted data",
+      "Discard"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -340,36 +570,56 @@
     "group": "booking-linear-search-method",
     "lesson": 63,
     "phase": "Try it",
-    "title": "Writing a bounded linear search",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "A bounded linear search",
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "Test 1",
+      "Read 1",
+      "Advance",
+      "Test 2",
+      "Read 2",
+      "Save index",
+      "Stop",
+      "Output"
+    ],
+    "steps": 9,
     "originalSteps": []
   },
   {
     "id": "booking-linear-search-method--search",
     "group": "booking-linear-search-method",
     "lesson": 63,
-    "title": "Find the first match",
-    "phase": "From brief to code · Find the first match",
-    "kind": "construction",
+    "title": "Write a first-match search",
+    "phase": "Paper 2 · Section 10",
+    "kind": "walk",
+    "labels": [
+      "Plan",
+      "Write test",
+      "Check test",
+      "Write branches",
+      "Check branches",
+      "Test cases"
+    ],
     "steps": 6,
-    "originalSteps": [
-      1,
-      2,
-      2,
-      3,
-      3,
-      4
-    ]
+    "originalSteps": []
   },
   {
     "id": "booking-linear-search-method--first",
     "group": "booking-linear-search-method",
     "lesson": 63,
-    "title": "Remembering a match or stopping early?",
+    "title": "Remember a match or stop early?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Two loops",
+      "Index 1",
+      "Index 2",
+      "Index 3",
+      "Index 4",
+      "Return"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -386,10 +636,20 @@
     "id": "booking-bubble-pass",
     "group": "booking-bubble-pass",
     "lesson": 64,
-    "title": "Bubble sort",
+    "title": "One bubble sort pass",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "Compare 1–2",
+      "Swap",
+      "Compare 2–3",
+      "Keep",
+      "Compare 3–4",
+      "Swap",
+      "Shorten"
+    ],
+    "steps": 8,
     "originalSteps": []
   },
   {
@@ -398,18 +658,31 @@
     "lesson": 64,
     "title": "How does one swap work?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Read",
+      "Save",
+      "Copy",
+      "Restore"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
     "id": "booking-bubble-pass--flags",
     "group": "booking-bubble-pass",
     "lesson": 64,
-    "title": "What does the flag mean?",
+    "title": "Did this pass change anything?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Reset",
+      "Pair 1–2",
+      "Pair 2–3",
+      "Pair 3–4",
+      "Test"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -417,29 +690,62 @@
     "group": "booking-bubble-pass",
     "lesson": 64,
     "phase": "Try it",
-    "title": "Bubble sort bounds and early exit",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Shrinking the bubble sort range",
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "Pass 1",
+      "Compare 1–2",
+      "Swap",
+      "Compare 2–3",
+      "Keep",
+      "Compare 3–4",
+      "Swap",
+      "Shorten",
+      "Pass 2",
+      "Compare 1–2",
+      "Keep",
+      "Compare 2–3",
+      "Swap",
+      "Shorten",
+      "Pass 3",
+      "Compare 1–2",
+      "Swap",
+      "Shorten",
+      "Stop"
+    ],
+    "steps": 20,
     "originalSteps": []
   },
   {
     "id": "booking-bubble-pass--bubble",
     "group": "booking-bubble-pass",
     "lesson": 64,
-    "title": "An efficient bubble sort of paired rows",
-    "phase": "From brief to code · An efficient bubble sort of paired rows",
-    "kind": "construction",
-    "steps": 8,
-    "originalSteps": [
-      1,
-      2,
-      3,
-      3,
-      4,
-      4,
-      5,
-      6
-    ]
+    "title": "Sort both columns together",
+    "phase": "Paper 2 · Section 10",
+    "kind": "walk",
+    "labels": [
+      "Global array",
+      "Loop bounds",
+      "Write swap",
+      "Check swap",
+      "Save time",
+      "Copy time",
+      "Restore time",
+      "Save bib",
+      "Copy bib",
+      "Restore bib",
+      "Record swap",
+      "Write control",
+      "Check control",
+      "Whole procedure",
+      "Pass 1",
+      "Pass 2",
+      "Pass 3",
+      "Early exit"
+    ],
+    "steps": 18,
+    "originalSteps": []
   },
   {
     "id": "e079b",
@@ -455,65 +761,116 @@
     "id": "booking-file-persistence",
     "group": "booking-file-persistence",
     "lesson": 65,
-    "title": "Text files and persistence",
+    "title": "What survives a restart?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Choose a mode",
+      "Open",
+      "Use the file",
+      "Close",
+      "Restart"
+    ],
+    "steps": 5,
+    "originalSteps": []
   },
   {
     "id": "booking-file-read-eof",
     "group": "booking-file-read-eof",
     "lesson": 65,
-    "title": "Read, transform and write",
+    "title": "A blank line or the end of the file?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 3,
-    "originalSteps": [
-      1,
-      2,
-      3
-    ]
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Open",
+      "Test EOF",
+      "Read 1",
+      "Output 1",
+      "Test EOF",
+      "Read 2",
+      "Output 2",
+      "Test EOF",
+      "Read 3",
+      "Output 3",
+      "Test EOF",
+      "Close"
+    ],
+    "steps": 13,
+    "originalSteps": []
   },
   {
     "id": "booking-file-round-trip--experiment",
     "group": "booking-file-read-eof",
     "lesson": 65,
     "phase": "Try it",
-    "title": "Verifying saved data",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Copy a file between two desks",
+    "kind": "walk",
+    "labels": [
+      "Connect",
+      "Send 1",
+      "Save 1",
+      "Send 2",
+      "Save 2",
+      "Send 3",
+      "Save 3",
+      "Send marker",
+      "Close both"
+    ],
+    "steps": 9,
     "originalSteps": []
   },
   {
     "id": "booking-file-read-eof--record",
     "group": "booking-file-read-eof",
     "lesson": 65,
-    "title": "One record, several lines",
+    "title": "Two lines for one booking",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Count records",
+      "Next name",
+      "Read name",
+      "Check seat",
+      "Read seat",
+      "Display",
+      "Next name",
+      "Read name",
+      "Check seat",
+      "Report",
+      "Stop"
+    ],
+    "steps": 11,
     "originalSteps": []
   },
   {
     "id": "booking-file-read-eof--files",
     "group": "booking-file-read-eof",
     "lesson": 65,
-    "title": "Read two lines, write one record",
-    "phase": "From brief to code · Read two lines, write one record",
-    "kind": "construction",
-    "steps": 6,
-    "originalSteps": [
-      1,
-      2,
-      2,
-      3,
-      3,
-      4
-    ]
+    "title": "Build a delivery file",
+    "phase": "Paper 2 · Section 10",
+    "kind": "walk",
+    "labels": [
+      "Brief",
+      "Write modes",
+      "Write body",
+      "Check code",
+      "Open input",
+      "Open output",
+      "Test EOF",
+      "Street",
+      "Postcode",
+      "Write pair",
+      "Test EOF",
+      "Street",
+      "Postcode",
+      "Write pair",
+      "Exit",
+      "Close input",
+      "Close output"
+    ],
+    "steps": 17,
+    "originalSteps": []
   },
   {
     "id": "e080",
@@ -529,20 +886,36 @@
     "id": "booking-adt-contract",
     "group": "booking-adt-contract",
     "lesson": 66,
-    "title": "Abstract data types",
+    "title": "Same items, different operations",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Choose a rule",
+      "Add A",
+      "Add B",
+      "Predict",
+      "Remove",
+      "Compare"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
     "id": "booking-adt-contract--active",
     "group": "booking-adt-contract",
     "lesson": 66,
-    "title": "Stored values and active items",
+    "title": "Occupied cells and active items",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Locate Top",
+      "Pop E",
+      "Pop D",
+      "Pop C",
+      "Predict reuse",
+      "Push X"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -550,7 +923,7 @@
     "group": "booking-adt-contract",
     "lesson": 66,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "A clinic waiting list",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -561,22 +934,38 @@
     "lesson": 67,
     "title": "Stack operations",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 3,
-    "originalSteps": [
-      1,
-      2,
-      3
-    ]
+    "kind": "walk",
+    "labels": [
+      "Empty",
+      "Check space",
+      "Move Top",
+      "Write A",
+      "Check space",
+      "Move Top",
+      "Write B",
+      "Check Pop",
+      "Read B",
+      "Release slot"
+    ],
+    "steps": 10,
+    "originalSteps": []
   },
   {
     "id": "booking-stack-array--experiment",
     "group": "booking-stack-behaviour",
     "lesson": 67,
     "phase": "Try it",
-    "title": "An array-backed stack and Top",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "What survives a rejected operation?",
+    "kind": "walk",
+    "labels": [
+      "Reset",
+      "Push A",
+      "Push B",
+      "Pop",
+      "Pop",
+      "Pop"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -585,8 +974,17 @@
     "lesson": 67,
     "title": "What does the stack pointer mark?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Compare",
+      "First action",
+      "Complete push",
+      "Begin pop",
+      "Return C",
+      "Pop B",
+      "Pop A"
+    ],
+    "steps": 7,
     "originalSteps": []
   },
   {
@@ -605,22 +1003,42 @@
     "lesson": 68,
     "title": "Circular queues",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 3,
-    "originalSteps": [
-      1,
-      2,
-      3
-    ]
+    "kind": "walk",
+    "labels": [
+      "Service order",
+      "Check space",
+      "Move Rear",
+      "Write C",
+      "Count C",
+      "Check queue",
+      "Read A",
+      "Move Front",
+      "Release A",
+      "Edit B"
+    ],
+    "steps": 10,
+    "originalSteps": []
   },
   {
     "id": "booking-queue-circular-array--experiment",
     "group": "booking-queue-behaviour",
     "lesson": 68,
     "phase": "Try it",
-    "title": "Circular queues and wrap-around",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "When does Rear wrap?",
+    "kind": "walk",
+    "labels": [
+      "Empty",
+      "Add A",
+      "Add B",
+      "Add C",
+      "Add D",
+      "Add E",
+      "Dequeue",
+      "Dequeue",
+      "Add F",
+      "Add G"
+    ],
+    "steps": 10,
     "originalSteps": []
   },
   {
@@ -628,7 +1046,7 @@
     "group": "booking-queue-behaviour",
     "lesson": 68,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "A request at capacity",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -647,23 +1065,35 @@
     "id": "booking-linked-nodes",
     "group": "booking-linked-nodes",
     "lesson": 69,
-    "title": "Linked lists",
+    "title": "Following a linked list",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Locate Head",
+      "Read Asha",
+      "Follow 0",
+      "Follow 4",
+      "Stop",
+      "Edit"
+    ],
+    "steps": 6,
+    "originalSteps": []
   },
   {
     "id": "booking-linked-middle-operations--experiment",
     "group": "booking-linked-nodes",
     "lesson": 69,
     "phase": "Try it",
-    "title": "Editing, inserting and deleting linked nodes",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Update or insert at a position?",
+    "kind": "walk",
+    "labels": [
+      "Same list",
+      "Locate position",
+      "Prepare Dara",
+      "Link Dara",
+      "Compare"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {
@@ -672,27 +1102,42 @@
     "lesson": 69,
     "title": "First, last or only node?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 2,
-    "originalSteps": [
-      1,
-      2
-    ]
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "Give Dara a link",
+      "Change Head",
+      "Fresh list",
+      "Mark last",
+      "Append",
+      "Remove first",
+      "Remove last",
+      "Try again"
+    ],
+    "steps": 9,
+    "originalSteps": []
   },
   {
     "id": "booking-implementation-guards",
     "group": "booking-implementation-guards",
     "lesson": 70,
-    "title": "Free lists and pointer updates",
+    "title": "Two lists in one array",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 4,
-    "originalSteps": [
-      1,
-      2,
-      3,
-      4
-    ]
+    "kind": "walk",
+    "labels": [
+      "Two chains",
+      "Check space",
+      "Save slot",
+      "Advance FreeHead",
+      "Store Dara",
+      "Save successor",
+      "Insert",
+      "Bypass",
+      "Restore link",
+      "Release"
+    ],
+    "steps": 10,
+    "originalSteps": []
   },
   {
     "id": "booking-implementation-guards--empty",
@@ -700,8 +1145,17 @@
     "lesson": 70,
     "title": "Build the first free list",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Choose null",
+      "Set Head",
+      "Set FreeHead",
+      "First link",
+      "Second link",
+      "Third link",
+      "End marker"
+    ],
+    "steps": 7,
     "originalSteps": []
   },
   {
@@ -709,9 +1163,15 @@
     "group": "booking-implementation-guards",
     "lesson": 70,
     "phase": "Try it",
-    "title": "Active and free lists in one array",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "Recovering a slot after deletion",
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "Insert Dara",
+      "Delete",
+      "Reuse"
+    ],
+    "steps": 4,
     "originalSteps": []
   },
   {
@@ -738,10 +1198,18 @@
     "id": "booking-combine-indexed",
     "group": "booking-combine-indexed",
     "lesson": 71,
-    "title": "Choose and combine structures",
+    "title": "Which operation matters?",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Find a seat",
+      "Serve in order",
+      "Undo a change",
+      "Reorder a show",
+      "Transfer one item",
+      "Check both ends"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -759,9 +1227,17 @@
     "group": "booking-combine-indexed",
     "lesson": 71,
     "phase": "Try it",
-    "title": "Consistent updates across structures",
-    "kind": "experiment",
-    "steps": 1,
+    "title": "One request, three structures",
+    "kind": "walk",
+    "labels": [
+      "Start",
+      "Book Chen",
+      "Add Jo",
+      "Try Jo again",
+      "Cancel",
+      "Undo"
+    ],
+    "steps": 6,
     "originalSteps": []
   },
   {
@@ -770,8 +1246,15 @@
     "lesson": 71,
     "title": "Read the pointer convention",
     "phase": "Paper 2 · Section 10",
-    "kind": "focus",
-    "steps": 1,
+    "kind": "walk",
+    "labels": [
+      "Read the rules",
+      "First action",
+      "Second action",
+      "Count the arrival",
+      "Check the loops"
+    ],
+    "steps": 5,
     "originalSteps": []
   },
   {

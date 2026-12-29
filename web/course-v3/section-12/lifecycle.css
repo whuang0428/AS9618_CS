@@ -1,0 +1,35 @@
+/* Atlas Cinema · booking screen, mock-ups, trial schedule and receipts. */
+.lc12 {font-variant-numeric:tabular-nums}
+.lc12 .lc12-art {display:block;width:100%;max-height:38vh;margin-inline:auto}
+.lc12 .lc12-art[viewBox="0 0 500 109"] {max-height:14vh}
+.lc12-read,.lc12-picker,.lc12-sketch>div {display:flex;align-items:center;justify-content:space-between;gap:.5em;min-width:0}
+.lc12-count {display:flex;align-items:center;gap:5px}
+.lc12-count .x12-pick {margin-right:auto}
+.lc12-count button {min-height:36px;min-width:34px;padding-inline:.45em}
+.lc12-count samp {min-width:1.4em;text-align:center}
+.lc12-read {border-bottom:1px solid var(--line);padding:.35em 0;line-height:1.23}
+.lc12-read span {color:var(--muted);font-size:.91em;flex-shrink:0}
+.lc12-read samp {text-align:right;font:600 .99em/1.31 var(--mono);color:var(--pine)}
+.lc12-memo {padding-left:.9em;border-left:3px solid #b27c37;line-height:1.45}
+.lc12-memo>b {display:block;margin-bottom:.24em;color:var(--pine);font-size:.93em}
+.lc12-picker {justify-content:flex-start;gap:.6em}
+.lc12-picker button {background:var(--pine);color:white;font-size:1.22em;line-height:1;min-width:44px}
+.lc12-picker button:disabled {cursor:default}
+.lc12-picker samp {border-bottom:2px solid var(--teal);min-width:2.6em;text-align:center;font-size:1.15em}
+.lc12-sketch {padding:.88em 1.2em 1.05em;border:1px solid #c4d4c9;background:linear-gradient(#31766410 1px,transparent 1px),linear-gradient(90deg,#31766410 1px,transparent 1px),#fcfcf7;background-size:21px 21px;box-shadow:3px 4px 0 #e1e6db}
+.lc12-sketch>b {font:600 .92em var(--mono);color:var(--muted)}
+.lc12-sketch>div {margin-top:.8em}
+.lc12-sketch samp {min-width:5em;text-align:center;background:white;border:2px solid #758d80;padding:.25em .5em}
+.lc12-sketch .lc12-submit {width:max-content;color:var(--pine);padding:.25em .6em;border:2px dashed var(--pine);background:#e4ecd7}
+.lc12-theme .lc12-read {background:#f2e3c3;padding-inline:.5em}
+@media (max-width:810px) {
+  .lc12 .lc12-art {max-height:25vh}
+  .lc12-read {padding:.21em 0}
+  .lc12 .lc12-sketch {padding:.6em .8em}
+  .lc12 .lc12-sketch>div {margin-top:.5em}
+  .lc12 .lc12-read samp {font-size:.93em}
+  .lc12 .x12-pick button {padding:.38em .62em}
+  .lc12-count .x12-pick>span {display:none}
+  .lc12-count .x12-pick button {padding-inline:.33em}
+  .lc12-count .x12-pick {gap:3px}
+}

@@ -8,11 +8,14 @@ const [root,edition]=process.argv.slice(2);
 const {chromium}=createRequire(import.meta.url)(process.env.AS9618_PLAYWRIGHT_MODULE);
 const base=pathToFileURL(root+'/').href;
 const routes=JSON.parse(await readFile(join(root,'routes.json'),'utf8')).lessons;
-const labs=JSON.parse(await readFile(join(root,'section-9/support.json'),'utf8')).filter(p=>p.kind==='experiment');
-assert.equal(labs.length,18);
-assert.equal(labs.filter(p=>p.from).length,11);
-for(const lab of labs){
-  assert.equal(routes[lab.lesson][lab.from||lab.id],'section-9/index.html#'+lab.id);
+for(const [section,total,paired] of [[9,18,11],[10,12,12],[11,14,13],[12,7,6]]){
+  const folder='section-'+section;
+  const labs=JSON.parse(await readFile(join(root,folder,'support.json'),'utf8')).filter(p=>p.kind==='experiment');
+  assert.equal(labs.length,total);
+  assert.equal(labs.filter(p=>p.from).length,paired);
+  for(const lab of labs){
+    assert.equal(routes[lab.lesson][lab.from||lab.id],folder+'/index.html#'+lab.id);
+  }
 }
 const failures=[];
 const chrome=await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true});
@@ -54,6 +57,96 @@ try{
     assert.match(await page.locator('.active .s9-lab-status').innerText(),/Step 1 \//);
     await page.locator('#return').click();
     await page.locator('#'+experiment+'.active .labLink').waitFor();
+    await page.goto(base+'index.html');
+    await page.locator('.go[href="section-10/index.html"]').click();
+    await page.locator('#opening.intro.active').waitFor();
+    await page.keyboard.press('ArrowRight');
+    await page.locator('#booking-number-types.active').waitFor();
+    await page.locator('#contents').click();
+    await page.locator('#read').click();
+    await page.locator('.reading').waitFor();
+    assert.equal(await page.locator('.walk:visible .scene:not(:empty)').count(),52);
+    await page.keyboard.press('Escape');
+    const search='booking-linear-search-code--experiment';
+    await page.locator('#contents').click();
+    await page.locator('#find').fill('32');
+    await page.locator('#outline a[href="#'+search+'-01"]').click();
+    await page.locator('#next').click();
+    const step=await page.evaluate(id=>window.S10.stepId(id,2),search);
+    assert.equal(new URL(page.url()).hash,'#'+step);
+    await page.locator('.active .labLink').click();
+    const lab=page.locator('#'+search+'--lab.active');
+    await lab.waitFor();
+    await page.keyboard.press('ArrowRight');
+    assert.match(await lab.locator('[data-s10-role=progress]').innerText(),/Step 2 of /);
+    await page.locator('#return').click();
+    assert.equal(new URL(page.url()).hash,'#'+step);
+    assert.equal(await page.locator('.active .step select').inputValue(),'1');
+    await page.goto(base+'lesson-063/index.html#'+search);
+    await lab.waitFor();
+    assert.equal(page.url(),base+routes[63][search]);
+    await page.goto(base+'section-10/index.html#booking-implementation-guards-3');
+    await page.locator('#booking-implementation-guards.active').waitFor();
+    assert.equal(await page.locator('.active .step select').inputValue(),'6');
+    assert.match(await page.locator('.active .x10-code').innerText(),/Next\[2\] ← 1/);
+    await page.goto(base+'index.html');
+    await page.locator('.go[href="section-11/index.html"]').click();
+    await page.locator('#opening.intro.active').waitFor();
+    await page.keyboard.press('ArrowRight');
+    await page.locator('#program-booking-data.active').waitFor();
+    await page.locator('#contents').click();
+    await page.locator('#read').click();
+    await page.locator('.reading').waitFor();
+    assert.equal(await page.locator('.walk:visible .scene:not(:empty)').count(),57);
+    await page.keyboard.press('Escape');
+    await page.goto(base+'section-11/index.html#program-booking-if-2');
+    await page.locator('#program-booking-nested-if--experiment.active').waitFor();
+    assert.equal(await page.locator('.active .step select').inputValue(),'2');
+    await page.goto(base+'section-11/index.html#program-booking-string-positions--strings-5');
+    await page.locator('#program-booking-string-positions--strings.active').waitFor();
+    assert.equal(await page.locator('.active .step select').inputValue(),'7');
+    assert.match(await page.locator('.active .r11-screen samp').innerText(),/9\/WX/);
+    const reference='program-booking-by-reference--experiment';
+    await page.goto(base+'lesson-080/index.html#'+reference);
+    await page.locator('#'+reference+'--lab.active').waitFor();
+    assert.equal(page.url(),base+routes[80][reference]);
+    for(let i=0;i<6;i++)await page.keyboard.press('ArrowRight');
+    assert.deepEqual(await page.locator('.active .s11-paired tbody td:last-child').allTextContents(),['8','5']);
+    await page.locator('#return').click();
+    await page.locator('#'+reference+'.active').waitFor();
+    assert.equal(new URL(page.url()).hash,'#'+reference+'-01');
+    await page.goto(base+'index.html');
+    await page.locator('.go[href="section-12/index.html"]').click();
+    await page.locator('#opening.intro.active').waitFor();
+    await page.keyboard.press('ArrowRight');
+    await page.locator('#develop-booking-requirement.active').waitFor();
+    await page.locator('#contents').click();
+    await page.locator('#read').click();
+    await page.locator('.reading').waitFor();
+    assert.equal(await page.locator('.walk:visible .scene:not(:empty)').count(),45);
+    await page.keyboard.press('Escape');
+    const states='develop-state-events--experiment';
+    await page.goto(base+'lesson-086/index.html#'+states);
+    await page.locator('#'+states+'--lab.active').waitFor();
+    assert.equal(page.url(),base+routes[86][states]);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('.active .s12-machine svg:visible .here text').textContent(),'Pending');
+    await page.locator('#return').click();
+    assert.equal(new URL(page.url()).hash,'#'+states+'-01');
+    for(const [old,current] of [
+      ['develop-state-events-2',states+'-02'],
+      ['develop-state-events-3','develop-state-guards--explain-03'],
+      ['develop-state-guards--explain-3','develop-state-guards--worked']
+    ]){
+      await page.goto(base+'section-12/index.html#'+old);
+      await page.waitForURL(base+'section-12/index.html#'+current);
+      await page.reload();
+      assert.equal(new URL(page.url()).hash,'#'+current);
+    }
+    await page.goto(base+'section-12/index.html#develop-amend-baseline--patch-6');
+    await page.locator('#develop-amend-baseline--patch.active').waitFor();
+    assert.equal(await page.locator('.active .step select').inputValue(),'8');
+    assert.match(await page.locator('.active .a12-screen samp').innerText(),/A2\|3R\|B/);
     for(const [n,k] of [[49,'unit-1'],[49,'s9-u01--explain-8'],[54,'e071'],[60,'e077'],[69,'e083'],[78,'e092'],[82,'e096'],[92,'summary'],[58,'practice']]){
       await page.goto(base+'lesson-0'+n+'/index.html#'+k);
       const target=routes[n][k];
@@ -79,6 +172,18 @@ try{
       await page.locator('a[href="teacher/index.html"]').first().click();
       await page.locator('#query').fill('BYREF');
       await page.locator('#results .index-row').first().waitFor();
+      await page.locator('#query').fill('develop-state-events');
+      await page.locator('#results a[href="#segment/develop-state-events"]').click();
+      const segment=page.locator('#part-develop-state-events');
+      const pause=segment.locator('.script a[href$="#'+states+'-04"]');
+      const full=segment.locator('.route a[href$="#'+states+'--lab"]');
+      const labUrl=await full.evaluate(link=>link.href);
+      await page.goto(await pause.evaluate(link=>link.href));
+      await page.locator('#'+states+'.walk.active').waitFor();
+      assert.equal(await page.locator('.active .step select').inputValue(),'3');
+      assert.equal(await page.locator('.active tbody tr:last-child td:last-child').innerText(),'Ignored');
+      await page.goto(labUrl);
+      await page.locator('#'+states+'--lab.active .p2-lab').waitFor();
     }
     await page.close();
   }
@@ -92,6 +197,21 @@ try{
   await ticket.waitFor();
   assert.deepEqual(await ticket.locator('.dk-keep strong').allTextContents(),['3','8']);
   assert.match(await fallback.locator('#s9-u01 .dk-result').innerText(),/3 ≤ 8/);
+  await fallback.goto(base+'lesson-058/index.html#unit-1');
+  await fallback.locator('a').first().click();
+  await fallback.locator('#booking-number-types--summary').waitFor({timeout:3500});
+  assert.equal(await fallback.locator('.walk:not(.support):visible .scene:not(:empty)').count(),52);
+  assert.match(await fallback.locator('#booking-number-types .f10-ticket').innerText(),/0072/);
+  await fallback.goto(base+'lesson-073/index.html#unit-1');
+  await fallback.locator('a').first().click();
+  await fallback.locator('#program-booking-data--summary').waitFor({timeout:3500});
+  assert.equal(await fallback.locator('.walk:not(.support):visible .scene:not(:empty)').count(),57);
+  assert.equal(await fallback.locator('#program-booking-complete-interfaces--experiment .ca11-screen samp').innerText(),'9, 2');
+  await fallback.goto(base+'lesson-084/index.html#unit-1');
+  await fallback.locator('a').first().click();
+  await fallback.locator('#develop-booking-requirement--summary').waitFor({timeout:3500});
+  assert.equal(await fallback.locator('.walk:not(.support):visible .scene:not(:empty)').count(),45);
+  assert.equal(await fallback.locator('#develop-amend-interface--decode .a12-tape div').textContent(),'03A,B02Li');
 }finally{await chrome.close();}
 assert.deepEqual(failures,[]);
 console.log('Extracted ZIP, both sizes and no-script fallback passed',edition);

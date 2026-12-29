@@ -1,0 +1,47 @@
+<section class="slide intro active" id="opening" data-title="Data types and structures" data-group="booking-number-types" data-lesson="058">
+<div class="canvas"><div class="intro-copy">
+<p class="kicker">Paper 2 &nbsp; / &nbsp; Section 10</p>
+<h1>Data types<br><em>and structures</em></h1>
+<p>How can a booking system find a seat, remember a sale and decide who goes next?</p>
+<nav aria-label="Jump to a topic">
+<a href="#booking-number-types"><b>01</b>Types &amp; records</a>
+<a href="#booking-array-elements"><b>12</b>Arrays</a>
+<a href="#booking-linear-search-method"><b>31</b>Search &amp; sort</a>
+<a href="#booking-file-persistence"><b>42</b>Text files</a>
+<a href="#booking-adt-contract"><b>48</b>Stacks &amp; queues</a>
+<a href="#booking-linked-nodes"><b>59</b>Linked lists</a>
+</nav></div>
+<figure class="venue">
+<svg viewBox="0 0 510 466" role="img" aria-label="A ticket for the highlighted seat in row 2, column 3 of a three by four seating plan.">
+<defs>
+ <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0V6" stroke="#afc8b6" stroke-width="2"/></pattern>
+ <pattern id="bars" width="22" height="10" patternUnits="userSpaceOnUse"><path stroke="#144639" stroke-width="2" d="M1 0V10M5 0V10M15 0V10"/><path stroke="#144639" stroke-width="4" d="M10 0V10M20 0V10"/></pattern>
+ <g id="chair">
+  <path d="M-26 14Q0 21 26 14L25 22Q0 30-25 22Z" fill="#163f37"/>
+  <rect x="-27" y="-23" width="54" height="40" rx="10" fill="currentColor" stroke="#163f37" stroke-width="2"/>
+  <path d="M-23 8Q0 1 23 8V17Q0 24-23 17Z" fill="currentColor" stroke="#163f37" stroke-width="2"/>
+  <path d="M-20 -13Q0 -20 20 -13" stroke="#ffffdf" stroke-width="1.5" opacity=".6" fill="none"/>
+  <path d="M-28 3V18M28 3V18" stroke="#163f37" stroke-width="7" stroke-linecap="round"/>
+ </g>
+</defs>
+<path d="M28 27H486V350H28Z" fill="#e6eddf" rx="7"/>
+<path d="M28 27H486V66Q255 40 28 66Z" fill="url(#hatch)"/>
+<path d="M65 45Q255 8 445 45V67Q255 30 65 67Z" fill="#145046"/>
+<text x="255" y="45" fill="#fffdf0" font-family="Arial" font-weight="600" text-anchor="middle" letter-spacing="4" font-size="14">STAGE</text>
+<path d="M60 206H438M318 79V305" stroke="#ab5529" stroke-width="1.8" stroke-dasharray="4 5" fill="none"/>
+<text x="126" y="98" font-size="20" font-family="monospace" font-weight="bold" text-anchor="middle" fill="#466d61">1</text><text x="62" y="146" font-size="20" font-family="monospace" font-weight="bold" text-anchor="middle" fill="#466d61">1</text><use href="#chair" x="126" y="140" color="#78b3a0"/><use href="#chair" x="126" y="206" color="#78b3a0"/><use href="#chair" x="126" y="272" color="#78b3a0"/><text x="222" y="98" font-size="20" font-family="monospace" font-weight="bold" text-anchor="middle" fill="#466d61">2</text><text x="62" y="212" font-size="20" font-family="monospace" font-weight="bold" text-anchor="middle" fill="#9f3f19">2</text><use href="#chair" x="222" y="140" color="#78b3a0"/><use href="#chair" x="222" y="206" color="#78b3a0"/><use href="#chair" x="222" y="272" color="#78b3a0"/><text x="318" y="98" font-size="20" font-family="monospace" font-weight="bold" text-anchor="middle" fill="#9f3f19">3</text><text x="62" y="278" font-size="20" font-family="monospace" font-weight="bold" text-anchor="middle" fill="#466d61">3</text><use href="#chair" x="318" y="140" color="#78b3a0"/><use href="#chair" x="318" y="206" color="#ffac54"/><use href="#chair" x="318" y="272" color="#78b3a0"/><text x="414" y="98" font-size="20" font-family="monospace" font-weight="bold" text-anchor="middle" fill="#466d61">4</text><use href="#chair" x="414" y="140" color="#78b3a0"/><use href="#chair" x="414" y="206" color="#78b3a0"/><use href="#chair" x="414" y="272" color="#78b3a0"/>
+<g transform="rotate(-5 256 371)">
+<path d="M50 333H457V448H50Z" fill="#0b3933" opacity=".13"/>
+<path d="M45 320H462V369Q445 380 462 391V440H45V391Q62 380 45 369Z" fill="#fff0bd" stroke="#174b41" stroke-width="2"/>
+<path d="M45 320H104V440H45V391Q62 380 45 369Z" fill="#174b41"/>
+<path d="M355 321V439" stroke="#8c5d3e" stroke-width="2" stroke-dasharray="6 5"/>
+<text transform="translate(83 421) rotate(-90)" font-family="Arial" font-weight="bold" letter-spacing="2" font-size="18" fill="#fff5d4">HALL A</text>
+<g fill="#113e34"><text x="122" y="358" font-size="28" font-family="Georgia,serif" font-style="italic">School concert</text>
+<path d="M122 370H333" stroke="#113e34"/>
+<text x="122" y="393" font-size="14" letter-spacing="2" font-family="monospace">ROW &amp; COLUMN</text>
+<text x="122" y="424" font-size="25" font-family="monospace" font-weight="bold">Seats[2, 3]</text>
+<rect x="377" y="341" width="60" height="54" fill="url(#bars)"/>
+<text x="407" y="419" text-anchor="middle" font-size="17" font-family="monospace">0072</text></g></g>
+</svg>
+<a href="#booking-two-dimensional-choice">Try the seating plan <span aria-hidden="true">↗</span></a></figure>
+</div></section>

@@ -3,7 +3,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {load,prepareChapter} from '../build.mjs';
+import {mapping} from '../routes.mjs';
 import {segments} from '../segments.mjs';
+import {api as section10} from './walks10.mjs';
+import {api as section11} from './walks11.mjs';
+import {api as section12} from './walks12.mjs';
 import {teachingDiagram} from '../../scripts/past-paper-teaching-diagrams.mjs';
 import {parcelFlow,transferVisuals} from './illustrations.mjs';
 import s9 from './s9.mjs';
@@ -118,8 +122,8 @@ test('Independently recomputed examples match the arithmetic and stopping rules 
   assert.ok(transferVisuals['review-9'].note.includes('output is '+count));
 });
 
-test('Sections 9 and 10 keep one cell per heading in classroom examples',async()=>{
-  for(const n of [9,10]){
+test('Sections 9–12 keep one cell per heading in classroom examples',async()=>{
+  for(const n of [9,10,11,12]){
     for(const {id,items} of segments(await load(n))){
       for(const page of items.flatMap(item=>item.panels??[item])){
         const grid=page.example;
@@ -148,17 +152,21 @@ test('The flowchart key shows examples inside the symbols before the temperature
   assert.match(sheet,/direction of flow/i);
 });
 
-test('The array flowchart continues at A before counting down to the end',async()=>{
-  const {html}=prepareChapter(await load(10));
-  for(const [part,first,last] of [['input','START','A'],['output','A','END']]){
-    const chart=html.split('id="s10-'+part+'-tip"')[1].split('</svg>')[0];
+test('The array flowchart continues at A before counting down to the end',()=>{
+  const flow=section10.pages.get('booking-one-dimensional-choice--flow');
+  assert.equal(flow.labels.length,39);
+  for(const [step,first,last] of [[2,'START','A'],[21,'A','END']]){
+    const chart=flow.render(step-1,{}).split('</svg>')[0];
     assert.equal(chart.match(/<circle /g)?.length,1);
     const labels=[...chart.matchAll(/<text [^>]+>([^<]+)<\/text>/g)].map(m=>m[1]);
     assert.deepEqual(labels.slice(0,2),[first,last]);
     for(const branch of ['Yes','No'])assert.ok(labels.includes(branch));
-    const edges=chart.split('marker-end="url(#s10-'+part+'-tip)"')[1].split('</g>')[0];
+    const edges=chart.split('marker-end="url(#f10-arrow)"')[1].split('</g>')[0];
     assert.equal(edges.match(/<path d="M/g)?.length,6);
   }
+  const end=flow.render(38,{});
+  assert.match(end,/<samp>1\s+3\s+5\s+3\s+8<\/samp>/);
+  assert.match(end,/stops with I = 0/);
 });
 
 test('Teacher flowcharts centre input and output on the flow lines in all three answers',async()=>{
@@ -177,16 +185,76 @@ test('Teacher flowcharts centre input and output on the flow lines in all three 
   }
 });
 
-test('Record copies, list updates and stand-alone transfer tasks state the assumptions students need', async()=>{
-  const {html}=prepareChapter(await load(10));
-  const page=id=>html.split('id="'+id+'"')[1].split('</section>')[0];
-  const copy=page('booking-record-definition');
-  assert.match(copy,/copies each field.*current value/);
-  assert.match(copy,/Saved ← Order[\s\S]+Order.Seats ← 4/);
-  assert.match(page('booking-implementation-guards'),/table after deletion[\s\S]+Before deletion, Next\[1\] was 0/);
+test('Record copies, list updates and stand-alone transfer tasks state the assumptions students need',()=>{
+  const record=section10.pages.get('booking-record-definition');
+  assert.match(record.render(6,{}),/copies every current value/);
+  for(const qty of ['4','7']){
+    const copy=record.render(8,{qty});
+    assert.match(copy,/Saved ← Order[\s\S]+Order.Seats ←/);
+    assert.ok(copy.includes('<td>Seats</td><td>INTEGER</td><td>'+qty+'</td><td>3</td>'));
+  }
+  const list=section10.pages.get('booking-implementation-guards');
+  assert.match(list.render(5,{}),/Next\[1\] ← Next\[2\]/);
+  assert.match(list.render(6,{}),/Head path: 2, 1, 0, 4, end/);
+  assert.match(list.render(7,{}),/Next\[2\] ← Next\[1\]/);
+  assert.match(list.render(9,{}),/Head path: 2, 0, 4, end[\s\S]+FreeHead path: 1, 3, 5, end/);
   const calendar=s10['booking-calendar-date'].transfer;
   assert.match(calendar,/MONTH\(d\).*YEAR\(d\).*Write a condition/);
   assert.match(s10['booking-linked-ends'].transfer,/Tail stores the index of the last active node.*Append node 6/);
+});
+
+for(const [n,api,size,prefix,remapped] of [
+  [10,section10,76,'booking-',[
+    ['record-definition',3,7],['one-dimensional-choice--flow',2,21],['bubble-pass--bubble',8,18],
+    ['implementation-guards',4,10],['linked-free-list--worked',3,9]
+  ]],
+  [11,section11,78,'program-booking-',[
+    ['comparisons',2,8],['string-positions--strings',5,8],['function-return--func',4,11],
+    ['complete-design--booking',7,11],['by-reference--worked',3,6]
+  ]],
+  [12,section12,74,'develop-',[
+    ['module-responsibilities',3,6],['error-types',3,8],['test-strategy',3,10],
+    ['amend-baseline--patch',6,9],['manual-review--explain',6,28]
+  ]]
+])test(`Section ${n} preserves legacy steps without remapping the new bookmarks on reload`,async()=>{
+  const {stepId,stepNumber,pages}=api;
+  for(const [page,old,now] of remapped){
+    assert.equal(stepNumber(prefix+page,String(old)),now);
+  }
+  const c=await load(n);
+  prepareChapter(c);
+  assert.equal(pages.size,size);
+  for(const p of c.support.filter(p=>p.kind==='experiment')){
+    assert.equal(stepId(p.id,1),p.id,'The full lab must retain its own bookmark');
+  }
+  for(const {id,steps} of [...c.pages,...c.support].filter(p=>p.kind==='walk')){
+    if(id.endsWith('--experiment')){
+      assert.equal(stepId(id,1),id+'-01');
+      assert.ok(c.support.some(p=>p.from===id&&p.id===id+'--lab'&&p.kind==='experiment'));
+    }
+    for(let i=1;i<=steps;i++){
+      const token=stepId(id,i).slice(id.length+1)||'1';
+      assert.equal(stepNumber(id,token),i,id);
+    }
+  }
+});
+
+test('Section 12 lesson bookmarks retain merged panels, moved examples and the home lesson of the boundary lab',async()=>{
+  const c=await load(12);
+  prepareChapter(c);
+  const routes=new Map(c.lessons.map(l=>[l.sequenceIndex,mapping(c,l)]));
+  for(const [lesson,old,target] of [
+    [85,'module-code--explain-3','module-code--explain-04'],
+    [86,'state-guards--explain-3','state-guards--worked'],
+    [87,'error-types--explain-6','error-types--explain-04'],
+    [87,'error-types--explain-7','error-types--explain-05'],
+    [87,'error-location--explain-4','error-location--explain-08'],
+    [87,'error-location--explain-7','error-location--explain-09'],
+    [87,'error-location--explain-8','error-location--explain-10'],
+    [90,'test-data--experiment','test-data--experiment--lab']
+  ]){
+    assert.equal(routes.get(lesson)['develop-'+old],'section-12/index.html#develop-'+target);
+  }
 });
 
 test('Both guided and worksheet flowcharts appear in the answer with two labelled decisions',async()=>{
@@ -266,9 +334,10 @@ test('Each state diagram has one initial dot, single circles and directed transi
   const embedded=id=>[...html.matchAll(/<svg\b[^>]*>[\s\S]*?<\/svg>/g)].find(([svg])=>svg.includes('id="'+id+'"'))[0];
   const media=name=>readFileSync(new URL('../media/'+name+'-states.svg',import.meta.url),'utf8');
   for(const [svg,states,arrows] of [
-    [embedded('s12-lamp-tip'),2,5],
-    [embedded('s12-row-tip'),2,4],
-    [embedded('s12-upload-tip'),3,6],
+    [embedded('c12-lamp'),2,5],
+    [embedded('c12-rows'),2,4],
+    [embedded('c12-bst'),3,6],
+    [embedded('c12-upload'),3,6],
     [media('booking'),3,8],
     [media('upload'),3,9]
   ]){
@@ -306,15 +375,22 @@ test('The upload diagram uses only the five traced transitions, including the Pr
   const rows=steps[0].table.rows;
   assert.deepEqual(steps[1].table.rows,rows);
   assert.equal(rows.length,5);
+  const demo=section12.pages.get('develop-state-guards--worked');
+  const scene=demo.render(demo.labels.length-1,{}).replace(/<\/?mark\b[^>]*>/g,'');
+  const table=[...scene.matchAll(/<tr>(<td>.*?)<\/tr>/g)].map(([,row])=>
+    [...row.matchAll(/<td>(.*?)<\/td>/g)].map(([,cell])=>cell));
+  assert.deepEqual(table,rows);
   let state='Ready';
   for(const [from,event,to] of rows){
     assert.equal(from,state);
     if(event==='Progress')assert.equal(to,from);
     assert.ok(conclusionDiagram.includes('>'+event+'</text>'));
+    assert.ok(scene.includes('>'+event+'</text>'));
     state=to;
   }
   assert.equal(state,'Ready');
   assert.doesNotMatch(conclusionDiagram,/cancel/i);
+  assert.doesNotMatch(scene,/cancel/i);
 });
 
 test('One-based indices wrap after moving two places from position 3',async()=>{
@@ -322,4 +398,6 @@ test('One-based indices wrap after moving two places from position 3',async()=>{
   const wrap=groups.find(g=>g.id==='develop-manual-review').steps.at(-1).table;
   const i=wrap.rows.at(-2)[1];
   assert.equal(wrap.rows.at(-1)[1],((i-1)%3)+1);
+  const trace=section12.pages.get('develop-manual-review--explain');
+  assert.match(trace.render(trace.labels.length-1,{}).replace(/<[^>]*>/g,''),/I = 2 · Output 5/);
 });

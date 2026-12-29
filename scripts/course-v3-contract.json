@@ -36702,7 +36702,7 @@
         {
           "id": "booking-declare-and-update",
           "syllabusId": "S10.01",
-          "heading": "Declarations and storage",
+          "heading": "A variable changes in place",
           "objectiveIds": [
             "S10.01.A01",
             "S10.01.A02",
@@ -36720,7 +36720,7 @@
         {
           "id": "booking-working-and-saved-data",
           "syllabusId": "S10.01",
-          "heading": "Declarations and storage",
+          "heading": "A variable changes in place",
           "objectiveIds": [
             "S10.01.A06"
           ],
@@ -36954,7 +36954,7 @@
         {
           "id": "booking-record-definition",
           "syllabusId": "S10.02",
-          "heading": "Records and fields",
+          "heading": "One record, three fields",
           "objectiveIds": [
             "S10.02.A01",
             "S10.02.A02"
@@ -36969,7 +36969,7 @@
         {
           "id": "booking-record-fields",
           "syllabusId": "S10.02",
-          "heading": "Records and fields",
+          "heading": "One record, three fields",
           "objectiveIds": [
             "S10.02.A03"
           ],
@@ -37144,7 +37144,7 @@
         {
           "id": "booking-array-elements",
           "syllabusId": "S10.03",
-          "heading": "Array bounds and indices",
+          "heading": "Indices, bounds and elements",
           "objectiveIds": [
             "S10.03.A01"
           ],
@@ -37156,7 +37156,7 @@
         {
           "id": "booking-array-bounds",
           "syllabusId": "S10.03",
-          "heading": "Array bounds and indices",
+          "heading": "Indices, bounds and elements",
           "objectiveIds": [
             "S10.03.A02"
           ],
@@ -37243,7 +37243,7 @@
         {
           "id": "booking-one-dimensional-choice",
           "syllabusId": "S10.04",
-          "heading": "Traverse an array",
+          "heading": "Store once, display in reverse",
           "objectiveIds": [
             "S10.04.A01"
           ],
@@ -37255,7 +37255,7 @@
         {
           "id": "booking-array-traversal",
           "syllabusId": "S10.05",
-          "heading": "Traverse an array",
+          "heading": "Store once, display in reverse",
           "objectiveIds": [
             "S10.05.A01"
           ],
@@ -37269,7 +37269,7 @@
         {
           "id": "booking-count-matches",
           "syllabusId": "S10.05",
-          "heading": "Counting matches and finding a maximum",
+          "heading": "Count items, add values or keep an index",
           "objectiveIds": [
             "S10.05.A01"
           ],
@@ -37281,7 +37281,7 @@
         {
           "id": "booking-find-extremes",
           "syllabusId": "S10.05",
-          "heading": "Counting matches and finding a maximum",
+          "heading": "Count items, add values or keep an index",
           "objectiveIds": [
             "S10.05.A01"
           ],
@@ -37993,7 +37993,7 @@
         {
           "id": "booking-bubble-pass",
           "syllabusId": "S10.06",
-          "heading": "Bubble sort",
+          "heading": "One bubble sort pass",
           "objectiveIds": [
             "S10.06.A02"
           ],
@@ -38005,7 +38005,7 @@
         {
           "id": "booking-bubble-complete",
           "syllabusId": "S10.06",
-          "heading": "Bubble sort",
+          "heading": "One bubble sort pass",
           "objectiveIds": [
             "S10.06.A02"
           ],
@@ -38017,7 +38017,7 @@
         {
           "id": "booking-sort-paired-rows",
           "syllabusId": "S10.05",
-          "heading": "Bubble sort",
+          "heading": "One bubble sort pass",
           "objectiveIds": [
             "S10.05.A01",
             "S10.06.A02"
@@ -38207,7 +38207,7 @@
         {
           "id": "booking-file-persistence",
           "syllabusId": "S10.07",
-          "heading": "Text files and persistence",
+          "heading": "What survives a restart?",
           "objectiveIds": [
             "S10.07.A01"
           ],
@@ -38219,7 +38219,7 @@
         {
           "id": "booking-file-write-and-append",
           "syllabusId": "S10.07",
-          "heading": "Text files and persistence",
+          "heading": "What survives a restart?",
           "objectiveIds": [
             "S10.07.A02"
           ],
@@ -38231,7 +38231,7 @@
         {
           "id": "booking-file-read-eof",
           "syllabusId": "S10.07",
-          "heading": "Read, transform and write",
+          "heading": "A blank line or the end of the file?",
           "objectiveIds": [
             "S10.07.A02"
           ],
@@ -38243,7 +38243,7 @@
         {
           "id": "booking-file-round-trip",
           "syllabusId": "S10.07",
-          "heading": "Read, transform and write",
+          "heading": "A blank line or the end of the file?",
           "objectiveIds": [
             "S10.07.A01",
             "S10.07.A02"
@@ -38256,7 +38256,7 @@
         {
           "id": "booking-file-transform",
           "syllabusId": "S10.07",
-          "heading": "Read, transform and write",
+          "heading": "A blank line or the end of the file?",
           "objectiveIds": [
             "S10.07.A02"
           ],
@@ -38489,7 +38489,7 @@
         {
           "id": "booking-adt-contract",
           "syllabusId": "S10.08",
-          "heading": "Abstract data types",
+          "heading": "Same items, different operations",
           "objectiveIds": [
             "S10.08.A01"
           ],
@@ -38501,7 +38501,7 @@
         {
           "id": "booking-adt-representation",
           "syllabusId": "S10.08",
-          "heading": "Abstract data types",
+          "heading": "Same items, different operations",
           "objectiveIds": [
             "S10.08.A01"
           ],
@@ -39018,7 +39018,7 @@
         {
           "id": "booking-linked-nodes",
           "syllabusId": "S10.09",
-          "heading": "Linked lists",
+          "heading": "Following a linked list",
           "objectiveIds": [
             "S10.09.A03"
           ],
@@ -39030,7 +39030,7 @@
         {
           "id": "booking-linked-middle-operations",
           "syllabusId": "S10.10",
-          "heading": "Linked lists",
+          "heading": "Following a linked list",
           "objectiveIds": [
             "S10.10.A03",
             "S10.10.A04"
@@ -39043,7 +39043,7 @@
         {
           "id": "booking-linked-ends",
           "syllabusId": "S10.10",
-          "heading": "Linked lists",
+          "heading": "Following a linked list",
           "objectiveIds": [
             "S10.10.A03",
             "S10.10.A04"
@@ -39160,7 +39160,7 @@
         {
           "id": "booking-implementation-guards",
           "syllabusId": "S10.10",
-          "heading": "Free lists and pointer updates",
+          "heading": "Two lists in one array",
           "objectiveIds": [
             "S10.10.A01",
             "S10.10.A02",
@@ -39174,7 +39174,7 @@
         {
           "id": "booking-linked-free-list",
           "syllabusId": "S10.10",
-          "heading": "Free lists and pointer updates",
+          "heading": "Two lists in one array",
           "objectiveIds": [
             "S10.10.A03",
             "S10.10.A04"
@@ -39464,7 +39464,7 @@
         {
           "id": "booking-combine-indexed",
           "syllabusId": "S10.04",
-          "heading": "Choose and combine structures",
+          "heading": "Which operation matters?",
           "objectiveIds": [
             "S10.04.A01",
             "S10.02.A03",
@@ -39478,7 +39478,7 @@
         {
           "id": "booking-combine-access-rules",
           "syllabusId": "S10.09",
-          "heading": "Choose and combine structures",
+          "heading": "Which operation matters?",
           "objectiveIds": [
             "S10.09.A01",
             "S10.09.A02",
@@ -39497,7 +39497,7 @@
         {
           "id": "booking-complete-outcome",
           "syllabusId": "S10.02",
-          "heading": "Choose and combine structures",
+          "heading": "Which operation matters?",
           "objectiveIds": [
             "S10.02.A03",
             "S10.05.A01",
@@ -39811,7 +39811,7 @@
         {
           "id": "program-booking-structured-english",
           "syllabusId": "S11.01",
-          "heading": "Translate a design into code",
+          "heading": "Structured English and iteration",
           "objectiveIds": [
             "S11.01.A01",
             "S11.02.A02",
@@ -39830,7 +39830,7 @@
         {
           "id": "program-booking-flowchart",
           "syllabusId": "S11.01",
-          "heading": "Translate a design into code",
+          "heading": "Structured English and iteration",
           "objectiveIds": [
             "S11.01.A01"
           ],
@@ -40084,7 +40084,7 @@
         {
           "id": "program-booking-assignment",
           "syllabusId": "S11.02",
-          "heading": "Input, assignment and output",
+          "heading": "INPUT, assignment and OUTPUT",
           "objectiveIds": [
             "S11.02.A03"
           ],
@@ -40096,7 +40096,7 @@
         {
           "id": "program-booking-input-output",
           "syllabusId": "S11.02",
-          "heading": "Input, assignment and output",
+          "heading": "INPUT, assignment and OUTPUT",
           "objectiveIds": [
             "S11.02.A02",
             "S11.02.A03",
@@ -40293,7 +40293,7 @@
         {
           "id": "program-booking-arithmetic",
           "syllabusId": "S11.02",
-          "heading": "Expressions, DIV and MOD",
+          "heading": "Whole hours and leftover minutes",
           "objectiveIds": [
             "S11.02.A03",
             "S11.02.A04"
@@ -40306,7 +40306,7 @@
         {
           "id": "program-booking-div-mod",
           "syllabusId": "S11.02",
-          "heading": "Expressions, DIV and MOD",
+          "heading": "Whole hours and leftover minutes",
           "objectiveIds": [
             "S11.02.A03",
             "S11.02.A04"
@@ -40319,7 +40319,7 @@
         {
           "id": "program-booking-comparisons",
           "syllabusId": "S11.02",
-          "heading": "Boolean expressions",
+          "heading": "Comparisons and Boolean results",
           "objectiveIds": [
             "S11.02.A04"
           ],
@@ -40331,7 +40331,7 @@
         {
           "id": "program-booking-logic",
           "syllabusId": "S11.02",
-          "heading": "Boolean expressions",
+          "heading": "Comparisons and Boolean results",
           "objectiveIds": [
             "S11.02.A04"
           ],
@@ -40543,7 +40543,7 @@
         {
           "id": "program-booking-numeric-routines",
           "syllabusId": "S11.03",
-          "heading": "Numeric functions and ranges",
+          "heading": "From a random value to a desk number",
           "objectiveIds": [
             "S11.03.A01"
           ],
@@ -40555,7 +40555,7 @@
         {
           "id": "program-booking-string-positions",
           "syllabusId": "S11.03",
-          "heading": "String routines",
+          "heading": "Which characters does MID read?",
           "objectiveIds": [
             "S11.03.A01",
             "S11.03.A03"
@@ -40568,7 +40568,7 @@
         {
           "id": "program-booking-string-join",
           "syllabusId": "S11.03",
-          "heading": "String routines",
+          "heading": "Which characters does MID read?",
           "objectiveIds": [
             "S11.03.A01",
             "S11.03.A03"
@@ -40581,7 +40581,7 @@
         {
           "id": "program-booking-supplied-interface",
           "syllabusId": "S11.03",
-          "heading": "String routines",
+          "heading": "Which characters does MID read?",
           "objectiveIds": [
             "S11.03.A01",
             "S11.03.A02",
@@ -40859,7 +40859,7 @@
         {
           "id": "program-booking-if",
           "syllabusId": "S11.04",
-          "heading": "IF, nested IF and CASE",
+          "heading": "IF with and without ELSE",
           "objectiveIds": [
             "S11.04.A01"
           ],
@@ -40871,7 +40871,7 @@
         {
           "id": "program-booking-nested-if",
           "syllabusId": "S11.04",
-          "heading": "IF, nested IF and CASE",
+          "heading": "IF with and without ELSE",
           "objectiveIds": [
             "S11.04.A01"
           ],
@@ -40883,7 +40883,7 @@
         {
           "id": "program-booking-case",
           "syllabusId": "S11.04",
-          "heading": "IF, nested IF and CASE",
+          "heading": "IF with and without ELSE",
           "objectiveIds": [
             "S11.04.A02"
           ],
@@ -41058,7 +41058,7 @@
         {
           "id": "program-booking-for-bounds",
           "syllabusId": "S11.04",
-          "heading": "FOR bounds and STEP",
+          "heading": "FOR and inclusive bounds",
           "objectiveIds": [
             "S11.04.A03"
           ],
@@ -41070,7 +41070,7 @@
         {
           "id": "program-booking-running-total",
           "syllabusId": "S11.04",
-          "heading": "FOR bounds and STEP",
+          "heading": "FOR and inclusive bounds",
           "objectiveIds": [
             "S11.04.A03",
             "S11.02.A03",
@@ -41084,7 +41084,7 @@
         {
           "id": "program-booking-for-step",
           "syllabusId": "S11.04",
-          "heading": "FOR bounds and STEP",
+          "heading": "FOR and inclusive bounds",
           "objectiveIds": [
             "S11.04.A03"
           ],
@@ -41096,7 +41096,7 @@
         {
           "id": "program-booking-nested-for",
           "syllabusId": "S11.04",
-          "heading": "Nested loops",
+          "heading": "Nested FOR loops and seat coordinates",
           "objectiveIds": [
             "S11.04.A03"
           ],
@@ -41294,7 +41294,7 @@
         {
           "id": "program-booking-while",
           "syllabusId": "S11.04",
-          "heading": "Writing condition-controlled loops",
+          "heading": "WHILE and the sentinel read",
           "objectiveIds": [
             "S11.04.A04"
           ],
@@ -41306,7 +41306,7 @@
         {
           "id": "program-booking-repeat",
           "syllabusId": "S11.04",
-          "heading": "Writing condition-controlled loops",
+          "heading": "WHILE and the sentinel read",
           "objectiveIds": [
             "S11.04.A05"
           ],
@@ -41318,7 +41318,7 @@
         {
           "id": "program-booking-loop-polarity",
           "syllabusId": "S11.04",
-          "heading": "Writing condition-controlled loops",
+          "heading": "WHILE and the sentinel read",
           "objectiveIds": [
             "S11.04.A04",
             "S11.04.A05"
@@ -41435,7 +41435,7 @@
         {
           "id": "program-booking-attempt-limit",
           "syllabusId": "S11.05",
-          "heading": "Stop at the sentinel or capacity",
+          "heading": "REPEAT with two exit conditions",
           "objectiveIds": [
             "S11.05.A01"
           ],
@@ -41447,7 +41447,7 @@
         {
           "id": "program-booking-capacity-sentinel",
           "syllabusId": "S11.05",
-          "heading": "Stop at the sentinel or capacity",
+          "heading": "REPEAT with two exit conditions",
           "objectiveIds": [
             "S11.05.A01"
           ],
@@ -41696,7 +41696,7 @@
         {
           "id": "program-booking-procedure",
           "syllabusId": "S11.06",
-          "heading": "Define and call a procedure",
+          "heading": "Define once, call when needed",
           "objectiveIds": [
             "S11.06.A01",
             "S11.06.A02",
@@ -41710,7 +41710,7 @@
         {
           "id": "program-booking-procedure-interface",
           "syllabusId": "S11.06",
-          "heading": "Define and call a procedure",
+          "heading": "Define once, call when needed",
           "objectiveIds": [
             "S11.06.A01",
             "S11.06.A03",
@@ -41724,7 +41724,7 @@
         {
           "id": "program-booking-by-value",
           "syllabusId": "S11.06",
-          "heading": "BYVAL and BYREF",
+          "heading": "BYVAL and BYREF: where is the write?",
           "objectiveIds": [
             "S11.06.A04"
           ],
@@ -41736,7 +41736,7 @@
         {
           "id": "program-booking-by-reference",
           "syllabusId": "S11.06",
-          "heading": "BYVAL and BYREF",
+          "heading": "BYVAL and BYREF: where is the write?",
           "objectiveIds": [
             "S11.06.A01",
             "S11.06.A03",
@@ -41990,7 +41990,7 @@
         {
           "id": "program-booking-function-return",
           "syllabusId": "S11.07",
-          "heading": "Functions and return values",
+          "heading": "Use a returned value in an expression",
           "objectiveIds": [
             "S11.07.A01",
             "S11.07.A02",
@@ -42005,7 +42005,7 @@
         {
           "id": "program-booking-function-interface",
           "syllabusId": "S11.07",
-          "heading": "Functions and return values",
+          "heading": "Use a returned value in an expression",
           "objectiveIds": [
             "S11.07.A01",
             "S11.07.A02",
@@ -42467,7 +42467,7 @@
         {
           "id": "program-booking-repeated-decisions",
           "syllabusId": "S11.09",
-          "heading": "Efficient pseudocode",
+          "heading": "Can two tests become one?",
           "objectiveIds": [
             "S11.09.A01"
           ],
@@ -42479,7 +42479,7 @@
         {
           "id": "program-booking-invariant",
           "syllabusId": "S11.09",
-          "heading": "Efficient pseudocode",
+          "heading": "Can two tests become one?",
           "objectiveIds": [
             "S11.09.A01"
           ],
@@ -42491,7 +42491,7 @@
         {
           "id": "program-booking-shared-traversal",
           "syllabusId": "S11.09",
-          "heading": "Efficient pseudocode",
+          "heading": "Can two tests become one?",
           "objectiveIds": [
             "S11.09.A01"
           ],
@@ -42588,7 +42588,7 @@
         {
           "id": "program-booking-complete-design",
           "syllabusId": "S11.01",
-          "heading": "Building a complete program",
+          "heading": "Design the booking program",
           "objectiveIds": [
             "S11.01.A01"
           ],
@@ -42600,7 +42600,7 @@
         {
           "id": "program-booking-complete-control",
           "syllabusId": "S11.04",
-          "heading": "Building a complete program",
+          "heading": "Design the booking program",
           "objectiveIds": [
             "S11.04.A01",
             "S11.04.A03",
@@ -42614,7 +42614,7 @@
         {
           "id": "program-booking-complete-interfaces",
           "syllabusId": "S11.06",
-          "heading": "Building a complete program",
+          "heading": "Design the booking program",
           "objectiveIds": [
             "S11.06.A01",
             "S11.06.A02",
@@ -42972,7 +42972,7 @@
         {
           "id": "develop-booking-requirement",
           "syllabusId": "S12.01",
-          "heading": "Program development life cycle",
+          "heading": "Program development life cycle · Analysis",
           "objectiveIds": [
             "S12.01.A01",
             "S12.01.A02"
@@ -42985,7 +42985,7 @@
         {
           "id": "develop-waterfall",
           "syllabusId": "S12.01",
-          "heading": "Waterfall",
+          "heading": "Waterfall · Follow one approved specification",
           "objectiveIds": [
             "S12.01.A03"
           ],
@@ -42997,7 +42997,7 @@
         {
           "id": "develop-iterations",
           "syllabusId": "S12.01",
-          "heading": "Iterative development",
+          "heading": "Iterative development · Revise a working version",
           "objectiveIds": [
             "S12.01.A04"
           ],
@@ -43265,7 +43265,7 @@
         {
           "id": "develop-module-responsibilities",
           "syllabusId": "S12.02",
-          "heading": "Reading a structure chart",
+          "heading": "Structure charts and data transfers",
           "objectiveIds": [
             "S12.02.A01",
             "S12.02.A02",
@@ -43279,7 +43279,7 @@
         {
           "id": "develop-module-data",
           "syllabusId": "S12.02",
-          "heading": "Reading a structure chart",
+          "heading": "Structure charts and data transfers",
           "objectiveIds": [
             "S12.02.A01"
           ],
@@ -43291,7 +43291,7 @@
         {
           "id": "develop-module-code",
           "syllabusId": "S12.02",
-          "heading": "From a structure chart to pseudocode",
+          "heading": "Structure chart to pseudocode",
           "objectiveIds": [
             "S12.02.A03",
             "S12.02.A04"
@@ -43304,7 +43304,7 @@
         {
           "id": "develop-module-control",
           "syllabusId": "S12.02",
-          "heading": "From a structure chart to pseudocode",
+          "heading": "Structure chart to pseudocode",
           "objectiveIds": [
             "S12.02.A01",
             "S12.02.A03",
@@ -43706,7 +43706,7 @@
         {
           "id": "develop-error-types",
           "syllabusId": "S12.04",
-          "heading": "Locate and correct an error",
+          "heading": "Syntax, run-time and logic errors",
           "objectiveIds": [
             "S12.04.A01",
             "S12.04.A02",
@@ -43721,7 +43721,7 @@
         {
           "id": "develop-error-location",
           "syllabusId": "S12.04",
-          "heading": "Locate and correct an error",
+          "heading": "Syntax, run-time and logic errors",
           "objectiveIds": [
             "S12.04.A01",
             "S12.04.A03",
@@ -43736,7 +43736,7 @@
         {
           "id": "develop-error-retest",
           "syllabusId": "S12.04",
-          "heading": "Locate and correct an error",
+          "heading": "Syntax, run-time and logic errors",
           "objectiveIds": [
             "S12.04.A02",
             "S12.04.A03",
@@ -44555,7 +44555,7 @@
         {
           "id": "develop-test-strategy",
           "syllabusId": "S12.06",
-          "heading": "Complete a test plan",
+          "heading": "Test strategies, plans and retests",
           "objectiveIds": [
             "S12.06.A01"
           ],
@@ -44567,7 +44567,7 @@
         {
           "id": "develop-test-record",
           "syllabusId": "S12.06",
-          "heading": "Complete a test plan",
+          "heading": "Test strategies, plans and retests",
           "objectiveIds": [
             "S12.06.A01",
             "S12.07.A01",
@@ -44750,7 +44750,7 @@
         {
           "id": "develop-test-data",
           "syllabusId": "S12.07",
-          "heading": "Choosing test data",
+          "heading": "Normal, abnormal, extreme and boundary data",
           "objectiveIds": [
             "S12.07.A01",
             "S12.07.A02"
@@ -44763,7 +44763,7 @@
         {
           "id": "develop-test-sequences",
           "syllabusId": "S12.07",
-          "heading": "Choosing test data",
+          "heading": "Normal, abnormal, extreme and boundary data",
           "objectiveIds": [
             "S12.07.A01",
             "S12.07.A02"
@@ -44963,7 +44963,7 @@
         {
           "id": "develop-maintenance-need",
           "syllabusId": "S12.08",
-          "heading": "Types of maintenance",
+          "heading": "Corrective, adaptive and perfective maintenance",
           "objectiveIds": [
             "S12.08.A01"
           ],
@@ -44975,7 +44975,7 @@
         {
           "id": "develop-maintenance-types",
           "syllabusId": "S12.08",
-          "heading": "Types of maintenance",
+          "heading": "Corrective, adaptive and perfective maintenance",
           "objectiveIds": [
             "S12.08.A01",
             "S12.08.A02",
@@ -45194,7 +45194,7 @@
         {
           "id": "develop-amend-baseline",
           "syllabusId": "S12.09",
-          "heading": "Amend a working program",
+          "heading": "Amendments · two different counts",
           "objectiveIds": [
             "S12.09.A01"
           ],
@@ -45206,7 +45206,7 @@
         {
           "id": "develop-amend-count",
           "syllabusId": "S12.09",
-          "heading": "Amend a working program",
+          "heading": "Amendments · two different counts",
           "objectiveIds": [
             "S12.09.A01"
           ],
@@ -45218,7 +45218,7 @@
         {
           "id": "develop-amend-interface",
           "syllabusId": "S12.09",
-          "heading": "Change an interface and its callers",
+          "heading": "Interfaces · change a function and its callers",
           "objectiveIds": [
             "S12.09.A01"
           ],
@@ -45230,7 +45230,7 @@
         {
           "id": "develop-amend-record",
           "syllabusId": "S12.09",
-          "heading": "Change an interface and its callers",
+          "heading": "Interfaces · change a function and its callers",
           "objectiveIds": [
             "S12.09.A01"
           ],

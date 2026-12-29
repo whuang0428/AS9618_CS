@@ -72,7 +72,7 @@ export default {
     ['Event and guard', 'An event triggers a possible transition. Its guard must be true before that path is taken.'],
     ['Action', 'Label outputs or updates on the chosen transition. A self-loop can still perform an action. Follow the notation supplied.']
   ], 'In Uploading, complete with Valid FALSE enters Error. Retry returns to Uploading, where a valid completion can return to Ready.',
-  'A turnstile starts Locked. A valid tap unlocks it, an invalid tap displays "Retry" and keeps it locked, and a push when unlocked locks it again. Give three transition rows, including guards and outputs.',
+  'A turnstile starts Locked. A valid tap unlocks it, an invalid tap displays "Retry" and keeps it locked, and a push when unlocked locks it again. Give three transition rows, including guards and outputs. Assume no other messages.',
   'Locked | Tap [Valid] | no message | Unlocked\nLocked | Tap [NOT Valid] | Retry | Locked\nUnlocked | Push | no message | Locked'),
 
   'develop-error-types': e('Syntax, logic and runtime errors', [

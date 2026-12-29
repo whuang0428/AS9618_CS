@@ -1,0 +1,13 @@
+.excall11 .x11-table td { padding-block: .36em }
+.excall11 .x11-code code { white-space: pre-wrap; overflow-wrap: anywhere }
+.excall11 .xc-ruler { display: flex; gap: 3px; margin-block: .75em; align-items: stretch }
+.excall11 .xc-ruler > div { flex: 1; padding: .32em 0; border-block: 2px solid #a4bfb4; text-align: center; display: grid; gap: .18em; background: #e5efe9 }
+.excall11 .xc-ruler .bad { color: #944b33; background: #f7e8df; border-color: #b4775b }
+.excall11 .xc-ruler .now { background: #155a50; border-color: #155a50; color: #fff }
+.excall11 .xc-ruler .gap { text-decoration: line-through; background: #f7e8df; color: #944b33 }
+.excall11 .xc-ruler small { font-size: .72em }
+@media(max-width: 660px) {
+  .excall11 .x11-table { font-size: 13px }
+  .excall11 .x11-table :is(td,th) { padding: .25em .32em }
+  .excall11 .x11-code code { font-size: 13px; line-height: 1.34 }
+}

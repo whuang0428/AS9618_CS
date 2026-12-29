@@ -1,7 +1,7 @@
 import {writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import original from './data/bookmarks.json' with {type:'json'};
-import {esc,head} from './render.mjs';
+import {esc,head,walkthroughs} from './render.mjs';
 
 export const folder=n=>n===93?'lesson-093':'section-'+n;
 const lesson=n=>'lesson-'+String(n).padStart(3,'0');
@@ -9,8 +9,13 @@ const pathFor=(n,key)=>folder(n)+'/index.html#'+key;
 const target=(g,k)=>g.id+(k?'--'+k:'');
 export function mapping(c,l){
   const n=l.sequenceIndex,gs=c.groups.filter(g=>g.lesson===n);
+  const api=walkthroughs[c.n]?.api;
   const first=gs[0],intro=pathFor(c.n,first.id);
-  const resolve=id=>pathFor(c.n,c.support.find(p=>p.from===id)?.id||c.redirects.get(id)||id);
+  const resolve=id=>{
+    const target=c.redirects.get(id)||id;
+    const lab=c.support.find(p=>p.from===([10,11,12].includes(c.n)?target:id));
+    return pathFor(c.n,lab?.id||target);
+  };
   const summary=resolve(target(first,'summary'));
   const tasks=folder(c.n)+'/checks.html#';
   const questions=gs.flatMap(g=>g.papers);
@@ -39,7 +44,12 @@ export function mapping(c,l){
       for(let step=1;step<=count;step++){
         const desired=g.stepMap?.[suffix]?.[step-1]??step;
         const position=slide?.originalSteps.indexOf(desired)??-1;
-        links[id+'-'+step]=position<0?links[id]:pathFor(c.n,id+'-'+(position+1));
+        const key=id+'-'+step;
+        if(position<0)links[key]=links[id];
+        else if(slide.kind==='walk'&&api?.panelTarget){
+          const panel=api.panelTarget(id,String(position+1));
+          links[key]=pathFor(c.n,api.stepId(...panel));
+        }else links[key]=pathFor(c.n,id+'-'+(position+1));
       }
     }
     links[target(g,'recap')]=resolve(target(g,'summary'));

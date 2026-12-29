@@ -1,0 +1,50 @@
+.p10-view {
+  gap:clamp(22px,3.2vw,54px);
+  font-variant-numeric:tabular-nums;
+}
+.p10-view>section>*+* {margin-top:clamp(9px,1.55vh,20px)}
+.p10-view .x10-code {line-height:1.35}
+.p10-view .x10-tag {line-height:1.18}
+.p10-art {display:block;width:100%;max-height:54vh;font-family:Arial,Helvetica,sans-serif}
+.p10-art text {font-family:Arial,Helvetica,sans-serif}
+.p10-line {display:flex;align-items:baseline;justify-content:space-between;gap:.6em;border-bottom:1px solid var(--line);padding:.28em 0;line-height:1.22}
+.p10-line b {font-size:.91em;font-weight:570;color:var(--muted)}
+.p10-line strong {font-weight:660;color:var(--pine);text-align:right}
+.p10-toolbar {display:flex;align-items:center;justify-content:space-between;gap:.6em;flex-wrap:wrap;margin-bottom:.62em}
+.p10-toolbar .p10-line {gap:1.5em}
+.p10-view :is(.p10-memory,.p10-compact) :is(td,th) {padding:.38em .6em}
+.p10-view .p10-memory {font-family:var(--mono)}
+.p10-view .p10-memory th {font-family:system-ui,sans-serif}
+.p10-view .p10-memory td:first-child {font-weight:700;color:var(--pine)}
+.p10-view.p10-twin {align-items:start}
+.p10-twin .p10-art {max-height:32vh}
+.p10-view+.x10-ask {margin-top:.78em}
+.p10-view.p10-links {grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr)}
+.p10-links .p10-art {max-height:17vh}
+.p10-desk .p10-art {max-height:57vh}
+@media (min-width:811px) and (max-height:760px) {
+  .p10-view .x10-lead {font-size:1em}
+  .p10-view>section>*+* {margin-top:8px}
+  .p10-view .p10-memory :is(td,th) {padding-block:.34em}
+  .p10-view .p10-art {max-height:50vh}
+  .p10-view.p10-desk .p10-art {max-height:56vh}
+  .p10-view.p10-twin .p10-art {max-height:30vh}
+  .p10-view.p10-links .p10-art {max-height:16.4vh}
+}
+@media (max-width:810px) {
+  .p10-view,.p10-view.p10-links {grid-template-columns:minmax(0,1fr);gap:12px}
+  .p10-view>section>*+* {margin-top:8px}
+  .p10-view .p10-art {max-height:280px}
+  .p10-view.p10-desk .p10-art {max-height:303px}
+  .p10-view.p10-twin .p10-art {max-height:155px}
+  .p10-view.p10-links .p10-art {max-height:91px}
+  .p10-view :is(.p10-memory,.p10-compact) :is(td,th) {padding:.24em .43em}
+  .p10-view .x10-tag {font-size:17px}
+  .p10-view .x10-code {padding-block:.41em}
+  .p10-toolbar {gap:.2em}
+  .p10-view.p10-links .x10-pick button {font-size:14px;padding-inline:.43em}
+  .p10-view.p10-twin .x10-code {font-size:13px}
+}
+@media print {
+  .p10-art {break-inside:avoid;print-color-adjust:exact}
+}

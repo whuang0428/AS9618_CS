@@ -19,17 +19,7 @@ const notes={
   's9-u12--part3':'s9-u13'
 };
 
-export function demonstration(page,lab=''){
-  const {id,lesson}=page;
-  const d=api.pages.get(id);
-  if(!d)throw Error('Missing Section 9 demonstration '+id);
-  const labels=typeof d.labels==='function'?d.labels({}):d.labels;
-  const summary=notes[id]||id.split('--')[0];
-  const labLink=lab?`<a class="labLink" href="#${lab}">Full lab ↗</a>`:'';
-  const body=`<div class="overline">${String(lesson).padStart(3,'0')}<span class="step"></span><div class="quick">${labLink}<a href="#${summary}--summary">Notes</a></div></div>
-   <h1>${api.esc(d.title)}</h1><div class="scene">${d.render(labels.length-1,{})}</div>`;
-  return {...page,kind:'walk',title:d.title,labels,body};
-}
+export {api,notes};
 
 export const checkpoints={
   's9-u02--check':['Model a device hire','Can your two records lead to different hiring decisions? Name a circumstance your model deliberately ignores.'],

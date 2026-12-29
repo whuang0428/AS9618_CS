@@ -1,12 +1,27 @@
 import {applyReview} from './author/supplements.mjs';
-import {cycleView} from './author/lifecycle.mjs';
 import {segments} from './segments.mjs';
 import * as nine from './author/walks9.mjs';
+import * as ten from './author/walks10.mjs';
+import * as eleven from './author/walks11.mjs';
+import * as twelve from './author/walks12.mjs';
 import {constructions,scoring,writing,draft} from './author/construction.mjs';
 import {evidence as criteria} from './author/evidence.mjs';
 import {labHTML} from './labs/build.mjs';
 import {visual} from './visuals.mjs';
 import {transferVisuals,parcelFlow} from './author/illustrations.mjs';
+
+export const walkthroughs={9:nine,10:ten,11:eleven,12:twelve};
+function demonstration({api,notes,labs},page,lab=labs?.[page.id]){
+  const {id,lesson}=page;
+  const d=api.pages.get(id);
+  if(!d)throw Error('Missing demonstration '+id);
+  const labels=typeof d.labels==='function'?d.labels({}):d.labels;
+  const summary=notes[id]||id.split('--')[0];
+  const labLink=lab?`<a class="labLink" href="#${lab}">Full lab ↗</a>`:'';
+  const body=`<div class="overline">${String(lesson).padStart(3,'0')}<span class="step"></span><div class="quick">${labLink}<a href="#${summary}--summary">Notes</a></div></div>
+   <h1>${api.esc(d.title)}</h1><div class="scene">${d.render(labels.length-1,{})}</div>`;
+  return {...page,kind:'walk',title:d.title,labels,body};
+}
 
 export const esc=(value='')=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const pad=n=>String(n).padStart(3,'0');
@@ -46,7 +61,7 @@ function excerpts(step){
   return parts;
 }
 const table=t=>t?`<div class="scroll"><table class="grid ${t.headers.length>=5?'compact':''}">${(t.title||t.caption)?`<caption>${esc(t.title||t.caption)}</caption>`:''}<thead><tr>${t.headers.map(x=>`<th scope="col">${english(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((v,i)=>i?`<td>${english(v)}</td>`:`<th scope="row">${english(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
-const image=(pic,c)=>pic?.asset?`<figure class="pic"><a href="${c.files[pic.asset].file}" target="_blank" class="zoom"><img src="${c.files[pic.asset].file}" alt="${esc(pic.alt)}"${c.n===9?'':' loading="lazy"'}></a>${pic.caption?`<figcaption>${esc(pic.caption)}</figcaption>`:''}</figure>`:'';
+const image=(pic,c)=>pic?.asset?`<figure class="pic"><a href="${c.files[pic.asset].file}" target="_blank" class="zoom"><img src="${c.files[pic.asset].file}" alt="${esc(pic.alt)}"${[9,12].includes(c.n)?'':' loading="lazy"'}></a>${pic.caption?`<figcaption>${esc(pic.caption)}</figcaption>`:''}</figure>`:'';
 const material=(s,c)=>image(s.image,c)+table(s.table)+code(s.code,s.codeLabel||s.label,s.offset,s.whole);
 const reference=(g,c)=>`<aside class="specimen"><h3>${esc(g.stimulus.title)}</h3>${material(g.stimulus,c)}${list(g.stimulus.items)}</aside>`;
 function answer(a,c) {
@@ -65,9 +80,11 @@ function drawing(svg){
 }
 function task(q,c,fig={}) {
   const prompt=fig.question?row(text(q.prompt),drawing(fig.question)):text(q.prompt)+material(q,c);
+  const promptColumn=[11,12].includes(c.n)?`<div>${prompt}</div>`:prompt;
+  const question=fig.grid!==undefined?`<div class="task-pane">${promptColumn}${fig.grid}</div>`:prompt;
   const check=fig.check?text(fig.check):'';
   const solution=fig.solution?drawing(fig.solution):fig.table?table(fig.table):pre(q.answer);
-  return `<div class="question">${prompt}${reveal(check,solution+text(fig.note)+(q.solutions||[]).map(a=>answer(a,c)).join('')+(fig.extra||''),'Sample answer','Check your reasoning')}</div>`;
+  return `<div class="question">${question}${reveal(check,solution+text(fig.note)+(q.solutions||[]).map(a=>answer(a,c)).join('')+(fig.extra||''),'Sample answer','Check your reasoning')}</div>`;
 }
 function evidence(p,c) {
   const render=(a,i,title)=>`<figure class="sheet"><a href="${c.files[a.asset].file}" class="zoom" target="_blank"><img loading="lazy" width="${a.width}" height="${a.height}" src="${c.files[a.asset].file}" alt="${esc(p.sourceRef)} · ${title} p${a.page}"></a><figcaption>${title} · p${a.page} · Enlarge ↗</figcaption></figure>`;
@@ -93,7 +110,7 @@ function paperTask(t,c){
 export function worksheet(c) {
   return head('Independent practice')+`<body class="printbook"><nav><a href="index.html">← Classroom</a><button onclick="window.print()">Print</button></nav><h1>${esc(c.title)}</h1><p>Teacher-written · Answer on paper. Check each solution after your attempt.</p>
   <div class="jump">${c.lessons.map(l=>`<a href="#lesson-${pad(l.sequenceIndex)}">${pad(l.sequenceIndex)}</a>`).join('')}</div>
-  ${c.lessons.map(l=>`<section id="lesson-${pad(l.sequenceIndex)}"><h2>${pad(l.sequenceIndex)} · ${esc(l.title)}</h2>${l.practice.map(q=>paperTask(q,c)).join('')}${l.optionalPractice.length?'<h2>Further practice</h2>'+l.optionalPractice.map(q=>paperTask(q,c)).join(''):''}${c.groups.filter(g=>g.lesson===l.sequenceIndex&&g.challenge).map(g=>`<article class="extension"><h3>${esc(g.challenge.title)}</h3>${text(g.challenge.prompt)}<details><summary>Check your work</summary>${pre(g.challenge.answer)}${g.challenge.answerFlow?`<div style="max-width:28em">${g.challenge.answerFlow}</div>`:''}</details></article>`).join('')}</section>`).join('')}${c.n===9?viewer+'<script src="viewer.js"></script>':''}</body></html>`;
+  ${c.lessons.map(l=>`<section id="lesson-${pad(l.sequenceIndex)}"><h2>${pad(l.sequenceIndex)} · ${esc(l.title)}</h2>${l.practice.map(q=>paperTask(q,c)).join('')}${l.optionalPractice.length?'<h2>Further practice</h2>'+l.optionalPractice.map(q=>paperTask(q,c)).join(''):''}${c.groups.filter(g=>g.lesson===l.sequenceIndex&&g.challenge).map(g=>`<article class="extension"><h3>${esc(g.challenge.title)}</h3>${text(g.challenge.prompt)}<details><summary>Check your work</summary>${pre(g.challenge.answer)}${g.challenge.answerFlow?`<div style="max-width:28em">${g.challenge.answerFlow}</div>`:''}</details></article>`).join('')}</section>`).join('')}${walkthroughs[c.n]?viewer+'<script src="viewer.js"></script>':''}</body></html>`;
 }
 const row=(a,b)=>`<div class="split"><div>${a}</div><div>${b}</div></div>`;
 function library(c) {
@@ -127,8 +144,9 @@ function library(c) {
     if(g.lab)add('experiment','Try it',concept.title,`<div class="lab-prompt">${english(g.experimentPrompt)}</div>${labHTML(c.n,g)}`,'experiment');
     const tips=g.examTips??[...new Set(g.objectiveIds.map(o=>o.split('.').slice(0,2).join('.')))].flatMap(k=>criteria[k]||[]);
     const points=tips.length?'<details class="examTips"><summary>Exam technique</summary>'+tips.map(t=>text(t.en)+'<small>'+esc(t.ref||'Syllabus application')+'</small>').join('')+'</details>':'';
-    add('summary','Summary',concept.title,`<div class="summaryBody">${table({headers:['Key idea','What to write'],rows:concept.rows})}<aside><strong>Model response</strong>${pre(concept.model)}${points}</aside></div>`,'summary');
-    const [taskTitle='Your turn',check]=nine.checkpoints[g.id+'--check']||[];
+    const facts=walkthroughs[c.n]?.summary?.(g)??table({headers:['Key idea','What to write'],rows:concept.rows})+'<aside>';
+    add('summary','Summary',concept.title,`<div class="summaryBody">${facts}<strong>Model response</strong>${pre(concept.model)}${points}</aside></div>`,'summary');
+    const [taskTitle='Your turn',check,grid]=walkthroughs[c.n]?.checkpoints[g.id+'--check']||[];
     if(g.id==='s9-u14'){
       const prompts=g.check.prompt.split('\n\n').slice(1);
       const tests=prompts.map((prompt,i)=>{
@@ -153,12 +171,14 @@ function library(c) {
       add('check','Teacher-written · Independent check',taskTitle,task(g.check,c,{
         check,extra:table(nine.responsibilities)+text(note)+identifiers+drawing(parcelFlow)+trace
       }),'independent');
-    }else add('check',g.id==='s9-u15'?'Teacher-written · Guided trace':'Teacher-written · Independent check',taskTitle,task(g.check,c,{check}),'independent');
+    }else add('check',g.id==='s9-u15'?'Teacher-written · Guided trace':'Teacher-written · Independent check',taskTitle,task(g.check,c,{check,grid}),'independent');
     for (const id of g.papers) {
       const p=papers.get(id);
       pages.push({id:id.toLowerCase(),group:g.id,lesson:g.lesson,phase:'Cambridge · '+p.id,title:p.sourceRef,body:evidence(p,c),kind:'exam',frames:[]});
     }
-    add('transfer','Teacher-written · New context','Apply it independently',task({prompt:concept.transfer,answer:concept.answer},c,transferVisuals[g.id]),'independent');
+    const [title='Apply it independently',hint,sheet]=walkthroughs[c.n]?.checkpoints[g.id+'--transfer']||[];
+    add('transfer','Teacher-written · New context',title,task({prompt:concept.transfer,answer:concept.answer},c,
+      {...transferVisuals[g.id],check:hint,grid:sheet}),'independent');
   }
   return pages;
 }
@@ -187,7 +207,7 @@ function buildSteps(key){
   return {phase:'From brief to code · '+w.title,title:w.title,kind:'construction',frames};
 }
 function lessonPage(c,s,item,i){
-  const id=item.id||(i?s.id+'--'+(item.write||'part'+(i+1)):s.id);
+  const id=item.id||(i?s.id+'--'+(item.suffix||item.write||'part'+(i+1)):s.id);
   const page={id,group:s.id,lesson:s.lesson,title:item.title||s.title,phase:'Paper 2 · '+(c.n===93?'Review':'Section '+c.n),kind:'focus',frames:[]};
   if(item.panels){
     const frames=item.panels.map((panel,j)=>{
@@ -197,13 +217,12 @@ function lessonPage(c,s,item,i){
     return {...page,frames};
   }
   if(item.html)return {...page,body:item.html};
-  if(item.life)return {...page,id:item.id,phase:'Software development',body:cycleView(item,{code,table})};
   if(item.paperTask){
-    const [title,check]=nine.checkpoints[id]||[page.title];
-    return {...page,title,kind:'independent',phase:'Teacher-written · Trace',body:task(item.paperTask,c,{check})};
+    const [title,check,grid=c.n===10?'':undefined]=walkthroughs[c.n]?.checkpoints[id]||[page.title];
+    return {...page,title,kind:'independent',phase:'Teacher-written · Trace',body:task(item.paperTask,c,{check,grid})};
   }
   if(item.write)return {...page,...buildSteps(item.write)};
-  if(item.walk)return nine.demonstration(page);
+  if(item.walk)return demonstration(walkthroughs[c.n],page);
   if(item.review){
     const g=s.groups[0];
     return {...page,body:row(text(g.observe)+text(g.question),reference(g,c))+reveal('',pre(g.summary.model)+table(g.reviewTable))};
@@ -226,10 +245,12 @@ function route(c){
       if(prompt)p.body=p.body.replace(/<div class="lab-prompt">.*?<\/div>/s,`<div class="lab-prompt">${english(prompt)}</div>`);
       available.delete(id);
       const slide={...p,group:s.id};
-      if(c.n===9&&p.kind==='experiment'){
+      if(walkthroughs[c.n]&&p.kind==='experiment'){
         const lab=id+'--lab';
         fullLabs.push({...slide,id:lab,from:id});
-        pages.push(nine.demonstration(slide,lab));
+        pages.push(demonstration(walkthroughs[c.n],slide,lab));
+      }else if(walkthroughs[c.n]?.api.pages.has(id)){
+        pages.push(demonstration(walkthroughs[c.n],slide));
       }else pages.push(slide);
     };
     const place=(item,i)=>{
@@ -248,14 +269,25 @@ function route(c){
     }
   }
   const support=applyReview(c,source,available,pages,segmentOf);
+  const chapter=walkthroughs[c.n];
+  if(chapter?.summary){
+    const topics=new Map(c.groups.map(g=>[g.id,g.summary.title]));
+    for(const [i,page] of support.entries()){
+      // Keep the original frame numbers for the archived lesson redirects.
+      if(chapter.api.pages.has(page.id))support[i]=demonstration(chapter,page);
+      else if(page.kind==='independent'){
+        page.menuTitle=(page.id.endsWith('--check')?'Check · ':'Apply · ')+topics.get(page.id.split('--')[0]);
+      }
+    }
+  }
   support.push(...fullLabs);
   return {pages,support};
 }
 export function presentation(c) {
   const {pages,support}=route(c);
-  const interactive=c.n===9;
-  const styles=interactive?nine.styles.map(f=>`<link rel="stylesheet" href="${f}">`).join(''):'';
-  const scripts=interactive?nine.scripts.map(f=>`<script src="${f}"></script>`).join(''):'';
+  const interactive=walkthroughs[c.n];
+  const styles=interactive?interactive.styles.map(f=>`<link rel="stylesheet" href="${f}">`).join(''):'';
+  const scripts=interactive?interactive.scripts.map(f=>`<script src="${f}"></script>`).join(''):'';
   const renderBody=p=>p.kind==='walk'?p.body:`<div class="overline">${pad(p.lesson)} <span>${esc(p.phase)}</span>${p.frames.length?'<b class="step"></b>':''}</div>
    ${p.frames.length?p.frames.join(''):`<h1>${esc(p.title)}</h1>${p.body}`}`;
   const label=c.n===93?'Review':'Section '+c.n;
@@ -265,20 +297,20 @@ export function presentation(c) {
     <details class="extras"><summary>Extra practice &amp; notes</summary>${s.groups.filter(g=>g.extras.length).map(g=>`<div><b>${esc(g.summary.title)}</b><span>${g.extras.map(k=>`<a${k==='summary'?' class="summaryLink"':''} href="#${g.id}--${k}">${labels[k]}</a>`).join('')}</span></div>`).join('')}</details></li>`).join('');
   const alias=new Map(c.segments.map(s=>[s.id,s.groups.map(g=>`<i data-unit="${g.id}" ${g.id===g.entry?'':`id="${g.id}"`}></i>`).join('')]));
   for(const [id,target] of c.redirects)alias.set(target,(alias.get(target)||'')+`<i id="${id}" data-redirect hidden></i>`);
-  const slides=[...pages,...support].map((p,i)=>`<section class="slide ${p.kind}${i||interactive?'':' active'}${i>=pages.length?' support':''}" id="${p.id}" data-lesson="${pad(p.lesson)}" data-group="${p.group}" data-title="${esc(p.title)}">
+  const slides=[...pages,...support].map((p,i)=>`<section class="slide ${p.kind}${i||interactive?'':' active'}${i>=pages.length?' support':''}" id="${p.id}" data-lesson="${pad(p.lesson)}" data-group="${p.group}" data-title="${esc(p.menuTitle||p.title)}">
    <div class="canvas">${alias.get(p.id)||''}${renderBody(p)}</div></section>`).join('\n');
 
   const html=head(c.title,'<link rel="stylesheet" href="labs.css">'+styles)+`<body class="deck">
   <header class="mast"><a class="brand" href="../index.html">${logo}<span>Computer Science <b>9618</b></span></a><a href="#${interactive?'opening':pages[0].id}" class="chapter">${label}<span> · ${esc(c.title)}</span></a>
     <nav>${interactive?'<button id="resume" hidden>Resume</button>':''}<button id="extras">Extras</button><button id="contents" aria-haspopup="dialog">☰ Contents</button><button id="full" aria-label="Full screen" title="Full screen">⛶</button></nav></header>
   <noscript><style>.slide,.frame{display:block!important;overflow:visible!important}.deck{height:auto!important;display:block!important;overflow:visible!important}.mast nav,.controls,.p2-lab{display:none!important}</style><a href="checks.html">Independent practice</a></noscript>
-  <main tabindex="-1" id="stage">${interactive?nine.opening:''}${slides}</main>
+  <main tabindex="-1" id="stage">${interactive?interactive.opening:''}${slides}</main>
   <footer class="controls"><span id="counter" aria-live="polite"></span><span id="unit"></span><progress max="${pages.length}" value="1"></progress>
     <nav>${interactive?'<button id="return" hidden>Return</button><button id="reset">Reset</button>':''}<button id="prev" aria-label="Previous">←</button><button class="primary" id="next">Next →</button></nav></footer>
   <dialog id="outline" aria-label="Contents"><header><h2>${esc(c.title)}</h2><button class="close" aria-label="Close">×</button></header><div class="filters"><input type="search" id="find" aria-label="Search topics" placeholder="${interactive?'Page, topic':'Topic'}, lesson or paper"><label><input type="checkbox" id="summaries"> Summaries only</label><button id="read">Full reading</button><a href="checks.html">Practice</a></div>${interactive?'<p id="found" role="status"></p>':''}<ol>${links}</ol></dialog>
   ${viewer}
   <script src="labs.js"></script>${scripts}<script src="deck.js"></script></body></html>`;
-  const meta=slides=>slides.map(({body,frames,...p})=>({...p,steps:p.labels?.length||frames.length||1,
+  const meta=slides=>slides.map(({body,frames,menuTitle,...p})=>({...p,title:menuTitle||p.title,steps:p.labels?.length||frames.length||1,
     originalSteps:frames.map(f=>Number(f.match(/data-step="(\d+)"/)?.[1]||1))}));
   return {html,pages:meta(pages),support:meta(support)};
 }

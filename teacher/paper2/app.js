@@ -57,14 +57,15 @@
   }
   function body(s,print=false){
     const l=lessons[s.lesson],next=segments[segments.indexOf(s)+1];
-    const refs=s.slides.map(({id,title},i)=>slide(s,id,(s.page+i)+' '+title)).join(' ');
+    const refs=s.slides.map(({id,entry,title},i)=>slide(s,entry||id,(s.page+i)+' '+title)).join(' ');
     const extra=l.optional[0]||l.practice.at(-1);
     const references=s.id==='s9-u01'?
       '<p class="mini">目的 '+recordLink('9618/23/S/23 Q7(a)(i)')+' · 1 分　优点 '+recordLink('9618/21/S/24 Q7(a)(i)')+' · 1 分</p>':'';
     let script=esc(s.teach);
     if(!print)for(const [label,id] of Object.entries(s.stops||{}))script=script.replace(label,slide(s,id,label));
-    const labels={summary:'归纳',check:'检查',transfer:'迁移',experiment:s.n===9?'完整实验':'实验','experiment--lab':'完整实验',worked:'例题',prepare:'回顾',explain:'补讲'};
-    const materials=print?'':`<details class="route"><summary>补充材料与变式</summary>${s.units.filter(g=>g.extras.length).map(g=>`<p>${esc(g.title)}</p><div class="pagelinks">${g.extras.map(k=>slide(s,g.id+'--'+k,labels[k])).join(' ')}</div>`).join('')}${extra?tab(url(s)+'checks.html#'+extra,'选做 '+extra):''}</details>`;
+    const labels={summary:'归纳',check:'检查',transfer:'迁移',experiment:s.stops?'完整实验':'实验','experiment--lab':'完整实验',worked:'例题',prepare:'回顾',explain:'补讲'};
+    const labs=(s.relatedLabs||[]).map(lab=>`<p>${esc(lab.title)}</p><div class="pagelinks">${slide(s,lab.id,'完整实验')}</div>`).join('');
+    const materials=print?'':`<details class="route"><summary>补充材料与变式</summary>${s.units.filter(g=>g.extras.length).map(g=>`<p>${esc(g.title)}</p><div class="pagelinks">${g.extras.map(k=>slide(s,g.id+'--'+k,labels[k])).join(' ')}</div>`).join('')}${labs}${extra?tab(url(s)+'checks.html#'+extra,(l.optional.length?'选做 ':'练习 ')+extra):''}</details>`;
     return `<article class="segment" id="${print?'sheet':'part'}-${s.id}">
       <div class="segment-top"><span>PAPER 2 · ${pad(s.lesson)} ${esc(l.title)} · 英文第 ${pageRange(s)} 页</span>${print?'':`<button class="btn" data-print="${s.id}">打印本段</button>`}</div>
       <h2>${esc(s.intro)}</h2>
@@ -90,11 +91,12 @@
     const previous=prev?'上一段<br>'+link(prev):courseRoot?'<a href="../index.html#lesson/48">上一课 · 048 Paper 1 综合复习</a>':'';
     const heading=mode==='section'?chapter(n).title:pad(first.lesson)+' · '+lessons[first.lesson].title;
     const papers=selected.flatMap(s=>s.exams);
+    const cover={9:'第九章封面',11:'第十一章封面',12:'第十二章封面'}[n];
     main.innerHTML=`<div class="intro"><a href="#home">备课室</a> / ${sectionLink(n)} ${current?' / '+lessonLink(first.lesson):''}<h1>${esc(heading)}</h1></div>
       <div class="actions"><button class="btn solid" data-print="all">A4 打印${mode==='section'?'整章':current?'本段':'本课'}</button>
       ${papers.length?'<label class="answers"><input type="checkbox" id="appendix">加印逐题讲评</label>':''}
       ${slide(first,first.id,'英文课件')}${tab(url(first)+'checks.html#lesson-'+pad(first.lesson),'独立练习')}</div>
-      ${n===9?`<p>${slide(first,'opening','第九章封面')} 不计入 56 页。按页序授课，课号会交叉出现。点页名从头演示，点讲解中的步数可用默认值定位。先请学生预测，再按 → 核对。用 Reset 复位，完整实验见「补充材料与变式」。真题先独立作答，再依次展开 Marking points 和 Sample answer。</p>`:''}
+      ${cover?`<p>${slide(first,'opening',cover)} 不计入 ${segments.filter(s=>s.n===n).at(-1).endPage} 页。按页序授课，课号会交叉出现。点页名从头演示，点讲解中的步数可用默认值定位。先请学生预测，再按 → 核对。用 Reset 复位，完整实验见「补充材料与变式」。真题先独立作答，再依次展开 Marking points 和 Sample answer。</p>`:''}
       ${mode==='section'?'<p>按课堂先后排列。每行可打开单段教案或直接投屏，整章打印遵循此顺序。</p>'+selected.map(indexRow).join(''):
       `<div class="layout"><aside class="rail"><b>本章课号</b><div class="rail-links">${Object.keys(lessons).filter(k=>lessons[k].n===n).map(lessonLink).join('')}</div><div class="rail-bottom">${sectionLink(n)}<a href="#home">返回备课室</a></div></aside>
       <div class="read">${selected.map(s=>body(s)).join('')}<div class="pager"><div>${previous}</div><div>${next?'下一段<br>'+link(next):''}</div></div></div></div>`}`;

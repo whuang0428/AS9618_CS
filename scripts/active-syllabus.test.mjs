@@ -212,7 +212,25 @@ function lessonText(){
   const groups={};
   for(const page of document.querySelectorAll('.slide:not(.support):not(.exam):not(.independent)')){
     const group=page.dataset.group;
-    groups[group]=(groups[group]||'')+' '+page.innerText;
+    const capture=()=>{groups[group]=(groups[group]||'')+' '+page.innerText;};
+    capture();
+    // Full reading opens each walk on its last frame. Earlier explanations
+    // and the delayed receive example are only visible while stepping.
+    if(!page.matches('.walk'))continue;
+    const trace=()=>{
+      const steps=()=>page.querySelector('.step select');
+      const count=steps().options.length;
+      for(let i=0;i<count;i++){
+        const select=steps();
+        select.selectedIndex=i;
+        select.dispatchEvent(new Event('change',{bubbles:true}));
+        if(steps().selectedIndex!==i)throw Error('Cannot reach '+page.id+' step '+(i+1));
+        capture();
+      }
+    };
+    trace();
+    const delay=page.querySelector('button[data-pick="delay"][data-value="wait"]');
+    if(delay){delay.click();trace();}
   }
   return groups;
 }

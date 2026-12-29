@@ -34,7 +34,7 @@
     "group": "develop-booking-requirement",
     "lesson": 84,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · The program development life cycle",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -44,7 +44,7 @@
     "group": "develop-booking-requirement",
     "lesson": 84,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · The program development life cycle",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -54,9 +54,15 @@
     "group": "develop-booking-requirement",
     "lesson": 84,
     "phase": "Worked example",
-    "title": "Assess one change discovered late",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Waterfall · A discount discovered late",
+    "kind": "walk",
+    "labels": [
+      "Final testing",
+      "Agree eligibility",
+      "Change the algorithm",
+      "Retest"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -78,7 +84,7 @@
     "group": "develop-booking-requirement",
     "lesson": 84,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Waterfall and stable requirements",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -88,7 +94,7 @@
     "group": "develop-booking-requirement",
     "lesson": 84,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Waterfall and stable requirements",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -98,9 +104,15 @@
     "group": "develop-booking-requirement",
     "lesson": 84,
     "phase": "Worked example",
-    "title": "Choose the next useful change",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Iterative development · Choose the next change",
+    "kind": "walk",
+    "labels": [
+      "Find the obstacle",
+      "Try a change",
+      "Check decisions",
+      "Review with users"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -122,7 +134,7 @@
     "group": "develop-booking-requirement",
     "lesson": 84,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Iterative development and feedback",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -132,9 +144,15 @@
     "group": "develop-booking-requirement",
     "lesson": 84,
     "phase": "Explore",
-    "title": "Choose a model from the project evidence",
-    "kind": "sequence",
-    "steps": 2,
+    "title": "RAD · What fits in a two-week time box?",
+    "kind": "walk",
+    "labels": [
+      "Set the deadline",
+      "Run parallel work",
+      "Try the prototype",
+      "Integrate"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2
@@ -155,7 +173,7 @@
     "group": "develop-booking-requirement",
     "lesson": 84,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Rapid application development (RAD)",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -175,8 +193,14 @@
     "group": "develop-module-responsibilities",
     "lesson": 85,
     "phase": "Explore",
-    "title": "Divide the task before drawing the chart",
-    "kind": "sequence",
+    "title": "Decomposition by responsibility",
+    "kind": "walk",
+    "labels": [
+      "A single sale",
+      "Separate the jobs",
+      "Add a requirement",
+      "Refine a child"
+    ],
     "steps": 4,
     "originalSteps": [
       1,
@@ -200,7 +224,7 @@
     "group": "develop-module-responsibilities",
     "lesson": 85,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Structure charts and decomposition",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -210,7 +234,7 @@
     "group": "develop-module-responsibilities",
     "lesson": 85,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Structure charts and decomposition",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -240,7 +264,7 @@
     "group": "develop-module-responsibilities",
     "lesson": 85,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Parameters and data direction on charts",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -260,9 +284,15 @@
     "group": "develop-module-code",
     "lesson": 85,
     "phase": "Explore",
-    "title": "Translate the chart into a complete program",
-    "kind": "sequence",
-    "steps": 5,
+    "title": "Procedure and function interfaces",
+    "kind": "walk",
+    "labels": [
+      "The reader",
+      "The calculation",
+      "The display",
+      "The caller"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -286,7 +316,7 @@
     "group": "develop-module-code",
     "lesson": 85,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Structure chart to pseudocode",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -296,9 +326,14 @@
     "group": "develop-module-code",
     "lesson": 85,
     "phase": "Explore",
-    "title": "Read repeated calls and conditional calls",
-    "kind": "sequence",
-    "steps": 9,
+    "title": "Control couples and conditional calls",
+    "kind": "walk",
+    "labels": [
+      "Read the flag",
+      "Find the choice",
+      "Select a function"
+    ],
+    "steps": 3,
     "originalSteps": [
       1,
       2,
@@ -316,9 +351,17 @@
     "group": "develop-module-code",
     "lesson": 85,
     "phase": "Worked example",
-    "title": "Trace two orders through different branches",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Two orders with different prices",
+    "kind": "walk",
+    "labels": [
+      "Read the first order",
+      "Select a price",
+      "Display cost",
+      "Read the second order",
+      "Select again",
+      "Display and finish"
+    ],
+    "steps": 6,
     "originalSteps": [
       1,
       2,
@@ -340,7 +383,7 @@
     "group": "develop-module-code",
     "lesson": 85,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Repetition and selection of module calls",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -370,7 +413,7 @@
     "group": "develop-state-events",
     "lesson": 86,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · State-transition diagrams and events",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -390,9 +433,15 @@
     "group": "develop-state-events",
     "lesson": 86,
     "phase": "Explore",
-    "title": "Check the condition and read the action",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Guards, actions and destinations",
+    "kind": "walk",
+    "labels": [
+      "Read the condition",
+      "Try three seats",
+      "Try seven seats",
+      "Compare the actions"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -404,9 +453,17 @@
     "group": "develop-state-events",
     "lesson": 86,
     "phase": "Worked example",
-    "title": "Use a table to draw and trace transitions",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "State transitions during an upload",
+    "kind": "walk",
+    "labels": [
+      "Begin in Ready",
+      "Start",
+      "Progress",
+      "Completion fails",
+      "Retry",
+      "Completion succeeds"
+    ],
+    "steps": 6,
     "originalSteps": [
       1,
       2,
@@ -428,7 +485,7 @@
     "group": "develop-state-events",
     "lesson": 86,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Events, guard conditions and actions",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -438,9 +495,16 @@
     "group": "develop-error-types",
     "lesson": 87,
     "phase": "Explore",
-    "title": "Distinguish three different failures",
-    "kind": "sequence",
-    "steps": 4,
+    "title": "Preventing and detecting errors",
+    "kind": "walk",
+    "labels": [
+      "Inspect the code",
+      "Locate the risk",
+      "Prevent the fault",
+      "Disable one statement",
+      "Check operands and bounds"
+    ],
+    "steps": 5,
     "originalSteps": [
       1,
       2,
@@ -453,8 +517,13 @@
     "group": "develop-error-types",
     "lesson": 87,
     "phase": "Worked example",
-    "title": "Investigate three reports",
-    "kind": "sequence",
+    "title": "Three failure reports",
+    "kind": "walk",
+    "labels": [
+      "Inspect one report",
+      "Identify its cause",
+      "Compare all three"
+    ],
     "steps": 3,
     "originalSteps": [
       1,
@@ -477,7 +546,7 @@
     "group": "develop-error-types",
     "lesson": 87,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Syntax, logic and runtime errors",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -487,7 +556,7 @@
     "group": "develop-error-types",
     "lesson": 87,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Syntax, logic and runtime errors",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -497,9 +566,21 @@
     "group": "develop-error-types",
     "lesson": 87,
     "phase": "Explore",
-    "title": "Trace from the symptom to its cause",
-    "kind": "sequence",
-    "steps": 4,
+    "title": "Tracing a decision against the specification",
+    "kind": "walk",
+    "labels": [
+      "Predict",
+      "Lower bound",
+      "Upper bound",
+      "Combine tests",
+      "Compare output",
+      "Repair",
+      "Rerun",
+      "Inspect a watch",
+      "Find an unreachable rate",
+      "Check units"
+    ],
+    "steps": 10,
     "originalSteps": [
       1,
       2,
@@ -512,9 +593,19 @@
     "group": "develop-error-types",
     "lesson": 87,
     "phase": "Worked example",
-    "title": "Can any parcel reach the last branch?",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Reachability in a CASE statement",
+    "kind": "walk",
+    "labels": [
+      "Check the divisor",
+      "Try 0",
+      "Try 1",
+      "Try 2",
+      "Try 3",
+      "Try 4",
+      "Try 5",
+      "Cover all remainders"
+    ],
+    "steps": 8,
     "originalSteps": [
       1,
       2,
@@ -536,7 +627,7 @@
     "group": "develop-error-types",
     "lesson": 87,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Locating the cause of an error",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -546,9 +637,18 @@
     "group": "develop-error-types",
     "lesson": 87,
     "phase": "Worked example",
-    "title": "Verify the inclusive-range repair",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Boundary checks after a repair",
+    "kind": "walk",
+    "labels": [
+      "Choose tests",
+      "Repeat the failure",
+      "Below minimum",
+      "Minimum",
+      "Below maximum",
+      "Above maximum",
+      "Evaluate evidence"
+    ],
+    "steps": 7,
     "originalSteps": [
       1,
       2,
@@ -570,7 +670,7 @@
     "group": "develop-error-types",
     "lesson": 87,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Correcting and retesting an algorithm",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -580,9 +680,43 @@
     "group": "develop-manual-review",
     "lesson": 88,
     "phase": "Explore",
-    "title": "Dry-run the values and walk through the reasoning",
-    "kind": "sequence",
-    "steps": 6,
+    "title": "Dry runs with changing data",
+    "kind": "walk",
+    "labels": [
+      "Review",
+      "Add 3",
+      "Add 2",
+      "Add 4",
+      "Check output",
+      "Old value",
+      "Read 1",
+      "Write 1",
+      "Read 2",
+      "Write 2",
+      "Read 3",
+      "Write 3",
+      "Insert in order",
+      "Save B",
+      "Shift D",
+      "Fill gap",
+      "Odd indices",
+      "Visit 1",
+      "Visit 3",
+      "Visit 5",
+      "Indirect index",
+      "Save first",
+      "Add to first",
+      "Use saved",
+      "Save second",
+      "Add to second",
+      "Use saved",
+      "Wrap index",
+      "Double cell",
+      "Add two",
+      "Wrap",
+      "Read result"
+    ],
+    "steps": 32,
     "originalSteps": [
       1,
       2,
@@ -607,7 +741,7 @@
     "group": "develop-manual-review",
     "lesson": 88,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Dry runs and walkthroughs",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -617,7 +751,7 @@
     "group": "develop-manual-review",
     "lesson": 88,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Dry runs and walkthroughs",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -627,9 +761,19 @@
     "group": "develop-manual-review",
     "lesson": 88,
     "phase": "Explore",
-    "title": "Choose from the specification or the code",
-    "kind": "sequence",
-    "steps": 2,
+    "title": "White-box paths and combinations",
+    "kind": "walk",
+    "labels": [
+      "Select cases",
+      "Use code",
+      "Two decisions",
+      "Neither",
+      "Large",
+      "Premium",
+      "Both",
+      "Evaluate"
+    ],
+    "steps": 8,
     "originalSteps": [
       1,
       2
@@ -650,7 +794,7 @@
     "group": "develop-manual-review",
     "lesson": 88,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Black-box and white-box testing",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -670,7 +814,7 @@
     "group": "develop-manual-review",
     "lesson": 88,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Integration testing and stubs",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -680,7 +824,7 @@
     "group": "develop-manual-review",
     "lesson": 88,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Integration testing and stubs",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -690,9 +834,19 @@
     "group": "develop-test-data",
     "lesson": 90,
     "phase": "Worked example",
-    "title": "Distinguish an inclusive rule from an off-by-one fault",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Identifying an off-by-one fault",
+    "kind": "walk",
+    "labels": [
+      "Use the rule",
+      "Check 0",
+      "Check 1",
+      "Check 2",
+      "Check 5",
+      "Check 6",
+      "Check 7",
+      "Compare"
+    ],
+    "steps": 8,
     "originalSteps": [
       1,
       2,
@@ -714,7 +868,7 @@
     "group": "develop-test-data",
     "lesson": 90,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Normal, abnormal, extreme and boundary data",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -724,7 +878,7 @@
     "group": "develop-test-data",
     "lesson": 90,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Normal, abnormal, extreme and boundary data",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -734,9 +888,22 @@
     "group": "develop-test-data",
     "lesson": 90,
     "phase": "Explore",
-    "title": "Test distinct behaviours with complete sequences",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Distinct behaviours in a test sequence",
+    "kind": "walk",
+    "labels": [
+      "Choose paths",
+      "Empty",
+      "One item",
+      "Heavy only",
+      "Both",
+      "Repeat",
+      "A minimum",
+      "Read first",
+      "Ignore word",
+      "Read next",
+      "Stop"
+    ],
+    "steps": 11,
     "originalSteps": [
       1,
       2,
@@ -748,9 +915,16 @@
     "group": "develop-test-data",
     "lesson": 90,
     "phase": "Worked example",
-    "title": "Which entries are processed?",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Which readings are processed?",
+    "kind": "walk",
+    "labels": [
+      "Inspect queue",
+      "First reading",
+      "Second reading",
+      "Stop",
+      "Review"
+    ],
+    "steps": 5,
     "originalSteps": [
       1,
       2,
@@ -772,7 +946,7 @@
     "group": "develop-test-data",
     "lesson": 90,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Testing complete input sequences",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -782,9 +956,16 @@
     "group": "develop-test-strategy",
     "lesson": 89,
     "phase": "Explore",
-    "title": "Plan the whole testing approach",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Planning a test strategy",
+    "kind": "walk",
+    "labels": [
+      "Prioritise",
+      "While waiting",
+      "Real interface",
+      "User evidence",
+      "Completion"
+    ],
+    "steps": 5,
     "originalSteps": [
       1,
       2,
@@ -796,9 +977,16 @@
     "group": "develop-test-strategy",
     "lesson": 89,
     "phase": "Worked example",
-    "title": "Write a small, usable strategy",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Evidence for a release decision",
+    "kind": "walk",
+    "labels": [
+      "Risk",
+      "Separate tests",
+      "Integrated tests",
+      "Trial",
+      "Acceptance"
+    ],
+    "steps": 5,
     "originalSteps": [
       1,
       2,
@@ -820,7 +1008,7 @@
     "group": "develop-test-strategy",
     "lesson": 89,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · A testing strategy",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -830,7 +1018,7 @@
     "group": "develop-test-strategy",
     "lesson": 89,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · A testing strategy",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -840,9 +1028,28 @@
     "group": "develop-test-strategy",
     "lesson": 89,
     "phase": "Explore",
-    "title": "Keep expected, actual and retest results separate",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Test records and output coverage",
+    "kind": "walk",
+    "labels": [
+      "Plan B06",
+      "Record V1",
+      "Retest V2",
+      "New device",
+      "Read the log",
+      "New codes",
+      "Check 100",
+      "Check 101",
+      "Check 102",
+      "Check 103",
+      "Check 104",
+      "Check 105",
+      "Check 106",
+      "Check 107",
+      "Check 108",
+      "Check 109",
+      "Coverage"
+    ],
+    "steps": 17,
     "originalSteps": [
       1,
       2,
@@ -864,7 +1071,7 @@
     "group": "develop-test-strategy",
     "lesson": 89,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Test plans, actual results and retests",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -884,9 +1091,15 @@
     "group": "develop-alpha-beta",
     "lesson": 88,
     "phase": "Worked example",
-    "title": "Turn a beta comment into a useful test",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Beta testing · Reproduce a clipped reference",
+    "kind": "walk",
+    "labels": [
+      "Read the report",
+      "Record conditions",
+      "Reproduce",
+      "Retest"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -908,7 +1121,7 @@
     "group": "develop-alpha-beta",
     "lesson": 88,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Alpha and beta testing",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -918,7 +1131,7 @@
     "group": "develop-alpha-beta",
     "lesson": 88,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Alpha and beta testing",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -938,9 +1151,15 @@
     "group": "develop-alpha-beta",
     "lesson": 88,
     "phase": "Explore",
-    "title": "Decide whether the agreed requirements are met",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Acceptance testing · Check the signed requirements",
+    "kind": "walk",
+    "labels": [
+      "Read the agreement",
+      "Try the limits",
+      "Check the price",
+      "Decide"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -962,7 +1181,7 @@
     "group": "develop-alpha-beta",
     "lesson": 88,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Acceptance testing against agreed criteria",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -982,7 +1201,7 @@
     "group": "develop-maintenance-need",
     "lesson": 91,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Why maintenance is needed",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -992,7 +1211,7 @@
     "group": "develop-maintenance-need",
     "lesson": 91,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Why maintenance is needed",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1012,7 +1231,7 @@
     "group": "develop-maintenance-need",
     "lesson": 91,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Corrective, adaptive and perfective maintenance",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1022,7 +1241,7 @@
     "group": "develop-maintenance-need",
     "lesson": 91,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Corrective, adaptive and perfective maintenance",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1052,7 +1271,7 @@
     "group": "develop-amend-baseline",
     "lesson": 92,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Analysing code before an amendment",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1062,7 +1281,7 @@
     "group": "develop-amend-baseline",
     "lesson": 92,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Analysing code before an amendment",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1072,9 +1291,15 @@
     "group": "develop-amend-baseline",
     "lesson": 92,
     "phase": "Explore",
-    "title": "Add the new result and test old and new behaviour",
-    "kind": "sequence",
-    "steps": 2,
+    "title": "Regression tests · outcomes and progress",
+    "kind": "walk",
+    "labels": [
+      "Choose contrasting runs",
+      "Verify both totals",
+      "Change the display",
+      "Compare the intervals"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2
@@ -1085,9 +1310,17 @@
     "group": "develop-amend-baseline",
     "lesson": 92,
     "phase": "Worked example",
-    "title": "One mark can count twice",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Overlapping counts · passes and merits",
+    "kind": "walk",
+    "labels": [
+      "Read both rules",
+      "Mark 1",
+      "Mark 2",
+      "Mark 3",
+      "Mark 4",
+      "Check the final totals"
+    ],
+    "steps": 6,
     "originalSteps": [
       1,
       2,
@@ -1109,7 +1342,7 @@
     "group": "develop-amend-baseline",
     "lesson": 92,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Adding a counter without losing existing results",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1119,9 +1352,16 @@
     "group": "develop-amend-interface",
     "lesson": 92,
     "phase": "Explore",
-    "title": "Change the interface and every affected caller",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Interfaces · update both ends",
+    "kind": "walk",
+    "labels": [
+      "Bind the arguments",
+      "Send text as data",
+      "Check for a reply",
+      "Skip safely",
+      "Read the requested lines"
+    ],
+    "steps": 5,
     "originalSteps": [
       1,
       2,
@@ -1133,9 +1373,15 @@
     "group": "develop-amend-interface",
     "lesson": 92,
     "phase": "Worked example",
-    "title": "Distinguish compatibility from new behaviour",
-    "kind": "sequence",
-    "steps": 3,
+    "title": "Interfaces · input order and call order",
+    "kind": "walk",
+    "labels": [
+      "Identify the roles",
+      "Match by position",
+      "Check old behaviour",
+      "Check a new limit"
+    ],
+    "steps": 4,
     "originalSteps": [
       1,
       2,
@@ -1157,7 +1403,7 @@
     "group": "develop-amend-interface",
     "lesson": 92,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Changing an interface and its callers",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1177,8 +1423,16 @@
     "group": "develop-amend-interface",
     "lesson": 92,
     "phase": "Explore",
-    "title": "Preserve field boundaries when data changes",
-    "kind": "sequence",
+    "title": "File amendments · preserve meaning",
+    "kind": "walk",
+    "labels": [
+      "Measure a field",
+      "Restore types",
+      "Remove comments",
+      "Fit a title",
+      "Start an account file",
+      "Send a reminder"
+    ],
     "steps": 6,
     "originalSteps": [
       1,
@@ -1204,7 +1458,7 @@
     "group": "develop-amend-interface",
     "lesson": 92,
     "phase": "Teacher-written · Independent check",
-    "title": "Your turn",
+    "title": "Check · Amending stored record formats",
     "kind": "independent",
     "steps": 1,
     "originalSteps": []
@@ -1214,8 +1468,74 @@
     "group": "develop-amend-interface",
     "lesson": 92,
     "phase": "Teacher-written · New context",
-    "title": "Apply it independently",
+    "title": "Apply · Amending stored record formats",
     "kind": "independent",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-module-code--experiment--lab",
+    "group": "develop-module-code",
+    "lesson": 85,
+    "phase": "Try it",
+    "title": "Structure chart to pseudocode",
+    "kind": "experiment",
+    "from": "develop-module-code--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-state-events--experiment--lab",
+    "group": "develop-state-events",
+    "lesson": 86,
+    "phase": "Try it",
+    "title": "State-transition diagrams and events",
+    "kind": "experiment",
+    "from": "develop-state-events--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-error-location--experiment--lab",
+    "group": "develop-error-types",
+    "lesson": 87,
+    "phase": "Try it",
+    "title": "Locating the cause of an error",
+    "kind": "experiment",
+    "from": "develop-error-location--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-integration-stubs--experiment--lab",
+    "group": "develop-manual-review",
+    "lesson": 88,
+    "phase": "Try it",
+    "title": "Integration testing and stubs",
+    "kind": "experiment",
+    "from": "develop-integration-stubs--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-test-data--experiment--lab",
+    "group": "develop-test-strategy",
+    "lesson": 90,
+    "phase": "Try it",
+    "title": "Normal, abnormal, extreme and boundary data",
+    "kind": "experiment",
+    "from": "develop-test-data--experiment",
+    "steps": 1,
+    "originalSteps": []
+  },
+  {
+    "id": "develop-maintenance-need--experiment--lab",
+    "group": "develop-maintenance-need",
+    "lesson": 91,
+    "phase": "Try it",
+    "title": "Why maintenance is needed",
+    "kind": "experiment",
+    "from": "develop-maintenance-need--experiment",
     "steps": 1,
     "originalSteps": []
   }

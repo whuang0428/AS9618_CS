@@ -10,12 +10,12 @@
       {
         "id": "booking-number-types",
         "title": "Choosing a data type",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-number-types--literals",
-        "title": "Choosing a data type",
-        "kind": "focus"
+        "title": "Read the quotes before calculating",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -37,18 +37,18 @@
     "slides": [
       {
         "id": "booking-declare-and-update",
-        "title": "Declarations and storage",
-        "kind": "focus"
+        "title": "A variable changes in place",
+        "kind": "walk"
       },
       {
         "id": "booking-declare-and-update--results",
         "title": "Which variables change?",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-declare-and-update--save",
-        "title": "What should still be available tomorrow?",
-        "kind": "focus"
+        "title": "What survives shutdown?",
+        "kind": "walk"
       },
       {
         "id": "e075",
@@ -73,22 +73,22 @@
     "slides": [
       {
         "id": "booking-record-definition",
-        "title": "Records and fields",
-        "kind": "focus"
+        "title": "One record, three fields",
+        "kind": "walk"
       },
       {
         "id": "booking-record-fields--experiment",
-        "title": "Reading and changing record fields",
-        "kind": "experiment"
+        "title": "Check the type before changing a field",
+        "kind": "walk"
       },
       {
         "id": "booking-record-definition--transfer",
-        "title": "Apply it independently",
+        "title": "A roof sensor",
         "kind": "independent"
       },
       {
         "id": "booking-record-fields--transfer",
-        "title": "Apply it independently",
+        "title": "Watering log",
         "kind": "independent"
       },
       {
@@ -112,18 +112,18 @@
     "slides": [
       {
         "id": "booking-array-elements",
-        "title": "Array bounds and indices",
-        "kind": "focus"
+        "title": "Indices, bounds and elements",
+        "kind": "walk"
       },
       {
         "id": "booking-array-elements--indirect",
-        "title": "Which element changes?",
-        "kind": "focus"
+        "title": "Read an index before writing",
+        "kind": "walk"
       },
       {
         "id": "booking-array-bounds--experiment",
-        "title": "Inclusive array bounds",
-        "kind": "experiment"
+        "title": "Check the index before access",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -143,23 +143,23 @@
     "slides": [
       {
         "id": "booking-one-dimensional-choice",
-        "title": "Traverse an array",
-        "kind": "focus"
+        "title": "Store once, display in reverse",
+        "kind": "walk"
       },
       {
         "id": "booking-one-dimensional-choice--flow",
         "title": "From FOR to a flowchart",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-array-traversal--experiment",
-        "title": "Forward and reverse traversal",
-        "kind": "experiment"
+        "title": "The same total in either direction",
+        "kind": "walk"
       },
       {
         "id": "booking-one-dimensional-choice--lookup",
-        "title": "Use a value as an index",
-        "kind": "focus"
+        "title": "Use a score as an index",
+        "kind": "walk"
       },
       {
         "id": "e078",
@@ -182,22 +182,22 @@
     "slides": [
       {
         "id": "booking-count-matches",
-        "title": "Counting matches and finding a maximum",
-        "kind": "focus"
+        "title": "Count items, add values or keep an index",
+        "kind": "walk"
       },
       {
         "id": "booking-count-matches--conditions",
-        "title": "Test the position and the value",
-        "kind": "focus"
+        "title": "Test both position and value",
+        "kind": "walk"
       },
       {
         "id": "booking-count-matches--tie",
         "title": "First or last minimum?",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-find-extremes--transfer",
-        "title": "Apply it independently",
+        "title": "The fastest time",
         "kind": "independent"
       }
     ],
@@ -220,27 +220,27 @@
       {
         "id": "booking-two-dimensional-choice",
         "title": "Two-dimensional arrays",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-nested-traversal--experiment",
         "title": "Nested loops through a grid",
-        "kind": "experiment"
+        "kind": "walk"
       },
       {
         "id": "booking-two-dimensional-choice--bounds",
         "title": "Count cells from the bounds",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-two-dimensional-choice--matrix",
         "title": "Two indices, two totals",
-        "kind": "construction"
+        "kind": "walk"
       },
       {
         "id": "booking-two-dimensional-choice--row",
         "title": "Count rows or count cells?",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "e077",
@@ -272,22 +272,22 @@
       {
         "id": "booking-linear-search-method",
         "title": "Linear search",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-linear-search-code--experiment",
-        "title": "Writing a bounded linear search",
-        "kind": "experiment"
+        "title": "A bounded linear search",
+        "kind": "walk"
       },
       {
         "id": "booking-linear-search-method--search",
-        "title": "Find the first match",
-        "kind": "construction"
+        "title": "Write a first-match search",
+        "kind": "walk"
       },
       {
         "id": "booking-linear-search-method--first",
-        "title": "Remembering a match or stopping early?",
-        "kind": "focus"
+        "title": "Remember a match or stop early?",
+        "kind": "walk"
       },
       {
         "id": "e079l",
@@ -312,28 +312,28 @@
     "slides": [
       {
         "id": "booking-bubble-pass",
-        "title": "Bubble sort",
-        "kind": "focus"
+        "title": "One bubble sort pass",
+        "kind": "walk"
       },
       {
         "id": "booking-bubble-pass--swap",
         "title": "How does one swap work?",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-bubble-pass--flags",
-        "title": "What does the flag mean?",
-        "kind": "focus"
+        "title": "Did this pass change anything?",
+        "kind": "walk"
       },
       {
         "id": "booking-bubble-complete--experiment",
-        "title": "Bubble sort bounds and early exit",
-        "kind": "experiment"
+        "title": "Shrinking the bubble sort range",
+        "kind": "walk"
       },
       {
         "id": "booking-bubble-pass--bubble",
-        "title": "An efficient bubble sort of paired rows",
-        "kind": "construction"
+        "title": "Sort both columns together",
+        "kind": "walk"
       },
       {
         "id": "e079b",
@@ -357,8 +357,8 @@
     "slides": [
       {
         "id": "booking-file-persistence",
-        "title": "Text files and persistence",
-        "kind": "focus"
+        "title": "What survives a restart?",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -378,23 +378,23 @@
     "slides": [
       {
         "id": "booking-file-read-eof",
-        "title": "Read, transform and write",
-        "kind": "focus"
+        "title": "A blank line or the end of the file?",
+        "kind": "walk"
       },
       {
         "id": "booking-file-round-trip--experiment",
-        "title": "Verifying saved data",
-        "kind": "experiment"
+        "title": "Copy a file between two desks",
+        "kind": "walk"
       },
       {
         "id": "booking-file-read-eof--record",
-        "title": "One record, several lines",
-        "kind": "focus"
+        "title": "Two lines for one booking",
+        "kind": "walk"
       },
       {
         "id": "booking-file-read-eof--files",
-        "title": "Read two lines, write one record",
-        "kind": "construction"
+        "title": "Build a delivery file",
+        "kind": "walk"
       },
       {
         "id": "e080",
@@ -418,17 +418,17 @@
     "slides": [
       {
         "id": "booking-adt-contract",
-        "title": "Abstract data types",
-        "kind": "focus"
+        "title": "Same items, different operations",
+        "kind": "walk"
       },
       {
         "id": "booking-adt-contract--active",
-        "title": "Stored values and active items",
-        "kind": "focus"
+        "title": "Occupied cells and active items",
+        "kind": "walk"
       },
       {
         "id": "booking-adt-contract--check",
-        "title": "Your turn",
+        "title": "A clinic waiting list",
         "kind": "independent"
       }
     ],
@@ -450,17 +450,17 @@
       {
         "id": "booking-stack-behaviour",
         "title": "Stack operations",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-stack-array--experiment",
-        "title": "An array-backed stack and Top",
-        "kind": "experiment"
+        "title": "What survives a rejected operation?",
+        "kind": "walk"
       },
       {
         "id": "booking-stack-behaviour--convention",
         "title": "What does the stack pointer mark?",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "e081",
@@ -486,16 +486,16 @@
       {
         "id": "booking-queue-behaviour",
         "title": "Circular queues",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-queue-circular-array--experiment",
-        "title": "Circular queues and wrap-around",
-        "kind": "experiment"
+        "title": "When does Rear wrap?",
+        "kind": "walk"
       },
       {
         "id": "booking-queue-lifecycle--check",
-        "title": "Your turn",
+        "title": "A request at capacity",
         "kind": "independent"
       },
       {
@@ -520,18 +520,18 @@
     "slides": [
       {
         "id": "booking-linked-nodes",
-        "title": "Linked lists",
-        "kind": "focus"
+        "title": "Following a linked list",
+        "kind": "walk"
       },
       {
         "id": "booking-linked-middle-operations--experiment",
-        "title": "Editing, inserting and deleting linked nodes",
-        "kind": "experiment"
+        "title": "Update or insert at a position?",
+        "kind": "walk"
       },
       {
         "id": "booking-linked-nodes--ends",
         "title": "First, last or only node?",
-        "kind": "focus"
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -553,18 +553,18 @@
     "slides": [
       {
         "id": "booking-implementation-guards",
-        "title": "Free lists and pointer updates",
-        "kind": "focus"
+        "title": "Two lists in one array",
+        "kind": "walk"
       },
       {
         "id": "booking-implementation-guards--empty",
         "title": "Build the first free list",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "booking-linked-free-list--experiment",
-        "title": "Active and free lists in one array",
-        "kind": "experiment"
+        "title": "Recovering a slot after deletion",
+        "kind": "walk"
       },
       {
         "id": "e083",
@@ -594,8 +594,8 @@
     "slides": [
       {
         "id": "booking-combine-indexed",
-        "title": "Choose and combine structures",
-        "kind": "focus"
+        "title": "Which operation matters?",
+        "kind": "walk"
       },
       {
         "id": "booking-combine-indexed--part2",
@@ -604,13 +604,13 @@
       },
       {
         "id": "booking-complete-outcome--experiment",
-        "title": "Consistent updates across structures",
-        "kind": "experiment"
+        "title": "One request, three structures",
+        "kind": "walk"
       },
       {
         "id": "booking-combine-indexed--rear",
         "title": "Read the pointer convention",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "e085",

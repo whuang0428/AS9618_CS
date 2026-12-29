@@ -11,58 +11,58 @@
     "slides": [
       {
         "id": "develop-booking-requirement",
-        "title": "Program development life cycle",
-        "kind": "focus"
+        "title": "Program development life cycle · Analysis",
+        "kind": "walk"
       },
       {
         "id": "develop-booking-requirement--design",
-        "title": "Design the booking rule",
-        "kind": "focus"
+        "title": "Design · Plan the input and the decision",
+        "kind": "walk"
       },
       {
         "id": "develop-booking-requirement--coding",
-        "title": "Code the decision",
-        "kind": "focus"
+        "title": "Coding · Trace the first build",
+        "kind": "walk"
       },
       {
         "id": "develop-booking-requirement--testing",
-        "title": "Test the boundaries",
-        "kind": "focus"
+        "title": "Testing · Find the first mismatch",
+        "kind": "walk"
       },
       {
         "id": "develop-booking-requirement--maintenance",
-        "title": "Maintain the released program",
-        "kind": "focus"
+        "title": "Maintenance · Compare two releases",
+        "kind": "walk"
       },
       {
         "id": "develop-booking-requirement--evidence",
-        "title": "What did the team produce?",
-        "kind": "focus"
+        "title": "Development stages · A reminder service",
+        "kind": "walk"
       },
       {
         "id": "develop-booking-requirement--match",
-        "title": "Which stage is it?",
-        "kind": "focus"
+        "title": "Development stages · Identify the work",
+        "kind": "walk"
       },
       {
         "id": "develop-waterfall",
-        "title": "Waterfall",
-        "kind": "focus"
+        "title": "Waterfall · Follow one approved specification",
+        "kind": "walk"
       },
       {
         "id": "develop-iterations",
-        "title": "Iterative development",
-        "kind": "focus"
+        "title": "Iterative development · Revise a working version",
+        "kind": "walk"
       },
       {
         "id": "develop-rad-choice",
         "title": "Rapid application development (RAD)",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "develop-booking-requirement--compare",
-        "title": "Choose a development model",
-        "kind": "focus"
+        "title": "Development models · Justify a choice",
+        "kind": "walk"
       },
       {
         "id": "e098",
@@ -87,13 +87,13 @@
     "slides": [
       {
         "id": "develop-module-responsibilities",
-        "title": "Reading a structure chart",
-        "kind": "focus"
+        "title": "Structure charts and data transfers",
+        "kind": "walk"
       },
       {
         "id": "develop-module-responsibilities--headers",
-        "title": "Turn headers into a chart",
-        "kind": "focus"
+        "title": "Structure charts from module headers",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -113,32 +113,32 @@
     "slides": [
       {
         "id": "develop-module-code",
-        "title": "From a structure chart to pseudocode",
-        "kind": "focus"
+        "title": "Structure chart to pseudocode",
+        "kind": "walk"
       },
       {
         "id": "develop-module-code--part2",
-        "title": "Selection and iteration on a structure chart",
-        "kind": "focus"
+        "title": "Repetition and selection of calls",
+        "kind": "walk"
       },
       {
         "id": "develop-module-code--orders",
-        "title": "Check which module repeats",
-        "kind": "focus"
+        "title": "Pseudocode for repeated module calls",
+        "kind": "walk"
       },
       {
         "id": "develop-module-code--experiment",
-        "title": "Structure chart to pseudocode",
-        "kind": "experiment"
+        "title": "Procedure calls and function returns",
+        "kind": "walk"
       },
       {
         "id": "develop-module-data--transfer",
-        "title": "Apply it independently",
+        "title": "A controller for circle areas",
         "kind": "independent"
       },
       {
         "id": "develop-module-code--transfer",
-        "title": "Apply it independently",
+        "title": "A square on the screen",
         "kind": "independent"
       },
       {
@@ -165,21 +165,21 @@
       {
         "id": "develop-state-events",
         "title": "State-transition diagrams",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "develop-state-events--experiment",
-        "title": "State-transition diagrams and events",
-        "kind": "experiment"
+        "title": "Guard conditions and event histories",
+        "kind": "walk"
       },
       {
         "id": "develop-state-events--arrows",
-        "title": "From a table to a state diagram",
-        "kind": "focus"
+        "title": "State diagrams from transition tables",
+        "kind": "walk"
       },
       {
         "id": "develop-state-guards--transfer",
-        "title": "Apply it independently",
+        "title": "The station turnstile",
         "kind": "independent"
       },
       {
@@ -205,23 +205,23 @@
     "slides": [
       {
         "id": "develop-error-types",
-        "title": "Locate and correct an error",
-        "kind": "focus"
+        "title": "Syntax, run-time and logic errors",
+        "kind": "walk"
       },
       {
         "id": "develop-error-types--watch",
-        "title": "Watch a loop at a breakpoint",
-        "kind": "focus"
+        "title": "Breakpoints and a variable watch",
+        "kind": "walk"
       },
       {
         "id": "develop-error-location--experiment",
-        "title": "Locating the cause of an error",
-        "kind": "experiment"
+        "title": "Locating and retesting a logic error",
+        "kind": "walk"
       },
       {
         "id": "develop-error-types--repair",
-        "title": "Check a proposed repair",
-        "kind": "focus"
+        "title": "Type checks, division, precision and MOD",
+        "kind": "walk"
       },
       {
         "id": "e101",
@@ -248,27 +248,27 @@
       {
         "id": "develop-manual-review",
         "title": "Dry runs and walkthroughs",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "develop-manual-review--paths",
         "title": "Black-box and white-box testing",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "develop-manual-review--stub",
-        "title": "Test the caller with a stub",
-        "kind": "focus"
+        "title": "Testing a caller with a stub",
+        "kind": "walk"
       },
       {
         "id": "develop-integration-stubs--experiment",
         "title": "Integration testing and stubs",
-        "kind": "experiment"
+        "kind": "walk"
       },
       {
         "id": "develop-manual-review--connect",
-        "title": "When two working modules fail together",
-        "kind": "focus"
+        "title": "Integration testing and argument order",
+        "kind": "walk"
       },
       {
         "id": "e102",
@@ -294,22 +294,22 @@
     "slides": [
       {
         "id": "develop-test-data",
-        "title": "Choosing test data",
-        "kind": "focus"
+        "title": "Normal, abnormal, extreme and boundary data",
+        "kind": "walk"
       },
       {
         "id": "develop-test-data--precision",
-        "title": "How close is the next possible input?",
-        "kind": "focus"
+        "title": "Boundary values and input precision",
+        "kind": "walk"
       },
       {
         "id": "develop-test-data--stream",
-        "title": "Design a complete test sequence",
-        "kind": "focus"
+        "title": "Complete test sequences and termination",
+        "kind": "walk"
       },
       {
         "id": "develop-test-sequences--transfer",
-        "title": "Apply it independently",
+        "title": "Temperature readings",
         "kind": "independent"
       },
       {
@@ -335,18 +335,18 @@
     "slides": [
       {
         "id": "develop-test-strategy",
-        "title": "Complete a test plan",
-        "kind": "focus"
+        "title": "Test strategies, plans and retests",
+        "kind": "walk"
       },
       {
         "id": "develop-test-data--experiment",
-        "title": "Normal, abnormal, extreme and boundary data",
-        "kind": "experiment"
+        "title": "Boundary tests on two program versions",
+        "kind": "walk"
       },
       {
         "id": "develop-test-strategy--scale",
-        "title": "Which inputs can the device send?",
-        "kind": "focus"
+        "title": "Attainable test inputs",
+        "kind": "walk"
       },
       {
         "id": "e104",
@@ -372,11 +372,11 @@
       {
         "id": "develop-alpha-beta",
         "title": "Alpha, beta and acceptance testing",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "develop-acceptance--check",
-        "title": "Your turn",
+        "title": "The last theatre seat",
         "kind": "independent"
       },
       {
@@ -402,18 +402,18 @@
     "slides": [
       {
         "id": "develop-maintenance-need",
-        "title": "Types of maintenance",
-        "kind": "focus"
+        "title": "Corrective, adaptive and perfective maintenance",
+        "kind": "walk"
       },
       {
         "id": "develop-maintenance-need--experiment",
-        "title": "Why maintenance is needed",
-        "kind": "experiment"
+        "title": "Maintenance · Trace a changed requirement",
+        "kind": "walk"
       },
       {
         "id": "develop-maintenance-need--cause",
-        "title": "What triggered the change?",
-        "kind": "focus"
+        "title": "Maintenance · What triggered the change?",
+        "kind": "walk"
       },
       {
         "id": "e106",
@@ -436,22 +436,22 @@
     "slides": [
       {
         "id": "develop-amend-baseline",
-        "title": "Amend a working program",
-        "kind": "focus"
+        "title": "Amendments · two different counts",
+        "kind": "walk"
       },
       {
         "id": "develop-amend-baseline--worked",
-        "title": "Establish a baseline for the amendment",
-        "kind": "sequence"
+        "title": "Baseline · trace the original program",
+        "kind": "walk"
       },
       {
         "id": "develop-amend-baseline--patch",
-        "title": "Amend a report without losing its total",
-        "kind": "construction"
+        "title": "Amendments · preserve the seat total",
+        "kind": "walk"
       },
       {
         "id": "develop-amend-count--transfer",
-        "title": "Apply it independently",
+        "title": "Counting large orders",
         "kind": "independent"
       }
     ],
@@ -472,18 +472,18 @@
     "slides": [
       {
         "id": "develop-amend-interface",
-        "title": "Change an interface and its callers",
-        "kind": "focus"
+        "title": "Interfaces · change a function and its callers",
+        "kind": "walk"
       },
       {
         "id": "develop-amend-interface--decode",
-        "title": "Read two fields from one record",
-        "kind": "focus"
+        "title": "File formats · read by length",
+        "kind": "walk"
       },
       {
         "id": "develop-amend-interface--join",
-        "title": "Join the new fields to an existing record",
-        "kind": "focus"
+        "title": "File formats · extend an existing record",
+        "kind": "walk"
       },
       {
         "id": "e107",

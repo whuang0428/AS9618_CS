@@ -1,0 +1,36 @@
+.ex11>section{display:grid;gap:.75em;min-width:0}
+.ex11-figure{display:block;width:100%;height:auto;max-height:32vh;overflow:visible}
+.ex11-path .ex11-figure{max-height:37vh}
+.ex11-read{display:flex;align-items:baseline;gap:.8em;min-height:2.6em;padding:.56em 0;border-block:1px solid #b0c0b5}
+.ex11-read small{margin:0;color:var(--muted);font:600 .79em var(--mono);letter-spacing:.04em}
+.ex11-read samp{font:600 1em/1.4 var(--mono);color:var(--pine);white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.ex11-rule{font:600 1.18em/1.42 var(--mono);color:var(--pine);font-variant-ligatures:none}
+.ex11-receipts{display:flex;gap:1.3em;justify-content:space-around;align-items:stretch;font-variant-numeric:tabular-nums}
+.ex11-bill{flex:1;min-width:0;position:relative;background:#fff8e5;box-shadow:1px 3px 8px #2a241615;padding:1.25em .78em 1em;transform:rotate(-1deg);color:#463b29;text-align:right;font:500 1.07em/1.5 var(--mono)}
+.ex11-bill:nth-child(2){transform:rotate(.75deg)}
+.ex11-bill::before{position:absolute;top:0;left:0;right:0;height:8px;content:"";background:linear-gradient(135deg,var(--paper) 33%,transparent 34%) 0 0/12px 100%,linear-gradient(225deg,var(--paper) 33%,transparent 34%) 0 0/12px 100%}
+.ex11-bill b{display:block;text-align:left;font:650 1em/1.25 system-ui,sans-serif;margin-bottom:.6em;padding-bottom:.5em;border-bottom:1px dashed #b59e72}
+.ex11-bill strong{display:block;border-top:2px solid #aa976f;margin-top:.5em;padding-top:.35em;font-size:1.35em}
+.ex11-bill em{font-style:normal;color:var(--rust)}
+.ex11-matrix :is(td,th):not(:first-child){text-align:center}
+.ex11-matrix td:not(:first-child){font-weight:700;color:var(--pine)}
+.ex11 .x11-table th .x11-hit{background:#ffdda1;padding-inline:.35em}
+@media(max-width:810px){
+ .ex11{gap:13px}
+ .ex11>section{gap:10px}
+ .ex11 .ex11-figure{max-height:25vh}
+ .ex11 .x11-table td,.ex11 .x11-table th{padding:.38em .42em}
+ .ex11-rule{font-size:1.02em}
+ .ex11-receipts{gap:.7em}
+ .ex11-bill{font-size:.88em;padding:1.1em .6em .72em}
+ .ex11-bill strong{font-size:1.22em}
+ .ex11 .x11-pick button{padding:.28em .7em}
+ .ex11-path .x11-code{font-size:14px;line-height:1.36}
+ .ex11 .x11-ask{font-size:.96em}
+ .ex11 .x11-code{line-height:1.37}
+ .ex11 .x11-lead{font-size:1em}
+}
+@media(max-width:370px){
+ .ex11-bill{font-size:.8em}
+ .ex11 .x11-table td,.ex11 .x11-table th{padding:.35em .28em;font-size:14px}
+}

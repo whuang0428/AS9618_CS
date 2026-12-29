@@ -12,16 +12,16 @@
       {
         "id": "program-booking-data",
         "title": "Variables and constants",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "program-booking-data--part2",
-        "title": "One price used in two calculations",
-        "kind": "focus"
+        "title": "Why use a named constant?",
+        "kind": "walk"
       },
       {
         "id": "program-booking-constants--check",
-        "title": "Your turn",
+        "title": "A limit fixed for one run",
         "kind": "independent"
       },
       {
@@ -45,17 +45,17 @@
     "slides": [
       {
         "id": "program-booking-assignment",
-        "title": "Input, assignment and output",
-        "kind": "focus"
+        "title": "INPUT, assignment and OUTPUT",
+        "kind": "walk"
       },
       {
         "id": "program-booking-assignment--experiment",
-        "title": "Assignment and current values",
-        "kind": "experiment"
+        "title": "Track two independent values",
+        "kind": "walk"
       },
       {
         "id": "program-booking-input-output--transfer",
-        "title": "Apply it independently",
+        "title": "Weeks into days",
         "kind": "independent"
       }
     ],
@@ -74,13 +74,13 @@
     "slides": [
       {
         "id": "program-booking-arithmetic",
-        "title": "Expressions, DIV and MOD",
-        "kind": "focus"
+        "title": "Whole hours and leftover minutes",
+        "kind": "walk"
       },
       {
         "id": "program-booking-arithmetic--part2",
-        "title": "Charge one fee or three?",
-        "kind": "focus"
+        "title": "One fee or one per ticket?",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -100,22 +100,22 @@
     "slides": [
       {
         "id": "program-booking-comparisons",
-        "title": "Boolean expressions",
-        "kind": "focus"
+        "title": "Comparisons and Boolean results",
+        "kind": "walk"
       },
       {
         "id": "program-booking-logic--experiment",
-        "title": "Boolean expressions and equivalence",
-        "kind": "experiment"
+        "title": "When does a booking need attention?",
+        "kind": "walk"
       },
       {
         "id": "program-booking-comparisons--part3",
-        "title": "Simplify for every possible input",
-        "kind": "focus"
+        "title": "Simplify a Boolean expression",
+        "kind": "walk"
       },
       {
         "id": "program-logic-simplify",
-        "title": "Use the expression, then simplify it",
+        "title": "A gate with two signals",
         "kind": "independent"
       },
       {
@@ -141,27 +141,27 @@
     "slides": [
       {
         "id": "program-booking-if",
-        "title": "IF, nested IF and CASE",
-        "kind": "focus"
+        "title": "IF with and without ELSE",
+        "kind": "walk"
       },
       {
         "id": "program-booking-nested-if--experiment",
-        "title": "Nested decisions",
-        "kind": "experiment"
+        "title": "Nested IF and the matching ELSE",
+        "kind": "walk"
       },
       {
         "id": "program-booking-if--part2",
-        "title": "Read CASE labels in order",
-        "kind": "focus"
+        "title": "CASE and the first matching label",
+        "kind": "walk"
       },
       {
         "id": "program-case-overlap",
-        "title": "Can every branch run?",
+        "title": "The four menu choices",
         "kind": "independent"
       },
       {
         "id": "program-case-domain",
-        "title": "Can OTHERWISE ever run?",
+        "title": "Which modes can reach each output?",
         "kind": "independent"
       },
       {
@@ -186,27 +186,27 @@
     "slides": [
       {
         "id": "program-booking-for-bounds",
-        "title": "FOR bounds and STEP",
-        "kind": "focus"
+        "title": "FOR and inclusive bounds",
+        "kind": "walk"
       },
       {
         "id": "program-booking-for-bounds--part2",
-        "title": "Count down without overshooting",
-        "kind": "focus"
+        "title": "FOR with a negative STEP",
+        "kind": "walk"
       },
       {
         "id": "program-booking-for-step--experiment",
-        "title": "FOR with a positive or negative STEP",
-        "kind": "experiment"
+        "title": "FOR visits and stopping values",
+        "kind": "walk"
       },
       {
         "id": "program-running-total",
-        "title": "Where does a running total start?",
-        "kind": "focus"
+        "title": "Initialising a running total",
+        "kind": "walk"
       },
       {
         "id": "program-booking-for-bounds--check",
-        "title": "Your turn",
+        "title": "Two short loops",
         "kind": "independent"
       }
     ],
@@ -228,23 +228,23 @@
     "slides": [
       {
         "id": "program-booking-nested-for",
-        "title": "Nested loops",
-        "kind": "focus"
+        "title": "Nested FOR loops and seat coordinates",
+        "kind": "walk"
       },
       {
         "id": "program-booking-nested-for--experiment",
-        "title": "Nested FOR loops and combinations",
-        "kind": "experiment"
+        "title": "Nested FOR and the inner loop restart",
+        "kind": "walk"
       },
       {
         "id": "program-booking-nested-for--part3",
-        "title": "Set up a Boolean lookup table",
-        "kind": "focus"
+        "title": "Initialising a Boolean lookup array",
+        "kind": "walk"
       },
       {
         "id": "program-pair-sums",
-        "title": "Which totals can the two loops make?",
-        "kind": "focus"
+        "title": "Nested loops and reachable totals",
+        "kind": "walk"
       },
       {
         "id": "e091",
@@ -266,28 +266,28 @@
     "slides": [
       {
         "id": "program-booking-while",
-        "title": "Writing condition-controlled loops",
-        "kind": "focus"
+        "title": "WHILE and the sentinel read",
+        "kind": "walk"
       },
       {
         "id": "program-booking-while--experiment",
-        "title": "WHILE and a pre-condition",
-        "kind": "experiment"
+        "title": "WHILE tests, reads and additions",
+        "kind": "walk"
       },
       {
         "id": "program-booking-while--part2",
-        "title": "REPEAT tests for exit",
-        "kind": "focus"
+        "title": "REPEAT and the exit test",
+        "kind": "walk"
       },
       {
         "id": "program-booking-repeat--experiment",
-        "title": "REPEAT … UNTIL validation",
-        "kind": "experiment"
+        "title": "REPEAT validation and output",
+        "kind": "walk"
       },
       {
         "id": "program-loop-equivalence",
-        "title": "Which loop runs more often?",
-        "kind": "focus"
+        "title": "WHILE and REPEAT on the same inputs",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -309,7 +309,7 @@
       {
         "id": "program-booking-loop-choice",
         "title": "Justifying a loop choice",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "e093",
@@ -333,18 +333,18 @@
     "slides": [
       {
         "id": "program-booking-attempt-limit",
-        "title": "Stop at the sentinel or capacity",
-        "kind": "focus"
+        "title": "REPEAT with two exit conditions",
+        "kind": "walk"
       },
       {
         "id": "program-capacity-flow",
-        "title": "Turn two exits into a flowchart",
-        "kind": "focus"
+        "title": "Flowchart for two stopping conditions",
+        "kind": "walk"
       },
       {
         "id": "program-next-free",
-        "title": "Count stored or track the next space?",
-        "kind": "focus"
+        "title": "Count and the next free index",
+        "kind": "walk"
       },
       {
         "id": "e092",
@@ -369,18 +369,18 @@
     "slides": [
       {
         "id": "program-booking-structured-english",
-        "title": "Translate a design into code",
-        "kind": "focus"
+        "title": "Structured English and iteration",
+        "kind": "walk"
       },
       {
         "id": "program-booking-structured-english--part2",
-        "title": "Preserve the input, branch and exit",
-        "kind": "focus"
+        "title": "Flowchart to FOR",
+        "kind": "walk"
       },
       {
         "id": "program-flow-while",
-        "title": "Follow the return path explicitly",
-        "kind": "focus"
+        "title": "Flowchart to WHILE",
+        "kind": "walk"
       },
       {
         "id": "e086",
@@ -403,12 +403,12 @@
     "slides": [
       {
         "id": "program-booking-numeric-routines",
-        "title": "Numeric functions and ranges",
-        "kind": "focus"
+        "title": "From a random value to a desk number",
+        "kind": "walk"
       },
       {
         "id": "program-booking-numeric-routines--transfer",
-        "title": "Apply it independently",
+        "title": "Program the spinner",
         "kind": "independent"
       }
     ],
@@ -428,27 +428,27 @@
     "slides": [
       {
         "id": "program-booking-string-positions",
-        "title": "String routines",
-        "kind": "focus"
+        "title": "Which characters does MID read?",
+        "kind": "walk"
       },
       {
         "id": "program-booking-string-positions--experiment",
-        "title": "LENGTH, MID and character case",
-        "kind": "experiment"
+        "title": "Follow the supplied string operations",
+        "kind": "walk"
       },
       {
         "id": "program-booking-string-positions--strings",
-        "title": "Extract and rebuild a code",
-        "kind": "construction"
+        "title": "Print a label from two fields",
+        "kind": "walk"
       },
       {
         "id": "program-booking-string-positions--part4",
-        "title": "Read a supplied interface",
-        "kind": "focus"
+        "title": "Read a routine before calling it",
+        "kind": "walk"
       },
       {
         "id": "program-booking-supplied-interface--transfer",
-        "title": "Apply it independently",
+        "title": "Follow the new specification",
         "kind": "independent"
       },
       {
@@ -473,23 +473,23 @@
     "slides": [
       {
         "id": "program-booking-procedure",
-        "title": "Define and call a procedure",
-        "kind": "focus"
+        "title": "Define once, call when needed",
+        "kind": "walk"
       },
       {
         "id": "program-booking-procedure--part2",
-        "title": "Match the arguments to the header",
-        "kind": "focus"
+        "title": "Match arguments by position",
+        "kind": "walk"
       },
       {
         "id": "program-booking-by-value--experiment",
-        "title": "Passing a parameter by value",
-        "kind": "experiment"
+        "title": "Passing a value to ShowBooking",
+        "kind": "walk"
       },
       {
         "id": "program-local-scope",
-        "title": "How long does a local value last?",
-        "kind": "focus"
+        "title": "A fresh local variable on every call",
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -509,18 +509,18 @@
     "slides": [
       {
         "id": "program-booking-by-value",
-        "title": "BYVAL and BYREF",
-        "kind": "focus"
+        "title": "BYVAL and BYREF: where is the write?",
+        "kind": "walk"
       },
       {
         "id": "program-booking-by-reference--experiment",
-        "title": "Passing a parameter by reference",
-        "kind": "experiment"
+        "title": "One call, two parameter modes",
+        "kind": "walk"
       },
       {
         "id": "program-caller-storage",
         "title": "Keep earlier text across calls",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "e094",
@@ -545,23 +545,23 @@
     "slides": [
       {
         "id": "program-booking-function-return",
-        "title": "Functions and return values",
-        "kind": "focus"
+        "title": "Use a returned value in an expression",
+        "kind": "walk"
       },
       {
         "id": "program-booking-function-return--experiment",
-        "title": "Functions, RETURN and OUTPUT",
-        "kind": "experiment"
+        "title": "RETURN and OUTPUT at different times",
+        "kind": "walk"
       },
       {
         "id": "program-booking-function-return--func",
         "title": "Return a complete string",
-        "kind": "construction"
+        "kind": "walk"
       },
       {
         "id": "program-count-kept",
-        "title": "Change a string builder to a counter",
-        "kind": "focus"
+        "title": "Count characters that pass the test",
+        "kind": "walk"
       },
       {
         "id": "e095",
@@ -587,12 +587,12 @@
       {
         "id": "program-booking-return-paths",
         "title": "Return at the right time",
-        "kind": "focus"
+        "kind": "walk"
       },
       {
         "id": "program-booking-return-paths--part2",
-        "title": "Update the selected record before returning",
-        "kind": "focus"
+        "title": "Update one record before returning",
+        "kind": "walk"
       },
       {
         "id": "e096",
@@ -614,23 +614,23 @@
     "slides": [
       {
         "id": "program-booking-repeated-decisions",
-        "title": "Efficient pseudocode",
-        "kind": "focus"
+        "title": "Can two tests become one?",
+        "kind": "walk"
       },
       {
         "id": "program-booking-invariant--experiment",
-        "title": "Moving a fixed calculation outside a loop",
-        "kind": "experiment"
+        "title": "Move a fixed calculation outside the loop",
+        "kind": "walk"
       },
       {
         "id": "program-booking-repeated-decisions--part3",
-        "title": "Combine two array traversals",
-        "kind": "focus"
+        "title": "One traversal, two calculations",
+        "kind": "walk"
       },
       {
         "id": "program-final-mean",
         "title": "When a second pass matters",
-        "kind": "focus"
+        "kind": "walk"
       }
     ],
     "groups": [
@@ -651,18 +651,18 @@
     "slides": [
       {
         "id": "program-booking-complete-design",
-        "title": "Building a complete program",
-        "kind": "focus"
+        "title": "Design the booking program",
+        "kind": "walk"
       },
       {
         "id": "program-booking-complete-design--booking",
-        "title": "Separate attempts from accepted bookings",
-        "kind": "construction"
+        "title": "Separate attempts from bookings",
+        "kind": "walk"
       },
       {
         "id": "program-booking-complete-interfaces--experiment",
-        "title": "Combining functions and procedures",
-        "kind": "experiment"
+        "title": "Follow the complete program",
+        "kind": "walk"
       },
       {
         "id": "e097",
